@@ -8,6 +8,7 @@ const envSchema = z.object({
     .string('не задана')
     .regex(/^mongodb(\+srv)?:\/\//, 'должна начинаться с mongodb:// или mongodb+srv://'),
   JWT_ACCESS_SECRET: z.string('не задана').min(32, 'должна быть не короче 32 символов'),
+  CLIENT_URL: z.url({ protocol: /^https?$/, error: 'должна быть адресом сайта, например http://localhost:3000' }),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -25,4 +26,6 @@ export const env = {
   port: result.data.PORT,
   mongodbUri: result.data.MONGODB_URI,
   jwtAccessSecret: result.data.JWT_ACCESS_SECRET,
+  // origin убирает лишний слеш в конце: браузер присылает адрес без него
+  clientUrl: new URL(result.data.CLIENT_URL).origin,
 };

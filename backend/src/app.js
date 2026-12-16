@@ -1,5 +1,8 @@
 import cookieParser from 'cookie-parser';
+import cors from 'cors';
 import express from 'express';
+import helmet from 'helmet';
+import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
 import authRoutes from './routes/authRoutes.js';
@@ -7,8 +10,12 @@ import userRoutes from './routes/userRoutes.js';
 
 const app = express();
 
-// Не сообщаем в заголовках, что сервер работает на Express
-app.disable('x-powered-by');
+// Защитные заголовки. Заодно убирает X-Powered-By, который выдаёт Express
+app.use(helmet());
+
+// Браузер разрешит читать ответы только сайту фронтенда.
+// credentials: разрешаем отправлять cookie
+app.use(cors({ origin: env.clientUrl, credentials: true }));
 
 // Разбираем JSON из тела запроса в req.body
 app.use(express.json());
