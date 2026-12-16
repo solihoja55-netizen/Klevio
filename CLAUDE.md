@@ -164,7 +164,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 
 Test qoidalari:
 
-- Darsda bitta test, 5–50 savol. Urinishi bor test o'chirilmaydi, faqat o'zgartiriladi.
+- Darsda bitta test, 5–50 savol. Urinishi bor test o'chirilmaydi, faqat o'zgartiriladi. Uning darsi ham o'chirilmaydi.
 - Bitta testga bir vaqtda bitta `active` urinish. Savollar urinishga aralashtirilib nusxalanadi.
 - Savolga bir marta javob beriladi. Javobdan keyin faqat to'g'ri yoki noto'g'riligi qaytadi.
 - Vaqtni server hisoblaydi. Vaqt tugagandan keyin kelgan javob hisobga olinmaydi.

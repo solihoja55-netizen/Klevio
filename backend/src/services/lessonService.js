@@ -3,6 +3,7 @@ import { Lesson } from '../models/Lesson.js';
 import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
+import { TestAttempt } from '../models/TestAttempt.js';
 import { AppError } from '../utils/AppError.js';
 import { deleteLessonAssignments } from './assignmentService.js';
 
@@ -52,6 +53,16 @@ export async function updateLesson(id, data) {
 
 export async function deleteLesson(id) {
   const lesson = await getLesson(id);
+
+  // Иначе за новый урок с таким же тестом можно было бы получить алмазы ещё раз
+  const test = await Test.findOne({ lessonId: id }).select('_id');
+  if (test && (await TestAttempt.exists({ testId: test._id }))) {
+    throw new AppError(
+      409,
+      'TEST_STARTED',
+      'Тест этого урока уже проходили, удалить урок нельзя. Курс можно скрыть',
+    );
+  }
 
   // Опубликованный курс не должен остаться без уроков
   const isPublished = await Course.exists({ _id: lesson.courseId, status: 'published' });
