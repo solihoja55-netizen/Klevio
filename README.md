@@ -10,3 +10,16 @@ Klevio — бесплатная образовательная платформ�
 - Backend: Node.js, Express, Mongoose, Zod
 - База данных: MongoDB Atlas
 - Бот: Telegraf
+
+## Запуск backend
+
+Нужен Node.js 24 или новее.
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Проверка: откройте http://localhost:5000/health. Ответ должен быть таким: `{ "status": "ok", "uptime": 12 }`, где `uptime` — время работы сервера в секундах.
