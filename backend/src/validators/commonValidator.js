@@ -2,6 +2,9 @@ import { z } from 'zod';
 
 export const NOT_JSON = 'Отправьте данные в формате JSON';
 
+const DEFAULT_LIMIT = 12;
+const MAX_LIMIT = 50;
+
 export const objectId = z
   .string('Укажите id')
   .regex(/^[0-9a-f]{24}$/i, 'Некорректный id');
@@ -12,6 +15,23 @@ export const slug = z
   .string('Укажите slug')
   .max(50, 'slug не длиннее 50 символов')
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug: только латинские буквы, цифры и дефис');
+
+// Поля page и limit для всех списков со страницами.
+// В адресе всё приходит строками, coerce превращает "2" в число
+export const pagination = {
+  page: z.coerce
+    .number('page должен быть числом')
+    .int('page должен быть целым числом')
+    .min(1, 'page не меньше 1')
+    .max(10000, 'page не больше 10000')
+    .default(1),
+  limit: z.coerce
+    .number('limit должен быть числом')
+    .int('limit должен быть целым числом')
+    .min(1, 'limit не меньше 1')
+    .max(MAX_LIMIT, `limit не больше ${MAX_LIMIT}`)
+    .default(DEFAULT_LIMIT),
+};
 
 // Для PATCH: все поля необязательны, но хотя бы одно должно быть
 export function makeUpdateSchema(createSchema) {

@@ -1,9 +1,6 @@
 import { z } from 'zod';
 import { ALL_LEVELS, COURSE_STATUSES, TRACK_CODES } from '../utils/courseOptions.js';
-import { makeUpdateSchema, NOT_JSON, objectId, slug } from './commonValidator.js';
-
-const DEFAULT_LIMIT = 12;
-const MAX_LIMIT = 50;
+import { makeUpdateSchema, NOT_JSON, objectId, pagination, slug } from './commonValidator.js';
 
 const track = z.enum(TRACK_CODES, `track: ${TRACK_CODES.join(', ')}`);
 const level = z.enum(ALL_LEVELS, `level: ${ALL_LEVELS.join(', ')}`);
@@ -33,7 +30,6 @@ export const createCourseSchema = z.object(
 
 export const updateCourseSchema = makeUpdateSchema(createCourseSchema);
 
-// В адресе всё приходит строками, coerce превращает "2" в число
 export const courseQuerySchema = z.object({
   search: z
     .string('search должен быть строкой')
@@ -44,18 +40,7 @@ export const courseQuerySchema = z.object({
   category: slug.optional(),
   track: track.optional(),
   level: level.optional(),
-  page: z.coerce
-    .number('page должен быть числом')
-    .int('page должен быть целым числом')
-    .min(1, 'page не меньше 1')
-    .max(10000, 'page не больше 10000')
-    .default(1),
-  limit: z.coerce
-    .number('limit должен быть числом')
-    .int('limit должен быть целым числом')
-    .min(1, 'limit не меньше 1')
-    .max(MAX_LIMIT, `limit не больше ${MAX_LIMIT}`)
-    .default(DEFAULT_LIMIT),
+  ...pagination,
 });
 
 // Фильтр по статусу есть только у админа

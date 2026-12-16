@@ -219,6 +219,9 @@ Tillar (5 ta, har birida 6 daraja, A0–C1):
 
 Shaxmat (`track`: `chess`) ham 6 darajadan iborat, A0–C1.
 
+Darslar rus tilida yoziladi. Rus tili kursida (`track`: `ru`) tushuntirishlar o'zbek tilida.
+Dars matnini o'ylab topma, uni foydalanuvchi beradi.
+
 Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Informatika, Algebra, Shaxmat asoslari, HTML va CSS. Qolgan kurslar `soon` holatida. Bayroq va davlat faqat til kurslarida ko'rinadi.
 
 ## Frontend qoidalari

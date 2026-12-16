@@ -1,0 +1,52 @@
+import { Course } from '../models/Course.js';
+import { Lesson } from '../models/Lesson.js';
+import { AppError } from '../utils/AppError.js';
+
+// Список для админа. Содержание не берём: оно большое, а в списке не нужно
+export async function listLessons({ courseId, page, limit }) {
+  const [lessons, total] = await Promise.all([
+    Lesson.find({ courseId })
+      .select('courseId title order createdAt updatedAt')
+      .sort({ order: 1, _id: 1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Lesson.countDocuments({ courseId }),
+  ]);
+
+  return { lessons, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
+}
+
+export async function getLesson(id) {
+  const lesson = await Lesson.findById(id);
+  if (!lesson) {
+    throw new AppError(404, 'LESSON_NOT_FOUND', 'Урок не найден');
+  }
+  return lesson;
+}
+
+export async function createLesson(data) {
+  if (!(await Course.exists({ _id: data.courseId }))) {
+    throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
+      { field: 'courseId', message: 'Такого курса нет' },
+    ]);
+  }
+
+  let { order } = data;
+  if (!order) {
+    // Номер не указан: ставим урок в конец курса
+    const last = await Lesson.findOne({ courseId: data.courseId }).sort({ order: -1 });
+    order = (last?.order ?? 0) + 1;
+  }
+
+  return Lesson.create({ ...data, order });
+}
+
+export async function updateLesson(id, data) {
+  const lesson = await getLesson(id);
+  return lesson.set(data).save();
+}
+
+export async function deleteLesson(id) {
+  const lesson = await getLesson(id);
+  await lesson.deleteOne();
+}
