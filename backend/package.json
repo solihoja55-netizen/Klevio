@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
     "start": "node --env-file-if-exists=.env src/server.js",
-    "create-superadmin": "node --env-file-if-exists=.env src/scripts/createSuperAdmin.js"
+    "create-superadmin": "node --env-file-if-exists=.env src/scripts/createSuperAdmin.js",
+    "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
+    "seed:test-lesson": "node --env-file-if-exists=.env src/scripts/seedTestLesson.js"
   },
   "engines": {
     "node": ">=24"

@@ -235,13 +235,13 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 1. Papkalar, Git, `.gitignore`, `.env.example`, Express va `GET /health`
 - [x] 2. MongoDB ulanishi, xatolar middleware'i, `users` modeli
 - [x] 3. Ro'yxatdan o'tish, kirish, refresh, chiqish, rollar, superAdmin skripti
-- [ ] 4. Bo'limlar, kurslar, darslar: CRUD, qidiruv, filtr, sahifalash
+- [x] 4. Bo'limlar, kurslar, darslar: CRUD, qidiruv, filtr, sahifalash
 - [ ] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
 - [ ] 6. Testlar, jonlar, olmoslar, kunlik mukofot
 - [ ] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
 - [ ] 8. Sinov uchun deploy
 - [ ] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
-- [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, so'z talaffuzi
+- [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, shaxmat masalalari (kuniga 1 ta, 2 olmos), so'z talaffuzi
 - [ ] 11. Admin paneli, mobil ko'rinish
 - [ ] 12. Telegram bot: /start, /words, /translate, /test, /grammar, /speak, /unlink va vazifa tekshirilgani haqida xabar
 - [ ] 13. AI yordamchi
