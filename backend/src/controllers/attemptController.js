@@ -9,6 +9,15 @@ export async function getOne(req, res) {
   res.json({ data: await attemptService.getAttempt(req.user._id, req.params.id) });
 }
 
+export async function listMy(req, res) {
+  const { attempts, meta } = await attemptService.listMyAttempts(req.user._id, req.validQuery);
+  res.json({ data: attempts, meta });
+}
+
+export async function finish(req, res) {
+  res.json({ data: await attemptService.giveUpAttempt(req.user._id, req.params.id) });
+}
+
 export async function answer(req, res) {
   res.json({ data: await attemptService.answerQuestion(req.user._id, req.params.id, req.body) });
 }

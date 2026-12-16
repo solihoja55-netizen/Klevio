@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { NOT_JSON, objectId } from './commonValidator.js';
+import { NOT_JSON, objectId, pagination } from './commonValidator.js';
+
+export const attemptQuerySchema = z.object({ testId: objectId.optional(), ...pagination });
 
 export const answerSchema = z.object(
   {

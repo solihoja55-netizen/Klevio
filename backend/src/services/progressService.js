@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { Progress } from '../models/Progress.js';
+import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { findVisibleCourse, notHidden } from './courseService.js';
@@ -73,6 +74,11 @@ export async function getLessonForStudent(userId, lessonId) {
 }
 
 export async function completeLesson(progressId, lessonId) {
+  // Урок с тестом отмечает attemptService после успешной сдачи
+  if (await Test.exists({ lessonId })) {
+    throw new AppError(409, 'TEST_REQUIRED', 'Чтобы пройти этот урок, сдайте тест');
+  }
+
   // $addToSet добавляет id, только если его ещё нет. Это одна операция в базе,
   // поэтому два одновременных нажатия не создадут копию
   const progress = await Progress.findByIdAndUpdate(

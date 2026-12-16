@@ -1,10 +1,16 @@
 import mongoose from 'mongoose';
+import { Progress } from '../models/Progress.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { runInTransaction } from '../utils/runInTransaction.js';
 import { shuffle } from '../utils/shuffle.js';
+import { changeDiamonds } from './diamondService.js';
 import { getLessonForStudent } from './progressService.js';
 import { getTest } from './testService.js';
+
+// Номер в списке — число ошибок: 0 ошибок 5 алмазов, 1 — 4, 2 — 3
+const DIAMONDS_BY_MISTAKES = [5, 4, 3];
 
 // Каким должен быть статус попытки прямо сейчас
 function decideStatus(attempt, now) {
@@ -20,21 +26,79 @@ function decideStatus(attempt, now) {
 // Завершает попытку, если пора: отвечены все вопросы, кончились жизни или время.
 // Вызываем при каждом обращении к попытке, поэтому таймер на сервере не нужен
 async function settleAttempt(attempt) {
-  const now = new Date();
-  const status = decideStatus(attempt, now);
-  if (attempt.status !== 'active' || status === 'active') {
+  if (attempt.status !== 'active' || decideStatus(attempt, new Date()) === 'active') {
     return attempt;
   }
+  return finishAttempt(attempt._id);
+}
 
-  await TestAttempt.updateOne(
-    { _id: attempt._id, status: 'active' },
-    { status, finishedAt: now < attempt.expiresAt ? now : attempt.expiresAt },
-  );
-  return TestAttempt.findById(attempt._id);
+// Статус, алмазы и отметка урока сохраняются вместе или не сохраняются совсем.
+// giveUp: ученик сдаётся, незаконченная попытка считается проваленной
+async function finishAttempt(attemptId, { giveUp = false } = {}) {
+  return runInTransaction(async (session) => {
+    // Читаем заново: пока мы сюда шли, попытку мог завершить другой запрос
+    const attempt = await TestAttempt.findById(attemptId).session(session);
+    if (attempt.status !== 'active') {
+      return attempt;
+    }
+
+    const now = new Date();
+    let status = decideStatus(attempt, now);
+    if (status === 'active') {
+      if (!giveUp) {
+        return attempt;
+      }
+      status = 'failed';
+    }
+
+    attempt.status = status;
+    attempt.finishedAt = now < attempt.expiresAt ? now : attempt.expiresAt;
+    if (status === 'passed') {
+      attempt.diamonds = DIAMONDS_BY_MISTAKES[attempt.mistakes];
+      attempt.diamondsAdded = await rewardAttempt(attempt, session);
+      await Progress.updateOne(
+        { userId: attempt.userId, courseId: attempt.courseId },
+        { $addToSet: { completedLessons: attempt.lessonId } },
+        { session },
+      );
+    }
+
+    // Если попытку одновременно завершает второй запрос, база найдёт конфликт,
+    // и withTransaction повторит всё с начала. Там статус уже не active
+    return attempt.save({ session });
+  });
+}
+
+// Начисляет только разницу с лучшим прошлым результатом. Возвращает, сколько начислено
+async function rewardAttempt(attempt, session) {
+  const best = await TestAttempt.findOne({
+    userId: attempt.userId,
+    testId: attempt.testId,
+    status: 'passed',
+  })
+    .sort({ diamonds: -1 })
+    .session(session);
+
+  const amount = Math.max(0, attempt.diamonds - (best?.diamonds ?? 0));
+  if (amount > 0) {
+    await changeDiamonds(
+      {
+        userId: attempt.userId,
+        amount,
+        reason: 'test',
+        sourceId: attempt._id,
+        key: `attempt:${attempt._id}`,
+      },
+      session,
+    );
+  }
+  return amount;
 }
 
 // Что видит ученик. Попытку из базы напрямую не отдаём: в ней есть правильные ответы
 function toResponse(attempt) {
+  // Правильные ответы и объяснения только после успеха: провалив тест, его пересдают
+  const isPassed = attempt.status === 'passed';
   const answers = new Map(attempt.answers.map((answer) => [String(answer.questionId), answer]));
 
   return {
@@ -46,6 +110,7 @@ function toResponse(attempt) {
         text: question.text,
         options: question.options,
         answer: answer ? { option: answer.option, isCorrect: answer.isCorrect } : null,
+        ...(isPassed && { correct: question.correct, explanation: question.explanation }),
       };
     }),
   };
@@ -59,6 +124,8 @@ function toSummary(attempt) {
     status: attempt.status,
     lives: attempt.lives,
     mistakes: attempt.mistakes,
+    diamonds: attempt.diamonds,
+    diamondsAdded: attempt.diamondsAdded,
     startedAt: attempt.startedAt,
     expiresAt: attempt.expiresAt,
     finishedAt: attempt.finishedAt,
@@ -122,6 +189,40 @@ async function findOwnAttempt(userId, attemptId) {
 
 export async function getAttempt(userId, attemptId) {
   return toResponse(await settleAttempt(await findOwnAttempt(userId, attemptId)));
+}
+
+// Сдаться досрочно
+export async function giveUpAttempt(userId, attemptId) {
+  await findOwnAttempt(userId, attemptId);
+  return toResponse(await finishAttempt(attemptId, { giveUp: true }));
+}
+
+// История попыток, новые первыми
+export async function listMyAttempts(userId, { testId, page, limit }) {
+  // Сначала закрываем просроченные, чтобы статусы в списке были верными
+  const expired = await TestAttempt.find({
+    userId,
+    status: 'active',
+    expiresAt: mongoose.trusted({ $lte: new Date() }),
+  });
+  for (const attempt of expired) {
+    await settleAttempt(attempt);
+  }
+
+  const filter = testId ? { userId, testId } : { userId };
+  const [attempts, total] = await Promise.all([
+    TestAttempt.find(filter)
+      .select('-questions -answers')
+      .sort({ startedAt: -1, _id: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    TestAttempt.countDocuments(filter),
+  ]);
+
+  return {
+    attempts: attempts.map(toSummary),
+    meta: { page, limit, total, pages: Math.ceil(total / limit) },
+  };
 }
 
 export async function answerQuestion(userId, attemptId, { questionId, option }) {

@@ -159,6 +159,9 @@ Test qoidalari:
 - Bitta testga bir vaqtda bitta `active` urinish. Savollar urinishga aralashtirilib nusxalanadi.
 - Savolga bir marta javob beriladi. Javobdan keyin faqat to'g'ri yoki noto'g'riligi qaytadi.
 - Vaqtni server hisoblaydi. Vaqt tugagandan keyin kelgan javob hisobga olinmaydi.
+- Oxirgi javob yoki 3-xato urinishni o'zi tugatadi. `/finish` — muddatidan oldin taslim bo'lish, natija `failed`.
+- `failed` dan keyin qaysi savolda xato borligi ko'rinadi, to'g'ri javoblar yo'q. `passed` dan keyin to'liq tahlil.
+- Testi bor dars faqat test muvaffaqiyatli topshirilganda o'tilgan hisoblanadi.
 
 ## API (`/api/v1`)
 
@@ -186,7 +189,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /tests/:id/attempts | kursni boshlagan |
 | GET /attempts/:id | urinish egasi |
 | POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi |
-| GET /attempts/my | kirgan |
+| GET /attempts/my?testId=&page=&limit= | kirgan |
 | PUT /assignments/:id/submission | kursni boshlagan |
 | GET, POST /rewards/daily | kirgan |
 | GET /leaderboard?scope=world\|country\|region&page= | hamma |
@@ -253,7 +256,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 3. Ro'yxatdan o'tish, kirish, refresh, chiqish, rollar, superAdmin skripti
 - [x] 4. Bo'limlar, kurslar, darslar: CRUD, qidiruv, filtr, sahifalash
 - [x] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
-- [ ] 6. Testlar, jonlar, olmoslar, kunlik mukofot
+- [x] 6. Testlar, jonlar, olmoslar, kunlik mukofot
 - [ ] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
 - [ ] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
 - [ ] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
