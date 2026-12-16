@@ -163,6 +163,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, PATCH /users/me | kirgan |
 | GET /users/me/stats | kirgan |
 | GET /users/me/courses | kirgan |
+| GET /users/me/favorites | kirgan |
 | PUT /users/me/equipment | kirgan |
 | GET /categories | hamma |
 | GET /courses?search=&category=&track=&level=&page=&limit= | hamma |
@@ -242,7 +243,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 2. MongoDB ulanishi, xatolar middleware'i, `users` modeli
 - [x] 3. Ro'yxatdan o'tish, kirish, refresh, chiqish, rollar, superAdmin skripti
 - [x] 4. Bo'limlar, kurslar, darslar: CRUD, qidiruv, filtr, sahifalash
-- [ ] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
+- [x] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
 - [ ] 6. Testlar, jonlar, olmoslar, kunlik mukofot
 - [ ] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
 - [ ] 8. Sinov uchun deploy

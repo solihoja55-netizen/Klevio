@@ -3,6 +3,7 @@ import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { Progress } from '../models/Progress.js';
+import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { GENERAL_LEVELS, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
@@ -143,4 +144,5 @@ export async function deleteCourse(id) {
   }
 
   await course.deleteOne();
+  await User.updateMany({ favorites: id }, { $pull: { favorites: id } });
 }
