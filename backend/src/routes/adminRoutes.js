@@ -5,6 +5,7 @@ import * as categoryController from '../controllers/categoryController.js';
 import * as courseController from '../controllers/courseController.js';
 import * as lessonController from '../controllers/lessonController.js';
 import * as shopController from '../controllers/shopController.js';
+import * as statsController from '../controllers/statsController.js';
 import * as submissionController from '../controllers/submissionController.js';
 import * as testController from '../controllers/testController.js';
 import * as userController from '../controllers/userController.js';
@@ -43,6 +44,8 @@ const checkId = validateParams(idParamsSchema);
 
 // Действует на все маршруты ниже: пускаем только admin и superAdmin
 router.use(requireAuth, requireRole('admin'));
+
+router.get('/stats', statsController.getAdminStats);
 
 router.get('/categories', categoryController.list);
 router.post('/categories', validateBody(createCategorySchema), categoryController.create);

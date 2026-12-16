@@ -2,6 +2,7 @@ import { Router } from 'express';
 import * as favoriteController from '../controllers/favoriteController.js';
 import * as progressController from '../controllers/progressController.js';
 import * as shopController from '../controllers/shopController.js';
+import * as statsController from '../controllers/statsController.js';
 import * as userController from '../controllers/userController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody } from '../middleware/validate.js';
@@ -12,6 +13,7 @@ const router = Router();
 
 router.get('/me', requireAuth, userController.getMe);
 router.patch('/me', requireAuth, validateBody(updateProfileSchema), userController.updateMe);
+router.get('/me/stats', requireAuth, statsController.getMyStats);
 router.get('/me/courses', requireAuth, progressController.listMyCourses);
 router.get('/me/favorites', requireAuth, favoriteController.list);
 router.get('/me/purchases', requireAuth, shopController.listMyPurchases);
