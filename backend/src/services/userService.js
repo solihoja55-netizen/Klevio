@@ -3,6 +3,7 @@ import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { isRegionOf } from '../utils/locations.js';
+import { EQUIPPED_ITEMS } from './equipmentService.js';
 
 export async function updateProfile(user, data) {
   const changes = { ...data };
@@ -23,7 +24,7 @@ export async function updateProfile(user, data) {
   // область могла бы оказаться от чужой страны
   const updated = await User.findOneAndUpdate({ _id: user._id, country: user.country }, changes, {
     returnDocument: 'after',
-  });
+  }).populate(EQUIPPED_ITEMS);
   if (!updated) {
     throw new AppError(409, 'PROFILE_CHANGED', 'Профиль уже изменился, обновите страницу');
   }

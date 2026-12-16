@@ -1,9 +1,10 @@
 // Запуск: npm run seed
-// Создаёт разделы и курсы. Что уже есть в базе, не трогает, поэтому запускать можно много раз
+// Создаёт разделы, курсы и товары магазина. Что уже есть в базе, не трогает, поэтому запускать можно много раз
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
+import { ShopItem } from '../models/ShopItem.js';
 import { createCourse } from '../services/courseService.js';
 import { TRACK_CODES, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js';
 
@@ -18,6 +19,18 @@ const categories = [
   { slug: 'world', name: 'Знания о мире', icon: '🌍' },
   { slug: 'business', name: 'Бизнес и финансы', icon: '💼' },
   { slug: 'design', name: 'Дизайн и творчество', icon: '🎨' },
+];
+
+// image — код оформления, сам вид задаст CSS на фронтенде
+const shopItems = [
+  { type: 'frame', image: 'frame-bronze', name: 'Бронзовая рамка', price: 6 },
+  { type: 'frame', image: 'frame-silver', name: 'Серебряная рамка', price: 12 },
+  { type: 'frame', image: 'frame-gold', name: 'Золотая рамка', price: 20 },
+  { type: 'frame', image: 'frame-diamond', name: 'Алмазная рамка', price: 30 },
+  { type: 'background', image: 'background-sky', name: 'Фон «Небо»', price: 10 },
+  { type: 'background', image: 'background-space', name: 'Фон «Космос»', price: 25 },
+  { type: 'badge', image: 'badge-star', name: 'Значок «Звезда»', price: 8 },
+  { type: 'badge', image: 'badge-crown', name: 'Значок «Корона»', price: 15 },
 ];
 
 async function seedCategories() {
@@ -59,10 +72,24 @@ async function seedCourses() {
   console.log(`Курсы: создано ${created}, уже было ${total - created}`);
 }
 
+async function seedShopItems() {
+  let created = 0;
+
+  for (const item of shopItems) {
+    if (!(await ShopItem.exists({ image: item.image }))) {
+      await ShopItem.create(item);
+      created += 1;
+    }
+  }
+
+  console.log(`Товары: создано ${created}, уже было ${shopItems.length - created}`);
+}
+
 try {
   await connectDB();
   await seedCategories();
   await seedCourses();
+  await seedShopItems();
 } catch (error) {
   console.error('Ошибка:', error.message);
   process.exitCode = 1;

@@ -1,9 +1,11 @@
 import { Router } from 'express';
 import * as favoriteController from '../controllers/favoriteController.js';
 import * as progressController from '../controllers/progressController.js';
+import * as shopController from '../controllers/shopController.js';
 import * as userController from '../controllers/userController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody } from '../middleware/validate.js';
+import { equipmentSchema } from '../validators/shopValidator.js';
 import { updateProfileSchema } from '../validators/userValidator.js';
 
 const router = Router();
@@ -12,5 +14,7 @@ router.get('/me', requireAuth, userController.getMe);
 router.patch('/me', requireAuth, validateBody(updateProfileSchema), userController.updateMe);
 router.get('/me/courses', requireAuth, progressController.listMyCourses);
 router.get('/me/favorites', requireAuth, favoriteController.list);
+router.get('/me/purchases', requireAuth, shopController.listMyPurchases);
+router.put('/me/equipment', requireAuth, validateBody(equipmentSchema), userController.setEquipment);
 
 export default router;

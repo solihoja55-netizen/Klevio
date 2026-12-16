@@ -4,6 +4,7 @@ import * as auditController from '../controllers/auditController.js';
 import * as categoryController from '../controllers/categoryController.js';
 import * as courseController from '../controllers/courseController.js';
 import * as lessonController from '../controllers/lessonController.js';
+import * as shopController from '../controllers/shopController.js';
 import * as submissionController from '../controllers/submissionController.js';
 import * as testController from '../controllers/testController.js';
 import * as userController from '../controllers/userController.js';
@@ -29,6 +30,11 @@ import {
   lessonQuerySchema,
   updateLessonSchema,
 } from '../validators/lessonValidator.js';
+import {
+  createShopItemSchema,
+  shopQuerySchema,
+  updateShopItemSchema,
+} from '../validators/shopValidator.js';
 import { createTestSchema, testQuerySchema, updateTestSchema } from '../validators/testValidator.js';
 import { updateRoleSchema, userQuerySchema } from '../validators/userValidator.js';
 
@@ -70,6 +76,12 @@ router.delete('/assignments/:id', checkId, assignmentController.remove);
 
 router.get('/submissions', validateQuery(submissionQuerySchema), submissionController.list);
 router.patch('/submissions/:id', checkId, validateBody(reviewSchema), submissionController.review);
+
+router.get('/shop-items', validateQuery(shopQuerySchema), shopController.adminList);
+router.post('/shop-items', validateBody(createShopItemSchema), shopController.create);
+router.get('/shop-items/:id', checkId, shopController.adminGetOne);
+router.patch('/shop-items/:id', checkId, validateBody(updateShopItemSchema), shopController.update);
+router.delete('/shop-items/:id', checkId, shopController.remove);
 
 // Дальше только для superAdmin. Маршрутов для изменения журнала нет специально
 router.use(requireRole('superAdmin'));

@@ -2,6 +2,7 @@ import argon2 from 'argon2';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { EQUIPPED_ITEMS } from './equipmentService.js';
 import {
   createAccessToken,
   createRefreshToken,
@@ -16,7 +17,7 @@ const fakePasswordHash = await argon2.hash('fake-password');
 
 async function createSession(user) {
   return {
-    user,
+    user: await user.populate(EQUIPPED_ITEMS), // такой же ответ, как у GET /users/me
     accessToken: createAccessToken(user._id),
     refreshToken: await createRefreshToken(user._id),
   };

@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { hasRegions } from '../utils/locations.js';
+import { EQUIPPED_ITEMS } from './equipmentService.js';
 
 // Кого показывать в топе. Страну и область берём из профиля самого пользователя
 function buildFilter(scope, user) {
@@ -46,7 +47,8 @@ export async function getLeaderboard({ scope, page, limit }, user) {
   const [users, total] = await Promise.all([
     // Только то, что можно показывать всем: email здесь быть не должно
     User.find(filter)
-      .select('name avatar country region diamonds.earned')
+      .select('name avatar country region diamonds.earned equipped')
+      .populate(EQUIPPED_ITEMS)
       .sort({ 'diamonds.earned': -1, _id: 1 })
       .skip(skip)
       .limit(limit),
@@ -66,6 +68,7 @@ export async function getLeaderboard({ scope, page, limit }, user) {
       avatar: item.avatar,
       country: item.country,
       region: item.region,
+      equipped: item.equipped,
       earned: item.diamonds.earned,
     };
   });
