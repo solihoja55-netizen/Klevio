@@ -210,7 +210,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 ## Ish tartibi
 
 - [x] 1. Papkalar, Git, `.gitignore`, `.env.example`, Express va `GET /health`
-- [ ] 2. MongoDB ulanishi, xatolar middleware'i, `users` modeli
+- [x] 2. MongoDB ulanishi, xatolar middleware'i, `users` modeli
 - [ ] 3. Ro'yxatdan o'tish, kirish, refresh, chiqish, rollar, superAdmin skripti
 - [ ] 4. Bo'limlar, kurslar, darslar: CRUD, qidiruv, filtr, sahifalash
 - [ ] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
