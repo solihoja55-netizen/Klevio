@@ -22,6 +22,6 @@ cp .env.example .env
 npm run dev
 ```
 
-Перед запуском укажите в `backend/.env` свою строку `MONGODB_URI` из MongoDB Atlas и добавьте свой IP в **Network Access**. Без базы сервер не запустится.
+Перед запуском укажите в `backend/.env` свою строку `MONGODB_URI` из MongoDB Atlas и добавьте свой IP в **Network Access**. Без базы сервер не запустится. Туда же впишите `JWT_ACCESS_SECRET`, команда для его создания есть в `.env.example`.
 
 Проверка: откройте http://localhost:5000/health. Ответ должен быть таким: `{ "status": "ok", "uptime": 12 }`, где `uptime` — время работы сервера в секундах.

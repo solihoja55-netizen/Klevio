@@ -1,20 +1,60 @@
 import argon2 from 'argon2';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
+import { createAccessToken, createRefreshToken, verifyAccessToken } from './tokenService.js';
 
 // Код ошибки MongoDB: нарушен уникальный индекс
 const DUPLICATE_KEY = 11000;
 
+// Хеш для случая, когда email не найден. Пароль всё равно проверяем,
+// чтобы по времени ответа нельзя было узнать, есть ли такой email.
+const fakePasswordHash = await argon2.hash('fake-password');
+
+async function createSession(user) {
+  return {
+    user,
+    accessToken: createAccessToken(user._id),
+    refreshToken: await createRefreshToken(user._id),
+  };
+}
+
 export async function registerUser({ name, email, password }) {
   const passwordHash = await argon2.hash(password);
+  let user;
 
   try {
     // role не передаём: модель сама поставит 'user'
-    return await User.create({ name, email, passwordHash });
+    user = await User.create({ name, email, passwordHash });
   } catch (error) {
     if (error.code === DUPLICATE_KEY && error.keyPattern?.email) {
       throw new AppError(409, 'EMAIL_TAKEN', 'Этот email уже занят');
     }
     throw error;
   }
+
+  return createSession(user);
+}
+
+export async function loginUser({ email, password }) {
+  // passwordHash скрыт в модели, здесь просим его явно
+  const user = await User.findOne({ email }).select('+passwordHash');
+  const isPasswordCorrect = await argon2.verify(user?.passwordHash ?? fakePasswordHash, password);
+
+  // Ошибка одна и та же, чтобы не подсказать, что именно неверно
+  if (!user || !isPasswordCorrect) {
+    throw new AppError(401, 'INVALID_CREDENTIALS', 'Неверный email или пароль');
+  }
+
+  return createSession(user);
+}
+
+export async function getUserByAccessToken(token) {
+  const user = await User.findById(verifyAccessToken(token));
+
+  // Токен ещё действует, но пользователя уже удалили
+  if (!user) {
+    throw new AppError(401, 'INVALID_TOKEN', 'Токен недействителен или истёк');
+  }
+
+  return user;
 }

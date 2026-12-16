@@ -7,6 +7,7 @@ const envSchema = z.object({
   MONGODB_URI: z
     .string('не задана')
     .regex(/^mongodb(\+srv)?:\/\//, 'должна начинаться с mongodb:// или mongodb+srv://'),
+  JWT_ACCESS_SECRET: z.string('не задана').min(32, 'должна быть не короче 32 символов'),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -23,4 +24,5 @@ if (!result.success) {
 export const env = {
   port: result.data.PORT,
   mongodbUri: result.data.MONGODB_URI,
+  jwtAccessSecret: result.data.JWT_ACCESS_SECRET,
 };
