@@ -1,14 +1,27 @@
 import { z } from 'zod';
 
+// Пустая строка в .env означает то же, что и отсутствие переменной
+function optional(schema) {
+  return z.preprocess((value) => (value === '' ? undefined : value), schema);
+}
+
 // Какими должны быть переменные окружения
 const envSchema = z.object({
   // В process.env всё хранится строками, coerce превращает "5000" в число
-  PORT: z.coerce.number().int().min(1).max(65535).default(5000),
+  PORT: optional(z.coerce.number().int().min(1).max(65535).default(5000)),
   MONGODB_URI: z
     .string('не задана')
     .regex(/^mongodb(\+srv)?:\/\//, 'должна начинаться с mongodb:// или mongodb+srv://'),
   JWT_ACCESS_SECRET: z.string('не задана').min(32, 'должна быть не короче 32 символов'),
   CLIENT_URL: z.url({ protocol: /^https?$/, error: 'должна быть адресом сайта, например http://localhost:3000' }),
+  // Сколько прокси стоит перед сервером. Только число: с true можно подделать IP
+  TRUST_PROXY_HOPS: optional(
+    z.string().regex(/^\d$/, 'должна быть целым числом от 0 до 9').default('0').transform(Number),
+  ),
+  // Секрет, по которому узнаём запросы от нашего Next.js. Не задан — заголовку с IP не верим
+  PROXY_SECRET: optional(z.string().min(32, 'должна быть не короче 32 символов').optional()),
+  // ВРЕМЕННО, удалить после измерения числа прокси
+  LOG_PROXY_CHAIN: optional(z.enum(['true', 'false'], 'должна быть true или false').default('false')),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -28,4 +41,7 @@ export const env = {
   jwtAccessSecret: result.data.JWT_ACCESS_SECRET,
   // origin убирает лишний слеш в конце: браузер присылает адрес без него
   clientUrl: new URL(result.data.CLIENT_URL).origin,
+  trustProxyHops: result.data.TRUST_PROXY_HOPS,
+  proxySecret: result.data.PROXY_SECRET,
+  logProxyChain: result.data.LOG_PROXY_CHAIN === 'true',
 };

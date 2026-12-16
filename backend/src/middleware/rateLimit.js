@@ -1,13 +1,20 @@
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { AppError } from '../utils/AppError.js';
 
 const MINUTE = 60 * 1000;
 
-// Счётчик свой для каждого IP. Хранится в памяти и сбрасывается при перезапуске.
+// ipKeyGenerator объединяет адреса IPv6 одной сети: иначе лимит обходят, меняя адрес
+function ipKey(req) {
+  return `ip:${ipKeyGenerator(req.clientIp)}`;
+}
+
+// Счётчики хранятся в памяти и сбрасываются при перезапуске.
+// req.clientIp и req.limiterUserId заранее ставит identifyClient
 function createLimiter(options) {
   return rateLimit({
     standardHeaders: 'draft-8', // сообщаем клиенту, сколько попыток осталось
     legacyHeaders: false,
+    keyGenerator: ipKey,
     handler: (req, res, next) => {
       next(new AppError(429, 'TOO_MANY_REQUESTS', 'Слишком много попыток, попробуйте позже'));
     },
@@ -15,14 +22,32 @@ function createLimiter(options) {
   });
 }
 
-// 5 неудачных попыток за 15 минут, успешный вход не считается
-export const loginLimiter = createLimiter({
+// В лимитах входа остаются только ответы 401, то есть неверный email или пароль
+const onlyFailedLogins = {
   windowMs: 15 * MINUTE,
-  limit: 5,
   skipSuccessfulRequests: true,
+  requestWasSuccessful: (req, res) => res.statusCode !== 401,
+};
+
+// 5 неудач на пару IP + email: ошибки одного ученика не закрывают вход всему классу.
+// 50 неудач на один IP: нельзя перебирать пароли, меняя email.
+// Пара идёт первой, чтобы уже закрытый email не тратил общие 50 попыток
+export const loginLimiters = [
+  createLimiter({
+    ...onlyFailedLogins,
+    limit: 5,
+    keyGenerator: (req) => `${ipKey(req)}|${req.body.email.toLowerCase()}`,
+  }),
+  createLimiter({ ...onlyFailedLogins, limit: 50 }),
+];
+
+// 40, а не меньше: класс может регистрироваться из одной школьной сети
+export const registerLimiter = createLimiter({ windowMs: 60 * MINUTE, limit: 40 });
+
+// Общий лимит на весь API. Вошедших считаем по id, гостей по IP.
+// У гостей лимит выше, потому что за одним IP может быть целый класс
+export const apiLimiter = createLimiter({
+  windowMs: 15 * MINUTE,
+  limit: (req) => (req.limiterUserId ? 300 : 1000),
+  keyGenerator: (req) => (req.limiterUserId ? `user:${req.limiterUserId}` : ipKey(req)),
 });
-
-export const registerLimiter = createLimiter({ windowMs: 60 * MINUTE, limit: 5 });
-
-// Общий лимит на весь API. У входа и регистрации есть ещё и свои, строже
-export const apiLimiter = createLimiter({ windowMs: 15 * MINUTE, limit: 300 });

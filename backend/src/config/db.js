@@ -11,3 +11,13 @@ export async function connectDB() {
   // Если база недоступна, ждём 10 секунд, а не 30 по умолчанию
   await mongoose.connect(env.mongodbUri, { serverSelectionTimeoutMS: 10000 });
 }
+
+// Ошибки, которые не пройдут сами: неверный логин, пароль или формат строки подключения.
+// 18 — ответ обычной MongoDB, 8000 — ответ Atlas
+export function isPermanentDbError(error) {
+  return (
+    error.code === 18 ||
+    (error.code === 8000 && /auth/i.test(error.message)) ||
+    error.name === 'MongoParseError'
+  );
+}

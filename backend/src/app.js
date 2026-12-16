@@ -4,8 +4,11 @@ import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { identifyClient } from './middleware/identifyClient.js';
+import { logProxyChain } from './middleware/logProxyChain.js';
 import { notFound } from './middleware/notFound.js';
 import { apiLimiter } from './middleware/rateLimit.js';
+import { requireDatabase } from './middleware/requireDatabase.js';
 import adminRoutes from './routes/adminRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
 import attemptRoutes from './routes/attemptRoutes.js';
@@ -22,6 +25,9 @@ import userRoutes from './routes/userRoutes.js';
 
 const app = express();
 
+// Сколько прокси стоит перед сервером: от этого зависит, какой адрес попадёт в req.ip
+app.set('trust proxy', env.trustProxyHops);
+
 // Защитные заголовки. Заодно убирает X-Powered-By, который выдаёт Express
 app.use(helmet());
 
@@ -29,19 +35,19 @@ app.use(helmet());
 // credentials: разрешаем отправлять cookie
 app.use(cors({ origin: env.clientUrl, credentials: true }));
 
+// Проверка, что сервер работает. Базу не проверяет: если она недоступна, перезапуск сервера не поможет
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', uptime: Math.floor(process.uptime()) });
+});
+
 // Общий лимит. Стоит до разбора тела, чтобы лишний запрос не тратил ресурсы
-app.use('/api', apiLimiter);
+app.use('/api', logProxyChain, identifyClient, apiLimiter, requireDatabase);
 
 // Разбираем JSON из тела запроса в req.body
 app.use(express.json());
 
 // Разбираем cookie в req.cookies
 app.use(cookieParser());
-
-// Проверка, что сервер работает
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok', uptime: Math.floor(process.uptime()) });
-});
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
