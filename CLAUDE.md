@@ -129,6 +129,7 @@ Kurs qoidalari:
 - `track` — kurs yo'nalishi: `en | es | fr | de | ru | chess`. Oddiy kurslarda `null`.
 - `track + level` juftligi takrorlanmaydi. `track` yo'q kurslarga bu qoida tegishli emas.
 - `country` va `flag` faqat tillarda bor, `chess` da `null`. Ularni `track` bo'yicha backend qo'yadi.
+- Darssiz kursni `published` qilib bo'lmaydi. `published` kursning oxirgi darsi o'chirilmaydi.
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - `soon` kurs katalogda «Скоро» belgisi bilan ko'rinadi, lekin uni boshlab bo'lmaydi.
 

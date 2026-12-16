@@ -95,6 +95,14 @@ async function saveCourse(course) {
     throw invalidField('categoryId', 'Такого раздела нет');
   }
 
+  // Проверяем только в момент публикации. У нового курса уроков ещё нет,
+  // поэтому сразу создать его опубликованным нельзя
+  if (course.status === 'published' && course.isModified('status')) {
+    if (!(await Lesson.exists({ courseId: course._id }))) {
+      throw new AppError(409, 'COURSE_HAS_NO_LESSONS', 'Нельзя опубликовать курс без уроков');
+    }
+  }
+
   course.set({ country: track?.country ?? null, flag: track?.flag ?? null });
 
   try {

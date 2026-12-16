@@ -48,5 +48,12 @@ export async function updateLesson(id, data) {
 
 export async function deleteLesson(id) {
   const lesson = await getLesson(id);
+
+  // Опубликованный курс не должен остаться без уроков
+  const isPublished = await Course.exists({ _id: lesson.courseId, status: 'published' });
+  if (isPublished && (await Lesson.countDocuments({ courseId: lesson.courseId })) === 1) {
+    throw new AppError(409, 'LAST_LESSON', 'Это последний урок опубликованного курса, удалить его нельзя');
+  }
+
   await lesson.deleteOne();
 }
