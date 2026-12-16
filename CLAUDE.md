@@ -108,8 +108,8 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, track, level, status, country, flag |
 | lessons | courseId, title, content (Markdown), images, words, chessPosition, order |
-| tests | lessonId, timeLimit, questions [{ text, options, correct, explanation }] |
-| testAttempts | userId, testId, answers, mistakes, lives, diamonds, status, startedAt, finishedAt |
+| tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
+| testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
 | submissions | assignmentId + userId (unique), text, url, status, score, feedback |
 | progress | userId + courseId (unique), completedLessons, startedAt |
@@ -153,6 +153,13 @@ Kurs qoidalari:
 - Olmos, vaqt va to'g'ri javoblarni faqat backend hisoblaydi. Test boshida to'g'ri javoblar frontendga yuborilmaydi.
 - Balans va `diamondTransactions` bitta MongoDB tranzaksiyasida o'zgaradi. `key` bir mukofotni ikki marta berishdan saqlaydi.
 
+Test qoidalari:
+
+- Darsda bitta test, 5–50 savol. Urinishi bor test o'chirilmaydi, faqat o'zgartiriladi.
+- Bitta testga bir vaqtda bitta `active` urinish. Savollar urinishga aralashtirilib nusxalanadi.
+- Savolga bir marta javob beriladi. Javobdan keyin faqat to'g'ri yoki noto'g'riligi qaytadi.
+- Vaqtni server hisoblaydi. Vaqt tugagandan keyin kelgan javob hisobga olinmaydi.
+
 ## API (`/api/v1`)
 
 Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ error: { code, message, details } }`.
@@ -177,6 +184,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, PUT /lessons/:id/note | kursni boshlagan |
 | GET, POST /lessons/:id/ai | kursni boshlagan |
 | POST /tests/:id/attempts | kursni boshlagan |
+| GET /attempts/:id | urinish egasi |
 | POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi |
 | GET /attempts/my | kirgan |
 | PUT /assignments/:id/submission | kursni boshlagan |

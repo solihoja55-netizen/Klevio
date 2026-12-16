@@ -1,5 +1,6 @@
 import { Lesson } from '../models/Lesson.js';
 import { Test } from '../models/Test.js';
+import { TestAttempt } from '../models/TestAttempt.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 
@@ -56,5 +57,11 @@ export async function updateTest(id, data) {
 
 export async function deleteTest(id) {
   const test = await getTest(id);
+
+  // Иначе за копию теста можно было бы получить алмазы ещё раз
+  if (await TestAttempt.exists({ testId: id })) {
+    throw new AppError(409, 'TEST_STARTED', 'Тест уже проходили, удалить его нельзя. Его можно изменить');
+  }
+
   await test.deleteOne();
 }
