@@ -7,7 +7,7 @@ Bu Full Stack diplom ishi. Muddat: 7 hafta. Hozir faqat **1-bosqich** qilinadi.
 
 - Foydalanuvchi bilan ruscha, oddiy tilda gaplash. U Junior dasturchi va kodni himoyada o'zi tushuntiradi.
 - Bir vaqtda bitta kichik qism qil. Avval qisqa reja ko'rsat, keyin kod yoz.
-- Har bir qismdan keyin: ishga tushirib tekshir, kodni tushuntir, 3 ta savol ber va foydalanuvchi o'zi qiladigan bitta kichik topshiriq ber.
+- Har bir qismdan keyin: ishga tushirib tekshir va nima qilganingni hamda nima uchunligini oddiy so'zlar bilan qisqa tushuntir (ko'pi bilan 5 band). O'quv savollari va topshiriq berma.
 - 2–6-bosqich funksiyalarini foydalanuvchi so'ramaguncha qo'shma.
 - Yangi kutubxona qo'shishdan oldin sababini ayt va rozilik so'ra.
 - Commit va push'ni faqat foydalanuvchi so'raganda qil. Har bir funksiya alohida branch'da: `feature/auth`. Commit namunasi: `feat: add user login`.

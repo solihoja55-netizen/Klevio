@@ -38,6 +38,7 @@ const userSchema = new Schema(
   {
     timestamps: true, // createdAt и updatedAt
     toJSON: {
+      versionKey: false, // служебное поле __v клиенту не нужно
       // select: false не действует на только что созданный документ,
       // поэтому убираем хеш ещё и при превращении в JSON
       transform(doc, json) {

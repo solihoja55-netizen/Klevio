@@ -1,6 +1,7 @@
 import express from 'express';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 
@@ -14,6 +15,8 @@ app.use(express.json());
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', uptime: Math.floor(process.uptime()) });
 });
+
+app.use('/api/v1/auth', authRoutes);
 
 // Порядок важен: эти middleware идут после всех маршрутов
 app.use(notFound);
