@@ -1,4 +1,5 @@
 import { Category } from '../models/Category.js';
+import { Course } from '../models/Course.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 
@@ -41,5 +42,11 @@ export async function updateCategory(id, data) {
 
 export async function deleteCategory(id) {
   const category = await getCategory(id);
+
+  // Иначе курсы остались бы без раздела
+  if (await Course.exists({ categoryId: id })) {
+    throw new AppError(409, 'CATEGORY_NOT_EMPTY', 'В разделе есть курсы, удалить его нельзя');
+  }
+
   await category.deleteOne();
 }

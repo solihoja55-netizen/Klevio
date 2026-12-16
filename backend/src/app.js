@@ -9,6 +9,7 @@ import { apiLimiter } from './middleware/rateLimit.js';
 import adminRoutes from './routes/adminRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
+import courseRoutes from './routes/courseRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 
 const app = express();
@@ -37,6 +38,7 @@ app.get('/health', (req, res) => {
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/courses', courseRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
 // Порядок важен: эти middleware идут после всех маршрутов
