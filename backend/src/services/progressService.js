@@ -1,8 +1,10 @@
+import mongoose from 'mongoose';
+import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { Progress } from '../models/Progress.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
-import { findVisibleCourse } from './courseService.js';
+import { findVisibleCourse, notHidden } from './courseService.js';
 
 // Считаем только по урокам, которые сейчас есть в курсе
 function buildProgress(progress, lessonIds) {
@@ -46,4 +48,72 @@ export async function enroll(userId, courseId) {
     }
     throw error;
   }
+}
+
+function courseNotStarted() {
+  return new AppError(403, 'COURSE_NOT_STARTED', 'Сначала начните курс');
+}
+
+// Урок открыт, если курс сейчас опубликован и пользователь его начал
+export async function getLessonForStudent(userId, lessonId) {
+  const lesson = await Lesson.findById(lessonId);
+  const isOpen = lesson && (await Course.exists({ _id: lesson.courseId, status: 'published' }));
+
+  // Закрытый урок не отличить от несуществующего
+  if (!isOpen) {
+    throw new AppError(404, 'LESSON_NOT_FOUND', 'Урок не найден');
+  }
+
+  const progress = await Progress.findOne({ userId, courseId: lesson.courseId });
+  if (!progress) {
+    throw courseNotStarted();
+  }
+
+  return { lesson, progress };
+}
+
+export async function completeLesson(progressId, lessonId) {
+  // $addToSet добавляет id, только если его ещё нет. Это одна операция в базе,
+  // поэтому два одновременных нажатия не создадут копию
+  const progress = await Progress.findByIdAndUpdate(
+    progressId,
+    { $addToSet: { completedLessons: lessonId } },
+    { returnDocument: 'after' },
+  );
+  return withPercent(progress);
+}
+
+export async function getCourseProgress(userId, courseId) {
+  await findVisibleCourse(courseId);
+
+  const progress = await Progress.findOne({ userId, courseId });
+  if (!progress) {
+    throw courseNotStarted();
+  }
+  return withPercent(progress);
+}
+
+// Начатые курсы с процентами, новые первыми. Скрытых нет, но их прогресс остаётся в базе
+export async function listMyCourses(userId) {
+  const progresses = await Progress.find({ userId }).sort({ startedAt: -1 });
+  const courseIds = progresses.map((progress) => progress.courseId);
+
+  // Два запроса на все курсы сразу, а не по запросу на каждый курс
+  const [courses, lessons] = await Promise.all([
+    Course.find({ _id: mongoose.trusted({ $in: courseIds }), status: notHidden() }),
+    Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
+      .select('courseId')
+      .sort({ order: 1, _id: 1 }),
+  ]);
+
+  return progresses.flatMap((progress) => {
+    const course = courses.find((item) => item._id.equals(progress.courseId));
+    if (!course) {
+      return [];
+    }
+    const lessonIds = lessons
+      .filter((lesson) => lesson.courseId.equals(progress.courseId))
+      .map((lesson) => lesson._id);
+    return [{ course, progress: buildProgress(progress, lessonIds) }];
+  });
 }

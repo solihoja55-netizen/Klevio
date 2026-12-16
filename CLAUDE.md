@@ -131,6 +131,8 @@ Kurs qoidalari:
 - `country` va `flag` faqat tillarda bor, `chess` da `null`. Ularni `track` bo'yicha backend qo'yadi.
 - Darssiz kursni `published` qilib bo'lmaydi. `published` kursning oxirgi darsi o'chirilmaydi.
 - `hidden` kursni faqat admin va superAdmin ko'radi.
+- Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
+- Progress foizini backend kursda hozir bor darslar bo'yicha hisoblaydi (0–100), bazada saqlanmaydi.
 - `soon` kurs katalogda «Скоро» belgisi bilan ko'rinadi, lekin uni boshlab bo'lmaydi. Faqat `published` kurs boshlanadi.
 
 ## Olmos va jonlar
@@ -159,11 +161,13 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /auth/refresh, /auth/logout | refresh-cookie |
 | GET, PATCH /users/me | kirgan |
 | GET /users/me/stats | kirgan |
+| GET /users/me/courses | kirgan |
 | PUT /users/me/equipment | kirgan |
 | GET /categories | hamma |
 | GET /courses?search=&category=&track=&level=&page=&limit= | hamma |
 | GET /courses/:id | hamma |
 | POST /courses/:id/enroll | kirgan |
+| GET /courses/:id/progress | kursni boshlagan |
 | PUT, DELETE /courses/:id/favorite | kirgan |
 | GET /lessons/:id | kursni boshlagan |
 | PUT /lessons/:id/complete | kursni boshlagan |

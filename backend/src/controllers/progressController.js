@@ -4,3 +4,22 @@ export async function enroll(req, res) {
   const { progress, created } = await progressService.enroll(req.user._id, req.params.id);
   res.status(created ? 201 : 200).json({ data: progress });
 }
+
+// req.lesson и req.progress уже загрузил middleware requireLessonAccess
+export function getLesson(req, res) {
+  const isCompleted = req.progress.completedLessons.some((id) => id.equals(req.lesson._id));
+  res.json({ data: { ...req.lesson.toJSON(), isCompleted } });
+}
+
+export async function completeLesson(req, res) {
+  res.json({ data: await progressService.completeLesson(req.progress._id, req.lesson._id) });
+}
+
+export async function getCourseProgress(req, res) {
+  res.json({ data: await progressService.getCourseProgress(req.user._id, req.params.id) });
+}
+
+export async function listMyCourses(req, res) {
+  const courses = await progressService.listMyCourses(req.user._id);
+  res.json({ data: courses, meta: { total: courses.length } });
+}

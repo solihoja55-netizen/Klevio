@@ -12,5 +12,6 @@ const checkId = validateParams(idParamsSchema);
 router.get('/', validateQuery(courseQuerySchema), courseController.list);
 router.get('/:id', checkId, courseController.getOne);
 router.post('/:id/enroll', requireAuth, checkId, progressController.enroll);
+router.get('/:id/progress', requireAuth, checkId, progressController.getCourseProgress);
 
 export default router;

@@ -17,7 +17,7 @@ function invalidField(field, message) {
 }
 
 // trusted: оператор $ne написали мы сами, sanitizeFilter его пропустит
-function notHidden() {
+export function notHidden() {
   return mongoose.trusted({ $ne: 'hidden' });
 }
 
