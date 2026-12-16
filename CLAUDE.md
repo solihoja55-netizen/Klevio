@@ -147,6 +147,7 @@ Kurs qoidalari:
 
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
+- `earned` hech qachon kamaymaydi, `balance` 0 dan kichik bo'lmaydi.
 - Reyting `diamonds.earned` bo'yicha: dunyo, davlat, viloyat. Xarid reytingni pasaytirmaydi.
 - Do'kon faqat olmosga ishlaydi, haqiqiy pul yo'q.
 - Olmos, vaqt va to'g'ri javoblarni faqat backend hisoblaydi. Test boshida to'g'ri javoblar frontendga yuborilmaydi.
@@ -179,7 +180,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi |
 | GET /attempts/my | kirgan |
 | PUT /assignments/:id/submission | kursni boshlagan |
-| POST /rewards/daily | kirgan |
+| GET, POST /rewards/daily | kirgan |
 | GET /leaderboard?scope=world\|country\|region&page= | hamma |
 | GET /shop/items | hamma |
 | POST /shop/items/:id/buy | kirgan |
@@ -246,7 +247,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
 - [ ] 6. Testlar, jonlar, olmoslar, kunlik mukofot
 - [ ] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
-- [ ] 8. Sinov uchun deploy
+- [ ] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
 - [ ] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
 - [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, shaxmat masalalari (kuniga 1 ta, 2 olmos), so'z talaffuzi
 - [ ] 11. Admin paneli, mobil ko'rinish
