@@ -111,14 +111,14 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
-| submissions | assignmentId + userId (unique), text, url, status, score, feedback |
+| submissions | assignmentId + userId (unique), text, url, status, score, feedback, version |
 | progress | userId + courseId (unique), completedLessons, startedAt |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
 | diamondTransactions | userId, amount, reason, sourceId, key (unique) |
-| shopItems | type (frame, background, badge), name, image, price, isActive |
+| shopItems | type (frame, background, badge), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
 | purchases | userId + itemId (unique), price, createdAt |
-| auditLogs | adminId, action, target, createdAt |
+| auditLogs | adminId, action, target { type, id, name }, fields, details, createdAt |
 
 Qiymatlar: kurs `soon | published | hidden`; daraja — `track` bor kurslarda `A0 | A1 | A2 | B1 | B2 | C1`, qolganlarida `beginner | intermediate | advanced`; vazifa `submitted | returned | graded`; urinish `active | passed | failed`.
 
@@ -135,6 +135,15 @@ Kurs qoidalari:
 - Progress foizini backend kursda hozir bor darslar bo'yicha hisoblaydi (0–100), bazada saqlanmaydi.
 - Eslatmani faqat muallifi ko'radi. Bo'sh matn eslatmani o'chiradi.
 - `soon` kurs katalogda «Скоро» belgisi bilan ko'rinadi, lekin uni boshlab bo'lmaydi. Faqat `published` kurs boshlanadi.
+
+Vazifa, do'kon va boshqaruv qoidalari:
+
+- Davlat va viloyat kod bilan saqlanadi (`UZ`, `samarkand`), ro'yxat `utils/locations.js` da. Viloyatlar hozircha faqat O'zbekistonda.
+- `submissions.version` har o'zgarishda oshadi. Admin bahoni shu `version` bilan yuboradi; ish o'zgargan bo'lsa, 409.
+- `graded` ishni o'quvchi o'zgartira olmaydi. Topshirilgan ishi bor vazifa va uning darsi o'chirilmaydi.
+- Sotib olingan mahsulot o'chirilmaydi va turi o'zgarmaydi, faqat `isActive: false` qilinadi.
+- Reytingga faqat `user` roli va 0 dan ko'p olmosi borlar kiradi. Olmos teng bo'lsa, o'rin ham teng.
+- Admin o'zgartiradigan har bir amal `audited(...)` orqali bajariladi: amal va jurnal bitta tranzaksiyada. Jurnalga maydon nomlari yoziladi, qiymatlari emas.
 
 ## Olmos va jonlar
 
@@ -175,7 +184,9 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /users/me/stats | kirgan |
 | GET /users/me/courses | kirgan |
 | GET /users/me/favorites | kirgan |
+| GET /users/me/purchases | kirgan |
 | PUT /users/me/equipment | kirgan |
+| GET /locations | hamma |
 | GET /categories | hamma |
 | GET /courses?search=&category=&track=&level=&page=&limit= | hamma |
 | GET /courses/:id | hamma |
@@ -192,7 +203,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /attempts/my?testId=&page=&limit= | kirgan |
 | PUT /assignments/:id/submission | kursni boshlagan |
 | GET, POST /rewards/daily | kirgan |
-| GET /leaderboard?scope=world\|country\|region&page= | hamma |
+| GET /leaderboard?scope=world\|country\|region&page=&limit= | world: hamma, country va region: kirgan |
 | GET /shop/items | hamma |
 | POST /shop/items/:id/buy | kirgan |
 | POST /telegram/link-code | kirgan |
@@ -257,7 +268,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 4. Bo'limlar, kurslar, darslar: CRUD, qidiruv, filtr, sahifalash
 - [x] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
 - [x] 6. Testlar, jonlar, olmoslar, kunlik mukofot
-- [ ] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
+- [x] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
 - [ ] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
 - [ ] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
 - [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, shaxmat masalalari (kuniga 1 ta, 2 olmos), so'z talaffuzi
