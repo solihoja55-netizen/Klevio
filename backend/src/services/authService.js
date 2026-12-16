@@ -1,7 +1,13 @@
 import argon2 from 'argon2';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
-import { createAccessToken, createRefreshToken, verifyAccessToken } from './tokenService.js';
+import {
+  createAccessToken,
+  createRefreshToken,
+  revokeRefreshToken,
+  useRefreshToken,
+  verifyAccessToken,
+} from './tokenService.js';
 
 // Код ошибки MongoDB: нарушен уникальный индекс
 const DUPLICATE_KEY = 11000;
@@ -46,6 +52,22 @@ export async function loginUser({ email, password }) {
   }
 
   return createSession(user);
+}
+
+// Меняем старый Refresh Token на новую пару токенов
+export async function refreshSession(refreshToken) {
+  const userId = await useRefreshToken(refreshToken);
+  const user = await User.findById(userId);
+
+  if (!user) {
+    throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Сессия истекла, войдите снова');
+  }
+
+  return createSession(user);
+}
+
+export async function logoutUser(refreshToken) {
+  await revokeRefreshToken(refreshToken);
 }
 
 export async function getUserByAccessToken(token) {

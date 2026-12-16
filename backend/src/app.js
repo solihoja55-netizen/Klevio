@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser';
 import express from 'express';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
@@ -11,6 +12,9 @@ app.disable('x-powered-by');
 
 // Разбираем JSON из тела запроса в req.body
 app.use(express.json());
+
+// Разбираем cookie в req.cookies
+app.use(cookieParser());
 
 // Проверка, что сервер работает
 app.get('/health', (req, res) => {

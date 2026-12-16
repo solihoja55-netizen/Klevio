@@ -27,3 +27,13 @@ export async function register(req, res) {
 export async function login(req, res) {
   sendSession(res, 200, await authService.loginUser(req.body));
 }
+
+// При ошибке cookie не удаляем: другая вкладка могла уже получить новую
+export async function refresh(req, res) {
+  sendSession(res, 200, await authService.refreshSession(req.cookies.refreshToken));
+}
+
+export async function logout(req, res) {
+  await authService.logoutUser(req.cookies.refreshToken);
+  res.clearCookie('refreshToken', refreshCookieOptions).status(204).end();
+}

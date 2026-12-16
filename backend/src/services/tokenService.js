@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import { env } from '../config/env.js';
 import { RefreshToken } from '../models/RefreshToken.js';
 import { AppError } from '../utils/AppError.js';
@@ -7,6 +8,10 @@ import { AppError } from '../utils/AppError.js';
 export const REFRESH_TOKEN_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000; // 7 дней
 
 const JWT_ALGORITHM = 'HS256';
+
+// Две вкладки могут отправить один и тот же токен почти одновременно.
+// Повтор в течение этого времени не считаем кражей.
+const REUSE_GRACE_MS = 10 * 1000;
 
 // Токен случайный и длинный, подобрать его нельзя.
 // Поэтому хватает быстрого SHA-256, медленный argon2 нужен только для паролей.
@@ -43,4 +48,55 @@ export async function createRefreshToken(userId) {
   });
 
   return token;
+}
+
+function invalidRefreshToken() {
+  return new AppError(401, 'INVALID_REFRESH_TOKEN', 'Сессия истекла, войдите снова');
+}
+
+// Отзывает токен и возвращает id его владельца. Каждый токен срабатывает один раз.
+export async function useRefreshToken(token) {
+  // Подделанная cookie может превратиться в объект, нам нужна только строка
+  if (typeof token !== 'string' || !token) {
+    throw invalidRefreshToken();
+  }
+
+  const tokenHash = hashToken(token);
+  const now = new Date();
+
+  // Поиск и отзыв — одна операция в базе. Если придут два запроса сразу,
+  // сработает только один: второй уже не найдёт revokedAt: null.
+  // trusted: этот оператор написали мы сами, sanitizeFilter его пропустит
+  const active = await RefreshToken.findOneAndUpdate(
+    { tokenHash, revokedAt: null, expiresAt: mongoose.trusted({ $gt: now }) },
+    { revokedAt: now },
+  );
+
+  if (active) {
+    return active.userId;
+  }
+
+  // Не сработало. Выясняем, был ли этот токен уже использован
+  const used = await RefreshToken.findOne({ tokenHash });
+
+  if (used?.revokedAt && now - used.revokedAt > REUSE_GRACE_MS) {
+    // Старый токен пришёл снова: похоже на кражу. Удаляем все сессии.
+    // Именно удаляем: иначе другое устройство со своим отозванным токеном
+    // снова вызвало бы тревогу и закрыло новую сессию.
+    await RefreshToken.deleteMany({ userId: used.userId });
+  }
+
+  throw invalidRefreshToken();
+}
+
+// Для выхода. Если токена нет или он уже отозван, ничего не делаем
+export async function revokeRefreshToken(token) {
+  if (typeof token !== 'string' || !token) {
+    return;
+  }
+
+  await RefreshToken.updateOne(
+    { tokenHash: hashToken(token), revokedAt: null },
+    { revokedAt: new Date() },
+  );
 }
