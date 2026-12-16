@@ -49,4 +49,8 @@ const userSchema = new Schema(
   },
 );
 
+// Для топа: весь мир, страна, область
+userSchema.index({ role: 1, 'diamonds.earned': -1, _id: 1 });
+userSchema.index({ country: 1, region: 1, 'diamonds.earned': -1 });
+
 export const User = mongoose.model('User', userSchema);

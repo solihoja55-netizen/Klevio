@@ -12,6 +12,7 @@ import attemptRoutes from './routes/attemptRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
 import courseRoutes from './routes/courseRoutes.js';
+import leaderboardRoutes from './routes/leaderboardRoutes.js';
 import lessonRoutes from './routes/lessonRoutes.js';
 import locationRoutes from './routes/locationRoutes.js';
 import rewardRoutes from './routes/rewardRoutes.js';
@@ -50,6 +51,7 @@ app.use('/api/v1/tests', testRoutes);
 app.use('/api/v1/attempts', attemptRoutes);
 app.use('/api/v1/assignments', assignmentRoutes);
 app.use('/api/v1/rewards', rewardRoutes);
+app.use('/api/v1/leaderboard', leaderboardRoutes);
 app.use('/api/v1/locations', locationRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
