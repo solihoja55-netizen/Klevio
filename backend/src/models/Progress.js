@@ -1,0 +1,20 @@
+import mongoose from 'mongoose';
+
+const { Schema } = mongoose;
+
+// Запись появляется, когда пользователь начинает курс
+const progressSchema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    courseId: { type: Schema.Types.ObjectId, ref: 'Course', required: true, index: true },
+    // Только отметки. Процент не храним, его считает progressService
+    completedLessons: [{ type: Schema.Types.ObjectId, ref: 'Lesson' }],
+    startedAt: { type: Date, default: Date.now },
+  },
+  { collection: 'progress' }, // иначе Mongoose назовёт коллекцию progresses
+);
+
+// Один пользователь начинает курс один раз
+progressSchema.index({ userId: 1, courseId: 1 }, { unique: true });
+
+export const Progress = mongoose.model('Progress', progressSchema);

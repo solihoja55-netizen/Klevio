@@ -1,12 +1,16 @@
 import { Router } from 'express';
 import * as courseController from '../controllers/courseController.js';
+import * as progressController from '../controllers/progressController.js';
+import { requireAuth } from '../middleware/requireAuth.js';
 import { validateParams, validateQuery } from '../middleware/validate.js';
 import { idParamsSchema } from '../validators/commonValidator.js';
 import { courseQuerySchema } from '../validators/courseValidator.js';
 
 const router = Router();
+const checkId = validateParams(idParamsSchema);
 
 router.get('/', validateQuery(courseQuerySchema), courseController.list);
-router.get('/:id', validateParams(idParamsSchema), courseController.getOne);
+router.get('/:id', checkId, courseController.getOne);
+router.post('/:id/enroll', requireAuth, checkId, progressController.enroll);
 
 export default router;

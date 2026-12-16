@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
+import { Progress } from '../models/Progress.js';
 import { AppError } from '../utils/AppError.js';
 import { GENERAL_LEVELS, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
@@ -62,14 +63,18 @@ export async function listAllCourses({ status, ...query }) {
   return findCourses(status ? { status } : {}, query);
 }
 
-// Курс и названия его уроков. Содержание здесь не отдаём: оно для тех, кто начал курс.
 // Для скрытого курса ответ такой же, как для несуществующего
-export async function getPublicCourse(id) {
+export async function findVisibleCourse(id) {
   const course = await Course.findOne({ _id: id, status: notHidden() });
   if (!course) {
     throw courseNotFound();
   }
+  return course;
+}
 
+// Курс и названия его уроков. Содержание здесь не отдаём: оно для тех, кто начал курс.
+export async function getPublicCourse(id) {
+  const course = await findVisibleCourse(id);
   const lessons = await Lesson.find({ courseId: id }).select('title order').sort({ order: 1, _id: 1 });
   return { ...course.toJSON(), lessons };
 }
@@ -126,6 +131,11 @@ export async function updateCourse(id, data) {
 
 export async function deleteCourse(id) {
   const course = await getCourse(id);
+
+  // У учеников пропал бы их прогресс
+  if (await Progress.exists({ courseId: id })) {
+    throw new AppError(409, 'COURSE_STARTED', 'Курс уже начали, удалить его нельзя. Его можно скрыть');
+  }
 
   // Иначе уроки остались бы без курса. Ненужный курс можно скрыть: status hidden
   if (await Lesson.exists({ courseId: id })) {
