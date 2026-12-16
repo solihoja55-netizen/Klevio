@@ -1,4 +1,5 @@
 import * as progressService from '../services/progressService.js';
+import { getTestSummary } from '../services/testService.js';
 
 export async function enroll(req, res) {
   const { progress, created } = await progressService.enroll(req.user._id, req.params.id);
@@ -6,9 +7,10 @@ export async function enroll(req, res) {
 }
 
 // req.lesson и req.progress уже загрузил middleware requireLessonAccess
-export function getLesson(req, res) {
+export async function getLesson(req, res) {
   const isCompleted = req.progress.completedLessons.some((id) => id.equals(req.lesson._id));
-  res.json({ data: { ...req.lesson.toJSON(), isCompleted } });
+  const test = await getTestSummary(req.lesson._id);
+  res.json({ data: { ...req.lesson.toJSON(), isCompleted, test } });
 }
 
 export async function completeLesson(req, res) {

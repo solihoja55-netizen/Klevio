@@ -2,6 +2,7 @@ import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
+import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 
 // Список для админа. Содержание не берём: оно большое, а в списке не нужно
@@ -59,10 +60,11 @@ export async function deleteLesson(id) {
 
   await lesson.deleteOne();
 
-  // Убираем отметки и заметки к уроку, которого больше нет
+  // Убираем тест, отметки и заметки к уроку, которого больше нет
   await Progress.updateMany(
     { courseId: lesson.courseId, completedLessons: lesson._id },
     { $pull: { completedLessons: lesson._id } },
   );
   await Note.deleteMany({ lessonId: lesson._id });
+  await Test.deleteOne({ lessonId: lesson._id });
 }

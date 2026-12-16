@@ -2,6 +2,7 @@ import { Router } from 'express';
 import * as categoryController from '../controllers/categoryController.js';
 import * as courseController from '../controllers/courseController.js';
 import * as lessonController from '../controllers/lessonController.js';
+import * as testController from '../controllers/testController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate.js';
@@ -17,6 +18,7 @@ import {
   lessonQuerySchema,
   updateLessonSchema,
 } from '../validators/lessonValidator.js';
+import { createTestSchema, testQuerySchema, updateTestSchema } from '../validators/testValidator.js';
 
 const router = Router();
 const checkId = validateParams(idParamsSchema);
@@ -41,5 +43,11 @@ router.post('/lessons', validateBody(createLessonSchema), lessonController.creat
 router.get('/lessons/:id', checkId, lessonController.getOne);
 router.patch('/lessons/:id', checkId, validateBody(updateLessonSchema), lessonController.update);
 router.delete('/lessons/:id', checkId, lessonController.remove);
+
+router.get('/tests', validateQuery(testQuerySchema), testController.list);
+router.post('/tests', validateBody(createTestSchema), testController.create);
+router.get('/tests/:id', checkId, testController.getOne);
+router.patch('/tests/:id', checkId, validateBody(updateTestSchema), testController.update);
+router.delete('/tests/:id', checkId, testController.remove);
 
 export default router;
