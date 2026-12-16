@@ -1,16 +1,16 @@
 import { z } from 'zod';
-import { ALL_LEVELS, COURSE_STATUSES, LANGUAGE_CODES } from '../utils/courseOptions.js';
+import { ALL_LEVELS, COURSE_STATUSES, TRACK_CODES } from '../utils/courseOptions.js';
 import { makeUpdateSchema, NOT_JSON, objectId, slug } from './commonValidator.js';
 
 const DEFAULT_LIMIT = 12;
 const MAX_LIMIT = 50;
 
-const language = z.enum(LANGUAGE_CODES, `language: ${LANGUAGE_CODES.join(', ')}`);
+const track = z.enum(TRACK_CODES, `track: ${TRACK_CODES.join(', ')}`);
 const level = z.enum(ALL_LEVELS, `level: ${ALL_LEVELS.join(', ')}`);
 const status = z.enum(COURSE_STATUSES, `status: ${COURSE_STATUSES.join(', ')}`);
 
-// country и flag не принимаем: сервер сам ставит их по языку.
-// Подходит ли уровень к языку, проверяет courseService
+// country и flag не принимаем: сервер сам ставит их по track.
+// Подходит ли уровень к track, проверяет courseService
 export const createCourseSchema = z.object(
   {
     categoryId: objectId,
@@ -24,7 +24,7 @@ export const createCourseSchema = z.object(
       .trim()
       .max(2000, 'Описание не длиннее 2000 символов')
       .optional(),
-    language: language.nullable().optional(),
+    track: track.nullable().optional(),
     level,
     status: status.optional(),
   },
@@ -42,7 +42,7 @@ export const courseQuerySchema = z.object({
     .regex(/^[^\0]*$/, 'Недопустимый символ в запросе') // с нулевым символом MongoDB выдаёт ошибку
     .optional(),
   category: slug.optional(),
-  language: language.optional(),
+  track: track.optional(),
   level: level.optional(),
   page: z.coerce
     .number('page должен быть числом')

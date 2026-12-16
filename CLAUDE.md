@@ -106,7 +106,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | users | name, email (unique), passwordHash, role, country, region, avatar, diamonds { balance, earned }, favorites [courseId], equipped { frame, background, badge }, theme, telegramId |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
-| courses | categoryId, title, description, language, level, status, country, flag |
+| courses | categoryId, title, description, track, level, status, country, flag |
 | lessons | courseId, title, content (Markdown), images, words, chessPosition, order |
 | tests | lessonId, timeLimit, questions [{ text, options, correct, explanation }] |
 | testAttempts | userId, testId, answers, mistakes, lives, diamonds, status, startedAt, finishedAt |
@@ -120,14 +120,15 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | purchases | userId + itemId (unique), price, createdAt |
 | auditLogs | adminId, action, target, createdAt |
 
-Qiymatlar: kurs `soon | published | hidden`; daraja — til kurslarida `A0 | A1 | A2 | B1 | B2 | C1`, qolganlarida `beginner | intermediate | advanced`; vazifa `submitted | returned | graded`; urinish `active | passed | failed`.
+Qiymatlar: kurs `soon | published | hidden`; daraja — `track` bor kurslarda `A0 | A1 | A2 | B1 | B2 | C1`, qolganlarida `beginner | intermediate | advanced`; vazifa `submitted | returned | graded`; urinish `active | passed | failed`.
 
 O'quvchilari bor kurs o'chirilmaydi, faqat yashiriladi.
 
 Kurs qoidalari:
 
-- `language` faqat til kurslarida bor: `en | es | fr | de | ru`.
-- `language + level` juftligi takrorlanmaydi. Tilsiz kurslarga bu qoida tegishli emas.
+- `track` — kurs yo'nalishi: `en | es | fr | de | ru | chess`. Oddiy kurslarda `null`.
+- `track + level` juftligi takrorlanmaydi. `track` yo'q kurslarga bu qoida tegishli emas.
+- `country` va `flag` faqat tillarda bor, `chess` da `null`. Ularni `track` bo'yicha backend qo'yadi.
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - `soon` kurs katalogda «Скоро» belgisi bilan ko'rinadi, lekin uni boshlab bo'lmaydi.
 
@@ -159,7 +160,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /users/me/stats | kirgan |
 | PUT /users/me/equipment | kirgan |
 | GET /categories | hamma |
-| GET /courses?search=&category=&language=&level=&page=&limit= | hamma |
+| GET /courses?search=&category=&track=&level=&page=&limit= | hamma |
 | GET /courses/:id | hamma |
 | POST /courses/:id/enroll | kirgan |
 | PUT, DELETE /courses/:id/favorite | kirgan |
@@ -208,13 +209,15 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 
 Tillar (5 ta, har birida 6 daraja, A0–C1):
 
-| `language` | Til | Davlat |
+| `track` | Til | Davlat |
 | --- | --- | --- |
 | en | Ingliz | 🇬🇧 Buyuk Britaniya |
 | es | Ispan | 🇪🇸 Ispaniya |
 | fr | Fransuz | 🇫🇷 Fransiya |
 | de | Nemis | 🇩🇪 Germaniya |
 | ru | Rus | 🇷🇺 Rossiya |
+
+Shaxmat (`track`: `chess`) ham 6 darajadan iborat, A0–C1.
 
 Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Informatika, Algebra, Shaxmat asoslari, HTML va CSS. Qolgan kurslar `soon` holatida. Bayroq va davlat faqat til kurslarida ko'rinadi.
 

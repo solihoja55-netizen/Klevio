@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { AppError } from '../utils/AppError.js';
-import { GENERAL_LEVELS, LANGUAGE_LEVELS, LANGUAGES } from '../utils/courseOptions.js';
+import { GENERAL_LEVELS, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 
@@ -19,14 +19,14 @@ function notHidden() {
   return mongoose.trusted({ $ne: 'hidden' });
 }
 
-async function findCourses(statusFilter, { search, category, language, level, page, limit }) {
+async function findCourses(statusFilter, { search, category, track, level, page, limit }) {
   const filter = { ...statusFilter };
 
   if (search) {
     filter.title = new RegExp(escapeRegex(search), 'i'); // i: большие и маленькие буквы равны
   }
-  if (language) {
-    filter.language = language;
+  if (track) {
+    filter.track = track;
   }
   if (level) {
     filter.level = level;
@@ -80,8 +80,8 @@ export async function getCourse(id) {
 
 // Общие правила для создания и изменения курса
 async function saveCourse(course) {
-  const language = course.language ? LANGUAGES[course.language] : null;
-  const levels = language ? LANGUAGE_LEVELS : GENERAL_LEVELS;
+  const track = course.track ? TRACKS[course.track] : null;
+  const levels = track ? TRACK_LEVELS : GENERAL_LEVELS;
 
   if (!levels.includes(course.level)) {
     throw invalidField('level', `Для этого курса подходят уровни: ${levels.join(', ')}`);
@@ -91,13 +91,13 @@ async function saveCourse(course) {
     throw invalidField('categoryId', 'Такого раздела нет');
   }
 
-  course.set({ country: language?.country ?? null, flag: language?.flag ?? null });
+  course.set({ country: track?.country ?? null, flag: track?.flag ?? null });
 
   try {
     return await course.save();
   } catch (error) {
-    if (isDuplicateKey(error, 'language')) {
-      throw new AppError(409, 'COURSE_EXISTS', 'Курс с таким языком и уровнем уже есть');
+    if (isDuplicateKey(error, 'track')) {
+      throw new AppError(409, 'COURSE_EXISTS', 'Курс с таким направлением и уровнем уже есть');
     }
     throw error;
   }
