@@ -1,3 +1,4 @@
+import { listForStudent } from '../services/assignmentService.js';
 import * as progressService from '../services/progressService.js';
 import { getTestSummary } from '../services/testService.js';
 
@@ -10,7 +11,8 @@ export async function enroll(req, res) {
 export async function getLesson(req, res) {
   const isCompleted = req.progress.completedLessons.some((id) => id.equals(req.lesson._id));
   const test = await getTestSummary(req.lesson._id);
-  res.json({ data: { ...req.lesson.toJSON(), isCompleted, test } });
+  const assignments = await listForStudent(req.user._id, req.lesson._id);
+  res.json({ data: { ...req.lesson.toJSON(), isCompleted, test, assignments } });
 }
 
 export async function completeLesson(req, res) {

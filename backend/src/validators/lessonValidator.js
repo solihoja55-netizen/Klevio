@@ -1,14 +1,12 @@
 import { z } from 'zod';
-import { makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
+import { httpsUrl, makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
 
 // Пример: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 const FEN = /^([1-8pnbrqkPNBRQK]{1,8}\/){7}[1-8pnbrqkPNBRQK]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
 
 const image = z.object(
   {
-    url: z
-      .url({ protocol: /^https$/, error: 'Ссылка должна начинаться с https://' })
-      .max(500, 'Ссылка не длиннее 500 символов'),
+    url: httpsUrl,
     // Описание картинки для тех, кто её не видит
     alt: z.string('Укажите описание картинки').trim().max(200, 'Не длиннее 200 символов'),
   },

@@ -4,6 +4,7 @@ import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
+import { deleteLessonAssignments } from './assignmentService.js';
 
 // Список для админа. Содержание не берём: оно большое, а в списке не нужно
 export async function listLessons({ courseId, page, limit }) {
@@ -58,6 +59,8 @@ export async function deleteLesson(id) {
     throw new AppError(409, 'LAST_LESSON', 'Это последний урок опубликованного курса, удалить его нельзя');
   }
 
+  // Если хоть одно задание уже сдавали, здесь будет ошибка, и урок останется
+  await deleteLessonAssignments(lesson._id);
   await lesson.deleteOne();
 
   // Убираем тест, отметки и заметки к уроку, которого больше нет

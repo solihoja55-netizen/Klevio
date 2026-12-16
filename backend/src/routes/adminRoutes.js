@@ -1,13 +1,22 @@
 import { Router } from 'express';
+import * as assignmentController from '../controllers/assignmentController.js';
 import * as auditController from '../controllers/auditController.js';
 import * as categoryController from '../controllers/categoryController.js';
 import * as courseController from '../controllers/courseController.js';
 import * as lessonController from '../controllers/lessonController.js';
+import * as submissionController from '../controllers/submissionController.js';
 import * as testController from '../controllers/testController.js';
 import * as userController from '../controllers/userController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate.js';
+import {
+  assignmentQuerySchema,
+  createAssignmentSchema,
+  reviewSchema,
+  submissionQuerySchema,
+  updateAssignmentSchema,
+} from '../validators/assignmentValidator.js';
 import { createCategorySchema, updateCategorySchema } from '../validators/categoryValidator.js';
 import { idParamsSchema, paginationSchema } from '../validators/commonValidator.js';
 import {
@@ -52,6 +61,15 @@ router.post('/tests', validateBody(createTestSchema), testController.create);
 router.get('/tests/:id', checkId, testController.getOne);
 router.patch('/tests/:id', checkId, validateBody(updateTestSchema), testController.update);
 router.delete('/tests/:id', checkId, testController.remove);
+
+router.get('/assignments', validateQuery(assignmentQuerySchema), assignmentController.list);
+router.post('/assignments', validateBody(createAssignmentSchema), assignmentController.create);
+router.get('/assignments/:id', checkId, assignmentController.getOne);
+router.patch('/assignments/:id', checkId, validateBody(updateAssignmentSchema), assignmentController.update);
+router.delete('/assignments/:id', checkId, assignmentController.remove);
+
+router.get('/submissions', validateQuery(submissionQuerySchema), submissionController.list);
+router.patch('/submissions/:id', checkId, validateBody(reviewSchema), submissionController.review);
 
 // Дальше только для superAdmin. Маршрутов для изменения журнала нет специально
 router.use(requireRole('superAdmin'));

@@ -16,6 +16,10 @@ export const slug = z
   .max(50, 'slug не длиннее 50 символов')
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug: только латинские буквы, цифры и дефис');
 
+export const httpsUrl = z
+  .url({ protocol: /^https$/, error: 'Ссылка должна начинаться с https://' })
+  .max(500, 'Ссылка не длиннее 500 символов');
+
 export const searchText = z
   .string('search должен быть строкой')
   .trim()
