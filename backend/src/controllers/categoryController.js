@@ -1,3 +1,4 @@
+import { audited } from '../services/auditService.js';
 import * as categoryService from '../services/categoryService.js';
 
 // Разделов мало, поэтому отдаём все сразу, без страниц
@@ -11,14 +12,22 @@ export async function getOne(req, res) {
 }
 
 export async function create(req, res) {
-  res.status(201).json({ data: await categoryService.createCategory(req.body) });
+  const category = await audited({ admin: req.user, action: 'category.create', body: req.body }, () =>
+    categoryService.createCategory(req.body),
+  );
+  res.status(201).json({ data: category });
 }
 
 export async function update(req, res) {
-  res.json({ data: await categoryService.updateCategory(req.params.id, req.body) });
+  const category = await audited({ admin: req.user, action: 'category.update', body: req.body }, () =>
+    categoryService.updateCategory(req.params.id, req.body),
+  );
+  res.json({ data: category });
 }
 
 export async function remove(req, res) {
-  await categoryService.deleteCategory(req.params.id);
+  await audited({ admin: req.user, action: 'category.delete' }, () =>
+    categoryService.deleteCategory(req.params.id),
+  );
   res.status(204).end();
 }

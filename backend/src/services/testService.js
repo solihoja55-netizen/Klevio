@@ -64,4 +64,5 @@ export async function deleteTest(id) {
   }
 
   await test.deleteOne();
+  return test;
 }

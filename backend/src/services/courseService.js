@@ -145,4 +145,5 @@ export async function deleteCourse(id) {
 
   await course.deleteOne();
   await User.updateMany({ favorites: id }, { $pull: { favorites: id } });
+  return course;
 }

@@ -1,3 +1,4 @@
+import { audited } from '../services/auditService.js';
 import * as courseService from '../services/courseService.js';
 
 // Для всех: без скрытых курсов
@@ -21,14 +22,22 @@ export async function adminGetOne(req, res) {
 }
 
 export async function create(req, res) {
-  res.status(201).json({ data: await courseService.createCourse(req.body) });
+  const course = await audited({ admin: req.user, action: 'course.create', body: req.body }, () =>
+    courseService.createCourse(req.body),
+  );
+  res.status(201).json({ data: course });
 }
 
 export async function update(req, res) {
-  res.json({ data: await courseService.updateCourse(req.params.id, req.body) });
+  const course = await audited({ admin: req.user, action: 'course.update', body: req.body }, () =>
+    courseService.updateCourse(req.params.id, req.body),
+  );
+  res.json({ data: course });
 }
 
 export async function remove(req, res) {
-  await courseService.deleteCourse(req.params.id);
+  await audited({ admin: req.user, action: 'course.delete' }, () =>
+    courseService.deleteCourse(req.params.id),
+  );
   res.status(204).end();
 }

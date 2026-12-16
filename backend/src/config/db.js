@@ -4,6 +4,9 @@ import { env } from './env.js';
 // Не даём подставить в фильтр операторы MongoDB, например { email: { $ne: null } }
 mongoose.set('sanitizeFilter', true);
 
+// Запросы внутри runInTransaction сами попадают в транзакцию, session передавать не нужно
+mongoose.set('transactionAsyncLocalStorage', true);
+
 export async function connectDB() {
   // Если база недоступна, ждём 10 секунд, а не 30 по умолчанию
   await mongoose.connect(env.mongodbUri, { serverSelectionTimeoutMS: 10000 });

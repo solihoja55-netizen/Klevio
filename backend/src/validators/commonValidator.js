@@ -33,6 +33,9 @@ export const pagination = {
     .default(DEFAULT_LIMIT),
 };
 
+// Для списков, где нужны только страницы
+export const paginationSchema = z.object(pagination);
+
 // Для PATCH: все поля необязательны, но хотя бы одно должно быть
 export function makeUpdateSchema(createSchema) {
   return createSchema

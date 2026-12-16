@@ -1,10 +1,9 @@
 import mongoose from 'mongoose';
 
 // Все изменения внутри work сохраняются вместе или не сохраняются совсем.
-// withTransaction сам повторяет work при временных ошибках базы,
-// поэтому внутри work должны быть только действия с базой, и каждое с { session }
+// Mongoose сам передаёт session каждому запросу внутри work (настройка в config/db.js).
+// При временных ошибках базы work выполняется заново, поэтому внутри должны быть
+// только действия с базой, и по очереди: Promise.all в транзакции нельзя
 export async function runInTransaction(work) {
-  return mongoose.connection.withSession((session) =>
-    session.withTransaction(() => work(session)),
-  );
+  return mongoose.connection.transaction(work);
 }

@@ -49,4 +49,5 @@ export async function deleteCategory(id) {
   }
 
   await category.deleteOne();
+  return category;
 }

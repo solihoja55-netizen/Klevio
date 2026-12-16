@@ -1,3 +1,4 @@
+import { audited } from '../services/auditService.js';
 import * as lessonService from '../services/lessonService.js';
 
 export async function list(req, res) {
@@ -10,14 +11,22 @@ export async function getOne(req, res) {
 }
 
 export async function create(req, res) {
-  res.status(201).json({ data: await lessonService.createLesson(req.body) });
+  const lesson = await audited({ admin: req.user, action: 'lesson.create', body: req.body }, () =>
+    lessonService.createLesson(req.body),
+  );
+  res.status(201).json({ data: lesson });
 }
 
 export async function update(req, res) {
-  res.json({ data: await lessonService.updateLesson(req.params.id, req.body) });
+  const lesson = await audited({ admin: req.user, action: 'lesson.update', body: req.body }, () =>
+    lessonService.updateLesson(req.params.id, req.body),
+  );
+  res.json({ data: lesson });
 }
 
 export async function remove(req, res) {
-  await lessonService.deleteLesson(req.params.id);
+  await audited({ admin: req.user, action: 'lesson.delete' }, () =>
+    lessonService.deleteLesson(req.params.id),
+  );
   res.status(204).end();
 }

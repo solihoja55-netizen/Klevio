@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import * as auditController from '../controllers/auditController.js';
 import * as categoryController from '../controllers/categoryController.js';
 import * as courseController from '../controllers/courseController.js';
 import * as lessonController from '../controllers/lessonController.js';
@@ -7,7 +8,7 @@ import { requireAuth } from '../middleware/requireAuth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate.js';
 import { createCategorySchema, updateCategorySchema } from '../validators/categoryValidator.js';
-import { idParamsSchema } from '../validators/commonValidator.js';
+import { idParamsSchema, paginationSchema } from '../validators/commonValidator.js';
 import {
   adminCourseQuerySchema,
   createCourseSchema,
@@ -49,5 +50,10 @@ router.post('/tests', validateBody(createTestSchema), testController.create);
 router.get('/tests/:id', checkId, testController.getOne);
 router.patch('/tests/:id', checkId, validateBody(updateTestSchema), testController.update);
 router.delete('/tests/:id', checkId, testController.remove);
+
+// Дальше только для superAdmin. Маршрутов для изменения журнала нет специально
+router.use(requireRole('superAdmin'));
+
+router.get('/audit-logs', validateQuery(paginationSchema), auditController.list);
 
 export default router;

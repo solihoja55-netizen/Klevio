@@ -67,4 +67,5 @@ export async function deleteLesson(id) {
   );
   await Note.deleteMany({ lessonId: lesson._id });
   await Test.deleteOne({ lessonId: lesson._id });
+  return lesson;
 }
