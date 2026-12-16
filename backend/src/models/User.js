@@ -11,8 +11,8 @@ const userSchema = new Schema(
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ['user', 'admin', 'superAdmin'], default: 'user' },
 
-    country: { type: String, default: null },
-    region: { type: String, default: null },
+    country: { type: String, default: null }, // код ISO, например UZ
+    region: { type: String, default: null }, // код из utils/locations.js
     avatar: { type: String, default: null },
 
     diamonds: {

@@ -4,6 +4,7 @@ import * as categoryController from '../controllers/categoryController.js';
 import * as courseController from '../controllers/courseController.js';
 import * as lessonController from '../controllers/lessonController.js';
 import * as testController from '../controllers/testController.js';
+import * as userController from '../controllers/userController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate.js';
@@ -20,6 +21,7 @@ import {
   updateLessonSchema,
 } from '../validators/lessonValidator.js';
 import { createTestSchema, testQuerySchema, updateTestSchema } from '../validators/testValidator.js';
+import { updateRoleSchema, userQuerySchema } from '../validators/userValidator.js';
 
 const router = Router();
 const checkId = validateParams(idParamsSchema);
@@ -53,6 +55,9 @@ router.delete('/tests/:id', checkId, testController.remove);
 
 // Дальше только для superAdmin. Маршрутов для изменения журнала нет специально
 router.use(requireRole('superAdmin'));
+
+router.get('/users', validateQuery(userQuerySchema), userController.list);
+router.patch('/users/:id/role', checkId, validateBody(updateRoleSchema), userController.updateRole);
 
 router.get('/audit-logs', validateQuery(paginationSchema), auditController.list);
 

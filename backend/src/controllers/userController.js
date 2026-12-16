@@ -1,4 +1,29 @@
+import { audited } from '../services/auditService.js';
+import * as userService from '../services/userService.js';
+
 // req.user уже загрузил middleware requireAuth
 export function getMe(req, res) {
   res.json({ data: req.user });
+}
+
+export async function updateMe(req, res) {
+  res.json({ data: await userService.updateProfile(req.user, req.body) });
+}
+
+export async function list(req, res) {
+  const { users, meta } = await userService.listUsers(req.validQuery);
+  res.json({ data: users, meta });
+}
+
+export async function updateRole(req, res) {
+  const { oldRole, ...user } = await audited(
+    {
+      admin: req.user,
+      action: 'user.role',
+      body: req.body,
+      describe: (result) => `${result.oldRole} → ${result.role}`,
+    },
+    () => userService.changeRole(req.params.id, req.body.role),
+  );
+  res.json({ data: user });
 }

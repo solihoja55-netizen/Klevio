@@ -8,15 +8,17 @@ const email = z
   .max(254, 'Слишком длинный email')
   .pipe(z.email('Некорректный email'));
 
+export const userName = z
+  .string('Укажите имя')
+  .trim()
+  .min(2, 'Имя не короче 2 символов')
+  .max(50, 'Имя не длиннее 50 символов');
+
 // z.object оставляет только описанные поля.
 // Поэтому role или diamonds из запроса просто отбрасываются.
 export const registerSchema = z.object(
   {
-    name: z
-      .string('Укажите имя')
-      .trim()
-      .min(2, 'Имя не короче 2 символов')
-      .max(50, 'Имя не длиннее 50 символов'),
+    name: userName,
     email,
     password: z
       .string('Укажите пароль')

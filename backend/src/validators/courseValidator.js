@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ALL_LEVELS, COURSE_STATUSES, TRACK_CODES } from '../utils/courseOptions.js';
-import { makeUpdateSchema, NOT_JSON, objectId, pagination, slug } from './commonValidator.js';
+import { makeUpdateSchema, NOT_JSON, objectId, pagination, searchText, slug } from './commonValidator.js';
 
 const track = z.enum(TRACK_CODES, `track: ${TRACK_CODES.join(', ')}`);
 const level = z.enum(ALL_LEVELS, `level: ${ALL_LEVELS.join(', ')}`);
@@ -31,12 +31,7 @@ export const createCourseSchema = z.object(
 export const updateCourseSchema = makeUpdateSchema(createCourseSchema);
 
 export const courseQuerySchema = z.object({
-  search: z
-    .string('search должен быть строкой')
-    .trim()
-    .max(100, 'Запрос не длиннее 100 символов')
-    .regex(/^[^\0]*$/, 'Недопустимый символ в запросе') // с нулевым символом MongoDB выдаёт ошибку
-    .optional(),
+  search: searchText.optional(),
   category: slug.optional(),
   track: track.optional(),
   level: level.optional(),
