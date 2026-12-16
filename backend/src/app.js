@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
+import { apiLimiter } from './middleware/rateLimit.js';
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 
@@ -16,6 +17,9 @@ app.use(helmet());
 // Браузер разрешит читать ответы только сайту фронтенда.
 // credentials: разрешаем отправлять cookie
 app.use(cors({ origin: env.clientUrl, credentials: true }));
+
+// Общий лимит. Стоит до разбора тела, чтобы лишний запрос не тратил ресурсы
+app.use('/api', apiLimiter);
 
 // Разбираем JSON из тела запроса в req.body
 app.use(express.json());

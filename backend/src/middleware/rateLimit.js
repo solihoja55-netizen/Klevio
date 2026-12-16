@@ -23,3 +23,6 @@ export const loginLimiter = createLimiter({
 });
 
 export const registerLimiter = createLimiter({ windowMs: 60 * MINUTE, limit: 5 });
+
+// Общий лимит на весь API. У входа и регистрации есть ещё и свои, строже
+export const apiLimiter = createLimiter({ windowMs: 15 * MINUTE, limit: 300 });
