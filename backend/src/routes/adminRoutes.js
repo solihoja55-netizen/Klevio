@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import * as categoryController from '../controllers/categoryController.js';
+import { requireAuth } from '../middleware/requireAuth.js';
+import { requireRole } from '../middleware/requireRole.js';
+import { validateBody, validateParams } from '../middleware/validate.js';
+import { createCategorySchema, updateCategorySchema } from '../validators/categoryValidator.js';
+import { idParamsSchema } from '../validators/commonValidator.js';
+
+const router = Router();
+const checkId = validateParams(idParamsSchema);
+
+// Действует на все маршруты ниже: пускаем только admin и superAdmin
+router.use(requireAuth, requireRole('admin'));
+
+router.get('/categories', categoryController.list);
+router.post('/categories', validateBody(createCategorySchema), categoryController.create);
+router.get('/categories/:id', checkId, categoryController.getOne);
+router.patch('/categories/:id', checkId, validateBody(updateCategorySchema), categoryController.update);
+router.delete('/categories/:id', checkId, categoryController.remove);
+
+export default router;

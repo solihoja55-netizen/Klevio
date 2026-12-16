@@ -1,6 +1,5 @@
 import { z } from 'zod';
-
-const NOT_JSON = 'Отправьте данные в формате JSON';
+import { NOT_JSON } from './commonValidator.js';
 
 const email = z
   .string('Укажите email')
