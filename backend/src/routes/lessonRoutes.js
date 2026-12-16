@@ -1,9 +1,11 @@
 import { Router } from 'express';
+import * as noteController from '../controllers/noteController.js';
 import * as progressController from '../controllers/progressController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireLessonAccess } from '../middleware/requireLessonAccess.js';
-import { validateParams } from '../middleware/validate.js';
+import { validateBody, validateParams } from '../middleware/validate.js';
 import { idParamsSchema } from '../validators/commonValidator.js';
+import { noteSchema } from '../validators/noteValidator.js';
 
 const router = Router();
 
@@ -12,5 +14,7 @@ const lessonAccess = [requireAuth, validateParams(idParamsSchema), requireLesson
 
 router.get('/:id', lessonAccess, progressController.getLesson);
 router.put('/:id/complete', lessonAccess, progressController.completeLesson);
+router.get('/:id/note', lessonAccess, noteController.getNote);
+router.put('/:id/note', lessonAccess, validateBody(noteSchema), noteController.saveNote);
 
 export default router;

@@ -133,6 +133,7 @@ Kurs qoidalari:
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
 - Progress foizini backend kursda hozir bor darslar bo'yicha hisoblaydi (0–100), bazada saqlanmaydi.
+- Eslatmani faqat muallifi ko'radi. Bo'sh matn eslatmani o'chiradi.
 - `soon` kurs katalogda «Скоро» belgisi bilan ko'rinadi, lekin uni boshlab bo'lmaydi. Faqat `published` kurs boshlanadi.
 
 ## Olmos va jonlar

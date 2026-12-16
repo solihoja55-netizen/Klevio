@@ -1,5 +1,6 @@
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
+import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
 import { AppError } from '../utils/AppError.js';
 
@@ -58,9 +59,10 @@ export async function deleteLesson(id) {
 
   await lesson.deleteOne();
 
-  // Убираем отметки об уроке, которого больше нет
+  // Убираем отметки и заметки к уроку, которого больше нет
   await Progress.updateMany(
     { courseId: lesson.courseId, completedLessons: lesson._id },
     { $pull: { completedLessons: lesson._id } },
   );
+  await Note.deleteMany({ lessonId: lesson._id });
 }
