@@ -1,0 +1,236 @@
+# Klevio
+
+Klevio — bepul ta'lim platformasi. Foydalanuvchi kursni o'zi tanlaydi, dars va testlardan o'tadi, olmos yig'adi va reytingda qatnashadi.
+Bu Full Stack diplom ishi. Muddat: 7 hafta. Hozir faqat **1-bosqich** qilinadi.
+
+## Qanday ishlash kerak
+
+- Foydalanuvchi bilan ruscha, oddiy tilda gaplash. U Junior dasturchi va kodni himoyada o'zi tushuntiradi.
+- Bir vaqtda bitta kichik qism qil. Avval qisqa reja ko'rsat, keyin kod yoz.
+- Har bir qismdan keyin: ishga tushirib tekshir, kodni tushuntir, 3 ta savol ber va foydalanuvchi o'zi qiladigan bitta kichik topshiriq ber.
+- 2–6-bosqich funksiyalarini foydalanuvchi so'ramaguncha qo'shma.
+- Yangi kutubxona qo'shishdan oldin sababini ayt va rozilik so'ra.
+- Commit va push'ni faqat foydalanuvchi so'raganda qil. Har bir funksiya alohida branch'da: `feature/auth`. Commit namunasi: `feat: add user login`.
+
+## Texnologiyalar
+
+- Til: JavaScript (TypeScript emas)
+- Frontend: Next.js (App Router), React, CSS Modules. Hosting: Vercel
+- Backend: Node.js, Express, Mongoose, Zod. Hosting: Render, Railway yoki o'xshashi
+- Baza: MongoDB Atlas
+- Bot: Telegraf, Express ichida, webhook orqali (6-hafta)
+- Interfeys tili: ruscha. Matnlarni komponentlarga sochma, `frontend/src/locales/ru.json` faylida saqla
+
+## Papkalar
+
+```
+klevio/
+├── CLAUDE.md
+├── README.md
+├── .gitignore
+├── backend/
+│   ├── .env.example
+│   ├── package.json
+│   ├── src/
+│   │   ├── server.js          # serverni ishga tushirish
+│   │   ├── app.js             # Express sozlamalari
+│   │   ├── config/            # env, baza ulanishi
+│   │   ├── models/            # Mongoose modellari
+│   │   ├── routes/            # faqat yo'llar
+│   │   ├── controllers/       # so'rov va javob
+│   │   ├── services/          # butun biznes-logika
+│   │   ├── middleware/        # auth, rol, validate, limit, xatolar
+│   │   ├── validators/        # Zod sxemalari
+│   │   ├── utils/
+│   │   ├── bot/               # Telegraf (6-hafta)
+│   │   └── scripts/           # seed, superAdmin yaratish
+│   └── tests/
+└── frontend/
+    ├── .env.example
+    ├── package.json
+    ├── next.config.mjs        # /api so'rovlarini backendga yo'naltiradi
+    ├── public/                # rasmlar, avatarlar
+    └── src/
+        ├── app/
+        │   ├── page.js                      # bosh sahifa
+        │   ├── not-found.js                 # 404
+        │   ├── login/page.js
+        │   ├── register/page.js
+        │   ├── courses/page.js              # katalog
+        │   ├── courses/[id]/page.js         # kurs
+        │   ├── lessons/[id]/page.js         # dars
+        │   ├── tests/[id]/page.js           # test
+        │   ├── attempts/[id]/page.js        # natija va xatolar tahlili
+        │   ├── leaderboard/page.js          # top
+        │   ├── shop/page.js                 # do'kon
+        │   ├── profile/page.js              # profil va statistika
+        │   └── admin/                       # admin paneli
+        │       ├── page.js                  # statistika
+        │       ├── categories/page.js
+        │       ├── courses/page.js
+        │       ├── lessons/page.js
+        │       ├── tests/page.js
+        │       ├── assignments/page.js
+        │       ├── submissions/page.js
+        │       ├── shop-items/page.js
+        │       ├── users/page.js            # faqat superAdmin
+        │       └── audit-logs/page.js       # faqat superAdmin
+        ├── components/
+        │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
+        │   ├── layout/        # Header, Footer, AdminSidebar
+        │   ├── course/
+        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
+        │   ├── test/          # Question, Lives, Timer
+        │   └── profile/
+        ├── hooks/
+        ├── context/           # AuthContext, ThemeContext
+        ├── lib/               # api.js: fetch va tokenni yangilash
+        ├── locales/
+        └── styles/
+```
+
+So'rov yo'li: `route → middleware → controller → service → model`. Controller ichida bazaga murojaat qilinmaydi.
+
+## Rollar
+
+- `user`: kurs tanlaydi, o'qiydi, test va vazifa topshiradi, olmos yig'adi va sarflaydi.
+- `admin`: bo'lim, kurs, dars, test, vazifa va do'kon mahsulotlarini boshqaradi, vazifalarni tekshiradi, statistikani ko'radi.
+- `superAdmin`: admin qila oladigan hamma narsa, admin tayinlash va Audit Log.
+
+Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga olinmaydi. `superAdmin` faqat `scripts/` orqali yaratiladi.
+
+## Baza (kolleksiyalar)
+
+| Kolleksiya | Maydonlar |
+| --- | --- |
+| users | name, email (unique), passwordHash, role, country, region, avatar, diamonds { balance, earned }, favorites [courseId], equipped { frame, background, badge }, theme, telegramId |
+| refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
+| categories | name, slug (unique), icon, order |
+| courses | categoryId, title, description, level, status, country, flag |
+| lessons | courseId, title, content (Markdown), images, words, chessPosition, order |
+| tests | lessonId, timeLimit, questions [{ text, options, correct, explanation }] |
+| testAttempts | userId, testId, answers, mistakes, lives, diamonds, status, startedAt, finishedAt |
+| assignments | lessonId, title, description, maxScore |
+| submissions | assignmentId + userId (unique), text, url, status, score, feedback |
+| progress | userId + courseId (unique), completedLessons, startedAt |
+| notes | userId + lessonId (unique), text |
+| aiMessages | userId, lessonId, question, answer, createdAt |
+| diamondTransactions | userId, amount, reason, sourceId, key (unique) |
+| shopItems | type (frame, background, badge), name, image, price, isActive |
+| purchases | userId + itemId (unique), price, createdAt |
+| auditLogs | adminId, action, target, createdAt |
+
+Qiymatlar: kurs `soon | published | hidden`; daraja `beginner | intermediate | advanced`; vazifa `submitted | returned | graded`; urinish `active | passed | failed`.
+
+O'quvchilari bor kurs o'chirilmaydi, faqat yashiriladi.
+
+## Olmos va jonlar
+
+| Xato | Jon | Olmos |
+| --- | --- | --- |
+| 0 | 3 | 5 |
+| 1 | 2 | 4 |
+| 2 | 1 | 3 |
+| 3 | 0 | 0, test topshirilmadi |
+
+- Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
+- Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
+- Reyting `diamonds.earned` bo'yicha: dunyo, davlat, viloyat. Xarid reytingni pasaytirmaydi.
+- Do'kon faqat olmosga ishlaydi, haqiqiy pul yo'q.
+- Olmos, vaqt va to'g'ri javoblarni faqat backend hisoblaydi. Test boshida to'g'ri javoblar frontendga yuborilmaydi.
+- Balans va `diamondTransactions` bitta MongoDB tranzaksiyasida o'zgaradi. `key` bir mukofotni ikki marta berishdan saqlaydi.
+
+## API (`/api/v1`)
+
+Ro'yxatlar: `{ data, meta }`. Xatolar: `{ error: { code, message, details } }`.
+
+| Yo'l | Ruxsat |
+| --- | --- |
+| POST /auth/register, /auth/login | hamma |
+| POST /auth/refresh, /auth/logout | refresh-cookie |
+| GET, PATCH /users/me | kirgan |
+| GET /users/me/stats | kirgan |
+| PUT /users/me/equipment | kirgan |
+| GET /categories | hamma |
+| GET /courses?search=&category=&level=&page= | hamma |
+| GET /courses/:id | hamma |
+| POST /courses/:id/enroll | kirgan |
+| PUT, DELETE /courses/:id/favorite | kirgan |
+| GET /lessons/:id | kursni boshlagan |
+| PUT /lessons/:id/complete | kursni boshlagan |
+| GET, PUT /lessons/:id/note | kursni boshlagan |
+| GET, POST /lessons/:id/ai | kursni boshlagan |
+| POST /tests/:id/attempts | kursni boshlagan |
+| POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi |
+| GET /attempts/my | kirgan |
+| PUT /assignments/:id/submission | kursni boshlagan |
+| POST /rewards/daily | kirgan |
+| GET /leaderboard?scope=world\|country\|region&page= | hamma |
+| GET /shop/items | hamma |
+| POST /shop/items/:id/buy | kirgan |
+| POST /telegram/link-code | kirgan |
+| POST /telegram/webhook | maxfiy sarlavha |
+| CRUD /admin/categories, courses, lessons, tests, assignments, shop-items | admin |
+| GET /admin/submissions, PATCH /admin/submissions/:id | admin |
+| GET /admin/stats | admin |
+| GET /admin/users, PATCH /admin/users/:id/role | superAdmin |
+| GET /admin/audit-logs | superAdmin |
+
+## Xavfsizlik (majburiy)
+
+- Parol: argon2 yoki bcrypt. `passwordHash` hech qachon javobda qaytmaydi.
+- Access Token: JWT, 15 daqiqa, frontendda faqat xotirada. `localStorage` ishlatilmaydi.
+- Refresh Token: 7 kun, `HttpOnly`, `Secure`, `SameSite=Lax` cookie. Bazada faqat xeshi. Har yangilashda almashtiriladi; eski token qayta kelsa, foydalanuvchining barcha sessiyalari bekor qilinadi.
+- Brauzer `/api` ga Vercel domeni orqali murojaat qiladi, Next.js so'rovni Express'ga uzatadi. Express'da `trust proxy` hostingga mos sozlanadi.
+- Har bir body, params va query Zod bilan tekshiriladi. Mongoose'da `sanitizeFilter` yoqiladi.
+- Rol va egalik backendda tekshiriladi. Frontenddagi tekshiruv yetarli emas.
+- helmet, CORS (faqat frontend manzili), rate limit (kirish, ro'yxatdan o'tish va AI uchun qattiqroq).
+- Markdown ichida xom HTML o'chirilgan. Havolalar faqat `https://`.
+- Maxfiy kalitlar faqat `.env` da. `.env` `.gitignore` ichida. Repoda faqat `.env.example`.
+
+## AI yordamchi
+
+- So'rov faqat backend orqali. Savol bilan birga dars matni yuboriladi.
+- Faqat dars mavzusida javob beradi, test va vazifalarning tayyor javobini bermaydi.
+- Bir foydalanuvchiga kuniga 10 ta savol. Yonida «AI xato qilishi mumkin» yozuvi turadi.
+- AI ishlamasa, dars baribir ochiladi.
+
+## Katalog
+
+10 bo'lim: Tillar, Maktab darslari, Fanlar va imtihonlar, Matematika, Shaxmat, IT, Tafakkurni rivojlantirish, Dunyo haqida bilim, Biznes va moliya, Dizayn va ijod.
+
+Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Informatika, Algebra, Shaxmat asoslari, HTML va CSS. Qolgan kurslar `soon` holatida. Bayroq va davlat faqat til kurslarida ko'rinadi.
+
+## Frontend qoidalari
+
+- Har bir sahifada loading, bo'sh holat va xato holati bor.
+- Avval mobil ekran, keyin kompyuter. Qorong'i va yorug' mavzu CSS o'zgaruvchilari orqali.
+- Takrorlanadigan qismlar `components/ui` ga chiqariladi.
+
+## Ish tartibi
+
+- [ ] 1. Papkalar, Git, `.gitignore`, `.env.example`, Express va `GET /health`
+- [ ] 2. MongoDB ulanishi, xatolar middleware'i, `users` modeli
+- [ ] 3. Ro'yxatdan o'tish, kirish, refresh, chiqish, rollar, superAdmin skripti
+- [ ] 4. Bo'limlar, kurslar, darslar: CRUD, qidiruv, filtr, sahifalash
+- [ ] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
+- [ ] 6. Testlar, jonlar, olmoslar, kunlik mukofot
+- [ ] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
+- [ ] 8. Sinov uchun deploy
+- [ ] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
+- [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, so'z talaffuzi
+- [ ] 11. Admin paneli, mobil ko'rinish
+- [ ] 12. Telegram bot: /start, /words, /translate, /test, /grammar, /speak, /unlink va vazifa tekshirilgani haqida xabar
+- [ ] 13. AI yordamchi
+- [ ] 14. Xavfsizlikni tekshirish, testlar, Swagger
+- [ ] 15. Yakuniy deploy, README, taqdimot
+
+Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi, eslatmalar. Telegram bot TZ bo'yicha majburiy.
+
+## Keyingi bosqichlar (hozir qilinmaydi)
+
+2. Challenge, kunlik topshiriqlar, yutuqlar, kurslarga sharhlar
+3. Kartochkalar, kalendar, bildirishnomalar, kutubxona, sertifikatlar, interfeys tillari
+4. AI: vazifa tekshirish, konspekt, test yaratish, tarjimon, talaffuz, o'quv rejasi
+5. Do'stlar, WebSocket, duellar, jamoalar, turnirlar
+6. Laboratoriyalar, brauzerda kod muharriri, Google orqali kirish
