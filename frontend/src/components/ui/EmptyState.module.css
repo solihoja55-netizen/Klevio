@@ -1,0 +1,17 @@
+.state {
+  padding: clamp(24px, 6vw, 56px) 16px;
+  border: 2px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 22px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(23px, 3.2vw, 32px);
+}
+
+.text {
+  margin-inline: auto;
+  color: var(--soft);
+}

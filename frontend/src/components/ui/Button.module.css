@@ -1,0 +1,40 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--shadow);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  --shadow: var(--primary-deep);
+  background: var(--primary);
+  color: #fff;
+}
+
+.light {
+  --shadow: #a9c9f7;
+  background: #fff;
+  color: #0f57c4;
+}
+
+/* Кнопка «вдавливается» */
+.button:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: default;
+}

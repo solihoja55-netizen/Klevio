@@ -1,0 +1,37 @@
+.field {
+  margin-bottom: 18px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 16px;
+  background: var(--bg);
+  font-weight: 700;
+}
+
+.input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+  font-weight: 500;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--bad);
+  font-weight: 700;
+}

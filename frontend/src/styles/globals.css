@@ -1,0 +1,109 @@
+/* Цвета из макета. Компоненты берут только эти переменные, поэтому темы меняются в одном месте */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #16294d;
+  --soft: #56698c;
+  --line: #d7e3f7;
+  --tint: #edf4ff;
+  --primary: #1668e3;
+  --primary-deep: #0e479f;
+  --accent: #0f57c4;
+  --gold: #ffc83d;
+  --ok: #1c7a44;
+  --bad: #c0301a;
+  --navy: #16294d; /* подвал: тёмный в обеих темах */
+}
+
+/* data-theme ставит скрипт из layout.js */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1a30;
+  --ink: #eef4ff;
+  --soft: #a9bbdb;
+  --line: #2b3f63;
+  --tint: #182844;
+  --primary: #1b5fc7;
+  --primary-deep: #0c3472;
+  --accent: #8ab8ff;
+  --ok: #7fd6a0;
+  --bad: #ff9a86;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1; /* подвал остаётся внизу, даже если страница короткая */
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 900;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.6vw, 48px);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: clamp(25px, 3.2vw, 36px);
+}
+
+h3 {
+  margin: 22px 0 8px;
+  font-size: 19px;
+}
+
+p {
+  max-width: 64ch;
+  margin: 0 0 16px;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Если человек отключил анимацию в системе, не показываем её */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

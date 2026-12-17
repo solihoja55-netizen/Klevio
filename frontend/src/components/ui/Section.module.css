@@ -1,0 +1,26 @@
+.section {
+  padding: clamp(24px, 4vw, 48px) max(5vw, 16px);
+}
+
+.inner {
+  max-width: 1120px;
+  margin: auto;
+}
+
+.plain {
+  background: var(--bg);
+}
+
+.tint {
+  background: var(--tint);
+}
+
+.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* На синем фоне синяя обводка не видна */
+.primary :focus-visible {
+  outline-color: #fff;
+}

@@ -1,0 +1,31 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sun {
+  display: none;
+}
+
+:global([data-theme='dark']) .moon {
+  display: none;
+}
+
+:global([data-theme='dark']) .sun {
+  display: block;
+}

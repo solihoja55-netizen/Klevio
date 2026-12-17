@@ -1,0 +1,43 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 190px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: jump 0.9s ease-in-out infinite alternate;
+}
+
+.dots i:nth-child(2) {
+  background: var(--gold);
+  animation-delay: 0.2s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.hint {
+  color: var(--soft);
+}
+
+@keyframes jump {
+  to {
+    transform: translateY(-12px);
+  }
+}

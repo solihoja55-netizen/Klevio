@@ -1,0 +1,15 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 26px;
+  padding: 18px max(5vw, 16px);
+  background: var(--navy);
+  color: #fff;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+}
