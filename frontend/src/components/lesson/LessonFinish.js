@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { SlowNote } from '@/components/ui/SlowNote';
-import { fill, plural } from '@/lib/text';
+import { fill, formatTime, plural } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import styles from './LessonFinish.module.css';
 
@@ -23,17 +23,15 @@ export function LessonFinish({ test, isCompleted, onComplete }) {
   );
 }
 
-// Страницы теста ещё нет, поэтому кнопка пока не нажимается
 function TestInvitation({ test, isCompleted }) {
   const questions = plural(test.questionCount, t.questions);
   return (
     <>
       <p>
-        {fill(t.testText, { questions, minutes: Math.ceil(test.timeLimit / 60) })}{' '}
+        {fill(t.testText, { questions, time: formatTime(test.timeLimit) })}{' '}
         {!isCompleted && t.testNeeded}
       </p>
-      <Button disabled>{t.test}</Button>
-      <p className={styles.hint}>{t.testLater}</p>
+      <Button href={`/tests/${test._id}`}>{t.test}</Button>
     </>
   );
 }

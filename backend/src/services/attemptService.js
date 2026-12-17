@@ -6,11 +6,13 @@ import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { shuffle } from '../utils/shuffle.js';
 import { changeDiamonds } from './diamondService.js';
+import { getPublicCourse } from './courseService.js';
 import { getLessonForStudent } from './progressService.js';
 import { getTest } from './testService.js';
 
 // Номер в списке — число ошибок: 0 ошибок 5 алмазов, 1 — 4, 2 — 3
 const DIAMONDS_BY_MISTAKES = [5, 4, 3];
+const MAX_DIAMONDS = DIAMONDS_BY_MISTAKES[0];
 
 // Каким должен быть статус попытки прямо сейчас
 function decideStatus(attempt, now) {
@@ -124,6 +126,9 @@ function toSummary(attempt) {
     status: attempt.status,
     lives: attempt.lives,
     mistakes: attempt.mistakes,
+    maxDiamonds: MAX_DIAMONDS,
+    // Сколько получится, если дальше отвечать без ошибок. После трёх ошибок 0
+    possibleDiamonds: DIAMONDS_BY_MISTAKES[attempt.mistakes] ?? 0,
     diamonds: attempt.diamonds,
     diamondsAdded: attempt.diamondsAdded,
     startedAt: attempt.startedAt,
@@ -141,6 +146,28 @@ function toSummary(attempt) {
 function copyQuestion({ text, options, correct, explanation }) {
   const mixed = shuffle(options);
   return { text, options: mixed, correct: mixed.indexOf(options[correct]), explanation };
+}
+
+// Страница теста до кнопки «Начать». Вопросов здесь нет, время не идёт.
+// activeAttemptId: начатая попытка, которую нужно продолжить
+export async function getTestInfo(userId, testId) {
+  const test = await getTest(testId);
+  const { lesson } = await getLessonForStudent(userId, test.lessonId);
+
+  const [{ _id, title, category }, existing] = await Promise.all([
+    getPublicCourse(lesson.courseId),
+    TestAttempt.findOne({ userId, testId, status: 'active' }),
+  ]);
+  const attempt = existing && (await settleAttempt(existing));
+
+  return {
+    _id: test._id,
+    timeLimit: test.timeLimit,
+    questionCount: test.questions.length,
+    lesson: { _id: lesson._id, title: lesson.title },
+    course: { _id, title, category },
+    activeAttemptId: attempt?.status === 'active' ? attempt._id : null,
+  };
 }
 
 // created: true, если попытка новая, false, если продолжаем начатую
@@ -267,6 +294,7 @@ export async function answerQuestion(userId, attemptId, { questionId, option }) 
     throw new AppError(409, 'ATTEMPT_FINISHED', 'Попытка уже завершена');
   }
 
-  // Правильный вариант не показываем, только верно или нет
-  return { questionId, isCorrect: saved.isCorrect, attempt: toSummary(current) };
+  // Правильный вариант не показываем, только верно или нет.
+  // option: засчитанный ответ. Он может быть другим, если на вопрос уже ответили раньше
+  return { questionId, option: saved.option, isCorrect: saved.isCorrect, attempt: toSummary(current) };
 }

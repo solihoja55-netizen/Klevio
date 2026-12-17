@@ -1,0 +1,49 @@
+.stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 170px;
+  padding: 24px 20px 0;
+  border-radius: 28px;
+}
+
+.hero {
+  width: 132px;
+  margin-bottom: -4px;
+}
+
+.piece {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 9px;
+  height: 13px;
+  border-radius: 2px;
+  animation: fly 1.1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes fly {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* Без анимации кусочки лежали бы на герое */
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    display: none;
+  }
+}
+
+@media (min-width: 801px) {
+  .stage {
+    min-height: 330px;
+    padding-top: 34px;
+  }
+
+  .hero {
+    width: 88%;
+  }
+}

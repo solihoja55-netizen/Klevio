@@ -6,6 +6,10 @@ import { idParamsSchema } from '../validators/commonValidator.js';
 
 const router = Router();
 
-router.post('/:id/attempts', requireAuth, validateParams(idParamsSchema), attemptController.start);
+const access = [requireAuth, validateParams(idParamsSchema)];
+
+// Начал ли ученик курс, проверяет attemptService
+router.get('/:id', access, attemptController.getTestInfo);
+router.post('/:id/attempts', access, attemptController.start);
 
 export default router;

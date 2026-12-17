@@ -204,6 +204,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | PUT /lessons/:id/complete | kursni boshlagan |
 | GET, PUT /lessons/:id/note | kursni boshlagan |
 | GET, POST /lessons/:id/ai | kursni boshlagan |
+| GET /tests/:id | kursni boshlagan, savollarsiz |
 | POST /tests/:id/attempts | kursni boshlagan |
 | GET /attempts/:id | urinish egasi |
 | POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi |
@@ -284,7 +285,6 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Avval mobil ekran, keyin kompyuter. Qorong'i va yorug' mavzu CSS o'zgaruvchilari orqali.
 - Takrorlanadigan qismlar `components/ui` ga chiqariladi.
 - Bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib boradi. Manzil bitta joyda: `app/page.js` dagi `START_HREF`.
-- **Test sahifasi tayyor bo'lgach:** `LessonFinish` dagi «Пройти тест» tugmasi ishlasin, `ru.json` dagi `lesson.finish.testLater` yozuvi o'chirilsin.
 - Hali tayyor bo'lmagan sahifalarga havola qo'yilmaydi.
 
 ## Ish tartibi
@@ -297,7 +297,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 6. Testlar, jonlar, olmoslar, kunlik mukofot
 - [x] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
 - [x] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
-- [ ] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
+- [x] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
 - [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, shaxmat masalalari (kuniga 1 ta, 2 olmos), so'z talaffuzi
 - [ ] 11. Admin paneli, mobil ko'rinish
 - [ ] 12. Telegram bot: /start, /words, /translate, /test, /grammar, /speak, /unlink va vazifa tekshirilgani haqida xabar

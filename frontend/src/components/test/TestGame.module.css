@@ -1,0 +1,14 @@
+.grid {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  max-width: 980px;
+  margin: auto;
+}
+
+@media (min-width: 801px) {
+  .grid {
+    grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+    gap: 40px;
+  }
+}
