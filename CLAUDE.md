@@ -307,6 +307,29 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 
 Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi, eslatmalar. Telegram bot TZ bo'yicha majburiy.
 
+### Qayerda to'xtadik (2026-12-17)
+
+10-qadam boshlandi, lekin kod hali yozilmagan: faqat backend, frontend va `design/prototype.html` o'qib chiqildi. `klevio_test` bazasi yaratilmagan. Branch: `feature/profile`, `main` ga qo'shilmagan.
+
+Foydalanuvchi bergan tartib: har bir qism alohida branch'da, tekshirilgach commit, `main` ga merge va push. `main` ga push darhol saytga chiqadi.
+
+- [ ] README'ga havolalar: https://klevio-nine.vercel.app va https://klevio.onrender.com
+- [ ] Profil: ism, davlat va viloyat, 10 qahramon, kiyilgan buyumlar, olmoslar va ularning tarixi, o'z kurslari, sevimlilar, mavzu, kunlik mukofot
+- [ ] Top: dunyo, davlat, viloyat, birinchi uchlik, «До N места нужно ещё». Teng natija va 3 kishidan kam ro'yxat sahifani buzmasin
+- [ ] Do'kon: bepul kiyib ko'rish, sotib olish, kiyish, yechish. Ikki marta bosish olmosni ikki marta yechmasin
+- [ ] Kunlik shaxmat masalasi: 2 olmos, yurishni faqat server tekshiradi, yechim javobdan oldin brauzerga kelmaydi. 30 ta «bir yurishda mot», har biri chess.js bilan tekshirilgan, yechimi bitta
+- [ ] Darsda so'z talaffuzi: `speechSynthesis`, kurs tilida. Ovoz bo'lmasa, shuni aytish
+
+Hammasida: yuklanish, xato va bo'sh holat, ikkala mavzu, 360px dan telefon, sarlavhada havolalar. Tekshiruv `klevio_test` da, keyin faqat u o'chiriladi. Oxirida ishchi baza uchun buyruqlar yoziladi.
+
+Kodda aniqlangani:
+
+- Top, do'kon, kiyish, kunlik mukofot, `/users/me/courses`, `/favorites`, `/purchases` va `/stats` uchun API tayyor.
+- Olmoslar tarixini qaytaradigan yo'l yo'q. `diamondTransactions.reason` da shaxmat masalasi uchun qiymat yo'q: hozir `daily | test | purchase`.
+- Topdagi `meta.me` da faqat `place` va `earned` bor, keyingi o'ringacha qancha qolgani yo'q.
+- `Character` shapka, ko'zoynak va bo'yin buyumini chizadi. Ramka va fon ranglari faqat `home/TryOn.js` ichida.
+- `ChessBoard` faqat ko'rsatadi, yurib bo'lmaydi. `chess.js` o'rnatilmagan.
+
 ## Keyingi bosqichlar (hozir qilinmaydi)
 
 2. Challenge, kunlik topshiriqlar, yutuqlar, kurslarga sharhlar
