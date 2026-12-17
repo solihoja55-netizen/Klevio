@@ -16,6 +16,15 @@
   font-weight: 700;
 }
 
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover {
+  border-color: var(--accent);
+}
+
 .number {
   display: grid;
   flex: none;

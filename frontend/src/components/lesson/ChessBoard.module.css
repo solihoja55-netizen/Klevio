@@ -1,0 +1,60 @@
+.wrapper {
+  max-width: 420px;
+  margin-top: 24px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  overflow: hidden;
+  border: 6px solid #6a3fd0;
+  border-radius: 14px;
+}
+
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #efe8ff;
+  color: #16294d;
+  font-size: clamp(26px, 5.4vw, 38px);
+  line-height: 1;
+}
+
+.dark {
+  background: #b593ff;
+}
+
+/* Белая фигура с тёмным контуром. paint-order рисует контур под заливкой, снаружи буквы */
+.white {
+  color: #fff;
+  -webkit-text-stroke: 3px #16294d;
+  paint-order: stroke fill;
+}
+
+/* Цифры слева и буквы снизу, чтобы называть поля */
+.rank,
+.file {
+  position: absolute;
+  color: #16294d;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  -webkit-text-stroke: 0;
+}
+
+.rank {
+  top: 2px;
+  left: 3px;
+}
+
+.file {
+  right: 3px;
+  bottom: 2px;
+}
+
+.turn {
+  margin: 10px 0 0;
+  font-weight: 700;
+}

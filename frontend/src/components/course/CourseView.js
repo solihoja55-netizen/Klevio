@@ -73,8 +73,11 @@ function CourseContent({ course }) {
       </Banner>
       <Section>
         <h2>{t.lessons}</h2>
-        {enrollment.stage === 'started' && <p className={styles.note}>{t.lessonsLater}</p>}
-        <LessonList lessons={course.lessons} completed={enrollment.progress?.completedLessons} />
+        <LessonList
+          lessons={course.lessons}
+          completed={enrollment.progress?.completedLessons}
+          isOpen={course.status === 'published'}
+        />
       </Section>
     </>
   );

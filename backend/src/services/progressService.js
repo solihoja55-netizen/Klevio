@@ -51,8 +51,14 @@ export async function enroll(userId, courseId) {
   }
 }
 
-function courseNotStarted() {
-  return new AppError(403, 'COURSE_NOT_STARTED', 'Сначала начните курс');
+// courseId нужен странице урока, чтобы дать ссылку на курс
+function courseNotStarted(courseId) {
+  return new AppError(403, 'COURSE_NOT_STARTED', 'Сначала начните курс', { courseId });
+}
+
+// Урок с тестом попадает в completedLessons после успешного теста, урок без теста — после отметки
+export function isLessonCompleted(progress, lessonId) {
+  return progress.completedLessons.some((id) => id.equals(lessonId));
 }
 
 // Урок открыт, если курс сейчас опубликован и пользователь его начал
@@ -67,7 +73,7 @@ export async function getLessonForStudent(userId, lessonId) {
 
   const progress = await Progress.findOne({ userId, courseId: lesson.courseId });
   if (!progress) {
-    throw courseNotStarted();
+    throw courseNotStarted(lesson.courseId);
   }
 
   return { lesson, progress };
@@ -94,7 +100,7 @@ export async function getCourseProgress(userId, courseId) {
 
   const progress = await Progress.findOne({ userId, courseId });
   if (!progress) {
-    throw courseNotStarted();
+    throw courseNotStarted(courseId);
   }
   return withPercent(progress);
 }

@@ -1,0 +1,16 @@
+.done {
+  color: var(--ok);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: var(--soft);
+}
+
+.error {
+  margin: 0;
+  color: var(--bad);
+  font-weight: 700;
+}

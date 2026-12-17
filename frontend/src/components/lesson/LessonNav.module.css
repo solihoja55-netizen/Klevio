@@ -1,0 +1,40 @@
+.nav {
+  display: grid;
+  gap: 12px;
+}
+
+.link {
+  min-width: 0;
+  padding: 14px 18px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 18px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.link:hover {
+  border-color: var(--accent);
+}
+
+.label {
+  display: block;
+  color: var(--accent);
+}
+
+.next {
+  text-align: right;
+}
+
+@media (min-width: 601px) {
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* «Следующий» всегда справа, даже если он один */
+  .next {
+    grid-column: 2;
+  }
+}
