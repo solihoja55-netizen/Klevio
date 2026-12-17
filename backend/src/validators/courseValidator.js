@@ -21,6 +21,13 @@ export const createCourseSchema = z.object(
       .trim()
       .max(2000, 'Описание не длиннее 2000 символов')
       .optional(),
+    icon: z
+      .string('Значок должен быть строкой')
+      .trim()
+      .min(1, 'Укажите значок')
+      .max(16, 'Значок не длиннее 16 символов')
+      .nullable()
+      .optional(),
     track: track.nullable().optional(),
     level,
     status: status.optional(),

@@ -3,8 +3,19 @@ import { ITEM_TYPES } from './ShopItem.js';
 
 const { Schema } = mongoose;
 
-// Герои: книга, калькулятор, шахматный конь, робот. Сами рисунки лежат на фронтенде
-export const HEROES = ['book', 'calc', 'knight', 'robot'];
+// Герои, по одному на раздел каталога. Сами рисунки лежат на фронтенде
+export const HEROES = [
+  'book', // книга
+  'calc', // калькулятор
+  'queen', // ферзь
+  'robot', // робот
+  'flask', // колба
+  'atom', // атом
+  'bulb', // лампочка
+  'globe', // глобус
+  'pig', // копилка
+  'paint', // палитра
+];
 
 const userSchema = new Schema(
   {

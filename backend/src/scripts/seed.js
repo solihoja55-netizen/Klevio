@@ -1,12 +1,16 @@
 // Запуск: npm run seed
-// Создаёт разделы, курсы и товары магазина. Что уже есть в базе, не трогает, поэтому запускать можно много раз
+// Создаёт разделы, курсы и товары магазина. Запускать можно много раз: копий не будет.
+// В том, что уже есть, меняет только две вещи: добавляет курсу значок, если его нет,
+// и заменяет старого героя knight на queen
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { ShopItem } from '../models/ShopItem.js';
+import { User } from '../models/User.js';
 import { createCourse } from '../services/courseService.js';
 import { TRACK_CODES, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js';
+import { GENERAL_COURSES } from './generalCourses.js';
 
 const categories = [
   { slug: 'languages', name: 'Языки', icon: '🌐' },
@@ -57,7 +61,7 @@ async function seedCategories() {
 }
 
 // Для каждого направления создаём 6 курсов: от A0 до C1
-async function seedCourses() {
+async function seedTrackCourses() {
   const languages = await Category.findOne({ slug: 'languages' });
   const chess = await Category.findOne({ slug: 'chess' });
   let created = 0;
@@ -79,7 +83,30 @@ async function seedCourses() {
   }
 
   const total = TRACK_CODES.length * TRACK_LEVELS.length;
-  console.log(`Курсы: создано ${created}, уже было ${total - created}`);
+  console.log(`Языки и шахматы: создано ${created}, уже было ${total - created}`);
+}
+
+// Курсы остальных разделов. Узнаём их по разделу и названию
+async function seedGeneralCourses() {
+  let created = 0;
+  let total = 0;
+
+  for (const [slug, courses] of Object.entries(GENERAL_COURSES)) {
+    const { _id: categoryId } = await Category.findOne({ slug });
+    total += courses.length;
+
+    for (const [title, icon] of courses) {
+      if (await Course.exists({ categoryId, title })) {
+        // Значок, который выбрал админ, не меняем
+        await Course.updateOne({ categoryId, title, icon: null }, { icon });
+      } else {
+        await createCourse({ categoryId, title, icon, level: 'beginner', status: 'soon' });
+        created += 1;
+      }
+    }
+  }
+
+  console.log(`Остальные курсы: создано ${created}, уже было ${total - created}`);
 }
 
 async function seedShopItems() {
@@ -95,11 +122,19 @@ async function seedShopItems() {
   console.log(`Товары: создано ${created}, уже было ${shopItems.length - created}`);
 }
 
+// Раньше шахматным героем был конь, теперь ферзь
+async function replaceKnight() {
+  const { modifiedCount } = await User.updateMany({ hero: 'knight' }, { hero: 'queen' });
+  console.log(`Герой knight заменён на queen: ${modifiedCount}`);
+}
+
 try {
   await connectDB();
   await seedCategories();
-  await seedCourses();
+  await seedTrackCourses();
+  await seedGeneralCourses();
   await seedShopItems();
+  await replaceKnight();
 } catch (error) {
   console.error('Ошибка:', error.message);
   process.exitCode = 1;
