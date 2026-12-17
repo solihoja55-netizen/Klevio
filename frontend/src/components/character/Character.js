@@ -13,22 +13,28 @@ const SLOTS = ['neck', 'eyes', 'hat'];
 export function Character({ hero, state = 'idle', wear = {}, decorative = false, className = '' }) {
   // Незнакомый герой не должен ломать страницу
   const name = HEROES[hero] ? hero : 'book';
-  const Body = HEROES[name];
   const label = decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': ru.heroes[name] };
 
   return (
-    <svg
-      viewBox="-10 -4 120 140"
-      className={`${styles.character} ${styles[name]} ${styles[state]} ${className}`}
-      {...label}
-    >
+    <svg viewBox="-10 -4 120 140" className={`${styles.character} ${className}`} {...label}>
+      <CharacterFigure hero={name} state={state} wear={wear} />
+    </svg>
+  );
+}
+
+// Только рисунок, без <svg>. Нужен, чтобы поставить героя внутрь другой картинки
+export function CharacterFigure({ hero, state = 'idle', wear = {} }) {
+  const Body = HEROES[hero];
+
+  return (
+    <g className={`${styles[hero]} ${styles[state]}`}>
       <g className={styles.body}>
         <Body sad={state === 'sad'} />
         {SLOTS.map((slot) => (
-          <Accessory key={slot} slot={slot} code={wear[slot]} hero={name} />
+          <Accessory key={slot} slot={slot} code={wear[slot]} hero={hero} />
         ))}
       </g>
-    </svg>
+    </g>
   );
 }
 

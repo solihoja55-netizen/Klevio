@@ -12,6 +12,8 @@
   --gold: #ffc83d;
   --ok: #1c7a44;
   --bad: #c0301a;
+  --ok-bg: #e3f8ec;
+  --bad-bg: #ffe9e4;
   --limb: #16294d; /* руки и ноги героев */
   --navy: #16294d; /* подвал: тёмный в обеих темах */
 }
@@ -30,12 +32,21 @@
   --limb: #8fb0ea;
   --ok: #7fd6a0;
   --bad: #ff9a86;
+  --ok-bg: #17382a;
+  --bad-bg: #42201c;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Плавная прокрутка к #id, если человек не отключил движение */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

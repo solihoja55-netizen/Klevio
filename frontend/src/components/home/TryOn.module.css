@@ -1,0 +1,68 @@
+.grid {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.ring {
+  --ring: #cfe3ff;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  border: 18px solid var(--ring);
+  border-radius: 50%;
+  background: var(--tint);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+:global([data-theme='dark']) .ring {
+  --ring: #35507f;
+}
+
+.hero {
+  width: 56%;
+}
+
+.subtitle {
+  margin: 0 0 10px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.swatch {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 5px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--line);
+  cursor: pointer;
+}
+
+.swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 4px var(--accent);
+}
+
+.swatch:focus-visible {
+  outline-offset: 5px;
+}
+
+@media (min-width: 801px) {
+  .grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .ring {
+    max-width: 300px;
+  }
+}

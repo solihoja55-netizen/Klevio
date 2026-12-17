@@ -1,0 +1,70 @@
+.grid {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  border: 6px solid #6a3fd0;
+  border-radius: 14px;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: #efe8ff;
+  color: #16294d;
+  font-size: clamp(26px, 5.4vw, 38px);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.square:disabled {
+  cursor: default;
+}
+
+.square:focus-visible {
+  outline-color: #16294d;
+  outline-offset: -4px;
+}
+
+.dark {
+  background: #b593ff;
+}
+
+.rook {
+  background: #ffc83d;
+}
+
+/* Белая фигура с тёмным контуром. paint-order рисует контур под заливкой, снаружи буквы */
+.white {
+  color: #fff;
+  -webkit-text-stroke: 3px #16294d;
+  paint-order: stroke fill;
+}
+
+.queen {
+  width: 120px;
+  margin-bottom: 8px;
+}
+
+.message {
+  min-height: 52px;
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (min-width: 801px) {
+  .grid {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 44px;
+  }
+}

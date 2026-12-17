@@ -1,0 +1,71 @@
+.heroes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px 8px 10px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 18px;
+  background: var(--bg);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.hero:hover,
+.hero[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.small {
+  width: 46px;
+}
+
+.duel {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.big {
+  max-width: 120px;
+}
+
+.question {
+  margin: 0 0 16px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+/* Место под ответ занято заранее, чтобы страница не прыгала */
+.result {
+  min-height: 48px;
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
+.correct {
+  color: var(--ok);
+}
+
+.wrong {
+  color: var(--bad);
+}
+
+@media (min-width: 801px) {
+  .duel {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 34px;
+    min-height: 330px;
+  }
+
+  .big {
+    max-width: 200px;
+  }
+}

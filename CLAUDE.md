@@ -78,6 +78,7 @@ klevio/
         ├── components/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
         │   ├── layout/        # Header, Footer, AdminSidebar
+        │   ├── home/          # bosh sahifa bo'limlari
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
@@ -277,6 +278,8 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Har bir sahifada loading, bo'sh holat va xato holati bor.
 - Avval mobil ekran, keyin kompyuter. Qorong'i va yorug' mavzu CSS o'zgaruvchilari orqali.
 - Takrorlanadigan qismlar `components/ui` ga chiqariladi.
+- **Katalog tayyor bo'lgach:** bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib borsin. Hozir ular `#question` ga (qahramon savoliga) tushiradi. Manzil bitta joyda: `app/page.js` dagi `START_HREF`.
+- Hali tayyor bo'lmagan sahifalarga havola qo'yilmaydi.
 
 ## Ish tartibi
 

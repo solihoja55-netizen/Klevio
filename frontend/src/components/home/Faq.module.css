@@ -1,0 +1,18 @@
+.item {
+  padding: 4px 0;
+  border-top: 2px solid var(--line);
+}
+
+.question {
+  min-height: 48px;
+  padding: 14px 0;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.answer {
+  margin: 0;
+  padding-bottom: 14px;
+  color: var(--soft);
+}

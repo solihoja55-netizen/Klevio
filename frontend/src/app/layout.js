@@ -32,7 +32,13 @@ const themeScript = `
 export default function RootLayout({ children }) {
   return (
     // suppressHydrationWarning: скрипт добавляет data-theme, которого не было в ответе сервера
-    <html lang="ru" className={nunito.variable} suppressHydrationWarning>
+    // data-scroll-behavior: при переходе на другую страницу прокрутка мгновенная
+    <html
+      lang="ru"
+      className={nunito.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -112,7 +112,7 @@ function Flask({ sad }) {
     <>
       <Legs left={34} right={66} top={112} />
       <Arms y={92} left={16} right={84} />
-      <path d="M39 8v26L9 98q-6 20 14 20h54q20 0 14-20L61 34V8z" fill="#f4feff" />
+      <path d="M39 8v26L9 98q-6 20 14 20h54q20 0 14-20L61 34V8z" fill="#f4feff" stroke="#8fc7d6" strokeWidth="2" />
       <path d="M27 60q12-7 23 0t23 0l18 38q6 20-14 20H23q-20 0-14-20z" fill="#37c77f" />
       <rect x="33" y="2" width="34" height="10" rx="5" fill="#8fc7d6" />
       <circle className={styles.bubble} cx="45" cy="56" r="4" fill="#37c77f" />
