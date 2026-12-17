@@ -1,0 +1,45 @@
+.homework {
+  margin-top: 36px;
+}
+
+.card {
+  max-width: 720px;
+  margin-top: 14px;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 22px;
+  background: var(--bg);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.locked {
+  margin: 0;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.multiline {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.result {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--tint);
+}
+
+.result p {
+  margin: 6px 0 0;
+}
+
+.error {
+  color: var(--bad);
+  font-weight: 700;
+}

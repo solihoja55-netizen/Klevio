@@ -146,6 +146,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 
 - Davlat va viloyat kod bilan saqlanadi (`UZ`, `samarkand`), ro'yxat `utils/locations.js` da. Viloyatlar hozircha faqat O'zbekistonda.
 - `submissions.version` har o'zgarishda oshadi. Admin bahoni shu `version` bilan yuboradi; ish o'zgargan bo'lsa, 409.
+- Uy vazifasi dars o'tilgandan keyin ochiladi: testi bor darsda test topshirilgach, testsiz darsda «Урок пройден» belgisidan keyin. Yopiq vazifaning faqat nomi qaytadi, topshirishga urinish — 403 `ASSIGNMENT_LOCKED`.
 - `graded` ishni o'quvchi o'zgartira olmaydi. Topshirilgan ishi bor vazifa va uning darsi o'chirilmaydi.
 - Sotib olingan mahsulot o'chirilmaydi va turi o'zgarmaydi, faqat `isActive: false` qilinadi.
 - Reytingga faqat `user` roli va 0 dan ko'p olmosi borlar kiradi. Olmos teng bo'lsa, o'rin ham teng.
@@ -283,7 +284,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Avval mobil ekran, keyin kompyuter. Qorong'i va yorug' mavzu CSS o'zgaruvchilari orqali.
 - Takrorlanadigan qismlar `components/ui` ga chiqariladi.
 - Bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib boradi. Manzil bitta joyda: `app/page.js` dagi `START_HREF`.
-- **Dars sahifasi tayyor bo'lgach:** `LessonList` dagi darslar havolaga aylansin, `ru.json` dagi `course.lessonsLater` yozuvi o'chirilsin.
+- **Test sahifasi tayyor bo'lgach:** `LessonFinish` dagi «Пройти тест» tugmasi ishlasin, `ru.json` dagi `lesson.finish.testLater` yozuvi o'chirilsin.
 - Hali tayyor bo'lmagan sahifalarga havola qo'yilmaydi.
 
 ## Ish tartibi

@@ -44,3 +44,8 @@
 .control:disabled {
   opacity: 0.6;
 }
+
+/* Высоту большого поля можно менять, ширину нет: форма не должна вылезти за экран */
+textarea.control {
+  resize: vertical;
+}

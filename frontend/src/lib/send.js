@@ -14,7 +14,8 @@ export class ApiError extends Error {
     super(message ?? ru.error.noAnswer);
     this.status = status; // 0 — ответа не было совсем
     this.code = code;
-    this.details = details ?? []; // [{ field, message }]
+    // Ошибки полей: [{ field, message }]. У COURSE_NOT_STARTED здесь { courseId }
+    this.details = details ?? [];
   }
 
   // Сервер спит, перезапускается или нет интернета

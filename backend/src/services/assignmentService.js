@@ -18,9 +18,14 @@ export async function listAssignments({ lessonId, page, limit }) {
   return { assignments, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
 }
 
-// Задания урока вместе с работой самого ученика. Если он ещё не сдавал, submission: null
-export async function listForStudent(userId, lessonId) {
+// Задания урока вместе с работой самого ученика. Если он ещё не сдавал, submission: null.
+// isOpen: урок пройден. До этого отдаём только названия, без условия задания
+export async function listForStudent(userId, lessonId, { isOpen }) {
   const assignments = await Assignment.find({ lessonId }).sort({ _id: 1 });
+  if (!isOpen) {
+    return assignments.map(({ _id, title }) => ({ _id, title, isOpen }));
+  }
+
   const submissions = await Submission.find({
     userId,
     assignmentId: mongoose.trusted({ $in: assignments.map((item) => item._id) }),
@@ -28,6 +33,7 @@ export async function listForStudent(userId, lessonId) {
 
   return assignments.map((assignment) => ({
     ...assignment.toJSON(),
+    isOpen,
     submission: submissions.find((item) => item.assignmentId.equals(assignment._id)) ?? null,
   }));
 }

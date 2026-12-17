@@ -1,0 +1,17 @@
+/* Высота постоянная: страница не дёргается, когда надпись меняется */
+.status {
+  min-height: 24px;
+  margin: -8px 0 8px;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.status.saved {
+  color: var(--ok);
+}
+
+.status.error,
+.error {
+  color: var(--bad);
+  font-weight: 700;
+}

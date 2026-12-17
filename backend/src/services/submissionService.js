@@ -3,12 +3,17 @@ import { Submission } from '../models/Submission.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { getAssignment } from './assignmentService.js';
-import { getLessonForStudent } from './progressService.js';
+import { getLessonForStudent, isLessonCompleted } from './progressService.js';
 
 // Сдать работу или изменить её, пока она не оценена
 export async function submitWork(userId, assignmentId, { text = '', url = null }) {
   const assignment = await getAssignment(assignmentId);
-  await getLessonForStudent(userId, assignment.lessonId); // проверяет, что курс начат
+  const { progress } = await getLessonForStudent(userId, assignment.lessonId); // и проверяет, что курс начат
+
+  // Страница прячет форму сама, но запрос можно отправить и без неё
+  if (!isLessonCompleted(progress, assignment.lessonId)) {
+    throw new AppError(403, 'ASSIGNMENT_LOCKED', 'Задание откроется, когда вы пройдёте урок');
+  }
   return saveWork(userId, assignmentId, { text, url });
 }
 

@@ -5,7 +5,7 @@ import styles from './Banner.module.css';
 
 // Верх страницы раздела или курса: цвет и герой раздела.
 // back: ссылка на уровень выше, { href, text }
-export function Banner({ hero, back, title, children }) {
+export function Banner({ hero, heroState, back, title, children }) {
   return (
     <section className={styles.banner} style={HERO_THEMES[hero]}>
       <div className={styles.inner}>
@@ -14,7 +14,7 @@ export function Banner({ hero, back, title, children }) {
           <h1>{title}</h1>
           {children}
         </div>
-        <Character hero={hero} className={styles.hero} decorative />
+        <Character hero={hero} state={heroState} className={styles.hero} decorative />
       </div>
     </section>
   );
