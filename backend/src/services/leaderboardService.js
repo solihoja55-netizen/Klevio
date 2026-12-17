@@ -47,7 +47,7 @@ export async function getLeaderboard({ scope, page, limit }, user) {
   const [users, total] = await Promise.all([
     // Только то, что можно показывать всем: email здесь быть не должно
     User.find(filter)
-      .select('name avatar country region diamonds.earned equipped')
+      .select('name avatar hero country region diamonds.earned equipped')
       .populate(EQUIPPED_ITEMS)
       .sort({ 'diamonds.earned': -1, _id: 1 })
       .skip(skip)
@@ -66,6 +66,7 @@ export async function getLeaderboard({ scope, page, limit }, user) {
       place,
       name: item.name,
       avatar: item.avatar,
+      hero: item.hero,
       country: item.country,
       region: item.region,
       equipped: item.equipped,

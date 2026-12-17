@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const { Schema } = mongoose;
 
-export const ITEM_TYPES = ['frame', 'background', 'badge'];
+export const ITEM_TYPES = ['frame', 'background', 'badge', 'hat', 'eyes', 'neck'];
 
 const shopItemSchema = new Schema(
   {

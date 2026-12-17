@@ -31,6 +31,16 @@ const shopItems = [
   { type: 'background', image: 'background-space', name: 'Фон «Космос»', price: 25 },
   { type: 'badge', image: 'badge-star', name: 'Значок «Звезда»', price: 8 },
   { type: 'badge', image: 'badge-crown', name: 'Значок «Корона»', price: 15 },
+  { type: 'hat', image: 'hat-party', name: 'Колпак', price: 4 },
+  { type: 'hat', image: 'hat-cap', name: 'Кепка', price: 6 },
+  { type: 'hat', image: 'hat-top', name: 'Цилиндр', price: 10 },
+  { type: 'hat', image: 'hat-phones', name: 'Наушники', price: 12 },
+  { type: 'hat', image: 'hat-grad', name: 'Шапка выпускника', price: 15 },
+  { type: 'hat', image: 'hat-crown', name: 'Корона', price: 30 },
+  { type: 'eyes', image: 'eyes-round', name: 'Круглые очки', price: 7 },
+  { type: 'eyes', image: 'eyes-sun', name: 'Тёмные очки', price: 8 },
+  { type: 'neck', image: 'neck-bow', name: 'Бабочка', price: 5 },
+  { type: 'neck', image: 'neck-medal', name: 'Медаль', price: 9 },
 ];
 
 async function seedCategories() {

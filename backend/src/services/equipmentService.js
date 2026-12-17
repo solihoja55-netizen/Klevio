@@ -9,7 +9,7 @@ export const EQUIPPED_ITEMS = ITEM_TYPES.map((type) => ({
   select: 'type name image',
 }));
 
-// data: { frame, background, badge }, где значение — id товара или null, чтобы снять.
+// data: { frame, hat, … } (типы из ITEM_TYPES), где значение — id товара или null, чтобы снять.
 // Места, которых нет в запросе, не меняются
 export async function updateEquipment(userId, data) {
   const changes = {};

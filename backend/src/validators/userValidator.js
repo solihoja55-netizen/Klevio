@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { HEROES } from '../models/User.js';
 import { COUNTRY_CODES } from '../utils/locations.js';
 import { userName } from './authValidator.js';
 import { makeUpdateSchema, NOT_JSON, pagination, searchText } from './commonValidator.js';
@@ -12,6 +13,7 @@ export const updateProfileSchema = makeUpdateSchema(
     {
       name: userName,
       avatar: z.enum(AVATARS, 'Выберите аватар из списка').nullable(),
+      hero: z.enum(HEROES, `hero: ${HEROES.join(', ')}`),
       country: z.enum(COUNTRY_CODES, 'Выберите страну из списка').nullable(),
       region: z.string('Выберите область из списка').max(50, 'Выберите область из списка').nullable(),
       theme: z.enum(['light', 'dark'], 'theme: light, dark'),

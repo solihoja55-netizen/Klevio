@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
+import { ITEM_TYPES } from './ShopItem.js';
 
 const { Schema } = mongoose;
+
+// Герои: книга, калькулятор, шахматный конь, робот. Сами рисунки лежат на фронтенде
+export const HEROES = ['book', 'calc', 'knight', 'robot'];
 
 const userSchema = new Schema(
   {
@@ -14,6 +18,7 @@ const userSchema = new Schema(
     country: { type: String, default: null }, // код ISO, например UZ
     region: { type: String, default: null }, // код из utils/locations.js
     avatar: { type: String, default: null },
+    hero: { type: String, enum: HEROES, default: 'book' },
 
     diamonds: {
       balance: { type: Number, default: 0, min: 0 }, // можно потратить в магазине
@@ -22,12 +27,13 @@ const userSchema = new Schema(
 
     favorites: [{ type: Schema.Types.ObjectId, ref: 'Course' }],
 
-    // Надетые предметы из магазина
-    equipped: {
-      frame: { type: Schema.Types.ObjectId, ref: 'ShopItem', default: null },
-      background: { type: Schema.Types.ObjectId, ref: 'ShopItem', default: null },
-      badge: { type: Schema.Types.ObjectId, ref: 'ShopItem', default: null },
-    },
+    // Надетые предметы из магазина: по одному месту на каждый тип товара
+    equipped: Object.fromEntries(
+      ITEM_TYPES.map((type) => [
+        type,
+        { type: Schema.Types.ObjectId, ref: 'ShopItem', default: null },
+      ]),
+    ),
 
     theme: { type: String, enum: ['light', 'dark'], default: 'light' },
 

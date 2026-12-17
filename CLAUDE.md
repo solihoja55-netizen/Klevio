@@ -103,7 +103,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, role, country, region, avatar, diamonds { balance, earned }, favorites [courseId], equipped { frame, background, badge }, theme, telegramId |
+| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], equipped { frame, background, badge, hat, eyes, neck }, theme, telegramId |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, track, level, status, country, flag |
@@ -116,11 +116,11 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
 | diamondTransactions | userId, amount, reason, sourceId, key (unique) |
-| shopItems | type (frame, background, badge), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
+| shopItems | type (frame, background, badge, hat, eyes, neck), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
 | purchases | userId + itemId (unique), price, createdAt |
 | auditLogs | adminId, action, target { type, id, name }, fields, details, createdAt |
 
-Qiymatlar: kurs `soon | published | hidden`; daraja — `track` bor kurslarda `A0 | A1 | A2 | B1 | B2 | C1`, qolganlarida `beginner | intermediate | advanced`; vazifa `submitted | returned | graded`; urinish `active | passed | failed`.
+Qiymatlar: qahramon (`hero`) `book | calc | knight | robot`, odatda `book`; kurs `soon | published | hidden`; daraja — `track` bor kurslarda `A0 | A1 | A2 | B1 | B2 | C1`, qolganlarida `beginner | intermediate | advanced`; vazifa `submitted | returned | graded`; urinish `active | passed | failed`.
 
 O'quvchilari bor kurs o'chirilmaydi, faqat yashiriladi.
 

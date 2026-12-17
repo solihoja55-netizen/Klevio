@@ -7,7 +7,7 @@ const type = z.enum(ITEM_TYPES, `type: ${ITEM_TYPES.join(', ')}`);
 const designCode = z
   .string()
   .max(50)
-  .regex(/^(frame|background|badge)(-[a-z0-9]+)+$/);
+  .regex(new RegExp(`^(${ITEM_TYPES.join('|')})(-[a-z0-9]+)+$`));
 
 export const createShopItemSchema = z.object(
   {
