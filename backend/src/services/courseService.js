@@ -73,11 +73,15 @@ export async function findVisibleCourse(id) {
   return course;
 }
 
-// Курс и названия его уроков. Содержание здесь не отдаём: оно для тех, кто начал курс.
+// Курс, его раздел и названия уроков. Содержание здесь не отдаём: оно для тех, кто начал курс.
+// По разделу сайт узнаёт, какой герой ведёт курс
 export async function getPublicCourse(id) {
   const course = await findVisibleCourse(id);
-  const lessons = await Lesson.find({ courseId: id }).select('title order').sort({ order: 1, _id: 1 });
-  return { ...course.toJSON(), lessons };
+  const [category, lessons] = await Promise.all([
+    Category.findById(course.categoryId).select('name slug'),
+    Lesson.find({ courseId: id }).select('title order').sort({ order: 1, _id: 1 }),
+  ]);
+  return { ...course.toJSON(), category, lessons };
 }
 
 export async function getCourse(id) {

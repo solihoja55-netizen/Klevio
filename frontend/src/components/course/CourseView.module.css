@@ -1,0 +1,13 @@
+.flag {
+  margin-bottom: 14px;
+}
+
+/* Описание пишет админ: сохраняем его абзацы */
+.description {
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+
+.note {
+  color: var(--soft);
+}

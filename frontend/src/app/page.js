@@ -6,16 +6,15 @@ import { MateInOne } from '@/components/home/MateInOne';
 import { Team } from '@/components/home/Team';
 import { TryOn } from '@/components/home/TryOn';
 
-// Каталога ещё нет, поэтому кнопки прокручивают к вопросу от героя.
-// Когда появится каталог, поменять на /courses
-const START_HREF = '#question';
+// Сюда ведут кнопки «Начать учиться» и «Выбрать курс»
+const START_HREF = '/courses';
 
 export default function HomePage() {
   return (
     <>
       <Intro startHref={START_HREF} />
       <HowItWorks />
-      <HeroQuiz id="question" />
+      <HeroQuiz />
       <MateInOne />
       <TryOn />
       <Faq />

@@ -57,7 +57,8 @@ klevio/
         │   ├── not-found.js                 # 404
         │   ├── login/page.js
         │   ├── register/page.js
-        │   ├── courses/page.js              # katalog
+        │   ├── courses/page.js              # katalog: 10 bo'lim va qidiruv
+        │   ├── categories/[slug]/page.js    # bo'lim: kurslar yoki darajalar zinasi
         │   ├── courses/[id]/page.js         # kurs
         │   ├── lessons/[id]/page.js         # dars
         │   ├── tests/[id]/page.js           # test
@@ -136,6 +137,7 @@ Kurs qoidalari:
 - Darssiz kursni `published` qilib bo'lmaydi. `published` kursning oxirgi darsi o'chirilmaydi.
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
+- `GET /categories` har bir bo'limda `courseCount` ni qaytaradi, `hidden` kurslar sanalmaydi. `GET /courses/:id` kursning bo'limini ham qaytaradi: `category { name, slug }`.
 - Progress foizini backend kursda hozir bor darslar bo'yicha hisoblaydi (0–100), bazada saqlanmaydi.
 - Eslatmani faqat muallifi ko'radi. Bo'sh matn eslatmani o'chiradi.
 - `soon` kurs katalogda «Скоро» belgisi bilan ko'rinadi, lekin uni boshlab bo'lmaydi. Faqat `published` kurs boshlanadi.
@@ -280,7 +282,8 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Har bir sahifada loading, bo'sh holat va xato holati bor.
 - Avval mobil ekran, keyin kompyuter. Qorong'i va yorug' mavzu CSS o'zgaruvchilari orqali.
 - Takrorlanadigan qismlar `components/ui` ga chiqariladi.
-- **Katalog tayyor bo'lgach:** bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib borsin. Hozir ular `#question` ga (qahramon savoliga) tushiradi. Manzil bitta joyda: `app/page.js` dagi `START_HREF`.
+- Bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib boradi. Manzil bitta joyda: `app/page.js` dagi `START_HREF`.
+- **Dars sahifasi tayyor bo'lgach:** `LessonList` dagi darslar havolaga aylansin, `ru.json` dagi `course.lessonsLater` yozuvi o'chirilsin.
 - Hali tayyor bo'lmagan sahifalarga havola qo'yilmaydi.
 
 ## Ish tartibi

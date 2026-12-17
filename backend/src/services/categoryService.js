@@ -19,8 +19,22 @@ async function saveCategory(category) {
   }
 }
 
+// Разделы с числом курсов. Считаем одним запросом на все разделы. Скрытые курсы не входят
 export async function listCategories() {
-  return Category.find().sort({ order: 1, name: 1 });
+  const [categories, counts] = await Promise.all([
+    Category.find().sort({ order: 1, name: 1 }),
+    Course.aggregate([
+      { $match: { status: { $ne: 'hidden' } } },
+      { $group: { _id: '$categoryId', count: { $sum: 1 } } },
+    ]),
+  ]);
+
+  // Раздела без курсов в counts нет, для него ставим 0
+  const countById = new Map(counts.map(({ _id, count }) => [String(_id), count]));
+  return categories.map((category) => ({
+    ...category.toJSON(),
+    courseCount: countById.get(category.id) ?? 0,
+  }));
 }
 
 export async function getCategory(id) {

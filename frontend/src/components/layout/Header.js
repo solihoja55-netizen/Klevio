@@ -11,6 +11,9 @@ export function Header() {
         <Link href="/" className={styles.logo}>
           Klevio
         </Link>
+        <Link href="/courses" className={styles.link}>
+          {ru.header.courses}
+        </Link>
       </nav>
       <AccountMenu />
       <ThemeToggle />
