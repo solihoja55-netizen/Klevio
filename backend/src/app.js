@@ -5,7 +5,6 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { identifyClient } from './middleware/identifyClient.js';
-import { logProxyChain } from './middleware/logProxyChain.js';
 import { notFound } from './middleware/notFound.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import { requireDatabase } from './middleware/requireDatabase.js';
@@ -41,7 +40,7 @@ app.get('/health', (req, res) => {
 });
 
 // Общий лимит. Стоит до разбора тела, чтобы лишний запрос не тратил ресурсы
-app.use('/api', logProxyChain, identifyClient, apiLimiter, requireDatabase);
+app.use('/api', identifyClient, apiLimiter, requireDatabase);
 
 // Разбираем JSON из тела запроса в req.body
 app.use(express.json());

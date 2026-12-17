@@ -269,7 +269,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 5. Kursni boshlash, progress, sevimlilar, eslatmalar
 - [x] 6. Testlar, jonlar, olmoslar, kunlik mukofot
 - [x] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
-- [ ] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
+- [x] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
 - [ ] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
 - [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, shaxmat masalalari (kuniga 1 ta, 2 olmos), so'z talaffuzi
 - [ ] 11. Admin paneli, mobil ko'rinish

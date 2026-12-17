@@ -20,8 +20,6 @@ const envSchema = z.object({
   ),
   // Секрет, по которому узнаём запросы от нашего Next.js. Не задан — заголовку с IP не верим
   PROXY_SECRET: optional(z.string().min(32, 'должна быть не короче 32 символов').optional()),
-  // ВРЕМЕННО, удалить после измерения числа прокси
-  LOG_PROXY_CHAIN: optional(z.enum(['true', 'false'], 'должна быть true или false').default('false')),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -43,5 +41,4 @@ export const env = {
   clientUrl: new URL(result.data.CLIENT_URL).origin,
   trustProxyHops: result.data.TRUST_PROXY_HOPS,
   proxySecret: result.data.PROXY_SECRET,
-  logProxyChain: result.data.LOG_PROXY_CHAIN === 'true',
 };
