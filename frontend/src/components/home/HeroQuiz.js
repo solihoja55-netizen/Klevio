@@ -12,7 +12,7 @@ const t = ru.home.quiz;
 const HEROES = Object.keys(t.questions);
 
 // Разминка на главной. Это не тест: алмазы не начисляются, поэтому ответы лежат прямо в ru.json
-export function HeroQuiz({ id }) {
+export function HeroQuiz() {
   const [hero, setHero] = useState(HEROES[0]);
   const [answer, setAnswer] = useState(null); // номер выбранного варианта
 
@@ -32,7 +32,7 @@ export function HeroQuiz({ id }) {
   }
 
   return (
-    <Section tone="tint" id={id}>
+    <Section tone="tint">
       <SectionTitle title={t.title} text={t.text} />
       <div className={styles.heroes} role="group" aria-label={t.heroes}>
         {HEROES.map((name) => (

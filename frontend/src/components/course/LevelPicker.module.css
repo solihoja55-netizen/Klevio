@@ -1,0 +1,137 @@
+.tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 20px;
+}
+
+/* Кнопки и ступени белые в обеих темах: они стоят на синем */
+.track {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 16px 0 11px;
+  border: 0;
+  border-bottom: 4px solid #a9c9f7;
+  border-radius: 14px;
+  background: #fff;
+  color: #16294d;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.track[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: #16294d;
+  color: #fff;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+  margin-bottom: 16px;
+}
+
+.title h1 {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Телефон: ступени лежат друг под другом и становятся шире */
+.ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder li {
+  width: calc(80% + var(--step) * 4%);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #16294d;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Открытый уровень заметен сразу */
+.open {
+  background: #16294d;
+  color: #fff;
+}
+
+.level {
+  flex: none;
+  width: 32px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.about {
+  flex: 1;
+  min-width: 0;
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
+/* Компьютер: настоящая лестница, каждая ступень выше прошлой */
+@media (min-width: 801px) {
+  .ladder {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 0;
+    height: 310px;
+  }
+
+  .ladder li {
+    flex: 1;
+    min-width: 0;
+    height: calc(50% + var(--step) * 10%);
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    height: 100%;
+    padding: 12px;
+    border-top: 9px solid #bcd8ff;
+    border-left: 1px solid #cfe1fb;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .open {
+    border-top-color: var(--gold);
+  }
+
+  .level {
+    width: auto;
+    font-size: 25px;
+  }
+
+  .about {
+    flex: none;
+    max-width: 100%;
+  }
+}

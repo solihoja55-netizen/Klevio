@@ -1,16 +1,17 @@
 import { useId } from 'react';
 import styles from './Field.module.css';
 
+// hideLabel: подпись слышат только программы чтения экрана (например, у строки поиска)
 // Общая обёртка поля: подпись, подсказка и текст ошибки.
 // children — функция, она получает свойства, которые связывают поле с подписью и ошибкой
-export function Field({ label, hint, error, children }) {
+export function Field({ label, hideLabel, hint, error, children }) {
   const id = useId();
   const noteId = `${id}-note`;
   const note = error || hint;
 
   return (
     <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
+      <label htmlFor={id} className={hideLabel ? 'visually-hidden' : styles.label}>
         {label}
       </label>
       {children({

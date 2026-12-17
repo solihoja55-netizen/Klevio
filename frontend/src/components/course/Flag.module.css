@@ -1,0 +1,17 @@
+.flag {
+  display: block;
+  flex: none;
+  box-shadow: 0 0 0 1px #0002;
+}
+
+.small {
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.big {
+  width: clamp(66px, 9vw, 96px);
+  height: auto;
+  border-radius: 10px;
+}

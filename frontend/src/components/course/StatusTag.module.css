@@ -1,0 +1,28 @@
+/* Карточки одного цвета в обеих темах, поэтому и метки тоже */
+.tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.soon {
+  background: #edf4ff;
+  color: #16294d;
+}
+
+.open {
+  background: #1c7a44;
+  color: #fff;
+}
+
+.lock {
+  width: 13px;
+  height: 13px;
+}

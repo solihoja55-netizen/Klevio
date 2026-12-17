@@ -138,6 +138,12 @@
   animation: wave 1.3s ease-in-out infinite alternate;
 }
 
+/* Когда рядом много одинаковых героев, --delay не даёт им двигаться в такт */
+.idle .body,
+.idle .arm {
+  animation-delay: var(--delay, 0s);
+}
+
 /* win: радуется */
 .win.book .body {
   animation: joy 0.55s ease-in-out infinite alternate;

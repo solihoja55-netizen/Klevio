@@ -1,0 +1,22 @@
+.soon {
+  margin-top: 12px;
+}
+
+.hint {
+  margin: 14px 0 0;
+}
+
+.problem {
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.progress {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* Серый текст на цветном фоне плохо виден */
+.slow span {
+  color: inherit;
+}

@@ -1,0 +1,45 @@
+.banner {
+  padding: clamp(16px, 3vw, 32px) max(5vw, 16px) 0;
+}
+
+/* Обводка цвета текста видна на любом фоне */
+.banner :focus-visible {
+  outline-color: currentColor;
+}
+
+.inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: 1120px;
+  margin: auto;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 28px;
+}
+
+.hero {
+  flex: none;
+  width: clamp(96px, 21vw, 200px);
+  margin-bottom: -6px;
+}
+
+/* На телефоне герой под текстом: рядом длинным словам тесно */
+@media (max-width: 600px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .text {
+    padding-bottom: 0;
+  }
+
+  .hero {
+    align-self: flex-end;
+  }
+}

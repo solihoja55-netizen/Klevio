@@ -1,0 +1,10 @@
+/* Стоит на цветном фоне, поэтому цвет берёт у текста рядом */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 4px;
+  color: inherit;
+  font-weight: 700;
+}

@@ -1,0 +1,157 @@
+/* Цветные карточки разделов и курсов. Цвет задаёт HERO_THEMES */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 216px;
+  padding: 16px 14px 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Курс закрыт: карточка не приподнимается, как ссылка */
+.closed:hover {
+  transform: none;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.status {
+  min-height: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.figure {
+  position: relative;
+  width: 104px;
+  max-width: 100%;
+  margin: auto auto -6px;
+  padding-top: 14px; /* место для прыжка */
+}
+
+.badge {
+  position: absolute;
+  right: -18px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 0 #16294d33;
+  color: #16294d;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--soft);
+}
+
+@media (min-width: 801px) {
+  .grid {
+    gap: 16px;
+  }
+
+  .card {
+    min-height: 290px;
+    padding: 20px 20px 0;
+  }
+
+  .figure {
+    width: 138px;
+  }
+
+  .badge {
+    right: -22px;
+    width: 54px;
+    height: 54px;
+    font-size: 28px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .categories .name {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1001px) {
+  .categories {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* У курсов бывают длинные слова: «Предпринимательство».
+   Число столбцов подобрано так, чтобы они не разрывались */
+@media (min-width: 901px) {
+  .courses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .courses {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Телефон: курсы стоят в один столбец, текст слева, герой справа */
+@media (max-width: 560px) {
+  .courses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .courses .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px;
+    grid-template-rows: auto 1fr;
+    column-gap: 8px;
+    min-height: 124px;
+    padding-right: 24px; /* значок выходит за героя вправо */
+  }
+
+  .courses .name {
+    font-size: 16px;
+  }
+
+  .courses .figure {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    width: 84px;
+    margin: 0 0 -6px;
+  }
+}
