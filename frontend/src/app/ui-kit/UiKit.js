@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/Input';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
 import ru from '@/locales/ru.json';
+import { CharacterKit } from './CharacterKit';
 import styles from './UiKit.module.css';
 
 const t = ru.uiKit;
@@ -43,6 +44,7 @@ export function UiKit() {
         <h3>{t.empty}</h3>
         <EmptyState title={t.emptyTitle} text={t.emptyText} />
       </Section>
+      <CharacterKit />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { Nunito } from 'next/font/google';
+import { EyeTracker } from '@/components/character/EyeTracker';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
           <main>{children}</main>
           <Footer />
         </ThemeProvider>
+        <EyeTracker />
       </body>
     </html>
   );

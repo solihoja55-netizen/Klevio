@@ -1,0 +1,25 @@
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tile {
+  width: 98px;
+  margin: 0;
+  padding: 36px 14px 8px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.large {
+  width: 152px;
+  padding: 44px 24px 10px;
+}
+
+.tile figcaption {
+  margin-top: 6px;
+}

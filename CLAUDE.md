@@ -78,6 +78,7 @@ klevio/
         ├── components/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
         │   ├── layout/        # Header, Footer, AdminSidebar
+        │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
         │   ├── test/          # Question, Lives, Timer

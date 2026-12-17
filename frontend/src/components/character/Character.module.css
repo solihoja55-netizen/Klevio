@@ -1,0 +1,326 @@
+.character {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible; /* прыжок и шапка выходят за рамку рисунка */
+}
+
+/* transform-box: точку вращения считаем от самой детали, а не от всего рисунка */
+.body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.arm {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+}
+
+.blink,
+.orbit,
+.rays,
+.bubble,
+.dots circle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+/* Общие движения */
+.blink {
+  animation: blink 4.2s infinite;
+}
+
+.pupil {
+  transition: transform 0.12s;
+}
+
+.tear {
+  animation: tear 1.6s infinite;
+}
+
+/* idle: у каждого героя своё движение */
+.book .body {
+  animation: hop 2.2s infinite;
+}
+
+.book .arm {
+  animation: wave 1.1s ease-in-out infinite alternate;
+}
+
+.calc .body {
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+
+.key {
+  animation: flash 1.8s infinite;
+}
+
+.queen .body {
+  animation: glide 4s ease-in-out infinite;
+}
+
+.robot .body {
+  animation: float 2.4s ease-in-out infinite alternate;
+}
+
+.blinkLight {
+  animation: flash 1.2s infinite;
+}
+
+.scan {
+  animation: scan 3.4s ease-in-out infinite;
+}
+
+.flask .body {
+  animation: sway 1.9s ease-in-out infinite alternate;
+}
+
+.bubble {
+  animation: bubble 2s ease-in infinite;
+}
+
+.atom .body {
+  animation: float 1.8s ease-in-out infinite alternate;
+}
+
+.orbit {
+  animation: orbit 3s ease-in-out infinite alternate;
+}
+
+.bulb .body {
+  animation: grow 1.7s ease-in-out infinite alternate;
+}
+
+.rays {
+  animation: rays 1.1s ease-in-out infinite alternate;
+}
+
+.globe .body {
+  animation: roll 3.6s ease-in-out infinite alternate;
+}
+
+.land {
+  animation: land 3.6s ease-in-out infinite alternate;
+}
+
+.pig .body {
+  animation: gulp 2.6s infinite;
+}
+
+.coin {
+  animation: coin 2.6s ease-in infinite;
+}
+
+.paint .body {
+  animation: swing 1.5s ease-in-out infinite alternate;
+}
+
+.dots circle {
+  animation: dot 1.6s infinite alternate;
+}
+
+.dots circle:nth-child(even) {
+  animation-delay: 0.8s;
+}
+
+.queen .arm,
+.flask .arm,
+.atom .arm,
+.bulb .arm,
+.globe .arm,
+.pig .arm,
+.paint .arm {
+  animation: wave 1.3s ease-in-out infinite alternate;
+}
+
+/* win: радуется */
+.win.book .body {
+  animation: joy 0.55s ease-in-out infinite alternate;
+}
+
+.win.flask .body,
+.win.pig .body {
+  animation: joy 0.5s ease-in-out infinite alternate;
+}
+
+.win.queen .body,
+.win.paint .body {
+  animation: leap 0.9s ease-in-out infinite;
+}
+
+.win.robot .body,
+.win.bulb .body {
+  animation: float 0.35s ease-in-out infinite alternate;
+}
+
+/* Круглые герои сначала дважды переворачиваются */
+.win.calc .body {
+  transform-origin: 50% 50%;
+  animation:
+    spin 0.9s ease-in-out 2,
+    sway 1s 1.8s ease-in-out infinite alternate;
+}
+
+.win.atom .body,
+.win.globe .body {
+  transform-origin: 50% 50%;
+  animation:
+    spin 0.9s ease-in-out 2,
+    float 0.6s 1.8s ease-in-out infinite alternate;
+}
+
+.win .arm {
+  animation-duration: 0.25s;
+}
+
+/* sad: вздрагивает и опускается */
+.sad .body {
+  animation:
+    shake 0.45s 2,
+    slump 2.4s 0.9s ease-in-out infinite alternate;
+}
+
+.sad .arm {
+  animation: none;
+}
+
+/* talking: открывает рот, остальное как в idle */
+.talking .mouth {
+  animation: talk 0.18s infinite alternate;
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.08); }
+}
+
+@keyframes tear {
+  0% { transform: none; opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(34px); opacity: 0; }
+}
+
+@keyframes hop {
+  0%, 55%, 100% { transform: none; }
+  62% { transform: scale(1.1, 0.88); }
+  76% { transform: translateY(-20px) scale(0.95, 1.06); }
+  90% { transform: scale(1.08, 0.92); }
+}
+
+@keyframes wave {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(34deg); }
+}
+
+@keyframes sway {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+@keyframes flash {
+  0%, 70%, 100% { opacity: 1; }
+  80% { opacity: 0.25; }
+}
+
+@keyframes glide {
+  0%, 15%, 85%, 100% { transform: translateX(-9px); }
+  25% { transform: translate(0, -9px) rotate(4deg); }
+  35%, 65% { transform: translateX(9px); }
+  75% { transform: translate(0, -9px) rotate(-4deg); }
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-11px); }
+}
+
+@keyframes scan {
+  0%, 20%, 100% { transform: none; }
+  40% { transform: translateX(-6px); }
+  70% { transform: translateX(6px); }
+}
+
+@keyframes bubble {
+  0% { transform: none; opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-44px) scale(0.6); opacity: 0; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(16deg); }
+}
+
+@keyframes grow {
+  from { transform: scale(1.04, 0.95); }
+  to { transform: scale(0.97, 1.05); }
+}
+
+@keyframes rays {
+  from { opacity: 0.25; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes roll {
+  from { transform: translateX(-7px) rotate(-11deg); }
+  to { transform: translateX(7px) rotate(11deg); }
+}
+
+@keyframes land {
+  from { transform: translateX(2px); }
+  to { transform: translateX(-2px); }
+}
+
+@keyframes gulp {
+  0%, 45%, 75%, 100% { transform: none; }
+  52% { transform: scale(1.08, 0.92); }
+  62% { transform: scale(0.96, 1.05); }
+}
+
+@keyframes coin {
+  0% { transform: translateY(-34px); opacity: 0; }
+  15% { opacity: 1; }
+  48%, 100% { transform: translateY(40px); opacity: 1; }
+}
+
+@keyframes swing {
+  from { transform: rotate(5deg) translateY(0); }
+  to { transform: rotate(-5deg) translateY(-5px); }
+}
+
+@keyframes dot {
+  to { transform: scale(1.25); }
+}
+
+@keyframes joy {
+  from { transform: scale(1.08, 0.9); }
+  to { transform: translateY(-18px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes leap {
+  0%, 100% { transform: none; }
+  30% { transform: translate(-8px, -16px) rotate(-12deg); }
+  70% { transform: translate(8px, -16px) rotate(12deg); }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-7px) rotate(-3deg); }
+  75% { transform: translateX(7px) rotate(3deg); }
+}
+
+@keyframes slump {
+  to { transform: scale(1.04, 0.93); }
+}
+
+@keyframes talk {
+  to { transform: scaleY(0.25); }
+}
