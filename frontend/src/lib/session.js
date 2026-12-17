@@ -5,6 +5,7 @@ import { send } from './send';
 const TOKEN_LIFETIME_MS = 14 * 60 * 1000; // обновляем на минуту раньше
 
 let accessToken = null;
+let userId = null; // чей это токен
 let expiresAt = 0;
 let refreshing = null; // обновление, которое уже идёт
 let listener = () => {};
@@ -42,12 +43,14 @@ function inTurn(work) {
 
 function startSession({ data }) {
   accessToken = data.accessToken;
+  userId = data.user._id;
   expiresAt = Date.now() + TOKEN_LIFETIME_MS;
   listener(data.user);
 }
 
 function forgetSession() {
   accessToken = null;
+  userId = null;
   expiresAt = 0;
   listener(null);
 }
@@ -97,6 +100,10 @@ export async function getAccessToken() {
     await refreshSession();
   }
   return accessToken;
+}
+
+export function getSessionUserId() {
+  return userId;
 }
 
 async function enter(path, body) {

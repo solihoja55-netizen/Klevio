@@ -1,0 +1,45 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 2px solid var(--line);
+}
+
+.number {
+  flex: none;
+  min-width: 22px;
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.text p {
+  margin: 2px 0 0;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.right,
+.wrong {
+  flex: none;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.wrong {
+  color: var(--bad);
+}

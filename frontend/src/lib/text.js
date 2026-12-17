@@ -9,3 +9,8 @@ export function fill(text, values) {
 export function plural(count, forms) {
   return fill(forms[rules.select(count)], { count });
 }
+
+// 90 секунд → «1:30»
+export function formatTime(seconds) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}

@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  max-width: 980px;
+  margin: auto;
+}
+
+.rules {
+  max-width: 60ch;
+  margin: 0 0 22px;
+  padding-left: 22px;
+  font-size: 18px;
+}
+
+.rules li {
+  margin-bottom: 8px;
+}
+
+.rules li::marker {
+  color: var(--accent);
+}
+
+.error {
+  margin: 12px 0 0;
+  color: var(--bad);
+  font-weight: 700;
+}
+
+@media (min-width: 801px) {
+  .grid {
+    grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+    gap: 40px;
+  }
+}

@@ -1,0 +1,47 @@
+.grid {
+  display: grid;
+  gap: 32px;
+}
+
+.team {
+  display: flex;
+  gap: clamp(6px, 1.5vw, 16px);
+  margin: 26px 0 14px; /* сверху место для прыжка */
+}
+
+.member {
+  width: clamp(50px, 7vw, 84px);
+}
+
+.say {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 18px;
+}
+
+.sad {
+  flex: none;
+  width: 118px;
+}
+
+.say p {
+  margin: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (min-width: 801px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+}

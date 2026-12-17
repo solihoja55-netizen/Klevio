@@ -4,7 +4,8 @@ import { api } from '@/lib/api';
 const SAVE_DELAY_MS = 1500; // сохраняем, когда человек перестал печатать
 
 // Черновик лежит в браузере, пока сервер не подтвердил сохранение.
-// Поэтому текст переживёт и ошибку сервера, и закрытую вкладку
+// Поэтому текст переживёт и ошибку сервера, и закрытую вкладку.
+// В ключе есть id ученика, поэтому другой ученик в этом браузере чужой черновик не увидит
 function readDraft(key) {
   try {
     return JSON.parse(localStorage.getItem(key));
@@ -77,7 +78,7 @@ export function useNote(lessonId, userId) {
     current.isSending = true;
     setStatus({ stage: 'saving' });
     try {
-      const { data } = await api('PUT', path, { text: sentText });
+      const { data } = await api('PUT', path, { text: sentText }, { ownerId: userId });
       current.savedText = sentText;
       current.updatedAt = data.updatedAt;
       if (current.text === sentText) {
@@ -100,7 +101,7 @@ export function useNote(lessonId, userId) {
     let isOld = false;
     setStatus({ stage: 'loading' });
 
-    api('GET', path).then(
+    api('GET', path, null, { ownerId: userId }).then(
       ({ data }) => {
         if (isOld) {
           return;
@@ -121,7 +122,7 @@ export function useNote(lessonId, userId) {
     return () => {
       isOld = true;
     };
-  }, [path, draftKey, attempt]);
+  }, [path, draftKey, userId, attempt]);
 
   // Ушли со страницы раньше, чем сработал таймер: сохраняем сразу
   useEffect(

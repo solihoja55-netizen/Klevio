@@ -30,29 +30,36 @@ export function AuthProvider({ children }) {
     return stopWatching;
   }, [restore]);
 
+  // Загружает ученика заново, например когда изменились алмазы
+  const refreshUser = useCallback(async () => {
+    try {
+      const { data } = await api('GET', '/users/me');
+      // Пока ждали ответ, могли выйти или войти под другим именем
+      setUser((current) => (current?._id === data._id ? data : current));
+    } catch {
+      // Не получилось обновить: показываем прежние данные
+    }
+  }, []);
+
   // Человек вернулся на вкладку: алмазы могли измениться в другой
   const isUser = status === 'user';
   useEffect(() => {
     if (!isUser) {
       return undefined;
     }
-    async function handleVisible() {
-      if (document.visibilityState !== 'visible') {
-        return;
-      }
-      try {
-        const { data } = await api('GET', '/users/me');
-        setUser((current) => current && data); // пока ждали ответ, могли выйти
-      } catch {
-        // Не получилось обновить: показываем прежние данные
+    function handleVisible() {
+      if (document.visibilityState === 'visible') {
+        refreshUser();
       }
     }
     document.addEventListener('visibilitychange', handleVisible);
     return () => document.removeEventListener('visibilitychange', handleVisible);
-  }, [isUser]);
+  }, [isUser, refreshUser]);
 
   return (
-    <AuthContext value={{ user, status, restore, login, register, logout }}>{children}</AuthContext>
+    <AuthContext value={{ user, status, restore, refreshUser, login, register, logout }}>
+      {children}
+    </AuthContext>
   );
 }
 

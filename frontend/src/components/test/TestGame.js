@@ -1,0 +1,150 @@
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { getCategoryHero } from '@/components/course/categoryHeroes';
+import { Section } from '@/components/ui/Section';
+import { useSecondsLeft } from '@/hooks/useSecondsLeft';
+import { api } from '@/lib/api';
+import ru from '@/locales/ru.json';
+import { HeroStage } from './HeroStage';
+import { Question } from './Question';
+import styles from './TestGame.module.css';
+import { TestHud } from './TestHud';
+
+const t = ru.test;
+const GUARD_MS = 400;
+
+function findNext(attempt) {
+  return attempt.questions.find(({ answer }) => !answer)?._id;
+}
+
+// Вопросы теста. Верно или нет, жизни и алмазы приходят с сервера, здесь их только показываем
+export function TestGame({ initialAttempt, course }) {
+  const router = useRouter();
+  const [attempt, setAttempt] = useState(initialAttempt);
+  const [questionId, setQuestionId] = useState(() => findNext(initialAttempt));
+  const [chosen, setChosen] = useState(null); // ответ, который сейчас проверяет сервер
+  const [loss, setLoss] = useState(null); // что отнял последний ответ: { lives, diamonds }
+  const [error, setError] = useState('');
+  const isBusy = useRef(false);
+  const shownAt = useRef(0);
+
+  const question = attempt.questions.find(({ _id }) => _id === questionId);
+  const isFinished = attempt.status !== 'active';
+
+  function openResult() {
+    router.replace(`/attempts/${attempt._id}`);
+  }
+
+  const secondsLeft = useSecondsLeft(attempt, openResult);
+
+  // Пока загружали попытку, она закончилась: спрашивать уже нечего
+  const isOver = !question;
+  useEffect(() => {
+    if (isOver) {
+      router.replace(`/attempts/${initialAttempt._id}`);
+    }
+  }, [isOver, initialAttempt._id, router]);
+
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, [questionId]);
+
+  // Сервер засчитал ответ: сравниваем с тем, что было, и показываем разницу
+  function showAnswer(summary, answer) {
+    setLoss({
+      lives: attempt.lives - summary.lives,
+      diamonds: attempt.possibleDiamonds - summary.possibleDiamonds,
+    });
+    setAttempt({
+      ...attempt,
+      ...summary,
+      questions: attempt.questions.map((item) =>
+        item._id === questionId ? { ...item, answer } : item,
+      ),
+    });
+  }
+
+  // Ответ не пришёл. Сам запрос не повторяем, а спрашиваем, успел ли сервер его засчитать
+  async function checkAnswer(failure) {
+    try {
+      const { data: fresh } = await api('GET', `/attempts/${attempt._id}`);
+      const { answer } = fresh.questions.find(({ _id }) => _id === questionId);
+
+      if (answer) {
+        showAnswer(fresh, answer);
+      } else if (fresh.status !== 'active') {
+        openResult(); // время вышло раньше, чем ответ дошёл
+      } else {
+        setAttempt(fresh);
+        setError(failure.isUnavailable ? t.notSent : failure.message);
+      }
+    } catch (secondFailure) {
+      setError(secondFailure.message); // можно нажать ещё раз: дважды сервер не засчитает
+    }
+  }
+
+  async function handleAnswer(option) {
+    // Второй щелчок двойного нажатия по «Начать» или «Следующий вопрос» мог попасть
+    // в вариант нового вопроса. Такой щелчок не считаем ответом
+    if (isBusy.current || Date.now() - shownAt.current < GUARD_MS) {
+      return;
+    }
+    isBusy.current = true;
+    setError('');
+    setChosen(option);
+    try {
+      const { data } = await api('POST', `/attempts/${attempt._id}/answer`, { questionId, option });
+      showAnswer(data.attempt, { option: data.option, isCorrect: data.isCorrect });
+    } catch (failure) {
+      await checkAnswer(failure);
+    } finally {
+      isBusy.current = false;
+      setChosen(null);
+    }
+  }
+
+  function handleNext() {
+    if (isFinished) {
+      openResult();
+      return;
+    }
+    setLoss(null);
+    setQuestionId(findNext(attempt));
+  }
+
+  if (isOver) {
+    return null;
+  }
+
+  const { answer } = question;
+  let mood = 'idle';
+  if (answer) {
+    mood = answer.isCorrect ? 'win' : 'sad';
+  }
+
+  return (
+    <Section>
+      <TestHud attempt={attempt} secondsLeft={secondsLeft} loss={loss} />
+      <div className={styles.grid}>
+        {/* key: у нового вопроса герой и варианты начинают сначала. Ключи соседей должны различаться */}
+        <HeroStage
+          key={`hero-${questionId}`}
+          hero={getCategoryHero(course.category?.slug)}
+          state={mood}
+        />
+        <Question
+          key={`question-${questionId}`}
+          question={question}
+          number={attempt.questions.indexOf(question) + 1}
+          total={attempt.questions.length}
+          chosen={chosen}
+          loss={loss}
+          error={error}
+          isLast={isFinished}
+          onAnswer={handleAnswer}
+          onNext={handleNext}
+        />
+      </div>
+    </Section>
+  );
+}
