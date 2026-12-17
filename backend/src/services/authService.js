@@ -10,6 +10,7 @@ import {
   useRefreshToken,
   verifyAccessToken,
 } from './tokenService.js';
+import { checkRegion } from './userService.js';
 
 // Хеш для случая, когда email не найден. Пароль всё равно проверяем,
 // чтобы по времени ответа нельзя было узнать, есть ли такой email.
@@ -23,13 +24,14 @@ async function createSession(user) {
   };
 }
 
-export async function registerUser({ name, email, password }) {
+export async function registerUser({ name, email, password, country, region }) {
+  checkRegion(country, region);
   const passwordHash = await argon2.hash(password);
   let user;
 
   try {
     // role не передаём: модель сама поставит 'user'
-    user = await User.create({ name, email, passwordHash });
+    user = await User.create({ name, email, passwordHash, country, region });
   } catch (error) {
     if (isDuplicateKey(error, 'email')) {
       throw new AppError(409, 'EMAIL_TAKEN', 'Этот email уже занят');

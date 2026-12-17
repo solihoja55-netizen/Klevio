@@ -1,0 +1,61 @@
+'use client';
+
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { api } from '@/lib/api';
+import { login, logout, refreshSession, register, watchSession } from '@/lib/session';
+
+const AuthContext = createContext(null);
+
+// status: loading (ещё не знаем), guest (гость), user (вошёл), error (сервер не ответил)
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [status, setStatus] = useState('loading');
+
+  // Токен в памяти пропадает при перезагрузке страницы, поэтому получаем новый по cookie
+  const restore = useCallback(async () => {
+    setStatus('loading');
+    try {
+      await refreshSession();
+    } catch {
+      setStatus('error');
+    }
+  }, []);
+
+  useEffect(() => {
+    const stopWatching = watchSession((nextUser) => {
+      setUser(nextUser);
+      setStatus(nextUser ? 'user' : 'guest');
+    });
+    restore();
+    return stopWatching;
+  }, [restore]);
+
+  // Человек вернулся на вкладку: алмазы могли измениться в другой
+  const isUser = status === 'user';
+  useEffect(() => {
+    if (!isUser) {
+      return undefined;
+    }
+    async function handleVisible() {
+      if (document.visibilityState !== 'visible') {
+        return;
+      }
+      try {
+        const { data } = await api('GET', '/users/me');
+        setUser((current) => current && data); // пока ждали ответ, могли выйти
+      } catch {
+        // Не получилось обновить: показываем прежние данные
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisible);
+    return () => document.removeEventListener('visibilitychange', handleVisible);
+  }, [isUser]);
+
+  return (
+    <AuthContext value={{ user, status, restore, login, register, logout }}>{children}</AuthContext>
+  );
+}
+
+export function useAuth() {
+  return useContext(AuthContext);
+}

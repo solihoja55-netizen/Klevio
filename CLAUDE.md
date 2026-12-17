@@ -48,10 +48,11 @@ klevio/
 └── frontend/
     ├── .env.example
     ├── package.json
-    ├── next.config.mjs        # /api so'rovlarini backendga yo'naltiradi
+    ├── next.config.mjs        # Next.js sozlamalari
     ├── public/                # rasmlar, avatarlar
     └── src/
         ├── app/
+        │   ├── api/v1/[...path]/route.js    # proksi: /api so'rovlarini backendga uzatadi, PROXY_SECRET shu yerda
         │   ├── page.js                      # bosh sahifa
         │   ├── not-found.js                 # 404
         │   ├── login/page.js
@@ -79,6 +80,7 @@ klevio/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
         │   ├── layout/        # Header, Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
+        │   ├── auth/          # kirish va ro'yxatdan o'tish formalari
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
@@ -86,7 +88,7 @@ klevio/
         │   └── profile/
         ├── hooks/
         ├── context/           # AuthContext, ThemeContext
-        ├── lib/               # api.js: fetch va tokenni yangilash
+        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov
         ├── locales/
         └── styles/
 ```
@@ -221,7 +223,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 - Parol: argon2 yoki bcrypt. `passwordHash` hech qachon javobda qaytmaydi.
 - Access Token: JWT, 15 daqiqa, frontendda faqat xotirada. `localStorage` ishlatilmaydi.
 - Refresh Token: 7 kun, `HttpOnly`, `Secure`, `SameSite=Lax` cookie. Bazada faqat xeshi. Har yangilashda almashtiriladi; eski token qayta kelsa, foydalanuvchining barcha sessiyalari bekor qilinadi.
-- Brauzer `/api` ga Vercel domeni orqali murojaat qiladi, Next.js so'rovni Express'ga uzatadi. Express'da `trust proxy` hostingga mos sozlanadi.
+- Brauzer `/api` ga Vercel domeni orqali murojaat qiladi, Next.js so'rovni Express'ga uzatadi (`Set-Cookie` o'zgarmaydi). Foydalanuvchi IP'si faqat Vercel qo'ygan sarlavhadan olinadi. Backend 5 soniya javob bermasa, «Сервер просыпается, подождите» chiqadi. GET o'zi qaytariladi, POST hech qachon. Express'da `trust proxy` hostingga mos sozlanadi.
 - Har bir body, params va query Zod bilan tekshiriladi. Mongoose'da `sanitizeFilter` yoqiladi.
 - Rol va egalik backendda tekshiriladi. Frontenddagi tekshiruv yetarli emas.
 - helmet, CORS (faqat frontend manzili), rate limit butun API uchun (kirish, ro'yxatdan o'tish va AI uchun qattiqroq).

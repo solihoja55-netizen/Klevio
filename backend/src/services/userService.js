@@ -5,6 +5,15 @@ import { escapeRegex } from '../utils/escapeRegex.js';
 import { isRegionOf } from '../utils/locations.js';
 import { EQUIPPED_ITEMS } from './equipmentService.js';
 
+// Область должна быть из выбранной страны
+export function checkRegion(country, region) {
+  if (region && !isRegionOf(country, region)) {
+    throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
+      { field: 'region', message: 'В этой стране нет такой области' },
+    ]);
+  }
+}
+
 export async function updateProfile(user, data) {
   const changes = { ...data };
   const country = data.country === undefined ? user.country : data.country;
@@ -14,11 +23,7 @@ export async function updateProfile(user, data) {
     changes.region = null;
   }
 
-  if (data.region && !isRegionOf(country, data.region)) {
-    throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
-      { field: 'region', message: 'В этой стране нет такой области' },
-    ]);
-  }
+  checkRegion(country, data.region);
 
   // Страна в фильтре: если её успел сменить другой запрос,
   // область могла бы оказаться от чужой страны
