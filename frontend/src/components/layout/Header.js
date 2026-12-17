@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ru from '@/locales/ru.json';
+import { AccountMenu } from './AccountMenu';
 import styles from './Header.module.css';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -11,6 +12,7 @@ export function Header() {
           Klevio
         </Link>
       </nav>
+      <AccountMenu />
       <ThemeToggle />
     </header>
   );

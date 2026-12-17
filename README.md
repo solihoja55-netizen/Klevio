@@ -38,9 +38,13 @@ npm install
 npm run dev
 ```
 
+Для входа и регистрации одновременно должен работать backend (первый терминал). Если он запущен не на порту 5000, создайте `frontend/.env.local` по образцу `frontend/.env.example`.
+
 Сайт откроется по адресу http://localhost:3000. Страница http://localhost:3000/ui-kit показывает кнопки, поля и состояния загрузки, ошибки и пустого списка. Она работает только при разработке.
 
 ## Переменные окружения
+
+### Backend
 
 Хранятся в `backend/.env` на компьютере и в разделе **Environment** на Render. В репозиторий значения не попадают.
 
@@ -53,6 +57,17 @@ npm run dev
 | `TRUST_PROXY_HOPS` | на Render | Число прокси перед сервером, по умолчанию 0. На Render `3` |
 | `PROXY_SECRET` | вместе с Vercel | Общий секрет backend и Next.js, от 32 символов. Без него IP от Next.js не принимается |
 | `SUPER_ADMIN_NAME`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD` | для скрипта | Данные для `npm run create-superadmin`. На Render не нужны |
+
+### Frontend
+
+Хранятся в `frontend/.env.local` на компьютере и в разделе **Environment Variables** на Vercel.
+
+| Переменная | Нужна | Что это |
+| --- | --- | --- |
+| `BACKEND_URL` | на Vercel | Адрес backend без `/` в конце. На компьютере по умолчанию `http://localhost:5000` |
+| `PROXY_SECRET` | на Vercel | Такой же, как на Render. Не добавляйте к имени `NEXT_PUBLIC_`: тогда секрет попал бы в браузер |
+
+Как это работает: браузер обращается только к `/api/v1/...` на адресе сайта, а Next.js передаёт запрос в backend. К нему он добавляет `PROXY_SECRET` и IP посетителя, который определил Vercel. После публикации проверьте, что IP нельзя подделать: запрос с заголовком `X-Forwarded-For: 1.2.3.4` должен считаться в лимитах по настоящему адресу.
 
 ## Публикация backend на Render
 

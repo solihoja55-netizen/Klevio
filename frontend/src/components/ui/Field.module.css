@@ -8,7 +8,7 @@
   font-weight: 700;
 }
 
-.input {
+.control {
   display: block;
   width: 100%;
   min-height: 52px;
@@ -20,13 +20,13 @@
   font-weight: 700;
 }
 
-.input::placeholder {
+.control::placeholder {
   color: var(--soft);
   opacity: 1;
   font-weight: 500;
 }
 
-.input[aria-invalid='true'] {
+.control[aria-invalid='true'] {
   border-color: var(--bad);
 }
 
@@ -34,4 +34,13 @@
   margin: 6px 0 0;
   color: var(--bad);
   font-weight: 700;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--soft);
+}
+
+.control:disabled {
+  opacity: 0.6;
 }

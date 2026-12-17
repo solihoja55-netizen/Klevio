@@ -27,7 +27,7 @@ export function CharacterFigure({ hero, state = 'idle', wear = {} }) {
   const Body = HEROES[hero];
 
   return (
-    <g className={`${styles[hero]} ${styles[state]}`}>
+    <g className={`${styles[hero]} ${styles[state] ?? ''}`}>
       <g className={styles.body}>
         <Body sad={state === 'sad'} />
         {SLOTS.map((slot) => (

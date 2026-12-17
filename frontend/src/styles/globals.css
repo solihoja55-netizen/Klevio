@@ -101,9 +101,20 @@ a {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+/* Текст только для программ чтения экрана */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 :focus-visible {

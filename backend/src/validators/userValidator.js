@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { HEROES } from '../models/User.js';
-import { COUNTRY_CODES } from '../utils/locations.js';
-import { userName } from './authValidator.js';
+import { country, region, userName } from './authValidator.js';
 import { makeUpdateSchema, NOT_JSON, pagination, searchText } from './commonValidator.js';
 
 // Готовые аватары, сами картинки лежат на фронтенде: avatar-1 … avatar-12
@@ -14,8 +13,8 @@ export const updateProfileSchema = makeUpdateSchema(
       name: userName,
       avatar: z.enum(AVATARS, 'Выберите аватар из списка').nullable(),
       hero: z.enum(HEROES, `hero: ${HEROES.join(', ')}`),
-      country: z.enum(COUNTRY_CODES, 'Выберите страну из списка').nullable(),
-      region: z.string('Выберите область из списка').max(50, 'Выберите область из списка').nullable(),
+      country,
+      region,
       theme: z.enum(['light', 'dark'], 'theme: light, dark'),
     },
     NOT_JSON,

@@ -1,0 +1,84 @@
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 16px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.wide {
+  display: none; /* на телефоне места мало, регистрация есть на странице входа */
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #bfe0ff;
+  --limb: #16294d;
+}
+
+.avatar svg {
+  width: 30px;
+}
+
+.name {
+  overflow: hidden;
+  max-width: 180px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diamonds {
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.offline {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+/* На телефоне данные ученика занимают вторую строку шапки */
+@media (max-width: 600px) {
+  .user {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .user .name {
+    flex: 1;
+    max-width: none;
+  }
+}
+
+@media (min-width: 601px) {
+  .wide {
+    display: inline-flex;
+  }
+}

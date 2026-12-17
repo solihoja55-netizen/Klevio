@@ -2,6 +2,7 @@ import { Nunito } from 'next/font/google';
 import { EyeTracker } from '@/components/character/EyeTracker';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import ru from '@/locales/ru.json';
 import '@/styles/globals.css';
@@ -44,9 +45,11 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ThemeProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <AuthProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </AuthProvider>
         </ThemeProvider>
         <EyeTracker />
       </body>

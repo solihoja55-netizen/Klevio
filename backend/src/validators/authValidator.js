@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { COUNTRY_CODES } from '../utils/locations.js';
 import { NOT_JSON } from './commonValidator.js';
 
 const email = z
@@ -14,6 +15,13 @@ export const userName = z
   .min(2, 'Имя не короче 2 символов')
   .max(50, 'Имя не длиннее 50 символов');
 
+// Относится ли область к стране, проверяет userService
+export const country = z.enum(COUNTRY_CODES, 'Выберите страну из списка').nullable();
+export const region = z
+  .string('Выберите область из списка')
+  .max(50, 'Выберите область из списка')
+  .nullable();
+
 // z.object оставляет только описанные поля.
 // Поэтому role или diamonds из запроса просто отбрасываются.
 export const registerSchema = z.object(
@@ -24,6 +32,8 @@ export const registerSchema = z.object(
       .string('Укажите пароль')
       .min(8, 'Пароль должен быть не короче 8 символов')
       .max(72, 'Пароль должен быть не длиннее 72 символов'),
+    country: country.optional(),
+    region: region.optional(),
   },
   NOT_JSON,
 );
