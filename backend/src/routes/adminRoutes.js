@@ -87,6 +87,7 @@ router.patch('/assignments/:id', checkId, validateBody(updateAssignmentSchema), 
 router.delete('/assignments/:id', checkId, assignmentController.remove);
 
 router.get('/submissions', validateQuery(submissionQuerySchema), submissionController.list);
+router.get('/submissions/counts', submissionController.getCounts);
 router.patch('/submissions/:id', checkId, validateBody(reviewSchema), submissionController.review);
 
 router.get('/shop-items', validateQuery(shopQuerySchema), shopController.adminList);

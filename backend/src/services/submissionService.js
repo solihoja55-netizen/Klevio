@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { Submission } from '../models/Submission.js';
+import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { getAssignment } from './assignmentService.js';
@@ -39,23 +40,44 @@ async function saveWork(userId, assignmentId, work) {
   }
 }
 
-// Список для админа. Давно ждущие первыми
+// Сколько работ в каждом статусе: { submitted, returned, graded }
+export async function countByStatus() {
+  const groups = await Submission.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]);
+  return {
+    submitted: 0,
+    returned: 0,
+    graded: 0,
+    ...Object.fromEntries(groups.map(({ _id, count }) => [_id, count])),
+  };
+}
+
+// Список для админа. В очереди давно ждущие первыми, среди проверенных — наоборот, свежие
 export async function listSubmissions({ status, assignmentId, page, limit }) {
   const filter = {
     ...(status && { status }),
     ...(assignmentId && { assignmentId }),
   };
-  const [submissions, total] = await Promise.all([
+  const order = !status || status === 'submitted' ? 1 : -1;
+  const [submissions, total, counts] = await Promise.all([
     Submission.find(filter)
-      .sort({ updatedAt: 1, _id: 1 })
+      .sort({ updatedAt: order, _id: order })
       .skip((page - 1) * limit)
       .limit(limit)
-      .populate('userId', 'name avatar')
-      .populate('assignmentId', 'title maxScore lessonId'),
+      .populate('userId', 'name avatar hero')
+      .populate({
+        path: 'assignmentId',
+        select: 'title description maxScore lessonId',
+        populate: {
+          path: 'lessonId',
+          select: 'title courseId',
+          populate: { path: 'courseId', select: 'title' },
+        },
+      }),
     Submission.countDocuments(filter),
+    countByStatus(),
   ]);
 
-  return { submissions, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
+  return { submissions, meta: { page, limit, total, pages: Math.ceil(total / limit), counts } };
 }
 
 export async function reviewSubmission(id, { version, status, score = null, feedback = '' }) {
@@ -81,5 +103,6 @@ export async function reviewSubmission(id, { version, status, score = null, feed
   if (!reviewed) {
     throw new AppError(409, 'SUBMISSION_CHANGED', 'Работа изменилась, откройте её заново');
   }
-  return { submission: reviewed, assignment };
+  const student = await User.findById(reviewed.userId).select('name');
+  return { submission: reviewed, assignment, student };
 }
