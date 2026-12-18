@@ -22,11 +22,20 @@ export function ThemeProvider({ children }) {
     }
   }
 
+  // Выбирали ли тему в этом браузере
+  function hasSavedTheme() {
+    try {
+      return localStorage.getItem('theme') !== null;
+    } catch {
+      return false;
+    }
+  }
+
   function toggleTheme() {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   }
 
-  return <ThemeContext value={{ theme, setTheme, toggleTheme }}>{children}</ThemeContext>;
+  return <ThemeContext value={{ theme, setTheme, hasSavedTheme, toggleTheme }}>{children}</ThemeContext>;
 }
 
 export function useTheme() {

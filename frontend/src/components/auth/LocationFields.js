@@ -5,8 +5,8 @@ import ru from '@/locales/ru.json';
 
 const t = ru.auth.register;
 
-// Страна и область. locations — результат useApi('/locations')
-export function LocationFields({ locations, country, regions, onCountryChange, errors }) {
+// Страна и область. locations — результат useApi('/locations'), region — область, выбранная раньше
+export function LocationFields({ locations, country, region, regions, onCountryChange, errors }) {
   const { data, error, isLoading, reload } = locations;
 
   return (
@@ -29,7 +29,7 @@ export function LocationFields({ locations, country, regions, onCountryChange, e
           key={country}
           label={t.region}
           name="region"
-          defaultValue=""
+          defaultValue={region ?? ''}
           options={regions}
           placeholder={t.regionPlaceholder}
           error={errors.region}

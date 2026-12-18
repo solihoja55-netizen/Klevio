@@ -5,7 +5,8 @@ import * as shopController from '../controllers/shopController.js';
 import * as statsController from '../controllers/statsController.js';
 import * as userController from '../controllers/userController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
-import { validateBody } from '../middleware/validate.js';
+import { validateBody, validateQuery } from '../middleware/validate.js';
+import { paginationSchema } from '../validators/commonValidator.js';
 import { equipmentSchema } from '../validators/shopValidator.js';
 import { updateProfileSchema } from '../validators/userValidator.js';
 
@@ -17,6 +18,7 @@ router.get('/me/stats', requireAuth, statsController.getMyStats);
 router.get('/me/courses', requireAuth, progressController.listMyCourses);
 router.get('/me/favorites', requireAuth, favoriteController.list);
 router.get('/me/purchases', requireAuth, shopController.listMyPurchases);
+router.get('/me/diamonds', requireAuth, validateQuery(paginationSchema), userController.listMyDiamonds);
 router.put('/me/equipment', requireAuth, validateBody(equipmentSchema), userController.setEquipment);
 
 export default router;

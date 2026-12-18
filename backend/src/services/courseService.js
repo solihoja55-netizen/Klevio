@@ -73,6 +73,18 @@ export async function findVisibleCourse(id) {
   return course;
 }
 
+// Добавляет каждому курсу его раздел: по нему сайт узнаёт, какой герой ведёт курс
+export async function withCategories(courses) {
+  const categories = await Category.find({
+    _id: mongoose.trusted({ $in: courses.map((course) => course.categoryId) }),
+  }).select('name slug');
+
+  return courses.map((course) => ({
+    ...course.toJSON(),
+    category: categories.find((category) => category._id.equals(course.categoryId)) ?? null,
+  }));
+}
+
 // Курс, его раздел и названия уроков. Содержание здесь не отдаём: оно для тех, кто начал курс.
 // По разделу сайт узнаёт, какой герой ведёт курс
 export async function getPublicCourse(id) {

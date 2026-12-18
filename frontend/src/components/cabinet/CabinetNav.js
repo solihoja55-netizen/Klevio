@@ -1,0 +1,79 @@
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+import { Character } from '@/components/character/Character';
+import { HERO_THEMES } from '@/components/character/heroThemes';
+import { getCategoryHero } from '@/components/course/categoryHeroes';
+import { useCabinet } from '@/context/CabinetContext';
+import ru from '@/locales/ru.json';
+import styles from './CabinetNav.module.css';
+import { NavIcon } from './navIcons';
+
+const t = ru.cabinet;
+
+const ITEMS = [
+  { name: 'learn', href: '/learn' },
+  { name: 'profile', href: '/learn/profile' },
+];
+
+// Урок, тест и результат относятся к пункту «Учёба»
+function findActive(pathname) {
+  return ITEMS.find(({ href }) => href === pathname)?.name ?? 'learn';
+}
+
+// Меню: на компьютере слева, на телефоне внизу
+export function CabinetNav() {
+  const active = findActive(usePathname());
+  const navRef = useRef(null);
+
+  // На телефоне меню шире экрана: показываем открытый пункт
+  useEffect(() => {
+    navRef.current
+      .querySelector('[aria-current]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [active]);
+
+  return (
+    <nav ref={navRef} className={styles.nav} aria-label={t.menu}>
+      <Link href="/learn" className={styles.logo}>
+        Klevio
+      </Link>
+      <CourseButton />
+      {ITEMS.map(({ name, href }) => (
+        <Link
+          key={name}
+          href={href}
+          className={styles.item}
+          aria-current={name === active ? 'page' : undefined}
+        >
+          <NavIcon name={name} className={styles.icon} />
+          {t.nav[name]}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+// Выбранный курс. Нажатие открывает список своих курсов
+function CourseButton() {
+  const { current, setDialog } = useCabinet();
+  if (!current) {
+    return null;
+  }
+
+  const hero = getCategoryHero(current.course.category?.slug);
+  return (
+    <button
+      type="button"
+      className={styles.course}
+      style={HERO_THEMES[hero]}
+      onClick={() => setDialog('mine')}
+    >
+      <Character hero={hero} className={styles.courseHero} decorative />
+      <span className={styles.courseName}>
+        {current.course.title}
+        <small>{t.changeCourse}</small>
+      </span>
+    </button>
+  );
+}

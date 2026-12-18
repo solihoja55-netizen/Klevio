@@ -1,5 +1,5 @@
 .section {
-  padding: clamp(24px, 4vw, 48px) max(5vw, 16px);
+  padding: clamp(24px, 4vw, 48px) var(--page-side, max(5vw, 16px)); /* в кабинете поля даёт он сам */
 }
 
 .inner {

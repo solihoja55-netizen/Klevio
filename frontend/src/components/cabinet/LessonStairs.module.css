@@ -1,0 +1,110 @@
+.stairs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  width: 74%;
+  margin: 0 0 12px calc(var(--shift) * 3%);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 84px;
+  padding: 8px 13px;
+  border: 2px solid var(--line);
+  border-bottom-width: 8px;
+  border-radius: 20px;
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.number {
+  flex: none;
+  min-width: 26px;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.title small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.icon {
+  flex: none;
+  width: 28px;
+}
+
+.done {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+}
+
+.now {
+  min-height: 104px;
+  border-color: var(--primary-deep);
+  background: var(--primary);
+  color: #fff;
+}
+
+.now .title small {
+  color: #e0ecff;
+}
+
+.locked {
+  opacity: 0.75;
+}
+
+/* Герой стоит справа от ступени, на которой сейчас ученик */
+.hero {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 4px);
+  width: 62px;
+  pointer-events: none;
+}
+
+@media (min-width: 601px) {
+  .row {
+    width: 64%;
+    margin-left: calc(var(--shift) * 8%);
+  }
+
+  .step {
+    gap: 16px;
+    padding: 10px 20px;
+  }
+
+  .number {
+    min-width: 34px;
+    font-size: 34px;
+  }
+
+  .icon {
+    width: 34px;
+  }
+
+  .hero {
+    left: calc(100% + 10px);
+    width: 84px;
+  }
+}

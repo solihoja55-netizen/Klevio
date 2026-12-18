@@ -14,6 +14,14 @@ export function AccessError({ error, notFound, onRetry }) {
       </EmptyState>
     );
   }
+  // Прошлый урок ещё не пройден
+  if (error.code === 'LESSON_LOCKED') {
+    return (
+      <EmptyState titleAs="h1" title={t.lockedTitle} text={t.lockedText}>
+        <Button href="/learn">{t.toLessons}</Button>
+      </EmptyState>
+    );
+  }
   // 400: в адресе не id. Для человека это то же самое, что несуществующая страница
   if (error.status === 404 || error.status === 400) {
     return (

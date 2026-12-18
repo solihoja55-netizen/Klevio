@@ -5,7 +5,7 @@ import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
-import { findVisibleCourse, notHidden } from './courseService.js';
+import { findVisibleCourse, notHidden, withCategories } from './courseService.js';
 
 // Считаем только по урокам, которые сейчас есть в курсе
 function buildProgress(progress, lessonIds) {
@@ -14,6 +14,8 @@ function buildProgress(progress, lessonIds) {
   const total = lessonIds.length;
 
   return {
+    // Первый непройденный урок. Он и пройденные открыты, остальные закрыты. null: курс закончен
+    nextLessonId: lessonIds.find((id) => !done.has(String(id))) ?? null,
     courseId: progress.courseId,
     startedAt: progress.startedAt,
     completedLessons,
@@ -61,7 +63,14 @@ export function isLessonCompleted(progress, lessonId) {
   return progress.completedLessons.some((id) => id.equals(lessonId));
 }
 
-// Урок открыт, если курс сейчас опубликован и пользователь его начал
+// Следующий урок открывается только после прошлого. Пройденные можно повторять.
+// progress здесь — ответ withPercent
+function isLessonOpen(progress, lessonId) {
+  return progress.nextLessonId?.equals(lessonId) || isLessonCompleted(progress, lessonId);
+}
+
+// Урок открыт, если курс сейчас опубликован, пользователь его начал и прошёл прошлые уроки.
+// Через эту проверку идут урок, тест, заметка, избранное и домашняя работа
 export async function getLessonForStudent(userId, lessonId) {
   const lesson = await Lesson.findById(lessonId);
   const isOpen = lesson && (await Course.exists({ _id: lesson.courseId, status: 'published' }));
@@ -74,6 +83,11 @@ export async function getLessonForStudent(userId, lessonId) {
   const progress = await Progress.findOne({ userId, courseId: lesson.courseId });
   if (!progress) {
     throw courseNotStarted(lesson.courseId);
+  }
+  if (!isLessonOpen(await withPercent(progress), lesson._id)) {
+    throw new AppError(403, 'LESSON_LOCKED', 'Сначала пройдите прошлый урок', {
+      courseId: lesson.courseId,
+    });
   }
 
   return { lesson, progress };
@@ -111,12 +125,13 @@ export async function listMyCourses(userId) {
   const courseIds = progresses.map((progress) => progress.courseId);
 
   // Два запроса на все курсы сразу, а не по запросу на каждый курс
-  const [courses, lessons] = await Promise.all([
+  const [found, lessons] = await Promise.all([
     Course.find({ _id: mongoose.trusted({ $in: courseIds }), status: notHidden() }),
     Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
       .select('courseId')
       .sort({ order: 1, _id: 1 }),
   ]);
+  const courses = await withCategories(found);
 
   return progresses.flatMap((progress) => {
     const course = courses.find((item) => item._id.equals(progress.courseId));

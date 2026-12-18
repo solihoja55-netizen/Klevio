@@ -1,4 +1,5 @@
 import { audited } from '../services/auditService.js';
+import { listTransactions } from '../services/diamondService.js';
 import { EQUIPPED_ITEMS, updateEquipment } from '../services/equipmentService.js';
 import * as userService from '../services/userService.js';
 
@@ -13,6 +14,11 @@ export async function updateMe(req, res) {
 
 export async function setEquipment(req, res) {
   res.json({ data: await updateEquipment(req.user._id, req.body) });
+}
+
+export async function listMyDiamonds(req, res) {
+  const { transactions, meta } = await listTransactions(req.user._id, req.validQuery);
+  res.json({ data: transactions, meta });
 }
 
 export async function list(req, res) {
