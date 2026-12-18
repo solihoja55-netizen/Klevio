@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
-import { escapeRegex } from '../utils/escapeRegex.js';
 import { isRegionOf } from '../utils/locations.js';
 import { EQUIPPED_ITEMS } from './equipmentService.js';
 
@@ -34,29 +33,6 @@ export async function updateProfile(user, data) {
     throw new AppError(409, 'PROFILE_CHANGED', 'Профиль уже изменился, обновите страницу');
   }
   return updated;
-}
-
-// Список для superAdmin
-export async function listUsers({ search, role, page, limit }) {
-  const filter = {};
-  if (role) {
-    filter.role = role;
-  }
-  if (search) {
-    const pattern = new RegExp(escapeRegex(search), 'i');
-    filter.$or = [{ name: pattern }, { email: pattern }];
-  }
-
-  const [users, total] = await Promise.all([
-    User.find(filter)
-      .select('name email role avatar country region diamonds createdAt')
-      .sort({ createdAt: -1, _id: -1 })
-      .skip((page - 1) * limit)
-      .limit(limit),
-    User.countDocuments(filter),
-  ]);
-
-  return { users, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
 }
 
 // Возвращает пользователя и его прежнюю роль, она нужна для журнала

@@ -17,6 +17,17 @@ export const HEROES = [
   'paint', // палитра
 ];
 
+// Блокировка. Действует ли она сейчас, решает utils/block.js
+const blockSchema = new Schema(
+  {
+    reason: { type: String, required: true },
+    until: { type: Date, default: null }, // null — навсегда
+    at: { type: Date, required: true },
+    by: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  },
+  { _id: false },
+);
+
 const userSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -48,6 +59,8 @@ const userSchema = new Schema(
       ]),
     ),
 
+    block: { type: blockSchema, default: null },
+
     theme: { type: String, enum: ['light', 'dark'], default: 'light' },
 
     // sparse: уникальность проверяется только у тех, кто привязал Telegram.
@@ -62,6 +75,7 @@ const userSchema = new Schema(
       // поэтому убираем хеш ещё и при превращении в JSON
       transform(doc, json) {
         delete json.passwordHash;
+        delete json.block; // её видят только админы, через adminUserService
         return json;
       },
     },

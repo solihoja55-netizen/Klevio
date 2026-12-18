@@ -7,8 +7,10 @@ const diamondTransactionSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     amount: { type: Number, required: true }, // больше 0 начисление, меньше 0 трата
-    reason: { type: String, enum: ['daily', 'test', 'puzzle', 'purchase'], required: true },
+    // admin — баланс исправил superAdmin
+    reason: { type: String, enum: ['daily', 'test', 'puzzle', 'purchase', 'admin'], required: true },
     sourceId: { type: Schema.Types.ObjectId, default: null }, // например, id попытки
+    comment: { type: String, default: null }, // причина правки, её видит и ученик
     // unique не даст выдать одну и ту же награду дважды
     key: { type: String, required: true, unique: true },
   },

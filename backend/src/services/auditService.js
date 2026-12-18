@@ -3,10 +3,10 @@ import { runInTransaction } from '../utils/runInTransaction.js';
 
 // Выполняет действие админа и записывает его в журнал в одной транзакции:
 // не сохранится запись — отменится и само действие.
-// work возвращает изменённый объект, describe — необязательное пояснение к нему
+// work(session) возвращает изменённый объект, describe — необязательное пояснение к нему
 export async function audited({ admin, action, body = {}, describe }, work) {
-  return runInTransaction(async () => {
-    const result = await work();
+  return runInTransaction(async (session) => {
+    const result = await work(session);
 
     await AuditLog.create({
       adminId: admin._id,

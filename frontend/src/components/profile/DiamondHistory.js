@@ -15,8 +15,9 @@ function getText({ reason, title }) {
   return title ? fill(t.reasonsWithTitle[reason], { title }) : t.reasons[reason];
 }
 
-export function DiamondHistory() {
-  const { data, error, reload, more } = usePages('/users/me/diamonds');
+// path и emptyText другие, когда историю ученика смотрит админ
+export function DiamondHistory({ path = '/users/me/diamonds', emptyText = t.historyEmpty }) {
+  const { data, error, reload, more } = usePages(path);
 
   if (error) {
     return <ErrorState text={error.message} onRetry={reload} />;
@@ -25,7 +26,7 @@ export function DiamondHistory() {
     return <Loader />;
   }
   if (data.length === 0) {
-    return <p>{t.historyEmpty}</p>;
+    return <p>{emptyText}</p>;
   }
   return (
     <>
