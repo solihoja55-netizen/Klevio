@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { Tag } from '@/components/ui/Tag';
 import { useCabinet } from '@/context/CabinetContext';
 import { api } from '@/lib/api';
+import { isChess } from '@/lib/chess/isChess';
 import { fill, plural } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import { NavIcon } from './navIcons';
@@ -16,6 +17,8 @@ export function TaskList() {
   const { tasks, current } = useCabinet();
   // Тест лежит в уроке, поэтому ведём сразу в следующий урок
   const nextLessonId = current?.course.status === 'published' && current.progress.nextLessonId;
+  // В курсе шахмат задача дня стоит первой на вкладке «Задачи», у остальных — на своей странице
+  const puzzleHref = isChess(current?.course) ? '/learn?tab=puzzles' : '/learn/chess';
 
   return (
     <PageState state={tasks}>
@@ -30,7 +33,7 @@ export function TaskList() {
             </Button>
           </Task>
           <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount)} isDone={puzzle.isDone}>
-            <Button variant="plain" href="/learn/chess">
+            <Button variant="plain" href={puzzleHref}>
               {t.solve}
             </Button>
           </Task>

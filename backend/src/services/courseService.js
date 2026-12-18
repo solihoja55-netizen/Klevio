@@ -21,13 +21,24 @@ function invalidField(field, message) {
 }
 
 // trusted: оператор $ne написали мы сами, sanitizeFilter его пропустит
-export function notHidden() {
+function notHidden() {
   return mongoose.trusted({ $ne: 'hidden' });
 }
 
+// Шахматы для ученика — один курс без уровней, это уровень A0.
+// Остальные шахматные уровни остаются в базе, но видит их только админ
+export function onlyStudentCourses() {
+  return { $or: [{ track: mongoose.trusted({ $ne: 'chess' }) }, { level: 'A0' }] };
+}
+
+// Какие курсы видит ученик
+export function visibleToStudents() {
+  return { status: notHidden(), ...onlyStudentCourses() };
+}
+
 // Условие поиска из параметров адреса. null: такого раздела нет, значит, и курсов нет
-async function buildFilter(statusFilter, { search, category, track, level }) {
-  const filter = { ...statusFilter };
+async function buildFilter(startFilter, { search, category, track, level }) {
+  const filter = { ...startFilter };
 
   if (search) {
     filter.title = new RegExp(escapeRegex(search), 'i'); // i: большие и маленькие буквы равны
@@ -54,7 +65,7 @@ function emptyList({ page, limit }) {
 
 // Каталог для всех: скрытых курсов нет
 export async function listPublicCourses({ page, limit, ...query }) {
-  const filter = await buildFilter({ status: notHidden() }, query);
+  const filter = await buildFilter(visibleToStudents(), query);
   if (!filter) {
     return emptyList({ page, limit });
   }
@@ -132,7 +143,7 @@ export async function getAdminCourse(id) {
 
 // Для скрытого курса ответ такой же, как для несуществующего
 export async function findVisibleCourse(id) {
-  const course = await Course.findOne({ _id: id, status: notHidden() });
+  const course = await Course.findOne({ _id: id, ...visibleToStudents() });
   if (!course) {
     throw courseNotFound();
   }

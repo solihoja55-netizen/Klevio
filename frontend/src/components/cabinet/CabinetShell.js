@@ -62,6 +62,9 @@ function TopBar() {
 
   return (
     <div className={styles.bar}>
+      <Link href="/" className={styles.logo}>
+        Klevio
+      </Link>
       {current && (
         <button type="button" className={styles.course} onClick={() => setDialog('mine')}>
           {current.course.title}

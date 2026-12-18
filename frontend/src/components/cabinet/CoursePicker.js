@@ -8,6 +8,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Loader } from '@/components/ui/Loader';
 import { useApi } from '@/hooks/useApi';
+import { isChess } from '@/lib/chess/isChess';
 import { plural } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import styles from './CoursePicker.module.css';
@@ -135,7 +136,7 @@ function CategoryCourses({ category, onPick, isStarting }) {
               onClick={() => pick(course)}
             >
               <span className={styles.badge} aria-hidden="true">
-                {course.icon ?? course.level}
+                {isChess(course) ? '♟️' : (course.icon ?? course.level)}
               </span>
               <span className={styles.name}>{course.title}</span>
               <StatusTag isOpen={course.status === 'published'} />

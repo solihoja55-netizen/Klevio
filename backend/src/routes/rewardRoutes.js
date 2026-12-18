@@ -10,5 +10,6 @@ router.get('/daily', requireAuth, rewardController.getDaily);
 router.post('/daily', requireAuth, rewardController.claimDaily);
 router.get('/puzzle', requireAuth, rewardController.getPuzzle);
 router.post('/puzzle', requireAuth, validateBody(puzzleMoveSchema), rewardController.answerPuzzle);
+router.get('/puzzles', requireAuth, rewardController.listPuzzles);
 
 export default router;

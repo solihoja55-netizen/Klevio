@@ -1,0 +1,66 @@
+import { Character } from '@/components/character/Character';
+import { HERO_THEMES } from '@/components/character/heroThemes';
+import { SIGNS } from '@/components/lesson/ChessBoard';
+import { useCabinet } from '@/context/CabinetContext';
+import { BOTS } from '@/lib/chess/bot';
+import { getCaptured } from '@/lib/chess/rules';
+import ru from '@/locales/ru.json';
+import styles from './Chess.module.css';
+
+const t = ru.cabinet.chessRoom;
+const LOW_TIME_MS = 30_000;
+
+// 272000 → «4:32»
+function formatTime(ms) {
+  const seconds = Math.ceil(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+function getPlayer({ color, mode, party, user }) {
+  if (mode === 'friend') {
+    return color === 'w'
+      ? { hero: 'book', name: ru.lesson.white }
+      : { hero: 'robot', name: ru.lesson.black };
+  }
+  // Пока партия не началась, «Случайно» показываем как игру белыми
+  const me = party.game?.me ?? (party.settings.side === 'b' ? 'b' : 'w');
+  if (color === me) {
+    return { hero: user.hero, name: t.you };
+  }
+  const { hero } = BOTS[party.settings.bot];
+  return { hero, name: ru.heroes[hero] };
+}
+
+// Строка игрока над доской и под ней: кто это, что он взял и сколько времени осталось
+export function PlayerRow({ color, mode, party }) {
+  const { user } = useCabinet();
+  const { hero, name } = getPlayer({ color, mode, party, user });
+  const { pieces, lead } = getCaptured(party.chess, color);
+  const names = pieces.map((kind) => ru.lesson.pieces[kind]).join(', ');
+  const left = party.game?.clock?.[color];
+  const isOn = party.chess.turn() === color && !party.result;
+
+  return (
+    <div className={styles.player}>
+      <span className={styles.face} style={HERO_THEMES[hero]}>
+        <Character hero={hero} decorative />
+      </span>
+      <div className={styles.who}>
+        <strong>{name}</strong>
+        <div className={styles.captured}>
+          {names && <span className="visually-hidden">{`${t.took}: ${names}`}</span>}
+          {/* \uFE0E: показать буквой, а не цветным эмодзи */}
+          <span aria-hidden="true">{pieces.map((kind) => `${SIGNS[kind]}\uFE0E`)}</span>
+          {lead > 0 && <b>+{lead}</b>}
+        </div>
+      </div>
+      {left !== undefined && (
+        <span
+          className={`${styles.clock} ${isOn ? styles.on : ''} ${left < LOW_TIME_MS ? styles.low : ''}`}
+        >
+          {formatTime(left)}
+        </span>
+      )}
+    </div>
+  );
+}
