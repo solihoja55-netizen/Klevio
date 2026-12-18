@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getCourseLang } from '@/lib/language';
 import { canSpeak, speak, stopSpeaking } from '@/lib/speech';
 import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
@@ -39,7 +40,7 @@ export function WordDeck({ words, track, onOpen }) {
               >
                 <span className={styles.inner}>
                   {/* aria-hidden: вслух читается только видимая сторона */}
-                  <span className={styles.side} aria-hidden={isFlipped}>
+                  <span className={styles.side} aria-hidden={isFlipped} lang={getCourseLang(track)}>
                     {word}
                   </span>
                   <span className={`${styles.side} ${styles.back}`} aria-hidden={!isFlipped}>

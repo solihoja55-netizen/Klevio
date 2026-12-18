@@ -4,8 +4,9 @@ import { canSpeak } from './speech';
 // произносит его правильно, а не по-русски
 
 // Одна группа в скобках: split оставит найденное на нечётных местах.
-// Слова вместе со знаками между ними: «I am, you are»
-const LATIN = /(\p{Script=Latin}(?:[\p{Script=Latin}\d\s'’,.!?/-]*[\p{Script=Latin}'’.!?])?)/u;
+// Слова вместе со знаками между ними: «I am, you are». Испанские вопрос и восклицание
+// начинаются с ¿ и ¡: «¿Cómo te llamas?»
+const LATIN = /([¿¡]*\p{Script=Latin}(?:[\p{Script=Latin}\d\s'’,.!?¿¡/-]*[\p{Script=Latin}'’.!?])?)/u;
 
 // Язык, который учат в курсе. undefined — курс не про язык
 export function getCourseLang(track) {
