@@ -1,0 +1,35 @@
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  counter-increment: lesson;
+}
+
+.list li::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-weight: 900;
+  content: counter(lesson);
+}
+
+.soft {
+  margin-bottom: 8px;
+  color: var(--soft);
+}

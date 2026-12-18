@@ -1,6 +1,9 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { api } from '@/lib/api';
+import { saveCurrentCourse } from '@/lib/currentCourse';
+import { getSessionUserId } from '@/lib/session';
 import ru from '@/locales/ru.json';
 
 const JOY_MS = 1200; // столько герой радуется, прежде чем откроется страница
@@ -22,30 +25,43 @@ function toErrors(error, fields, noAnswerText) {
   return Object.keys(errors).length > 0 ? errors : { form: error.message };
 }
 
-// Общая логика входа и регистрации.
+// Вошли с выбранным курсом: начинаем его и возвращаем страницу, которую открыть.
+// Аккаунт уже есть, поэтому неудача здесь не ошибка формы: на странице курса его можно начать снова
+async function startCourse(courseId) {
+  try {
+    await api('POST', `/courses/${courseId}/enroll`);
+    saveCurrentCourse(getSessionUserId(), courseId);
+    return '/learn';
+  } catch {
+    return `/courses/${courseId}`;
+  }
+}
+
+// Общая логика входа и регистрации. courseId — курс, который выбрали до входа.
 // stage: idle (заполняют), sending (ждём ответ), error, success
-export function useAuthForm({ send, nextPath, noAnswerText = ru.error.noAnswer }) {
+export function useAuthForm({ send, nextPath = '/learn', courseId, noAnswerText = ru.error.noAnswer }) {
   const { status } = useAuth();
   const router = useRouter();
   const formRef = useRef(null);
   const [stage, setStage] = useState('idle');
   const [errors, setErrors] = useState({});
+  const [target, setTarget] = useState(courseId ? `/courses/${courseId}` : nextPath);
 
   // Уже вошёл (например, в другой вкладке): форма не нужна
   const isAlreadyIn = status === 'user' && (stage === 'idle' || stage === 'error');
   useEffect(() => {
     if (isAlreadyIn) {
-      router.replace(nextPath);
+      router.replace(target);
     }
-  }, [isAlreadyIn, nextPath, router]);
+  }, [isAlreadyIn, target, router]);
 
   useEffect(() => {
     if (stage !== 'success') {
       return undefined;
     }
-    const timer = setTimeout(() => router.replace(nextPath), JOY_MS);
+    const timer = setTimeout(() => router.replace(target), JOY_MS);
     return () => clearTimeout(timer);
-  }, [stage, nextPath, router]);
+  }, [stage, target, router]);
 
   // Ставим курсор в первое поле с ошибкой
   useEffect(() => {
@@ -64,10 +80,14 @@ export function useAuthForm({ send, nextPath, noAnswerText = ru.error.noAnswer }
     setStage('sending');
     try {
       await send(values);
-      setStage('success');
     } catch (error) {
       fail(toErrors(error, Object.keys(values), noAnswerText));
+      return;
     }
+    if (courseId) {
+      setTarget(await startCourse(courseId));
+    }
+    setStage('success');
   }
 
   // Поле исправляют: убираем его ошибку, и герой больше не грустит

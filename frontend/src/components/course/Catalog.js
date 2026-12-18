@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { GuestSteps } from '@/components/layout/GuestSteps';
 import { Input } from '@/components/ui/Input';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
@@ -19,7 +20,9 @@ export function Catalog() {
 
   return (
     <Section>
+      <GuestSteps step={1} />
       <h1>{t.title}</h1>
+      <p className={styles.text}>{t.text}</p>
       {isLoading && <Loader />}
       {error && <ErrorState text={error.message} onRetry={reload} />}
       {categories?.length === 0 && <EmptyState title={t.empty} text={t.emptyText} />}

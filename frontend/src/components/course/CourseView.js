@@ -9,12 +9,14 @@ import { useApi } from '@/hooks/useApi';
 import { useCourseProgress } from '@/hooks/useCourseProgress';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import ru from '@/locales/ru.json';
-import { Banner } from './Banner';
+import { GuestSteps } from '@/components/layout/GuestSteps';
+import { BackLink } from './BackLink';
 import { getCategoryHero } from './categoryHeroes';
 import { CourseAction } from './CourseAction';
+import { CourseCardBig } from './CourseCardBig';
 import styles from './CourseView.module.css';
+import { FirstLessons } from './FirstLessons';
 import { Flag, hasFlag } from './Flag';
-import { LessonList } from './LessonList';
 
 const t = ru.course;
 
@@ -61,24 +63,29 @@ function CourseContent({ course }) {
   const back = getBack(course);
 
   return (
-    <>
-      <Banner hero={getCategoryHero(course.category?.slug)} back={back} title={course.title}>
-        {hasFlag(course.track) && (
-          <div className={styles.flag}>
-            <Flag track={course.track} size="big" />
+    <Section>
+      <GuestSteps step={2} />
+      <BackLink {...back} />
+      <div className={styles.columns}>
+        <div>
+          <CourseCardBig
+            hero={getCategoryHero(course.category?.slug)}
+            title={course.title}
+            titleAs="h1"
+          >
+            {hasFlag(course.track) && (
+              <div className={styles.flag}>
+                <Flag track={course.track} size="big" />
+              </div>
+            )}
+            {course.description && <p>{course.description}</p>}
+          </CourseCardBig>
+          <div className={styles.action}>
+            <CourseAction course={course} enrollment={enrollment} backHref={back.href} />
           </div>
-        )}
-        {course.description && <p className={styles.description}>{course.description}</p>}
-        <CourseAction course={course} enrollment={enrollment} backHref={back.href} />
-      </Banner>
-      <Section>
-        <h2>{t.lessons}</h2>
-        <LessonList
-          lessons={course.lessons}
-          completed={enrollment.progress?.completedLessons}
-          isOpen={course.status === 'published'}
-        />
-      </Section>
-    </>
+        </div>
+        <FirstLessons lessons={course.lessons} />
+      </div>
+    </Section>
   );
 }

@@ -29,13 +29,16 @@ export function useCourseProgress(course) {
     };
   }, [userId, isOpen, course._id, attempt]);
 
+  // true, если курс начат
   async function start() {
     setState({ stage: 'starting' });
     try {
       const { data } = await api('POST', `/courses/${course._id}/enroll`);
       setState({ stage: 'started', progress: data });
+      return true;
     } catch (error) {
       setState({ stage: 'new', startError: error.message });
+      return false;
     }
   }
 

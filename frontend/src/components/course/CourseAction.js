@@ -1,7 +1,10 @@
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { SlowNote } from '@/components/ui/SlowNote';
-import { withNext } from '@/lib/safePath';
+import { useAuth } from '@/context/AuthContext';
+import { saveCurrentCourse } from '@/lib/currentCourse';
+import { withCourse } from '@/lib/safePath';
 import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import styles from './CourseAction.module.css';
@@ -12,6 +15,20 @@ const t = ru.course;
 // Что человек может сделать с курсом прямо сейчас. enrollment — результат useCourseProgress
 export function CourseAction({ course, enrollment, backHref }) {
   const { stage, progress, startError, start, retry } = enrollment;
+  const { user } = useAuth();
+  const router = useRouter();
+
+  // Кабинет откроется сразу на этом курсе
+  function openCabinet() {
+    saveCurrentCourse(user._id, course._id);
+    router.push('/learn');
+  }
+
+  async function handleStart() {
+    if (await start()) {
+      openCabinet();
+    }
+  }
 
   if (course.status !== 'published') {
     return (
@@ -22,21 +39,18 @@ export function CourseAction({ course, enrollment, backHref }) {
           <br />
           {t.soonText}
         </p>
-        <Button href={backHref} variant="light">
-          {t.toOthers}
-        </Button>
+        <Button href={backHref}>{t.toOthers}</Button>
       </>
     );
   }
 
+  // Аккаунт просим только здесь, когда курс уже выбран
   if (stage === 'guest') {
     return (
-      <>
-        <Button href={withNext('/login', `/courses/${course._id}`)} variant="light">
-          {t.start}
-        </Button>
-        <p className={styles.hint}>{t.guestHint}</p>
-      </>
+      <div className={styles.row}>
+        <Button href={withCourse('/register', course._id)}>{t.start}</Button>
+        <span className={styles.soft}>{t.free}</span>
+      </div>
     );
   }
 
@@ -44,9 +58,7 @@ export function CourseAction({ course, enrollment, backHref }) {
     return (
       <div role="alert">
         <p className={styles.problem}>{t.progressError}</p>
-        <Button variant="light" onClick={retry}>
-          {ru.common.retry}
-        </Button>
+        <Button onClick={retry}>{ru.common.retry}</Button>
       </div>
     );
   }
@@ -54,12 +66,13 @@ export function CourseAction({ course, enrollment, backHref }) {
   if (stage === 'started') {
     const text = fill(t.progress, { done: progress.completedLessons.length, total: progress.total });
     return (
-      <div role="status">
-        <p className={styles.progress}>
-          {t.started}. {text}
-        </p>
-        <ProgressBar percent={progress.percent} label={text} />
-      </div>
+      <>
+        <p className={styles.progress}>{text}</p>
+        <div className={styles.bar}>
+          <ProgressBar percent={progress.percent} label={text} />
+        </div>
+        <Button onClick={openCabinet}>{t.continue}</Button>
+      </>
     );
   }
 
@@ -67,12 +80,13 @@ export function CourseAction({ course, enrollment, backHref }) {
   const labels = { loading: t.loading, new: t.start, starting: t.starting };
   return (
     <>
-      <Button variant="light" onClick={start} disabled={stage !== 'new'}>
-        {labels[stage]}
-      </Button>
-      <div className={styles.slow}>
-        <SlowNote isWaiting={stage !== 'new'} />
+      <div className={styles.row}>
+        <Button onClick={handleStart} disabled={stage !== 'new'}>
+          {labels[stage]}
+        </Button>
+        <span className={styles.soft}>{t.free}</span>
       </div>
+      <SlowNote isWaiting={stage !== 'new'} />
       {startError && (
         <p className={styles.problem} role="alert">
           {startError}

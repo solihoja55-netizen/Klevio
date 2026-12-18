@@ -10,8 +10,9 @@ import styles from './AuthLayout.module.css';
 
 const MOODS = { idle: 'idle', sending: 'talking', error: 'sad', success: 'win' };
 
-// Герой слева, форма справа. Вход и регистрация отличаются только полями и текстами
-export function AuthLayout({ hero, texts, form, onSubmit, linkText, linkHref, question, children }) {
+// Герой слева, форма справа. Вход и регистрация отличаются только полями и текстами.
+// top — что показать над формой, card — карточка вместо площадки с героем
+export function AuthLayout({ hero, top, card, texts, form, onSubmit, linkText, linkHref, question, children }) {
   const { stage, errors, formRef, handleChange, isChecking } = form;
 
   if (isChecking) {
@@ -26,10 +27,13 @@ export function AuthLayout({ hero, texts, form, onSubmit, linkText, linkHref, qu
 
   return (
     <Section>
-      <div className={styles.grid}>
-        <div className={styles.stage} style={HERO_THEMES[hero]}>
-          <Character hero={hero} state={MOODS[stage]} className={styles.hero} decorative />
-        </div>
+      {top}
+      <div className={`${styles.grid} ${card ? styles.withCard : ''}`}>
+        {card || (
+          <div className={styles.stage} style={HERO_THEMES[hero]}>
+            <Character hero={hero} state={MOODS[stage]} className={styles.hero} decorative />
+          </div>
+        )}
         <div>
           <h1 className={styles.title}>{texts.title}</h1>
           <p className={styles.text}>{texts.text}</p>

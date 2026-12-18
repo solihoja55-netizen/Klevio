@@ -21,6 +21,16 @@ export function getSafePath(value) {
   return isForeign || isUseless ? CABINET : url.pathname + url.search + url.hash;
 }
 
+// id курса из ссылки ?course=... Всё, что не похоже на id, отбрасываем
+export function getCourseId(value) {
+  return /^[0-9a-f]{24}$/i.test(value) ? value : null;
+}
+
+// Вход или регистрация с уже выбранным курсом: после них он начнётся сам
+export function withCourse(href, courseId) {
+  return `${href}?course=${courseId}`;
+}
+
 // Добавляет адрес возврата к ссылке на вход или регистрацию
 export function withNext(href, nextPath) {
   const path = getSafePath(nextPath);

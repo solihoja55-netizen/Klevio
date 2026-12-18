@@ -2,16 +2,16 @@
 
 import { Input } from '@/components/ui/Input';
 import { useAuth } from '@/context/AuthContext';
-import { withNext } from '@/lib/safePath';
+import { withCourse, withNext } from '@/lib/safePath';
 import ru from '@/locales/ru.json';
 import { AuthLayout } from './AuthLayout';
 import { useAuthForm } from './useAuthForm';
 
 const t = ru.auth.login;
 
-export function LoginForm({ nextPath }) {
+export function LoginForm({ nextPath, courseId }) {
   const { login } = useAuth();
-  const form = useAuthForm({ send: login, nextPath });
+  const form = useAuthForm({ send: login, nextPath, courseId });
   const { errors } = form;
 
   function handleSubmit(event) {
@@ -28,7 +28,7 @@ export function LoginForm({ nextPath }) {
       onSubmit={handleSubmit}
       question={t.noAccount}
       linkText={t.toRegister}
-      linkHref={withNext('/register', nextPath)}
+      linkHref={courseId ? withCourse('/register', courseId) : withNext('/register', nextPath)}
     >
       <Input label={ru.auth.email} name="email" type="email" autoComplete="email" error={errors.email} />
       <Input

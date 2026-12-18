@@ -1,0 +1,33 @@
+.card {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 26px clamp(16px, 4vw, 26px) 0;
+  overflow: hidden;
+  border-radius: 26px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 26px;
+  overflow-wrap: break-word;
+}
+
+.text p {
+  white-space: pre-line; /* описание пишет админ: сохраняем его абзацы */
+}
+
+.text > :last-child {
+  margin-bottom: 0;
+}
+
+.title {
+  font-size: clamp(26px, 4vw, 44px);
+}
+
+.hero {
+  flex: none;
+  width: clamp(88px, 24vw, 130px);
+  margin-bottom: -8px;
+}

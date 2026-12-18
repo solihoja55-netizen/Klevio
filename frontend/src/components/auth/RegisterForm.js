@@ -2,9 +2,14 @@
 
 import { useState } from 'react';
 import { Input } from '@/components/ui/Input';
+import { CourseCardBig } from '@/components/course/CourseCardBig';
+import { getCategoryHero } from '@/components/course/categoryHeroes';
+import { GuestSteps } from '@/components/layout/GuestSteps';
 import { useAuth } from '@/context/AuthContext';
 import { useApi } from '@/hooks/useApi';
-import { withNext } from '@/lib/safePath';
+import { api } from '@/lib/api';
+import { withCourse } from '@/lib/safePath';
+import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import { AuthLayout } from './AuthLayout';
 import { LocationFields } from './LocationFields';
@@ -12,14 +17,25 @@ import { useAuthForm } from './useAuthForm';
 
 const t = ru.auth.register;
 
-export function RegisterForm({ nextPath }) {
-  const { register } = useAuth();
-  const form = useAuthForm({ send: register, nextPath, noAnswerText: t.noAnswer });
+// Регистрация после «Начать учиться». Курс начнётся сам, а его герой станет героем ученика
+export function RegisterForm({ courseId }) {
+  const { register, updateUser } = useAuth();
+  const { data: course } = useApi(`/courses/${courseId}`); // не загрузился — форма работает и без него
+  const hero = getCategoryHero(course?.category?.slug);
+  const form = useAuthForm({ send, courseId, noAnswerText: t.noAnswer });
   const { errors } = form;
 
   const locations = useApi('/locations');
   const [country, setCountry] = useState('');
   const regions = locations.data?.find((item) => item.code === country)?.regions ?? [];
+
+  async function send(values) {
+    await register(values);
+    if (course) {
+      // Мелочь, ради которой нельзя сорвать регистрацию: героя можно сменить в профиле
+      await api('PATCH', '/users/me', { hero }).then(({ data }) => updateUser(data), () => {});
+    }
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -46,13 +62,23 @@ export function RegisterForm({ nextPath }) {
 
   return (
     <AuthLayout
-      hero="bulb"
+      hero={hero}
+      top={<GuestSteps step={3} />}
+      card={
+        course && (
+          <CourseCardBig hero={hero} heroState="win" title={course.title}>
+            {course.lessons.length > 0 && (
+              <p>{fill(t.firstLesson, { title: course.lessons[0].title })}</p>
+            )}
+          </CourseCardBig>
+        )
+      }
       texts={t}
       form={form}
       onSubmit={handleSubmit}
       question={t.hasAccount}
       linkText={t.toLogin}
-      linkHref={withNext('/login', nextPath)}
+      linkHref={withCourse('/login', courseId)}
     >
       <Input label={t.name} name="name" autoComplete="name" hint={t.nameHint} error={errors.name} />
       <Input label={ru.auth.email} name="email" type="email" autoComplete="email" error={errors.email} />
