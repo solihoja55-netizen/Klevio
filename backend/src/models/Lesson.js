@@ -1,6 +1,32 @@
 import mongoose from 'mongoose';
 
+import { SCENES } from '../utils/visualOptions.js';
+import { HEROES } from './User.js';
+
 const { Schema } = mongoose;
+
+// Строка текста с переводом. Картинка — эмодзи
+const translated = { text: String, translation: String };
+
+// Оформление страницы урока: сцена с героями, правило, примеры и чтение.
+// Длины строк и размеры списков проверяет lessonValidator
+const visualSchema = new Schema(
+  {
+    scene: { type: String, enum: SCENES },
+    hero: { type: String, enum: HEROES },
+    friend: { type: String, enum: HEROES },
+    bubble: String, // что говорит герой. *Звёздочками* выделено главное
+    lead: String, // о чём урок, одной фразой
+    rule: [new Schema({ left: String, right: String }, { _id: false })],
+    note: String, // что важно запомнить
+    examples: [new Schema({ ...translated, picture: String }, { _id: false })],
+    reading: {
+      title: String,
+      lines: [new Schema(translated, { _id: false })],
+    },
+  },
+  { _id: false },
+);
 
 const lessonSchema = new Schema(
   {
@@ -9,7 +35,9 @@ const lessonSchema = new Schema(
     content: { type: String, default: '' }, // текст урока в Markdown
     // _id: false — картинкам и словам отдельные id не нужны
     images: [new Schema({ url: String, alt: String }, { _id: false })],
-    words: [new Schema({ word: String, translation: String }, { _id: false })],
+    // picture — эмодзи или короткая надпись, её может не быть
+    words: [new Schema({ word: String, translation: String, picture: String }, { _id: false })],
+    visual: { type: visualSchema, default: null }, // null: урок показываем обычным текстом
     chessPosition: { type: String, default: null }, // расстановка фигур в формате FEN
     order: { type: Number, required: true }, // номер урока в курсе
     // Растёт при каждом сохранении. По нему видно, что урок не изменили в другой вкладке

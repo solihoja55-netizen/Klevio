@@ -9,6 +9,7 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "create-superadmin": "node --env-file-if-exists=.env src/scripts/createSuperAdmin.js",
     "check-puzzles": "node src/scripts/checkPuzzles.js",
+    "import-lessons": "node --env-file-if-exists=.env src/scripts/importLessons.js",
     "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
     "seed:test-lesson": "node --env-file-if-exists=.env src/scripts/seedTestLesson.js"
   },
