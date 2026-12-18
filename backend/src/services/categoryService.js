@@ -2,6 +2,7 @@ import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { moveInList } from '../utils/moveInList.js';
 
 function categoryNotFound() {
   return new AppError(404, 'CATEGORY_NOT_FOUND', 'Раздел не найден');
@@ -19,12 +20,13 @@ async function saveCategory(category) {
   }
 }
 
-// Разделы с числом курсов. Считаем одним запросом на все разделы. Скрытые курсы не входят
-export async function listCategories() {
+// Разделы с числом курсов. Считаем одним запросом на все разделы.
+// Скрытые курсы входят только в счёт для админа
+export async function listCategories({ withHidden = false } = {}) {
   const [categories, counts] = await Promise.all([
     Category.find().sort({ order: 1, name: 1 }),
     Course.aggregate([
-      { $match: { status: { $ne: 'hidden' } } },
+      { $match: withHidden ? {} : { status: { $ne: 'hidden' } } },
       { $group: { _id: '$categoryId', count: { $sum: 1 } } },
     ]),
   ]);
@@ -52,6 +54,13 @@ export async function createCategory(data) {
 export async function updateCategory(id, data) {
   const category = await getCategory(id);
   return saveCategory(category.set(data));
+}
+
+// Место раздела в каталоге, считая с 1
+export async function moveCategory(id, position) {
+  await getCategory(id);
+  await moveInList(Category, {}, id, position);
+  return getCategory(id);
 }
 
 export async function deleteCategory(id) {

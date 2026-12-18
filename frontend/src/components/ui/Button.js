@@ -2,7 +2,8 @@ import Link from 'next/link';
 import styles from './Button.module.css';
 
 // С href это ссылка, без него обычная кнопка. Выглядят одинаково.
-// variant: primary (синяя), light (белая, для синего фона) или plain (с рамкой, для второстепенных действий)
+// variant: primary (синяя), light (белая, для синего фона), plain (с рамкой, для второстепенных действий)
+// или danger (как plain, но красная: для удаления)
 export function Button({ href, variant = 'primary', type = 'button', children, ...props }) {
   const className = `${styles.button} ${styles[variant]}`;
 

@@ -45,6 +45,11 @@
   border-color: var(--accent);
 }
 
+.danger {
+  composes: plain;
+  color: var(--bad);
+}
+
 /* Кнопка «вдавливается» */
 .button:not(:disabled):active {
   transform: translateY(4px);

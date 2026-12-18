@@ -1,0 +1,114 @@
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
+import { SlowNote } from '@/components/ui/SlowNote';
+import { Textarea } from '@/components/ui/Textarea';
+import { useAdmin } from '@/context/AdminContext';
+import { useAction } from '@/hooks/useAction';
+import { useApi } from '@/hooks/useApi';
+import { api } from '@/lib/api';
+import { fill } from '@/lib/text';
+import ru from '@/locales/ru.json';
+import styles from './Admin.module.css';
+import { ErrorText, useConfirm } from './ConfirmDialog';
+
+const t = ru.admin.course;
+const LEVELS = Object.entries(ru.admin.levels).map(([code, name]) => ({ code, name }));
+
+// У языков и шахмат раздел, уровень и значок не меняются: их задаёт направление курса
+export function CourseForm({ course, onChange }) {
+  const { showToast } = useAdmin();
+  const { ask, dialog } = useConfirm();
+  const { isSending, error, run } = useAction();
+  const router = useRouter();
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const isSaved = await run(() => api('PATCH', `/admin/courses/${course._id}`, values));
+    if (isSaved) {
+      showToast(t.saved);
+      onChange();
+    }
+  }
+
+  function askDelete() {
+    ask({
+      title: t.deleteTitle,
+      text: fill(t.deleteText, { title: course.title }),
+      confirmText: t.delete,
+      async onConfirm() {
+        await api('DELETE', `/admin/courses/${course._id}`);
+        showToast(t.deleted);
+        router.replace('/admin/courses');
+      },
+    });
+  }
+
+  return (
+    <>
+      <form onSubmit={handleSubmit}>
+        <Input label={t.name} name="title" defaultValue={course.title} required minLength={2} maxLength={100} />
+        <Textarea
+          label={t.description}
+          name="description"
+          rows={4}
+          defaultValue={course.description}
+          maxLength={2000}
+        />
+        {!course.track && <GeneralFields course={course} />}
+        <ErrorText error={error} />
+        <div className={styles.row}>
+          <Button type="submit" disabled={isSending}>
+            {isSending ? ru.admin.sending : t.save}
+          </Button>
+          {course.lessons.length === 0 && (
+            <Button variant="danger" onClick={askDelete}>
+              {t.delete}
+            </Button>
+          )}
+          <SlowNote isWaiting={isSending} />
+        </div>
+        {course.lessons.length > 0 && <p className={styles.soft}>{t.cannotDelete}</p>}
+      </form>
+      {dialog}
+    </>
+  );
+}
+
+function GeneralFields({ course }) {
+  const categories = useApi('/admin/categories');
+  // Пока список не пришёл, в нём есть хотя бы нынешний раздел
+  const options = (categories.data ?? [course.category]).map(({ _id, name }) => ({ code: _id, name }));
+
+  return (
+    <>
+      <Select
+        key={categories.data ? 'ready' : 'loading'}
+        label={ru.admin.courses.category}
+        name="categoryId"
+        defaultValue={course.categoryId}
+        placeholder={ru.admin.courses.chooseCategory}
+        options={options}
+      />
+      <Select
+        label={t.level}
+        name="level"
+        defaultValue={course.level}
+        placeholder={t.chooseLevel}
+        options={LEVELS}
+      />
+      <div className={styles.short}>
+        <Input
+          label={t.icon}
+          name="icon"
+          hint={t.iconHint}
+          defaultValue={course.icon ?? ''}
+          required
+          maxLength={16}
+        />
+      </div>
+    </>
+  );
+}

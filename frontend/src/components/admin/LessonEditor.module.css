@@ -1,0 +1,141 @@
+.fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.source textarea {
+  min-height: 420px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.preview {
+  padding: clamp(14px, 3vw, 22px);
+  border-radius: 22px;
+  background: var(--tint);
+}
+
+/* Код и цитаты в тексте урока тоже голубоватые: на этом фоне их не было бы видно */
+.preview code,
+.preview blockquote,
+.preview th {
+  background: var(--bg);
+}
+
+.preview pre code {
+  background: none;
+}
+
+/* Пара полей и кнопка удаления */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 10px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.pair > div {
+  grid-column: 1;
+  margin-bottom: 8px;
+}
+
+.pair > button {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.thumb {
+  grid-column: 1 / -1;
+  max-width: 220px;
+  max-height: 140px;
+  border-radius: 12px;
+}
+
+.question {
+  margin-bottom: 16px;
+  padding: clamp(12px, 3vw, 18px);
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 20px;
+}
+
+.questionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.questionHead h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.option > div {
+  margin: 0;
+}
+
+/* Нажать можно на весь квадрат 44 × 44, а не только на кружок */
+.radio {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.radio input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: #2f9e63;
+}
+
+.correct input:not([type='radio']) {
+  border-color: #2f9e63;
+}
+
+.save {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 24px;
+  padding: 12px 0;
+  border-top: 2px solid var(--line);
+  background: var(--bg);
+}
+
+.save > [role='status'] {
+  flex: 1 1 200px;
+}
+
+@media (min-width: 701px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .pair > div {
+    grid-column: auto;
+  }
+
+  .pair > button {
+    grid-column: 3;
+  }
+}

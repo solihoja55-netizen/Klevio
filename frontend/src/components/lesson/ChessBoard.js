@@ -10,7 +10,7 @@ const SIGNS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 
 // FEN описывает доску сверху вниз: буква — фигура (большая у белых), цифра — сколько пустых полей.
 // Возвращает 64 поля или null, если в какой-то строке не 8 полей
-function parseFen(fen) {
+export function parseFen(fen) {
   const rows = fen
     .split(' ')[0]
     .split('/')
