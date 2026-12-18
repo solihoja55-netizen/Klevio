@@ -8,6 +8,7 @@ import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { useAdmin } from '@/context/AdminContext';
 import { useApi } from '@/hooks/useApi';
+import { useEveryMinute } from '@/hooks/useEveryMinute';
 import { api } from '@/lib/api';
 import { formatDateTime } from '@/lib/dates';
 import { fill, plural } from '@/lib/text';
@@ -38,6 +39,7 @@ function getPath(days) {
 export function OverviewView() {
   const { user } = useAdmin();
   const state = useApi(getPath(PERIODS[0]));
+  useEveryMinute(state.refresh); // чтобы число «Сейчас онлайн» не устаревало
 
   return (
     <>
@@ -78,6 +80,7 @@ function Cards({ data: { students, activity, courses, lessons, diamonds } }) {
   const yesterday = activity.at(-2).students;
   const cards = [
     ['students', students.total, { count: students.week }, '#2556c9', 'book'],
+    ['online', students.online, {}, '#a3305f', 'atom'],
     ['active', today, { count: yesterday }, '#137a55', 'bulb'],
     ['courses', courses.total, { count: courses.published }, '#6a35c9', 'globe'],
     ['lessons', lessons.total, { count: lessons.withTest }, '#a84a14', 'robot'],

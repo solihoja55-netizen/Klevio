@@ -26,6 +26,11 @@ export const userQuerySchema = z.object({
   role: z
     .enum(['user', 'admin', 'superAdmin', 'team'], 'role: user, admin, superAdmin, team')
     .optional(),
+  // В адресе всё приходит строками
+  online: z
+    .enum(['true', 'false'], 'online: true, false')
+    .default('false')
+    .transform((value) => value === 'true'),
   ...pagination,
 });
 

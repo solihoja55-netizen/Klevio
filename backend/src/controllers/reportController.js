@@ -7,5 +7,5 @@ export async function getOne(req, res) {
 }
 
 export async function getLeaderboard(req, res) {
-  res.json({ data: await getAdminLeaderboard(req.validQuery.period) });
+  res.json({ data: await getAdminLeaderboard(req.validQuery) });
 }

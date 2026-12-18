@@ -164,16 +164,7 @@ a.line:hover strong {
   margin-bottom: 12px;
 }
 
-/* Пятая карточка осталась бы одна в своём ряду */
-.cards li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
 @media (min-width: 561px) {
-  .cards li:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
@@ -181,10 +172,6 @@ a.line:hover strong {
 }
 
 @media (min-width: 1181px) {
-  .cards {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
   .wide {
     grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   }

@@ -55,7 +55,7 @@ klevio/
         │   ├── api/v1/[...path]/route.js    # proksi: /api so'rovlarini backendga uzatadi, PROXY_SECRET shu yerda
         │   ├── not-found.js                 # 404
         │   ├── (site)/                      # mehmon uchun: sarlavha va footer
-        │   │   ├── page.js                  # bosh sahifa, kirgan odam /learn ga o'tadi
+        │   │   ├── page.js                  # bosh sahifa; kirgan o'quvchi /learn ga, admin /admin ga o'tadi
         │   │   ├── login/page.js            # ?course=ID: kirgach kurs o'zi boshlanadi
         │   │   ├── register/page.js         # ?course=ID bo'lmasa, avval kurs tanlash so'raladi
         │   │   ├── courses/page.js          # katalog: 10 bo'lim va qidiruv
@@ -87,6 +87,7 @@ klevio/
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
         │   ├── cabinet/       # kabinet menyusi va sahifalari
+        │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
         │   ├── test/          # Question, Lives, Timer
@@ -112,7 +113,8 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, block { reason, until, at, by }, theme, telegramId |
+| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, block { reason, until, at, by }, lastSeenAt, theme, telegramId |
+| activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, icon, track, level, status, country, flag |
@@ -161,6 +163,9 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - O'quvchi email'ini faqat superAdmin ko'radi.
 - Olmosni qo'lda faqat superAdmin o'zgartiradi: sabab majburiy, o'quvchi uni tarixda ko'radi. `earned` va topdagi o'rin o'zgarmaydi. `requestId` takroriy so'rovdan saqlaydi.
 - Umumiy ko'rinish, top va hisobotlar faqat bazadagi yozuvlardan hisoblanadi va faqat `user` larni sanaydi. Hisoblanmaydigan narsa ko'rsatilmaydi.
+- Kirgandan keyin: odam boshqa sahifadan kelgan bo'lsa, o'sha sahifaga qaytadi (`?next=`), aks holda `user` `/learn` ga, admin va superAdmin `/admin` ga o'tadi (`getHome`, `lib/safePath.js`).
+- Onlayn va saytdagi vaqt (`activityService.js`): ochiq va ko'rinib turgan sahifa daqiqada bir marta signal yuboradi, fonda yubormaydi. Vaqtni faqat server hisoblaydi: oldingi signaldan beri o'tgan vaqt qo'shiladi, ko'pi bilan 90 soniya. Oldingi signal hamma vkladkalar uchun bitta (`lastSeenAt`), shuning uchun ikkita vkladka vaqtni ikki baravar qilmaydi. Onlayn — oxirgi signal 2 daqiqadan kam oldin kelgan.
+- `lastSeenAt` va saytdagi vaqtni faqat admin va superAdmin ko'radi, `/users/me` da ham qaytmaydi. Umumiy ko'rinishdagi «Занимались сегодня» esa tashrifni emas, o'qish amallarini sanaydi.
 - Yangi do'kon buyumi faqat saytda rasmi bor kodlardan tanlanadi (`components/admin/shopDrawings.js`).
 - Admin o'zgartiradigan har bir amal `audited(...)` orqali bajariladi: amal va jurnal bitta tranzaksiyada. Jurnalga maydon nomlari yoziladi, qiymatlari emas.
 
@@ -202,6 +207,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /auth/refresh, /auth/logout | refresh-cookie |
 | GET, PATCH /users/me | kirgan |
 | GET /users/me/stats | kirgan |
+| POST /users/me/activity | kirgan, javob 204 |
 | GET /users/me/courses | kirgan |
 | GET /users/me/favorites | kirgan |
 | GET /users/me/favorite-lessons, /users/me/notes, /users/me/assignments | kirgan |
@@ -240,10 +246,10 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, PUT /admin/lessons/:id/editor | admin |
 | GET /admin/submissions/counts | admin |
 | GET /admin/stats?days=7\|30\|90&tz=+05:00 | admin |
-| GET /admin/users, /admin/users/:id, /admin/users/:id/diamonds | admin, faqat `user` larni ko'radi |
+| GET /admin/users?search=&role=&online=true&page=&limit=, /admin/users/:id, /admin/users/:id/diamonds | admin, faqat `user` larni ko'radi |
 | PUT, DELETE /admin/users/:id/block | admin |
 | GET /admin/purchases | admin |
-| GET /admin/leaderboard?period=all\|week\|month | admin |
+| GET /admin/leaderboard?period=all\|week\|month&country=UZ&region=samarkand | admin |
 | GET /admin/reports/students, courses, diamonds | admin |
 | POST /admin/users/:id/diamonds, PATCH /admin/users/:id/role | superAdmin |
 | GET /admin/audit-logs | superAdmin |

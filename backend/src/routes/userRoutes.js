@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import * as activityController from '../controllers/activityController.js';
 import * as assignmentController from '../controllers/assignmentController.js';
 import * as favoriteController from '../controllers/favoriteController.js';
 import * as noteController from '../controllers/noteController.js';
@@ -27,5 +28,7 @@ router.get('/me/assignments', requireAuth, assignmentController.listMyAssignment
 router.get('/me/purchases', requireAuth, shopController.listMyPurchases);
 router.get('/me/diamonds', requireAuth, validateQuery(paginationSchema), userController.listMyDiamonds);
 router.put('/me/equipment', requireAuth, validateBody(equipmentSchema), userController.setEquipment);
+// Сигнал «вкладка открыта», раз в минуту
+router.post('/me/activity', requireAuth, activityController.signal);
 
 export default router;

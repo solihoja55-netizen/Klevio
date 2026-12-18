@@ -1,4 +1,5 @@
 import { Nunito } from 'next/font/google';
+import { ActivitySignal } from '@/components/auth/ActivitySignal';
 import { EyeTracker } from '@/components/character/EyeTracker';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -43,7 +44,10 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ThemeProvider>
-          <AuthProvider>{children}</AuthProvider>
+          <AuthProvider>
+            {children}
+            <ActivitySignal />
+          </AuthProvider>
         </ThemeProvider>
         <EyeTracker />
       </body>

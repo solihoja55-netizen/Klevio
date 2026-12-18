@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { UserAvatar } from '@/components/character/UserAvatar';
+import { Earned } from '@/components/top/Earned';
+import { Podium } from '@/components/top/Podium';
 import { Button } from '@/components/ui/Button';
-import { Diamond } from '@/components/ui/Diamond';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { MoreButton } from '@/components/ui/MoreButton';
 import { useCabinet } from '@/context/CabinetContext';
@@ -64,7 +65,7 @@ function Top({ scope }) {
             <EmptyState title={t.empty} />
           ) : (
             <>
-              <Podium rows={rows.slice(0, 3)} />
+              <Podium rows={rows.slice(0, 3)} getName={(row) => <Name row={row} />} />
               <ul className={styles.list}>
                 {rows.slice(3).map((row) => (
                   <PlaceRow key={row._id} row={row} />
@@ -87,40 +88,6 @@ function Top({ scope }) {
 function Name({ row }) {
   const { user } = useCabinet();
   return row._id === user._id ? fill(t.you, { name: row.name }) : row.name;
-}
-
-function Earned({ count }) {
-  return (
-    <>
-      {count} <Diamond />
-      <span className="visually-hidden">{ru.header.diamonds}</span>
-    </>
-  );
-}
-
-// Высота и цвет ступеньки зависят от места, а не от номера в списке:
-// при равных алмазах у двух людей одно место и одинаковые ступеньки
-function Podium({ rows }) {
-  return (
-    <ol className={styles.podium}>
-      {rows.map((row) => (
-        <li key={row._id}>
-          <span className={styles.winner}>
-            <UserAvatar hero={row.hero} equipped={row.equipped} />
-          </span>
-          <span className={`${styles.step} ${styles[`place${row.place}`]}`}>
-            <b>{row.place}</b>
-            <span className={styles.name}>
-              <Name row={row} />
-            </span>
-            <span>
-              <Earned count={row.earned} />
-            </span>
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
 }
 
 function PlaceRow({ row }) {

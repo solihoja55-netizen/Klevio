@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 import { saveCurrentCourse } from '@/lib/currentCourse';
+import { getHome } from '@/lib/safePath';
 import { getSessionUserId } from '@/lib/session';
 import ru from '@/locales/ru.json';
 
@@ -38,14 +39,16 @@ async function startCourse(courseId) {
 }
 
 // Общая логика входа и регистрации. courseId — курс, который выбрали до входа.
+// nextPath — страница, с которой пришли. Её нет: ученика ведём в кабинет, админа в админ-панель
 // stage: idle (заполняют), sending (ждём ответ), error, success
-export function useAuthForm({ send, nextPath = '/learn', courseId, noAnswerText = ru.error.noAnswer }) {
-  const { status } = useAuth();
+export function useAuthForm({ send, nextPath, courseId, noAnswerText = ru.error.noAnswer }) {
+  const { user, status } = useAuth();
   const router = useRouter();
   const formRef = useRef(null);
   const [stage, setStage] = useState('idle');
   const [errors, setErrors] = useState({});
-  const [target, setTarget] = useState(courseId ? `/courses/${courseId}` : nextPath);
+  const [coursePath, setCoursePath] = useState(courseId && `/courses/${courseId}`);
+  const target = coursePath || nextPath || getHome(user);
 
   // Уже вошёл (например, в другой вкладке): форма не нужна
   const isAlreadyIn = status === 'user' && (stage === 'idle' || stage === 'error');
@@ -85,7 +88,7 @@ export function useAuthForm({ send, nextPath = '/learn', courseId, noAnswerText 
       return;
     }
     if (courseId) {
-      setTarget(await startCourse(courseId));
+      setCoursePath(await startCourse(courseId));
     }
     setStage('success');
   }
