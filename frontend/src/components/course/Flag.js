@@ -41,6 +41,9 @@ const FLAGS = {
   ),
 };
 
+// Все языки по порядку: en, es, fr, de, ru
+export const LANGUAGES = Object.keys(FLAGS);
+
 export function hasFlag(track) {
   return track in FLAGS;
 }

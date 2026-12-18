@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
+import { isChess } from '@/lib/chess/isChess';
 import { useCabinet } from '@/context/CabinetContext';
 import ru from '@/locales/ru.json';
 import styles from './CabinetNav.module.css';
@@ -16,7 +17,6 @@ const ITEMS = [
   { name: 'words', href: '/learn/words' },
   { name: 'tasks', href: '/learn/tasks' },
   { name: 'homework', href: '/learn/homework' },
-  { name: 'chess', href: '/learn/chess' },
   { name: 'top', href: '/learn/top' },
   { name: 'shop', href: '/learn/shop' },
   { name: 'favorites', href: '/learn/favorites' },
@@ -24,8 +24,11 @@ const ITEMS = [
   { name: 'profile', href: '/learn/profile' },
 ];
 
-// Урок, тест и результат относятся к пункту «Учёба»
+// Урок, тест и результат относятся к пункту «Учёба», а шахматная задача — к заданиям дня
 function findActive(pathname) {
+  if (pathname === '/learn/chess') {
+    return 'tasks';
+  }
   return ITEMS.find(({ href }) => href === pathname)?.name ?? 'learn';
 }
 
@@ -41,7 +44,7 @@ function getCounts(tasks) {
 // Меню: на компьютере слева, на телефоне внизу
 export function CabinetNav() {
   const active = findActive(usePathname());
-  const { user, tasks } = useCabinet();
+  const { user, tasks, current } = useCabinet();
   const counts = getCounts(tasks.data);
   const navRef = useRef(null);
 
@@ -54,7 +57,7 @@ export function CabinetNav() {
 
   return (
     <nav ref={navRef} className={styles.nav} aria-label={t.menu}>
-      <Link href="/learn" className={styles.logo}>
+      <Link href="/" className={styles.logo}>
         Klevio
       </Link>
       <CourseButton />
@@ -65,23 +68,27 @@ export function CabinetNav() {
           {t.toAdmin}
         </Link>
       )}
-      {ITEMS.map(({ name, href }) => (
-        <Link
-          key={name}
-          href={href}
-          className={styles.item}
-          aria-current={name === active ? 'page' : undefined}
-        >
-          <NavIcon name={name} className={styles.icon} />
-          {t.nav[name]}
-          {counts[name] > 0 && (
-            <span className={styles.count}>
-              {counts[name]}
-              <span className="visually-hidden"> {t.waiting}</span>
-            </span>
-          )}
-        </Link>
-      ))}
+      {ITEMS.map(({ name, href }) => {
+        // В курсе шахмат первый пункт называется «Шахматы»: там не только уроки, но и игра
+        const look = name === 'learn' && isChess(current?.course) ? 'chess' : name;
+        return (
+          <Link
+            key={name}
+            href={href}
+            className={styles.item}
+            aria-current={name === active ? 'page' : undefined}
+          >
+            <NavIcon name={look} className={styles.icon} />
+            {t.nav[look]}
+            {counts[name] > 0 && (
+              <span className={styles.count}>
+                {counts[name]}
+                <span className="visually-hidden"> {t.waiting}</span>
+              </span>
+            )}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

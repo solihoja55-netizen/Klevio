@@ -1,0 +1,328 @@
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.tab,
+.option {
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.tab[aria-pressed='true'],
+.option[aria-pressed='true'] {
+  background: #6a3fd0;
+  color: #fff;
+}
+
+.layout {
+  display: grid;
+  gap: 18px;
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* В уроке у доски сверху отступ, а здесь над ней строка игрока */
+.board {
+  --board-size: 600px;
+  --board-gap: 0;
+  margin: 8px 0;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+}
+
+.face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.face svg {
+  width: 35px;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.who strong {
+  line-height: 1.2;
+}
+
+.captured {
+  min-height: 22px;
+  color: var(--soft);
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.captured b {
+  margin-left: 6px;
+  font-size: 15px;
+}
+
+.clock {
+  padding: 5px 14px;
+  border-radius: 13px;
+  background: var(--tint);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.on {
+  background: #6a3fd0;
+  color: #fff;
+}
+
+.low {
+  background: #c0301a;
+  color: #fff;
+}
+
+.panel {
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 22px;
+}
+
+.panel h2 {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.bots {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.bot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 17px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bot[aria-pressed='true'] {
+  border-color: #6a3fd0;
+  background: var(--tint);
+}
+
+.bot strong,
+.bot small {
+  display: block;
+}
+
+.bot small {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.choice {
+  margin-bottom: 16px;
+}
+
+.choice h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.option {
+  padding: 0 4px;
+  font-size: 15px;
+}
+
+.talk {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  min-height: 92px;
+  margin-bottom: 14px;
+}
+
+.talk p {
+  align-self: center;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.hero {
+  flex: none;
+  width: 74px;
+}
+
+.moves {
+  position: relative; /* offsetTop хода считается от списка */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 2px 8px;
+  height: 148px;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: var(--tint);
+  list-style: none;
+}
+
+.moves li {
+  display: flex;
+  align-items: center;
+}
+
+.moves .soft {
+  grid-column: 1 / -1;
+}
+
+.number {
+  width: 34px;
+  color: var(--soft);
+}
+
+.moves button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.moves button:focus-visible {
+  outline-offset: -3px;
+}
+
+.moves button[aria-current] {
+  background: #6a3fd0;
+  color: #fff;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.steps button {
+  padding: 6px;
+}
+
+.steps button:last-child {
+  grid-column: 1 / -1;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 760px;
+  margin-bottom: 10px;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.promotion {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.promotion button {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 14px;
+  background: #b593ff;
+  color: #16294d;
+  font-size: 44px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Как белые фигуры на доске */
+.promotion .white {
+  color: #fff;
+  -webkit-text-stroke: 3px #16294d;
+  paint-order: stroke fill;
+}
+
+@media (min-width: 601px) {
+  .tabs {
+    grid-template-columns: repeat(4, max-content);
+  }
+
+  .tab {
+    padding: 0 19px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .layout {
+    grid-template-columns: minmax(0, 560px) minmax(300px, 1fr);
+    align-items: start;
+    gap: 30px;
+  }
+}

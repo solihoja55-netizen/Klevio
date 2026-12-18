@@ -5,7 +5,12 @@ import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
-import { findVisibleCourse, notHidden, withCategories } from './courseService.js';
+import {
+  findVisibleCourse,
+  onlyStudentCourses,
+  visibleToStudents,
+  withCategories,
+} from './courseService.js';
 
 // Считаем только по урокам, которые сейчас есть в курсе
 function buildProgress(progress, lessonIds) {
@@ -73,7 +78,9 @@ function isLessonOpen(progress, lessonId) {
 // Через эту проверку идут урок, тест, заметка, избранное и домашняя работа
 export async function getLessonForStudent(userId, lessonId) {
   const lesson = await Lesson.findById(lessonId);
-  const isOpen = lesson && (await Course.exists({ _id: lesson.courseId, status: 'published' }));
+  const isOpen =
+    lesson &&
+    (await Course.exists({ _id: lesson.courseId, status: 'published', ...onlyStudentCourses() }));
 
   // Закрытый урок не отличить от несуществующего
   if (!isOpen) {
@@ -102,7 +109,11 @@ export async function listOpenLessons(userId, { fields = '', courseId } = {}) {
   const courseIds = progresses.map((progress) => progress.courseId);
 
   const [found, lessons] = await Promise.all([
-    Course.find({ _id: mongoose.trusted({ $in: courseIds }), status: 'published' }),
+    Course.find({
+      _id: mongoose.trusted({ $in: courseIds }),
+      status: 'published',
+      ...onlyStudentCourses(),
+    }),
     Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
       .select(`courseId title ${fields}`)
       .sort({ order: 1, _id: 1 }),
@@ -170,7 +181,7 @@ export async function listMyCourses(userId) {
 
   // Два запроса на все курсы сразу, а не по запросу на каждый курс
   const [found, lessons] = await Promise.all([
-    Course.find({ _id: mongoose.trusted({ $in: courseIds }), status: notHidden() }),
+    Course.find({ _id: mongoose.trusted({ $in: courseIds }), ...visibleToStudents() }),
     Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
       .select('courseId')
       .sort({ order: 1, _id: 1 }),

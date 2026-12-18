@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
 import { Course } from '../models/Course.js';
 import { User } from '../models/User.js';
-import { findVisibleCourse, notHidden } from './courseService.js';
+import { findVisibleCourse, visibleToStudents } from './courseService.js';
 import { listOpenLessons } from './progressService.js';
 
 // Порядок: последние добавленные первыми. Скрытых курсов в списке нет
 export async function listFavorites(user) {
   const courses = await Course.find({
     _id: mongoose.trusted({ $in: user.favorites }),
-    status: notHidden(),
+    ...visibleToStudents(),
   });
 
   return user.favorites

@@ -1,6 +1,6 @@
 .wrapper {
-  max-width: 420px;
-  margin-top: 24px;
+  max-width: var(--board-size, 420px);
+  margin-top: var(--board-gap, 24px);
 }
 
 .board {
@@ -28,6 +28,30 @@
 
 .marked {
   background: #ffc83d;
+}
+
+/* Куда можно пойти: точка на пустом поле, кольцо вокруг чужой фигуры */
+.target::after,
+.capture::after {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: #16294d66;
+  content: '';
+}
+
+.capture::after {
+  inset: 5%;
+  border: 5px solid #16294d66;
+  background: none;
+}
+
+.hinted {
+  box-shadow: inset 0 0 0 5px #2f9e63;
+}
+
+.checked {
+  background: #ff8f86;
 }
 
 button.square {

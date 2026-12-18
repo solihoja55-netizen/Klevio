@@ -6,7 +6,7 @@ const FILES = 'abcdefgh';
 
 // Цвет задаёт CSS, поэтому символы одинаковые для белых и чёрных.
 // \uFE0E: показать буквой, а не цветным эмодзи
-const SIGNS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+export const SIGNS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 
 // FEN описывает доску сверху вниз: буква — фигура (большая у белых), цифра — сколько пустых полей.
 // Возвращает 64 поля или null, если в какой-то строке не 8 полей
@@ -36,26 +36,38 @@ function describe(squares, isWhite) {
   return `${isWhite ? t.white : t.black}: ${list}.`;
 }
 
-// Название поля для кнопки: «e1, белые: ладья»
-function getSquareLabel({ name, kind, isWhite }) {
-  return kind ? `${name}, ${(isWhite ? t.white : t.black).toLowerCase()}: ${t.pieces[kind]}` : name;
+// Название поля для кнопки: «e1, белые: ладья, сюда можно пойти»
+function getSquareLabel({ name, kind, isWhite }, isTarget) {
+  const piece = kind && `${(isWhite ? t.white : t.black).toLowerCase()}: ${t.pieces[kind]}`;
+  return [name, piece, isTarget && t.canGo].filter(Boolean).join(', ');
 }
 
 // Без onSquare доска просто показывает позицию. С onSquare каждое поле — кнопка.
-// marked: выделенные поля, например ['e1', 'e8']
-export function ChessBoard({ fen, marked = [], onSquare, hideTurn = false }) {
+// marked: выделенные поля, например ['e1', 'e8']. targets: куда можно пойти, hinted: подсказка,
+// checked: король под шахом. isFlipped: чёрные внизу
+export function ChessBoard({
+  fen,
+  marked = [],
+  targets = [],
+  hinted = [],
+  checked,
+  onSquare,
+  hideTurn = false,
+  isFlipped = false,
+}) {
   const squares = parseFen(fen);
 
   if (!squares) {
     return <p>{t.boardError}</p>;
   }
 
+  const shown = isFlipped ? [...squares].reverse() : squares;
   const Square = onSquare ? 'button' : 'span';
   const label = `${t.board}. ${describe(squares, true)} ${describe(squares, false)}`;
   return (
     <div className={styles.wrapper}>
       <div className={styles.board} role={onSquare ? 'group' : 'img'} aria-label={label}>
-        {squares.map((square) => {
+        {shown.map((square, i) => {
           const { name, isDark, kind, isWhite } = square;
           const isMarked = marked.includes(name);
           const classes = [
@@ -63,6 +75,9 @@ export function ChessBoard({ fen, marked = [], onSquare, hideTurn = false }) {
             isDark && styles.dark,
             isWhite && styles.white,
             isMarked && styles.marked,
+            targets.includes(name) && (kind ? styles.capture : styles.target),
+            hinted.includes(name) && styles.hinted,
+            name === checked && styles.checked,
           ];
           return (
             <Square
@@ -70,13 +85,13 @@ export function ChessBoard({ fen, marked = [], onSquare, hideTurn = false }) {
               className={classes.filter(Boolean).join(' ')}
               {...(onSquare && {
                 type: 'button',
-                'aria-label': getSquareLabel(square),
+                'aria-label': getSquareLabel(square, targets.includes(name)),
                 'aria-pressed': isMarked,
                 onClick: () => onSquare(square),
               })}
             >
-              {name[0] === 'a' && <i className={styles.rank}>{name[1]}</i>}
-              {name[1] === '1' && <i className={styles.file}>{name[0]}</i>}
+              {i % 8 === 0 && <i className={styles.rank}>{name[1]}</i>}
+              {i > 55 && <i className={styles.file}>{name[0]}</i>}
               {kind && `${SIGNS[kind]}\uFE0E`}
             </Square>
           );

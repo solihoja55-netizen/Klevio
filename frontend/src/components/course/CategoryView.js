@@ -12,6 +12,7 @@ import ru from '@/locales/ru.json';
 import { Banner } from './Banner';
 import { getCategoryHero } from './categoryHeroes';
 import { CourseGrid } from './CourseGrid';
+import { hasFlag } from './Flag';
 import { LevelPicker } from './LevelPicker';
 
 const t = ru.category;
@@ -59,11 +60,11 @@ export function CategoryView({ slug }) {
   return <CategoryCourses category={category} courses={courses.data} total={courses.meta.total} />;
 }
 
-// Курсы с направлением (языки, шахматы) стоят на лестнице, остальные — на карточках
+// Языки стоят на лестнице уровней, остальные курсы — на карточках
 function CategoryCourses({ category, courses, total }) {
   const hero = getCategoryHero(category.slug);
-  const trackCourses = courses.filter(({ track }) => track);
-  const otherCourses = courses.filter(({ track }) => !track);
+  const trackCourses = courses.filter(({ track }) => hasFlag(track));
+  const otherCourses = courses.filter(({ track }) => !hasFlag(track));
   const hasLadder = trackCourses.length > 0;
 
   return (

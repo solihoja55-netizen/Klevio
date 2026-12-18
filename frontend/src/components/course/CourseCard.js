@@ -6,7 +6,7 @@ import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import ru from '@/locales/ru.json';
 import styles from './cards.module.css';
-import { Flag, hasFlag } from './Flag';
+import { CourseBadge } from './CourseBadge';
 import { StatusTag } from './StatusTag';
 
 const REPLY_MS = 1800;
@@ -37,7 +37,7 @@ export function CourseCard({ course, hero, index }) {
       <span className={styles.figure}>
         <Character hero={hero} state={isReplying ? 'win' : 'idle'} decorative />
         <span className={styles.badge} aria-hidden="true">
-          {hasFlag(course.track) ? <Flag track={course.track} /> : (course.icon ?? course.level)}
+          <CourseBadge course={course} />
         </span>
       </span>
     </>

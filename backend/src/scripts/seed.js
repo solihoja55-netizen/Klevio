@@ -60,6 +60,12 @@ async function seedCategories() {
   console.log(`Разделы: создано ${created}, уже было ${categories.length - created}`);
 }
 
+// У шахмат ученик видит только один курс, поэтому уровня в его названии нет
+function getTrackTitle(track, level) {
+  const { name } = TRACKS[track];
+  return track === 'chess' && level === 'A0' ? name : `${name} ${level}`;
+}
+
 // Для каждого направления создаём 6 курсов: от A0 до C1
 async function seedTrackCourses() {
   const languages = await Category.findOne({ slug: 'languages' });
@@ -72,7 +78,7 @@ async function seedTrackCourses() {
         // Через сервис: он сам поставит страну и флаг
         await createCourse({
           categoryId: track === 'chess' ? chess._id : languages._id,
-          title: `${TRACKS[track].name} ${level}`,
+          title: getTrackTitle(track, level),
           track,
           level,
           status: 'soon',

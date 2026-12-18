@@ -19,6 +19,13 @@ function getPuzzle(now) {
   return { day: dayKey(now), fen: CHESS_PUZZLES[dayNumber(now) % CHESS_PUZZLES.length] };
 }
 
+// Остальные задачи для тренировки: без награды, ходы проверяет сам браузер.
+// Первой идёт завтрашняя. Задачи дня здесь нет, чтобы её решали через сервер
+export function listTrainingPuzzles() {
+  const today = dayNumber(new Date()) % CHESS_PUZZLES.length;
+  return [...CHESS_PUZZLES.slice(today + 1), ...CHESS_PUZZLES.slice(0, today)];
+}
+
 function puzzleKey(userId, day) {
   return `puzzle:${userId}:${day}`;
 }

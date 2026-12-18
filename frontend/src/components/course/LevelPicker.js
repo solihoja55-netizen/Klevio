@@ -5,16 +5,15 @@ import { Section } from '@/components/ui/Section';
 import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import { BackLink } from './BackLink';
-import { Flag, hasFlag } from './Flag';
+import { Flag, LANGUAGES } from './Flag';
 import styles from './LevelPicker.module.css';
 import { StatusTag } from './StatusTag';
 
 const t = ru.category;
-const TRACKS = ['en', 'es', 'fr', 'de', 'ru', 'chess'];
 
-// Выбор языка и лестница уровней. У шахмат направление одно, поэтому выбирать нечего
+// Выбор языка и лестница уровней
 export function LevelPicker({ courses, back }) {
-  const tracks = TRACKS.filter((code) => courses.some((course) => course.track === code));
+  const tracks = LANGUAGES.filter((code) => courses.some((course) => course.track === code));
 
   // Язык хранится в адресе: ?track=es. Он не сбросится, если вернуться сюда со страницы курса
   const wanted = useSearchParams().get('track');
@@ -43,7 +42,7 @@ export function LevelPicker({ courses, back }) {
         </div>
       )}
       <div className={styles.title}>
-        {hasFlag(track) && <Flag track={track} size="big" />}
+        <Flag track={track} size="big" />
         <h1>{t.tracks[track].title}</h1>
       </div>
       {/* key: у другого языка подсказка под лестницей начинается заново */}
@@ -77,12 +76,11 @@ function Ladder({ levels }) {
 // Открытый уровень — ссылка. Уровень «Скоро» — кнопка: страницу не открывает, а показывает пояснение
 function Step({ course, onClosedClick }) {
   const isOpen = course.status === 'published';
-  const texts = course.track === 'chess' ? t.chessLevels : t.languageLevels;
 
   const content = (
     <>
       <strong className={styles.level}>{course.level}</strong>
-      <span className={styles.about}>{texts[course.level]}</span>
+      <span className={styles.about}>{t.languageLevels[course.level]}</span>
       <StatusTag isOpen={isOpen} />
     </>
   );

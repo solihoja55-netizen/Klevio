@@ -9,8 +9,10 @@ import { Loader } from '@/components/ui/Loader';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useCabinet } from '@/context/CabinetContext';
 import { useApi } from '@/hooks/useApi';
+import { isChess } from '@/lib/chess/isChess';
 import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
+import { ChessRoom } from './chess/ChessRoom';
 import { CourseGate } from './CourseGate';
 import styles from './LearnView.module.css';
 import { LessonStairs } from './LessonStairs';
@@ -21,38 +23,51 @@ import { TaskList } from './TaskList';
 const t = ru.cabinet.learn;
 
 export function LearnView() {
+  return (
+    <CourseGate>
+      {(current) =>
+        isChess(current.course) ? (
+          <ChessRoom>
+            <Study current={current} />
+          </ChessRoom>
+        ) : (
+          <Study current={current} />
+        )
+      }
+    </CourseGate>
+  );
+}
+
+// Лестница уроков, а сбоку задания дня и место в топе
+function Study({ current }) {
   const { user, setDialog } = useCabinet();
 
   return (
-    <CourseGate>
-      {(current) => (
-        <div className={styles.layout}>
-          <div>
-            <CourseBanner current={current} />
-            {current.course.status === 'published' ? (
-              <CourseLessons key={current.course._id} current={current} />
-            ) : (
-              <EmptyState title={ru.course.soonTitle} text={t.closed} />
-            )}
-          </div>
-          <aside>
-            <Panel title={ru.cabinet.nav.tasks}>
-              <TaskList />
-            </Panel>
-            <Panel title={ru.cabinet.top.panel}>
-              {/* key: алмазов стало больше, и место могло измениться */}
-              <MyPlace key={user.diamonds.earned} />
-            </Panel>
-            <Panel title={t.moreTitle}>
-              <p>{t.moreText}</p>
-              <Button variant="plain" onClick={() => setDialog('all')}>
-                {ru.cabinet.courses.another}
-              </Button>
-            </Panel>
-          </aside>
-        </div>
-      )}
-    </CourseGate>
+    <div className={styles.layout}>
+      <div>
+        <CourseBanner current={current} />
+        {current.course.status === 'published' ? (
+          <CourseLessons key={current.course._id} current={current} />
+        ) : (
+          <EmptyState title={ru.course.soonTitle} text={t.closed} />
+        )}
+      </div>
+      <aside>
+        <Panel title={ru.cabinet.nav.tasks}>
+          <TaskList />
+        </Panel>
+        <Panel title={ru.cabinet.top.panel}>
+          {/* key: алмазов стало больше, и место могло измениться */}
+          <MyPlace key={user.diamonds.earned} />
+        </Panel>
+        <Panel title={t.moreTitle}>
+          <p>{t.moreText}</p>
+          <Button variant="plain" onClick={() => setDialog('all')}>
+            {ru.cabinet.courses.another}
+          </Button>
+        </Panel>
+      </aside>
+    </div>
   );
 }
 

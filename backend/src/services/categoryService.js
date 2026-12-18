@@ -3,6 +3,7 @@ import { Course } from '../models/Course.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { moveInList } from '../utils/moveInList.js';
+import { visibleToStudents } from './courseService.js';
 
 function categoryNotFound() {
   return new AppError(404, 'CATEGORY_NOT_FOUND', 'Раздел не найден');
@@ -21,12 +22,12 @@ async function saveCategory(category) {
 }
 
 // Разделы с числом курсов. Считаем одним запросом на все разделы.
-// Скрытые курсы входят только в счёт для админа
+// Курсы, которых ученик не видит, входят только в счёт для админа
 export async function listCategories({ withHidden = false } = {}) {
   const [categories, counts] = await Promise.all([
     Category.find().sort({ order: 1, name: 1 }),
     Course.aggregate([
-      { $match: withHidden ? {} : { status: { $ne: 'hidden' } } },
+      { $match: withHidden ? {} : visibleToStudents() },
       { $group: { _id: '$categoryId', count: { $sum: 1 } } },
     ]),
   ]);
