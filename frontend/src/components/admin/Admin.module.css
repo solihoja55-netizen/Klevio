@@ -27,6 +27,10 @@
   color: var(--soft);
 }
 
+.row + .soft {
+  margin-top: 14px;
+}
+
 .error {
   margin: 12px 0;
   color: var(--bad);

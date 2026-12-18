@@ -164,7 +164,16 @@ a.line:hover strong {
   margin-bottom: 12px;
 }
 
+/* Пятая карточка осталась бы одна в своём ряду */
+.cards li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 561px) {
+  .cards li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;

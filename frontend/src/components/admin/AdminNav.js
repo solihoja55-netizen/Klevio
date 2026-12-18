@@ -41,7 +41,8 @@ export function AdminNav() {
     const nav = navRef.current;
     const item = nav.querySelector('[aria-current]');
     if (item) {
-      nav.scrollLeft = item.offsetLeft - 90;
+      const isVisible = item.offsetLeft + item.offsetWidth < nav.clientWidth;
+      nav.scrollLeft = isVisible ? 0 : item.offsetLeft - 90;
     }
   }, [pathname]);
 
