@@ -25,7 +25,9 @@ export function useLessonDraft(lessonId, userId) {
   const open = useCallback(
     (lesson) => {
       const server = toDraft(lesson);
-      const saved = readLessonDraft(userId, lessonId);
+      const stored = readLessonDraft(userId, lessonId);
+      // В старом черновике может не быть полей, которые появились позже: берём их с сервера
+      const saved = stored && { ...server, ...stored };
       if (saved && !isSameDraft(saved, server)) {
         setState({ lesson, draft: saved, error: null, isRestored: true });
         return;

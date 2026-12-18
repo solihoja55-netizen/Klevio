@@ -1,0 +1,26 @@
+// Сцены для страницы урока. Рисунки с такими же именами лежат
+// во frontend: components/lesson/scenes
+export const SCENES = [
+  'letters',
+  'sea',
+  'morning',
+  'park',
+  'school',
+  'numbers',
+  'city',
+  'room',
+  'paint',
+  'home',
+  'calendar',
+  'shop',
+  'finish',
+  'chess',
+  'board',
+  'office',
+  'airport',
+  'mountains',
+  'kitchen',
+  'library',
+  'stage',
+  'code',
+];

@@ -31,6 +31,7 @@ klevio/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
+│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
@@ -43,7 +44,7 @@ klevio/
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash)
 │   └── tests/
 └── frontend/
     ├── .env.example
@@ -72,7 +73,7 @@ klevio/
         │       ├── users/…/page.js          # o'quvchilar; [id] — kartochka, bloklash, olmos
         │       ├── submissions/page.js      # ishlarni tekshirish
         │       ├── courses/…/page.js        # kurslar; [id] — kurs va uning darslari
-        │       ├── lessons/[id]/page.js     # dars muharriri: matn, so'zlar, rasmlar, doska, test, uy vazifasi
+        │       ├── lessons/[id]/page.js     # dars muharriri: matn, bezak, so'zlar, rasmlar, doska, test, uy vazifasi
         │       ├── categories/page.js
         │       ├── top/page.js
         │       ├── shop/page.js
@@ -89,7 +90,7 @@ klevio/
         │   ├── cabinet/       # kabinet menyusi va sahifalari
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
-        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
+        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
@@ -118,7 +119,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, icon, track, level, status, country, flag |
-| lessons | courseId, title, content (Markdown), images, words, chessPosition, order, version |
+| lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, order, version |
 | tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
@@ -142,6 +143,9 @@ Kurs qoidalari:
 - `country` va `flag` faqat tillarda bor, `chess` da `null`. Ularni `track` bo'yicha backend qo'yadi.
 - Kursni `published` qilish uchun: tavsif, kamida bitta dars, birinchi darsda matn va test (`readinessService.js`). `published` kursdan bularni olib tashlab bo'lmaydi.
 - Dars muharriri darsni, testni va vazifalarni bitta so'rovda saqlaydi. `lessons.version` har o'zgarishda oshadi: dars boshqa joyda o'zgargan bo'lsa, 409 `LESSON_CHANGED`. Saqlanmagan o'zgarishlar brauzerda turadi (`lib/lessonDraft.js`).
+- `lessons.visual` — dars sahifasining bezagi (namuna: `design/lesson.html`): `scene`, `hero`, `friend`, `bubble`, `lead`, `rule`, `note`, `examples`, `reading`. `null` bo'lsa, dars oddiy matn ko'rinishida chiqadi. Sahnalar ro'yxati ikki joyda va bir xil bo'lishi kerak: `utils/visualOptions.js` va frontend'dagi `components/lesson/scenes/index.js`. Muharrir so'rovida `visual` kelmasa, bezak o'zgarmaydi; uni faqat `visual: null` olib tashlaydi.
+- `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi.
+- Ovoz (`lib/speech.js`, `hooks/useSpeech.js`) brauzerning `speechSynthesis` i orqali ishlaydi va sahifadan chiqqanda to'xtaydi. Chet tilidagi matn `lang` bilan belgilanadi (`lib/language.js`).
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
 - Darslar tartib bilan ochiladi: o'tilganlari va birinchi o'tilmagani ochiq, qolganlari 403 `LESSON_LOCKED`. Dars, test, eslatma, sevimli va uy vazifasi shu tekshiruvdan o'tadi (`getLessonForStudent`).
@@ -342,6 +346,8 @@ Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi,
 ### Qayerda to'xtadik (2026-12-18)
 
 11-qadam tayyor, `main` ga qo'shilgan. Keyingisi — 12-qadam: Telegram bot.
+
+Bezakli dars sahifasi va ingliz tili darslari (A0–C1, har birida 15 ta) tayyor. Darslarni ishchi bazaga foydalanuvchi o'zi yuklaydi: `npm run import-lessons -- english-all`, keyin kurslarni admin panelida ochadi.
 
 Foydalanuvchi bergan tartib: har bir qism alohida branch'da, tekshirilgach commit, `main` ga merge va push. `main` ga push darhol saytga chiqadi. Tekshiruv `klevio_test` da, keyin faqat u o'chiriladi.
 

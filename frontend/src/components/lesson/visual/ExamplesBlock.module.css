@@ -1,0 +1,84 @@
+.list {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 92px;
+  padding: 9px 12px 9px 9px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--tint);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.card {
+  cursor: pointer;
+}
+
+button.card:hover,
+.active {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.picture {
+  --limb: #16294d;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  width: 82px;
+  height: 74px;
+  border-radius: 15px;
+}
+
+.picture .hero {
+  width: 36px;
+  margin-bottom: -7px;
+}
+
+.emoji {
+  font-size: 32px;
+  line-height: 1.45;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.text strong {
+  display: block;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+@container (min-width: 480px) {
+  .picture {
+    width: 100px;
+    height: 80px;
+  }
+
+  .picture .hero {
+    width: 42px;
+  }
+
+  .emoji {
+    font-size: 36px;
+  }
+}

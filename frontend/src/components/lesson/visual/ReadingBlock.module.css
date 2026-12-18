@@ -1,0 +1,44 @@
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  gap: 14px;
+  align-items: end;
+}
+
+.text h3 {
+  margin: 0 0 10px;
+  font-size: 21px;
+}
+
+.text p,
+.translation p {
+  margin: 0 0 0 -8px;
+  padding: 3px 8px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.text p {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.text .active,
+.translation .active {
+  background: #ffdf86;
+  color: #16294d;
+}
+
+.translation {
+  margin-top: 14px;
+  padding: 13px 18px;
+  border-radius: 18px;
+  background: var(--tint);
+}
+
+@container (min-width: 480px) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr) 100px;
+  }
+}

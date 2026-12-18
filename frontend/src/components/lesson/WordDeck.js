@@ -21,7 +21,7 @@ export function WordDeck({ words, track, onOpen }) {
   }
 
   async function listen(word) {
-    setHasNoVoice(!(await speak(word, track)));
+    setHasNoVoice((await speak(word, track)) === 'failed');
   }
 
   return (

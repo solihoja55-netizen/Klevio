@@ -17,10 +17,12 @@ import editorStyles from './LessonEditor.module.css';
 import { BoardTab, HomeworkTab, ImagesTab, TextTab, WordsTab } from './LessonTabs';
 import { Tabs } from './Tabs';
 import { TestTab } from './TestTab';
+import { VisualTab } from './VisualTab';
 
 const t = ru.admin.lesson;
 const TABS = {
   text: TextTab,
+  visual: VisualTab,
   words: WordsTab,
   images: ImagesTab,
   board: BoardTab,
