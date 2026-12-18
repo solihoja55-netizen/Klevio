@@ -1,0 +1,21 @@
+.picture,
+.circle {
+  width: 68px;
+  height: 68px;
+}
+
+.picture {
+  object-fit: contain;
+}
+
+.circle {
+  border: 9px solid #fff;
+  border-radius: 50%;
+}
+
+.thing {
+  width: 100px;
+  max-width: 100%;
+  height: 80px;
+  overflow: visible;
+}

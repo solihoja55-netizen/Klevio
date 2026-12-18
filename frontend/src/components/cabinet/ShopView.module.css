@@ -1,0 +1,92 @@
+.soft {
+  color: var(--soft);
+}
+
+.layout {
+  display: grid;
+  gap: 18px;
+}
+
+/* Зеркало остаётся на виду, пока листают товары */
+.mirror {
+  position: sticky;
+  top: 74px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px;
+  border-radius: 26px;
+  background: #1668e3;
+}
+
+.portrait {
+  flex: none;
+  width: 120px;
+}
+
+.goods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 20px;
+  line-height: 1.25;
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  height: 100px;
+  padding: 0;
+  border: 4px solid transparent;
+  border-radius: 14px;
+  background: #d6e8ff;
+  cursor: pointer;
+}
+
+.picture[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.price {
+  font-weight: 700;
+}
+
+.lack {
+  display: grid;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+@media (min-width: 1001px) {
+  .layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .mirror {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+
+  .portrait {
+    width: 200px;
+  }
+}
