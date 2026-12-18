@@ -11,12 +11,16 @@ const t = ru.admin;
 
 // paths: какие ещё адреса относятся к этому пункту
 const ITEMS = [
+  { name: 'overview', href: '/admin', isExact: true },
   { name: 'submissions', href: '/admin/submissions' },
   { name: 'courses', href: '/admin/courses', paths: ['/admin/lessons'] },
   { name: 'categories', href: '/admin/categories' },
 ];
 
-function isActive({ href, paths = [] }, pathname) {
+function isActive({ href, paths = [], isExact }, pathname) {
+  if (isExact) {
+    return pathname === href; // с /admin начинаются все остальные адреса
+  }
   return [href, ...paths].some((path) => pathname === path || pathname.startsWith(`${path}/`));
 }
 

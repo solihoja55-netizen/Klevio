@@ -1,0 +1,28 @@
+.map {
+  display: grid;
+  grid-template-columns: 30px repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.map i {
+  height: 22px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+
+.map .full {
+  background: var(--accent);
+}
+
+.hour {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: var(--soft);
+}

@@ -1,0 +1,36 @@
+.ring {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ring svg {
+  width: 118px;
+}
+
+.ring b {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 118px;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.track,
+.value {
+  fill: none;
+  stroke-width: 12;
+}
+
+.track {
+  stroke: var(--line);
+}
+
+.value {
+  stroke-linecap: round;
+}
