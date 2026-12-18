@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { GuestNotice } from '@/components/auth/GuestNotice';
-import { Character } from '@/components/character/Character';
-import { getWear } from '@/components/character/getWear';
+import { UserAvatar } from '@/components/character/UserAvatar';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Diamond } from '@/components/ui/Diamond';
 import { useAuth } from '@/context/AuthContext';
@@ -73,7 +72,7 @@ function TopBar() {
         <span className="visually-hidden">{ru.header.diamonds}</span>
       </span>
       <Link href="/learn/profile" className={styles.me} aria-label={t.nav.profile}>
-        <Character hero={user.hero} wear={getWear(user.equipped)} decorative />
+        <UserAvatar hero={user.hero} equipped={user.equipped} />
       </Link>
     </div>
   );

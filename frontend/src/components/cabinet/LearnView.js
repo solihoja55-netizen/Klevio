@@ -14,13 +14,14 @@ import ru from '@/locales/ru.json';
 import { CourseGate } from './CourseGate';
 import styles from './LearnView.module.css';
 import { LessonStairs } from './LessonStairs';
+import { MyPlace } from './MyPlace';
 import { Panel } from './Panel';
 import { TaskList } from './TaskList';
 
 const t = ru.cabinet.learn;
 
 export function LearnView() {
-  const { setDialog } = useCabinet();
+  const { user, setDialog } = useCabinet();
 
   return (
     <CourseGate>
@@ -37,6 +38,10 @@ export function LearnView() {
           <aside>
             <Panel title={ru.cabinet.nav.tasks}>
               <TaskList />
+            </Panel>
+            <Panel title={ru.cabinet.top.panel}>
+              {/* key: алмазов стало больше, и место могло измениться */}
+              <MyPlace key={user.diamonds.earned} />
             </Panel>
             <Panel title={t.moreTitle}>
               <p>{t.moreText}</p>

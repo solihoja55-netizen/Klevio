@@ -47,19 +47,9 @@
 }
 
 .me {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 48px;
-  height: 48px;
-  overflow: hidden;
   border-radius: 50%;
-  background: #d6e8ff;
-  --limb: #16294d;
-}
-
-.me svg {
-  width: 31px;
 }
 
 .toast {

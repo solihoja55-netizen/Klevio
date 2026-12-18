@@ -80,11 +80,32 @@ export async function getLeaderboard({ scope, page, limit }, user) {
   };
 }
 
+// Ближайший, кто заработал больше: его место и сколько алмазов до него. null, если впереди никого
+async function getNextPlace(filter, earned) {
+  const ahead = await User.findOne({
+    ...filter,
+    'diamonds.earned': mongoose.trusted({ $gt: earned }),
+  })
+    .select('diamonds.earned')
+    .sort({ 'diamonds.earned': 1 });
+  if (!ahead) {
+    return null;
+  }
+  return {
+    place: await getPlace(filter, ahead.diamonds.earned),
+    need: ahead.diamonds.earned - earned,
+  };
+}
+
 // null у гостя и админов. place: null, если алмазов ещё нет
 async function getMyPlace(filter, user) {
   if (user?.role !== 'user') {
     return null;
   }
   const { earned } = user.diamonds;
-  return { place: earned > 0 ? await getPlace(filter, earned) : null, earned };
+  return {
+    place: earned > 0 ? await getPlace(filter, earned) : null,
+    earned,
+    next: await getNextPlace(filter, earned),
+  };
 }

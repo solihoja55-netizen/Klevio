@@ -1,0 +1,30 @@
+/* cqw — проценты от ширины самого портрета: рамка и значок растут вместе с ним */
+.avatar {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.circle {
+  --limb: #16294d;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 7cqw solid #d6e8ff;
+  border-radius: 50%;
+  background: #d6e8ff;
+}
+
+.hero {
+  width: 64cqw;
+}
+
+.badge {
+  position: absolute;
+  right: -3cqw;
+  bottom: -3cqw;
+  width: 38cqw;
+}
