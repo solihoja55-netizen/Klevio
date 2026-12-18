@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { UserAvatar } from '@/components/character/UserAvatar';
 import { Diamond } from '@/components/ui/Diamond';
+import { formatDuration } from '@/lib/presence';
+import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
+import { Presence } from './Presence';
 
 // Строка с учеником, ведёт в его карточку. diamonds — какое число показать
 export function UserRow({ user, place, diamonds = user.diamonds.balance }) {
@@ -13,6 +16,13 @@ export function UserRow({ user, place, diamonds = user.diamonds.balance }) {
       </span>
       <span className={styles.itemText}>
         <strong>{place ? `${place}. ${user.name}` : user.name}</strong>
+        {user.activity && (
+          <span>
+            <Presence activity={user.activity} />
+            {' · '}
+            {fill(ru.admin.presence.todayTime, { time: formatDuration(user.activity.today) })}
+          </span>
+        )}
         <span>{user.email ?? (user.location || ru.admin.users.noLocation)}</span>
       </span>
       {user.block && (

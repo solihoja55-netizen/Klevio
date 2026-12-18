@@ -1,0 +1,14 @@
+.online {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.online::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

@@ -9,15 +9,18 @@ import { Diamond } from '@/components/ui/Diamond';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useAdmin } from '@/context/AdminContext';
 import { useApi } from '@/hooks/useApi';
+import { useEveryMinute } from '@/hooks/useEveryMinute';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
-import { formatDate, formatDateTime } from '@/lib/dates';
+import { formatClock, formatDate, formatDateTime } from '@/lib/dates';
+import { formatDuration } from '@/lib/presence';
 import { fill, plural } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { BlockFields } from './BlockFields';
 import { useConfirm } from './ConfirmDialog';
 import { DiamondForm } from './DiamondForm';
+import { Presence } from './Presence';
 import { Ring } from './Ring';
 import userStyles from './UserView.module.css';
 
@@ -27,6 +30,7 @@ export function UserView({ id }) {
   const state = useApi(`/admin/users/${id}`);
   const { isSuper } = useAdmin();
   usePageTitle(state.data?.name);
+  useEveryMinute(state.refresh);
 
   return (
     <>
@@ -36,6 +40,7 @@ export function UserView({ id }) {
           <>
             <UserHead user={user} onChange={state.refresh} />
             {user.block && <BlockNotice block={user.block} />}
+            <TimeOnSite activity={user.activity} />
             <div className={styles.two}>
               <section className={styles.panel}>
                 <h2>{t.diamonds}</h2>
@@ -72,6 +77,29 @@ export function UserView({ id }) {
         )}
       </PageState>
     </>
+  );
+}
+
+function TimeOnSite({ activity }) {
+  return (
+    <section className={styles.panel}>
+      <h2>{t.onSite}</h2>
+      <p>
+        <Presence activity={activity} />
+      </p>
+      <dl className={`${userStyles.numbers} ${userStyles.time}`}>
+        {Object.entries(t.time).map(([name, text]) => (
+          <div key={name}>
+            <dt>{text}</dt>
+            <dd>{formatDuration(activity[name])}</dd>
+          </div>
+        ))}
+      </dl>
+      {/* Дни на сервере считаются по UTC, показываем это время по часам админа */}
+      <p className={styles.soft}>
+        {fill(t.dayStart, { time: formatClock(new Date().setUTCHours(0, 0, 0, 0)) })}
+      </p>
+    </section>
   );
 }
 

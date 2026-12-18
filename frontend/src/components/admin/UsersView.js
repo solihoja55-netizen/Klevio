@@ -7,18 +7,22 @@ import { Input } from '@/components/ui/Input';
 import { MoreButton } from '@/components/ui/MoreButton';
 import { useAdmin } from '@/context/AdminContext';
 import { useDebounced } from '@/hooks/useDebounced';
+import { useEveryMinute } from '@/hooks/useEveryMinute';
 import { usePages } from '@/hooks/usePages';
 import { plural } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
+import { Tabs } from './Tabs';
 import { UserRow } from './UserRow';
 
 const t = ru.admin.users;
+const FILTERS = Object.entries(t.filters).map(([name, text]) => ({ name, text }));
 
 export function UsersView() {
   const { isSuper } = useAdmin();
   const [text, setText] = useState('');
   const search = useDebounced(text.trim());
+  const [filter, setFilter] = useState('all');
 
   return (
     <>
@@ -34,20 +38,27 @@ export function UsersView() {
           maxLength={100}
         />
       </div>
-      <UserList key={search} search={search} />
+      <Tabs label={t.filter} tabs={FILTERS} value={filter} onChange={setFilter} />
+      <UserList key={`${filter}:${search}`} search={search} isOnline={filter === 'online'} />
     </>
   );
 }
 
-function UserList({ search }) {
-  const query = new URLSearchParams({ role: 'user', limit: 20, ...(search && { search }) });
+function UserList({ search, isOnline }) {
+  const query = new URLSearchParams({
+    role: 'user',
+    limit: 20,
+    online: isOnline,
+    ...(search && { search }),
+  });
   const state = usePages(`/admin/users?${query}`);
+  useEveryMinute(state.refresh); // статусы меняются, пока страница открыта
 
   return (
     <PageState state={state}>
       {(users) =>
         users.length === 0 ? (
-          <EmptyState title={search ? t.nothing : t.empty} />
+          <EmptyState title={search ? t.nothing : isOnline ? t.nobodyOnline : t.empty} />
         ) : (
           <>
             <p className={styles.soft}>{plural(state.meta.total, t.count)}</p>

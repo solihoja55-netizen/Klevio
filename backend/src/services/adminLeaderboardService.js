@@ -10,9 +10,12 @@ const PERIOD_DAYS = { week: 7, month: 30 };
 
 export const PERIODS = ['all', ...Object.keys(PERIOD_DAYS)];
 
-// Первые 50 учеников за всё время, за 7 или за 30 дней
-export async function getAdminLeaderboard(period) {
-  const rows = period === 'all' ? await getAllTime() : await getSince(PERIOD_DAYS[period]);
+// Первые 50 учеников за всё время, за 7 или за 30 дней.
+// Без country — весь мир, без region — вся страна
+export async function getAdminLeaderboard({ period, country, region }) {
+  const students = { role: 'user', ...(country && { country }), ...(region && { region }) };
+  const rows =
+    period === 'all' ? await getAllTime(students) : await getSince(students, PERIOD_DAYS[period]);
 
   // При равных алмазах место одинаковое, как и в топе у учеников
   let place = 0;
@@ -28,9 +31,9 @@ function toRow({ _id, name, hero, equipped, country, region }, earned) {
   return { _id, name, hero, equipped, location: getLocationName(country, region), earned };
 }
 
-async function getAllTime() {
+async function getAllTime(students) {
   const users = await User.find({
-    role: 'user',
+    ...students,
     'diamonds.earned': mongoose.trusted({ $gt: 0 }),
   })
     .sort({ 'diamonds.earned': -1, _id: 1 })
@@ -40,12 +43,12 @@ async function getAllTime() {
 }
 
 // Складываем награды из истории. Покупки и правки админа заработком не считаются
-async function getSince(days) {
-  const admins = await User.distinct('_id', { role: mongoose.trusted({ $ne: 'user' }) });
+async function getSince(students, days) {
+  const ids = await User.distinct('_id', students);
   const sums = await DiamondTransaction.aggregate([
     {
       $match: {
-        userId: { $nin: admins },
+        userId: { $in: ids },
         createdAt: { $gte: new Date(Date.now() - days * DAY_MS) },
         amount: { $gt: 0 },
         reason: { $ne: 'admin' },

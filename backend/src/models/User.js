@@ -61,6 +61,8 @@ const userSchema = new Schema(
 
     block: { type: blockSchema, default: null },
 
+    lastSeenAt: { type: Date, default: null }, // последний сигнал с сайта, ставит activityService
+
     theme: { type: String, enum: ['light', 'dark'], default: 'light' },
 
     // sparse: уникальность проверяется только у тех, кто привязал Telegram.
@@ -75,7 +77,9 @@ const userSchema = new Schema(
       // поэтому убираем хеш ещё и при превращении в JSON
       transform(doc, json) {
         delete json.passwordHash;
-        delete json.block; // её видят только админы, через adminUserService
+        // Это видят только админы, через adminUserService
+        delete json.block;
+        delete json.lastSeenAt;
         return json;
       },
     },

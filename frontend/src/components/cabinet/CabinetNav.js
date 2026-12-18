@@ -41,7 +41,7 @@ function getCounts(tasks) {
 // Меню: на компьютере слева, на телефоне внизу
 export function CabinetNav() {
   const active = findActive(usePathname());
-  const { tasks } = useCabinet();
+  const { user, tasks } = useCabinet();
   const counts = getCounts(tasks.data);
   const navRef = useRef(null);
 
@@ -58,6 +58,13 @@ export function CabinetNav() {
         Klevio
       </Link>
       <CourseButton />
+      {/* Ученик этой кнопки не видит. Сами данные панели сервер без прав не отдаст */}
+      {user.role !== 'user' && (
+        <Link href="/admin" className={styles.item}>
+          <NavIcon name="admin" className={styles.icon} />
+          {t.toAdmin}
+        </Link>
+      )}
       {ITEMS.map(({ name, href }) => (
         <Link
           key={name}

@@ -1,5 +1,19 @@
 // Цветные значки меню из макета. Ключи такие же, как у пунктов меню
 export const NAV_ICONS = {
+  admin: (
+    <>
+      <path d="M16 3l11 4v8c0 7-4 11-11 14C9 26 5 22 5 15V7z" fill="#1668e3" />
+      <path d="M16 3l11 4v8c0 7-4 11-11 14z" fill="#5b9bff" />
+      <path
+        d="M11 16l4 4 7-8"
+        stroke="#fff"
+        strokeWidth="2.600"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
   learn: (
     <>
       <path d="M3 29V21h9v-7h8V7h9v22z" fill="#ffc83d" />

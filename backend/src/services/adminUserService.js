@@ -6,6 +6,7 @@ import { AppError } from '../utils/AppError.js';
 import { isBlocked } from '../utils/block.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { getLocationName } from '../utils/locations.js';
+import { getPresence, getTimeOnSite, getTodaySeconds, onlineFilter } from './activityService.js';
 import { changeDiamonds, listTransactions } from './diamondService.js';
 import { EQUIPPED_ITEMS } from './equipmentService.js';
 import { listMyCourses } from './progressService.js';
@@ -45,10 +46,11 @@ function toRow(user, admin) {
 }
 
 // role: 'team' — admin и superAdmin вместе
-export async function listUsers({ search, role, page, limit }, admin) {
+export async function listUsers({ search, role, online, page, limit }, admin) {
   const roles = role === 'team' ? ['admin', 'superAdmin'] : [role ?? rolesFor(admin)].flat();
   const filter = {
     role: mongoose.trusted({ $in: roles.filter((item) => rolesFor(admin).includes(item)) }),
+    ...(online && onlineFilter()),
   };
   if (search) {
     const pattern = new RegExp(escapeRegex(search), 'i');
@@ -65,8 +67,12 @@ export async function listUsers({ search, role, page, limit }, admin) {
     User.countDocuments(filter),
   ]);
 
+  const today = await getTodaySeconds(users.map(({ _id }) => _id));
   return {
-    users: users.map((user) => toRow(user, admin)),
+    users: users.map((user) => ({
+      ...toRow(user, admin),
+      activity: { ...getPresence(user), today: today.get(user.id) ?? 0 },
+    })),
     meta: { page, limit, total, pages: Math.ceil(total / limit) },
   };
 }
@@ -82,9 +88,10 @@ async function findUser(id, admin) {
 // Карточка ученика: профиль, результаты и начатые курсы
 export async function getUserCard(id, admin) {
   const user = await findUser(id, admin);
-  const [stats, courses] = await Promise.all([
+  const [stats, courses, time] = await Promise.all([
     getUserStats(user),
     listMyCourses(user._id),
+    getTimeOnSite(user._id),
     user.populate([...[EQUIPPED_ITEMS].flat(), { path: 'block.by', select: 'name' }]),
   ]);
 
@@ -92,6 +99,7 @@ export async function getUserCard(id, admin) {
   return {
     ...row,
     block: row.block && { ...row.block, at: user.block.at, by: user.block.by?.name ?? '' },
+    activity: { ...getPresence(user), ...time },
     stats,
     courses: courses.map(({ course, progress }) => ({
       _id: course._id,

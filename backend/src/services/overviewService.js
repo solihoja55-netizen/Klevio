@@ -8,6 +8,7 @@ import { Submission } from '../models/Submission.js';
 import { Test } from '../models/Test.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { User } from '../models/User.js';
+import { onlineFilter } from './activityService.js';
 import { getTestResults } from './statsService.js';
 import { countByStatus } from './submissionService.js';
 
@@ -54,11 +55,12 @@ export async function getOverview({ days, tz }) {
 }
 
 async function countStudents(weekAgo) {
-  const [total, week] = await Promise.all([
+  const [total, online, week] = await Promise.all([
     User.countDocuments({ role: 'user' }),
+    User.countDocuments({ role: 'user', ...onlineFilter() }),
     User.countDocuments({ role: 'user', createdAt: mongoose.trusted({ $gte: weekAgo }) }),
   ]);
-  return { total, week };
+  return { total, online, week };
 }
 
 async function countCourses() {
@@ -90,7 +92,7 @@ async function sumEarned(onlyStudents, weekAgo) {
   return { total: sums?.total ?? 0, week: sums?.week ?? 0 };
 }
 
-// Действия ученика: { userId, at }. Отдельной записи «ученик заходил» у нас нет,
+// Действия ученика: { userId, at }. Здесь важна учёба, а не открытая вкладка,
 // поэтому активный — тот, кто начал курс или тест, сдал работу, получил или потратил алмазы
 function studentEvents(onlyStudents, from) {
   function pick(dateField, filter = {}) {
