@@ -31,7 +31,7 @@ klevio/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
-│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json
+│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
@@ -56,14 +56,14 @@ klevio/
         │   ├── api/v1/[...path]/route.js    # proksi: /api so'rovlarini backendga uzatadi, PROXY_SECRET shu yerda
         │   ├── not-found.js                 # 404
         │   ├── (site)/                      # mehmon uchun: sarlavha va footer
-        │   │   ├── page.js                  # bosh sahifa; kirgan o'quvchi /learn ga, admin /admin ga o'tadi
+        │   │   ├── page.js                  # bosh sahifa, kirganlar uchun ham ochiq
         │   │   ├── login/page.js            # ?course=ID: kirgach kurs o'zi boshlanadi
         │   │   ├── register/page.js         # ?course=ID bo'lmasa, avval kurs tanlash so'raladi
         │   │   ├── courses/page.js          # katalog: 10 bo'lim va qidiruv
         │   │   ├── categories/[slug]/page.js # bo'lim: kurslar yoki darajalar zinasi
         │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
         │   ├── (cabinet)/                   # o'quvchi kabineti: menyu chapda, telefonda pastda
-        │   │   ├── learn/page.js            # darslar zinasi
+        │   │   ├── learn/page.js            # darslar zinasi; shaxmat kursida ?tab=bot|friend|puzzles
         │   │   ├── learn/…/page.js          # words, tasks, homework, chess, top, shop, favorites, notes, profile
         │   │   ├── lessons/[id]/page.js     # dars
         │   │   ├── tests/[id]/page.js       # test
@@ -82,12 +82,12 @@ klevio/
         │       └── log/page.js              # jurnal, faqat superAdmin
         ├── components/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
-        │   ├── layout/        # Header, Footer, AdminSidebar
+        │   ├── layout/        # Header, LanguageMenu (til tanlash), Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
         │   ├── auth/          # kirish va ro'yxatdan o'tish formalari
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
-        │   ├── cabinet/       # kabinet menyusi va sahifalari
+        │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna
@@ -95,7 +95,7 @@ klevio/
         │   └── profile/
         ├── hooks/
         ├── context/           # AuthContext, ThemeContext, CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
-        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov
+        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. chess/ — o'yin qoidalari va kompyuter raqib
         ├── locales/
         └── styles/
 ```
@@ -144,7 +144,9 @@ Kurs qoidalari:
 - Kursni `published` qilish uchun: tavsif, kamida bitta dars, birinchi darsda matn va test (`readinessService.js`). `published` kursdan bularni olib tashlab bo'lmaydi.
 - Dars muharriri darsni, testni va vazifalarni bitta so'rovda saqlaydi. `lessons.version` har o'zgarishda oshadi: dars boshqa joyda o'zgargan bo'lsa, 409 `LESSON_CHANGED`. Saqlanmagan o'zgarishlar brauzerda turadi (`lib/lessonDraft.js`).
 - `lessons.visual` — dars sahifasining bezagi (namuna: `design/lesson.html`): `scene`, `hero`, `friend`, `bubble`, `lead`, `rule`, `note`, `examples`, `reading`. `null` bo'lsa, dars oddiy matn ko'rinishida chiqadi. Sahnalar ro'yxati ikki joyda va bir xil bo'lishi kerak: `utils/visualOptions.js` va frontend'dagi `components/lesson/scenes/index.js`. Muharrir so'rovida `visual` kelmasa, bezak o'zgarmaydi; uni faqat `visual: null` olib tashlaydi.
-- `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi.
+- O'quvchi uchun shaxmat — darajasiz bitta kurs: `track: chess`, `level: A0` (`onlyStudentCourses`, `courseService.js`). Boshqa shaxmat darajalari bazada qoladi, ularni faqat admin ko'radi.
+- Shaxmat kursi tanlanganda menyuda «Учёба» o'rnida «Шахматы» turadi: Уроки, С компьютером, Вдвоём, Задачи. Partiya `sessionStorage` da saqlanadi (`hooks/useChessGame.js`), shuning uchun vkladka almashganda yo'qolmaydi. Kompyuter yurishini Web Worker hisoblaydi (`lib/chess/botWorker.js`). Partiya uchun olmos berilmaydi.
+- `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi. `spanish-all` faqat hozir bor ispancha fayllarni yuklaydi.
 - Ovoz (`lib/speech.js`, `hooks/useSpeech.js`) brauzerning `speechSynthesis` i orqali ishlaydi va sahifadan chiqqanda to'xtaydi. Chet tilidagi matn `lang` bilan belgilanadi (`lib/language.js`).
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
@@ -167,7 +169,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - O'quvchi email'ini faqat superAdmin ko'radi.
 - Olmosni qo'lda faqat superAdmin o'zgartiradi: sabab majburiy, o'quvchi uni tarixda ko'radi. `earned` va topdagi o'rin o'zgarmaydi. `requestId` takroriy so'rovdan saqlaydi.
 - Umumiy ko'rinish, top va hisobotlar faqat bazadagi yozuvlardan hisoblanadi va faqat `user` larni sanaydi. Hisoblanmaydigan narsa ko'rsatilmaydi.
-- Kirgandan keyin: odam boshqa sahifadan kelgan bo'lsa, o'sha sahifaga qaytadi (`?next=`), aks holda `user` `/learn` ga, admin va superAdmin `/admin` ga o'tadi (`getHome`, `lib/safePath.js`).
+- Kirgandan keyin: odam boshqa sahifadan kelgan bo'lsa, o'sha sahifaga qaytadi (`?next=`), aks holda `user` `/learn` ga, admin va superAdmin `/admin` ga o'tadi (`getHome`, `lib/safePath.js`). Bosh sahifadan avtomatik o'tish yo'q.
 - Onlayn va saytdagi vaqt (`activityService.js`): ochiq va ko'rinib turgan sahifa daqiqada bir marta signal yuboradi, fonda yubormaydi. Vaqtni faqat server hisoblaydi: oldingi signaldan beri o'tgan vaqt qo'shiladi, ko'pi bilan 90 soniya. Oldingi signal hamma vkladkalar uchun bitta (`lastSeenAt`), shuning uchun ikkita vkladka vaqtni ikki baravar qilmaydi. Onlayn — oxirgi signal 2 daqiqadan kam oldin kelgan.
 - `lastSeenAt` va saytdagi vaqtni faqat admin va superAdmin ko'radi, `/users/me` da ham qaytmaydi. Umumiy ko'rinishdagi «Занимались сегодня» esa tashrifni emas, o'qish amallarini sanaydi.
 - Yangi do'kon buyumi faqat saytda rasmi bor kodlardan tanlanadi (`components/admin/shopDrawings.js`).
@@ -184,7 +186,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
-- Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi.
+- Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi. Masala `/learn/chess` da, shaxmat kursida esa «Задачи» vkladkasida ochiladi. Qolgan 29 tasi mashq uchun, olmossiz.
 - `earned` hech qachon kamaymaydi, `balance` 0 dan kichik bo'lmaydi.
 - Reyting `diamonds.earned` bo'yicha: dunyo, davlat, viloyat. Xarid reytingni pasaytirmaydi.
 - Do'kon faqat olmosga ishlaydi, haqiqiy pul yo'q.
@@ -239,6 +241,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | PUT /assignments/:id/submission | kursni boshlagan |
 | GET, POST /rewards/daily | kirgan |
 | GET, POST /rewards/puzzle | kirgan |
+| GET /rewards/puzzles | kirgan, mashq masalalari (bugungisiz) |
 | GET /leaderboard?scope=world\|country\|region&page=&limit= | world: hamma, country va region: kirgan |
 | GET /shop/items | hamma |
 | POST /shop/items/:id/buy | kirgan |
@@ -289,7 +292,7 @@ Har bir bo'limning o'z qahramoni bor. U bo'lim kartochkasida va shu bo'limdagi h
 | school | Maktab darslari | flask | Буль | 9 |
 | science | Fanlar va imtihonlar | atom | Атомик | 8 |
 | math | Matematika | calc | Плюсик | 4 |
-| chess | Shaxmat | queen | Гамбит | 6 |
+| chess | Shaxmat | queen | Гамбит | 1 (bazada 6) |
 | it | IT | robot | Пиксель | 14 |
 | thinking | Tafakkurni rivojlantirish | bulb | Лампик | 9 |
 | world | Dunyo haqida bilim | globe | Глобик | 10 |
@@ -308,7 +311,7 @@ Tillar (5 ta, har birida 6 daraja, A0–C1):
 | de | Nemis | 🇩🇪 Germaniya |
 | ru | Rus | 🇷🇺 Rossiya |
 
-Shaxmat (`track`: `chess`) ham 6 darajadan iborat, A0–C1.
+Shaxmat (`track`: `chess`) bazada ham 6 darajadan iborat, lekin o'quvchiga faqat A0 «Шахматы» nomi bilan ko'rinadi.
 
 Darslar rus tilida yoziladi. Rus tili kursida (`track`: `ru`) tushuntirishlar o'zbek tilida.
 Dars matnini o'ylab topma, uni foydalanuvchi beradi.
@@ -344,6 +347,8 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi, eslatmalar. Telegram bot TZ bo'yicha majburiy.
 
 ### Qayerda to'xtadik (2026-12-18)
+
+Sarlavhadagi til tanlash, shaxmat kursi (o'yin va masalalar) va ispancha darslarni yuklash tayyor. Hozir faqat `spanish-a0.json` bor.
 
 11-qadam tayyor, `main` ga qo'shilgan. Keyingisi — 12-qadam: Telegram bot.
 
