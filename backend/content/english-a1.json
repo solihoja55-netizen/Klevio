@@ -1,0 +1,2719 @@
+{
+  "course": {
+    "track": "en",
+    "level": "A1",
+    "description": "Вы научитесь рассказывать о своём дне, доме и семье, задавать вопросы, называть время и делать заказ в кафе."
+  },
+  "lessons": [
+    {
+      "title": "Present Simple",
+      "content": "# Present Simple\n\nPresent Simple нужен для привычек и фактов: *I read every day*, *The sun is hot*.\n\n## Как добавить -s\n\n| Слово | С he, she, it | Почему |\n| --- | --- | --- |\n| work | works | обычно просто -s |\n| watch, go | watches, goes | после ch, sh, s, x, o пишем -es |\n| study | studies | согласная + y меняется на -ies |\n| play | plays | гласная + y не меняется |\n\nСравните: **I live** и **she lives**. Окончание есть только у he, she, it.\n\nС глаголом to be ничего не меняется: *I am*, *she is*. Не смешивайте: нельзя сказать *I am live*.",
+      "words": [
+        {
+          "word": "live",
+          "translation": "жить",
+          "picture": "🏠"
+        },
+        {
+          "word": "work",
+          "translation": "работать",
+          "picture": "💼"
+        },
+        {
+          "word": "read",
+          "translation": "читать",
+          "picture": "📖"
+        },
+        {
+          "word": "watch",
+          "translation": "смотреть",
+          "picture": "📺"
+        },
+        {
+          "word": "study",
+          "translation": "учиться",
+          "picture": "🎓"
+        },
+        {
+          "word": "every day",
+          "translation": "каждый день",
+          "picture": "📅"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She ___ in a bank.",
+            "options": [
+              "works",
+              "work",
+              "working"
+            ],
+            "correct": 0,
+            "explanation": "После she добавляем -s."
+          },
+          {
+            "text": "They ___ in Tashkent.",
+            "options": [
+              "live",
+              "living",
+              "lives"
+            ],
+            "correct": 0,
+            "explanation": "После they окончания нет."
+          },
+          {
+            "text": "Как изменится study с he?",
+            "options": [
+              "studies",
+              "studyes",
+              "studys"
+            ],
+            "correct": 0,
+            "explanation": "Согласная + y даёт -ies."
+          },
+          {
+            "text": "My sister ___ TV in the evening.",
+            "options": [
+              "watch",
+              "watches",
+              "watchs"
+            ],
+            "correct": 1,
+            "explanation": "После ch пишем -es."
+          },
+          {
+            "text": "Какое предложение правильное?",
+            "options": [
+              "He plays football.",
+              "He play football.",
+              "He is play football."
+            ],
+            "correct": 0,
+            "explanation": "Гласная + y: просто -s."
+          },
+          {
+            "text": "О чём говорит Present Simple?",
+            "options": [
+              "О привычках и фактах",
+              "О вчерашнем дне",
+              "О планах на завтра"
+            ],
+            "correct": 0,
+            "explanation": "Это время для того, что бывает обычно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой обычный день",
+          "description": "Напишите шесть предложений: три о себе и три о ком-то из семьи. Проверьте окончание -s у he и she.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "book",
+        "bubble": "I *live* in Tashkent!",
+        "lead": "Так говорят о привычках и о том, что правда всегда.",
+        "rule": [
+          {
+            "left": "I, you, we, they",
+            "right": "work, live, read"
+          },
+          {
+            "left": "he, she, it",
+            "right": "works, lives, reads"
+          },
+          {
+            "left": "go, watch, study",
+            "right": "goes, watches, studies"
+          }
+        ],
+        "note": "Главное, не забыть -s после he, she, it.",
+        "examples": [
+          {
+            "text": "I live in Tashkent.",
+            "translation": "Я живу в Ташкенте.",
+            "picture": "🏙️"
+          },
+          {
+            "text": "She works in a bank.",
+            "translation": "Она работает в банке.",
+            "picture": "🏦"
+          },
+          {
+            "text": "He reads every evening.",
+            "translation": "Он читает каждый вечер.",
+            "picture": "📖"
+          }
+        ],
+        "reading": {
+          "title": "Мой брат",
+          "lines": [
+            {
+              "text": "My brother lives in Samarkand.",
+              "translation": "Мой брат живёт в Самарканде."
+            },
+            {
+              "text": "He studies English.",
+              "translation": "Он учит английский."
+            },
+            {
+              "text": "He goes to school every day.",
+              "translation": "Он ходит в школу каждый день."
+            },
+            {
+              "text": "We talk in the evening.",
+              "translation": "Мы разговариваем вечером."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Отрицания: don't и doesn't",
+      "content": "# Отрицания: don't и doesn't\n\nПо-русски достаточно слова «не». В английском перед глаголом ставим **don't** или **doesn't**.\n\n- I **don't** like tea.\n- She **doesn't** like tea.\n\n## Куда пропала -s\n\nОкончание переходит к помощнику: do**es**. Поэтому сам глагол остаётся простым.\n\n| Утверждение | Отрицание |\n| --- | --- |\n| She work**s**. | She do**es**n't work. |\n| He go**es** home. | He do**es**n't go home. |\n\nПолные формы: *do not*, *does not*. В разговоре почти всегда говорят коротко.\n\nС to be помощник не нужен: *I am not tired*, а не *I don't am tired*.",
+      "words": [
+        {
+          "word": "know",
+          "translation": "знать",
+          "picture": "🧠"
+        },
+        {
+          "word": "like",
+          "translation": "нравиться, любить",
+          "picture": "👍"
+        },
+        {
+          "word": "want",
+          "translation": "хотеть",
+          "picture": "🙏"
+        },
+        {
+          "word": "milk",
+          "translation": "молоко",
+          "picture": "🥛"
+        },
+        {
+          "word": "meat",
+          "translation": "мясо",
+          "picture": "🥩"
+        },
+        {
+          "word": "here",
+          "translation": "здесь",
+          "picture": "📍"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I ___ like milk.",
+            "options": [
+              "not",
+              "doesn't",
+              "don't"
+            ],
+            "correct": 2,
+            "explanation": "После I ставим don't."
+          },
+          {
+            "text": "She ___ work on Sunday.",
+            "options": [
+              "don't",
+              "doesn't",
+              "isn't"
+            ],
+            "correct": 1,
+            "explanation": "После she ставим doesn't."
+          },
+          {
+            "text": "Какое предложение правильное?",
+            "options": [
+              "He doesn't know.",
+              "He doesn't knows.",
+              "He don't know."
+            ],
+            "correct": 0,
+            "explanation": "После doesn't глагол без -s."
+          },
+          {
+            "text": "Как сказать «Я не учитель»?",
+            "options": [
+              "I am not a teacher.",
+              "I don't am a teacher.",
+              "I don't a teacher."
+            ],
+            "correct": 0,
+            "explanation": "С to be помощник не нужен."
+          },
+          {
+            "text": "We ___ want meat.",
+            "options": [
+              "don't",
+              "aren't",
+              "doesn't"
+            ],
+            "correct": 0,
+            "explanation": "После we ставим don't."
+          },
+          {
+            "text": "Как сделать отрицание: She goes home?",
+            "options": [
+              "She doesn't go home.",
+              "She doesn't goes home.",
+              "She not goes home."
+            ],
+            "correct": 0,
+            "explanation": "Goes снова становится go."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Я этого не делаю",
+          "description": "Напишите три предложения с don't о себе и три с doesn't о друге или герое книги.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "robot",
+        "friend": "pig",
+        "bubble": "I *don't* know!",
+        "lead": "Чтобы сказать «не», нужен помощник: do или does.",
+        "rule": [
+          {
+            "left": "I, you, we, they",
+            "right": "don't + глагол"
+          },
+          {
+            "left": "he, she, it",
+            "right": "doesn't + глагол"
+          },
+          {
+            "left": "am, is, are",
+            "right": "просто not: I am not"
+          }
+        ],
+        "note": "После doesn't окончания -s уже нет: she doesn't work.",
+        "examples": [
+          {
+            "text": "I don't know.",
+            "translation": "Я не знаю.",
+            "picture": "🤷"
+          },
+          {
+            "text": "He doesn't like milk.",
+            "translation": "Он не любит молоко.",
+            "picture": "🥛"
+          },
+          {
+            "text": "We don't live here.",
+            "translation": "Мы здесь не живём.",
+            "picture": "🏚️"
+          }
+        ],
+        "reading": {
+          "title": "Робот Пиксель",
+          "lines": [
+            {
+              "text": "Pixel is a robot. He doesn't sleep.",
+              "translation": "Пиксель робот. Он не спит."
+            },
+            {
+              "text": "He doesn't eat meat.",
+              "translation": "Он не ест мясо."
+            },
+            {
+              "text": "He doesn't want milk.",
+              "translation": "Он не хочет молока."
+            },
+            {
+              "text": "But he likes books!",
+              "translation": "Но он любит книги!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Вопросы: do и does",
+      "content": "# Вопросы: do и does\n\nВопрос строится просто: **помощник + кто + глагол**.\n\n| Утверждение | Вопрос |\n| --- | --- |\n| You live here. | **Do** you live here? |\n| She lives here. | **Does** she **live** here? |\n\nПосле **does** окончание -s исчезает, как и после doesn't.\n\n## Вопросительные слова\n\nСтавим их в самое начало: **Where** do you live? **What** does he want? **Why** do you study English?\n\nНа *why* отвечаем с **because**: Because I like it.\n\nС to be помощник не нужен: *Are you a student?*",
+      "words": [
+        {
+          "word": "speak",
+          "translation": "говорить",
+          "picture": "🗣️"
+        },
+        {
+          "word": "play",
+          "translation": "играть",
+          "picture": "🎮"
+        },
+        {
+          "word": "when",
+          "translation": "когда",
+          "picture": "⏰"
+        },
+        {
+          "word": "why",
+          "translation": "почему",
+          "picture": "❓"
+        },
+        {
+          "word": "because",
+          "translation": "потому что",
+          "picture": "💡"
+        },
+        {
+          "word": "chess",
+          "translation": "шахматы",
+          "picture": "♟️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ you speak English?",
+            "options": [
+              "Does",
+              "Do",
+              "Are"
+            ],
+            "correct": 1,
+            "explanation": "С you ставим do."
+          },
+          {
+            "text": "___ she live in Tashkent?",
+            "options": [
+              "Do",
+              "Does",
+              "Is"
+            ],
+            "correct": 1,
+            "explanation": "С she ставим does."
+          },
+          {
+            "text": "Какой вопрос правильный?",
+            "options": [
+              "Where does he works?",
+              "Where he works?",
+              "Where does he work?"
+            ],
+            "correct": 2,
+            "explanation": "После does глагол без -s."
+          },
+          {
+            "text": "Как коротко ответить: Do you like tea?",
+            "options": [
+              "Yes, I like.",
+              "Yes, I do.",
+              "Yes, I am."
+            ],
+            "correct": 1,
+            "explanation": "Повторяем помощника do."
+          },
+          {
+            "text": "___ do you study English? Because I like it.",
+            "options": [
+              "When",
+              "Why",
+              "Where"
+            ],
+            "correct": 1,
+            "explanation": "Ответ с because отвечает на вопрос why."
+          },
+          {
+            "text": "Какой вопрос правильный?",
+            "options": [
+              "Are you a student?",
+              "Do you are a student?",
+              "Do you a student?"
+            ],
+            "correct": 0,
+            "explanation": "С to be помощник не нужен."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Пять вопросов другу",
+          "description": "Напишите пять вопросов с do и does, хотя бы два начните с where, what, when или why. К каждому напишите короткий ответ.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "calc",
+        "friend": "flask",
+        "bubble": "*Do* you speak English?",
+        "lead": "Тот же помощник, но теперь он стоит в начале вопроса.",
+        "rule": [
+          {
+            "left": "Do + I, you, we, they",
+            "right": "Do you read?"
+          },
+          {
+            "left": "Does + he, she, it",
+            "right": "Does she read?"
+          },
+          {
+            "left": "Where, what, when",
+            "right": "стоят перед do"
+          }
+        ],
+        "note": "Короткий ответ: Yes, I do. No, she doesn't.",
+        "examples": [
+          {
+            "text": "Do you speak English?",
+            "translation": "Вы говорите по-английски?",
+            "picture": "🗣️"
+          },
+          {
+            "text": "Does he play chess?",
+            "translation": "Он играет в шахматы?",
+            "picture": "♟️"
+          },
+          {
+            "text": "Where do you live?",
+            "translation": "Где вы живёте?",
+            "picture": "🏠"
+          }
+        ],
+        "reading": {
+          "title": "Новый друг",
+          "lines": [
+            {
+              "text": "Do you play chess?",
+              "translation": "Ты играешь в шахматы?"
+            },
+            {
+              "text": "Yes, I do. And you?",
+              "translation": "Да. А ты?"
+            },
+            {
+              "text": "No, I don't. But I want to play!",
+              "translation": "Нет. Но я хочу играть!"
+            },
+            {
+              "text": "When do you have time?",
+              "translation": "Когда у тебя есть время?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Наречия частоты",
+      "content": "# Наречия частоты\n\n## Место в предложении\n\n| Глагол | Где стоит слово | Пример |\n| --- | --- | --- |\n| обычный | перед ним | I **often** read. |\n| to be | после него | She is **often** tired. |\n\n**Sometimes** может стоять и в начале: *Sometimes I cook.*\n\n## Never уже значит «не»\n\nПо-русски говорят «никогда не опаздываю», два отрицания. В английском нужно одно: *I **never** eat meat*. Нельзя: *I don't never eat meat*.\n\nЧтобы спросить, используйте **How often**: How often do you read?",
+      "words": [
+        {
+          "word": "always",
+          "translation": "всегда",
+          "picture": "💯"
+        },
+        {
+          "word": "usually",
+          "translation": "обычно",
+          "picture": "📆"
+        },
+        {
+          "word": "often",
+          "translation": "часто",
+          "picture": "🔁"
+        },
+        {
+          "word": "sometimes",
+          "translation": "иногда",
+          "picture": "🌗"
+        },
+        {
+          "word": "never",
+          "translation": "никогда",
+          "picture": "🚫"
+        },
+        {
+          "word": "early",
+          "translation": "рано",
+          "picture": "🌅"
+        },
+        {
+          "word": "late",
+          "translation": "поздно",
+          "picture": "🌙"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Где правильно стоит always?",
+            "options": [
+              "I always get up early.",
+              "I get up always early.",
+              "Always I get up early."
+            ],
+            "correct": 0,
+            "explanation": "Перед обычным глаголом."
+          },
+          {
+            "text": "She ___ late.",
+            "options": [
+              "is never",
+              "never is",
+              "doesn't never"
+            ],
+            "correct": 0,
+            "explanation": "После to be."
+          },
+          {
+            "text": "Что значит usually?",
+            "options": [
+              "обычно",
+              "никогда",
+              "иногда"
+            ],
+            "correct": 0,
+            "explanation": "Usually это почти всегда."
+          },
+          {
+            "text": "Какое предложение правильное?",
+            "options": [
+              "I never don't eat meat.",
+              "I don't never eat meat.",
+              "I never eat meat."
+            ],
+            "correct": 2,
+            "explanation": "Never уже означает отрицание."
+          },
+          {
+            "text": "___ do you read? Every day.",
+            "options": [
+              "How often",
+              "How old",
+              "How much"
+            ],
+            "correct": 0,
+            "explanation": "How often значит «как часто»."
+          },
+          {
+            "text": "Что бывает чаще?",
+            "options": [
+              "never",
+              "sometimes",
+              "often"
+            ],
+            "correct": 2,
+            "explanation": "Often это часто, sometimes иногда."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Как часто?",
+          "description": "Напишите шесть предложений о себе с always, usually, often, sometimes и never. Одно предложение сделайте с глаголом to be.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "morning",
+        "hero": "bulb",
+        "friend": "globe",
+        "bubble": "I *always* get up early!",
+        "lead": "Как часто это бывает? Всегда, иногда или никогда?",
+        "rule": [
+          {
+            "left": "always, 100%",
+            "right": "всегда"
+          },
+          {
+            "left": "usually, often",
+            "right": "обычно, часто"
+          },
+          {
+            "left": "sometimes",
+            "right": "иногда"
+          },
+          {
+            "left": "never, 0%",
+            "right": "никогда"
+          }
+        ],
+        "note": "Эти слова стоят перед глаголом, но после am, is, are.",
+        "examples": [
+          {
+            "text": "I always get up early.",
+            "translation": "Я всегда встаю рано.",
+            "picture": "⏰"
+          },
+          {
+            "text": "She sometimes cooks.",
+            "translation": "Она иногда готовит.",
+            "picture": "🍳"
+          },
+          {
+            "text": "He is never late.",
+            "translation": "Он никогда не опаздывает.",
+            "picture": "🏃"
+          }
+        ],
+        "reading": {
+          "title": "Моё утро",
+          "lines": [
+            {
+              "text": "I always get up at seven.",
+              "translation": "Я всегда встаю в семь."
+            },
+            {
+              "text": "I usually drink tea.",
+              "translation": "Обычно я пью чай."
+            },
+            {
+              "text": "I sometimes read the news.",
+              "translation": "Иногда я читаю новости."
+            },
+            {
+              "text": "I am never late for school.",
+              "translation": "Я никогда не опаздываю в школу."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Время и часы",
+      "content": "# Время и часы\n\nСпрашиваем: **What time is it?** Отвечаем: **It is…**\n\n## Past и to\n\n- До половины часа говорим **past**, «после»: 7:10 это *ten past seven*.\n- После половины говорим **to**, «до следующего»: 7:50 это *ten to eight*.\n\n## Простой способ\n\nМожно назвать числа подряд: 7:30 **seven thirty**, 8:15 **eight fifteen**. Вас всегда поймут.\n\n## Предлоги\n\n| Когда | Предлог |\n| --- | --- |\n| точное время | **at** seven |\n| утро, день, вечер | **in** the morning |\n| ночь | **at** night |\n| день недели | **on** Monday |",
+      "words": [
+        {
+          "word": "time",
+          "translation": "время",
+          "picture": "⏰"
+        },
+        {
+          "word": "o'clock",
+          "translation": "ровно (о часах)",
+          "picture": "🕘"
+        },
+        {
+          "word": "half",
+          "translation": "половина",
+          "picture": "½"
+        },
+        {
+          "word": "quarter",
+          "translation": "четверть",
+          "picture": "¼"
+        },
+        {
+          "word": "start",
+          "translation": "начинаться",
+          "picture": "▶️"
+        },
+        {
+          "word": "finish",
+          "translation": "заканчиваться",
+          "picture": "🏁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как сказать 7:30?",
+            "options": [
+              "half to seven",
+              "half past seven",
+              "half past eight"
+            ],
+            "correct": 1,
+            "explanation": "Половина после семи."
+          },
+          {
+            "text": "Как сказать 8:45?",
+            "options": [
+              "quarter to eight",
+              "quarter to nine",
+              "quarter past eight"
+            ],
+            "correct": 1,
+            "explanation": "Четверть до девяти."
+          },
+          {
+            "text": "Какое время: ten past six?",
+            "options": [
+              "10:06",
+              "6:10",
+              "5:50"
+            ],
+            "correct": 1,
+            "explanation": "Десять минут после шести."
+          },
+          {
+            "text": "The lesson starts ___ nine o'clock.",
+            "options": [
+              "at",
+              "in",
+              "on"
+            ],
+            "correct": 0,
+            "explanation": "С точным временем at."
+          },
+          {
+            "text": "I read ___ the evening.",
+            "options": [
+              "at",
+              "on",
+              "in"
+            ],
+            "correct": 2,
+            "explanation": "In the morning, in the evening."
+          },
+          {
+            "text": "Как спросить время?",
+            "options": [
+              "What time is it?",
+              "How much is it?",
+              "How old is it?"
+            ],
+            "correct": 0,
+            "explanation": "Time это время."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой день по часам",
+          "description": "Напишите семь предложений о своём дне со временем: когда встаёте, завтракаете, идёте на учёбу, возвращаетесь, ужинаете и ложитесь спать. Время пишите словами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "pig",
+        "bubble": "It is *half past* seven!",
+        "lead": "Учимся говорить, который час.",
+        "rule": [
+          {
+            "left": "7:00",
+            "right": "seven o'clock"
+          },
+          {
+            "left": "7:15",
+            "right": "quarter past seven"
+          },
+          {
+            "left": "7:30",
+            "right": "half past seven"
+          },
+          {
+            "left": "7:45",
+            "right": "quarter to eight"
+          }
+        ],
+        "note": "«Половина восьмого» это half past seven: половина ПОСЛЕ семи.",
+        "examples": [
+          {
+            "text": "It is nine o'clock.",
+            "translation": "Девять часов.",
+            "picture": "🕘"
+          },
+          {
+            "text": "It is half past seven.",
+            "translation": "Половина восьмого.",
+            "picture": "🕢"
+          },
+          {
+            "text": "The lesson starts at ten.",
+            "translation": "Урок начинается в десять.",
+            "picture": "🔔"
+          }
+        ],
+        "reading": {
+          "title": "Расписание",
+          "lines": [
+            {
+              "text": "What time is it?",
+              "translation": "Который час?"
+            },
+            {
+              "text": "It is quarter past eight.",
+              "translation": "Четверть девятого."
+            },
+            {
+              "text": "The lesson starts at half past eight.",
+              "translation": "Урок начинается в половине девятого."
+            },
+            {
+              "text": "It finishes at quarter past nine.",
+              "translation": "Он заканчивается в четверть десятого."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Один и много",
+      "content": "# Один и много\n\n## Правила\n\n| Окончание слова | Что делать | Пример |\n| --- | --- | --- |\n| обычное | + s | cat, cats |\n| s, x, ch, sh | + es | box, boxes |\n| согласная + y | ies | baby, babies |\n| f, fe (часто) | ves | knife, knives |\n\n## Исключения, которые нужно выучить\n\n| Один | Много |\n| --- | --- |\n| man | men |\n| woman | women |\n| child | children |\n| foot | feet |\n| tooth | teeth |\n| person | people |\n\n*Fish* и *sheep* не меняются: one fish, two fish.\n\nПомните: если предметов много, глагол **are**: The children **are** here.",
+      "words": [
+        {
+          "word": "box",
+          "translation": "коробка",
+          "picture": "📦"
+        },
+        {
+          "word": "bus",
+          "translation": "автобус",
+          "picture": "🚌"
+        },
+        {
+          "word": "child",
+          "translation": "ребёнок",
+          "picture": "🧒"
+        },
+        {
+          "word": "man",
+          "translation": "мужчина",
+          "picture": "👨"
+        },
+        {
+          "word": "woman",
+          "translation": "женщина",
+          "picture": "👩"
+        },
+        {
+          "word": "people",
+          "translation": "люди",
+          "picture": "👥"
+        },
+        {
+          "word": "foot",
+          "translation": "ступня",
+          "picture": "🦶"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "one box, two ___",
+            "options": [
+              "boxes",
+              "boxies",
+              "boxs"
+            ],
+            "correct": 0,
+            "explanation": "После x пишем -es."
+          },
+          {
+            "text": "one child, two ___",
+            "options": [
+              "children",
+              "childs",
+              "childrens"
+            ],
+            "correct": 0,
+            "explanation": "Это исключение."
+          },
+          {
+            "text": "The men ___ in the shop.",
+            "options": [
+              "is",
+              "am",
+              "are"
+            ],
+            "correct": 2,
+            "explanation": "Men это много."
+          },
+          {
+            "text": "one baby, three ___",
+            "options": [
+              "babyes",
+              "babies",
+              "babys"
+            ],
+            "correct": 1,
+            "explanation": "Согласная + y даёт -ies."
+          },
+          {
+            "text": "Как сказать «пять человек»?",
+            "options": [
+              "five peoples",
+              "five persones",
+              "five people"
+            ],
+            "correct": 2,
+            "explanation": "People это уже «люди»."
+          },
+          {
+            "text": "Как будет «ноги» (ступни)?",
+            "options": [
+              "feet",
+              "foots",
+              "feets"
+            ],
+            "correct": 0,
+            "explanation": "One foot, two feet."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Сколько их?",
+          "description": "Напишите десять слов во множественном числе, не меньше четырёх исключений. С тремя из них составьте предложения.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "paint",
+        "bubble": "One child, two *children*!",
+        "lead": "Чаще всего добавляем -s, но есть слова-исключения.",
+        "rule": [
+          {
+            "left": "book",
+            "right": "books"
+          },
+          {
+            "left": "box, bus",
+            "right": "boxes, buses"
+          },
+          {
+            "left": "baby",
+            "right": "babies"
+          },
+          {
+            "left": "man, child",
+            "right": "men, children"
+          }
+        ],
+        "note": "Слово people уже значит «люди», окончание ему не нужно.",
+        "examples": [
+          {
+            "text": "I have two books.",
+            "translation": "У меня две книги.",
+            "picture": "📚"
+          },
+          {
+            "text": "The children are happy.",
+            "translation": "Дети счастливы.",
+            "picture": "🧒"
+          },
+          {
+            "text": "Three buses are here.",
+            "translation": "Здесь три автобуса.",
+            "picture": "🚌"
+          }
+        ],
+        "reading": {
+          "title": "На улице",
+          "lines": [
+            {
+              "text": "I see five people.",
+              "translation": "Я вижу пять человек."
+            },
+            {
+              "text": "Two men are in the shop.",
+              "translation": "Двое мужчин в магазине."
+            },
+            {
+              "text": "Three children play football.",
+              "translation": "Трое детей играют в футбол."
+            },
+            {
+              "text": "Two buses are near the park.",
+              "translation": "Два автобуса возле парка."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Have, has и слова his, her",
+      "content": "# Have, has и слова his, her\n\nПо-русски говорят «у меня есть». В английском просто «я имею»: **I have**.\n\n## Отрицание и вопрос\n\n- I **don't have** a car.\n- She **doesn't have** a car. После doesn't снова *have*, а не *has*.\n- **Do** you **have** a pen?\n\n## Чей это\n\n| Кто | Чей |\n| --- | --- |\n| I | my |\n| you | your |\n| he | his |\n| she | her |\n| it | its |\n| we | our |\n| they | their |\n\n## Не перепутайте\n\n**It's** = it is. **Its** = «его», о вещи или животном: *The dog likes its ball.*",
+      "words": [
+        {
+          "word": "have",
+          "translation": "иметь",
+          "picture": "🤲"
+        },
+        {
+          "word": "his",
+          "translation": "его",
+          "picture": "👦"
+        },
+        {
+          "word": "her",
+          "translation": "её",
+          "picture": "👧"
+        },
+        {
+          "word": "our",
+          "translation": "наш",
+          "picture": "👨‍👩‍👧"
+        },
+        {
+          "word": "their",
+          "translation": "их",
+          "picture": "👥"
+        },
+        {
+          "word": "car",
+          "translation": "машина",
+          "picture": "🚗"
+        },
+        {
+          "word": "house",
+          "translation": "дом",
+          "picture": "🏡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She ___ a new car.",
+            "options": [
+              "have",
+              "is",
+              "has"
+            ],
+            "correct": 2,
+            "explanation": "После she ставим has."
+          },
+          {
+            "text": "Ali has a sister. ___ sister is ten.",
+            "options": [
+              "Its",
+              "His",
+              "Her"
+            ],
+            "correct": 1,
+            "explanation": "Хозяин Али, он, поэтому his."
+          },
+          {
+            "text": "He doesn't ___ a dog.",
+            "options": [
+              "having",
+              "have",
+              "has"
+            ],
+            "correct": 1,
+            "explanation": "После doesn't только have."
+          },
+          {
+            "text": "We live here. This is ___ house.",
+            "options": [
+              "their",
+              "our",
+              "his"
+            ],
+            "correct": 1,
+            "explanation": "We превращается в our."
+          },
+          {
+            "text": "Что значит it's?",
+            "options": [
+              "его",
+              "it is",
+              "у него есть"
+            ],
+            "correct": 1,
+            "explanation": "Апостроф показывает сокращение."
+          },
+          {
+            "text": "___ you have a pen?",
+            "options": [
+              "Are",
+              "Does",
+              "Do"
+            ],
+            "correct": 2,
+            "explanation": "С you ставим do."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Что у кого есть",
+          "description": "Напишите восемь предложений: что есть у вас, у друга, у подруги и у вашей семьи. Используйте my, his, her, our.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "pig",
+        "friend": "book",
+        "bubble": "*Her* cat is black!",
+        "lead": "Говорим, что у кого есть и чьё это.",
+        "rule": [
+          {
+            "left": "I, you, we, they",
+            "right": "have"
+          },
+          {
+            "left": "he, she, it",
+            "right": "has"
+          },
+          {
+            "left": "he → his, she → her",
+            "right": "его, её"
+          },
+          {
+            "left": "we → our, they → their",
+            "right": "наш, их"
+          }
+        ],
+        "note": "Выбираем по хозяину, а не по вещи: his mother, если речь о мальчике.",
+        "examples": [
+          {
+            "text": "She has a cat.",
+            "translation": "У неё есть кошка.",
+            "picture": "🐈‍⬛"
+          },
+          {
+            "text": "His car is old.",
+            "translation": "Его машина старая.",
+            "picture": "🚗"
+          },
+          {
+            "text": "We have a big house.",
+            "translation": "У нас большой дом.",
+            "picture": "🏡"
+          }
+        ],
+        "reading": {
+          "title": "Соседи",
+          "lines": [
+            {
+              "text": "Our neighbours have two dogs.",
+              "translation": "У наших соседей две собаки."
+            },
+            {
+              "text": "Their dogs are big.",
+              "translation": "Их собаки большие."
+            },
+            {
+              "text": "Anna has a cat. Her cat is small.",
+              "translation": "У Анны кошка. Её кошка маленькая."
+            },
+            {
+              "text": "Ali doesn't have a pet.",
+              "translation": "У Али нет питомца."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "There is, there are",
+      "content": "# There is, there are\n\nКогда хотим сказать, что где-то **что-то есть**, начинаем с **there is** или **there are**.\n\n| | Один | Много |\n| --- | --- | --- |\n| Да | There is a park. | There are shops. |\n| Нет | There isn't a park. | There aren't any shops. |\n| Вопрос | Is there a park? | Are there any shops? |\n\nВ отрицаниях и вопросах с множественным числом обычно добавляют **any**.\n\n## There и it\n\nСначала говорим, что предмет есть, потом описываем его:\n\n> There is a lamp in my room. **It** is yellow.",
+      "words": [
+        {
+          "word": "lamp",
+          "translation": "лампа",
+          "picture": "💡"
+        },
+        {
+          "word": "bed",
+          "translation": "кровать",
+          "picture": "🛏️"
+        },
+        {
+          "word": "near",
+          "translation": "рядом, возле",
+          "picture": "📍"
+        },
+        {
+          "word": "bank",
+          "translation": "банк",
+          "picture": "🏦"
+        },
+        {
+          "word": "shop",
+          "translation": "магазин",
+          "picture": "🏪"
+        },
+        {
+          "word": "park",
+          "translation": "парк",
+          "picture": "🌳"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ a lamp in the room.",
+            "options": [
+              "There are",
+              "There is",
+              "It are"
+            ],
+            "correct": 1,
+            "explanation": "Лампа одна."
+          },
+          {
+            "text": "___ four chairs.",
+            "options": [
+              "There are",
+              "There is",
+              "They is"
+            ],
+            "correct": 0,
+            "explanation": "Стульев много."
+          },
+          {
+            "text": "Как спросить, есть ли рядом банк?",
+            "options": [
+              "Is a bank there is?",
+              "Is there a bank near here?",
+              "There is a bank here near?"
+            ],
+            "correct": 1,
+            "explanation": "Is ставим в начало."
+          },
+          {
+            "text": "There ___ any shops.",
+            "options": [
+              "not",
+              "aren't",
+              "isn't"
+            ],
+            "correct": 1,
+            "explanation": "Shops это много, поэтому aren't."
+          },
+          {
+            "text": "There is a table and two chairs. Почему is?",
+            "options": [
+              "Стульев два",
+              "Это вопрос",
+              "Первым назван один стол"
+            ],
+            "correct": 2,
+            "explanation": "Глагол смотрит на первый предмет."
+          },
+          {
+            "text": "There is a dog in the park. ___ is big.",
+            "options": [
+              "They",
+              "There",
+              "It"
+            ],
+            "correct": 2,
+            "explanation": "Описываем уже названную собаку."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя комната",
+          "description": "Опишите свою комнату в восьми предложениях с there is и there are. Добавьте одно отрицание.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "robot",
+        "friend": "bulb",
+        "bubble": "*There are* two chairs!",
+        "lead": "Описываем, что и где находится.",
+        "rule": [
+          {
+            "left": "один предмет",
+            "right": "There is a lamp."
+          },
+          {
+            "left": "много предметов",
+            "right": "There are two chairs."
+          },
+          {
+            "left": "вопрос",
+            "right": "Is there…? Are there…?"
+          }
+        ],
+        "note": "Смотрите на первый предмет: There is a table and two chairs.",
+        "examples": [
+          {
+            "text": "There is a lamp here.",
+            "translation": "Здесь есть лампа.",
+            "picture": "💡"
+          },
+          {
+            "text": "There are two chairs.",
+            "translation": "Здесь два стула.",
+            "picture": "🪑"
+          },
+          {
+            "text": "Is there a bank near here?",
+            "translation": "Здесь рядом есть банк?",
+            "picture": "🏦"
+          }
+        ],
+        "reading": {
+          "title": "Моя улица",
+          "lines": [
+            {
+              "text": "There is a park in my street.",
+              "translation": "На моей улице есть парк."
+            },
+            {
+              "text": "There are three shops near the park.",
+              "translation": "Рядом с парком три магазина."
+            },
+            {
+              "text": "There isn't a bank.",
+              "translation": "Банка нет."
+            },
+            {
+              "text": "Is there a school? Yes, there is!",
+              "translation": "А школа есть? Да, есть!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Комнаты и предлоги места",
+      "content": "# Комнаты и предлоги места\n\n## Комнаты\n\n| Комната | Перевод | Что там |\n| --- | --- | --- |\n| kitchen | кухня | fridge, table |\n| bedroom | спальня | bed, lamp |\n| bathroom | ванная | bath, mirror |\n| living room | гостиная | sofa, TV |\n\n## Предлоги\n\n- **in** the box, в коробке\n- **on** the box, на коробке\n- **under** the box, под коробкой\n- **behind** the box, за коробкой\n- **in front of** the box, перед коробкой\n- **next to** the box, рядом с коробкой\n- **between** two boxes, между двумя коробками\n\nКартина висит **on** the wall: стена тоже поверхность.\n\nЗапомните: **at home**, **at school**, **at work**.",
+      "words": [
+        {
+          "word": "kitchen",
+          "translation": "кухня",
+          "picture": "🍳"
+        },
+        {
+          "word": "bedroom",
+          "translation": "спальня",
+          "picture": "🛏️"
+        },
+        {
+          "word": "bathroom",
+          "translation": "ванная",
+          "picture": "🛁"
+        },
+        {
+          "word": "fridge",
+          "translation": "холодильник",
+          "picture": "🧊"
+        },
+        {
+          "word": "under",
+          "translation": "под",
+          "picture": "⬇️"
+        },
+        {
+          "word": "between",
+          "translation": "между",
+          "picture": "↔️"
+        },
+        {
+          "word": "behind",
+          "translation": "позади",
+          "picture": "🔙"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "The milk is ___ the fridge.",
+            "options": [
+              "under",
+              "on",
+              "in"
+            ],
+            "correct": 2,
+            "explanation": "Молоко внутри холодильника."
+          },
+          {
+            "text": "The picture is ___ the wall.",
+            "options": [
+              "in",
+              "on",
+              "between"
+            ],
+            "correct": 1,
+            "explanation": "Стена это поверхность."
+          },
+          {
+            "text": "Что значит under?",
+            "options": [
+              "рядом",
+              "над",
+              "под"
+            ],
+            "correct": 2,
+            "explanation": "Under the bed значит «под кроватью»."
+          },
+          {
+            "text": "The shop is ___ the bank and the park.",
+            "options": [
+              "between",
+              "on",
+              "in"
+            ],
+            "correct": 0,
+            "explanation": "Магазин посередине, между двумя местами."
+          },
+          {
+            "text": "Где готовят еду?",
+            "options": [
+              "in the bathroom",
+              "in the bedroom",
+              "in the kitchen"
+            ],
+            "correct": 2,
+            "explanation": "Kitchen это кухня."
+          },
+          {
+            "text": "I am ___ home.",
+            "options": [
+              "at",
+              "in",
+              "on"
+            ],
+            "correct": 0,
+            "explanation": "Устойчивое выражение at home."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Где что лежит",
+          "description": "Выберите комнату и напишите восемь предложений о том, где стоят или лежат вещи. Используйте не меньше пяти разных предлогов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "bulb",
+        "friend": "robot",
+        "bubble": "The lamp is *on* the table!",
+        "lead": "Где лежит вещь? На, под, в или рядом?",
+        "rule": [
+          {
+            "left": "in",
+            "right": "внутри"
+          },
+          {
+            "left": "on",
+            "right": "на поверхности"
+          },
+          {
+            "left": "under",
+            "right": "под"
+          },
+          {
+            "left": "next to, between",
+            "right": "рядом, между"
+          }
+        ],
+        "note": "Говорим at home, но in the kitchen.",
+        "examples": [
+          {
+            "text": "The lamp is on the table.",
+            "translation": "Лампа на столе.",
+            "picture": "💡"
+          },
+          {
+            "text": "The cat is under the bed.",
+            "translation": "Кошка под кроватью.",
+            "picture": "🐱"
+          },
+          {
+            "text": "The milk is in the fridge.",
+            "translation": "Молоко в холодильнике.",
+            "picture": "🥛"
+          }
+        ],
+        "reading": {
+          "title": "Где моя кошка?",
+          "lines": [
+            {
+              "text": "Where is my cat?",
+              "translation": "Где моя кошка?"
+            },
+            {
+              "text": "Is she in the kitchen? No.",
+              "translation": "Она на кухне? Нет."
+            },
+            {
+              "text": "Is she behind the door? No.",
+              "translation": "Она за дверью? Нет."
+            },
+            {
+              "text": "She is under the bed!",
+              "translation": "Она под кроватью!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Прилагательные",
+      "content": "# Прилагательные\n\n## Пары противоположных слов\n\n| Слово | Противоположное |\n| --- | --- |\n| big большой | small маленький |\n| new новый | old старый |\n| tall высокий | short низкий |\n| cheap дешёвый | expensive дорогой |\n| hot горячий | cold холодный |\n| good хороший | bad плохой |\n\n## Tall или high\n\nО людях и деревьях говорят **tall**, о горах **high**: *a tall man*, *a high mountain*.\n\n## Порядок\n\nЕсли слов несколько, сначала размер, потом возраст, потом цвет: *a big old red car*.\n\n## This и that\n\n**This** о близком, **that** о далёком. Для нескольких: **these** и **those**.",
+      "words": [
+        {
+          "word": "big",
+          "translation": "большой",
+          "picture": "🐘"
+        },
+        {
+          "word": "small",
+          "translation": "маленький",
+          "picture": "🐭"
+        },
+        {
+          "word": "tall",
+          "translation": "высокий",
+          "picture": "🦒"
+        },
+        {
+          "word": "new",
+          "translation": "новый",
+          "picture": "✨"
+        },
+        {
+          "word": "beautiful",
+          "translation": "красивый",
+          "picture": "🌸"
+        },
+        {
+          "word": "cheap",
+          "translation": "дешёвый",
+          "picture": "🏷️"
+        },
+        {
+          "word": "expensive",
+          "translation": "дорогой",
+          "picture": "💎"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Какая фраза правильная?",
+            "options": [
+              "a car new",
+              "new a car",
+              "a new car"
+            ],
+            "correct": 2,
+            "explanation": "Прилагательное стоит перед предметом."
+          },
+          {
+            "text": "Какое слово противоположно cheap?",
+            "options": [
+              "old",
+              "small",
+              "expensive"
+            ],
+            "correct": 2,
+            "explanation": "Cheap дешёвый, expensive дорогой."
+          },
+          {
+            "text": "Как сказать «новые машины»?",
+            "options": [
+              "news cars",
+              "new car",
+              "new cars"
+            ],
+            "correct": 2,
+            "explanation": "Прилагательное не меняется."
+          },
+          {
+            "text": "He is a very ___ man.",
+            "options": [
+              "high",
+              "long",
+              "tall"
+            ],
+            "correct": 2,
+            "explanation": "О людях говорят tall."
+          },
+          {
+            "text": "Какой порядок правильный?",
+            "options": [
+              "a car big red",
+              "a red big car",
+              "a big red car"
+            ],
+            "correct": 2,
+            "explanation": "Размер стоит раньше цвета."
+          },
+          {
+            "text": "О далёком предмете говорят:",
+            "options": [
+              "that",
+              "these",
+              "this"
+            ],
+            "correct": 0,
+            "explanation": "That это «тот»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Опишите вещь",
+          "description": "Выберите три предмета и опишите каждый двумя предложениями. Используйте не меньше шести разных прилагательных.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "queen",
+        "bubble": "a *tall* man, a *new* car",
+        "lead": "Какой он? Большой, новый, высокий?",
+        "rule": [
+          {
+            "left": "перед предметом",
+            "right": "a new car"
+          },
+          {
+            "left": "после to be",
+            "right": "The car is new."
+          },
+          {
+            "left": "very",
+            "right": "очень: very big"
+          }
+        ],
+        "note": "Прилагательные не меняются: new cars, а не news cars.",
+        "examples": [
+          {
+            "text": "He is a tall man.",
+            "translation": "Он высокий мужчина.",
+            "picture": "🧍"
+          },
+          {
+            "text": "My phone is new.",
+            "translation": "Мой телефон новый.",
+            "picture": "📱"
+          },
+          {
+            "text": "It is a very small box.",
+            "translation": "Это очень маленькая коробка.",
+            "picture": "📦"
+          }
+        ],
+        "reading": {
+          "title": "Два дома",
+          "lines": [
+            {
+              "text": "This house is old and small.",
+              "translation": "Этот дом старый и маленький."
+            },
+            {
+              "text": "That house is new and big.",
+              "translation": "Тот дом новый и большой."
+            },
+            {
+              "text": "The old house has a beautiful garden.",
+              "translation": "У старого дома красивый сад."
+            },
+            {
+              "text": "The new house is very expensive.",
+              "translation": "Новый дом очень дорогой."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Профессии",
+      "content": "# Профессии\n\n## Спросить о работе\n\n**What do you do?** дословно «Что вы делаете?», но это вопрос о профессии. Можно спросить и так: *What is your job?*\n\n## Где работают\n\n| Профессия | Место |\n| --- | --- |\n| doctor, nurse | in a hospital |\n| teacher | at a school |\n| cook | in a restaurant |\n| manager | in an office |\n| farmer | on a farm |\n\n## Откуда слова\n\nМногие профессии получаются из глагола: teach → teach**er**, drive → driv**er**, sing → sing**er**.\n\nОсторожно: **cook** это и «готовить», и «повар». А *cooker* это плита.\n\nО будущей профессии говорят: *I want to be a doctor.*",
+      "words": [
+        {
+          "word": "doctor",
+          "translation": "врач",
+          "picture": "👩‍⚕️"
+        },
+        {
+          "word": "engineer",
+          "translation": "инженер",
+          "picture": "👷"
+        },
+        {
+          "word": "driver",
+          "translation": "водитель",
+          "picture": "🚕"
+        },
+        {
+          "word": "cook",
+          "translation": "повар",
+          "picture": "👨‍🍳"
+        },
+        {
+          "word": "nurse",
+          "translation": "медсестра",
+          "picture": "💉"
+        },
+        {
+          "word": "hospital",
+          "translation": "больница",
+          "picture": "🏥"
+        },
+        {
+          "word": "office",
+          "translation": "офис",
+          "picture": "🏢"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She is ___ doctor.",
+            "options": [
+              "без артикля",
+              "an",
+              "a"
+            ],
+            "correct": 2,
+            "explanation": "Перед профессией нужен артикль."
+          },
+          {
+            "text": "He is ___ engineer.",
+            "options": [
+              "the a",
+              "an",
+              "a"
+            ],
+            "correct": 1,
+            "explanation": "Engineer начинается с гласного звука."
+          },
+          {
+            "text": "О чём вопрос What do you do?",
+            "options": [
+              "О здоровье",
+              "О профессии",
+              "О делах сейчас"
+            ],
+            "correct": 1,
+            "explanation": "Так спрашивают о работе."
+          },
+          {
+            "text": "Где работает nurse?",
+            "options": [
+              "on a farm",
+              "in a hospital",
+              "in a bank"
+            ],
+            "correct": 1,
+            "explanation": "Nurse это медсестра."
+          },
+          {
+            "text": "Как по-английски «повар»?",
+            "options": [
+              "cook",
+              "kitchen",
+              "cooker"
+            ],
+            "correct": 0,
+            "explanation": "Cooker это плита."
+          },
+          {
+            "text": "I want ___ a doctor.",
+            "options": [
+              "am",
+              "to be",
+              "be"
+            ],
+            "correct": 1,
+            "explanation": "Want to be значит «хочу стать»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Кто кем работает",
+          "description": "Расскажите о работе трёх человек: кто они, где работают и что делают каждый день. В конце напишите, кем хотите стать вы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "flask",
+        "friend": "calc",
+        "bubble": "My father is *a* doctor!",
+        "lead": "Называем профессию и говорим, где человек работает.",
+        "rule": [
+          {
+            "left": "be + a, an",
+            "right": "She is a doctor."
+          },
+          {
+            "left": "work in, at",
+            "right": "He works in a hospital."
+          },
+          {
+            "left": "вопрос",
+            "right": "What do you do?"
+          }
+        ],
+        "note": "Перед профессией нужен артикль: I am a teacher.",
+        "examples": [
+          {
+            "text": "She is a doctor.",
+            "translation": "Она врач.",
+            "picture": "👩‍⚕️"
+          },
+          {
+            "text": "He is an engineer.",
+            "translation": "Он инженер.",
+            "picture": "👷"
+          },
+          {
+            "text": "What do you do?",
+            "translation": "Кем вы работаете?",
+            "picture": "💼"
+          }
+        ],
+        "reading": {
+          "title": "Моя семья на работе",
+          "lines": [
+            {
+              "text": "My father is a driver.",
+              "translation": "Мой папа водитель."
+            },
+            {
+              "text": "My mother is a nurse. She works in a hospital.",
+              "translation": "Моя мама медсестра. Она работает в больнице."
+            },
+            {
+              "text": "My uncle is an engineer.",
+              "translation": "Мой дядя инженер."
+            },
+            {
+              "text": "I want to be a programmer!",
+              "translation": "Я хочу быть программистом!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Can и can't",
+      "content": "# Can и can't\n\nПосле **can** глагол стоит без *to* и без *-s*: *He can swim*. Нельзя: *He can to swim*, *He can swims*.\n\n## Три значения\n\n| Значение | Пример |\n| --- | --- |\n| умею | I can play the guitar. |\n| можно | Can I come in? |\n| просьба | Can you help me? |\n\n## Вопрос и ответ\n\nПомощник do не нужен: **Can** you swim? Yes, I **can**. No, I **can't**.\n\n## Произношение\n\nВ середине фразы *can* звучит очень слабо, почти «кэн». А *can't* произносят чётко и долго: британцы говорят «каант». По этому и отличают «могу» от «не могу».",
+      "words": [
+        {
+          "word": "swim",
+          "translation": "плавать",
+          "picture": "🏊"
+        },
+        {
+          "word": "sing",
+          "translation": "петь",
+          "picture": "🎤"
+        },
+        {
+          "word": "dance",
+          "translation": "танцевать",
+          "picture": "💃"
+        },
+        {
+          "word": "drive",
+          "translation": "водить машину",
+          "picture": "🚗"
+        },
+        {
+          "word": "run",
+          "translation": "бегать",
+          "picture": "🏃"
+        },
+        {
+          "word": "help",
+          "translation": "помогать",
+          "picture": "🤝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She can ___ English.",
+            "options": [
+              "speaks",
+              "speak",
+              "to speak"
+            ],
+            "correct": 1,
+            "explanation": "После can простая форма."
+          },
+          {
+            "text": "Как спросить, умеет ли он плавать?",
+            "options": [
+              "Can he swims?",
+              "Does he can swim?",
+              "Can he swim?"
+            ],
+            "correct": 2,
+            "explanation": "Do с can не нужен."
+          },
+          {
+            "text": "Я не умею водить:",
+            "options": [
+              "I can't drive.",
+              "I don't can drive.",
+              "I can't to drive."
+            ],
+            "correct": 0,
+            "explanation": "Can't и сразу глагол."
+          },
+          {
+            "text": "Что значит Can I come in?",
+            "options": [
+              "Можно войти?",
+              "Входите!",
+              "Я умею входить."
+            ],
+            "correct": 0,
+            "explanation": "Так просят разрешения."
+          },
+          {
+            "text": "Как ответить: Can you sing?",
+            "options": [
+              "No, I can't.",
+              "No, I'm not.",
+              "No, I don't."
+            ],
+            "correct": 0,
+            "explanation": "Повторяем can."
+          },
+          {
+            "text": "He ___ dance very well.",
+            "options": [
+              "can",
+              "is can",
+              "cans"
+            ],
+            "correct": 0,
+            "explanation": "Can не меняется."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Умею и не умею",
+          "description": "Напишите четыре вещи, которые вы умеете, и три, которые не умеете. Потом попросите о чём-то с Can you и Can I.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "atom",
+        "friend": "pig",
+        "bubble": "I *can* swim!",
+        "lead": "Говорим о том, что умеем, и просим разрешения.",
+        "rule": [
+          {
+            "left": "can + глагол",
+            "right": "I can swim."
+          },
+          {
+            "left": "can't",
+            "right": "не умею, не могу"
+          },
+          {
+            "left": "Can I…?",
+            "right": "Можно мне…?"
+          }
+        ],
+        "note": "Can одинаковый для всех: she can, а не she cans.",
+        "examples": [
+          {
+            "text": "She can sing.",
+            "translation": "Она умеет петь.",
+            "picture": "🎤"
+          },
+          {
+            "text": "I can't drive.",
+            "translation": "Я не умею водить.",
+            "picture": "🚗"
+          },
+          {
+            "text": "Can I open the window?",
+            "translation": "Можно открыть окно?",
+            "picture": "🪟"
+          }
+        ],
+        "reading": {
+          "title": "Талант",
+          "lines": [
+            {
+              "text": "My sister can dance and sing.",
+              "translation": "Моя сестра умеет танцевать и петь."
+            },
+            {
+              "text": "I can't sing, but I can draw.",
+              "translation": "Я не умею петь, но умею рисовать."
+            },
+            {
+              "text": "Can you swim? Yes, I can.",
+              "translation": "Ты умеешь плавать? Да."
+            },
+            {
+              "text": "Can you help me?",
+              "translation": "Ты можешь мне помочь?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Еда и напитки",
+      "content": "# Еда и напитки\n\n**I'd like** это сокращение от *I would like*. Оно мягче, чем *I want*.\n\n## Что считаем, а что нет\n\n| Можно посчитать | Нельзя посчитать |\n| --- | --- |\n| an apple, two eggs | water, bread, rice, tea |\n\nНельзя сказать *a bread* или *two waters* в учебной речи. Говорите:\n\n- a **piece** of bread, кусок хлеба\n- a **cup** of tea, чашка чая\n- a **glass** of water, стакан воды\n- **some** rice, немного риса\n\n## Полезные фразы\n\n- **What would you like?** Что желаете?\n- **Can I have the menu, please?** Можно меню?\n- **Enjoy your meal!** Приятного аппетита!\n- **How much is it?** Сколько стоит?",
+      "words": [
+        {
+          "word": "bread",
+          "translation": "хлеб",
+          "picture": "🍞"
+        },
+        {
+          "word": "rice",
+          "translation": "рис",
+          "picture": "🍚"
+        },
+        {
+          "word": "soup",
+          "translation": "суп",
+          "picture": "🍲"
+        },
+        {
+          "word": "water",
+          "translation": "вода",
+          "picture": "💧"
+        },
+        {
+          "word": "tea",
+          "translation": "чай",
+          "picture": "🍵"
+        },
+        {
+          "word": "chicken",
+          "translation": "курица",
+          "picture": "🍗"
+        },
+        {
+          "word": "please",
+          "translation": "пожалуйста",
+          "picture": "🙏"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Какая фраза самая вежливая?",
+            "options": [
+              "I want tea.",
+              "I'd like some tea, please.",
+              "Give me tea."
+            ],
+            "correct": 1,
+            "explanation": "I'd like это «я бы хотел»."
+          },
+          {
+            "text": "a ___ of water",
+            "options": [
+              "bread",
+              "glass",
+              "piece"
+            ],
+            "correct": 1,
+            "explanation": "Вода в стакане."
+          },
+          {
+            "text": "a ___ of bread",
+            "options": [
+              "glass",
+              "cup",
+              "piece"
+            ],
+            "correct": 2,
+            "explanation": "Кусок хлеба."
+          },
+          {
+            "text": "Что нельзя посчитать поштучно?",
+            "options": [
+              "apples",
+              "rice",
+              "eggs"
+            ],
+            "correct": 1,
+            "explanation": "Говорим some rice."
+          },
+          {
+            "text": "Как попросить счёт?",
+            "options": [
+              "Can I have the bill, please?",
+              "I am the bill.",
+              "What is the bill?"
+            ],
+            "correct": 0,
+            "explanation": "Bill это счёт."
+          },
+          {
+            "text": "О чём спрашивает What would you like?",
+            "options": [
+              "Кто вы",
+              "Что вы желаете",
+              "Что вы любите делать"
+            ],
+            "correct": 1,
+            "explanation": "Так официант спрашивает о заказе."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Диалог в кафе",
+          "description": "Напишите диалог из восьми реплик между гостем и официантом. Закажите еду, напиток и попросите счёт.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "bulb",
+        "bubble": "*I'd like* some tea, please!",
+        "lead": "Заказываем в кафе вежливо.",
+        "rule": [
+          {
+            "left": "I'd like…",
+            "right": "Я бы хотел…"
+          },
+          {
+            "left": "some",
+            "right": "немного: some tea"
+          },
+          {
+            "left": "a cup of, a glass of",
+            "right": "чашка, стакан"
+          }
+        ],
+        "note": "I want звучит резко. В кафе говорите I'd like.",
+        "examples": [
+          {
+            "text": "I'd like some soup, please.",
+            "translation": "Я бы хотел суп, пожалуйста.",
+            "picture": "🍲"
+          },
+          {
+            "text": "A cup of tea, please.",
+            "translation": "Чашку чая, пожалуйста.",
+            "picture": "🍵"
+          },
+          {
+            "text": "Can I have the bill?",
+            "translation": "Можно счёт?",
+            "picture": "🧾"
+          }
+        ],
+        "reading": {
+          "title": "В кафе",
+          "lines": [
+            {
+              "text": "Hello! What would you like?",
+              "translation": "Здравствуйте! Что желаете?"
+            },
+            {
+              "text": "I'd like chicken and rice, please.",
+              "translation": "Курицу с рисом, пожалуйста."
+            },
+            {
+              "text": "Anything to drink?",
+              "translation": "Что-нибудь выпить?"
+            },
+            {
+              "text": "A glass of water, please.",
+              "translation": "Стакан воды, пожалуйста."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Повторение и слова me, him, them",
+      "content": "# Повторение и слова me, him, them\n\n| Кто делает | Кому, кого |\n| --- | --- |\n| I | me |\n| you | you |\n| he | him |\n| she | her |\n| it | it |\n| we | us |\n| they | them |\n\n**I** love **him**. **He** loves **me**. Слово до глагола и слово после него разные.\n\n## Что вы прошли\n\n| Тема | Образец |\n| --- | --- |\n| Present Simple | She works. She doesn't work. Does she work? |\n| Частота | I am never late. |\n| Есть где-то | There are two parks. |\n| У кого-то | He has a car. His car is new. |\n| Умение | I can swim. |\n| Вежливость | I'd like some tea. |",
+      "words": [
+        {
+          "word": "me",
+          "translation": "меня, мне",
+          "picture": "🙋"
+        },
+        {
+          "word": "him",
+          "translation": "его, ему",
+          "picture": "👦"
+        },
+        {
+          "word": "us",
+          "translation": "нас, нам",
+          "picture": "👨‍👩‍👧"
+        },
+        {
+          "word": "them",
+          "translation": "их, им",
+          "picture": "👥"
+        },
+        {
+          "word": "call",
+          "translation": "звонить",
+          "picture": "📞"
+        },
+        {
+          "word": "give",
+          "translation": "давать",
+          "picture": "🎁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Anna is my friend. I know ___.",
+            "options": [
+              "her",
+              "hers",
+              "she"
+            ],
+            "correct": 0,
+            "explanation": "После глагола her."
+          },
+          {
+            "text": "Где ошибка?",
+            "options": [
+              "Me like tea.",
+              "I like tea.",
+              "Tea is for me."
+            ],
+            "correct": 0,
+            "explanation": "Перед глаголом нужно I."
+          },
+          {
+            "text": "We live here. Visit ___!",
+            "options": [
+              "we",
+              "our",
+              "us"
+            ],
+            "correct": 2,
+            "explanation": "We превращается в us."
+          },
+          {
+            "text": "My parents are nice. I love ___.",
+            "options": [
+              "them",
+              "their",
+              "they"
+            ],
+            "correct": 0,
+            "explanation": "They превращается в them."
+          },
+          {
+            "text": "___ your brother work in a bank?",
+            "options": [
+              "Do",
+              "Does",
+              "Is"
+            ],
+            "correct": 1,
+            "explanation": "Your brother это he."
+          },
+          {
+            "text": "There ___ three chairs in the kitchen.",
+            "options": [
+              "are",
+              "have",
+              "is"
+            ],
+            "correct": 0,
+            "explanation": "Стульев много."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой обычный день",
+          "description": "Напишите рассказ из десяти предложений о своём дне. Используйте время, наречия частоты, there is и слова me, him, her или them.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "Call *me*! Help *them*!",
+        "lead": "Вспоминаем весь уровень и учим последнее: «меня, его, их».",
+        "rule": [
+          {
+            "left": "I → me, he → him",
+            "right": "меня, его"
+          },
+          {
+            "left": "she → her, it → it",
+            "right": "её, это"
+          },
+          {
+            "left": "we → us, they → them",
+            "right": "нас, их"
+          }
+        ],
+        "note": "Эти слова стоят ПОСЛЕ глагола: I know him.",
+        "examples": [
+          {
+            "text": "Call me in the evening.",
+            "translation": "Позвони мне вечером.",
+            "picture": "📞"
+          },
+          {
+            "text": "I know him.",
+            "translation": "Я его знаю.",
+            "picture": "👦"
+          },
+          {
+            "text": "Help them, please.",
+            "translation": "Помогите им, пожалуйста.",
+            "picture": "🤝"
+          }
+        ],
+        "reading": {
+          "title": "Мой обычный день",
+          "lines": [
+            {
+              "text": "I get up at seven and have breakfast.",
+              "translation": "Я встаю в семь и завтракаю."
+            },
+            {
+              "text": "My friend Ali lives near us. I meet him every day.",
+              "translation": "Мой друг Али живёт рядом с нами. Я встречаю его каждый день."
+            },
+            {
+              "text": "There are two parks in our town. We like them.",
+              "translation": "В нашем городе два парка. Мы их любим."
+            },
+            {
+              "text": "In the evening my sister helps me with English.",
+              "translation": "Вечером сестра помогает мне с английским."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест A1",
+      "content": "# Итоговый тест A1\n\nПоследний урок уровня. После трёх ошибок тест начнётся заново, поэтому читайте все варианты.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–3 | Present Simple: works, doesn't work, does she work? |\n| 4–5 | always, never, время |\n| 6–7 | children, have и has, his и her |\n| 8–10 | there is, предлоги, прилагательные |\n| 11–13 | профессии, can, заказ в кафе |\n| 14 | me, him, them |\n\nПосле теста вы сможете рассказать о своём дне, доме и семье.",
+      "words": [
+        {
+          "word": "test",
+          "translation": "тест",
+          "picture": "📝"
+        },
+        {
+          "word": "right",
+          "translation": "правильный",
+          "picture": "✅"
+        },
+        {
+          "word": "wrong",
+          "translation": "неправильный",
+          "picture": "❌"
+        },
+        {
+          "word": "easy",
+          "translation": "лёгкий",
+          "picture": "😊"
+        },
+        {
+          "word": "difficult",
+          "translation": "трудный",
+          "picture": "🧗"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "My father ___ in an office.",
+            "options": [
+              "works",
+              "work",
+              "working"
+            ],
+            "correct": 0,
+            "explanation": "После he нужна -s."
+          },
+          {
+            "text": "I ___ like coffee.",
+            "options": [
+              "doesn't",
+              "don't",
+              "am not"
+            ],
+            "correct": 1,
+            "explanation": "После I ставим don't."
+          },
+          {
+            "text": "She doesn't ___ TV.",
+            "options": [
+              "watches",
+              "watching",
+              "watch"
+            ],
+            "correct": 2,
+            "explanation": "После doesn't простая форма."
+          },
+          {
+            "text": "___ they live here?",
+            "options": [
+              "Does",
+              "Do",
+              "Are"
+            ],
+            "correct": 1,
+            "explanation": "С they ставим do."
+          },
+          {
+            "text": "He is ___ late.",
+            "options": [
+              "never",
+              "don't",
+              "no"
+            ],
+            "correct": 0,
+            "explanation": "Never стоит после is."
+          },
+          {
+            "text": "Как сказать 9:30?",
+            "options": [
+              "half to nine",
+              "half past ten",
+              "half past nine"
+            ],
+            "correct": 2,
+            "explanation": "Половина после девяти."
+          },
+          {
+            "text": "The film starts ___ eight.",
+            "options": [
+              "in",
+              "at",
+              "on"
+            ],
+            "correct": 1,
+            "explanation": "С точным временем at."
+          },
+          {
+            "text": "two ___",
+            "options": [
+              "women",
+              "womens",
+              "womans"
+            ],
+            "correct": 0,
+            "explanation": "Woman, women."
+          },
+          {
+            "text": "They ___ a big house.",
+            "options": [
+              "have",
+              "are",
+              "has"
+            ],
+            "correct": 0,
+            "explanation": "После they have."
+          },
+          {
+            "text": "Anna loves ___ dog.",
+            "options": [
+              "his",
+              "her",
+              "she"
+            ],
+            "correct": 1,
+            "explanation": "Собака Анны, her."
+          },
+          {
+            "text": "___ two cats under the table.",
+            "options": [
+              "They are there is",
+              "There is",
+              "There are"
+            ],
+            "correct": 2,
+            "explanation": "Кошек две."
+          },
+          {
+            "text": "The keys are ___ the bag.",
+            "options": [
+              "at",
+              "between",
+              "in"
+            ],
+            "correct": 2,
+            "explanation": "Ключи внутри сумки."
+          },
+          {
+            "text": "Какая фраза правильная?",
+            "options": [
+              "a small black cat",
+              "a cat small black",
+              "a black small cat"
+            ],
+            "correct": 0,
+            "explanation": "Размер раньше цвета."
+          },
+          {
+            "text": "My mother is ___ nurse.",
+            "options": [
+              "a",
+              "an",
+              "the a"
+            ],
+            "correct": 0,
+            "explanation": "Перед профессией артикль a."
+          },
+          {
+            "text": "He can ___ very fast.",
+            "options": [
+              "to run",
+              "run",
+              "runs"
+            ],
+            "correct": 1,
+            "explanation": "После can простая форма."
+          },
+          {
+            "text": "Как вежливо заказать?",
+            "options": [
+              "Give me soup.",
+              "I want soup now.",
+              "I'd like some soup, please."
+            ],
+            "correct": 2,
+            "explanation": "I'd like звучит мягко."
+          },
+          {
+            "text": "a ___ of tea",
+            "options": [
+              "cup",
+              "piece",
+              "bread"
+            ],
+            "correct": 0,
+            "explanation": "Чашка чая."
+          },
+          {
+            "text": "This is Ali. Do you know ___?",
+            "options": [
+              "he",
+              "him",
+              "his"
+            ],
+            "correct": 1,
+            "explanation": "После глагола him."
+          },
+          {
+            "text": "Where ___ she work?",
+            "options": [
+              "do",
+              "does",
+              "is"
+            ],
+            "correct": 1,
+            "explanation": "С she ставим does."
+          },
+          {
+            "text": "Is there a bank here? Yes, ___.",
+            "options": [
+              "it is there",
+              "there are",
+              "there is"
+            ],
+            "correct": 2,
+            "explanation": "Повторяем there is."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Рассказ о себе, уровень A1",
+          "description": "Напишите рассказ из двенадцати предложений: семья, дом, обычный день, что вы умеете и что любите. Прочитайте его вслух.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "book",
+        "friend": "queen",
+        "bubble": "You *can* do it!",
+        "lead": "20 вопросов по всему уровню. Вы уже многое умеете!",
+        "rule": [
+          {
+            "left": "20 вопросов",
+            "right": "20 минут"
+          },
+          {
+            "left": "3 жизни",
+            "right": "не спешите"
+          },
+          {
+            "left": "дальше",
+            "right": "уровень A2"
+          }
+        ],
+        "note": "Если сомневаетесь, найдите he, she, it: часто дело в -s.",
+        "examples": [
+          {
+            "text": "I can speak English.",
+            "translation": "Я умею говорить по-английски.",
+            "picture": "🗣️"
+          },
+          {
+            "text": "She helps me every day.",
+            "translation": "Она помогает мне каждый день.",
+            "picture": "🤝"
+          },
+          {
+            "text": "There is always a way.",
+            "translation": "Всегда есть выход.",
+            "picture": "🛤️"
+          }
+        ],
+        "reading": {
+          "title": "Перед тестом",
+          "lines": [
+            {
+              "text": "I study English every day.",
+              "translation": "Я учу английский каждый день."
+            },
+            {
+              "text": "I can ask and answer questions.",
+              "translation": "Я умею спрашивать и отвечать."
+            },
+            {
+              "text": "The test isn't difficult.",
+              "translation": "Тест не трудный."
+            },
+            {
+              "text": "I am ready!",
+              "translation": "Я готов!"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

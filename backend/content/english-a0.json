@@ -1,0 +1,2693 @@
+{
+  "course": {
+    "track": "en",
+    "level": "A0",
+    "description": "Вы начнёте с нуля: выучите буквы, научитесь читать простые слова, здороваться и рассказывать о себе и семье."
+  },
+  "lessons": [
+    {
+      "title": "Английский алфавит",
+      "content": "# Английский алфавит\n\nВ английском языке **26 букв**. У каждой буквы есть название. Оно не всегда похоже на звук, который буква даёт в слове.\n\n## Все буквы\n\n| Буква | Название | Буква | Название |\n| --- | --- | --- | --- |\n| A a | эй | N n | эн |\n| B b | би | O o | оу |\n| C c | си | P p | пи |\n| D d | ди | Q q | кью |\n| E e | и | R r | ар |\n| F f | эф | S s | эс |\n| G g | джи | T t | ти |\n| H h | эйч | U u | ю |\n| I i | ай | V v | ви |\n| J j | джей | W w | дабл-ю |\n| K k | кей | X x | экс |\n| L l | эл | Y y | уай |\n| M m | эм | Z z | зед |\n\nВ США букву Z называют «зи».\n\n## Не перепутайте\n\n- **G** это «джи», а **J** это «джей».\n- **E** называется «и», а **I** называется «ай».\n- **A** называется «эй», а **R** называется «ар».\n\n## Зачем знать названия\n\nНазвания букв нужны, чтобы продиктовать имя или email. Например, имя **Ali** диктуют так: эй, эл, ай.\n\n## Попробуйте сами\n\nПрочитайте вслух по буквам: **CAT**, **BOOK**, **DOG**. Потом продиктуйте своё имя.",
+      "words": [
+        {
+          "word": "apple",
+          "translation": "яблоко",
+          "picture": "🍎"
+        },
+        {
+          "word": "book",
+          "translation": "книга",
+          "picture": "📘"
+        },
+        {
+          "word": "cat",
+          "translation": "кошка",
+          "picture": "🐱"
+        },
+        {
+          "word": "dog",
+          "translation": "собака",
+          "picture": "🐶"
+        },
+        {
+          "word": "egg",
+          "translation": "яйцо",
+          "picture": "🥚"
+        },
+        {
+          "word": "fish",
+          "translation": "рыба",
+          "picture": "🐟"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Сколько букв в английском алфавите?",
+            "options": [
+              "24",
+              "26",
+              "33"
+            ],
+            "correct": 1,
+            "explanation": "В английском алфавите 26 букв."
+          },
+          {
+            "text": "Как называется буква G?",
+            "options": [
+              "гэ",
+              "джи",
+              "джей"
+            ],
+            "correct": 1,
+            "explanation": "«Джей» это буква J."
+          },
+          {
+            "text": "Как называется буква I?",
+            "options": [
+              "и",
+              "эй",
+              "ай"
+            ],
+            "correct": 2,
+            "explanation": "«И» это название буквы E."
+          },
+          {
+            "text": "Какая буква идёт после C?",
+            "options": [
+              "B",
+              "D",
+              "E"
+            ],
+            "correct": 1,
+            "explanation": "Порядок такой: A, B, C, D, E."
+          },
+          {
+            "text": "Какое слово продиктовали: си, эй, ти?",
+            "options": [
+              "dog",
+              "cat",
+              "egg"
+            ],
+            "correct": 1,
+            "explanation": "Си это C, эй это A, ти это T."
+          },
+          {
+            "text": "Как переводится слово book?",
+            "options": [
+              "рыба",
+              "яблоко",
+              "книга"
+            ],
+            "correct": 2,
+            "explanation": "Book это книга, fish рыба, apple яблоко."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моё имя по буквам",
+          "description": "Напишите своё имя английскими буквами. Под каждой буквой напишите русскими буквами, как она называется. Потом выпишите четыре новых слова из урока с переводом.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "letters",
+        "hero": "book",
+        "friend": "paint",
+        "bubble": "My name is *Ali*.\nA, L, I!",
+        "lead": "В алфавите 26 букв. Выучите их названия, чтобы продиктовать имя или email.",
+        "rule": [
+          {
+            "left": "A E I O U",
+            "right": "гласные, их 5"
+          },
+          {
+            "left": "остальные 21",
+            "right": "согласные"
+          },
+          {
+            "left": "A → «эй»",
+            "right": "название и звук могут отличаться"
+          }
+        ],
+        "note": "G это «джи», а J это «джей». Не перепутайте!",
+        "examples": [
+          {
+            "text": "A is for apple.",
+            "translation": "A как в слове «яблоко».",
+            "picture": "🍎"
+          },
+          {
+            "text": "B is for book.",
+            "translation": "B как в слове «книга».",
+            "picture": "📘"
+          },
+          {
+            "text": "C is for cat.",
+            "translation": "C как в слове «кошка».",
+            "picture": "🐱"
+          }
+        ],
+        "reading": {
+          "title": "Как вас зовут?",
+          "lines": [
+            {
+              "text": "What is your name?",
+              "translation": "Как вас зовут?"
+            },
+            {
+              "text": "My name is Ali.",
+              "translation": "Меня зовут Али."
+            },
+            {
+              "text": "A, L, I.",
+              "translation": "Эй, эл, ай."
+            },
+            {
+              "text": "Thank you, Ali!",
+              "translation": "Спасибо, Али!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Гласные и согласные",
+      "content": "# Гласные и согласные\n\nБуквы мы видим и пишем, а звуки слышим и говорим. В английском **26 букв**, но звуков больше, около 44. Поэтому одна буква может звучать по-разному.\n\n## Гласные буквы\n\nИх пять: **A, E, I, O, U**. Буква **Y** иногда тоже читается как гласная, например в слове *happy*.\n\nОстальные буквы согласные: B, C, D, F, G и другие.\n\n## Одна буква, разные звуки\n\n| Буква | Коротко | Долго |\n| --- | --- | --- |\n| A | c**a**t (кэт) | n**a**me (нейм) |\n| E | p**e**n (пен) | m**e** (ми) |\n| I | s**i**t (сит) | n**i**ne (найн) |\n| O | d**o**g (дог) | n**o** (ноу) |\n| U | c**u**p (кап) | st**u**dent (стьюдент) |\n\nРусские буквы здесь показывают звук только примерно. Чтобы услышать точно, нажимайте на карточки со словами.\n\n## Важная разница\n\nВ русском конец слова звучит глухо: «код» и «кот» почти одинаковы. В английском так нельзя, меняется смысл:\n\n- **bad** (плохой) и **bat** (летучая мышь)\n- **bag** (сумка) и **back** (спина)\n\nПроизносите последнюю букву чётко.",
+      "words": [
+        {
+          "word": "name",
+          "translation": "имя",
+          "picture": "📛"
+        },
+        {
+          "word": "pen",
+          "translation": "ручка",
+          "picture": "🖊️"
+        },
+        {
+          "word": "cup",
+          "translation": "чашка",
+          "picture": "☕"
+        },
+        {
+          "word": "student",
+          "translation": "ученик, студент",
+          "picture": "🧑‍🎓"
+        },
+        {
+          "word": "bag",
+          "translation": "сумка",
+          "picture": "👜"
+        },
+        {
+          "word": "happy",
+          "translation": "счастливый",
+          "picture": "😊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "В какой строке только гласные буквы?",
+            "options": [
+              "A, E, O",
+              "I, T, U",
+              "A, B, C"
+            ],
+            "correct": 0,
+            "explanation": "Гласные буквы: A, E, I, O, U."
+          },
+          {
+            "text": "Сколько гласных букв в слове student?",
+            "options": [
+              "3",
+              "1",
+              "2"
+            ],
+            "correct": 2,
+            "explanation": "Гласные здесь U и E."
+          },
+          {
+            "text": "В каком слове буква A звучит как «эй»?",
+            "options": [
+              "bag",
+              "cat",
+              "name"
+            ],
+            "correct": 2,
+            "explanation": "Name звучит «нейм», а в cat и bag звук короткий."
+          },
+          {
+            "text": "Чего в английском больше?",
+            "options": [
+              "букв",
+              "поровну",
+              "звуков"
+            ],
+            "correct": 2,
+            "explanation": "Букв 26, а звуков около 44."
+          },
+          {
+            "text": "Почему важно чётко произносить последнюю букву?",
+            "options": [
+              "Она всегда самая громкая",
+              "Она всегда гласная",
+              "Иначе может получиться другое слово"
+            ],
+            "correct": 2,
+            "explanation": "Bag это сумка, а back это спина."
+          },
+          {
+            "text": "Как переводится cup?",
+            "options": [
+              "чашка",
+              "ручка",
+              "сумка"
+            ],
+            "correct": 0,
+            "explanation": "Cup это чашка, pen ручка, bag сумка."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Буквы и звуки",
+          "description": "Выпишите из урока пять слов и подчеркните или обведите в них гласные буквы. Если печатаете, напишите гласные рядом, например: cat, a.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "letters",
+        "hero": "atom",
+        "friend": "book",
+        "bubble": "c*a*t, n*a*me",
+        "lead": "Буквы мы видим, а звуки слышим. Одна буква может звучать по-разному.",
+        "rule": [
+          {
+            "left": "cat, pen, dog",
+            "right": "гласная звучит коротко"
+          },
+          {
+            "left": "name, me, no",
+            "right": "гласная звучит как в алфавите"
+          },
+          {
+            "left": "bag ≠ back",
+            "right": "последнюю букву говорим чётко"
+          }
+        ],
+        "note": "Y иногда тоже гласная, например в слове happy.",
+        "examples": [
+          {
+            "text": "The cat is happy.",
+            "translation": "Кошка счастлива.",
+            "picture": "🐱"
+          },
+          {
+            "text": "My name is Anna.",
+            "translation": "Меня зовут Анна.",
+            "picture": "👧"
+          },
+          {
+            "text": "This is a red cup.",
+            "translation": "Это красная чашка.",
+            "picture": "☕"
+          }
+        ],
+        "reading": {
+          "title": "Кошка Сэм",
+          "lines": [
+            {
+              "text": "This is a cat.",
+              "translation": "Это кошка."
+            },
+            {
+              "text": "His name is Sam.",
+              "translation": "Его зовут Сэм."
+            },
+            {
+              "text": "Sam is in a bag!",
+              "translation": "Сэм в сумке!"
+            },
+            {
+              "text": "He is happy.",
+              "translation": "Он счастлив."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Правила чтения",
+      "content": "# Правила чтения\n\nВ английском есть сочетания букв, которые читаются вместе, как один звук. Выучите пять главных, и вы прочитаете сотни слов.\n\n## Пары букв\n\n| Буквы | Звук | Пример |\n| --- | --- | --- |\n| **sh** | ш | **sh**ip (шип) корабль |\n| **ch** | ч | **ch**air (чеа) стул |\n| **th** | язык между зубами | **th**ree (сри) три, **th**is (зис) это |\n| **ee** | длинное «и» | tr**ee** (три) дерево |\n| **oo** | «у» | b**oo**k (бук) книга |\n\nЗвука **th** в русском нет. Поставьте кончик языка между зубами и подуйте. Не заменяйте его на «с» или «з»: в уроке они написаны только для подсказки.\n\n## Немая E\n\nЕсли слово заканчивается на **e**, её обычно не слышно. Зато гласная перед ней звучит так, как называется в алфавите:\n\n- c**a**p (кэп) → c**a**pe (кейп)\n- n**o**t (нот) → n**o**te (ноут)\n\n## Окончание -er\n\nВ конце слова **er** звучит слабо, почти как «э»: teach**er** (тиче) учитель, sist**er** (систе) сестра.\n\n## Помните\n\nУ правил чтения есть исключения. Например, в слове *have* (хэв) гласная остаётся короткой. Новое слово лучше сначала послушать.",
+      "words": [
+        {
+          "word": "ship",
+          "translation": "корабль",
+          "picture": "🚢"
+        },
+        {
+          "word": "chair",
+          "translation": "стул",
+          "picture": "🪑"
+        },
+        {
+          "word": "tree",
+          "translation": "дерево",
+          "picture": "🌳"
+        },
+        {
+          "word": "three",
+          "translation": "три",
+          "picture": "3️⃣"
+        },
+        {
+          "word": "teacher",
+          "translation": "учитель",
+          "picture": "👩‍🏫"
+        },
+        {
+          "word": "note",
+          "translation": "записка",
+          "picture": "📝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как читается sh в слове ship?",
+            "options": [
+              "ч",
+              "с",
+              "ш"
+            ],
+            "correct": 2,
+            "explanation": "Sh это «ш», а «ч» пишется через ch."
+          },
+          {
+            "text": "В каком слове есть звук «ч»?",
+            "options": [
+              "ship",
+              "tree",
+              "chair"
+            ],
+            "correct": 2,
+            "explanation": "Ch читается как «ч»."
+          },
+          {
+            "text": "Как читается буква E в конце слова note?",
+            "options": [
+              "Никак, она немая",
+              "Как «и»",
+              "Как «э»"
+            ],
+            "correct": 0,
+            "explanation": "Немая E меняет гласную перед собой, но сама не звучит."
+          },
+          {
+            "text": "Как правильно произнести th?",
+            "options": [
+              "Как русское «ш»",
+              "Как русское «т» и «х» по очереди",
+              "Кончик языка между зубами"
+            ],
+            "correct": 2,
+            "explanation": "В русском такого звука нет."
+          },
+          {
+            "text": "Какое слово читается «три» и значит «дерево»?",
+            "options": [
+              "tree",
+              "three",
+              "teacher"
+            ],
+            "correct": 0,
+            "explanation": "Three это число 3, в нём звук th."
+          },
+          {
+            "text": "Как переводится teacher?",
+            "options": [
+              "ученик",
+              "учитель",
+              "стул"
+            ],
+            "correct": 1,
+            "explanation": "Teacher это учитель, student ученик."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Читаем сами",
+          "description": "Найдите по два слова с sh, ch и ee. Можно взять их из урока или из словаря. Напишите каждое слово, его перевод и как оно читается русскими буквами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "sea",
+        "hero": "robot",
+        "friend": "globe",
+        "bubble": "*sh*ip, *ch*air, *th*ree",
+        "lead": "Некоторые буквы читаются парами, как один звук.",
+        "rule": [
+          {
+            "left": "sh → ш",
+            "right": "ship"
+          },
+          {
+            "left": "ch → ч",
+            "right": "chair"
+          },
+          {
+            "left": "th → язык между зубами",
+            "right": "three"
+          },
+          {
+            "left": "ee → и, oo → у",
+            "right": "tree, book"
+          }
+        ],
+        "note": "E в конце слова молчит, но меняет гласную: not, note.",
+        "examples": [
+          {
+            "text": "I see a ship.",
+            "translation": "Я вижу корабль.",
+            "picture": "🚢"
+          },
+          {
+            "text": "Three green trees.",
+            "translation": "Три зелёных дерева.",
+            "picture": "🌳"
+          },
+          {
+            "text": "The teacher is on a chair.",
+            "translation": "Учитель на стуле.",
+            "picture": "🪑"
+          }
+        ],
+        "reading": {
+          "title": "Корабль",
+          "lines": [
+            {
+              "text": "I see a big ship.",
+              "translation": "Я вижу большой корабль."
+            },
+            {
+              "text": "Three teachers are on the ship.",
+              "translation": "На корабле три учителя."
+            },
+            {
+              "text": "They see a green tree.",
+              "translation": "Они видят зелёное дерево."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Приветствия и прощания",
+      "content": "# Приветствия и прощания\n\nТеперь вы можете сказать первые настоящие фразы.\n\n## Здороваемся\n\n| Фраза | Когда |\n| --- | --- |\n| **Hello!** | Здравствуйте. Подходит всем |\n| **Hi!** | Привет. Для друзей |\n| **Good morning!** | Доброе утро |\n| **Good afternoon!** | Добрый день, после 12 часов |\n| **Good evening!** | Добрый вечер |\n\n## Прощаемся\n\n| Фраза | Перевод |\n| --- | --- |\n| **Goodbye!** | До свидания |\n| **Bye!** | Пока |\n| **See you!** | Увидимся |\n| **Good night!** | Спокойной ночи |\n\n**Good night** говорят только на прощание, перед сном. Когда вечером заходите в комнату, скажите **Good evening**.\n\n## Спрашиваем, как дела\n\n> **Ali:** Hello, Anna! How are you?\n>\n> **Anna:** Hi, Ali! I'm fine, thank you. And you?\n>\n> **Ali:** I'm fine, thanks. Goodbye!\n>\n> **Anna:** See you!\n\n**How are you?** значит «Как дела?». Обычный ответ: **I'm fine, thank you** («Хорошо, спасибо»).\n\n## Попробуйте сами\n\nПрочитайте диалог вслух два раза: сначала за Али, потом за Анну.",
+      "words": [
+        {
+          "word": "hello",
+          "translation": "здравствуйте",
+          "picture": "👋"
+        },
+        {
+          "word": "goodbye",
+          "translation": "до свидания",
+          "picture": "🙋"
+        },
+        {
+          "word": "morning",
+          "translation": "утро",
+          "picture": "🌅"
+        },
+        {
+          "word": "evening",
+          "translation": "вечер",
+          "picture": "🌆"
+        },
+        {
+          "word": "night",
+          "translation": "ночь",
+          "picture": "🌙"
+        },
+        {
+          "word": "thank you",
+          "translation": "спасибо",
+          "picture": "🙏"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Вы встретили учителя в 9 утра. Что скажете?",
+            "options": [
+              "Good night!",
+              "Good evening!",
+              "Good morning!"
+            ],
+            "correct": 2,
+            "explanation": "Morning это утро."
+          },
+          {
+            "text": "Что говорят перед сном?",
+            "options": [
+              "Hello!",
+              "Good night!",
+              "Good evening!"
+            ],
+            "correct": 1,
+            "explanation": "Good night говорят на прощание перед сном."
+          },
+          {
+            "text": "Вы вечером пришли в гости. Что скажете?",
+            "options": [
+              "Good night!",
+              "Good evening!",
+              "Goodbye!"
+            ],
+            "correct": 1,
+            "explanation": "Good evening это приветствие, а Good night прощание."
+          },
+          {
+            "text": "Как ответить на вопрос How are you?",
+            "options": [
+              "Good morning.",
+              "I'm fine, thank you.",
+              "See you!"
+            ],
+            "correct": 1,
+            "explanation": "How are you? значит «Как дела?»."
+          },
+          {
+            "text": "Какое приветствие лучше для друга?",
+            "options": [
+              "Good night!",
+              "Hi!",
+              "Goodbye!"
+            ],
+            "correct": 1,
+            "explanation": "Hi это «привет»."
+          },
+          {
+            "text": "Как переводится See you?",
+            "options": [
+              "Увидимся",
+              "Доброе утро",
+              "Спасибо"
+            ],
+            "correct": 0,
+            "explanation": "See you говорят на прощание."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой первый диалог",
+          "description": "Напишите диалог из шести реплик. Два человека здороваются, спрашивают, как дела, отвечают и прощаются. Придумайте им имена.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "morning",
+        "hero": "globe",
+        "friend": "bulb",
+        "bubble": "*Good morning!*\nHow are you?",
+        "lead": "Первые слова при встрече и на прощание.",
+        "rule": [
+          {
+            "left": "Hello! Hi!",
+            "right": "при встрече"
+          },
+          {
+            "left": "Good morning / afternoon / evening",
+            "right": "утром, днём, вечером"
+          },
+          {
+            "left": "Goodbye! See you!",
+            "right": "на прощание"
+          }
+        ],
+        "note": "Good night говорят только перед сном, а не при встрече вечером.",
+        "examples": [
+          {
+            "text": "Good morning, teacher!",
+            "translation": "Доброе утро, учитель!",
+            "picture": "🌅"
+          },
+          {
+            "text": "Good evening, Anna!",
+            "translation": "Добрый вечер, Анна!",
+            "picture": "🌆"
+          },
+          {
+            "text": "Good night, mum!",
+            "translation": "Спокойной ночи, мама!",
+            "picture": "🌙"
+          }
+        ],
+        "reading": {
+          "title": "Встреча утром",
+          "lines": [
+            {
+              "text": "Hello, Anna! How are you?",
+              "translation": "Здравствуй, Анна! Как дела?"
+            },
+            {
+              "text": "Hi, Ali! I'm fine, thank you. And you?",
+              "translation": "Привет, Али! Хорошо, спасибо. А у тебя?"
+            },
+            {
+              "text": "I'm fine, thanks. Goodbye!",
+              "translation": "Хорошо, спасибо. До свидания!"
+            },
+            {
+              "text": "See you!",
+              "translation": "Увидимся!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Местоимения",
+      "content": "# Местоимения\n\nМестоимения заменяют имена: вместо «Анна» мы говорим «она».\n\n## Все местоимения\n\n| Один | | Много | |\n| --- | --- | --- | --- |\n| **I** (ай) | я | **we** (уи) | мы |\n| **you** (ю) | ты, вы | **you** (ю) | вы |\n| **he** (хи) | он | **they** (зей) | они |\n| **she** (ши) | она | | |\n| **it** (ит) | это, он, она о вещах | | |\n\n## Что нужно запомнить\n\n- **I** всегда пишется с большой буквы, даже в середине предложения.\n- **You** это и «ты», и «вы». Отдельного вежливого слова нет.\n- **He** и **she** говорят о людях. Про вещи говорят **it**: книга это *it*, стол тоже *it*.\n- О своём домашнем животном можно сказать *he* или *she*, о чужом обычно говорят *it*.\n- **They** говорят и о людях, и о вещах, если их несколько.\n\n## Примеры замены\n\n| Кто или что | Местоимение |\n| --- | --- |\n| Ali | he |\n| Anna | she |\n| a book | it |\n| Ali and Anna | they |\n| Anna and I | we |",
+      "words": [
+        {
+          "word": "I",
+          "translation": "я",
+          "picture": "🙋‍♂️"
+        },
+        {
+          "word": "you",
+          "translation": "ты, вы",
+          "picture": "👉"
+        },
+        {
+          "word": "he",
+          "translation": "он",
+          "picture": "👦"
+        },
+        {
+          "word": "she",
+          "translation": "она",
+          "picture": "👧"
+        },
+        {
+          "word": "it",
+          "translation": "это, оно",
+          "picture": "📦"
+        },
+        {
+          "word": "we",
+          "translation": "мы",
+          "picture": "👫"
+        },
+        {
+          "word": "they",
+          "translation": "они",
+          "picture": "👨‍👩‍👧"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Чем заменить имя Anna?",
+            "options": [
+              "she",
+              "it",
+              "he"
+            ],
+            "correct": 0,
+            "explanation": "Anna это она, she."
+          },
+          {
+            "text": "Чем заменить слова a book?",
+            "options": [
+              "it",
+              "he",
+              "they"
+            ],
+            "correct": 0,
+            "explanation": "О вещи говорят it, даже если по-русски это «она»."
+          },
+          {
+            "text": "Чем заменить Ali and Anna?",
+            "options": [
+              "they",
+              "she",
+              "we"
+            ],
+            "correct": 0,
+            "explanation": "Их двое, поэтому they."
+          },
+          {
+            "text": "Чем заменить Anna and I?",
+            "options": [
+              "they",
+              "you",
+              "we"
+            ],
+            "correct": 2,
+            "explanation": "Анна и я это мы, we."
+          },
+          {
+            "text": "Как сказать «вы» учителю?",
+            "options": [
+              "they",
+              "you",
+              "he"
+            ],
+            "correct": 1,
+            "explanation": "You это и «ты», и «вы»."
+          },
+          {
+            "text": "Что верно про слово I?",
+            "options": [
+              "Всегда пишется с маленькой",
+              "Пишется с большой только в начале",
+              "Всегда пишется с большой буквы"
+            ],
+            "correct": 2,
+            "explanation": "I пишут с большой буквы в любом месте предложения."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Кто это?",
+          "description": "Напишите пять имён или предметов из вашей жизни и рядом местоимение на английском. Например: мой брат, he. Используйте he, she, it и they хотя бы по одному разу.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "*We* are friends!",
+        "lead": "Местоимение заменяет имя: вместо «Анна» говорим «она».",
+        "rule": [
+          {
+            "left": "I, you",
+            "right": "я, ты или вы"
+          },
+          {
+            "left": "he, she, it",
+            "right": "он, она, это"
+          },
+          {
+            "left": "we, they",
+            "right": "мы, они"
+          }
+        ],
+        "note": "Про вещь говорят it, даже если по-русски это «он» или «она».",
+        "examples": [
+          {
+            "text": "He is my friend.",
+            "translation": "Он мой друг.",
+            "picture": "👦"
+          },
+          {
+            "text": "She is a teacher.",
+            "translation": "Она учитель.",
+            "picture": "👩‍🏫"
+          },
+          {
+            "text": "It is a ball.",
+            "translation": "Это мяч.",
+            "picture": "⚽"
+          }
+        ],
+        "reading": {
+          "title": "Друзья в парке",
+          "lines": [
+            {
+              "text": "This is Ali. He is a student.",
+              "translation": "Это Али. Он ученик."
+            },
+            {
+              "text": "This is Anna. She is a student.",
+              "translation": "Это Анна. Она ученица."
+            },
+            {
+              "text": "They are friends.",
+              "translation": "Они друзья."
+            },
+            {
+              "text": "It is a nice park!",
+              "translation": "Это хороший парк!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Глагол to be",
+      "content": "# Глагол to be\n\nПо-русски мы говорим «Я ученик», без глагола. В английском глагол нужен всегда: **I am a student**, дословно «Я есть ученик».\n\n## Три формы\n\n| Местоимение | Форма | Коротко | Перевод |\n| --- | --- | --- | --- |\n| I | **am** | I'm | я |\n| you, we, they | **are** | you're, we're, they're | ты, вы, мы, они |\n| he, she, it | **is** | he's, she's, it's | он, она, оно |\n\n## Говорим о себе и других\n\n- I **am** a student. Я ученик.\n- She **is** happy. Она счастлива.\n- They **are** teachers. Они учителя.\n\n## Говорим «не»\n\nПоставьте **not** после глагола:\n\n- I am **not** a teacher. Я не учитель.\n- He is **not** happy. Он не счастлив.\n- We are **not** students. Мы не ученики.\n\n## Задаём вопрос\n\nПоставьте глагол в начало:\n\n- You are a student. → **Are** you a student?\n- She is a teacher. → **Is** she a teacher?\n\nКороткий ответ: **Yes, I am.** или **No, I'm not.**\n\n## Частая ошибка\n\nНельзя говорить *I student* или *She happy*. Без **am, is, are** предложение неполное.",
+      "words": [
+        {
+          "word": "am",
+          "translation": "форма to be для I",
+          "picture": "I"
+        },
+        {
+          "word": "is",
+          "translation": "форма to be для he, she, it",
+          "picture": "he"
+        },
+        {
+          "word": "are",
+          "translation": "форма to be для you, we, they",
+          "picture": "we"
+        },
+        {
+          "word": "not",
+          "translation": "не",
+          "picture": "✕"
+        },
+        {
+          "word": "yes",
+          "translation": "да",
+          "picture": "✅"
+        },
+        {
+          "word": "no",
+          "translation": "нет",
+          "picture": "❌"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I ___ a student.",
+            "options": [
+              "am",
+              "is",
+              "are"
+            ],
+            "correct": 0,
+            "explanation": "С местоимением I всегда am."
+          },
+          {
+            "text": "She ___ a teacher.",
+            "options": [
+              "is",
+              "are",
+              "am"
+            ],
+            "correct": 0,
+            "explanation": "С he, she, it всегда is."
+          },
+          {
+            "text": "They ___ happy.",
+            "options": [
+              "am",
+              "are",
+              "is"
+            ],
+            "correct": 1,
+            "explanation": "С you, we, they всегда are."
+          },
+          {
+            "text": "Как сказать «Он не учитель»?",
+            "options": [
+              "He no teacher.",
+              "He not is a teacher.",
+              "He is not a teacher."
+            ],
+            "correct": 2,
+            "explanation": "Not стоит сразу после is."
+          },
+          {
+            "text": "Какой вопрос правильный?",
+            "options": [
+              "Is you a student?",
+              "You student?",
+              "Are you a student?"
+            ],
+            "correct": 2,
+            "explanation": "Глагол ставим в начало, а с you нужен are."
+          },
+          {
+            "text": "Какое предложение правильное?",
+            "options": [
+              "We is students.",
+              "We students.",
+              "We are students."
+            ],
+            "correct": 2,
+            "explanation": "С we нужен глагол are."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Три правды и вопрос",
+          "description": "Напишите три предложения о себе или своей семье с am, is и are. Потом одно предложение с not и один вопрос.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "book",
+        "friend": "calc",
+        "bubble": "I *am* a student!",
+        "lead": "По-русски «Я ученик», а в английском всегда нужен глагол.",
+        "rule": [
+          {
+            "left": "I",
+            "right": "+ am"
+          },
+          {
+            "left": "he, she, it",
+            "right": "+ is"
+          },
+          {
+            "left": "you, we, they",
+            "right": "+ are"
+          }
+        ],
+        "note": "Чтобы сказать «не», поставьте not после глагола: I am not a teacher.",
+        "examples": [
+          {
+            "text": "I am a student.",
+            "translation": "Я ученик.",
+            "picture": "🎒"
+          },
+          {
+            "text": "She is happy.",
+            "translation": "Она счастлива.",
+            "picture": "😊"
+          },
+          {
+            "text": "They are not teachers.",
+            "translation": "Они не учителя.",
+            "picture": "🙅"
+          }
+        ],
+        "reading": {
+          "title": "В школе",
+          "lines": [
+            {
+              "text": "I am Ali. I am a student.",
+              "translation": "Я Али. Я ученик."
+            },
+            {
+              "text": "This is my teacher. She is nice.",
+              "translation": "Это мой учитель. Она хорошая."
+            },
+            {
+              "text": "We are at school.",
+              "translation": "Мы в школе."
+            },
+            {
+              "text": "Are you a student?",
+              "translation": "Вы ученик?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Числа от 1 до 20",
+      "content": "# Числа от 1 до 20\n\n## От 1 до 10\n\n| Число | Слово | Число | Слово |\n| --- | --- | --- | --- |\n| 1 | one (уан) | 6 | six (сикс) |\n| 2 | two (ту) | 7 | seven (севен) |\n| 3 | three (сри) | 8 | eight (эйт) |\n| 4 | four (фо) | 9 | nine (найн) |\n| 5 | five (файв) | 10 | ten (тен) |\n\n## От 11 до 20\n\n| Число | Слово | Число | Слово |\n| --- | --- | --- | --- |\n| 11 | eleven | 16 | sixteen |\n| 12 | twelve | 17 | seventeen |\n| 13 | **thirteen** | 18 | eighteen |\n| 14 | fourteen | 19 | nineteen |\n| 15 | **fifteen** | 20 | twenty |\n\nОт 13 до 19 в конце стоит **-teen**. Запомните два особых слова: **thirteen** (не threeteen) и **fifteen** (не fiveteen).\n\n## Говорим о возрасте\n\nПо-русски «мне 16 лет», а по-английски «я есть 16». Нужен глагол to be:\n\n- How old are you? Сколько вам лет?\n- I am sixteen. Мне шестнадцать.\n- She is twelve. Ей двенадцать.\n\nНельзя говорить *I have 16 years*.\n\n## Номер телефона\n\nТелефон называют по одной цифре. Ноль в номере говорят **oh** или **zero**.",
+      "words": [
+        {
+          "word": "one",
+          "translation": "один",
+          "picture": "1️⃣"
+        },
+        {
+          "word": "five",
+          "translation": "пять",
+          "picture": "5️⃣"
+        },
+        {
+          "word": "eight",
+          "translation": "восемь",
+          "picture": "8️⃣"
+        },
+        {
+          "word": "eleven",
+          "translation": "одиннадцать",
+          "picture": "11"
+        },
+        {
+          "word": "twelve",
+          "translation": "двенадцать",
+          "picture": "12"
+        },
+        {
+          "word": "fifteen",
+          "translation": "пятнадцать",
+          "picture": "15"
+        },
+        {
+          "word": "twenty",
+          "translation": "двадцать",
+          "picture": "20"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Какое число twelve?",
+            "options": [
+              "11",
+              "12",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Twelve 12, twenty 20, eleven 11."
+          },
+          {
+            "text": "Как написать 15?",
+            "options": [
+              "fiveteen",
+              "fifteen",
+              "fifty"
+            ],
+            "correct": 1,
+            "explanation": "Fifteen это особая форма, её нужно запомнить."
+          },
+          {
+            "text": "Как написать 13?",
+            "options": [
+              "thirteen",
+              "threeteen",
+              "three"
+            ],
+            "correct": 0,
+            "explanation": "Thirteen тоже особая форма."
+          },
+          {
+            "text": "Как сказать «Мне 16»?",
+            "options": [
+              "I am sixteen.",
+              "Me sixteen.",
+              "I have sixteen."
+            ],
+            "correct": 0,
+            "explanation": "О возрасте говорят с глаголом to be."
+          },
+          {
+            "text": "О чём спрашивают: How old are you?",
+            "options": [
+              "О возрасте",
+              "Об имени",
+              "О делах"
+            ],
+            "correct": 0,
+            "explanation": "How old are you? значит «Сколько вам лет?»."
+          },
+          {
+            "text": "Сколько будет six + two?",
+            "options": [
+              "eight",
+              "nine",
+              "seven"
+            ],
+            "correct": 0,
+            "explanation": "6 + 2 = 8, eight."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мои числа",
+          "description": "Напишите словами: свой возраст, возраст двух людей из семьи, число уроков сегодня и число букв в вашем имени. Про возраст пишите полные предложения, например: I am sixteen.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "numbers",
+        "hero": "calc",
+        "friend": "pig",
+        "bubble": "I am *sixteen*!",
+        "lead": "Числа нужны, чтобы назвать возраст, номер и время.",
+        "rule": [
+          {
+            "left": "1–12",
+            "right": "запоминаем по одному"
+          },
+          {
+            "left": "13–19",
+            "right": "в конце -teen"
+          },
+          {
+            "left": "20",
+            "right": "twenty"
+          }
+        ],
+        "note": "О возрасте говорят с to be: I am sixteen. Нельзя: I have sixteen.",
+        "examples": [
+          {
+            "text": "I am sixteen.",
+            "translation": "Мне шестнадцать.",
+            "picture": "🎂"
+          },
+          {
+            "text": "She is twelve.",
+            "translation": "Ей двенадцать.",
+            "picture": "👧"
+          },
+          {
+            "text": "I see five cats.",
+            "translation": "Я вижу пять кошек.",
+            "picture": "🐱"
+          }
+        ],
+        "reading": {
+          "title": "День рождения",
+          "lines": [
+            {
+              "text": "Today is my birthday!",
+              "translation": "Сегодня мой день рождения!"
+            },
+            {
+              "text": "How old are you?",
+              "translation": "Сколько тебе лет?"
+            },
+            {
+              "text": "I am fifteen.",
+              "translation": "Мне пятнадцать."
+            },
+            {
+              "text": "Happy birthday!",
+              "translation": "С днём рождения!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Знакомство",
+      "content": "# Знакомство\n\nВы уже знаете приветствия, to be и числа. Соберём из них рассказ о себе.\n\n## Вопросы и ответы\n\n| Вопрос | Ответ |\n| --- | --- |\n| **What is your name?** Как вас зовут? | My name is Ali. |\n| **How old are you?** Сколько вам лет? | I am sixteen. |\n| **Where are you from?** Откуда вы? | I am from Tashkent. |\n\nПеред городом и страной ставим **from** («из»): from Tashkent, from Uzbekistan.\n\n## Диалог\n\n> **Anna:** Hello! What is your name?\n>\n> **Ali:** Hi! My name is Ali. And you?\n>\n> **Anna:** I'm Anna. Nice to meet you!\n>\n> **Ali:** Nice to meet you too. Where are you from?\n>\n> **Anna:** I'm from Samarkand. How old are you?\n>\n> **Ali:** I'm sixteen. I'm a student.\n\n**Nice to meet you** значит «Приятно познакомиться». Ответ: **Nice to meet you too**.\n\n## Рассказ о себе\n\nВот образец, замените в нём свои данные:\n\n> Hello! My name is Ali. I am sixteen. I am from Tashkent. I am a student. Nice to meet you!\n\nПрочитайте свой рассказ вслух три раза.",
+      "words": [
+        {
+          "word": "name",
+          "translation": "имя",
+          "picture": "📛"
+        },
+        {
+          "word": "from",
+          "translation": "из, откуда",
+          "picture": "🧭"
+        },
+        {
+          "word": "where",
+          "translation": "где, откуда",
+          "picture": "📍"
+        },
+        {
+          "word": "what",
+          "translation": "что, какой",
+          "picture": "❔"
+        },
+        {
+          "word": "old",
+          "translation": "старый; о возрасте",
+          "picture": "👴"
+        },
+        {
+          "word": "nice to meet you",
+          "translation": "приятно познакомиться",
+          "picture": "🤝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как спросить имя?",
+            "options": [
+              "How old are you?",
+              "Where are you from?",
+              "What is your name?"
+            ],
+            "correct": 2,
+            "explanation": "Name это имя."
+          },
+          {
+            "text": "Что ответить на Where are you from?",
+            "options": [
+              "I am from Tashkent.",
+              "My name is Ali.",
+              "I am sixteen."
+            ],
+            "correct": 0,
+            "explanation": "Where are you from? это вопрос о городе или стране."
+          },
+          {
+            "text": "I am ___ Uzbekistan.",
+            "options": [
+              "is",
+              "from",
+              "old"
+            ],
+            "correct": 1,
+            "explanation": "From значит «из»."
+          },
+          {
+            "text": "Что ответить на Nice to meet you?",
+            "options": [
+              "Good night.",
+              "I am fine.",
+              "Nice to meet you too."
+            ],
+            "correct": 2,
+            "explanation": "Too значит «тоже»."
+          },
+          {
+            "text": "Какое предложение правильное?",
+            "options": [
+              "My name is Anna.",
+              "My name Anna.",
+              "My name am Anna."
+            ],
+            "correct": 0,
+            "explanation": "My name это «оно», поэтому нужен is."
+          },
+          {
+            "text": "О чём рассказ: I am sixteen?",
+            "options": [
+              "О возрасте",
+              "О работе",
+              "О городе"
+            ],
+            "correct": 0,
+            "explanation": "Sixteen это 16, значит, речь о возрасте."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Рассказ о себе",
+          "description": "Напишите рассказ о себе из пяти предложений: поздоровайтесь, назовите имя, возраст, город и скажите, кто вы. Если не хотите писать настоящие данные, придумайте героя.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "book",
+        "bubble": "I'm *from* Tashkent!",
+        "lead": "Соберём рассказ о себе: имя, возраст, город.",
+        "rule": [
+          {
+            "left": "My name is …",
+            "right": "имя"
+          },
+          {
+            "left": "I am …",
+            "right": "возраст или кто вы"
+          },
+          {
+            "left": "I am from …",
+            "right": "город или страна"
+          }
+        ],
+        "note": "На Nice to meet you отвечают Nice to meet you too.",
+        "examples": [
+          {
+            "text": "My name is Ali.",
+            "translation": "Меня зовут Али.",
+            "picture": "👋"
+          },
+          {
+            "text": "I am from Tashkent.",
+            "translation": "Я из Ташкента.",
+            "picture": "🏙️"
+          },
+          {
+            "text": "Nice to meet you!",
+            "translation": "Приятно познакомиться!",
+            "picture": "🤝"
+          }
+        ],
+        "reading": {
+          "title": "Знакомство",
+          "lines": [
+            {
+              "text": "Hi! What is your name?",
+              "translation": "Привет! Как тебя зовут?"
+            },
+            {
+              "text": "My name is Ali. And you?",
+              "translation": "Меня зовут Али. А тебя?"
+            },
+            {
+              "text": "I'm Anna. I'm from Samarkand.",
+              "translation": "Я Анна. Я из Самарканда."
+            },
+            {
+              "text": "Nice to meet you, Anna!",
+              "translation": "Приятно познакомиться, Анна!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Предметы и артикли",
+      "content": "# Предметы и артикли\n\nПеред предметом в английском обычно стоит маленькое слово: **a**, **an** или **the**. Это артикли. В русском их нет.\n\n## A и an: любой, один\n\nГоворите **a** или **an**, когда предмет один и мы говорим о нём впервые.\n\n- **a** перед согласным звуком: **a** book, **a** pen, **a** table\n- **an** перед гласным звуком: **an** apple, **an** egg, **an** orange\n\nСмотрите на звук, а не на букву. Мы говорим **an hour** (эн ауэ), потому что H здесь не звучит.\n\n## The: именно этот\n\nГоворите **the**, когда понятно, о каком предмете речь:\n\n- It is **a** door. Это дверь, какая-то.\n- Open **the** door. Откройте дверь, именно эту.\n\n## Когда a и an не нужны\n\n- Когда предметов много: **books**, **apples**\n- Перед именами и городами: **Ali**, **Tashkent**\n- Когда уже есть *my* или *your*: **my book**\n\n## Спрашиваем о предмете\n\n- **What is this?** Что это?\n- **It is a chair.** Это стул.\n\n## В комнате\n\n| Предмет | Перевод |\n| --- | --- |\n| a table | стол |\n| a chair | стул |\n| a door | дверь |\n| a window | окно |\n| an umbrella | зонт |",
+      "words": [
+        {
+          "word": "table",
+          "translation": "стол",
+          "picture": "🍽️"
+        },
+        {
+          "word": "door",
+          "translation": "дверь",
+          "picture": "🚪"
+        },
+        {
+          "word": "window",
+          "translation": "окно",
+          "picture": "🪟"
+        },
+        {
+          "word": "orange",
+          "translation": "апельсин",
+          "picture": "🍊"
+        },
+        {
+          "word": "umbrella",
+          "translation": "зонт",
+          "picture": "☂️"
+        },
+        {
+          "word": "hour",
+          "translation": "час",
+          "picture": "⏰"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ apple",
+            "options": [
+              "an",
+              "a",
+              "two"
+            ],
+            "correct": 0,
+            "explanation": "Apple начинается с гласного звука."
+          },
+          {
+            "text": "___ table",
+            "options": [
+              "are",
+              "an",
+              "a"
+            ],
+            "correct": 2,
+            "explanation": "Table начинается с согласного звука."
+          },
+          {
+            "text": "Почему говорят an hour?",
+            "options": [
+              "Потому что это время",
+              "H не звучит, слышен гласный звук",
+              "Перед H всегда an"
+            ],
+            "correct": 1,
+            "explanation": "Выбираем по звуку, а не по букве."
+          },
+          {
+            "text": "Все понимают, о какой двери речь. Open ___ door.",
+            "options": [
+              "a",
+              "the",
+              "an"
+            ],
+            "correct": 1,
+            "explanation": "The значит «именно эта»."
+          },
+          {
+            "text": "Какое предложение правильное?",
+            "options": [
+              "This is an my book.",
+              "This is my book.",
+              "This is a my book."
+            ],
+            "correct": 1,
+            "explanation": "С my артикль не нужен."
+          },
+          {
+            "text": "Как спросить «Что это?»",
+            "options": [
+              "How is this?",
+              "Where is this?",
+              "What is this?"
+            ],
+            "correct": 2,
+            "explanation": "What значит «что»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Предметы вокруг меня",
+          "description": "Посмотрите вокруг и напишите восемь предметов на английском с a или an. С двумя из них составьте предложения, которые начинаются с It is.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "robot",
+        "friend": "bulb",
+        "bubble": "It is *an* umbrella.",
+        "lead": "Перед предметом в английском стоит маленькое слово, артикль.",
+        "rule": [
+          {
+            "left": "a + согласный звук",
+            "right": "a table"
+          },
+          {
+            "left": "an + гласный звук",
+            "right": "an apple"
+          },
+          {
+            "left": "the",
+            "right": "именно этот предмет"
+          }
+        ],
+        "note": "Смотрите на звук, а не на букву: an hour.",
+        "examples": [
+          {
+            "text": "It is a door.",
+            "translation": "Это дверь.",
+            "picture": "🚪"
+          },
+          {
+            "text": "It is an orange.",
+            "translation": "Это апельсин.",
+            "picture": "🍊"
+          },
+          {
+            "text": "Open the window.",
+            "translation": "Откройте окно.",
+            "picture": "🪟"
+          }
+        ],
+        "reading": {
+          "title": "Моя комната",
+          "lines": [
+            {
+              "text": "This is my room.",
+              "translation": "Это моя комната."
+            },
+            {
+              "text": "It is a table. It is a chair.",
+              "translation": "Это стол. Это стул."
+            },
+            {
+              "text": "An orange is on the table.",
+              "translation": "На столе апельсин."
+            },
+            {
+              "text": "The orange is for you!",
+              "translation": "Этот апельсин для тебя!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Цвета",
+      "content": "# Цвета\n\n## Основные цвета\n\n| Цвет | Перевод | Цвет | Перевод |\n| --- | --- | --- | --- |\n| red (ред) | красный | black (блэк) | чёрный |\n| blue (блу) | синий, голубой | white (уайт) | белый |\n| green (грин) | зелёный | brown (браун) | коричневый |\n| yellow (елоу) | жёлтый | grey (грей) | серый |\n| orange (ориндж) | оранжевый | pink (пинк) | розовый |\n\nСлово **blue** это и синий, и голубой. Светлый цвет можно назвать **light blue**, тёмный **dark blue**.\n\n## Где стоит цвет\n\n**Перед предметом**, а артикль ещё раньше:\n\n- a red book, красная книга\n- a green apple, зелёное яблоко\n- **an** orange bag, оранжевая сумка\n\nАртикль зависит от следующего слова: **an** apple, но **a** red apple.\n\n**После глагола to be:**\n\n- The book is red. Книга красная.\n- My bag is black. Моя сумка чёрная.\n\nЦвет не меняется: red book, red books. Окончаний, как в русском, нет.\n\n## Спрашиваем о цвете\n\n- **What colour is it?** Какого это цвета?\n- **It is blue.** Это синий.\n\nВ Британии пишут *colour*, в США *color*. Оба варианта правильные.",
+      "words": [
+        {
+          "word": "red",
+          "translation": "красный",
+          "picture": "🟥"
+        },
+        {
+          "word": "blue",
+          "translation": "синий, голубой",
+          "picture": "🟦"
+        },
+        {
+          "word": "green",
+          "translation": "зелёный",
+          "picture": "🟩"
+        },
+        {
+          "word": "yellow",
+          "translation": "жёлтый",
+          "picture": "🟨"
+        },
+        {
+          "word": "black",
+          "translation": "чёрный",
+          "picture": "⬛"
+        },
+        {
+          "word": "white",
+          "translation": "белый",
+          "picture": "⬜"
+        },
+        {
+          "word": "colour",
+          "translation": "цвет",
+          "picture": "🎨"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как сказать «красная книга»?",
+            "options": [
+              "a book red",
+              "red a book",
+              "a red book"
+            ],
+            "correct": 2,
+            "explanation": "Порядок: артикль, цвет, предмет."
+          },
+          {
+            "text": "___ green apple",
+            "options": [
+              "a",
+              "two",
+              "an"
+            ],
+            "correct": 0,
+            "explanation": "Артикль смотрит на следующее слово, а green начинается с согласного звука."
+          },
+          {
+            "text": "Какого цвета снег?",
+            "options": [
+              "red",
+              "white",
+              "black"
+            ],
+            "correct": 1,
+            "explanation": "White это белый."
+          },
+          {
+            "text": "Как спросить о цвете?",
+            "options": [
+              "Where is it from?",
+              "How old is it?",
+              "What colour is it?"
+            ],
+            "correct": 2,
+            "explanation": "Colour это цвет."
+          },
+          {
+            "text": "Какое предложение правильное?",
+            "options": [
+              "The bag is black.",
+              "The bag are black.",
+              "The bag black."
+            ],
+            "correct": 0,
+            "explanation": "Нужен глагол is."
+          },
+          {
+            "text": "Как сказать «красные книги»?",
+            "options": [
+              "reds book",
+              "reds books",
+              "red books"
+            ],
+            "correct": 2,
+            "explanation": "Цвет в английском не меняется."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мои вещи и цвета",
+          "description": "Напишите шесть предложений о своих вещах и их цветах. Три по образцу It is a red book и три по образцу My bag is black.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "robot",
+        "bubble": "It is a *red* book!",
+        "lead": "Цвет стоит перед предметом и никогда не меняется.",
+        "rule": [
+          {
+            "left": "a + цвет + предмет",
+            "right": "a red book"
+          },
+          {
+            "left": "предмет + is + цвет",
+            "right": "The book is red."
+          },
+          {
+            "left": "много предметов",
+            "right": "red books"
+          }
+        ],
+        "note": "Артикль смотрит на следующее слово: an apple, но a green apple.",
+        "examples": [
+          {
+            "text": "It is a red apple.",
+            "translation": "Это красное яблоко.",
+            "picture": "🍎"
+          },
+          {
+            "text": "My bag is blue.",
+            "translation": "Моя сумка синяя.",
+            "picture": "👜"
+          },
+          {
+            "text": "The sun is yellow.",
+            "translation": "Солнце жёлтое.",
+            "picture": "☀️"
+          }
+        ],
+        "reading": {
+          "title": "Художник Мазок",
+          "lines": [
+            {
+              "text": "This is a white cat.",
+              "translation": "Это белая кошка."
+            },
+            {
+              "text": "It is a black hat.",
+              "translation": "Это чёрная шляпа."
+            },
+            {
+              "text": "The tree is green.",
+              "translation": "Дерево зелёное."
+            },
+            {
+              "text": "What colour is your bag?",
+              "translation": "Какого цвета твоя сумка?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Семья и слова my, your",
+      "content": "# Семья и слова my, your\n\n## Члены семьи\n\n| Слово | Перевод | Слово | Перевод |\n| --- | --- | --- | --- |\n| mother (мазе) | мама | brother (бразе) | брат |\n| father (фазе) | папа | sister (систе) | сестра |\n| parents | родители | family | семья |\n| grandmother | бабушка | grandfather | дедушка |\n\nКоротко и ласково: **mum** (мама), **dad** (папа).\n\n## Мой и твой\n\n| Кто | Чей | Пример |\n| --- | --- | --- |\n| I | **my** мой | my mother |\n| you | **your** твой, ваш | your brother |\n\nЭти слова не меняются: **my** brother, **my** sister, **my** parents. После них артикль не нужен.\n\n## Представляем семью\n\n- **This is** my mother. Это моя мама.\n- **These are** my parents. Это мои родители.\n\n**This** говорят про одного, **these** про нескольких.\n\n> **Anna:** Is this your sister?\n>\n> **Ali:** Yes, it is. This is my sister. Her name is Malika.\n>\n> **Anna:** How old is she?\n>\n> **Ali:** She is twelve.\n\n**Her name** значит «её имя», **his name** «его имя». Подробнее о них будет на уровне A1.",
+      "words": [
+        {
+          "word": "family",
+          "translation": "семья",
+          "picture": "👨‍👩‍👧‍👦"
+        },
+        {
+          "word": "mother",
+          "translation": "мама",
+          "picture": "👩"
+        },
+        {
+          "word": "father",
+          "translation": "папа",
+          "picture": "👨"
+        },
+        {
+          "word": "brother",
+          "translation": "брат",
+          "picture": "👦"
+        },
+        {
+          "word": "sister",
+          "translation": "сестра",
+          "picture": "👧"
+        },
+        {
+          "word": "parents",
+          "translation": "родители",
+          "picture": "👫"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как переводится sister?",
+            "options": [
+              "сестра",
+              "брат",
+              "мама"
+            ],
+            "correct": 0,
+            "explanation": "Sister сестра, brother брат."
+          },
+          {
+            "text": "Как сказать «Это моя мама»?",
+            "options": [
+              "This is my mother.",
+              "This is a my mother.",
+              "This my mother."
+            ],
+            "correct": 0,
+            "explanation": "Нужен глагол is, а артикль с my не ставим."
+          },
+          {
+            "text": "___ are my parents.",
+            "options": [
+              "These",
+              "She",
+              "This"
+            ],
+            "correct": 0,
+            "explanation": "Родителей двое, поэтому these."
+          },
+          {
+            "text": "Вы спрашиваете друга о его брате. Is this ___ brother?",
+            "options": [
+              "my",
+              "you",
+              "your"
+            ],
+            "correct": 2,
+            "explanation": "Your значит «твой»."
+          },
+          {
+            "text": "Кто такой grandfather?",
+            "options": [
+              "папа",
+              "брат",
+              "дедушка"
+            ],
+            "correct": 2,
+            "explanation": "Father папа, grandfather дедушка."
+          },
+          {
+            "text": "Как переводится parents?",
+            "options": [
+              "семья",
+              "сёстры",
+              "родители"
+            ],
+            "correct": 2,
+            "explanation": "Parents это мама и папа вместе."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя семья",
+          "description": "Расскажите о трёх членах семьи. Для каждого напишите два предложения: кто это и сколько ему лет или какой он. Можно придумать семью для героя Klevio.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "pig",
+        "friend": "book",
+        "bubble": "This is *my* family!",
+        "lead": "Расскажем, кто есть кто в семье.",
+        "rule": [
+          {
+            "left": "my",
+            "right": "мой, моя, мои"
+          },
+          {
+            "left": "your",
+            "right": "твой, ваш"
+          },
+          {
+            "left": "This is … / These are …",
+            "right": "один / несколько"
+          }
+        ],
+        "note": "После my и your артикль не нужен: my book.",
+        "examples": [
+          {
+            "text": "This is my mother.",
+            "translation": "Это моя мама.",
+            "picture": "👩"
+          },
+          {
+            "text": "These are my parents.",
+            "translation": "Это мои родители.",
+            "picture": "👫"
+          },
+          {
+            "text": "Is this your brother?",
+            "translation": "Это твой брат?",
+            "picture": "👦"
+          }
+        ],
+        "reading": {
+          "title": "Моя семья",
+          "lines": [
+            {
+              "text": "This is my family.",
+              "translation": "Это моя семья."
+            },
+            {
+              "text": "My mother is a teacher.",
+              "translation": "Моя мама учитель."
+            },
+            {
+              "text": "My brother is ten.",
+              "translation": "Моему брату десять."
+            },
+            {
+              "text": "We are happy!",
+              "translation": "Мы счастливы!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Дни недели и месяцы",
+      "content": "# Дни недели и месяцы\n\nДни и месяцы в английском **всегда пишутся с большой буквы**.\n\n## Дни недели\n\n| Слово | Перевод |\n| --- | --- |\n| **Monday** (мандей) | понедельник |\n| **Tuesday** (тьюздей) | вторник |\n| **Wednesday** (уэнздей) | среда |\n| **Thursday** (сёздей) | четверг |\n| **Friday** (фрайдей) | пятница |\n| **Saturday** (сэтедей) | суббота |\n| **Sunday** (сандей) | воскресенье |\n\nВ слове *Wednesday* первая буква D не читается. Не путайте **Tuesday** и **Thursday**.\n\n## Месяцы\n\n| Зима | Весна | Лето | Осень |\n| --- | --- | --- | --- |\n| December | March | June | September |\n| January | April | July | October |\n| February | May | August | November |\n\n## Говорим о днях\n\n- **What day is it today?** Какой сегодня день?\n- Today **is** Monday. Сегодня понедельник.\n- Tomorrow is Tuesday. Завтра вторник.\n\n## On или in\n\n- С днями ставим **on**: **on** Monday, в понедельник\n- С месяцами ставим **in**: **in** May, в мае\n\nПример: My birthday is **in** June. The lesson is **on** Friday.",
+      "words": [
+        {
+          "word": "Monday",
+          "translation": "понедельник",
+          "picture": "1"
+        },
+        {
+          "word": "Tuesday",
+          "translation": "вторник",
+          "picture": "2"
+        },
+        {
+          "word": "Thursday",
+          "translation": "четверг",
+          "picture": "4"
+        },
+        {
+          "word": "Sunday",
+          "translation": "воскресенье",
+          "picture": "7"
+        },
+        {
+          "word": "today",
+          "translation": "сегодня",
+          "picture": "📍"
+        },
+        {
+          "word": "tomorrow",
+          "translation": "завтра",
+          "picture": "➡️"
+        },
+        {
+          "word": "birthday",
+          "translation": "день рождения",
+          "picture": "🎂"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Какой день идёт после Monday?",
+            "options": [
+              "Thursday",
+              "Tuesday",
+              "Sunday"
+            ],
+            "correct": 1,
+            "explanation": "Monday понедельник, Tuesday вторник."
+          },
+          {
+            "text": "Как переводится Thursday?",
+            "options": [
+              "среда",
+              "вторник",
+              "четверг"
+            ],
+            "correct": 2,
+            "explanation": "Вторник это Tuesday."
+          },
+          {
+            "text": "The lesson is ___ Friday.",
+            "options": [
+              "in",
+              "on",
+              "from"
+            ],
+            "correct": 1,
+            "explanation": "С днями недели ставим on."
+          },
+          {
+            "text": "My birthday is ___ June.",
+            "options": [
+              "in",
+              "is",
+              "on"
+            ],
+            "correct": 0,
+            "explanation": "С месяцами ставим in."
+          },
+          {
+            "text": "Как правильно написать?",
+            "options": [
+              "today is monday.",
+              "Today is monday.",
+              "Today is Monday."
+            ],
+            "correct": 2,
+            "explanation": "Дни недели и начало предложения пишем с большой буквы."
+          },
+          {
+            "text": "Какой это месяц: August?",
+            "options": [
+              "август",
+              "октябрь",
+              "апрель"
+            ],
+            "correct": 0,
+            "explanation": "April апрель, October октябрь."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя неделя",
+          "description": "Напишите все семь дней недели по порядку. Потом четыре предложения: какой день сегодня, какой завтра, в каком месяце ваш день рождения и какой день вы любите. Для последнего возьмите образец: My favourite day is Saturday.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "globe",
+        "bubble": "Today is *Monday*!",
+        "lead": "Дни недели и месяцы пишем с большой буквы.",
+        "rule": [
+          {
+            "left": "on + день",
+            "right": "on Monday"
+          },
+          {
+            "left": "in + месяц",
+            "right": "in May"
+          },
+          {
+            "left": "Today is …",
+            "right": "Сегодня …"
+          }
+        ],
+        "note": "Не путайте Tuesday (вторник) и Thursday (четверг).",
+        "examples": [
+          {
+            "text": "Today is Friday.",
+            "translation": "Сегодня пятница.",
+            "picture": "📅"
+          },
+          {
+            "text": "The lesson is on Monday.",
+            "translation": "Урок в понедельник.",
+            "picture": "📚"
+          },
+          {
+            "text": "My birthday is in June.",
+            "translation": "Мой день рождения в июне.",
+            "picture": "🎂"
+          }
+        ],
+        "reading": {
+          "title": "Неделя Али",
+          "lines": [
+            {
+              "text": "Today is Saturday.",
+              "translation": "Сегодня суббота."
+            },
+            {
+              "text": "The lesson is on Monday.",
+              "translation": "Урок в понедельник."
+            },
+            {
+              "text": "My birthday is on Sunday!",
+              "translation": "Мой день рождения в воскресенье!"
+            },
+            {
+              "text": "See you on Sunday!",
+              "translation": "Увидимся в воскресенье!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Числа до 100",
+      "content": "# Числа до 100\n\n## Десятки\n\n| Число | Слово | Число | Слово |\n| --- | --- | --- | --- |\n| 20 | twenty | 60 | sixty |\n| 30 | **thirty** | 70 | seventy |\n| 40 | **forty** | 80 | eighty |\n| 50 | **fifty** | 90 | ninety |\n\n100 это **one hundred** или **a hundred**.\n\nОбратите внимание: 4 это f**ou**r, а 40 это f**o**rty, без буквы U.\n\n## Составляем любое число\n\nДесяток, дефис, единица:\n\n- 21 **twenty-one**\n- 48 **forty-eight**\n- 99 **ninety-nine**\n\n## -teen или -ty\n\n| -teen | -ty |\n| --- | --- |\n| 13 thir**teen** | 30 thir**ty** |\n| 15 fif**teen** | 50 fif**ty** |\n| 18 eigh**teen** | 80 eigh**ty** |\n\nВ *-teen* ударение ближе к концу, в *-ty* на первом слоге: **thír**ty.\n\n## Цена\n\n- **How much is it?** Сколько это стоит?\n- It is **twenty-five** dollars. Двадцать пять долларов.\n\n## Год\n\nГод обычно делят на две части по две цифры:\n\n- 1998: 19 и 98, **nineteen ninety-eight**\n- 2026: 20 и 26, **twenty twenty-six**\n\nГоды с 2000 по 2009 читают иначе: 2008 это **two thousand and eight**.\n\nПример: I was born in 2010 (twenty ten). Я родился в 2010 году.",
+      "words": [
+        {
+          "word": "thirty",
+          "translation": "тридцать",
+          "picture": "30"
+        },
+        {
+          "word": "forty",
+          "translation": "сорок",
+          "picture": "40"
+        },
+        {
+          "word": "fifty",
+          "translation": "пятьдесят",
+          "picture": "50"
+        },
+        {
+          "word": "hundred",
+          "translation": "сто",
+          "picture": "💯"
+        },
+        {
+          "word": "how much",
+          "translation": "сколько стоит",
+          "picture": "🏷️"
+        },
+        {
+          "word": "year",
+          "translation": "год",
+          "picture": "🗓️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Какое число forty-eight?",
+            "options": [
+              "48",
+              "84",
+              "14"
+            ],
+            "correct": 0,
+            "explanation": "Forty 40 и eight 8."
+          },
+          {
+            "text": "Как написать 40?",
+            "options": [
+              "fourty",
+              "fourteen",
+              "forty"
+            ],
+            "correct": 2,
+            "explanation": "В forty нет буквы U."
+          },
+          {
+            "text": "Какое число thirty?",
+            "options": [
+              "30",
+              "3",
+              "13"
+            ],
+            "correct": 0,
+            "explanation": "13 это thirteen."
+          },
+          {
+            "text": "Как спросить цену?",
+            "options": [
+              "How much is it?",
+              "What colour is it?",
+              "How old is it?"
+            ],
+            "correct": 0,
+            "explanation": "How much значит «сколько стоит»."
+          },
+          {
+            "text": "Как читается 2026 год?",
+            "options": [
+              "two zero two six",
+              "twenty twenty-six",
+              "twenty-six twenty"
+            ],
+            "correct": 1,
+            "explanation": "Год делят на две части: 20 и 26."
+          },
+          {
+            "text": "Сколько будет fifty + thirty?",
+            "options": [
+              "eighty",
+              "ninety",
+              "eighteen"
+            ],
+            "correct": 0,
+            "explanation": "50 + 30 = 80, eighty."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Числа в жизни",
+          "description": "Напишите словами цены пяти вещей, год, который идёт сейчас, и номер вашего дома или любое число от 21 до 99. Одну цену напишите полным предложением: It is twenty-five dollars.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "calc",
+        "bubble": "It is *twenty-five* dollars.",
+        "lead": "Называем цену и год.",
+        "rule": [
+          {
+            "left": "десяток-единица",
+            "right": "forty-eight"
+          },
+          {
+            "left": "-teen или -ty",
+            "right": "13 thirteen, 30 thirty"
+          },
+          {
+            "left": "2026",
+            "right": "twenty twenty-six"
+          }
+        ],
+        "note": "В слове forty нет буквы U.",
+        "examples": [
+          {
+            "text": "How much is it?",
+            "translation": "Сколько это стоит?",
+            "picture": "🏷️"
+          },
+          {
+            "text": "It is thirty dollars.",
+            "translation": "Это стоит тридцать долларов.",
+            "picture": "💵"
+          },
+          {
+            "text": "I was born in 2010.",
+            "translation": "Я родился в 2010 году.",
+            "picture": "👶"
+          }
+        ],
+        "reading": {
+          "title": "В магазине",
+          "lines": [
+            {
+              "text": "Hello! How much is the bag?",
+              "translation": "Здравствуйте! Сколько стоит сумка?"
+            },
+            {
+              "text": "It is twenty-five dollars.",
+              "translation": "Двадцать пять долларов."
+            },
+            {
+              "text": "And the cup?",
+              "translation": "А чашка?"
+            },
+            {
+              "text": "It is ten dollars. Thank you!",
+              "translation": "Десять долларов. Спасибо!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Повторение",
+      "content": "# Повторение\n\nВы прошли 13 уроков. Посмотрим, как всё работает вместе.\n\n## Диалог в новой школе\n\n> **Anna:** Good morning! What is your name?\n>\n> **Ali:** Hello! My name is Ali. And you?\n>\n> **Anna:** I'm Anna. Nice to meet you! Where are you from?\n>\n> **Ali:** I'm from Tashkent. How old are you?\n>\n> **Anna:** I'm fifteen. Is this your bag?\n>\n> **Ali:** No, it isn't. My bag is blue. This is a green bag.\n>\n> **Anna:** Oh, it is my sister's bag. What day is it today?\n>\n> **Ali:** Today is Monday.\n>\n> **Anna:** Thank you! See you on Tuesday!\n\n**My sister's bag** значит «сумка моей сестры». Знак **'s** показывает, чья это вещь.\n\n## Главное за курс\n\n| Тема | Образец |\n| --- | --- |\n| To be | I am, you are, he is |\n| Не | She is not a teacher. |\n| Вопрос | Are you from Tashkent? |\n| Артикли | a book, an apple, the door |\n| Цвет | a red book |\n| Чей | my mother, your brother |\n| Когда | on Monday, in May |\n\n## Проверьте себя\n\nЗакройте урок и попробуйте сказать пять предложений о себе. Если не получилось, вернитесь к урокам 6 и 8, а потом идите к итоговому тесту.",
+      "words": [
+        {
+          "word": "school",
+          "translation": "школа",
+          "picture": "🏫"
+        },
+        {
+          "word": "new",
+          "translation": "новый",
+          "picture": "✨"
+        },
+        {
+          "word": "lesson",
+          "translation": "урок",
+          "picture": "📚"
+        },
+        {
+          "word": "question",
+          "translation": "вопрос",
+          "picture": "❓"
+        },
+        {
+          "word": "answer",
+          "translation": "ответ",
+          "picture": "💬"
+        },
+        {
+          "word": "this",
+          "translation": "это, этот",
+          "picture": "👇"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Какого цвета сумка Али в диалоге?",
+            "options": [
+              "зелёная",
+              "красная",
+              "синяя"
+            ],
+            "correct": 2,
+            "explanation": "Али говорит: My bag is blue."
+          },
+          {
+            "text": "Сколько лет Анне в диалоге?",
+            "options": [
+              "16",
+              "50",
+              "15"
+            ],
+            "correct": 2,
+            "explanation": "Anna: I'm fifteen."
+          },
+          {
+            "text": "Чья зелёная сумка?",
+            "options": [
+              "Учителя",
+              "Сестры Анны",
+              "Али"
+            ],
+            "correct": 1,
+            "explanation": "It is my sister's bag, говорит Анна."
+          },
+          {
+            "text": "___ you from Tashkent?",
+            "options": [
+              "Am",
+              "Is",
+              "Are"
+            ],
+            "correct": 2,
+            "explanation": "С you нужен are, в вопросе он стоит в начале."
+          },
+          {
+            "text": "It is ___ orange bag.",
+            "options": [
+              "a",
+              "an",
+              "are"
+            ],
+            "correct": 1,
+            "explanation": "Orange начинается с гласного звука."
+          },
+          {
+            "text": "See you ___ Tuesday!",
+            "options": [
+              "in",
+              "from",
+              "on"
+            ],
+            "correct": 2,
+            "explanation": "С днями недели ставим on."
+          },
+          {
+            "text": "Как сказать «Она не учитель»?",
+            "options": [
+              "She not a teacher.",
+              "She is not a teacher.",
+              "She are not a teacher."
+            ],
+            "correct": 1,
+            "explanation": "She is, а потом not."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Новый одноклассник",
+          "description": "Напишите диалог из восьми реплик: вы встретили нового ученика. Спросите имя, возраст, откуда он, и покажите какую-нибудь вещь, назвав её цвет.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "bulb",
+        "friend": "book",
+        "bubble": "Let's *review*!",
+        "lead": "Соберём всё вместе в одном разговоре.",
+        "rule": [
+          {
+            "left": "to be",
+            "right": "I am, he is, they are"
+          },
+          {
+            "left": "a, an, the",
+            "right": "a book, an apple"
+          },
+          {
+            "left": "my, your",
+            "right": "my bag, your bag"
+          }
+        ],
+        "note": "Знак 's показывает, чья это вещь: my sister's bag.",
+        "examples": [
+          {
+            "text": "Is this your bag?",
+            "translation": "Это твоя сумка?",
+            "picture": "👜"
+          },
+          {
+            "text": "My bag is blue.",
+            "translation": "Моя сумка синяя.",
+            "picture": "🟦"
+          },
+          {
+            "text": "See you on Tuesday!",
+            "translation": "Увидимся во вторник!",
+            "picture": "👋"
+          }
+        ],
+        "reading": {
+          "title": "Новая школа",
+          "lines": [
+            {
+              "text": "Good morning! What is your name?",
+              "translation": "Доброе утро! Как тебя зовут?"
+            },
+            {
+              "text": "My name is Ali. I'm from Tashkent.",
+              "translation": "Меня зовут Али. Я из Ташкента."
+            },
+            {
+              "text": "Is this your bag?",
+              "translation": "Это твоя сумка?"
+            },
+            {
+              "text": "No, it isn't. My bag is blue.",
+              "translation": "Нет. Моя сумка синяя."
+            },
+            {
+              "text": "See you on Tuesday!",
+              "translation": "Увидимся во вторник!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест A0",
+      "content": "# Итоговый тест A0\n\nЭто последний урок курса. В тесте **20 вопросов** по всем темам и **20 минут**.\n\nЖизней, как обычно, три. После третьей ошибки тест придётся начать заново, поэтому не спешите и читайте все варианты.\n\n## Что повторить перед тестом\n\n| Урок | Что вспомнить |\n| --- | --- |\n| 1–3 | Названия букв, гласные, sh, ch, немая E |\n| 4 и 8 | Приветствия и вопросы о себе |\n| 5–6 | Местоимения и am, is, are |\n| 7 и 13 | Числа, возраст, цена |\n| 9–10 | A, an, the и цвета |\n| 11–12 | Семья, my и your, on и in |\n\n## Что вы теперь умеете\n\n- читать простые слова;\n- здороваться, прощаться и знакомиться;\n- рассказать о себе и семье в пяти предложениях;\n- называть предметы, цвета, числа, дни и месяцы.\n\nПосле теста вы готовы к уровню **A1**. Удачи! Good luck!",
+      "words": [
+        {
+          "word": "good luck",
+          "translation": "удачи",
+          "picture": "🍀"
+        },
+        {
+          "word": "level",
+          "translation": "уровень",
+          "picture": "📶"
+        },
+        {
+          "word": "ready",
+          "translation": "готовый",
+          "picture": "💪"
+        },
+        {
+          "word": "well done",
+          "translation": "молодец",
+          "picture": "🏆"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "Как называется буква J?",
+            "options": [
+              "джи",
+              "джей",
+              "ай"
+            ],
+            "correct": 1,
+            "explanation": "Джи это G, ай это I."
+          },
+          {
+            "text": "В какой строке только гласные?",
+            "options": [
+              "A, S, O",
+              "E, I, U",
+              "E, R, T"
+            ],
+            "correct": 1,
+            "explanation": "Гласные: A, E, I, O, U."
+          },
+          {
+            "text": "В каком слове есть звук «ш»?",
+            "options": [
+              "chair",
+              "tree",
+              "ship"
+            ],
+            "correct": 2,
+            "explanation": "Sh читается «ш»."
+          },
+          {
+            "text": "Что говорят утром?",
+            "options": [
+              "Good morning!",
+              "Good night!",
+              "Good evening!"
+            ],
+            "correct": 0,
+            "explanation": "Morning это утро."
+          },
+          {
+            "text": "Что ответить на How are you?",
+            "options": [
+              "I'm sixteen.",
+              "I'm from Tashkent.",
+              "I'm fine, thank you."
+            ],
+            "correct": 2,
+            "explanation": "How are you? значит «Как дела?»."
+          },
+          {
+            "text": "Чем заменить слова my brother?",
+            "options": [
+              "he",
+              "it",
+              "she"
+            ],
+            "correct": 0,
+            "explanation": "Брат это он, he."
+          },
+          {
+            "text": "Чем заменить слова my mother and I?",
+            "options": [
+              "she",
+              "we",
+              "they"
+            ],
+            "correct": 1,
+            "explanation": "Мама и я это мы."
+          },
+          {
+            "text": "He ___ a student.",
+            "options": [
+              "am",
+              "are",
+              "is"
+            ],
+            "correct": 2,
+            "explanation": "С he, she, it нужен is."
+          },
+          {
+            "text": "We ___ from Uzbekistan.",
+            "options": [
+              "are",
+              "am",
+              "is"
+            ],
+            "correct": 0,
+            "explanation": "С you, we, they нужен are."
+          },
+          {
+            "text": "Какой вопрос правильный?",
+            "options": [
+              "Is she a teacher?",
+              "Are she a teacher?",
+              "She is teacher?"
+            ],
+            "correct": 0,
+            "explanation": "Is ставим в начало."
+          },
+          {
+            "text": "Как написать 12?",
+            "options": [
+              "twenty",
+              "eleven",
+              "twelve"
+            ],
+            "correct": 2,
+            "explanation": "20 это twenty, 11 eleven."
+          },
+          {
+            "text": "Какое число fifty-three?",
+            "options": [
+              "15",
+              "35",
+              "53"
+            ],
+            "correct": 2,
+            "explanation": "Fifty 50 и three 3."
+          },
+          {
+            "text": "Как сказать «Мне пятнадцать»?",
+            "options": [
+              "I am fifteen.",
+              "I have fifteen.",
+              "I fifteen."
+            ],
+            "correct": 0,
+            "explanation": "О возрасте говорят с to be."
+          },
+          {
+            "text": "It is ___ egg.",
+            "options": [
+              "two",
+              "an",
+              "a"
+            ],
+            "correct": 1,
+            "explanation": "Egg начинается с гласного звука."
+          },
+          {
+            "text": "Как сказать «белая дверь»?",
+            "options": [
+              "a door white",
+              "a white door",
+              "white a door"
+            ],
+            "correct": 1,
+            "explanation": "Порядок: артикль, цвет, предмет."
+          },
+          {
+            "text": "Как спросить, откуда человек?",
+            "options": [
+              "How old are you?",
+              "What is your name?",
+              "Where are you from?"
+            ],
+            "correct": 2,
+            "explanation": "Where значит «где» или «откуда»."
+          },
+          {
+            "text": "___ are my parents.",
+            "options": [
+              "This",
+              "It",
+              "These"
+            ],
+            "correct": 2,
+            "explanation": "Родителей двое, поэтому these."
+          },
+          {
+            "text": "Какой день идёт перед Thursday?",
+            "options": [
+              "Wednesday",
+              "Friday",
+              "Tuesday"
+            ],
+            "correct": 0,
+            "explanation": "Среда, четверг: Wednesday, Thursday."
+          },
+          {
+            "text": "My birthday is ___ March.",
+            "options": [
+              "on",
+              "in",
+              "from"
+            ],
+            "correct": 1,
+            "explanation": "С месяцами ставим in."
+          },
+          {
+            "text": "Как спросить цену?",
+            "options": [
+              "How much is it?",
+              "What is this?",
+              "What day is it?"
+            ],
+            "correct": 0,
+            "explanation": "How much значит «сколько стоит»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой итог A0",
+          "description": "Напишите о себе десять предложений на английском: имя, возраст, город, кто вы, два предложения о семье, два о своих вещах и их цвете, какой сегодня день и месяц вашего дня рождения.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "book",
+        "friend": "queen",
+        "bubble": "*Good luck!*",
+        "lead": "20 вопросов по всему курсу. У вас всё получится!",
+        "rule": [
+          {
+            "left": "20 вопросов",
+            "right": "20 минут"
+          },
+          {
+            "left": "3 жизни",
+            "right": "читайте все варианты"
+          },
+          {
+            "left": "после теста",
+            "right": "вас ждёт уровень A1"
+          }
+        ],
+        "note": "Не спешите: третья ошибка начнёт тест заново.",
+        "examples": [
+          {
+            "text": "I am ready!",
+            "translation": "Я готов!",
+            "picture": "💪"
+          },
+          {
+            "text": "My English is good.",
+            "translation": "Мой английский хороший.",
+            "picture": "⭐"
+          },
+          {
+            "text": "Well done!",
+            "translation": "Молодец!",
+            "picture": "🏆"
+          }
+        ],
+        "reading": {
+          "title": "Мой английский",
+          "lines": [
+            {
+              "text": "Hello! I am Ali.",
+              "translation": "Здравствуйте! Я Али."
+            },
+            {
+              "text": "I am a student from Tashkent.",
+              "translation": "Я ученик из Ташкента."
+            },
+            {
+              "text": "My family is big.",
+              "translation": "Моя семья большая."
+            },
+            {
+              "text": "I am ready for the test!",
+              "translation": "Я готов к тесту!"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
