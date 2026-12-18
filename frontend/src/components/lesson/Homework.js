@@ -29,7 +29,8 @@ export function Homework({ assignments, hasTest }) {
   );
 }
 
-function Assignment({ assignment }) {
+// Условие, ответ и оценка. Нужны и в уроке, и на странице «Домашние работы»
+export function Assignment({ assignment }) {
   const [submission, setSubmission] = useState(assignment.submission);
   const isGraded = submission?.status === 'graded';
 

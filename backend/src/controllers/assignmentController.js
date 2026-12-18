@@ -32,3 +32,8 @@ export async function remove(req, res) {
   );
   res.status(204).end();
 }
+
+export async function listMyAssignments(req, res) {
+  const assignments = await assignmentService.listMyAssignments(req.user._id);
+  res.json({ data: assignments, meta: { total: assignments.length } });
+}

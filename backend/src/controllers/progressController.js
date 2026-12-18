@@ -16,7 +16,10 @@ export async function getLesson(req, res) {
     getTestSummary(req.lesson._id),
     listForStudent(req.user._id, req.lesson._id, { isOpen: isCompleted }),
   ]);
-  res.json({ data: { ...req.lesson.toJSON(), isCompleted, course, test, assignments } });
+  const isFavorite = req.user.favoriteLessons.some((id) => id.equals(req.lesson._id));
+  res.json({
+    data: { ...req.lesson.toJSON(), isCompleted, isFavorite, course, test, assignments },
+  });
 }
 
 export async function completeLesson(req, res) {
@@ -25,6 +28,11 @@ export async function completeLesson(req, res) {
 
 export async function getCourseProgress(req, res) {
   res.json({ data: await progressService.getCourseProgress(req.user._id, req.params.id) });
+}
+
+export async function listCourseWords(req, res) {
+  const lessons = await progressService.listCourseWords(req.user._id, req.params.id);
+  res.json({ data: lessons, meta: { total: lessons.length } });
 }
 
 export async function listMyCourses(req, res) {

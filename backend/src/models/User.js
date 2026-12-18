@@ -38,6 +38,8 @@ const userSchema = new Schema(
 
     favorites: [{ type: Schema.Types.ObjectId, ref: 'Course' }],
 
+    favoriteLessons: [{ type: Schema.Types.ObjectId, ref: 'Lesson' }],
+
     // Надетые предметы из магазина: по одному месту на каждый тип товара
     equipped: Object.fromEntries(
       ITEM_TYPES.map((type) => [

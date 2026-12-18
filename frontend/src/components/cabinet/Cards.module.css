@@ -1,0 +1,21 @@
+.cards {
+  max-width: 720px;
+  margin-top: 18px;
+}
+
+.place {
+  margin-bottom: 10px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

@@ -14,6 +14,7 @@ router.get('/', validateQuery(courseQuerySchema), courseController.list);
 router.get('/:id', checkId, courseController.getOne);
 router.post('/:id/enroll', requireAuth, checkId, progressController.enroll);
 router.get('/:id/progress', requireAuth, checkId, progressController.getCourseProgress);
+router.get('/:id/words', requireAuth, checkId, progressController.listCourseWords);
 router.put('/:id/favorite', requireAuth, checkId, favoriteController.add);
 router.delete('/:id/favorite', requireAuth, checkId, favoriteController.remove);
 

@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { Course } from '../models/Course.js';
 import { User } from '../models/User.js';
 import { findVisibleCourse, notHidden } from './courseService.js';
+import { listOpenLessons } from './progressService.js';
 
 // Порядок: последние добавленные первыми. Скрытых курсов в списке нет
 export async function listFavorites(user) {
@@ -24,4 +25,23 @@ export async function addFavorite(userId, courseId) {
 
 export async function removeFavorite(userId, courseId) {
   await User.updateOne({ _id: userId }, { $pull: { favorites: courseId } });
+}
+
+// Избранные уроки, последние добавленные первыми. Закрытых сейчас уроков в списке нет
+export async function listFavoriteLessons(user) {
+  const open = await listOpenLessons(user._id);
+
+  return user.favoriteLessons
+    .map((id) => open.find(({ lesson }) => lesson._id.equals(id)))
+    .filter(Boolean)
+    .map(({ lesson, course }) => ({ _id: lesson._id, title: lesson.title, course }))
+    .reverse();
+}
+
+export async function addFavoriteLesson(userId, lessonId) {
+  await User.updateOne({ _id: userId }, { $addToSet: { favoriteLessons: lessonId } });
+}
+
+export async function removeFavoriteLesson(userId, lessonId) {
+  await User.updateOne({ _id: userId }, { $pull: { favoriteLessons: lessonId } });
 }

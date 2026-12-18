@@ -93,6 +93,50 @@ export async function getLessonForStudent(userId, lessonId) {
   return { lesson, progress };
 }
 
+// Все уроки, которые ученику сейчас открыты: пройденные и следующий. Курсы идут от нового к старому.
+// fields: какие поля урока нужны кроме названия. courseId: только этот курс
+export async function listOpenLessons(userId, { fields = '', courseId } = {}) {
+  const progresses = await Progress.find({ userId, ...(courseId && { courseId }) }).sort({
+    startedAt: -1,
+  });
+  const courseIds = progresses.map((progress) => progress.courseId);
+
+  const [found, lessons] = await Promise.all([
+    Course.find({ _id: mongoose.trusted({ $in: courseIds }), status: 'published' }),
+    Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
+      .select(`courseId title ${fields}`)
+      .sort({ order: 1, _id: 1 }),
+  ]);
+  const courses = await withCategories(found);
+
+  return progresses.flatMap((progress) => {
+    const course = courses.find((item) => item._id.equals(progress.courseId));
+    if (!course) {
+      return [];
+    }
+    const { _id, title, track, category } = course;
+    const own = lessons.filter((lesson) => lesson.courseId.equals(progress.courseId));
+    const next = own.find((lesson) => !isLessonCompleted(progress, lesson._id));
+    return own
+      .filter((lesson) => lesson === next || isLessonCompleted(progress, lesson._id))
+      .map((lesson) => ({
+        lesson,
+        course: { _id, title, track, category },
+        isCompleted: lesson !== next,
+      }));
+  });
+}
+
+// Слова открытых уроков курса. Закрытые уроки не показываем: до них ещё нужно дойти
+export async function listCourseWords(userId, courseId) {
+  await getCourseProgress(userId, courseId); // проверяет, что курс начат
+  const open = await listOpenLessons(userId, { courseId, fields: 'words' });
+
+  return open
+    .filter(({ lesson }) => lesson.words.length > 0)
+    .map(({ lesson: { _id, title, words } }) => ({ _id, title, words }));
+}
+
 export async function completeLesson(progressId, lessonId) {
   // Урок с тестом отмечает attemptService после успешной сдачи
   if (await Test.exists({ lessonId })) {
