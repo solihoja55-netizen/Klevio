@@ -46,6 +46,12 @@ export const pagination = {
 // Для списков, где нужны только страницы
 export const paginationSchema = z.object(pagination);
 
+// Новое место в списке, считая с 1
+export const positionSchema = z.object(
+  { position: z.int('Укажите место целым числом').min(1, 'Место не меньше 1') },
+  NOT_JSON,
+);
+
 // Для PATCH: все поля необязательны, но хотя бы одно должно быть
 export function makeUpdateSchema(createSchema) {
   return createSchema

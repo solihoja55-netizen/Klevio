@@ -1,0 +1,160 @@
+import { parseFen } from '@/components/lesson/ChessBoard';
+import { fill } from '@/lib/text';
+import ru from '@/locales/ru.json';
+
+// Черновик урока: то, что сейчас в полях редактора.
+// Отличается от ответа сервера тем, что время в минутах, а пустые строки разрешены
+
+const t = ru.admin.lesson.errors;
+const DEFAULT_MINUTES = '10';
+const FEN =
+  /^([1-8pnbrqkPNBRQK]{1,8}\/){7}[1-8pnbrqkPNBRQK]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
+
+export const EMPTY_QUESTION = { text: '', options: ['', '', ''], correct: 0, explanation: '' };
+export const EMPTY_ASSIGNMENT = { title: '', description: '', maxScore: '10' };
+
+export function toDraft(lesson) {
+  return {
+    version: lesson.version,
+    title: lesson.title,
+    content: lesson.content,
+    words: lesson.words,
+    images: lesson.images,
+    fen: lesson.chessPosition ?? '',
+    minutes: lesson.test ? String(lesson.test.timeLimit / 60) : DEFAULT_MINUTES,
+    questions: lesson.test?.questions ?? [],
+    assignments: lesson.assignments.map(({ _id, title, description, maxScore }) => ({
+      _id,
+      title,
+      description,
+      maxScore: String(maxScore),
+    })),
+  };
+}
+
+// Тело запроса. Пустой список вопросов значит, что теста нет
+export function toBody(draft) {
+  return {
+    version: draft.version,
+    title: draft.title.trim(),
+    content: draft.content,
+    words: draft.words.map(({ word, translation }) => ({
+      word: word.trim(),
+      translation: translation.trim(),
+    })),
+    images: draft.images.map(({ url, alt }) => ({ url: url.trim(), alt: alt.trim() })),
+    chessPosition: draft.fen.trim() || null,
+    test:
+      draft.questions.length === 0
+        ? null
+        : {
+            timeLimit: Math.round(Number(draft.minutes) * 60),
+            questions: draft.questions.map(({ text, options, correct, explanation }) => ({
+              text: text.trim(),
+              options: options.map((option) => option.trim()),
+              correct,
+              explanation: explanation.trim(),
+            })),
+          },
+    assignments: draft.assignments.map(({ _id, title, description, maxScore }) => ({
+      _id,
+      title: title.trim(),
+      description: description.trim(),
+      maxScore: Number(maxScore),
+    })),
+  };
+}
+
+// Есть ли разница между черновиками. Версию не сравниваем: она не часть урока
+export function isSameDraft(a, b) {
+  return (
+    JSON.stringify({ ...toBody(a), version: 0 }) === JSON.stringify({ ...toBody(b), version: 0 })
+  );
+}
+
+export function isFenCorrect(fen) {
+  return FEN.test(fen) && parseFen(fen) !== null;
+}
+
+function isBetween(value, min, max) {
+  return value >= min && value <= max;
+}
+
+// Ошибки текстом: в какой части урока и что исправить. Сервер проверяет то же самое ещё раз
+export function findErrors(draft) {
+  const { title, words, images, chessPosition, test, assignments } = toBody(draft);
+  const errors = [];
+
+  if (title.length < 2) {
+    errors.push(t.title);
+  }
+  if (words.some(({ word, translation }) => !word || !translation)) {
+    errors.push(t.words);
+  }
+  if (images.some(({ url, alt }) => !url.startsWith('https://') || !URL.canParse(url) || !alt)) {
+    errors.push(t.images);
+  }
+  if (chessPosition && !isFenCorrect(chessPosition)) {
+    errors.push(t.fen);
+  }
+  if (test) {
+    errors.push(...findTestErrors(test));
+  }
+  if (assignments.some((item) => item.title.length < 2 || !item.description)) {
+    errors.push(t.homework);
+  }
+  if (
+    assignments.some(({ maxScore }) => !Number.isInteger(maxScore) || !isBetween(maxScore, 1, 100))
+  ) {
+    errors.push(t.maxScore);
+  }
+  return errors;
+}
+
+function findTestErrors({ timeLimit, questions }) {
+  const errors = [];
+
+  if (questions.length < 5) {
+    errors.push(fill(t.fewQuestions, { count: questions.length }));
+  }
+  if (!isBetween(timeLimit, 60, 7200)) {
+    errors.push(t.minutes);
+  }
+  questions.forEach(({ text, options }, i) => {
+    if (!text || options.some((option) => !option)) {
+      errors.push(fill(t.question, { n: i + 1 }));
+    } else if (new Set(options).size < options.length) {
+      errors.push(fill(t.options, { n: i + 1 }));
+    }
+  });
+  return errors;
+}
+
+// Черновик хранится в браузере, пока урок не сохранён на сервере: он переживёт уход со страницы,
+// закрытую вкладку и ошибку сервера. В ключе есть id человека, чужой черновик никто не увидит
+
+function getKey(userId, lessonId) {
+  return `klevio-lesson:${userId}:${lessonId}`;
+}
+
+export function readLessonDraft(userId, lessonId) {
+  try {
+    return JSON.parse(localStorage.getItem(getKey(userId, lessonId)));
+  } catch {
+    return null;
+  }
+}
+
+// draft: null — удалить. false: браузер не дал сохранить (хранилище запрещено или заполнено)
+export function writeLessonDraft(userId, lessonId, draft) {
+  try {
+    if (draft) {
+      localStorage.setItem(getKey(userId, lessonId), JSON.stringify(draft));
+    } else {
+      localStorage.removeItem(getKey(userId, lessonId));
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}

@@ -42,6 +42,9 @@ app.get('/health', (req, res) => {
 // Общий лимит. Стоит до разбора тела, чтобы лишний запрос не тратил ресурсы
 app.use('/api', identifyClient, apiLimiter, requireDatabase);
 
+// Стоит до общего express.json(): у админов свой лимит размера
+app.use('/api/v1/admin', adminRoutes);
+
 // Разбираем JSON из тела запроса в req.body
 app.use(express.json());
 
@@ -60,7 +63,6 @@ app.use('/api/v1/rewards', rewardRoutes);
 app.use('/api/v1/shop', shopRoutes);
 app.use('/api/v1/leaderboard', leaderboardRoutes);
 app.use('/api/v1/locations', locationRoutes);
-app.use('/api/v1/admin', adminRoutes);
 
 // Порядок важен: эти middleware идут после всех маршрутов
 app.use(notFound);

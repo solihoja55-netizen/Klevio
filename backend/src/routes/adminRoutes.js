@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import * as assignmentController from '../controllers/assignmentController.js';
 import * as auditController from '../controllers/auditController.js';
 import * as categoryController from '../controllers/categoryController.js';
@@ -20,7 +20,7 @@ import {
   updateAssignmentSchema,
 } from '../validators/assignmentValidator.js';
 import { createCategorySchema, updateCategorySchema } from '../validators/categoryValidator.js';
-import { idParamsSchema, paginationSchema } from '../validators/commonValidator.js';
+import { idParamsSchema, paginationSchema, positionSchema } from '../validators/commonValidator.js';
 import {
   adminCourseQuerySchema,
   createCourseSchema,
@@ -28,6 +28,7 @@ import {
 } from '../validators/courseValidator.js';
 import {
   createLessonSchema,
+  lessonEditorSchema,
   lessonQuerySchema,
   updateLessonSchema,
 } from '../validators/lessonValidator.js';
@@ -45,12 +46,16 @@ const checkId = validateParams(idParamsSchema);
 // Действует на все маршруты ниже: пускаем только admin и superAdmin
 router.use(requireAuth, requireRole('admin'));
 
+// Урок с большим тестом не помещается в обычные 100 КБ. Тело разбираем только после проверки прав
+router.use(express.json({ limit: '1mb' }));
+
 router.get('/stats', statsController.getAdminStats);
 
-router.get('/categories', categoryController.list);
+router.get('/categories', categoryController.adminList);
 router.post('/categories', validateBody(createCategorySchema), categoryController.create);
 router.get('/categories/:id', checkId, categoryController.getOne);
 router.patch('/categories/:id', checkId, validateBody(updateCategorySchema), categoryController.update);
+router.put('/categories/:id/position', checkId, validateBody(positionSchema), categoryController.move);
 router.delete('/categories/:id', checkId, categoryController.remove);
 
 router.get('/courses', validateQuery(adminCourseQuerySchema), courseController.adminList);
@@ -63,6 +68,10 @@ router.get('/lessons', validateQuery(lessonQuerySchema), lessonController.list);
 router.post('/lessons', validateBody(createLessonSchema), lessonController.create);
 router.get('/lessons/:id', checkId, lessonController.getOne);
 router.patch('/lessons/:id', checkId, validateBody(updateLessonSchema), lessonController.update);
+// Страница редактора: урок, тест и задания одним запросом
+router.get('/lessons/:id/editor', checkId, lessonController.getEditor);
+router.put('/lessons/:id/editor', checkId, validateBody(lessonEditorSchema), lessonController.saveEditor);
+router.put('/lessons/:id/position', checkId, validateBody(positionSchema), lessonController.move);
 router.delete('/lessons/:id', checkId, lessonController.remove);
 
 router.get('/tests', validateQuery(testQuerySchema), testController.list);

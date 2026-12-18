@@ -6,7 +6,9 @@ import { Test } from '../models/Test.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
+import { moveInList } from '../utils/moveInList.js';
 import { deleteLessonAssignments } from './assignmentService.js';
+import { keepReady } from './readinessService.js';
 
 // Список для админа. Содержание не берём: оно большое, а в списке не нужно
 export async function listLessons({ courseId, page, limit }) {
@@ -49,10 +51,26 @@ export async function createLesson(data) {
 
 export async function updateLesson(id, data) {
   const lesson = await getLesson(id);
-  return lesson.set(data).save();
+  return keepReady(lesson.courseId, () =>
+    lesson.set({ ...data, version: lesson.version + 1 }).save(),
+  );
+}
+
+// Номер урока в курсе, считая с 1. Соседние уроки сдвигаются
+export async function moveLesson(id, position) {
+  const { courseId } = await getLesson(id);
+  return keepReady(courseId, async () => {
+    await moveInList(Lesson, { courseId }, id, position);
+    return getLesson(id);
+  });
 }
 
 export async function deleteLesson(id) {
+  const { courseId } = await getLesson(id);
+  return keepReady(courseId, () => removeLesson(id));
+}
+
+async function removeLesson(id) {
   const lesson = await getLesson(id);
 
   // Иначе за новый урок с таким же тестом можно было бы получить алмазы ещё раз

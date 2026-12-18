@@ -3,6 +3,7 @@ import { Test } from '../models/Test.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { keepReady } from './readinessService.js';
 
 // Список для админа, без самих вопросов
 export async function listTests({ lessonId, page, limit }) {
@@ -63,6 +64,9 @@ export async function deleteTest(id) {
     throw new AppError(409, 'TEST_STARTED', 'Тест уже проходили, удалить его нельзя. Его можно изменить');
   }
 
-  await test.deleteOne();
-  return test;
+  const { courseId } = await Lesson.findById(test.lessonId).select('courseId');
+  return keepReady(courseId, async () => {
+    await test.deleteOne();
+    return test;
+  });
 }

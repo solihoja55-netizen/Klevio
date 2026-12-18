@@ -12,6 +12,8 @@ const lessonSchema = new Schema(
     words: [new Schema({ word: String, translation: String }, { _id: false })],
     chessPosition: { type: String, default: null }, // расстановка фигур в формате FEN
     order: { type: Number, required: true }, // номер урока в курсе
+    // Растёт при каждом сохранении. По нему видно, что урок не изменили в другой вкладке
+    version: { type: Number, default: 1 },
   },
   { timestamps: true, toJSON: { versionKey: false } },
 );

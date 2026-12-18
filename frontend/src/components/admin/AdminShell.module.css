@@ -1,0 +1,181 @@
+/* Телефон: меню — полоса сверху, её листают вбок */
+.app {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav {
+  --limb: #16294d;
+  position: relative; /* от меню считается offsetLeft пункта */
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 10px 12px;
+  background: #1668e3;
+}
+
+:global([data-theme='dark']) .nav {
+  background: #12305f;
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo svg {
+  width: 36px;
+}
+
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.item svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+
+.item:hover {
+  background: #0f57c4;
+}
+
+.item[aria-current] {
+  background: #fff;
+  color: #0f57c4;
+}
+
+.nav :focus-visible {
+  outline-color: #ffc83d;
+  outline-offset: -3px;
+}
+
+.count {
+  margin-left: auto;
+  padding: 0 9px;
+  border-radius: 12px;
+  background: #ffc83d;
+  color: #16294d;
+  font-weight: 900;
+}
+
+.main {
+  min-width: 0;
+  max-width: 1420px;
+  padding: 0 clamp(16px, 3.6vw, 52px) 60px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-bottom: 20px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+/* На телефоне имя занимает свою строку */
+.me {
+  flex: 1 0 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.me span {
+  color: var(--soft);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.link {
+  margin-right: auto;
+}
+
+.toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 9;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+}
+
+.toast p {
+  margin: 0;
+  padding: 12px 22px;
+  border: 2px solid #8ab8ff;
+  border-radius: 16px;
+  background: #16294d;
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (min-width: 561px) {
+  .me {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  a.link {
+    margin-right: 0;
+  }
+}
+
+@media (min-width: 901px) {
+  .app {
+    display: grid;
+    grid-template-columns: 244px minmax(0, 1fr);
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100dvh;
+    overflow: hidden auto;
+    padding: 16px 12px;
+  }
+
+  .logo {
+    padding: 0 6px 14px;
+    font-size: 27px;
+  }
+
+  .logo svg {
+    width: 42px;
+  }
+}

@@ -1,5 +1,7 @@
 import { z } from 'zod';
+import { createAssignmentSchema } from './assignmentValidator.js';
 import { httpsUrl, makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
+import { createTestSchema } from './testValidator.js';
 
 // Пример: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 const FEN = /^([1-8pnbrqkPNBRQK]{1,8}\/){7}[1-8pnbrqkPNBRQK]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
@@ -56,5 +58,25 @@ export const createLessonSchema = z.object(
 
 // Перенести урок в другой курс нельзя
 export const updateLessonSchema = makeUpdateSchema(createLessonSchema.omit({ courseId: true }));
+
+// Урок целиком, вместе с тестом и заданиями. Все поля обязательны:
+// если тест забыли прислать, он не должен молча удалиться.
+// test: null — теста нет. У нового задания нет _id
+const lessonFields = createLessonSchema.omit({ courseId: true, order: true }).required();
+
+export const lessonEditorSchema = z.object(
+  {
+    ...lessonFields.shape,
+    version: z.int('Укажите version урока').min(1, 'version не меньше 1'),
+    test: createTestSchema.omit({ lessonId: true }).nullable(),
+    assignments: z
+      .array(
+        createAssignmentSchema.omit({ lessonId: true }).extend({ _id: objectId.optional() }),
+        'Укажите список заданий',
+      )
+      .max(10, 'Не больше 10 заданий'),
+  },
+  NOT_JSON,
+);
 
 export const lessonQuerySchema = z.object({ courseId: objectId, ...pagination });

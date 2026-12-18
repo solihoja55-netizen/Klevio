@@ -1,13 +1,16 @@
 import mongoose from 'mongoose';
+import { Assignment } from '../models/Assignment.js';
 import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { Progress } from '../models/Progress.js';
+import { Test } from '../models/Test.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { GENERAL_LEVELS, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { checkReady, getReadiness, keepReady } from './readinessService.js';
 
 function courseNotFound() {
   return new AppError(404, 'COURSE_NOT_FOUND', 'Курс не найден');
@@ -22,7 +25,8 @@ export function notHidden() {
   return mongoose.trusted({ $ne: 'hidden' });
 }
 
-async function findCourses(statusFilter, { search, category, track, level, page, limit }) {
+// Условие поиска из параметров адреса. null: такого раздела нет, значит, и курсов нет
+async function buildFilter(statusFilter, { search, category, track, level }) {
   const filter = { ...statusFilter };
 
   if (search) {
@@ -37,9 +41,22 @@ async function findCourses(statusFilter, { search, category, track, level, page,
   if (category) {
     const found = await Category.findOne({ slug: category });
     if (!found) {
-      return { courses: [], meta: { page, limit, total: 0, pages: 0 } };
+      return null;
     }
     filter.categoryId = found._id;
+  }
+  return filter;
+}
+
+function emptyList({ page, limit }) {
+  return { courses: [], meta: { page, limit, total: 0, pages: 0 } };
+}
+
+// Каталог для всех: скрытых курсов нет
+export async function listPublicCourses({ page, limit, ...query }) {
+  const filter = await buildFilter({ status: notHidden() }, query);
+  if (!filter) {
+    return emptyList({ page, limit });
   }
 
   const [courses, total] = await Promise.all([
@@ -54,14 +71,63 @@ async function findCourses(statusFilter, { search, category, track, level, page,
   return { courses, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
 }
 
-// Каталог для всех: скрытых курсов нет
-export async function listPublicCourses(query) {
-  return findCourses({ status: notHidden() }, query);
+// Список для админа: все курсы или только с нужным статусом, и число уроков в каждом.
+// Курсы с уроками первыми: с ними работают чаще всего
+export async function listAllCourses({ status, page, limit, ...query }) {
+  const filter = await buildFilter(status ? { status } : {}, query);
+  if (!filter) {
+    return emptyList({ page, limit });
+  }
+
+  const [courses, total] = await Promise.all([
+    Course.aggregate([
+      { $match: filter },
+      {
+        $lookup: {
+          from: 'lessons',
+          localField: '_id',
+          foreignField: 'courseId',
+          pipeline: [{ $project: { _id: 1 } }], // тексты уроков для счёта не нужны
+          as: 'lessons',
+        },
+      },
+      { $set: { lessonCount: { $size: '$lessons' } } },
+      { $unset: ['lessons', '__v'] },
+      { $sort: { lessonCount: -1, title: 1, _id: 1 } },
+      { $skip: (page - 1) * limit },
+      { $limit: limit },
+    ]),
+    Course.countDocuments(filter),
+  ]);
+  return { courses, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
 }
 
-// Список для админа: все курсы или только с нужным статусом
-export async function listAllCourses({ status, ...query }) {
-  return findCourses(status ? { status } : {}, query);
+// Страница курса в админ-панели: уроки, чего не хватает для публикации, сколько учеников
+export async function getAdminCourse(id) {
+  const course = await getCourse(id);
+  const lessons = await Lesson.find({ courseId: id }).sort({ order: 1, _id: 1 });
+  const ofLessons = { lessonId: mongoose.trusted({ $in: lessons.map((lesson) => lesson._id) }) };
+  const [category, tests, assignments, students, readiness] = await Promise.all([
+    Category.findById(course.categoryId).select('name slug'),
+    Test.find(ofLessons).select('lessonId questions'),
+    Assignment.find(ofLessons).select('lessonId'),
+    Progress.countDocuments({ courseId: id }),
+    getReadiness(course),
+  ]);
+
+  return {
+    ...course.toJSON(),
+    category,
+    students,
+    readiness,
+    lessons: lessons.map(({ _id, title, content }) => ({
+      _id,
+      title,
+      hasText: Boolean(content.trim()),
+      questionCount: tests.find((test) => test.lessonId.equals(_id))?.questions.length ?? 0,
+      assignmentCount: assignments.filter((item) => item.lessonId.equals(_id)).length,
+    })),
+  };
 }
 
 // Для скрытого курса ответ такой же, как для несуществующего
@@ -120,9 +186,7 @@ async function saveCourse(course) {
   // Проверяем только в момент публикации. У нового курса уроков ещё нет,
   // поэтому сразу создать его опубликованным нельзя
   if (course.status === 'published' && course.isModified('status')) {
-    if (!(await Lesson.exists({ courseId: course._id }))) {
-      throw new AppError(409, 'COURSE_HAS_NO_LESSONS', 'Нельзя опубликовать курс без уроков');
-    }
+    await checkReady(course);
   }
 
   course.set({ country: track?.country ?? null, flag: track?.flag ?? null });
@@ -142,8 +206,10 @@ export async function createCourse(data) {
 }
 
 export async function updateCourse(id, data) {
-  const course = await getCourse(id);
-  return saveCourse(course.set(data));
+  return keepReady(id, async () => {
+    const course = await getCourse(id);
+    return saveCourse(course.set(data));
+  });
 }
 
 export async function deleteCourse(id) {

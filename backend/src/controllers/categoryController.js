@@ -7,6 +7,12 @@ export async function list(req, res) {
   res.json({ data: categories, meta: { total: categories.length } });
 }
 
+// Для админа: скрытые курсы тоже посчитаны
+export async function adminList(req, res) {
+  const categories = await categoryService.listCategories({ withHidden: true });
+  res.json({ data: categories, meta: { total: categories.length } });
+}
+
 export async function getOne(req, res) {
   res.json({ data: await categoryService.getCategory(req.params.id) });
 }
@@ -21,6 +27,13 @@ export async function create(req, res) {
 export async function update(req, res) {
   const category = await audited({ admin: req.user, action: 'category.update', body: req.body }, () =>
     categoryService.updateCategory(req.params.id, req.body),
+  );
+  res.json({ data: category });
+}
+
+export async function move(req, res) {
+  const category = await audited({ admin: req.user, action: 'category.move' }, () =>
+    categoryService.moveCategory(req.params.id, req.body.position),
   );
   res.json({ data: category });
 }

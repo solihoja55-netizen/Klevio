@@ -1,6 +1,9 @@
 import { audited } from '../services/auditService.js';
 import * as courseService from '../services/courseService.js';
 
+// Для журнала
+const STATUS_NAMES = { soon: 'Скоро', published: 'Опубликован', hidden: 'Скрыт' };
+
 // Для всех: без скрытых курсов
 export async function list(req, res) {
   const { courses, meta } = await courseService.listPublicCourses(req.validQuery);
@@ -18,7 +21,7 @@ export async function adminList(req, res) {
 }
 
 export async function adminGetOne(req, res) {
-  res.json({ data: await courseService.getCourse(req.params.id) });
+  res.json({ data: await courseService.getAdminCourse(req.params.id) });
 }
 
 export async function create(req, res) {
@@ -29,8 +32,14 @@ export async function create(req, res) {
 }
 
 export async function update(req, res) {
-  const course = await audited({ admin: req.user, action: 'course.update', body: req.body }, () =>
-    courseService.updateCourse(req.params.id, req.body),
+  const course = await audited(
+    {
+      admin: req.user,
+      action: 'course.update',
+      body: req.body,
+      describe: ({ status }) => (req.body.status ? `статус «${STATUS_NAMES[status]}»` : ''),
+    },
+    () => courseService.updateCourse(req.params.id, req.body),
   );
   res.json({ data: course });
 }
