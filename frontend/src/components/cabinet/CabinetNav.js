@@ -14,7 +14,9 @@ const t = ru.cabinet;
 const ITEMS = [
   { name: 'learn', href: '/learn' },
   { name: 'words', href: '/learn/words' },
+  { name: 'tasks', href: '/learn/tasks' },
   { name: 'homework', href: '/learn/homework' },
+  { name: 'chess', href: '/learn/chess' },
   { name: 'favorites', href: '/learn/favorites' },
   { name: 'notes', href: '/learn/notes' },
   { name: 'profile', href: '/learn/profile' },
@@ -25,9 +27,20 @@ function findActive(pathname) {
   return ITEMS.find(({ href }) => href === pathname)?.name ?? 'learn';
 }
 
+// Числа у пунктов меню: сколько дел ждёт ученика
+function getCounts(tasks) {
+  if (!tasks) {
+    return {};
+  }
+  const { daily, test, puzzle, homework } = tasks;
+  return { tasks: [daily, test, puzzle].filter(({ isDone }) => !isDone).length, homework };
+}
+
 // Меню: на компьютере слева, на телефоне внизу
 export function CabinetNav() {
   const active = findActive(usePathname());
+  const { tasks } = useCabinet();
+  const counts = getCounts(tasks.data);
   const navRef = useRef(null);
 
   // На телефоне меню шире экрана: показываем открытый пункт
@@ -52,6 +65,12 @@ export function CabinetNav() {
         >
           <NavIcon name={name} className={styles.icon} />
           {t.nav[name]}
+          {counts[name] > 0 && (
+            <span className={styles.count}>
+              {counts[name]}
+              <span className="visually-hidden"> {t.waiting}</span>
+            </span>
+          )}
         </Link>
       ))}
     </nav>

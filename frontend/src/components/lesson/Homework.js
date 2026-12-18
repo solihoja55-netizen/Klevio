@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { Textarea } from '@/components/ui/Textarea';
+import { useCabinet } from '@/context/CabinetContext';
 import { api } from '@/lib/api';
 import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
@@ -31,8 +32,14 @@ export function Homework({ assignments, hasTest }) {
 
 // Условие, ответ и оценка. Нужны и в уроке, и на странице «Домашние работы»
 export function Assignment({ assignment }) {
+  const { refresh } = useCabinet();
   const [submission, setSubmission] = useState(assignment.submission);
   const isGraded = submission?.status === 'graded';
+
+  function handleSent(sent) {
+    setSubmission(sent);
+    refresh(); // в меню станет на одну работу меньше
+  }
 
   return (
     <>
@@ -52,7 +59,7 @@ export function Assignment({ assignment }) {
           {t.answer}: {submission.text || submission.url}
         </p>
       ) : (
-        <WorkForm assignmentId={assignment._id} submission={submission} onSent={setSubmission} />
+        <WorkForm assignmentId={assignment._id} submission={submission} onSent={handleSent} />
       )}
     </>
   );

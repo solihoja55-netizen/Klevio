@@ -1,0 +1,37 @@
+.soft {
+  color: var(--soft);
+}
+
+.columns {
+  display: grid;
+  gap: 12px;
+}
+
+.side {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.hero {
+  flex: none;
+  width: 96px;
+}
+
+.message {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+@media (min-width: 1001px) {
+  .columns {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    align-items: center;
+    gap: 34px;
+  }
+
+  .hero {
+    width: 110px;
+  }
+}

@@ -1,4 +1,6 @@
+import * as puzzleService from '../services/puzzleService.js';
 import * as rewardService from '../services/rewardService.js';
+import { getMyTasks as getTasks } from '../services/taskService.js';
 
 export async function getDaily(req, res) {
   res.json({ data: await rewardService.getDailyReward(req.user._id) });
@@ -6,4 +8,16 @@ export async function getDaily(req, res) {
 
 export async function claimDaily(req, res) {
   res.json({ data: await rewardService.claimDailyReward(req.user._id) });
+}
+
+export async function getPuzzle(req, res) {
+  res.json({ data: await puzzleService.getDailyPuzzle(req.user._id) });
+}
+
+export async function answerPuzzle(req, res) {
+  res.json({ data: await puzzleService.answerPuzzle(req.user._id, req.body) });
+}
+
+export async function getMyTasks(req, res) {
+  res.json({ data: await getTasks(req.user._id) });
 }

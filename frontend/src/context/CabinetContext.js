@@ -13,6 +13,7 @@ const TOAST_MS = 3500;
 export function CabinetProvider({ user, children }) {
   const { refreshUser } = useAuth();
   const courses = useApi('/users/me/courses');
+  const tasks = useApi('/users/me/tasks'); // задания дня и сколько ждёт домашних работ
   const [currentId, setCurrentId] = useState(() => readCurrentCourse(user._id));
   const [dialog, setDialog] = useState(null); // null, mine (мои курсы) или all (выбрать новый)
   const [toast, setToast] = useState(null);
@@ -30,6 +31,7 @@ export function CabinetProvider({ user, children }) {
   );
 
   const refreshCourses = courses.refresh;
+  const refreshTasks = tasks.refresh;
 
   // Курс, который уже начат, сервер второй раз не создаёт и прогресс не меняет
   const startCourse = useCallback(
@@ -41,11 +43,11 @@ export function CabinetProvider({ user, children }) {
     [selectCourse, refreshCourses],
   );
 
-  // После теста, урока или награды меняются и прогресс, и алмазы
-  const refresh = useCallback(() => {
-    refreshCourses();
-    refreshUser();
-  }, [refreshCourses, refreshUser]);
+  // После теста, урока или награды меняются и прогресс, и задания, и алмазы
+  const refresh = useCallback(
+    () => Promise.all([refreshCourses(), refreshTasks(), refreshUser()]),
+    [refreshCourses, refreshTasks, refreshUser],
+  );
 
   const showToast = useCallback((text) => setToast({ text }), []);
   useEffect(() => {
@@ -58,7 +60,7 @@ export function CabinetProvider({ user, children }) {
 
   return (
     <CabinetContext
-      value={{ user, courses, current, selectCourse, startCourse, refresh, dialog, setDialog, toast, showToast }}
+      value={{ user, courses, tasks, current, selectCourse, startCourse, refresh, dialog, setDialog, toast, showToast }}
     >
       {children}
     </CabinetContext>

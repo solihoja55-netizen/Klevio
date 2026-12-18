@@ -1,10 +1,14 @@
 import { Router } from 'express';
 import * as rewardController from '../controllers/rewardController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
+import { validateBody } from '../middleware/validate.js';
+import { puzzleMoveSchema } from '../validators/puzzleValidator.js';
 
 const router = Router();
 
 router.get('/daily', requireAuth, rewardController.getDaily);
 router.post('/daily', requireAuth, rewardController.claimDaily);
+router.get('/puzzle', requireAuth, rewardController.getPuzzle);
+router.post('/puzzle', requireAuth, validateBody(puzzleMoveSchema), rewardController.answerPuzzle);
 
 export default router;
