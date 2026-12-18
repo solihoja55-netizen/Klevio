@@ -32,6 +32,7 @@ import {
   lessonQuerySchema,
   updateLessonSchema,
 } from '../validators/lessonValidator.js';
+import { overviewQuerySchema } from '../validators/overviewValidator.js';
 import {
   createShopItemSchema,
   shopQuerySchema,
@@ -49,7 +50,7 @@ router.use(requireAuth, requireRole('admin'));
 // Урок с большим тестом не помещается в обычные 100 КБ. Тело разбираем только после проверки прав
 router.use(express.json({ limit: '1mb' }));
 
-router.get('/stats', statsController.getAdminStats);
+router.get('/stats', validateQuery(overviewQuerySchema), statsController.getAdminStats);
 
 router.get('/categories', categoryController.adminList);
 router.post('/categories', validateBody(createCategorySchema), categoryController.create);

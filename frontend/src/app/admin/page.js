@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
+import { OverviewView } from '@/components/admin/OverviewView';
 
 export default function AdminPage() {
-  redirect('/admin/courses');
+  return <OverviewView />;
 }

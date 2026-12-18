@@ -1,6 +1,6 @@
 // Значки меню из макета
 const PATHS = {
-  home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+  overview: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
   users: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 7M18 14c3 1 4 3 4 7',
   submissions: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',
   courses: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',
