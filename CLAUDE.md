@@ -53,20 +53,21 @@ klevio/
     └── src/
         ├── app/
         │   ├── api/v1/[...path]/route.js    # proksi: /api so'rovlarini backendga uzatadi, PROXY_SECRET shu yerda
-        │   ├── page.js                      # bosh sahifa
         │   ├── not-found.js                 # 404
-        │   ├── login/page.js
-        │   ├── register/page.js
-        │   ├── courses/page.js              # katalog: 10 bo'lim va qidiruv
-        │   ├── categories/[slug]/page.js    # bo'lim: kurslar yoki darajalar zinasi
-        │   ├── courses/[id]/page.js         # kurs
-        │   ├── lessons/[id]/page.js         # dars
-        │   ├── tests/[id]/page.js           # test
-        │   ├── attempts/[id]/page.js        # natija va xatolar tahlili
-        │   ├── leaderboard/page.js          # top
-        │   ├── shop/page.js                 # do'kon
-        │   ├── profile/page.js              # profil va statistika
-        │   └── admin/                       # admin paneli
+        │   ├── (site)/                      # mehmon uchun: sarlavha va footer
+        │   │   ├── page.js                  # bosh sahifa, kirgan odam /learn ga o'tadi
+        │   │   ├── login/page.js            # ?course=ID: kirgach kurs o'zi boshlanadi
+        │   │   ├── register/page.js         # ?course=ID bo'lmasa, avval kurs tanlash so'raladi
+        │   │   ├── courses/page.js          # katalog: 10 bo'lim va qidiruv
+        │   │   ├── categories/[slug]/page.js # bo'lim: kurslar yoki darajalar zinasi
+        │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
+        │   ├── (cabinet)/                   # o'quvchi kabineti: menyu chapda, telefonda pastda
+        │   │   ├── learn/page.js            # darslar zinasi
+        │   │   ├── learn/…/page.js          # words, tasks, homework, chess, top, shop, favorites, notes, profile
+        │   │   ├── lessons/[id]/page.js     # dars
+        │   │   ├── tests/[id]/page.js       # test
+        │   │   └── attempts/[id]/page.js    # natija va xatolar tahlili
+        │   └── admin/                       # admin paneli (11-qadam)
         │       ├── page.js                  # statistika
         │       ├── categories/page.js
         │       ├── courses/page.js
@@ -82,13 +83,14 @@ klevio/
         │   ├── layout/        # Header, Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
         │   ├── auth/          # kirish va ro'yxatdan o'tish formalari
-        │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari
+        │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
+        │   ├── cabinet/       # kabinet menyusi va sahifalari
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
-        ├── context/           # AuthContext, ThemeContext
+        ├── context/           # AuthContext, ThemeContext, CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
         ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov
         ├── locales/
         └── styles/
@@ -108,7 +110,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], equipped { frame, background, badge, hat, eyes, neck }, theme, telegramId |
+| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, theme, telegramId |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, icon, track, level, status, country, flag |
@@ -120,7 +122,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | progress | userId + courseId (unique), completedLessons, startedAt |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason, sourceId, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, purchase), sourceId, key (unique) |
 | shopItems | type (frame, background, badge, hat, eyes, neck), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
 | purchases | userId + itemId (unique), price, createdAt |
 | auditLogs | adminId, action, target { type, id, name }, fields, details, createdAt |
@@ -137,6 +139,8 @@ Kurs qoidalari:
 - Darssiz kursni `published` qilib bo'lmaydi. `published` kursning oxirgi darsi o'chirilmaydi.
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
+- Darslar tartib bilan ochiladi: o'tilganlari va birinchi o'tilmagani ochiq, qolganlari 403 `LESSON_LOCKED`. Dars, test, eslatma, sevimli va uy vazifasi shu tekshiruvdan o'tadi (`getLessonForStudent`).
+- Tanlangan kurs brauzerda saqlanadi (`lib/currentCourse.js`), progress esa bazada, har bir kursda alohida.
 - `GET /categories` har bir bo'limda `courseCount` ni qaytaradi, `hidden` kurslar sanalmaydi. `GET /courses/:id` kursning bo'limini ham qaytaradi: `category { name, slug }`.
 - Progress foizini backend kursda hozir bor darslar bo'yicha hisoblaydi (0–100), bazada saqlanmaydi.
 - Eslatmani faqat muallifi ko'radi. Bo'sh matn eslatmani o'chiradi.
@@ -163,6 +167,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
+- Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi.
 - `earned` hech qachon kamaymaydi, `balance` 0 dan kichik bo'lmaydi.
 - Reyting `diamonds.earned` bo'yicha: dunyo, davlat, viloyat. Xarid reytingni pasaytirmaydi.
 - Do'kon faqat olmosga ishlaydi, haqiqiy pul yo'q.
@@ -191,6 +196,9 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /users/me/stats | kirgan |
 | GET /users/me/courses | kirgan |
 | GET /users/me/favorites | kirgan |
+| GET /users/me/favorite-lessons, /users/me/notes, /users/me/assignments | kirgan |
+| GET /users/me/tasks | kirgan |
+| GET /users/me/diamonds?page=&limit= | kirgan |
 | GET /users/me/purchases | kirgan |
 | PUT /users/me/equipment | kirgan |
 | GET /locations | hamma |
@@ -198,10 +206,11 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /courses?search=&category=&track=&level=&page=&limit= | hamma |
 | GET /courses/:id | hamma |
 | POST /courses/:id/enroll | kirgan |
-| GET /courses/:id/progress | kursni boshlagan |
+| GET /courses/:id/progress, /courses/:id/words | kursni boshlagan |
 | PUT, DELETE /courses/:id/favorite | kirgan |
 | GET /lessons/:id | kursni boshlagan |
 | PUT /lessons/:id/complete | kursni boshlagan |
+| PUT, DELETE /lessons/:id/favorite | kursni boshlagan |
 | GET, PUT /lessons/:id/note | kursni boshlagan |
 | GET, POST /lessons/:id/ai | kursni boshlagan |
 | GET /tests/:id | kursni boshlagan, savollarsiz |
@@ -211,6 +220,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /attempts/my?testId=&page=&limit= | kirgan |
 | PUT /assignments/:id/submission | kursni boshlagan |
 | GET, POST /rewards/daily | kirgan |
+| GET, POST /rewards/puzzle | kirgan |
 | GET /leaderboard?scope=world\|country\|region&page=&limit= | world: hamma, country va region: kirgan |
 | GET /shop/items | hamma |
 | POST /shop/items/:id/buy | kirgan |
@@ -284,7 +294,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Har bir sahifada loading, bo'sh holat va xato holati bor.
 - Avval mobil ekran, keyin kompyuter. Qorong'i va yorug' mavzu CSS o'zgaruvchilari orqali.
 - Takrorlanadigan qismlar `components/ui` ga chiqariladi.
-- Bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib boradi. Manzil bitta joyda: `app/page.js` dagi `START_HREF`.
+- Bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib boradi. Manzil bitta joyda: `app/(site)/page.js` dagi `START_HREF`.
 - Hali tayyor bo'lmagan sahifalarga havola qo'yilmaydi.
 
 ## Ish tartibi
@@ -298,7 +308,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 7. Vazifalar va tekshirish, reyting, do'kon, statistika, Audit Log
 - [x] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
 - [x] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
-- [ ] 10. Profil, reyting, do'kon, shaxmat doskasi, shaxmat masalalari (kuniga 1 ta, 2 olmos), so'z talaffuzi
+- [x] 10. O'quvchi kabineti `/learn` (namuna: `design/cabinet.html`): mehmon yo'li, darslar zinasi, bir nechta kurs, so'zlar va talaffuz, uy vazifalari, sevimlilar, eslatmalar, kun topshiriqlari, shaxmat masalasi, top, do'kon, profil
 - [ ] 11. Admin paneli, mobil ko'rinish
 - [ ] 12. Telegram bot: /start, /words, /translate, /test, /grammar, /speak, /unlink va vazifa tekshirilgani haqida xabar
 - [ ] 13. AI yordamchi
@@ -307,28 +317,11 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 
 Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi, eslatmalar. Telegram bot TZ bo'yicha majburiy.
 
-### Qayerda to'xtadik (2026-12-17)
+### Qayerda to'xtadik (2026-12-18)
 
-10-qadam boshlandi, lekin kod hali yozilmagan: faqat backend, frontend va `design/prototype.html` o'qib chiqildi. `klevio_test` bazasi yaratilmagan. Branch: `feature/profile`, `main` ga qo'shilmagan.
+10-qadam tayyor, `main` ga qo'shilgan. Keyingisi — 11-qadam: admin paneli, namunasi `design/admin.html`.
 
-Foydalanuvchi bergan tartib: har bir qism alohida branch'da, tekshirilgach commit, `main` ga merge va push. `main` ga push darhol saytga chiqadi.
-
-- [ ] README'ga havolalar: https://klevio-nine.vercel.app va https://klevio.onrender.com
-- [ ] Profil: ism, davlat va viloyat, 10 qahramon, kiyilgan buyumlar, olmoslar va ularning tarixi, o'z kurslari, sevimlilar, mavzu, kunlik mukofot
-- [ ] Top: dunyo, davlat, viloyat, birinchi uchlik, «До N места нужно ещё». Teng natija va 3 kishidan kam ro'yxat sahifani buzmasin
-- [ ] Do'kon: bepul kiyib ko'rish, sotib olish, kiyish, yechish. Ikki marta bosish olmosni ikki marta yechmasin
-- [ ] Kunlik shaxmat masalasi: 2 olmos, yurishni faqat server tekshiradi, yechim javobdan oldin brauzerga kelmaydi. 30 ta «bir yurishda mot», har biri chess.js bilan tekshirilgan, yechimi bitta
-- [ ] Darsda so'z talaffuzi: `speechSynthesis`, kurs tilida. Ovoz bo'lmasa, shuni aytish
-
-Hammasida: yuklanish, xato va bo'sh holat, ikkala mavzu, 360px dan telefon, sarlavhada havolalar. Tekshiruv `klevio_test` da, keyin faqat u o'chiriladi. Oxirida ishchi baza uchun buyruqlar yoziladi.
-
-Kodda aniqlangani:
-
-- Top, do'kon, kiyish, kunlik mukofot, `/users/me/courses`, `/favorites`, `/purchases` va `/stats` uchun API tayyor.
-- Olmoslar tarixini qaytaradigan yo'l yo'q. `diamondTransactions.reason` da shaxmat masalasi uchun qiymat yo'q: hozir `daily | test | purchase`.
-- Topdagi `meta.me` da faqat `place` va `earned` bor, keyingi o'ringacha qancha qolgani yo'q.
-- `Character` shapka, ko'zoynak va bo'yin buyumini chizadi. Ramka va fon ranglari faqat `home/TryOn.js` ichida.
-- `ChessBoard` faqat ko'rsatadi, yurib bo'lmaydi. `chess.js` o'rnatilmagan.
+Foydalanuvchi bergan tartib: har bir qism alohida branch'da, tekshirilgach commit, `main` ga merge va push. `main` ga push darhol saytga chiqadi. Tekshiruv `klevio_test` da, keyin faqat u o'chiriladi.
 
 ## Keyingi bosqichlar (hozir qilinmaydi)
 
