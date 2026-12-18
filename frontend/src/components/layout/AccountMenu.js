@@ -69,9 +69,12 @@ function UserPanel({ user }) {
       <span className={styles.avatar}>
         <Character hero={user.hero} wear={getWear(user.equipped)} decorative />
       </span>
-      <Link href="/learn" className={styles.link}>
-        {t.cabinet}
-      </Link>
+      {/* Админа после входа ждёт панель. Отсюда он попадает в неё с любой страницы сайта */}
+      {user.role !== 'user' && (
+        <Link href="/admin" className={styles.link}>
+          {ru.cabinet.toAdmin}
+        </Link>
+      )}
       <span className={styles.name} title={user.name}>
         {user.name}
       </span>
