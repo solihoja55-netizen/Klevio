@@ -1,4 +1,5 @@
 import express, { Router } from 'express';
+import * as adminUserController from '../controllers/adminUserController.js';
 import * as assignmentController from '../controllers/assignmentController.js';
 import * as auditController from '../controllers/auditController.js';
 import * as categoryController from '../controllers/categoryController.js';
@@ -39,7 +40,12 @@ import {
   updateShopItemSchema,
 } from '../validators/shopValidator.js';
 import { createTestSchema, testQuerySchema, updateTestSchema } from '../validators/testValidator.js';
-import { updateRoleSchema, userQuerySchema } from '../validators/userValidator.js';
+import {
+  adjustDiamondsSchema,
+  blockSchema,
+  updateRoleSchema,
+  userQuerySchema,
+} from '../validators/userValidator.js';
 
 const router = Router();
 const checkId = validateParams(idParamsSchema);
@@ -97,10 +103,17 @@ router.get('/shop-items/:id', checkId, shopController.adminGetOne);
 router.patch('/shop-items/:id', checkId, validateBody(updateShopItemSchema), shopController.update);
 router.delete('/shop-items/:id', checkId, shopController.remove);
 
+// Обычный админ здесь видит и блокирует только учеников, это проверяет adminUserService
+router.get('/users', validateQuery(userQuerySchema), adminUserController.list);
+router.get('/users/:id', checkId, adminUserController.getOne);
+router.get('/users/:id/diamonds', checkId, validateQuery(paginationSchema), adminUserController.listDiamonds);
+router.put('/users/:id/block', checkId, validateBody(blockSchema), adminUserController.block);
+router.delete('/users/:id/block', checkId, adminUserController.unblock);
+
 // Дальше только для superAdmin. Маршрутов для изменения журнала нет специально
 router.use(requireRole('superAdmin'));
 
-router.get('/users', validateQuery(userQuerySchema), userController.list);
+router.post('/users/:id/diamonds', checkId, validateBody(adjustDiamondsSchema), adminUserController.adjustDiamonds);
 router.patch('/users/:id/role', checkId, validateBody(updateRoleSchema), userController.updateRole);
 
 router.get('/audit-logs', validateQuery(paginationSchema), auditController.list);

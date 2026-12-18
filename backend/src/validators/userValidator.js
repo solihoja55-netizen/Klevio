@@ -23,9 +23,42 @@ export const updateProfileSchema = makeUpdateSchema(
 
 export const userQuerySchema = z.object({
   search: searchText.optional(),
-  role: z.enum(['user', 'admin', 'superAdmin'], 'role: user, admin, superAdmin').optional(),
+  role: z
+    .enum(['user', 'admin', 'superAdmin', 'team'], 'role: user, admin, superAdmin, team')
+    .optional(),
   ...pagination,
 });
+
+function reasonText(max) {
+  return z
+    .string('Укажите причину')
+    .trim()
+    .min(3, 'Причина не короче 3 символов')
+    .max(max, `Причина не длиннее ${max} символов`);
+}
+
+// days: null — навсегда
+export const blockSchema = z.object(
+  {
+    reason: reasonText(200),
+    days: z.literal([1, 7, 30, null], 'Срок: 1, 7, 30 дней или null'),
+  },
+  NOT_JSON,
+);
+
+export const adjustDiamondsSchema = z.object(
+  {
+    amount: z
+      .int('Укажите количество целым числом')
+      .min(-10000, 'За один раз не больше 10000')
+      .max(10000, 'За один раз не больше 10000')
+      .refine((value) => value !== 0, 'Количество не может быть 0'),
+    reason: reasonText(120),
+    // Номер правки создаёт сайт: повтор того же запроса не изменит баланс второй раз
+    requestId: z.uuid('Некорректный requestId'),
+  },
+  NOT_JSON,
+);
 
 // superAdmin здесь нет: назначить его можно только скриптом
 export const updateRoleSchema = z.object(

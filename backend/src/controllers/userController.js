@@ -21,10 +21,6 @@ export async function listMyDiamonds(req, res) {
   res.json({ data: transactions, meta });
 }
 
-export async function list(req, res) {
-  const { users, meta } = await userService.listUsers(req.validQuery);
-  res.json({ data: users, meta });
-}
 
 export async function updateRole(req, res) {
   const { oldRole, ...user } = await audited(

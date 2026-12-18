@@ -8,9 +8,9 @@ import { AppError } from '../utils/AppError.js';
 // Единственное место, где меняются алмазы. Вызывать только внутри runInTransaction:
 // тогда баланс и запись в истории сохранятся вместе.
 // amount больше 0 — начислить, меньше 0 — потратить. Возвращает { balance, earned }
-export async function changeDiamonds({ userId, amount, reason, sourceId, key }, session) {
+export async function changeDiamonds({ userId, amount, reason, sourceId, comment, key }, session) {
   // Если такой key уже есть, база вернёт ошибку и вся транзакция отменится
-  await DiamondTransaction.create([{ userId, amount, reason, sourceId, key }], { session });
+  await DiamondTransaction.create([{ userId, amount, reason, sourceId, comment, key }], { session });
 
   const user = await User.findOneAndUpdate(
     // При трате алмазов должно хватать, поэтому баланс не станет меньше 0
@@ -18,8 +18,8 @@ export async function changeDiamonds({ userId, amount, reason, sourceId, key }, 
     {
       $inc: {
         'diamonds.balance': amount,
-        // earned только растёт: трата его не меняет
-        'diamonds.earned': Math.max(0, amount),
+        // earned только растёт: трата его не меняет. Подарок админа — не заработок, в топе он не считается
+        'diamonds.earned': reason === 'admin' ? 0 : Math.max(0, amount),
       },
     },
     { session, returnDocument: 'after' },
@@ -31,8 +31,8 @@ export async function changeDiamonds({ userId, amount, reason, sourceId, key }, 
   return { balance: user.diamonds.balance, earned: user.diamonds.earned };
 }
 
-// За что были алмазы: у теста это название урока, у покупки название товара.
-// Остальным подпись не нужна. Возвращает Map: id источника → название
+// За что были алмазы: у теста это название урока, у покупки название товара,
+// у правки админа её причина (поле comment). Возвращает Map: id источника → название
 async function findTitles(transactions) {
   function idsOf(reason) {
     const ids = transactions.filter((item) => item.reason === reason).map((item) => item.sourceId);
@@ -63,11 +63,11 @@ export async function listTransactions(userId, { page, limit }) {
   const titles = await findTitles(transactions);
 
   return {
-    transactions: transactions.map(({ _id, amount, reason, sourceId, createdAt }) => ({
+    transactions: transactions.map(({ _id, amount, reason, sourceId, comment, createdAt }) => ({
       _id,
       amount,
       reason,
-      title: titles.get(String(sourceId)) ?? null,
+      title: comment ?? titles.get(String(sourceId)) ?? null,
       createdAt,
     })),
     meta: { page, limit, total, pages: Math.ceil(total / limit) },

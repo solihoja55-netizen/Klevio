@@ -113,6 +113,15 @@ button.item[aria-pressed='true'] {
   width: 38px;
 }
 
+.avatar {
+  flex: none;
+  width: 48px;
+}
+
+.search {
+  max-width: 420px;
+}
+
 .tag {
   flex: none;
   padding: 3px 11px;
