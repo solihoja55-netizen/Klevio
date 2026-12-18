@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { Character } from '@/components/character/Character';
+import { useAdmin } from '@/context/AdminContext';
 import ru from '@/locales/ru.json';
 import { AdminIcon } from './adminIcons';
 import styles from './AdminShell.module.css';
@@ -10,6 +11,7 @@ const t = ru.admin;
 
 // paths: какие ещё адреса относятся к этому пункту
 const ITEMS = [
+  { name: 'submissions', href: '/admin/submissions' },
   { name: 'courses', href: '/admin/courses', paths: ['/admin/lessons'] },
   { name: 'categories', href: '/admin/categories' },
 ];
@@ -21,6 +23,7 @@ function isActive({ href, paths = [] }, pathname) {
 // Меню: на компьютере слева, на телефоне полосой сверху
 export function AdminNav() {
   const pathname = usePathname();
+  const { counts } = useAdmin();
   const navRef = useRef(null);
 
   // На телефоне меню шире экрана: показываем открытый пункт
@@ -47,6 +50,9 @@ export function AdminNav() {
         >
           <AdminIcon name={item.name} />
           {t.nav[item.name]}
+          {item.name === 'submissions' && counts?.submitted > 0 && (
+            <span className={styles.count}>{counts.submitted}</span>
+          )}
         </Link>
       ))}
     </nav>

@@ -10,14 +10,23 @@ export async function list(req, res) {
   res.json({ data: submissions, meta });
 }
 
+// Число для меню: сколько работ ждут проверки
+export async function getCounts(req, res) {
+  res.json({ data: await submissionService.countByStatus() });
+}
+
 export async function review(req, res) {
   const { submission } = await audited(
     {
       admin: req.user,
       action: 'submission.review',
       body: req.body,
-      describe: ({ submission: { status, score }, assignment }) =>
-        status === 'graded' ? `graded: ${score} из ${assignment.maxScore}` : status,
+      describe: ({ submission: { status, score }, assignment, student }) =>
+        `${student?.name ?? ''}: ${
+          status === 'graded'
+            ? `оценка ${score} из ${assignment.maxScore}`
+            : 'возвращено на доработку'
+        }`,
     },
     async () => {
       const result = await submissionService.reviewSubmission(req.params.id, req.body);
