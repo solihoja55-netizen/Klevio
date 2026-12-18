@@ -1,0 +1,58 @@
+/* Первое место в середине. В коде порядок 1, 2, 3: так его читает программа чтения экрана */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  max-width: 620px;
+  margin: 10px auto 26px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.podium li {
+  order: 2;
+  --height: 160px;
+  --color: #ffc83d;
+}
+
+.podium li:nth-child(2) {
+  order: 1;
+  --height: 128px;
+  --color: #cdd8ea;
+}
+
+.podium li:nth-child(3) {
+  order: 3;
+  --height: 112px;
+  --color: #f0b184;
+}
+
+.avatar {
+  display: block;
+  width: min(92px, 80%);
+  margin: 0 auto 8px;
+}
+
+.podium p {
+  min-height: var(--height);
+  margin: 0;
+  padding: 10px 6px;
+  border-radius: 20px 20px 0 0;
+  background: var(--color);
+  color: #16294d;
+  font-weight: 700;
+}
+
+.podium p b {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.podium p > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

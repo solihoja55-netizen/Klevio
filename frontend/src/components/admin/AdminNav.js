@@ -16,6 +16,11 @@ const ITEMS = [
   { name: 'submissions', href: '/admin/submissions' },
   { name: 'courses', href: '/admin/courses', paths: ['/admin/lessons'] },
   { name: 'categories', href: '/admin/categories' },
+  { name: 'top', href: '/admin/top' },
+  { name: 'shop', href: '/admin/shop' },
+  { name: 'reports', href: '/admin/reports' },
+  { name: 'team', href: '/admin/team', isSuperOnly: true },
+  { name: 'log', href: '/admin/log', isSuperOnly: true },
 ];
 
 function isActive({ href, paths = [], isExact }, pathname) {
@@ -28,7 +33,7 @@ function isActive({ href, paths = [], isExact }, pathname) {
 // Меню: на компьютере слева, на телефоне полосой сверху
 export function AdminNav() {
   const pathname = usePathname();
-  const { counts } = useAdmin();
+  const { counts, isSuper } = useAdmin();
   const navRef = useRef(null);
 
   // На телефоне меню шире экрана: показываем открытый пункт
@@ -46,7 +51,7 @@ export function AdminNav() {
         <Character hero="queen" decorative />
         Klevio
       </Link>
-      {ITEMS.map((item) => (
+      {ITEMS.filter(({ isSuperOnly }) => isSuper || !isSuperOnly).map((item) => (
         <Link
           key={item.name}
           href={item.href}

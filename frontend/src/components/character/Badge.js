@@ -20,6 +20,8 @@ const BADGES = {
   ),
 };
 
+export const BADGE_CODES = Object.keys(BADGES);
+
 // Незнакомый код ничего не рисует
 export function Badge({ code, className }) {
   if (!BADGES[code]) {

@@ -1,0 +1,43 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.top p {
+  margin: 0;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.scroll th,
+.scroll td {
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.scroll th {
+  color: var(--soft);
+}
+
+.scroll td {
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll td:first-child {
+  min-width: 130px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

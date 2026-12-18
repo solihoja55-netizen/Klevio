@@ -5,6 +5,8 @@ import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { changeDiamonds } from './diamondService.js';
 
+const RECENT_PURCHASES = 10;
+
 function itemNotFound() {
   return new AppError(404, 'ITEM_NOT_FOUND', 'Товар не найден');
 }
@@ -112,6 +114,23 @@ export async function buyItem(userId, itemId) {
     }
     throw error;
   }
+}
+
+// Последние покупки всех учеников, для админа
+export async function listRecentPurchases() {
+  const purchases = await Purchase.find()
+    .sort({ createdAt: -1, _id: -1 })
+    .limit(RECENT_PURCHASES)
+    .populate('userId', 'name hero')
+    .populate('itemId', 'name');
+
+  return purchases.map(({ _id, userId: user, itemId: item, price, createdAt }) => ({
+    _id,
+    user,
+    item,
+    price,
+    createdAt,
+  }));
 }
 
 // Мои покупки, новые первыми. Выключенные товары здесь тоже есть

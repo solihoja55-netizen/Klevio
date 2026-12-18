@@ -5,6 +5,7 @@ import * as auditController from '../controllers/auditController.js';
 import * as categoryController from '../controllers/categoryController.js';
 import * as courseController from '../controllers/courseController.js';
 import * as lessonController from '../controllers/lessonController.js';
+import * as reportController from '../controllers/reportController.js';
 import * as shopController from '../controllers/shopController.js';
 import * as statsController from '../controllers/statsController.js';
 import * as submissionController from '../controllers/submissionController.js';
@@ -34,6 +35,7 @@ import {
   updateLessonSchema,
 } from '../validators/lessonValidator.js';
 import { overviewQuerySchema } from '../validators/overviewValidator.js';
+import { adminLeaderboardQuerySchema, reportParamsSchema } from '../validators/reportValidator.js';
 import {
   createShopItemSchema,
   shopQuerySchema,
@@ -102,6 +104,10 @@ router.post('/shop-items', validateBody(createShopItemSchema), shopController.cr
 router.get('/shop-items/:id', checkId, shopController.adminGetOne);
 router.patch('/shop-items/:id', checkId, validateBody(updateShopItemSchema), shopController.update);
 router.delete('/shop-items/:id', checkId, shopController.remove);
+router.get('/purchases', shopController.listRecentPurchases);
+
+router.get('/leaderboard', validateQuery(adminLeaderboardQuerySchema), reportController.getLeaderboard);
+router.get('/reports/:name', validateParams(reportParamsSchema), reportController.getOne);
 
 // Обычный админ здесь видит и блокирует только учеников, это проверяет adminUserService
 router.get('/users', validateQuery(userQuerySchema), adminUserController.list);
