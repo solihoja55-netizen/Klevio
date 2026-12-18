@@ -4,6 +4,7 @@ import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { TestAttempt } from '../models/TestAttempt.js';
+import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { deleteLessonAssignments } from './assignmentService.js';
 
@@ -74,10 +75,14 @@ export async function deleteLesson(id) {
   await deleteLessonAssignments(lesson._id);
   await lesson.deleteOne();
 
-  // Убираем тест, отметки и заметки к уроку, которого больше нет
+  // Убираем тест, отметки, избранное и заметки к уроку, которого больше нет
   await Progress.updateMany(
     { courseId: lesson.courseId, completedLessons: lesson._id },
     { $pull: { completedLessons: lesson._id } },
+  );
+  await User.updateMany(
+    { favoriteLessons: lesson._id },
+    { $pull: { favoriteLessons: lesson._id } },
   );
   await Note.deleteMany({ lessonId: lesson._id });
   await Test.deleteOne({ lessonId: lesson._id });

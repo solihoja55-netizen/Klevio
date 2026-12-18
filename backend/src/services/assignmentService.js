@@ -3,6 +3,7 @@ import { Assignment } from '../models/Assignment.js';
 import { Lesson } from '../models/Lesson.js';
 import { Submission } from '../models/Submission.js';
 import { AppError } from '../utils/AppError.js';
+import { listOpenLessons } from './progressService.js';
 
 // Список для админа
 export async function listAssignments({ lessonId, page, limit }) {
@@ -36,6 +37,34 @@ export async function listForStudent(userId, lessonId, { isOpen }) {
     isOpen,
     submission: submissions.find((item) => item.assignmentId.equals(assignment._id)) ?? null,
   }));
+}
+
+// Задания всех пройденных уроков. Первыми те, где ученику есть что делать
+export async function listMyAssignments(userId) {
+  const passed = (await listOpenLessons(userId)).filter(({ isCompleted }) => isCompleted);
+  const assignments = await Assignment.find({
+    lessonId: mongoose.trusted({ $in: passed.map(({ lesson }) => lesson._id) }),
+  }).sort({ _id: 1 });
+  const submissions = await Submission.find({
+    userId,
+    assignmentId: mongoose.trusted({ $in: assignments.map((item) => item._id) }),
+  });
+
+  return assignments
+    .map((assignment) => {
+      const { lesson, course } = passed.find((item) => item.lesson._id.equals(assignment.lessonId));
+      const submission =
+        submissions.find((item) => item.assignmentId.equals(assignment._id)) ?? null;
+      return {
+        ...assignment.toJSON(),
+        isOpen: true,
+        lesson: { _id: lesson._id, title: lesson.title },
+        course,
+        submission,
+        isWaiting: !submission || submission.status === 'returned', // ждёт ученика
+      };
+    })
+    .sort((a, b) => b.isWaiting - a.isWaiting);
 }
 
 export async function getAssignment(id) {

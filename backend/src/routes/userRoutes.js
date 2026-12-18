@@ -1,5 +1,7 @@
 import { Router } from 'express';
+import * as assignmentController from '../controllers/assignmentController.js';
 import * as favoriteController from '../controllers/favoriteController.js';
+import * as noteController from '../controllers/noteController.js';
 import * as progressController from '../controllers/progressController.js';
 import * as shopController from '../controllers/shopController.js';
 import * as statsController from '../controllers/statsController.js';
@@ -17,6 +19,9 @@ router.patch('/me', requireAuth, validateBody(updateProfileSchema), userControll
 router.get('/me/stats', requireAuth, statsController.getMyStats);
 router.get('/me/courses', requireAuth, progressController.listMyCourses);
 router.get('/me/favorites', requireAuth, favoriteController.list);
+router.get('/me/favorite-lessons', requireAuth, favoriteController.listLessons);
+router.get('/me/notes', requireAuth, noteController.listMyNotes);
+router.get('/me/assignments', requireAuth, assignmentController.listMyAssignments);
 router.get('/me/purchases', requireAuth, shopController.listMyPurchases);
 router.get('/me/diamonds', requireAuth, validateQuery(paginationSchema), userController.listMyDiamonds);
 router.put('/me/equipment', requireAuth, validateBody(equipmentSchema), userController.setEquipment);

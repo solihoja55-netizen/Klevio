@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BackLink } from '@/components/course/BackLink';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
-import { hasFlag } from '@/components/course/Flag';
 import { Section } from '@/components/ui/Section';
 import { useCabinet } from '@/context/CabinetContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -9,6 +8,7 @@ import { api } from '@/lib/api';
 import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import { ChessBoard } from './ChessBoard';
+import { FavoriteButton } from './FavoriteButton';
 import { Homework } from './Homework';
 import styles from './LessonContent.module.css';
 import { LessonFinish } from './LessonFinish';
@@ -48,6 +48,7 @@ export function LessonContent({ initialLesson, userId }) {
       <p className={styles.position}>
         {fill(t.position, { number: index + 1, total: course.lessons.length })}
       </p>
+      <FavoriteButton lessonId={lesson._id} initialIsFavorite={lesson.isFavorite} />
       <Section>
         {lesson.content.trim() ? <LessonText text={lesson.content} /> : <p>{t.empty}</p>}
         {lesson.images.map((image, i) => (
@@ -57,7 +58,7 @@ export function LessonContent({ initialLesson, userId }) {
       </Section>
       {lesson.words.length > 0 && (
         <Section>
-          <WordCards words={lesson.words} hero={hero} isLanguage={hasFlag(course.track)} />
+          <WordCards words={lesson.words} hero={hero} track={course.track} />
         </Section>
       )}
       <Section>

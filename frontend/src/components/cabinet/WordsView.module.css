@@ -1,0 +1,22 @@
+.soft {
+  color: var(--soft);
+}
+
+.lesson {
+  margin-top: 28px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}

@@ -13,6 +13,10 @@ const t = ru.cabinet;
 
 const ITEMS = [
   { name: 'learn', href: '/learn' },
+  { name: 'words', href: '/learn/words' },
+  { name: 'homework', href: '/learn/homework' },
+  { name: 'favorites', href: '/learn/favorites' },
+  { name: 'notes', href: '/learn/notes' },
   { name: 'profile', href: '/learn/profile' },
 ];
 
