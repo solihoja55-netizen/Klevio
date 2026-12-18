@@ -67,23 +67,25 @@ klevio/
         │   │   ├── lessons/[id]/page.js     # dars
         │   │   ├── tests/[id]/page.js       # test
         │   │   └── attempts/[id]/page.js    # natija va xatolar tahlili
-        │   └── admin/                       # admin paneli (11-qadam)
-        │       ├── page.js                  # statistika
+        │   └── admin/                       # admin paneli: menyu chapda, telefonda tepada
+        │       ├── page.js                  # umumiy ko'rinish: raqamlar va grafiklar
+        │       ├── users/…/page.js          # o'quvchilar; [id] — kartochka, bloklash, olmos
+        │       ├── submissions/page.js      # ishlarni tekshirish
+        │       ├── courses/…/page.js        # kurslar; [id] — kurs va uning darslari
+        │       ├── lessons/[id]/page.js     # dars muharriri: matn, so'zlar, rasmlar, doska, test, uy vazifasi
         │       ├── categories/page.js
-        │       ├── courses/page.js
-        │       ├── lessons/page.js
-        │       ├── tests/page.js
-        │       ├── assignments/page.js
-        │       ├── submissions/page.js
-        │       ├── shop-items/page.js
-        │       ├── users/page.js            # faqat superAdmin
-        │       └── audit-logs/page.js       # faqat superAdmin
+        │       ├── top/page.js
+        │       ├── shop/page.js
+        │       ├── reports/page.js          # CSV yuklab olish
+        │       ├── team/page.js             # rollar, faqat superAdmin
+        │       └── log/page.js              # jurnal, faqat superAdmin
         ├── components/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
         │   ├── layout/        # Header, Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
         │   ├── auth/          # kirish va ro'yxatdan o'tish formalari
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
+        │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
         │   ├── cabinet/       # kabinet menyusi va sahifalari
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard
@@ -110,11 +112,11 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, theme, telegramId |
+| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, block { reason, until, at, by }, theme, telegramId |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, icon, track, level, status, country, flag |
-| lessons | courseId, title, content (Markdown), images, words, chessPosition, order |
+| lessons | courseId, title, content (Markdown), images, words, chessPosition, order, version |
 | tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
@@ -122,7 +124,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | progress | userId + courseId (unique), completedLessons, startedAt |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, purchase), sourceId, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, purchase, admin), sourceId, comment, key (unique) |
 | shopItems | type (frame, background, badge, hat, eyes, neck), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
 | purchases | userId + itemId (unique), price, createdAt |
 | auditLogs | adminId, action, target { type, id, name }, fields, details, createdAt |
@@ -136,7 +138,8 @@ Kurs qoidalari:
 - `track` — kurs yo'nalishi: `en | es | fr | de | ru | chess`. Oddiy kurslarda `null`.
 - `track + level` juftligi takrorlanmaydi. `track` yo'q kurslarga bu qoida tegishli emas.
 - `country` va `flag` faqat tillarda bor, `chess` da `null`. Ularni `track` bo'yicha backend qo'yadi.
-- Darssiz kursni `published` qilib bo'lmaydi. `published` kursning oxirgi darsi o'chirilmaydi.
+- Kursni `published` qilish uchun: tavsif, kamida bitta dars, birinchi darsda matn va test (`readinessService.js`). `published` kursdan bularni olib tashlab bo'lmaydi.
+- Dars muharriri darsni, testni va vazifalarni bitta so'rovda saqlaydi. `lessons.version` har o'zgarishda oshadi: dars boshqa joyda o'zgargan bo'lsa, 409 `LESSON_CHANGED`. Saqlanmagan o'zgarishlar brauzerda turadi (`lib/lessonDraft.js`).
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
 - Darslar tartib bilan ochiladi: o'tilganlari va birinchi o'tilmagani ochiq, qolganlari 403 `LESSON_LOCKED`. Dars, test, eslatma, sevimli va uy vazifasi shu tekshiruvdan o'tadi (`getLessonForStudent`).
@@ -154,6 +157,11 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - `graded` ishni o'quvchi o'zgartira olmaydi. Topshirilgan ishi bor vazifa va uning darsi o'chirilmaydi.
 - Sotib olingan mahsulot o'chirilmaydi va turi o'zgarmaydi, faqat `isActive: false` qilinadi.
 - Reytingga faqat `user` roli va 0 dan ko'p olmosi borlar kiradi. Olmos teng bo'lsa, o'rin ham teng.
+- Bloklash: sabab va muddat (1, 7, 30 kun yoki doimiy) majburiy. Barcha refresh-tokenlar o'chadi, access-token esa har so'rovda tekshiriladi, shuning uchun bloklash darhol ishlaydi. Muddat o'tsa, o'zi tugaydi. Admin faqat `user` ni, superAdmin `admin` ni ham bloklaydi. superAdmin'ni hech kim bloklay olmaydi.
+- O'quvchi email'ini faqat superAdmin ko'radi.
+- Olmosni qo'lda faqat superAdmin o'zgartiradi: sabab majburiy, o'quvchi uni tarixda ko'radi. `earned` va topdagi o'rin o'zgarmaydi. `requestId` takroriy so'rovdan saqlaydi.
+- Umumiy ko'rinish, top va hisobotlar faqat bazadagi yozuvlardan hisoblanadi va faqat `user` larni sanaydi. Hisoblanmaydigan narsa ko'rsatilmaydi.
+- Yangi do'kon buyumi faqat saytda rasmi bor kodlardan tanlanadi (`components/admin/shopDrawings.js`).
 - Admin o'zgartiradigan har bir amal `audited(...)` orqali bajariladi: amal va jurnal bitta tranzaksiyada. Jurnalga maydon nomlari yoziladi, qiymatlari emas.
 
 ## Olmos va jonlar
@@ -228,8 +236,16 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /telegram/webhook | maxfiy sarlavha |
 | CRUD /admin/categories, courses, lessons, tests, assignments, shop-items | admin |
 | GET /admin/submissions, PATCH /admin/submissions/:id | admin |
-| GET /admin/stats | admin |
-| GET /admin/users, PATCH /admin/users/:id/role | superAdmin |
+| PUT /admin/categories/:id/position, /admin/lessons/:id/position | admin |
+| GET, PUT /admin/lessons/:id/editor | admin |
+| GET /admin/submissions/counts | admin |
+| GET /admin/stats?days=7\|30\|90&tz=+05:00 | admin |
+| GET /admin/users, /admin/users/:id, /admin/users/:id/diamonds | admin, faqat `user` larni ko'radi |
+| PUT, DELETE /admin/users/:id/block | admin |
+| GET /admin/purchases | admin |
+| GET /admin/leaderboard?period=all\|week\|month | admin |
+| GET /admin/reports/students, courses, diamonds | admin |
+| POST /admin/users/:id/diamonds, PATCH /admin/users/:id/role | superAdmin |
 | GET /admin/audit-logs | superAdmin |
 
 ## Xavfsizlik (majburiy)
@@ -309,7 +325,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - [x] 8. Sinov uchun deploy. `trust proxy` ni hostingga moslash. Umumiy rate limit kirgan foydalanuvchilar uchun IP emas, `userId` bo'yicha hisoblansin: aks holda bitta maktab tarmog'idagi butun sinf 429 xatosini oladi
 - [x] 9. Next.js: mavzu, kirish, katalog, kurs, dars, test
 - [x] 10. O'quvchi kabineti `/learn` (namuna: `design/cabinet.html`): mehmon yo'li, darslar zinasi, bir nechta kurs, so'zlar va talaffuz, uy vazifalari, sevimlilar, eslatmalar, kun topshiriqlari, shaxmat masalasi, top, do'kon, profil
-- [ ] 11. Admin paneli, mobil ko'rinish
+- [x] 11. Admin paneli `/admin` (namuna: `design/admin.html`), mobil ko'rinish
 - [ ] 12. Telegram bot: /start, /words, /translate, /test, /grammar, /speak, /unlink va vazifa tekshirilgani haqida xabar
 - [ ] 13. AI yordamchi
 - [ ] 14. Xavfsizlikni tekshirish, testlar, Swagger
@@ -319,9 +335,13 @@ Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi,
 
 ### Qayerda to'xtadik (2026-12-18)
 
-10-qadam tayyor, `main` ga qo'shilgan. Keyingisi — 11-qadam: admin paneli, namunasi `design/admin.html`.
+11-qadam tayyor, `main` ga qo'shilgan. Keyingisi — 12-qadam: Telegram bot.
 
 Foydalanuvchi bergan tartib: har bir qism alohida branch'da, tekshirilgach commit, `main` ga merge va push. `main` ga push darhol saytga chiqadi. Tekshiruv `klevio_test` da, keyin faqat u o'chiriladi.
+
+## Потом (admin paneli uchun, hozir qilinmaydi va menyuda ko'rsatilmaydi)
+
+Moderatorlar, o'quvchilarga xabarlar, darsga shikoyatlar, savat (o'chirilganini qaytarish), sozlamalar, kod bilan kirish, zaxira nusxalar. Ular `design/admin.html` da bor, lekin foydalanuvchi so'ramaguncha qilinmaydi. Klevio'da XP va Premium yo'q.
 
 ## Keyingi bosqichlar (hozir qilinmaydi)
 
