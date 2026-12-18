@@ -1,6 +1,10 @@
 // На каком языке читать слова. Направление курса (track) → язык голоса
 const LANGUAGES = { en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU' };
 const VOICES_WAIT_MS = 1500;
+const RATE = 0.9;
+const SLOW_RATE = 0.6;
+
+let latest = 0; // номер последней просьбы: пока ждали голоса, могли нажать другое или уйти
 
 export function canSpeak(track) {
   return track in LANGUAGES;
@@ -37,29 +41,38 @@ async function findVoice(language) {
   return found?.voice ?? null;
 }
 
-// Читает слово вслух. false: голоса для этого языка на устройстве нет или он не сработал
-export async function speak(text, track) {
+// Читает текст вслух. Ответ:
+// ended — дочитали, stopped — прервали,
+// failed — голоса для этого языка на устройстве нет или он не сработал
+export async function speak(text, track, { isSlow = false } = {}) {
   if (!('speechSynthesis' in window)) {
-    return false;
+    return 'failed';
   }
+  latest += 1;
+  const number = latest;
   const voice = await findVoice(LANGUAGES[track]);
+  if (latest !== number) {
+    return 'stopped';
+  }
   if (!voice) {
-    return false;
+    return 'failed';
   }
 
-  window.speechSynthesis.cancel(); // прошлое слово не договариваем
+  window.speechSynthesis.cancel(); // прошлый текст не договариваем
   return new Promise((resolve) => {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voice;
     utterance.lang = voice.lang;
-    utterance.rate = 0.9;
-    utterance.onend = () => resolve(true);
+    utterance.rate = isSlow ? SLOW_RATE : RATE;
+    utterance.onend = () => resolve('ended');
     // interrupted и canceled: человек сам нажал на другое слово
-    utterance.onerror = ({ error }) => resolve(['interrupted', 'canceled'].includes(error));
+    utterance.onerror = ({ error }) =>
+      resolve(['interrupted', 'canceled'].includes(error) ? 'stopped' : 'failed');
     window.speechSynthesis.speak(utterance);
   });
 }
 
 export function stopSpeaking() {
+  latest += 1;
   window.speechSynthesis?.cancel();
 }

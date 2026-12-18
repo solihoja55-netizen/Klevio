@@ -57,8 +57,8 @@ export function WordsTab({ draft: { words }, change }) {
   return (
     <>
       <p className={styles.soft}>{t.wordsHint}</p>
-      {words.map(({ word, translation }, i) => (
-        <div key={i} className={editorStyles.pair}>
+      {words.map(({ word, translation, picture }, i) => (
+        <div key={i} className={`${editorStyles.pair} ${editorStyles.triple}`}>
           <Input
             label={fill(t.wordN, { n: i + 1 })}
             hideLabel
@@ -74,6 +74,14 @@ export function WordsTab({ draft: { words }, change }) {
             value={translation}
             onChange={(event) => edit(i, { translation: event.target.value })}
             maxLength={200}
+          />
+          <Input
+            label={fill(t.pictureN, { n: i + 1 })}
+            hideLabel
+            placeholder={t.picture}
+            value={picture ?? ''}
+            onChange={(event) => edit(i, { picture: event.target.value })}
+            maxLength={16}
           />
           <Button
             variant="danger"

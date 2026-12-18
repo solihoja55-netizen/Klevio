@@ -1,0 +1,60 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.back:focus-visible {
+  outline-color: currentColor;
+}
+
+.favorite {
+  margin: 14px 0;
+}
+
+/* Сколько колонок, решает ширина блоков, а не экрана: рядом бывает меню кабинета */
+.blocks {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+@container (min-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.details {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border: 2px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 24px;
+}
+
+.details summary {
+  padding: 8px 0;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.explanation {
+  padding: 10px 0;
+}

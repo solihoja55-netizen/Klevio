@@ -48,6 +48,16 @@
   grid-row: 1;
 }
 
+/* Вкладка «Оформление» */
+.visual {
+  margin-top: 16px;
+}
+
+.choices {
+  display: grid;
+  gap: 0 14px;
+}
+
 .thumb {
   grid-column: 1 / -1;
   max-width: 220px;
@@ -73,6 +83,11 @@
 
 .questionHead h2 {
   margin: 0;
+  font-size: 19px;
+}
+
+.question > h2 {
+  margin: 0 0 14px;
   font-size: 19px;
 }
 
@@ -137,5 +152,18 @@
 
   .pair > button {
     grid-column: 3;
+  }
+
+  /* Третье поле — картинка, ей хватает узкой колонки */
+  .triple {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 130px auto;
+  }
+
+  .triple > button {
+    grid-column: 4;
+  }
+
+  .choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

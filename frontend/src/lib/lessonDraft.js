@@ -11,6 +11,18 @@ const FEN =
   /^([1-8pnbrqkPNBRQK]{1,8}\/){7}[1-8pnbrqkPNBRQK]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
 
 export const EMPTY_QUESTION = { text: '', options: ['', '', ''], correct: 0, explanation: '' };
+// Оформление урока: сразу по одной пустой строке в каждом списке
+export const EMPTY_VISUAL = {
+  scene: 'school',
+  hero: 'book',
+  friend: 'robot',
+  bubble: '',
+  lead: '',
+  rule: [{ left: '', right: '' }],
+  note: '',
+  examples: [{ text: '', translation: '', picture: '' }],
+  reading: { title: '', lines: [{ text: '', translation: '' }] },
+};
 export const EMPTY_ASSIGNMENT = { title: '', description: '', maxScore: '10' };
 
 export function toDraft(lesson) {
@@ -19,6 +31,7 @@ export function toDraft(lesson) {
     title: lesson.title,
     content: lesson.content,
     words: lesson.words,
+    visual: lesson.visual ?? null,
     images: lesson.images,
     fen: lesson.chessPosition ?? '',
     minutes: lesson.test ? String(lesson.test.timeLimit / 60) : DEFAULT_MINUTES,
@@ -38,10 +51,13 @@ export function toBody(draft) {
     version: draft.version,
     title: draft.title.trim(),
     content: draft.content,
-    words: draft.words.map(({ word, translation }) => ({
+    // Пустую картинку не отправляем: undefined в запрос не попадает
+    words: draft.words.map(({ word, translation, picture }) => ({
       word: word.trim(),
       translation: translation.trim(),
+      picture: picture?.trim() || undefined,
     })),
+    visual: draft.visual && trimAll(draft.visual),
     images: draft.images.map(({ url, alt }) => ({ url: url.trim(), alt: alt.trim() })),
     chessPosition: draft.fen.trim() || null,
     test:
@@ -65,6 +81,17 @@ export function toBody(draft) {
   };
 }
 
+// Убирает пробелы по краям у всех строк, в том числе внутри списков
+function trimAll(value) {
+  if (typeof value === 'string') {
+    return value.trim();
+  }
+  if (Array.isArray(value)) {
+    return value.map(trimAll);
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, trimAll(item)]));
+}
+
 // Есть ли разница между черновиками. Версию не сравниваем: она не часть урока
 export function isSameDraft(a, b) {
   return (
@@ -82,7 +109,7 @@ function isBetween(value, min, max) {
 
 // Ошибки текстом: в какой части урока и что исправить. Сервер проверяет то же самое ещё раз
 export function findErrors(draft) {
-  const { title, words, images, chessPosition, test, assignments } = toBody(draft);
+  const { title, words, visual, images, chessPosition, test, assignments } = toBody(draft);
   const errors = [];
 
   if (title.length < 2) {
@@ -90,6 +117,9 @@ export function findErrors(draft) {
   }
   if (words.some(({ word, translation }) => !word || !translation)) {
     errors.push(t.words);
+  }
+  if (visual && !isVisualFilled(visual)) {
+    errors.push(t.visual);
   }
   if (images.some(({ url, alt }) => !url.startsWith('https://') || !URL.canParse(url) || !alt)) {
     errors.push(t.images);
@@ -109,6 +139,16 @@ export function findErrors(draft) {
     errors.push(t.maxScore);
   }
   return errors;
+}
+
+// Пустым может быть только перевод: он нужен не в каждом курсе
+function isVisualFilled({ bubble, lead, note, rule, examples, reading }) {
+  return (
+    [bubble, lead, note, reading.title].every(Boolean) &&
+    rule.every(({ left, right }) => left && right) &&
+    examples.every(({ text, picture }) => text && picture) &&
+    reading.lines.every(({ text }) => text)
+  );
 }
 
 function findTestErrors({ timeLimit, questions }) {
