@@ -1,0 +1,95 @@
+.goods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 20px;
+}
+
+.item form {
+  margin-top: auto;
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  height: 104px;
+  border-radius: 14px;
+  background: #cfe0ff;
+}
+
+.off {
+  opacity: 0.4;
+}
+
+.drawings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.drawings legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.drawings label {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 100px;
+  border: 4px solid transparent;
+  border-radius: 14px;
+  background: #cfe0ff;
+  cursor: pointer;
+}
+
+.drawings label:has(:checked) {
+  border-color: var(--primary);
+}
+
+.drawings label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+}
+
+/* Кружок не виден, но с клавиатуры до него можно дойти */
+.drawings input {
+  position: absolute;
+  opacity: 0;
+}
+
+.purchases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.purchases li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.purchases li + li {
+  border-top: 1px solid var(--line);
+}
+
+.purchases b {
+  flex: none;
+}

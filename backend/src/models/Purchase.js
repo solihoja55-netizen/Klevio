@@ -14,4 +14,7 @@ const purchaseSchema = new Schema(
 // Один товар покупают один раз
 purchaseSchema.index({ userId: 1, itemId: 1 }, { unique: true });
 
+// Для последних покупок в админ-панели
+purchaseSchema.index({ createdAt: -1 });
+
 export const Purchase = mongoose.model('Purchase', purchaseSchema);

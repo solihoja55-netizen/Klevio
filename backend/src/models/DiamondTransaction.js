@@ -17,4 +17,7 @@ const diamondTransactionSchema = new Schema(
   { timestamps: { createdAt: true, updatedAt: false } },
 );
 
+// Для обзора и топа за неделю
+diamondTransactionSchema.index({ createdAt: -1 });
+
 export const DiamondTransaction = mongoose.model('DiamondTransaction', diamondTransactionSchema);

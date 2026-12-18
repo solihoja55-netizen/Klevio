@@ -16,6 +16,10 @@ export async function listMyPurchases(req, res) {
 }
 
 // Для админа
+export async function listRecentPurchases(req, res) {
+  res.json({ data: await shopService.listRecentPurchases() });
+}
+
 export async function adminList(req, res) {
   const { items, meta } = await shopService.listAllItems(req.validQuery);
   res.json({ data: items, meta });
