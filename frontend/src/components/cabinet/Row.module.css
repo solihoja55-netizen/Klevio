@@ -1,0 +1,47 @@
+.list {
+  max-width: 620px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 2px solid var(--line);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+.avatar svg {
+  width: 33px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.title small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+}

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { StudentOnly } from '@/components/auth/StudentOnly';
 import { AccessError } from '@/components/lesson/AccessError';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
@@ -15,17 +14,8 @@ import { TestRules } from './TestRules';
 
 const t = ru.test;
 
-export function TestView({ id }) {
-  return (
-    <StudentOnly title={t.guestTitle} path={`/tests/${id}`}>
-      {/* key: если вошёл другой ученик, всё загружается заново */}
-      {(user) => <StudentTest key={user._id} id={id} />}
-    </StudentOnly>
-  );
-}
-
 // Правила → «Начать» → вопросы. Если попытка уже начата, сразу вопросы
-function StudentTest({ id }) {
+export function TestView({ id }) {
   const { data: test, error, reload } = useApi(`/tests/${encodeURIComponent(id)}`);
   const [attempt, setAttempt] = useState(null);
   const [startError, setStartError] = useState('');

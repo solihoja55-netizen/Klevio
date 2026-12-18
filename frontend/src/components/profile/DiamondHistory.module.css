@@ -1,0 +1,40 @@
+.list {
+  margin: 8px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 2px solid var(--line);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.text small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.plus,
+.minus {
+  flex: none;
+  color: var(--ok);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.minus {
+  color: var(--bad);
+}

@@ -1,0 +1,33 @@
+.layout {
+  display: grid;
+  gap: 34px;
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.banner {
+  margin-bottom: 26px;
+  padding: 22px clamp(18px, 3vw, 26px);
+  border-radius: 26px;
+}
+
+.banner h1 {
+  margin-bottom: 6px;
+}
+
+.banner p {
+  margin-bottom: 14px;
+}
+
+.banner [role='progressbar'] {
+  max-width: none;
+}
+
+@media (min-width: 1181px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 316px;
+    align-items: start;
+  }
+}

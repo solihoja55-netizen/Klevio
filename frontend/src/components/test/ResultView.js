@@ -2,7 +2,6 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { StudentOnly } from '@/components/auth/StudentOnly';
 import { Character } from '@/components/character/Character';
 import { HEROES } from '@/components/character/heroes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
@@ -11,7 +10,7 @@ import { Homework } from '@/components/lesson/Homework';
 import { Button } from '@/components/ui/Button';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
-import { useAuth } from '@/context/AuthContext';
+import { useCabinet } from '@/context/CabinetContext';
 import { useApi } from '@/hooks/useApi';
 import ru from '@/locales/ru.json';
 import { AnswerReview } from './AnswerReview';
@@ -21,14 +20,6 @@ import styles from './ResultView.module.css';
 const t = ru.result;
 
 export function ResultView({ id }) {
-  return (
-    <StudentOnly title={t.guestTitle} path={`/attempts/${id}`}>
-      {(user) => <StudentResult key={user._id} id={id} />}
-    </StudentOnly>
-  );
-}
-
-function StudentResult({ id }) {
   const router = useRouter();
   const { data: attempt, error, reload } = useApi(`/attempts/${encodeURIComponent(id)}`);
 
@@ -61,17 +52,17 @@ function getTitle({ status, lives, finishedAt, expiresAt }) {
 }
 
 function Result({ attempt }) {
-  const { refreshUser } = useAuth();
+  const { refresh } = useCabinet();
   // Из урока берём героя и домашнее задание. Если он не загрузился, результат всё равно покажем
   const { data: lesson, isLoading } = useApi(`/lessons/${attempt.lessonId}`);
   const isPassed = attempt.status === 'passed';
 
-  // Алмазы уже начислены: обновляем число в шапке
+  // Алмазы начислены, следующий урок открыт: обновляем кабинет
   useEffect(() => {
     if (isPassed) {
-      refreshUser();
+      refresh();
     }
-  }, [isPassed, refreshUser]);
+  }, [isPassed, refresh]);
 
   if (isLoading) {
     return (
@@ -90,10 +81,14 @@ function Result({ attempt }) {
           {isPassed ? <Team hero={hero} /> : <SadHero hero={hero} />}
           <DiamondSum attempt={attempt} />
           <div className={styles.buttons}>
-            <Button href={`/lessons/${attempt.lessonId}`}>
-              {isPassed ? t.toLesson : t.repeatLesson}
+            {isPassed ? (
+              <Button href="/learn">{t.next}</Button>
+            ) : (
+              <Button href={`/lessons/${attempt.lessonId}`}>{t.repeatLesson}</Button>
+            )}
+            <Button href={`/tests/${attempt.testId}`} variant="plain">
+              {t.again}
             </Button>
-            <Button href={`/tests/${attempt.testId}`}>{t.again}</Button>
           </div>
         </div>
         <AnswerReview questions={attempt.questions} isPassed={isPassed} />

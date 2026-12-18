@@ -1,14 +1,16 @@
-import { useState } from 'react';
-import { Banner } from '@/components/course/Banner';
+import { useEffect, useState } from 'react';
+import { BackLink } from '@/components/course/BackLink';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { hasFlag } from '@/components/course/Flag';
 import { Section } from '@/components/ui/Section';
+import { useCabinet } from '@/context/CabinetContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
 import { fill } from '@/lib/text';
 import ru from '@/locales/ru.json';
 import { ChessBoard } from './ChessBoard';
 import { Homework } from './Homework';
+import styles from './LessonContent.module.css';
 import { LessonFinish } from './LessonFinish';
 import { LessonNav } from './LessonNav';
 import { Figure, LessonText } from './LessonText';
@@ -18,6 +20,7 @@ import { WordCards } from './WordCards';
 const t = ru.lesson;
 
 export function LessonContent({ initialLesson, userId }) {
+  const { selectCourse, refresh } = useCabinet();
   const [lesson, setLesson] = useState(initialLesson);
   usePageTitle(lesson.title);
 
@@ -25,23 +28,26 @@ export function LessonContent({ initialLesson, userId }) {
   const hero = getCategoryHero(course.category?.slug);
   const index = course.lessons.findIndex(({ _id }) => _id === lesson._id);
 
+  // Урок могли открыть по ссылке из другого курса: меню показывает курс этого урока
+  useEffect(() => {
+    selectCourse(course._id);
+  }, [course._id, selectCourse]);
+
   async function markCompleted() {
     await api('PUT', `/lessons/${lesson._id}/complete`);
     // Сервер открыл домашнее задание: получаем урок заново, уже с его условием
     const { data } = await api('GET', `/lessons/${lesson._id}`);
     setLesson(data);
+    refresh();
   }
 
   return (
     <>
-      <Banner
-        hero={hero}
-        heroState={lesson.isCompleted ? 'win' : 'idle'}
-        back={{ href: `/courses/${course._id}`, text: course.title }}
-        title={lesson.title}
-      >
-        <p>{fill(t.position, { number: index + 1, total: course.lessons.length })}</p>
-      </Banner>
+      <BackLink href="/learn" text={t.toLessons} />
+      <h1 className={styles.title}>{lesson.title}</h1>
+      <p className={styles.position}>
+        {fill(t.position, { number: index + 1, total: course.lessons.length })}
+      </p>
       <Section>
         {lesson.content.trim() ? <LessonText text={lesson.content} /> : <p>{t.empty}</p>}
         {lesson.images.map((image, i) => (
@@ -50,14 +56,14 @@ export function LessonContent({ initialLesson, userId }) {
         {lesson.chessPosition && <ChessBoard fen={lesson.chessPosition} />}
       </Section>
       {lesson.words.length > 0 && (
-        <Section tone="tint">
+        <Section>
           <WordCards words={lesson.words} hero={hero} isLanguage={hasFlag(course.track)} />
         </Section>
       )}
       <Section>
         <NoteEditor lessonId={lesson._id} userId={userId} />
       </Section>
-      <Section tone="tint">
+      <Section>
         <LessonFinish
           test={lesson.test}
           isCompleted={lesson.isCompleted}
@@ -68,7 +74,11 @@ export function LessonContent({ initialLesson, userId }) {
         )}
       </Section>
       <Section>
-        <LessonNav previous={course.lessons[index - 1]} next={course.lessons[index + 1]} />
+        {/* Следующий урок сервер откроет, только когда пройден этот */}
+        <LessonNav
+          previous={course.lessons[index - 1]}
+          next={lesson.isCompleted ? course.lessons[index + 1] : undefined}
+        />
       </Section>
     </>
   );

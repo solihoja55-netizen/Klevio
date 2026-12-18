@@ -27,6 +27,24 @@
   color: #0f57c4;
 }
 
+.plain {
+  flex: none;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 15px;
+  box-shadow: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.plain:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
 /* Кнопка «вдавливается» */
 .button:not(:disabled):active {
   transform: translateY(4px);

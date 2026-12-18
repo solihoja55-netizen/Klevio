@@ -69,6 +69,9 @@ function UserPanel({ user }) {
       <span className={styles.avatar}>
         <Character hero={user.hero} wear={getWear(user.equipped)} decorative />
       </span>
+      <Link href="/learn" className={styles.link}>
+        {t.cabinet}
+      </Link>
       <span className={styles.name} title={user.name}>
         {user.name}
       </span>

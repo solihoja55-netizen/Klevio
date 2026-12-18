@@ -1,0 +1,22 @@
+.page {
+  max-width: 720px;
+}
+
+.page h1 {
+  overflow-wrap: anywhere;
+}
+
+.page h2 {
+  font-size: 24px;
+}
+
+.page section {
+  margin-bottom: 36px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 26px;
+}

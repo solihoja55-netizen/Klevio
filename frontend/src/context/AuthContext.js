@@ -41,6 +41,11 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  // Ставит данные ученика из ответа сервера, например после изменения профиля
+  const updateUser = useCallback((data) => {
+    setUser((current) => (current?._id === data._id ? data : current));
+  }, []);
+
   // Человек вернулся на вкладку: алмазы могли измениться в другой
   const isUser = status === 'user';
   useEffect(() => {
@@ -57,7 +62,7 @@ export function AuthProvider({ children }) {
   }, [isUser, refreshUser]);
 
   return (
-    <AuthContext value={{ user, status, restore, refreshUser, login, register, logout }}>
+    <AuthContext value={{ user, status, restore, refreshUser, updateUser, login, register, logout }}>
       {children}
     </AuthContext>
   );

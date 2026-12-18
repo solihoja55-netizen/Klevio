@@ -1,0 +1,93 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
+import { GuestNotice } from '@/components/auth/GuestNotice';
+import { Character } from '@/components/character/Character';
+import { getWear } from '@/components/character/getWear';
+import { SiteFrame } from '@/components/layout/SiteFrame';
+import { Diamond } from '@/components/ui/Diamond';
+import { useAuth } from '@/context/AuthContext';
+import { CabinetProvider, useCabinet } from '@/context/CabinetContext';
+import { useTheme } from '@/context/ThemeContext';
+import ru from '@/locales/ru.json';
+import { CabinetNav } from './CabinetNav';
+import styles from './CabinetShell.module.css';
+import { CourseDialog } from './CourseDialog';
+
+const t = ru.cabinet;
+
+// Кабинет только для вошедших. Гость видит обычный сайт и объяснение
+export function CabinetShell({ children }) {
+  const { user, status } = useAuth();
+  const pathname = usePathname();
+
+  if (status !== 'user') {
+    return (
+      <SiteFrame>
+        <GuestNotice title={t.guestTitle} path={pathname} />
+      </SiteFrame>
+    );
+  }
+  // key: если вошёл другой ученик, всё загружается заново
+  return (
+    <CabinetProvider key={user._id} user={user}>
+      <Shell>{children}</Shell>
+    </CabinetProvider>
+  );
+}
+
+function Shell({ children }) {
+  const { toast, dialog } = useCabinet();
+  useAccountTheme();
+
+  return (
+    <div className={styles.app}>
+      <CabinetNav />
+      <main className={styles.main}>
+        <TopBar />
+        {children}
+      </main>
+      {dialog && <CourseDialog />}
+      {/* Блок есть всегда: программа чтения экрана замечает только новый текст внутри него */}
+      <div className={styles.toast} role="status">
+        {toast && <p>{toast.text}</p>}
+      </div>
+    </div>
+  );
+}
+
+function TopBar() {
+  const { user, current, setDialog } = useCabinet();
+
+  return (
+    <div className={styles.bar}>
+      {current && (
+        <button type="button" className={styles.course} onClick={() => setDialog('mine')}>
+          {current.course.title}
+        </button>
+      )}
+      <span className={styles.diamonds}>
+        {user.diamonds.balance} <Diamond />
+        <span className="visually-hidden">{ru.header.diamonds}</span>
+      </span>
+      <Link href="/learn/profile" className={styles.me} aria-label={t.nav.profile}>
+        <Character hero={user.hero} wear={getWear(user.equipped)} decorative />
+      </Link>
+    </div>
+  );
+}
+
+// На новом устройстве своего выбора темы ещё нет: берём тёмную, если её включили в профиле
+function useAccountTheme() {
+  const { user } = useCabinet();
+  const { hasSavedTheme, setTheme } = useTheme();
+
+  useEffect(() => {
+    if (user.theme === 'dark' && !hasSavedTheme()) {
+      setTheme('dark');
+    }
+    // Только при входе в кабинет: дальше тему меняет сам ученик
+  }, []);
+}

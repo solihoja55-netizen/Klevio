@@ -1,0 +1,13 @@
+.tag {
+  flex: none;
+  padding: 3px 11px;
+  border-radius: 10px;
+  background: var(--tint);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}

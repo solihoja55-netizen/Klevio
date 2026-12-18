@@ -8,18 +8,14 @@ import { Section } from '@/components/ui/Section';
 import { useAuth } from '@/context/AuthContext';
 import { withNext } from '@/lib/safePath';
 import ru from '@/locales/ru.json';
-import styles from './StudentOnly.module.css';
+import styles from './GuestNotice.module.css';
 
 const t = ru.auth.only;
 
-// Страница только для вошедших. Гость видит объяснение и после входа вернётся на path.
-// children — функция, она получает ученика
-export function StudentOnly({ title, path, children }) {
-  const { user, status, restore } = useAuth();
+// Что видит в кабинете тот, кто ещё не вошёл. После входа он вернётся на path
+export function GuestNotice({ title, path }) {
+  const { status, restore } = useAuth();
 
-  if (status === 'user') {
-    return children(user);
-  }
   return (
     <Section>
       {status === 'loading' && <Loader />}
@@ -30,7 +26,9 @@ export function StudentOnly({ title, path, children }) {
         <EmptyState titleAs="h1" title={title} text={t.text}>
           <div className={styles.buttons}>
             <Button href={withNext('/login', path)}>{t.login}</Button>
-            <Button href={withNext('/register', path)}>{t.register}</Button>
+            <Button href="/courses" variant="plain">
+              {t.choose}
+            </Button>
           </div>
         </EmptyState>
       )}

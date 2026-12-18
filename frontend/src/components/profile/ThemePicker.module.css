@@ -1,0 +1,22 @@
+.themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.theme {
+  min-height: 50px;
+  padding: 0 22px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 17px;
+  background: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--tint);
+}
