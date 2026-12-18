@@ -1,9 +1,23 @@
+.columns {
+  display: grid;
+  gap: 34px;
+}
+
+.columns > * {
+  min-width: 0;
+}
+
 .flag {
   margin-bottom: 14px;
 }
 
-/* Описание пишет админ: сохраняем его абзацы */
-.description {
-  overflow-wrap: break-word;
-  white-space: pre-line;
+.action {
+  margin-top: 24px;
+}
+
+@media (min-width: 821px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
 }

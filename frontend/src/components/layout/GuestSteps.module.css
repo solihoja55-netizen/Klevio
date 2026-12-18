@@ -1,0 +1,17 @@
+.steps {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+  margin-bottom: 22px;
+}
+
+.steps i {
+  flex: 1;
+  height: 12px;
+  border-radius: 7px;
+  background: var(--line);
+}
+
+.steps .done {
+  background: #2f9e63;
+}

@@ -68,6 +68,11 @@
     align-items: start;
   }
 
+  .grid.withCard {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
   .stage {
     position: sticky;
     top: 24px;
