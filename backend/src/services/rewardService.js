@@ -1,5 +1,6 @@
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { AppError } from '../utils/AppError.js';
+import { dayKey, nextDay } from '../utils/day.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { changeDiamonds } from './diamondService.js';
@@ -8,13 +9,7 @@ const DAILY_REWARD = 3;
 
 // В ключе есть дата, поэтому за один день ключ всегда одинаковый
 function dailyKey(userId, now) {
-  const day = now.toISOString().slice(0, 10); // дата по UTC, например 2026-12-16
-  return `daily:${userId}:${day}`;
-}
-
-// Следующая полночь по UTC
-function nextDay(now) {
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+  return `daily:${userId}:${dayKey(now)}`;
 }
 
 export async function getDailyReward(userId) {

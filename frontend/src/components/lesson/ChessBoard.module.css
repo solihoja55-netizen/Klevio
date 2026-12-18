@@ -26,6 +26,22 @@
   background: #b593ff;
 }
 
+.marked {
+  background: #ffc83d;
+}
+
+button.square {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+button.square:focus-visible {
+  z-index: 1;
+  outline: 3px solid #16294d;
+  outline-offset: -4px;
+}
+
 /* Белая фигура с тёмным контуром. paint-order рисует контур под заливкой, снаружи буквы */
 .white {
   color: #fff;

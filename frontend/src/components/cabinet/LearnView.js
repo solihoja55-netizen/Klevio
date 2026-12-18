@@ -15,6 +15,7 @@ import { CourseGate } from './CourseGate';
 import styles from './LearnView.module.css';
 import { LessonStairs } from './LessonStairs';
 import { Panel } from './Panel';
+import { TaskList } from './TaskList';
 
 const t = ru.cabinet.learn;
 
@@ -34,6 +35,9 @@ export function LearnView() {
             )}
           </div>
           <aside>
+            <Panel title={ru.cabinet.nav.tasks}>
+              <TaskList />
+            </Panel>
             <Panel title={t.moreTitle}>
               <p>{t.moreText}</p>
               <Button variant="plain" onClick={() => setDialog('all')}>
