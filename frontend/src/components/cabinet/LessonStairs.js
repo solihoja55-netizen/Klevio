@@ -23,7 +23,7 @@ export function LessonStairs({ lessons, progress, hero }) {
           <>
             <b className={styles.number}>{i + 1}</b>
             <span className={styles.title}>
-              {title}
+              <bdi>{title}</bdi>
               <small>{t[state]}</small>
             </span>
             {isDone && <DoneIcon />}

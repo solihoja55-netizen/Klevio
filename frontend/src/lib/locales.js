@@ -18,6 +18,9 @@ export const LOCALES = [
   { code: 'kk', name: 'Қазақша', isRare: true },
   { code: 'ky', name: 'Кыргызча', isRare: true },
   { code: 'tg', name: 'Тоҷикӣ', isRare: true },
+  { code: 'tk', name: 'Türkmençe', isRare: true },
+  { code: 'ar', name: 'العربية', dir: 'rtl' },
+  { code: 'fa', name: 'فارسی', dir: 'rtl' },
 ];
 
 // Этот язык берём, если нет нужного языка или перевода

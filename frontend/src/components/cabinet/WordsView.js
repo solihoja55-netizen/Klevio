@@ -45,7 +45,9 @@ function Words({ course }) {
           lessons.map(({ _id, title, words }) => (
             <section key={_id} className={styles.lesson}>
               <div className={styles.head}>
-                <h2>{title}</h2>
+                <h2>
+                  <bdi>{title}</bdi>
+                </h2>
                 <Link href={`/lessons/${_id}`}>{t.repeat}</Link>
               </div>
               <WordDeck words={words} track={course.track} />

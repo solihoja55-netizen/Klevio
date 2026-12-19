@@ -12,7 +12,7 @@ export function Row({ hero, wear, title, text, children }) {
         <Character hero={hero} wear={wear} decorative />
       </span>
       <span className={styles.title}>
-        {title}
+        <bdi>{title}</bdi>
         {text && <small>{text}</small>}
       </span>
       {children}

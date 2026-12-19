@@ -40,10 +40,10 @@ export function WordDeck({ words, track, onOpen }) {
                 <span className={styles.inner}>
                   {/* aria-hidden: вслух читается только видимая сторона */}
                   <span className={styles.side} aria-hidden={isFlipped} lang={getCourseLang(track)}>
-                    {word}
+                    <span dir="auto">{word}</span>
                   </span>
                   <span className={`${styles.side} ${styles.back}`} aria-hidden={!isFlipped}>
-                    {translation}
+                    <span dir="auto">{translation}</span>
                   </span>
                 </span>
               </button>

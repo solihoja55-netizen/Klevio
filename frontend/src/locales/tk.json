@@ -1,0 +1,1098 @@
+{
+  "meta": {
+    "title": "Klevio: mugt okuw platformasy",
+    "description": "Diller, küşt, matematika we IT. Kurs saýlaň, sapaklary geçiň we almaz toplaň."
+  },
+  "common": {
+    "retry": "Täzeden synanyş",
+    "toHome": "Baş sahypa",
+    "close": "Ýap",
+    "more": "Ýene görkez"
+  },
+  "header": {
+    "menu": "Esasy menýu",
+    "courses": "Kurslar",
+    "toggleTheme": "Açyk ýa-da garaňky tema geç",
+    "login": "Gir",
+    "register": "Hasaba al",
+    "logout": "Çyk",
+    "loggingOut": "Çykylýar…",
+    "logoutError": "Çykyp bolmady. Täzeden synanyşyň.",
+    "diamonds": "Almazlar",
+    "loading": "Ýüklenýär…",
+    "offline": "Serwer bilen aragatnaşyk ýok",
+    "retry": "Gaýtala",
+    "cabinet": "Okuwçy otagy",
+    "language": "Dil öwren"
+  },
+  "footer": {
+    "about": "Mugt okuw platformasy"
+  },
+  "loading": {
+    "text": "Ýüklenýär…",
+    "slow": "Serwer oýanýar, garaşyň",
+    "slowHint": "Adatça bu bir minutdan köp wagt almaýar."
+  },
+  "error": {
+    "title": "Bir zat nädogry boldy",
+    "text": "Amal ýerine ýetmedi. Täzeden synanyşyň.",
+    "noAnswer": "Serwer jogap bermeýär. Birazdan täzeden synanyşyň."
+  },
+  "notFound": {
+    "title": "Beýle sahypa ýok",
+    "text": "Belki, salgyda ýalňyş bardyr ýa-da sahypa aýrylandyr."
+  },
+  "heroes": {
+    "book": "Klýowi",
+    "calc": "Plýusik",
+    "queen": "Gambit",
+    "robot": "Piksel",
+    "flask": "Bul",
+    "atom": "Atomik",
+    "bulb": "Lampik",
+    "globe": "Globik",
+    "pig": "Kopi",
+    "paint": "Mazok"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Açar sözi",
+    "success": "Taýýar! Açylýar…",
+    "login": {
+      "title": "Hoş geldiňiz!",
+      "text": "Okuwy dowam etmek üçin giriň.",
+      "submit": "Gir",
+      "sending": "Girilýär…",
+      "noAccount": "Entek hasabyňyz ýokmy?",
+      "toRegister": "Hasap aç"
+    },
+    "register": {
+      "title": "Kursuňyzy ýatda saklalyň",
+      "text": "Sapaklary we almazlary ýitirmezlik üçin hasap gerek.",
+      "submit": "Hasap açyp başla",
+      "sending": "Hasap açylýar…",
+      "hasAccount": "Hasabyňyz barmy?",
+      "toLogin": "Gir",
+      "name": "Ady",
+      "nameHint": "Ony reýtingde beýleki okuwçylar görer.",
+      "passwordHint": "Azyndan 8 belgi.",
+      "country": "Ýurt",
+      "countryPlaceholder": "Ýurdy saýlaň",
+      "countryLoading": "Ýurtlar ýüklenýär…",
+      "region": "Welaýat",
+      "regionPlaceholder": "Welaýaty saýlaň",
+      "firstLesson": "Birinji sapak: {title}"
+    },
+    "only": {
+      "text": "Sapaklar mugt, diňe hasap gerek. Girenden soň şu ýere gaýdyp gelersiňiz.",
+      "login": "Gir",
+      "choose": "Kurs saýla"
+    }
+  },
+  "home": {
+    "title": "Mugt okaň we almaz toplaň",
+    "text": "Diller, küşt, matematika we IT. Kurs saýlaň, sapaklary geçiň we sebitiňiziň reýtinginde ýokary galyň.",
+    "start": "Okuwa başla",
+    "stairs": "Klýowi, Plýusik, Gambit we Piksel bilim basgançagynda dur",
+    "how": {
+      "title": "Bu nähili işleýär",
+      "text": "Birinji sapakdan ilkinji almazlara çenli bary-ýogy dört ädim.",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "Kurs saýlaň",
+          "text": "Diller, küşt, IT we ýene ýedi bölüm."
+        },
+        {
+          "hero": "robot",
+          "title": "Sapagy geçiň",
+          "text": "Tekst, suratlar, ses we öz ýazgylaryňyz."
+        },
+        {
+          "hero": "queen",
+          "title": "Testi tabşyryň",
+          "text": "Bäş sowaldan başlap we üç jan."
+        },
+        {
+          "hero": "calc",
+          "title": "Almaz alyň",
+          "text": "Bir test üçin bäşe çenli. Her ýalňyş bir almaz azaldýar."
+        }
+      ]
+    },
+    "quiz": {
+      "title": "Gahryman saýlaň, ol size sowal berer",
+      "text": "Hasap açmak gerek däl, bu diňe türgenleşik.",
+      "heroes": "Gahrymanlar",
+      "wrong": "Tapmadyňyz. Täzeden synanyşyň.",
+      "questions": {
+        "book": {
+          "text": "«Kitap» iňlisçe nähili bolýar?",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "Dogry! Book — bu men."
+        },
+        "calc": {
+          "text": "7 × 8 näçe bolýar?",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "Dogry, 56. Çalt hasaplaýarsyňyz!"
+        },
+        "queen": {
+          "text": "Küşt tagtasynda näçe öýjük bar?",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "Dogry, 8 gezek 8 — 64."
+        },
+        "robot": {
+          "text": "Saýtyň görnüşine näme jogap berýär?",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "Dogry! CSS — bu reňkler, şriftler we aralyklar."
+        },
+        "flask": {
+          "text": "Ýaşamak üçin haýsy gazdan dem alýarys?",
+          "options": [
+            "Geliý",
+            "Kislorod",
+            "Wodorod"
+          ],
+          "correct": 1,
+          "explanation": "Dogry, bu kislorod, O₂."
+        },
+        "atom": {
+          "text": "Haýsy planeta Güne iň ýakyn?",
+          "options": [
+            "Merkuriý",
+            "Mars",
+            "Ýer"
+          ],
+          "correct": 0,
+          "explanation": "Dogry, bu Merkuriý."
+        },
+        "bulb": {
+          "text": "Hatary dowam ediň: 2, 4, 8, 16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "Dogry! Her san iki esse uly."
+        },
+        "globe": {
+          "text": "Iň uly okean haýsy?",
+          "options": [
+            "Ýuwaş okean",
+            "Atlantik okeany",
+            "Hindi okeany"
+          ],
+          "correct": 0,
+          "explanation": "Dogry, iň ulusy Ýuwaş okean."
+        },
+        "pig": {
+          "text": "Girdeji 100, çykdajy 70. Näçe süýşürip bolar?",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "Dogry: 100 − 70 = 30."
+        },
+        "paint": {
+          "text": "Gök we sary boýagy garsaň, näme bolar?",
+          "options": [
+            "Gyzyl",
+            "Ýaşyl",
+            "Ak"
+          ],
+          "correct": 1,
+          "explanation": "Dogry, ýaşyl bolar!"
+        }
+      }
+    },
+    "chess": {
+      "title": "Bir göçümde mat goýuň",
+      "text": "Göçüm aklaryňky. Ruh eýýäm saýlanan, onuň barjak öýjügine basyň.",
+      "board": "Küşt tagtasy",
+      "hint": "Maslahat: gara şaha öz pyýadalary päsgel berýär.",
+      "mate": "Mat! Şa gaçyp bilmeýär: öz pyýadalary ýoluny ýapdy.",
+      "rook": "Bu siziň ruhuňyz. Indi barjak öýjügine basyň.",
+      "notMate": "Beýle göçüm bolýar, ýöne bu mat däl.",
+      "blocked": "Ruhuň ýoluny öz şaňyz ýapýar.",
+      "notStraight": "Ruh diňe göni ýöreýär.",
+      "pieces": {
+        "whiteKing": "ak şa",
+        "whiteRook": "ak ruh",
+        "whitePawn": "ak pyýada",
+        "blackKing": "gara şa",
+        "blackPawn": "gara pyýada"
+      }
+    },
+    "tryOn": {
+      "title": "Çarçuwany we fony synap görüň",
+      "text": "Klevio dükanynda hemme zat diňe almaza satylýar, hakyky pul ýok.",
+      "frame": "Çarçuwa",
+      "background": "Fon",
+      "items": {
+        "frame-bronze": "Bürünç çarçuwa",
+        "frame-silver": "Kümüş çarçuwa",
+        "frame-gold": "Altyn çarçuwa",
+        "frame-diamond": "Almaz çarçuwa",
+        "background-sky": "«Asman» fony",
+        "background-space": "«Kosmos» fony"
+      }
+    },
+    "faq": {
+      "title": "Köp berilýän sowallar",
+      "items": [
+        {
+          "question": "Klevio hakykatdan hem mugtmy?",
+          "answer": "Hawa. Ähli kurslar, sapaklar we testler mugt. Almazy satyn alyp bolmaýar, ony diňe gazanyp bolýar."
+        },
+        {
+          "question": "Haýsy derejeden başlamaly?",
+          "answer": "Diller A0-dan, ýagny noldan başlanýar. Derejäni özüňiz saýlap bilersiňiz. Beýleki kurslarda dereje ýok: birinji sapakdan başlaň."
+        },
+        {
+          "question": "Ähli janlary ýitirsem näme bolar?",
+          "answer": "Testi täzeden geçmeli. Synanyşyklaryň sany çäklendirilmedik."
+        },
+        {
+          "question": "Satyn almak sebäpli reýtingdäki ornumy ýitirip bilerinmi?",
+          "answer": "Ýok. Orun galan almazlara däl-de, gazanylan ähli almazlara bagly."
+        }
+      ]
+    },
+    "team": {
+      "title": "Toparyňyz eýýäm ýygnandy",
+      "text": "Bir sapakdan başlaň, ol birnäçe minut alar.",
+      "choose": "Kurs saýla"
+    }
+  },
+  "courseCount": {
+    "one": "{count} kurs",
+    "other": "{count} kurs"
+  },
+  "catalog": {
+    "title": "Näme öwrenmek isleýärsiňiz?",
+    "pageTitle": "Kurslar",
+    "search": "Bölüm ýa-da kurs gözle",
+    "courses": "Kurslar",
+    "nothing": "Hiç zat tapylmady",
+    "nothingText": "Ýalňyş ýokmy, barlaň ýa-da başga söz ýazyp görüň.",
+    "empty": "Heniz bölüm ýok",
+    "emptyText": "Birazdan ýene geliň.",
+    "partial": "{total} netijeden ilkinji {shown} görkezildi. Gözlegi takyklaň.",
+    "text": "Bölüm saýlaň we kurslara serediň."
+  },
+  "category": {
+    "pageTitle": "Bölüm",
+    "back": "Ähli bölümler",
+    "notFound": "Beýle bölüm ýok",
+    "notFoundText": "Belki, salgyda ýalňyş bardyr. Ähli bölümlere serediň.",
+    "helper": "Size {hero} kömek eder.",
+    "empty": "Heniz kurs ýok",
+    "emptyText": "Bu bölümi entek taýýarlaýarys. Beýlekilere serediň.",
+    "other": "Beýleki kurslar",
+    "languages": "Dil",
+    "levels": "Derejeler",
+    "chooseLevel": "Basgançakda açyk derejäni saýlaň.",
+    "allSoon": "Sapaklar entek taýýarlanýar, şonuň üçin derejeler häzirlikçe ýapyk.",
+    "levelSoon": "{level} derejesi entek taýýarlanýar, ony heniz açyp bolmaýar.",
+    "tracks": {
+      "en": {
+        "name": "Iňlis dili",
+        "title": "Iňlis dilini näderejede gowy bilýärsiňiz?"
+      },
+      "es": {
+        "name": "Ispan dili",
+        "title": "Ispan dilini näderejede gowy bilýärsiňiz?"
+      },
+      "fr": {
+        "name": "Fransuz dili",
+        "title": "Fransuz dilini näderejede gowy bilýärsiňiz?"
+      },
+      "de": {
+        "name": "Nemes dili",
+        "title": "Nemes dilini näderejede gowy bilýärsiňiz?"
+      },
+      "ru": {
+        "name": "Rus dili",
+        "title": "Rus dilini näderejede gowy bilýärsiňiz?"
+      }
+    },
+    "languageLevels": {
+      "A0": "Noldan başlaýaryn",
+      "A1": "Käbir sözleri bilýärin",
+      "A2": "Ýönekeý sözlemler bilen gepleýärin",
+      "B1": "Özüm we meýilnamalarym barada aýdýaryn",
+      "B2": "Köp temada erkin gepleşýärin",
+      "C1": "Takyk we owadan geplemek isleýärin"
+    }
+  },
+  "course": {
+    "pageTitle": "Kurs",
+    "soon": "Ýakynda",
+    "open": "Açyk",
+    "soonClick": "Sapaklar entek taýýarlanýar",
+    "notFound": "Beýle kurs ýok",
+    "notFoundText": "Belki, salgyda ýalňyş bardyr ýa-da kurs aýrylandyr.",
+    "toCatalog": "Ähli kurslar",
+    "soonTitle": "Kurs entek taýýarlanýar",
+    "soonText": "Ony heniz başlap bolmaýar: sapaklary taýýarlaýarys. Soňrak geliň.",
+    "toOthers": "Beýleki kurslara seret",
+    "start": "Okuwa başla",
+    "starting": "Başlanýar…",
+    "loading": "Ýüklenýär…",
+    "progressError": "Öňegidişligiňizi ýükläp bolmady.",
+    "progress": "Geçilen sapaklar: {done} / {total}",
+    "lessons": "Ilkinji sapaklar",
+    "lessonsSoon": "Kurs taýýar bolanda sapaklaryň sanawy görner.",
+    "continue": "Dowam et",
+    "free": "Mugt",
+    "more": "We ýene {lessons}.",
+    "lessonCount": {
+      "one": "{count} sapak",
+      "other": "{count} sapak"
+    },
+    "reward": "Her test üçin 5-e çenli"
+  },
+  "lesson": {
+    "pageTitle": "Sapak",
+    "position": "{number}-nji sapak, jemi {total}",
+    "notFound": {
+      "title": "Beýle sapak ýok",
+      "text": "Belki, salgyda ýalňyş bardyr ýa-da sapak aýrylandyr."
+    },
+    "newTitle": "Ilki kursa başlaň",
+    "newText": "Sapaklar kurs başlananda açylýar. Bu mugt: kursy açyň we «Okuwa başla» düwmesine basyň.",
+    "toCourse": "Kursy aç",
+    "empty": "Bu sapagyň teksti entek taýýarlanýar.",
+    "footnotes": "Bellikler",
+    "board": "Küşt tagtasy",
+    "boardError": "Tagtadaky ýagdaýy görkezip bolmady.",
+    "turn": {
+      "w": "Göçüm aklaryňky.",
+      "b": "Göçüm garalaryňky."
+    },
+    "white": "Aklar",
+    "black": "Garalar",
+    "pieces": {
+      "k": "şa",
+      "q": "wezir",
+      "r": "ruh",
+      "b": "pil",
+      "n": "at",
+      "p": "pyýada"
+    },
+    "words": "Täze sözler",
+    "terms": "Täze düşünjeler",
+    "wordsTip": "Kartlara basyň, terjimesi arkasynda.",
+    "termsTip": "Kartlara basyň, düşündirişi arkasynda.",
+    "wordsOpened": "Açyldy: {opened} / {total}",
+    "note": {
+      "title": "Meniň ýazgym",
+      "placeholder": "Diňe siz görýärsiňiz",
+      "typing": "Entek ýatda saklanmady…",
+      "saving": "Ýatda saklanýar…",
+      "saved": "Ýatda saklandy",
+      "error": "Ýatda saklanmady. {reason} Tekst şu brauzerde galdy.",
+      "retry": "Täzeden ýatda sakla",
+      "loadError": "Ýazgyny ýükläp bolmady."
+    },
+    "finish": {
+      "testTitle": "Özüňizi barlaň",
+      "testText": "{questions}, wagt: {time}.",
+      "testNeeded": "Sapagy geçmek üçin testi tabşyryň.",
+      "questions": {
+        "one": "{count} sowal",
+        "other": "{count} sowal"
+      },
+      "test": "Testi geç",
+      "markTitle": "Hemmesi düşnüklimi?",
+      "markText": "Sapagy belläň, ol öňegidişligiňize goşular.",
+      "mark": "Sapak geçildi",
+      "marking": "Bellenýär…",
+      "done": "Sapak geçildi!"
+    },
+    "homework": {
+      "title": "Öý işi",
+      "afterTest": "Öý işi testden üstünlikli geçeniňizden soň açylar.",
+      "afterMark": "Öý işi «Sapak geçildi» düwmesine basanyňyzda açylar.",
+      "answer": "Jogabyňyz",
+      "url": "Işiň salgysy",
+      "urlHint": "Hökman däl. https:// bilen başlanýar",
+      "send": "Barlaga iber",
+      "resend": "Täzeden iber",
+      "sending": "Iberilýär…",
+      "submitted": "Barlaga iberildi. Barlanýança jogaby üýtgedip bolýar.",
+      "returned": "Iş yzyna gaýtaryldy. Ony düzediň we täzeden iberiň.",
+      "graded": "Baha: {score} / {max}",
+      "feedback": "Teswir: {text}"
+    },
+    "nav": "Beýleki sapaklar",
+    "previous": "Öňki sapak",
+    "next": "Indiki sapak",
+    "lockedTitle": "Sapak häzirlikçe ýapyk",
+    "lockedText": "Ol öňki sapagy geçeniňizde açylar.",
+    "toLessons": "Sapaklara",
+    "listen": "«{word}» sözüni diňle",
+    "noVoice": "Bu enjamda bu dil üçin ses ýok. Ony ulgam sazlamalarynda goşup bolýar.",
+    "favorite": {
+      "add": "Halanlara goş",
+      "remove": "Halanlardan aýyr",
+      "added": "Sapak halanlara goşuldy",
+      "removed": "Sapak halanlardan aýryldy"
+    },
+    "visual": {
+      "rule": "Düzgün",
+      "examples": "Mysallar",
+      "reading": "Okaýarys",
+      "listening": "Diňleýäris",
+      "translation": "Terjime",
+      "hideTranslation": "Terjimäni gizle",
+      "showTranslation": "Terjimäni görkez",
+      "wordsHint": "Eşitmek üçin söze basyň.",
+      "termsHint": "Düşündirişleri gizläň we özüňizi barlaň. Basanyňyzda biri açylar.",
+      "play": "Teksti diňle",
+      "stop": "Sakla",
+      "speed": "Okaýyş tizligi",
+      "normal": "Adaty",
+      "slow": "Haýal",
+      "details": "Giňişleýin düşündiriş",
+      "alphabet": "Tutuş elipbiý",
+      "alphabetHint": "Eşitmek üçin harpa basyň."
+    },
+    "canGo": "şu ýere göçüp bolýar",
+    "explanations": {
+      "ru": "Düşündirişler rus dilinde",
+      "uz": "Düşündirişler özbek dilinde"
+    }
+  },
+  "test": {
+    "pageTitle": "Test",
+    "title": "Test: {lesson}",
+    "notFound": {
+      "title": "Beýle test ýok",
+      "text": "Belki, salgyda ýalňyş bardyr ýa-da test aýrylandyr."
+    },
+    "rules": {
+      "questions": "{questions}, hemmesine {time}.",
+      "timer": "Wagt diňe «Başla» düwmesinden soň ýöreýär.",
+      "lives": "Sizde 3 jan bar. Üçünji ýalňyşdan soň test gutarýar.",
+      "diamonds": "Ýalňyşsyz test üçin 5 almaz. Her ýalňyş: −1 jan we −1 almaz.",
+      "reload": "Sahypany ýapsaňyz ýa-da täzeleseňiz, test şol ýerden dowam eder, ýöne wagt durmaz."
+    },
+    "start": "Başla",
+    "starting": "Başlanýar…",
+    "question": "{number}-nji sowal, jemi {total}",
+    "lives": "Jan: {count}",
+    "diamonds": "Test üçin almaz: {count}",
+    "time": "Galan wagt",
+    "right": [
+      "Dogry! Şeýle dowam ediň.",
+      "Berekella, dogry!",
+      "Dogry! Dowam edýäris."
+    ],
+    "sending": "Jogap barlanýar…",
+    "next": "Indiki sowal",
+    "toResult": "Netijä seret",
+    "wrong": "Nädogry: −1 jan we −{diamonds}.",
+    "diamondCount": {
+      "one": "{count} almaz",
+      "other": "{count} almaz"
+    },
+    "progress": "Jogap berildi: {done} / {total}"
+  },
+  "result": {
+    "pageTitle": "Testiň netijesi",
+    "notFound": {
+      "title": "Beýle netije ýok",
+      "text": "Belki, salgyda ýalňyş bardyr ýa-da bu başga okuwçynyň netijesidir."
+    },
+    "passed": "Testden geçdiňiz!",
+    "noLives": "Janlar gutardy",
+    "timeUp": "Wagt gutardy",
+    "failed": "Testden geçmediňiz",
+    "sad": "Zyýany ýok. Sapagy gaýtalalymy?",
+    "sum": {
+      "test": "Test üçin",
+      "mistakes": "Ýalňyşlar: {count}",
+      "failed": "Ýalňyşlar: {count}, test geçilmedi",
+      "before": "Öň alnan",
+      "balance": "Balansa"
+    },
+    "again": "Ýene bir gezek",
+    "repeatLesson": "Sapagy gaýtala",
+    "toLesson": "Sapaga",
+    "review": "Seljerme",
+    "reviewLocked": "Testden geçeniňizde dogry jogaplar açylar.",
+    "answer": "Jogabyňyz: {text}",
+    "correct": "Dogrusy: {text}",
+    "right": "Dogry",
+    "wrong": "Ýalňyş",
+    "skipped": "Jogap ýok",
+    "next": "Dowam"
+  },
+  "uiKit": {
+    "title": "Interface parts",
+    "text": "A page for development. It does not open on the real site.",
+    "buttons": "Buttons",
+    "primary": "Start learning",
+    "light": "Light button",
+    "disabled": "Disabled",
+    "inputs": "Fields",
+    "name": "Name",
+    "namePlaceholder": "For example, Malika",
+    "email": "Email",
+    "emailError": "Invalid email",
+    "states": "Page states",
+    "slow": "Loading for more than 5 seconds",
+    "slowNote": "The text changes by itself 5 seconds after the page opens.",
+    "error": "Error",
+    "empty": "Empty",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "When there is data, it will appear here.",
+    "characters": {
+      "title": "Characters",
+      "text": "First the four states, then each item separately and sets of three items.",
+      "idle": "Normal",
+      "win": "Happy",
+      "sad": "Sad",
+      "talking": "Talking",
+      "set": "Set"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "Otagy açmak üçin giriň",
+    "menu": "Otagyň menýusy",
+    "changeCourse": "Kursy çalyş",
+    "nav": {
+      "learn": "Okuw",
+      "words": "Sözler",
+      "tasks": "Günüň ýumuşlary",
+      "homework": "Öý işleri",
+      "chess": "Küşt",
+      "top": "Reýting",
+      "shop": "Dükan",
+      "favorites": "Halanlar",
+      "notes": "Ýazgylar",
+      "profile": "Profil"
+    },
+    "courses": {
+      "mine": "Meniň kurslarym",
+      "pickTitle": "Ýene näme öwrenmek isleýärsiňiz?",
+      "pickHint": "Birnäçe kursy bir wagtda geçip bolýar, her biriniň öz öňegidişligi bar.",
+      "another": "Başga kurs saýla",
+      "now": "Häzir",
+      "open": "Aç",
+      "already": "Bu kurs sizde eýýäm bar",
+      "added": "Kurs goşuldy: {title}",
+      "progress": "Geçilen sapaklar: {done} / {total}",
+      "noneTitle": "Birinji kursy saýlaň",
+      "noneText": "Şondan soň sapaklaryňyz şu ýerde görner."
+    },
+    "learn": {
+      "first": "Hemme zat taýýar, birinji sapakdan başlalyň!",
+      "finished": "Kurs geçildi! Sapaklary gaýtalap bolýar.",
+      "done": "Geçildi, gaýtalap bolýar",
+      "now": "Sapaga başla",
+      "locked": "Öňkisinden soň açylar",
+      "lockedClick": "Ilki öňki sapagy geçiň",
+      "closed": "Sapaklar wagtlaýyn ýapyk. Öňegidişligiňiz ýatda saklandy.",
+      "moreTitle": "Ýene bir zat öwren",
+      "moreText": "Birnäçe kursy bir wagtda geçip bolýar."
+    },
+    "words": {
+      "title": "Sözler we düşünjeler",
+      "hint": "{course}. Öwürmek üçin karta basyň.",
+      "hintSpeak": "{course}. Öwürmek üçin karta, diňlemek üçin dinamige basyň.",
+      "repeat": "Sapagy gaýtala",
+      "empty": "Heniz söz ýok",
+      "emptyText": "Täze sözli sapaga ýeteniňizde olar şu ýerde görner."
+    },
+    "homework": {
+      "empty": "Heniz öý işi ýok",
+      "emptyText": "Sapagy geçiň, öý işi şu ýerde görner."
+    },
+    "favorites": {
+      "empty": "Bu ýer heniz boş",
+      "emptyText": "Sapagy çalt tapmak üçin onda «Halanlara goş» düwmesine basyň."
+    },
+    "notes": {
+      "empty": "Heniz ýazgy ýok",
+      "emptyText": "Sapakda ýazgy ýazyň, ol şu ýerde görner.",
+      "edit": "Üýtget",
+      "toLesson": "Sapagy aç"
+    },
+    "waiting": "size garaşýar",
+    "tasks": {
+      "text": "Her gün täzelenýär. Jemi näçe alyp bolýar: 10",
+      "daily": "Şu gün gir",
+      "test": "Bir test tabşyr",
+      "puzzle": "Günüň meselesini çöz",
+      "reward": "Baýrak: {diamonds}",
+      "testReward": "5 almaza çenli",
+      "done": "Taýýar",
+      "claim": "Al",
+      "start": "Başla",
+      "solve": "Çöz",
+      "claimed": "+{diamonds}. Ertir geliň!"
+    },
+    "chess": {
+      "title": "Günüň meselesi",
+      "text": "Aklar bir göçümde mat goýýar. Baýrak:",
+      "start": "Ak figurany, soň onuň barjak öýjügini saýlaň.",
+      "selected": "Indi barjak öýjügine basyň.",
+      "notYours": "Häzir göçüm aklaryňky. Ilki ak figurany saýlaň.",
+      "illegal": "Bu figura beýle göçüp bilmeýär.",
+      "notMate": "Beýle göçüm bolýar, ýöne bu mat däl. Ýene synanyşyň.",
+      "mate": "Mat!",
+      "solved": "Mat! Täze mesele ertir bolar."
+    },
+    "top": {
+      "title": "Okuwçylaryň reýtingi",
+      "scope": "Haýsy reýtingi görkezmeli",
+      "scopes": {
+        "world": "Dünýä",
+        "country": "Ýurt",
+        "region": "Welaýat"
+      },
+      "you": "{name} (siz)",
+      "mine": "Ornuňyz: {place}",
+      "next": "{place}-nji orna çenli gerek: {diamonds}.",
+      "first": "Siz birinji orunda!",
+      "start": "Ilkinji almazlary gazanyň, şonda reýtinge girersiňiz.",
+      "admin": "Administratorlar reýtinge gatnaşmaýar.",
+      "empty": "Bu ýerde heniz hiç kim ýok",
+      "profileText": "Şondan soň ýakynyňyzdaky reýtingi görersiňiz.",
+      "toProfile": "Profili aç",
+      "panel": "Reýtingdäki ornuňyz",
+      "open": "Reýtingi aç"
+    },
+    "shop": {
+      "text": "Mugt synap görmek üçin zada basyň. Satyn almak reýtingdäki ornuňyzy üýtgetmeýär.",
+      "try": "Synap gör: {name}",
+      "buy": "Satyn al",
+      "buying": "Satyn alynýar…",
+      "wear": "Geý",
+      "takeOff": "Çykar",
+      "owned": "Satyn alyndy",
+      "bought": "Satyn alyndy: {name}",
+      "lack": {
+        "one": "{count} almaz ýetmeýär",
+        "other": "{count} almaz ýetmeýär"
+      },
+      "stop": "Synagy tamamla",
+      "empty": "Dükan heniz boş",
+      "emptyText": "Ýakynda täze zatlar bolar."
+    },
+    "toAdmin": "Admin paneli",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "Sapaklar",
+        "bot": "Kompýuter bilen",
+        "friend": "Iki bolup",
+        "puzzles": "Meseleler"
+      },
+      "titles": {
+        "bot": "Kompýuter bilen oýun",
+        "friend": "Iki adamlyk oýun",
+        "puzzles": "Meseleler"
+      },
+      "chooseBot": "Garşydaş saýlaň",
+      "levels": [
+        "Täze başlaýan",
+        "Aňsat",
+        "Orta",
+        "Kyn"
+      ],
+      "side": "Siziň reňkiňiz",
+      "sides": {
+        "w": "Aklar",
+        "random": "Tötänleýin",
+        "b": "Garalar"
+      },
+      "time": "Wagt",
+      "minutes": {
+        "0": "Sagatsyz",
+        "5": "5 minut",
+        "10": "10 minut"
+      },
+      "friendText": "Ýanaşyk oturyň we bir ekranda nobat bilen göçüň.",
+      "play": "Oýna",
+      "pressPlay": "Oýna başlamak üçin «Oýna» düwmesine basyň",
+      "you": "Siz",
+      "took": "Alnan figuralar",
+      "hello": "Göçüm siziňki. Üstünlik!",
+      "yourTurn": "Göçüm siziňki.",
+      "thinking": "Pikirlenýärin…",
+      "check": "Şah!",
+      "botTook": "Garşydaş figurany aldy: {piece}. Göçüm siziňki.",
+      "hintText": "Ýaşyl öýjüklere serediň.",
+      "draw": "Deňme-deň.",
+      "youWon": "Siz ýeňdiňiz!",
+      "youLost": "Garşydaş ýeňdi.",
+      "lost": {
+        "w": "Garalar ýeňdi.",
+        "b": "Aklar ýeňdi."
+      },
+      "reasons": {
+        "mate": "Bu mat.",
+        "time": "Wagt gutardy.",
+        "resign": "Oýun tabşyryldy.",
+        "stalemate": "Pat: göçüm ýok, ýöne şah hem ýok.",
+        "fewPieces": "Mat üçin figuralar ýetmeýär.",
+        "repetition": "Ýagdaý üç gezek gaýtalandy.",
+        "fiftyMoves": "Figura alynmazdan we pyýada göçmezden 50 göçüm."
+      },
+      "moves": "Oýnuň göçümleri",
+      "noMoves": "Göçümler şu ýerde görner",
+      "showMove": "{move} göçümini görkez",
+      "steps": {
+        "first": "Oýnuň başyna",
+        "previous": "Göçüm yza",
+        "next": "Göçüm öňe",
+        "last": "Soňky göçüme"
+      },
+      "turnBoard": "Tagtany öwür",
+      "letters": {
+        "K": "Ş",
+        "Q": "W",
+        "R": "R",
+        "B": "P",
+        "N": "A"
+      },
+      "hint": "Maslahat",
+      "undo": "Göçümi yzyna al",
+      "resign": "Boýun eg",
+      "resignTitle": "Boýun egýärsiňizmi?",
+      "resignText": "Oýun ýeňliş bilen gutarar.",
+      "newGame": "Täze oýun",
+      "promotion": "Pyýadany haýsy figura öwürmeli?",
+      "puzzle": "{number}-nji mesele, jemi {total}",
+      "nextPuzzle": "Indiki mesele",
+      "training": "Almazsyz türgenleşik. Aklar bir göçümde mat goýýar.",
+      "puzzleSolved": "Mat! Ajaýyp göçüm.",
+      "puzzleHint": "Göçýän figura: {piece}."
+    }
+  },
+  "profile": {
+    "balance": "Balans: {count}",
+    "earned": "Jemi gazanyldy: {count}",
+    "courseCount": "Kurslar: {count}",
+    "hero": "Siziň gahrymanyňyz",
+    "courses": "Meniň kurslarym",
+    "noCourses": "Siz entek hiç bir kursa başlamadyňyz.",
+    "data": "Maglumatlarym",
+    "save": "Ýatda sakla",
+    "saving": "Ýatda saklanýar…",
+    "saved": "Profil ýatda saklandy",
+    "history": "Almazlaryň taryhy",
+    "historyEmpty": "Testler we günüň ýumuşlary üçin ilkinji almazlaryňyz şu ýerde görner.",
+    "reasons": {
+      "daily": "Gündelik baýrak",
+      "test": "Test",
+      "purchase": "Satyn alma",
+      "puzzle": "Günüň küşt meselesi",
+      "admin": "Balansyň üýtgemegi"
+    },
+    "reasonsWithTitle": {
+      "test": "Test: {title}",
+      "purchase": "Satyn alma: {title}",
+      "admin": "Balansyň üýtgemegi: {title}"
+    },
+    "theme": "Tema",
+    "themes": {
+      "light": "Açyk",
+      "dark": "Garaňky"
+    },
+    "themeError": "Tema diňe şu brauzerde üýtgedi: serwer jogap bermedi.",
+    "logout": "Hasapdan çyk"
+  },
+  "guest": {
+    "step": "{step}-nji ädim, jemi {total}",
+    "chooseTitle": "Ilki kurs saýlaň",
+    "chooseText": "Bölümlere we ilkinji sapaklara serediň. «Okuwa başla» düwmesine basanyňyzda hasap gerek bolar."
+  },
+  "diamondCount": {
+    "one": "{count} almaz",
+    "other": "{count} almaz"
+  },
+  "locale": {
+    "title": "Dili saýlaň",
+    "button": "Saýtyň dili",
+    "search": "Dil gözle",
+    "nothing": "Beýle dil heniz ýok",
+    "error": "Dili çalşyp bolmady. Interneti barlaň we täzeden synanyşyň."
+  },
+  "missing": {
+    "description": "a course description",
+    "lesson": "a first lesson",
+    "text": "text in the first lesson",
+    "test": "a test in the first lesson"
+  },
+  "errors": {
+    "OTHER_USER": "Bu brauzerde başga okuwçy girdi.",
+    "TRY_AGAIN": "Sessiýa täzelendi. Ýene bir gezek basyň.",
+    "REGISTER_NO_ANSWER": "Serwer jogap bermedi. Belki, hasap eýýäm açylandyr: ilki girip görüň.",
+    "LOCATIONS_ERROR": "Ýurtlaryň sanawyny ýükläp bolmady.",
+    "ANSWER_NOT_SENT": "Aragatnaşyk kesildi, jogap ýetmedi. Janlar ýerinde, jogaby täzeden saýlaň.",
+    "BACKEND_TIMEOUT": "Serwer jogap bermeýär, soňrak synanyşyň",
+    "BACKEND_UNAVAILABLE": "Serwer jogap bermeýär, soňrak synanyşyň",
+    "INVALID_JSON": "Haýyşda ýalňyş bar. Sahypany täzeläň we täzeden synanyşyň",
+    "BODY_TOO_LARGE": "Haýyşda maglumat aşa köp",
+    "INTERNAL_ERROR": "Serweriň içki ýalňyşy",
+    "NOT_FOUND": "Beýle salgy tapylmady",
+    "TOO_MANY_REQUESTS": "Synanyşyk aşa köp, soňrak synanyşyň",
+    "UNAUTHORIZED": "Hasabyňyza giriň",
+    "SERVICE_UNAVAILABLE": "Hyzmat wagtlaýyn işlemeýär, soňrak synanyşyň",
+    "FORBIDDEN": "Rugsadyňyz ýok",
+    "VALIDATION_ERROR": "Girizen maglumatlaryňyzy barlaň",
+    "USER_NOT_FOUND": "User not found",
+    "SUPER_ADMIN_PROTECTED": "A superAdmin cannot be blocked or have their role changed",
+    "NOT_ENOUGH_DIAMONDS": "Almaz ýetmeýär",
+    "ASSIGNMENT_NOT_FOUND": "Öý işi tapylmady, sahypany täzeläň",
+    "ASSIGNMENT_GRADED": "Scores have already been given, the maximum score cannot be changed",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Students have already submitted this task, it cannot be deleted",
+    "ATTEMPT_NOT_FOUND": "Synanyşyk tapylmady",
+    "TIME_IS_UP": "Wagt gutardy, jogap hasaba alynmady",
+    "ATTEMPT_FINISHED": "Synanyşyk eýýäm gutardy",
+    "EMAIL_TAKEN": "Bu email eýýäm ulanylýar",
+    "ACCOUNT_BLOCKED": "Hasap petiklenen",
+    "BLOCKED_UNTIL": "Hasap şu senä çenli petiklenen: {date}. Sebäbi: {reason}",
+    "BLOCKED_FOREVER": "Hasap hemişelik petiklenen. Sebäbi: {reason}",
+    "INVALID_CREDENTIALS": "Email ýa-da açar sözi nädogry",
+    "INVALID_REFRESH_TOKEN": "Sessiýanyň wagty gutardy, täzeden giriň",
+    "INVALID_TOKEN": "Sessiýanyň wagty gutardy, täzeden giriň",
+    "CATEGORY_NOT_FOUND": "Bölüm tapylmady",
+    "SLUG_TAKEN": "A section with this address already exists",
+    "CATEGORY_NOT_EMPTY": "This section has courses, it cannot be deleted",
+    "COURSE_NOT_FOUND": "Kurs tapylmady",
+    "COURSE_EXISTS": "A course with this language and level already exists",
+    "COURSE_STARTED": "Students have already started this course, it cannot be deleted. You can hide it",
+    "COURSE_NOT_EMPTY": "This course has lessons, it cannot be deleted",
+    "ITEM_NOT_OWNED": "Ilki bu zady satyn alyň",
+    "COUNTRY_REQUIRED": "Ýurdy saýlaň",
+    "NO_REGIONS": "Siziň ýurduňyz üçin welaýatlar reýtingi heniz ýok",
+    "REGION_REQUIRED": "Welaýaty saýlaň",
+    "LESSON_CHANGED": "The lesson has already been changed somewhere else",
+    "LESSON_NOT_FOUND": "Sapak tapylmady",
+    "TEST_STARTED": "Students have already taken this test, neither it nor its lesson can be deleted",
+    "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
+    "COURSE_NOT_AVAILABLE": "Kurs entek açylmady",
+    "COURSE_NOT_STARTED": "Ilki kursa başlaň",
+    "LESSON_LOCKED": "Ilki öňki sapagy geçiň",
+    "TEST_REQUIRED": "Bu sapagy geçmek üçin testi tabşyryň",
+    "PUZZLE_CHANGED": "Täze gün başlandy we mesele çalyşdy",
+    "PUZZLE_ALREADY_SOLVED": "Şu günki meseläni eýýäm çözdüňiz",
+    "COURSE_NOT_READY": "To open the course, add: {missing}",
+    "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
+    "DAILY_ALREADY_CLAIMED": "Şu günki baýrak eýýäm alyndy",
+    "ITEM_NOT_FOUND": "Zat tapylmady",
+    "ITEM_SOLD": "Someone has already bought this item: it cannot be deleted or change its type. You can turn it off",
+    "ALREADY_OWNED": "Bu zat sizde eýýäm bar",
+    "ASSIGNMENT_LOCKED": "Öý işi sapagy geçeniňizde açylar",
+    "SUBMISSION_GRADED": "Işe eýýäm baha berildi, ony üýtgedip bolmaýar",
+    "SUBMISSION_NOT_FOUND": "Iş tapylmady",
+    "SUBMISSION_CHANGED": "The work has changed, open it again",
+    "TEST_NOT_FOUND": "Test tapylmady",
+    "TEST_EXISTS": "This lesson already has a test",
+    "PROFILE_CHANGED": "Profil eýýäm üýtgedi, sahypany täzeläň",
+    "ROLE_NOT_CHANGED": "The user already has this role",
+    "REQUIRED": "Bu meýdany dolduryň",
+    "TOO_SHORT": {
+      "one": "Azyndan {count} belgi",
+      "other": "Azyndan {count} belgi"
+    },
+    "TOO_LONG": {
+      "one": "Iň köp {count} belgi",
+      "other": "Iň köp {count} belgi"
+    },
+    "TOO_SMALL": "Azyndan {limit}",
+    "TOO_BIG": "Iň köp {limit}",
+    "TOO_FEW": "At least this many: {limit}",
+    "TOO_MANY": "No more than this many: {limit}",
+    "WRONG_EMAIL": "Email nädogry",
+    "WRONG_URL": "Salgy https:// bilen başlanmaly",
+    "WRONG_VALUE": "Bu bahany barlaň",
+    "WRONG_REGION": "Bu ýurtda beýle welaýat ýok",
+    "EMPTY_ANSWER": "Jogap ýazyň ýa-da salgy goşuň.",
+    "NOTHING_TO_CHANGE": "Hiç zat üýtgemedi",
+    "REPEATED_OPTIONS": "The options must be different",
+    "NO_SUCH_OPTION": "There is no such option",
+    "NOT_ZERO": "The number cannot be 0"
+  },
+  "names": {
+    "Языки": "Diller",
+    "Школьные предметы": "Mekdep dersleri",
+    "Науки и экзамены": "Ylymlar we synaglar",
+    "Математика": "Matematika",
+    "Шахматы": "Küşt",
+    "IT": "IT",
+    "Развитие мышления": "Pikirlenmäni ösdürmek",
+    "Знания о мире": "Dünýä barada bilim",
+    "Бизнес и финансы": "Biznes we maliýe",
+    "Дизайн и творчество": "Dizaýn we döredijilik",
+    "Английский A0": "Iňlis dili A0",
+    "Английский A1": "Iňlis dili A1",
+    "Английский A2": "Iňlis dili A2",
+    "Английский B1": "Iňlis dili B1",
+    "Английский B2": "Iňlis dili B2",
+    "Английский C1": "Iňlis dili C1",
+    "Испанский A0": "Ispan dili A0",
+    "Испанский A1": "Ispan dili A1",
+    "Испанский A2": "Ispan dili A2",
+    "Испанский B1": "Ispan dili B1",
+    "Испанский B2": "Ispan dili B2",
+    "Испанский C1": "Ispan dili C1",
+    "Французский A0": "Fransuz dili A0",
+    "Французский A1": "Fransuz dili A1",
+    "Французский A2": "Fransuz dili A2",
+    "Французский B1": "Fransuz dili B1",
+    "Французский B2": "Fransuz dili B2",
+    "Французский C1": "Fransuz dili C1",
+    "Немецкий A0": "Nemes dili A0",
+    "Немецкий A1": "Nemes dili A1",
+    "Немецкий A2": "Nemes dili A2",
+    "Немецкий B1": "Nemes dili B1",
+    "Немецкий B2": "Nemes dili B2",
+    "Немецкий C1": "Nemes dili C1",
+    "Русский A0": "Rus dili A0",
+    "Русский A1": "Rus dili A1",
+    "Русский A2": "Rus dili A2",
+    "Русский B1": "Rus dili B1",
+    "Русский B2": "Rus dili B2",
+    "Русский C1": "Rus dili C1",
+    "Шахматы A1": "Küşt A1",
+    "Шахматы A2": "Küşt A2",
+    "Шахматы B1": "Küşt B1",
+    "Шахматы B2": "Küşt B2",
+    "Шахматы C1": "Küşt C1",
+    "Алгебра": "Algebra",
+    "Геометрия": "Geometriýa",
+    "Арифметика": "Arifmetika",
+    "Логика": "Logika",
+    "HTML и CSS": "HTML we CSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "Oýun döretmek",
+    "Искусственный интеллект": "Emeli aň",
+    "Кибербезопасность": "Kiberhowpsuzlyk",
+    "Figma": "Figma",
+    "Мобильные приложения": "Mobil programmalar",
+    "Базы данных": "Maglumat bazalary",
+    "Облачные технологии": "Bulut tehnologiýalary",
+    "Машинное обучение": "Maşyn öwrenişi",
+    "Компьютерная грамотность": "Kompýuter sowatlylygy",
+    "Физика": "Fizika",
+    "Химия": "Himiýa",
+    "Биология": "Biologiýa",
+    "История": "Taryh",
+    "География": "Geografiýa",
+    "Информатика": "Informatika",
+    "Литература": "Edebiýat",
+    "Русский язык": "Rus dili",
+    "Узбекский язык": "Özbek dili",
+    "Подготовка к экзаменам": "Synaglara taýýarlyk",
+    "Подготовка к олимпиадам": "Olimpiadalara taýýarlyk",
+    "Астрономия": "Astronomiýa",
+    "Генетика": "Genetika",
+    "Экология": "Ekologiýa",
+    "Философия": "Filosofiýa",
+    "Право": "Hukuk",
+    "Основы медицины": "Lukmançylygyň esaslary",
+    "Логические задачи": "Logiki meseleler",
+    "Память": "Ýat",
+    "Внимание": "Üns",
+    "Математические головоломки": "Matematiki tapmaçalar",
+    "Детективные загадки": "Detektiw tapmaçalary",
+    "Тесты на мышление": "Pikirlenme testleri",
+    "Скорочтение": "Çalt okamak",
+    "Поиск закономерностей": "Kanunalaýyklyklary tapmak",
+    "Пространственное мышление": "Giňişlikde pikirlenme",
+    "Страны": "Ýurtlar",
+    "Столицы": "Paýtagtlar",
+    "Флаги": "Baýdaklar",
+    "Карты": "Kartalar",
+    "Горы и океаны": "Daglar we okeanlar",
+    "Древние цивилизации": "Gadymy siwilizasiýalar",
+    "Космос и планеты": "Kosmos we planetalar",
+    "Животный мир": "Haýwanat dünýäsi",
+    "Природные явления": "Tebigat hadysalary",
+    "Культуры народов": "Halklaryň medeniýeti",
+    "Финансовая грамотность": "Maliýe sowatlylygy",
+    "Инвестирование": "Maýa goýum",
+    "Банковская грамотность": "Bank sowatlylygy",
+    "Предпринимательство": "Telekeçilik",
+    "Стартапы": "Startaplar",
+    "Экономика": "Ykdysadyýet",
+    "Бюджет": "Býudžet",
+    "Маркетинг": "Marketing",
+    "Реклама": "Mahabat",
+    "Переговоры": "Gepleşikler",
+    "Основы дизайна": "Dizaýnyň esaslary",
+    "Рисование": "Surat çekmek",
+    "Графический дизайн": "Grafiki dizaýn",
+    "Цифровое рисование": "Sanly surat",
+    "Видеомонтаж": "Wideo montaž",
+    "Фотография": "Fotografiýa",
+    "UI/UX-дизайн": "UI/UX dizaýn",
+    "3D-моделирование": "3D modelleme",
+    "Иллюстрация": "Illýustrasiýa",
+    "Бронзовая рамка": "Bürünç çarçuwa",
+    "Серебряная рамка": "Kümüş çarçuwa",
+    "Золотая рамка": "Altyn çarçuwa",
+    "Алмазная рамка": "Almaz çarçuwa",
+    "Фон «Небо»": "«Asman» fony",
+    "Фон «Космос»": "«Kosmos» fony",
+    "Значок «Звезда»": "«Ýyldyz» nyşany",
+    "Значок «Корона»": "«Täç» nyşany",
+    "Колпак": "Baýramçylyk telpegi",
+    "Кепка": "Kepka",
+    "Цилиндр": "Silindr şlýapa",
+    "Наушники": "Nauşnik",
+    "Шапка выпускника": "Uçurymyň telpegi",
+    "Корона": "Täç",
+    "Круглые очки": "Tegelek äýnek",
+    "Тёмные очки": "Gara äýnek",
+    "Бабочка": "Kebelek galstuk",
+    "Медаль": "Medal"
+  },
+  "regions": {
+    "tashkent-city": "Daşkent",
+    "andijan": "Andijan welaýaty",
+    "bukhara": "Buhara welaýaty",
+    "jizzakh": "Jizzah welaýaty",
+    "kashkadarya": "Kaşkaderýa welaýaty",
+    "navoi": "Nawoýy welaýaty",
+    "namangan": "Namangan welaýaty",
+    "samarkand": "Samarkant welaýaty",
+    "surkhandarya": "Surhanderýa welaýaty",
+    "syrdarya": "Syrderýa welaýaty",
+    "tashkent": "Daşkent welaýaty",
+    "fergana": "Fergana welaýaty",
+    "khorezm": "Horezm welaýaty",
+    "karakalpakstan": "Garagalpagystan Respublikasy"
+  }
+}
