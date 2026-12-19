@@ -21,12 +21,16 @@ export function AnswerReview({ questions, isPassed }) {
                 {i + 1}
               </span>
               <div className={styles.text}>
-                <strong>{text}</strong>
+                <strong dir="auto">{text}</strong>
                 {answer && (
                   <p className={styles.soft}>{fill(t.answer, { text: options[answer.option] })}</p>
                 )}
                 {isPassed && !answer?.isCorrect && <p>{fill(t.correct, { text: options[correct] })}</p>}
-                {explanation && <p className={styles.soft}>{explanation}</p>}
+                {explanation && (
+                  <p className={styles.soft} dir="auto">
+                    {explanation}
+                  </p>
+                )}
               </div>
               <span className={answer?.isCorrect ? styles.right : styles.wrong}>{verdict}</span>
             </li>

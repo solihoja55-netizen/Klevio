@@ -1,0 +1,1098 @@
+{
+  "meta": {
+    "title": "Klevio: ücretsiz öğrenme platformu",
+    "description": "Diller, satranç, matematik ve bilişim. Bir kurs seçin, dersleri tamamlayın ve elmas toplayın."
+  },
+  "common": {
+    "retry": "Tekrar dene",
+    "toHome": "Ana sayfaya dön",
+    "close": "Kapat",
+    "more": "Daha fazla göster"
+  },
+  "header": {
+    "menu": "Ana menü",
+    "courses": "Kurslar",
+    "toggleTheme": "Açık veya koyu temaya geç",
+    "login": "Giriş yap",
+    "register": "Kayıt ol",
+    "logout": "Çıkış yap",
+    "loggingOut": "Çıkış yapılıyor…",
+    "logoutError": "Çıkış yapılamadı. Tekrar deneyin.",
+    "diamonds": "Elmaslar",
+    "loading": "Yükleniyor…",
+    "offline": "Sunucuyla bağlantı yok",
+    "retry": "Tekrarla",
+    "cabinet": "Öğrenci paneli",
+    "language": "Dil öğren"
+  },
+  "footer": {
+    "about": "Ücretsiz öğrenme platformu"
+  },
+  "loading": {
+    "text": "Yükleniyor…",
+    "slow": "Sunucu uyanıyor, lütfen bekleyin",
+    "slowHint": "Genellikle bir dakikadan kısa sürer."
+  },
+  "error": {
+    "title": "Bir şeyler ters gitti",
+    "text": "İşlem tamamlanamadı. Tekrar deneyin.",
+    "noAnswer": "Sunucu yanıt vermiyor. Biraz sonra tekrar deneyin."
+  },
+  "notFound": {
+    "title": "Böyle bir sayfa yok",
+    "text": "Adreste bir hata olabilir veya sayfa kaldırılmış olabilir."
+  },
+  "heroes": {
+    "book": "Klyovi",
+    "calc": "Plusik",
+    "queen": "Gambit",
+    "robot": "Pixel",
+    "flask": "Bul",
+    "atom": "Atomik",
+    "bulb": "Lampik",
+    "globe": "Globik",
+    "pig": "Kopi",
+    "paint": "Mazok"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Şifre",
+    "success": "Hazır! Açılıyor…",
+    "login": {
+      "title": "Tekrar hoş geldiniz!",
+      "text": "Öğrenmeye devam etmek için giriş yapın.",
+      "submit": "Giriş yap",
+      "sending": "Giriş yapılıyor…",
+      "noAccount": "Henüz hesabınız yok mu?",
+      "toRegister": "Kayıt ol"
+    },
+    "register": {
+      "title": "Kursunuzu kaydedelim",
+      "text": "Derslerinizi ve elmaslarınızı kaybetmemek için bir hesap gerekir.",
+      "submit": "Hesap oluştur ve başla",
+      "sending": "Hesap oluşturuluyor…",
+      "hasAccount": "Zaten hesabınız var mı?",
+      "toLogin": "Giriş yap",
+      "name": "Ad",
+      "nameHint": "Diğer öğrenciler sıralamada bu adı görür.",
+      "passwordHint": "En az 8 karakter.",
+      "country": "Ülke",
+      "countryPlaceholder": "Ülke seçin",
+      "countryLoading": "Ülkeler yükleniyor…",
+      "region": "Bölge",
+      "regionPlaceholder": "Bölge seçin",
+      "firstLesson": "İlk ders: {title}"
+    },
+    "only": {
+      "text": "Dersler ücretsiz, yalnızca bir hesap gerekir. Giriş yaptıktan sonra buraya dönersiniz.",
+      "login": "Giriş yap",
+      "choose": "Kurs seç"
+    }
+  },
+  "home": {
+    "title": "Ücretsiz öğrenin ve elmas toplayın",
+    "text": "Diller, satranç, matematik ve bilişim. Bir kurs seçin, dersleri tamamlayın ve bölgenizin sıralamasında yükselin.",
+    "start": "Öğrenmeye başla",
+    "stairs": "Klyovi, Plusik, Gambit ve Pixel bilgi merdiveninde duruyor",
+    "how": {
+      "title": "Nasıl çalışır",
+      "text": "İlk dersten ilk elmaslara sadece dört adım var.",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "Kurs seçin",
+          "text": "Diller, satranç, bilişim ve yedi bölüm daha."
+        },
+        {
+          "hero": "robot",
+          "title": "Dersi tamamlayın",
+          "text": "Metin, resimler, ses ve kendi notlarınız."
+        },
+        {
+          "hero": "queen",
+          "title": "Testi geçin",
+          "text": "En az beş soru ve üç can."
+        },
+        {
+          "hero": "calc",
+          "title": "Elmas kazanın",
+          "text": "Test başına en fazla beş. Her hata bir elmas götürür."
+        }
+      ]
+    },
+    "quiz": {
+      "title": "Bir kahraman seçin, size soru sorsun",
+      "text": "Kayıt gerekmez, bu sadece bir ısınma.",
+      "heroes": "Kahramanlar",
+      "wrong": "Bilemediniz. Tekrar deneyin.",
+      "questions": {
+        "book": {
+          "text": "İngilizcede “kitap” nasıl denir?",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "Doğru! Book benim."
+        },
+        "calc": {
+          "text": "7 × 8 kaç eder?",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "Doğru, 56. Hızlı hesaplıyorsunuz!"
+        },
+        "queen": {
+          "text": "Satranç tahtasında kaç kare vardır?",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "Doğru, 8 çarpı 8 eşittir 64."
+        },
+        "robot": {
+          "text": "Bir sitenin görünümünü ne belirler?",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "Doğru! CSS renkler, yazı tipleri ve boşluklardır."
+        },
+        "flask": {
+          "text": "Yaşamak için hangi gazı soluruz?",
+          "options": [
+            "Helyum",
+            "Oksijen",
+            "Hidrojen"
+          ],
+          "correct": 1,
+          "explanation": "Doğru, bu oksijen, O₂."
+        },
+        "atom": {
+          "text": "Güneş’e en yakın gezegen hangisidir?",
+          "options": [
+            "Merkür",
+            "Mars",
+            "Dünya"
+          ],
+          "correct": 0,
+          "explanation": "Doğru, Merkür."
+        },
+        "bulb": {
+          "text": "Diziyi sürdürün: 2, 4, 8, 16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "Doğru! Her sayı öncekinin iki katı."
+        },
+        "globe": {
+          "text": "En büyük okyanus hangisidir?",
+          "options": [
+            "Büyük Okyanus",
+            "Atlas Okyanusu",
+            "Hint Okyanusu"
+          ],
+          "correct": 0,
+          "explanation": "Doğru, en büyüğü Büyük Okyanus."
+        },
+        "pig": {
+          "text": "Gelir 100, gider 70. Ne kadar biriktirilebilir?",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "Doğru: 100 − 70 = 30."
+        },
+        "paint": {
+          "text": "Mavi ve sarı boya karışınca ne olur?",
+          "options": [
+            "Kırmızı",
+            "Yeşil",
+            "Beyaz"
+          ],
+          "correct": 1,
+          "explanation": "Doğru, yeşil olur!"
+        }
+      }
+    },
+    "chess": {
+      "title": "Bir hamlede mat edin",
+      "text": "Sıra beyazda. Kale seçildi, gideceği kareye basın.",
+      "board": "Satranç tahtası",
+      "hint": "İpucu: siyah şahı kendi piyonları engelliyor.",
+      "mate": "Mat! Şah kaçamıyor: kendi piyonları yolunu kapattı.",
+      "rook": "Bu sizin kaleniz. Şimdi gideceği kareye basın.",
+      "notMate": "Bu hamle mümkün ama mat değil.",
+      "blocked": "Kalenin yolunu kendi şahınız kapatıyor.",
+      "notStraight": "Kale yalnızca düz gider.",
+      "pieces": {
+        "whiteKing": "beyaz şah",
+        "whiteRook": "beyaz kale",
+        "whitePawn": "beyaz piyon",
+        "blackKing": "siyah şah",
+        "blackPawn": "siyah piyon"
+      }
+    },
+    "tryOn": {
+      "title": "Çerçeve ve arka plan deneyin",
+      "text": "Klevio mağazasında her şey yalnızca elmasla alınır, gerçek para yoktur.",
+      "frame": "Çerçeve",
+      "background": "Arka plan",
+      "items": {
+        "frame-bronze": "Bronz çerçeve",
+        "frame-silver": "Gümüş çerçeve",
+        "frame-gold": "Altın çerçeve",
+        "frame-diamond": "Elmas çerçeve",
+        "background-sky": "“Gökyüzü” arka planı",
+        "background-space": "“Uzay” arka planı"
+      }
+    },
+    "faq": {
+      "title": "Sık sorulan sorular",
+      "items": [
+        {
+          "question": "Klevio gerçekten ücretsiz mi?",
+          "answer": "Evet. Tüm kurslar, dersler ve testler ücretsizdir. Elmas satın alınamaz, yalnızca kazanılır."
+        },
+        {
+          "question": "Hangi seviyeden başlamalıyım?",
+          "answer": "Diller A0’dan, yani sıfırdan başlar. Seviyeyi kendiniz seçebilirsiniz. Diğer kurslarda seviye yoktur: ilk dersten başlayın."
+        },
+        {
+          "question": "Tüm canlarımı kaybedersem ne olur?",
+          "answer": "Testi yeniden çözmeniz gerekir. Deneme sayısı sınırsızdır."
+        },
+        {
+          "question": "Alışveriş yüzünden sıralamada düşer miyim?",
+          "answer": "Hayır. Yeriniz kalan elmaslara değil, kazandığınız tüm elmaslara bağlıdır."
+        }
+      ]
+    },
+    "team": {
+      "title": "Ekibiniz hazır",
+      "text": "Bir dersle başlayın, yalnızca birkaç dakika sürer.",
+      "choose": "Kurs seç"
+    }
+  },
+  "courseCount": {
+    "one": "{count} kurs",
+    "other": "{count} kurs"
+  },
+  "catalog": {
+    "title": "Ne öğrenmek istersiniz?",
+    "pageTitle": "Kurslar",
+    "search": "Bölüm veya kurs ara",
+    "courses": "Kurslar",
+    "nothing": "Hiçbir şey bulunamadı",
+    "nothingText": "Yazım hatası olup olmadığına bakın veya başka bir kelime deneyin.",
+    "empty": "Henüz bölüm yok",
+    "emptyText": "Biraz sonra tekrar bakın.",
+    "partial": "{total} sonuçtan ilk {shown} tanesi gösteriliyor. Aramayı daraltın.",
+    "text": "Bir bölüm seçin ve kurslara bakın."
+  },
+  "category": {
+    "pageTitle": "Bölüm",
+    "back": "Tüm bölümler",
+    "notFound": "Böyle bir bölüm yok",
+    "notFoundText": "Adreste bir hata olabilir. Tüm bölümlere bakın.",
+    "helper": "Size {hero} yardım edecek.",
+    "empty": "Henüz kurs yok",
+    "emptyText": "Bu bölümü hâlâ hazırlıyoruz. Diğerlerine bakın.",
+    "other": "Diğer kurslar",
+    "languages": "Dil",
+    "levels": "Seviyeler",
+    "chooseLevel": "Merdivende açık bir seviye seçin.",
+    "allSoon": "Dersler hazırlanıyor, bu yüzden seviyeler şimdilik kapalı.",
+    "levelSoon": "{level} seviyesi hazırlanıyor, henüz açılamaz.",
+    "tracks": {
+      "en": {
+        "name": "İngilizce",
+        "title": "İngilizceyi ne kadar iyi biliyorsunuz?"
+      },
+      "es": {
+        "name": "İspanyolca",
+        "title": "İspanyolcayı ne kadar iyi biliyorsunuz?"
+      },
+      "fr": {
+        "name": "Fransızca",
+        "title": "Fransızcayı ne kadar iyi biliyorsunuz?"
+      },
+      "de": {
+        "name": "Almanca",
+        "title": "Almancayı ne kadar iyi biliyorsunuz?"
+      },
+      "ru": {
+        "name": "Rusça",
+        "title": "Rusçayı ne kadar iyi biliyorsunuz?"
+      }
+    },
+    "languageLevels": {
+      "A0": "Sıfırdan başlıyorum",
+      "A1": "Bazı kelimeleri biliyorum",
+      "A2": "Basit cümlelerle konuşuyorum",
+      "B1": "Kendimi ve planlarımı anlatıyorum",
+      "B2": "Birçok konuda rahatça konuşuyorum",
+      "C1": "Doğru ve güzel konuşmak istiyorum"
+    }
+  },
+  "course": {
+    "pageTitle": "Kurs",
+    "soon": "Yakında",
+    "open": "Açık",
+    "soonClick": "Dersler hazırlanıyor",
+    "notFound": "Böyle bir kurs yok",
+    "notFoundText": "Adreste bir hata olabilir veya kurs kaldırılmış olabilir.",
+    "toCatalog": "Tüm kurslar",
+    "soonTitle": "Kurs hazırlanıyor",
+    "soonText": "Henüz başlanamaz: dersleri hazırlıyoruz. Daha sonra tekrar bakın.",
+    "toOthers": "Diğer kurslara bak",
+    "start": "Öğrenmeye başla",
+    "starting": "Başlatılıyor…",
+    "loading": "Yükleniyor…",
+    "progressError": "İlerlemeniz yüklenemedi.",
+    "progress": "Tamamlanan dersler: {done} / {total}",
+    "lessons": "İlk dersler",
+    "lessonsSoon": "Kurs hazır olunca ders listesi burada görünecek.",
+    "continue": "Devam et",
+    "free": "Ücretsiz",
+    "more": "Ve {lessons} daha.",
+    "lessonCount": {
+      "one": "{count} ders",
+      "other": "{count} ders"
+    },
+    "reward": "Her test için en fazla 5"
+  },
+  "lesson": {
+    "pageTitle": "Ders",
+    "position": "Ders {number} / {total}",
+    "notFound": {
+      "title": "Böyle bir ders yok",
+      "text": "Adreste bir hata olabilir veya ders kaldırılmış olabilir."
+    },
+    "newTitle": "Önce kursa başlayın",
+    "newText": "Dersler, kursa başlayınca açılır. Ücretsizdir: kursu açın ve “Öğrenmeye başla” düğmesine basın.",
+    "toCourse": "Kursu aç",
+    "empty": "Bu dersin metni hazırlanıyor.",
+    "footnotes": "Dipnotlar",
+    "board": "Satranç tahtası",
+    "boardError": "Tahtadaki konum gösterilemedi.",
+    "turn": {
+      "w": "Sıra beyazda.",
+      "b": "Sıra siyahta."
+    },
+    "white": "Beyaz",
+    "black": "Siyah",
+    "pieces": {
+      "k": "şah",
+      "q": "vezir",
+      "r": "kale",
+      "b": "fil",
+      "n": "at",
+      "p": "piyon"
+    },
+    "words": "Yeni kelimeler",
+    "terms": "Yeni kavramlar",
+    "wordsTip": "Kartlara basın, çevirisi arkada.",
+    "termsTip": "Kartlara basın, açıklaması arkada.",
+    "wordsOpened": "Açılan: {opened} / {total}",
+    "note": {
+      "title": "Notum",
+      "placeholder": "Yalnızca siz görürsünüz",
+      "typing": "Henüz kaydedilmedi…",
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi",
+      "error": "Kaydedilmedi. {reason} Metin bu tarayıcıda kaldı.",
+      "retry": "Tekrar kaydet",
+      "loadError": "Not yüklenemedi."
+    },
+    "finish": {
+      "testTitle": "Kendinizi deneyin",
+      "testText": "{questions}, süre: {time}.",
+      "testNeeded": "Dersi tamamlamak için testi geçin.",
+      "questions": {
+        "one": "{count} soru",
+        "other": "{count} soru"
+      },
+      "test": "Testi çöz",
+      "markTitle": "Her şey anlaşıldı mı?",
+      "markText": "Dersi işaretleyin, ilerlemenize eklensin.",
+      "mark": "Dersi bitirdim",
+      "marking": "İşaretleniyor…",
+      "done": "Ders tamamlandı!"
+    },
+    "homework": {
+      "title": "Ödev",
+      "afterTest": "Ödev, testi geçtikten sonra açılır.",
+      "afterMark": "Ödev, “Dersi bitirdim” düğmesine basınca açılır.",
+      "answer": "Yanıtınız",
+      "url": "Çalışmanın bağlantısı",
+      "urlHint": "İsteğe bağlı. https:// ile başlar",
+      "send": "Kontrole gönder",
+      "resend": "Yeniden gönder",
+      "sending": "Gönderiliyor…",
+      "submitted": "Kontrole gönderildi. Kontrol edilene kadar yanıtı değiştirebilirsiniz.",
+      "returned": "Çalışma geri gönderildi. Düzeltip yeniden gönderin.",
+      "graded": "Not: {score} / {max}",
+      "feedback": "Yorum: {text}"
+    },
+    "nav": "Diğer dersler",
+    "previous": "Önceki ders",
+    "next": "Sonraki ders",
+    "lockedTitle": "Ders şimdilik kapalı",
+    "lockedText": "Önceki dersi tamamlayınca açılacak.",
+    "toLessons": "Derslere dön",
+    "listen": "“{word}” kelimesini dinle",
+    "noVoice": "Bu cihazda bu dil için ses yok. Sistem ayarlarından ekleyebilirsiniz.",
+    "favorite": {
+      "add": "Favorilere ekle",
+      "remove": "Favorilerden çıkar",
+      "added": "Ders favorilere eklendi",
+      "removed": "Ders favorilerden çıkarıldı"
+    },
+    "visual": {
+      "rule": "Kural",
+      "examples": "Örnekler",
+      "reading": "Okuyalım",
+      "listening": "Dinleyelim",
+      "translation": "Çeviri",
+      "hideTranslation": "Çeviriyi gizle",
+      "showTranslation": "Çeviriyi göster",
+      "wordsHint": "Duymak için kelimeye basın.",
+      "termsHint": "Açıklamaları gizleyin ve kendinizi deneyin. Basınca biri açılır.",
+      "play": "Metni dinle",
+      "stop": "Durdur",
+      "speed": "Okuma hızı",
+      "normal": "Normal",
+      "slow": "Yavaş",
+      "details": "Ayrıntılı açıklama",
+      "alphabet": "Alfabenin tamamı",
+      "alphabetHint": "Duymak için harfe basın."
+    },
+    "canGo": "buraya gidilebilir",
+    "explanations": {
+      "ru": "Açıklamalar Rusça",
+      "uz": "Açıklamalar Özbekçe"
+    }
+  },
+  "test": {
+    "pageTitle": "Test",
+    "title": "Test: {lesson}",
+    "notFound": {
+      "title": "Böyle bir test yok",
+      "text": "Adreste bir hata olabilir veya test kaldırılmış olabilir."
+    },
+    "rules": {
+      "questions": "{questions}, toplam süre {time}.",
+      "timer": "Süre, ancak “Başla” düğmesine basınca işler.",
+      "lives": "3 canınız var. Üçüncü hatada test biter.",
+      "diamonds": "Hatasız test 5 elmas kazandırır. Her hata: −1 can ve −1 elmas.",
+      "reload": "Sayfayı kapatır veya yenilerseniz test aynı yerden devam eder ama süre durmaz."
+    },
+    "start": "Başla",
+    "starting": "Başlatılıyor…",
+    "question": "Soru {number} / {total}",
+    "lives": "Can: {count}",
+    "diamonds": "Test için elmas: {count}",
+    "time": "Kalan süre",
+    "right": [
+      "Doğru! Böyle devam.",
+      "Harika, doğru!",
+      "Doğru! Devam edelim."
+    ],
+    "sending": "Yanıt kontrol ediliyor…",
+    "next": "Sonraki soru",
+    "toResult": "Sonucu gör",
+    "wrong": "Yanlış: −1 can ve −{diamonds}.",
+    "diamondCount": {
+      "one": "{count} elmas",
+      "other": "{count} elmas"
+    },
+    "progress": "Yanıtlanan: {done} / {total}"
+  },
+  "result": {
+    "pageTitle": "Test sonucu",
+    "notFound": {
+      "title": "Böyle bir sonuç yok",
+      "text": "Adreste bir hata olabilir veya bu başka bir öğrencinin sonucu."
+    },
+    "passed": "Testi geçtiniz!",
+    "noLives": "Canlarınız bitti",
+    "timeUp": "Süre doldu",
+    "failed": "Testi geçemediniz",
+    "sad": "Üzülmeyin. Dersi tekrar edelim mi?",
+    "sum": {
+      "test": "Test için",
+      "mistakes": "Hatalar: {count}",
+      "failed": "Hatalar: {count}, test geçilemedi",
+      "before": "Daha önce alındı",
+      "balance": "Bakiyeye eklenen"
+    },
+    "again": "Bir daha",
+    "repeatLesson": "Dersi tekrar et",
+    "toLesson": "Derse dön",
+    "review": "Yanıtların incelemesi",
+    "reviewLocked": "Testi geçince doğru yanıtlar açılır.",
+    "answer": "Yanıtınız: {text}",
+    "correct": "Doğrusu: {text}",
+    "right": "Doğru",
+    "wrong": "Hata",
+    "skipped": "Yanıt yok",
+    "next": "İleri"
+  },
+  "uiKit": {
+    "title": "Interface parts",
+    "text": "A page for development. It does not open on the real site.",
+    "buttons": "Buttons",
+    "primary": "Start learning",
+    "light": "Light button",
+    "disabled": "Disabled",
+    "inputs": "Fields",
+    "name": "Name",
+    "namePlaceholder": "For example, Malika",
+    "email": "Email",
+    "emailError": "Invalid email",
+    "states": "Page states",
+    "slow": "Loading for more than 5 seconds",
+    "slowNote": "The text changes by itself 5 seconds after the page opens.",
+    "error": "Error",
+    "empty": "Empty",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "When there is data, it will appear here.",
+    "characters": {
+      "title": "Characters",
+      "text": "First the four states, then each item separately and sets of three items.",
+      "idle": "Normal",
+      "win": "Happy",
+      "sad": "Sad",
+      "talking": "Talking",
+      "set": "Set"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "Paneli açmak için giriş yapın",
+    "menu": "Panel menüsü",
+    "changeCourse": "Kursu değiştir",
+    "nav": {
+      "learn": "Dersler",
+      "words": "Kelimeler",
+      "tasks": "Günün görevleri",
+      "homework": "Ödevler",
+      "chess": "Satranç",
+      "top": "Sıralama",
+      "shop": "Mağaza",
+      "favorites": "Favoriler",
+      "notes": "Notlar",
+      "profile": "Profil"
+    },
+    "courses": {
+      "mine": "Kurslarım",
+      "pickTitle": "Başka ne öğrenmek istersiniz?",
+      "pickHint": "Aynı anda birkaç kurs alabilirsiniz, her birinin ilerlemesi ayrıdır.",
+      "another": "Başka kurs seç",
+      "now": "Şu an",
+      "open": "Aç",
+      "already": "Bu kurs zaten sizde var",
+      "added": "Kurs eklendi: {title}",
+      "progress": "Tamamlanan dersler: {done} / {total}",
+      "noneTitle": "İlk kursunuzu seçin",
+      "noneText": "Sonra dersleriniz burada görünecek."
+    },
+    "learn": {
+      "first": "Her şey hazır, ilk dersten başlayalım!",
+      "finished": "Kurs tamamlandı! Dersleri tekrar edebilirsiniz.",
+      "done": "Tamamlandı, tekrar edilebilir",
+      "now": "Derse başla",
+      "locked": "Öncekinden sonra açılır",
+      "lockedClick": "Önce önceki dersi tamamlayın",
+      "closed": "Dersler geçici olarak kapalı. İlerlemeniz kayıtlı.",
+      "moreTitle": "Başka bir şey öğren",
+      "moreText": "Aynı anda birkaç kurs alabilirsiniz."
+    },
+    "words": {
+      "title": "Kelimeler ve kavramlar",
+      "hint": "{course}. Çevirmek için karta basın.",
+      "hintSpeak": "{course}. Çevirmek için karta, dinlemek için hoparlöre basın.",
+      "repeat": "Dersi tekrar et",
+      "empty": "Henüz kelime yok",
+      "emptyText": "Yeni kelimeli bir derse gelince burada görünecekler."
+    },
+    "homework": {
+      "empty": "Henüz ödev yok",
+      "emptyText": "Bir ders tamamlayın, ödev burada görünsün."
+    },
+    "favorites": {
+      "empty": "Burası henüz boş",
+      "emptyText": "Dersi hızlıca bulmak için derste “Favorilere ekle” düğmesine basın."
+    },
+    "notes": {
+      "empty": "Henüz not yok",
+      "emptyText": "Derste bir not yazın, burada görünsün.",
+      "edit": "Düzenle",
+      "toLesson": "Dersi aç"
+    },
+    "waiting": "sizi bekliyor",
+    "tasks": {
+      "text": "Her gün yenilenir. Toplamda şu kadar kazanabilirsiniz: 10",
+      "daily": "Bugün siteye gir",
+      "test": "Bir testi geç",
+      "puzzle": "Günün problemini çöz",
+      "reward": "Ödül: {diamonds}",
+      "testReward": "En fazla 5 elmas",
+      "done": "Tamam",
+      "claim": "Al",
+      "start": "Başla",
+      "solve": "Çöz",
+      "claimed": "+{diamonds}. Yarın yine gelin!"
+    },
+    "chess": {
+      "title": "Günün problemi",
+      "text": "Beyaz bir hamlede mat eder. Ödül:",
+      "start": "Beyaz bir taş, sonra gideceği kareyi seçin.",
+      "selected": "Şimdi gideceği kareye basın.",
+      "notYours": "Sıra beyazda. Önce beyaz bir taş seçin.",
+      "illegal": "Bu taş böyle gidemez.",
+      "notMate": "Bu hamle mümkün ama mat değil. Tekrar deneyin.",
+      "mate": "Mat!",
+      "solved": "Mat! Yeni problem yarın gelecek."
+    },
+    "top": {
+      "title": "Öğrenci sıralaması",
+      "scope": "Hangi sıralama gösterilsin",
+      "scopes": {
+        "world": "Dünya",
+        "country": "Ülke",
+        "region": "Bölge"
+      },
+      "you": "{name} (siz)",
+      "mine": "Yeriniz: {place}",
+      "next": "{place}. sıra için gereken: {diamonds}.",
+      "first": "Birinci sıradasınız!",
+      "start": "İlk elmaslarınızı kazanın ve sıralamaya girin.",
+      "admin": "Yöneticiler sıralamaya katılmaz.",
+      "empty": "Burada henüz kimse yok",
+      "profileText": "Sonra yakınınızdaki sıralamayı görürsünüz.",
+      "toProfile": "Profili aç",
+      "panel": "Sıralamadaki yeriniz",
+      "open": "Sıralamayı aç"
+    },
+    "shop": {
+      "text": "Ücretsiz denemek için bir ürüne basın. Alışveriş sıralamadaki yerinizi değiştirmez.",
+      "try": "Dene: {name}",
+      "buy": "Satın al",
+      "buying": "Satın alınıyor…",
+      "wear": "Giy",
+      "takeOff": "Çıkar",
+      "owned": "Alındı",
+      "bought": "Alındı: {name}",
+      "lack": {
+        "one": "{count} elmas eksik",
+        "other": "{count} elmas eksik"
+      },
+      "stop": "Denemeyi bitir",
+      "empty": "Mağaza şimdilik boş",
+      "emptyText": "Yakında yeni ürünler gelecek."
+    },
+    "toAdmin": "Yönetici paneli",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "Dersler",
+        "bot": "Bilgisayarla",
+        "friend": "İki kişilik",
+        "puzzles": "Problemler"
+      },
+      "titles": {
+        "bot": "Bilgisayarla oyun",
+        "friend": "İki kişilik oyun",
+        "puzzles": "Problemler"
+      },
+      "chooseBot": "Rakip seçin",
+      "levels": [
+        "Yeni başlayan",
+        "Kolay",
+        "Orta",
+        "Zor"
+      ],
+      "side": "Renginiz",
+      "sides": {
+        "w": "Beyaz",
+        "random": "Rastgele",
+        "b": "Siyah"
+      },
+      "time": "Süre",
+      "minutes": {
+        "0": "Saatsiz",
+        "5": "5 dakika",
+        "10": "10 dakika"
+      },
+      "friendText": "Yan yana oturun ve aynı ekranda sırayla oynayın.",
+      "play": "Oyna",
+      "pressPlay": "Oyunu başlatmak için “Oyna” düğmesine basın",
+      "you": "Siz",
+      "took": "Alınan taşlar",
+      "hello": "Sıra sizde. Bol şans!",
+      "yourTurn": "Sıra sizde.",
+      "thinking": "Düşünüyorum…",
+      "check": "Şah!",
+      "botTook": "Rakip bir taş aldı: {piece}. Sıra sizde.",
+      "hintText": "Yeşil karelere bakın.",
+      "draw": "Berabere.",
+      "youWon": "Kazandınız!",
+      "youLost": "Rakip kazandı.",
+      "lost": {
+        "w": "Siyah kazandı.",
+        "b": "Beyaz kazandı."
+      },
+      "reasons": {
+        "mate": "Mat oldu.",
+        "time": "Süre doldu.",
+        "resign": "Oyun terk edildi.",
+        "stalemate": "Pat: yapılacak hamle yok ama şah da yok.",
+        "fewPieces": "Mat için yeterli taş yok.",
+        "repetition": "Konum üç kez tekrarlandı.",
+        "fiftyMoves": "Taş alınmadan ve piyon oynanmadan 50 hamle geçti."
+      },
+      "moves": "Oyunun hamleleri",
+      "noMoves": "Hamleler burada görünecek",
+      "showMove": "{move} hamlesini göster",
+      "steps": {
+        "first": "Oyunun başına",
+        "previous": "Önceki hamle",
+        "next": "Sonraki hamle",
+        "last": "Son hamleye"
+      },
+      "turnBoard": "Tahtayı çevir",
+      "letters": {
+        "K": "Ş",
+        "Q": "V",
+        "R": "K",
+        "B": "F",
+        "N": "A"
+      },
+      "hint": "İpucu",
+      "undo": "Hamleyi geri al",
+      "resign": "Terk et",
+      "resignTitle": "Terk edilsin mi?",
+      "resignText": "Oyun yenilgiyle bitecek.",
+      "newGame": "Yeni oyun",
+      "promotion": "Piyon hangi taşa dönüşsün?",
+      "puzzle": "Problem {number} / {total}",
+      "nextPuzzle": "Sonraki problem",
+      "training": "Elmassız alıştırma. Beyaz bir hamlede mat eder.",
+      "puzzleSolved": "Mat! Harika hamle.",
+      "puzzleHint": "Oynayacak taş: {piece}."
+    }
+  },
+  "profile": {
+    "balance": "Bakiye: {count}",
+    "earned": "Toplam kazanılan: {count}",
+    "courseCount": "Kurs sayısı: {count}",
+    "hero": "Kahramanınız",
+    "courses": "Kurslarım",
+    "noCourses": "Henüz hiçbir kursa başlamadınız.",
+    "data": "Bilgilerim",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Profil kaydedildi",
+    "history": "Elmas geçmişi",
+    "historyEmpty": "Testler ve günün görevleri için ilk elmaslarınız burada görünecek.",
+    "reasons": {
+      "daily": "Günlük ödül",
+      "test": "Test",
+      "purchase": "Satın alma",
+      "puzzle": "Günün satranç problemi",
+      "admin": "Bakiye değişikliği"
+    },
+    "reasonsWithTitle": {
+      "test": "Test: {title}",
+      "purchase": "Satın alma: {title}",
+      "admin": "Bakiye değişikliği: {title}"
+    },
+    "theme": "Tema",
+    "themes": {
+      "light": "Açık",
+      "dark": "Koyu"
+    },
+    "themeError": "Tema yalnızca bu tarayıcıda değişti: sunucu yanıt vermedi.",
+    "logout": "Hesaptan çık"
+  },
+  "guest": {
+    "step": "Adım {step} / {total}",
+    "chooseTitle": "Önce bir kurs seçin",
+    "chooseText": "Bölümlere ve ilk derslere bakın. “Öğrenmeye başla” düğmesine basınca hesap gerekecek."
+  },
+  "diamondCount": {
+    "one": "{count} elmas",
+    "other": "{count} elmas"
+  },
+  "locale": {
+    "title": "Dil seçin",
+    "button": "Site dili",
+    "search": "Dil ara",
+    "nothing": "Bu dil henüz yok",
+    "error": "Dil değiştirilemedi. İnternetinizi kontrol edip tekrar deneyin."
+  },
+  "missing": {
+    "description": "a course description",
+    "lesson": "a first lesson",
+    "text": "text in the first lesson",
+    "test": "a test in the first lesson"
+  },
+  "errors": {
+    "OTHER_USER": "Bu tarayıcıda başka bir öğrenci giriş yaptı.",
+    "TRY_AGAIN": "Oturum yenilendi. Bir kez daha basın.",
+    "REGISTER_NO_ANSWER": "Sunucu yanıt vermedi. Hesap zaten oluşturulmuş olabilir: önce giriş yapmayı deneyin.",
+    "LOCATIONS_ERROR": "Ülke listesi yüklenemedi.",
+    "ANSWER_NOT_SENT": "Bağlantı koptu, yanıt ulaşmadı. Can kaybetmediniz, yanıtı yeniden seçin.",
+    "BACKEND_TIMEOUT": "Sunucu yanıt vermiyor, daha sonra deneyin",
+    "BACKEND_UNAVAILABLE": "Sunucu yanıt vermiyor, daha sonra deneyin",
+    "INVALID_JSON": "Hatalı istek. Sayfayı yenileyip tekrar deneyin",
+    "BODY_TOO_LARGE": "İstekte çok fazla veri var",
+    "INTERNAL_ERROR": "Sunucu iç hatası",
+    "NOT_FOUND": "Böyle bir adres bulunamadı",
+    "TOO_MANY_REQUESTS": "Çok fazla deneme yapıldı, daha sonra deneyin",
+    "UNAUTHORIZED": "Hesabınıza giriş yapın",
+    "SERVICE_UNAVAILABLE": "Hizmet şu an kullanılamıyor, daha sonra deneyin",
+    "FORBIDDEN": "Yetkiniz yok",
+    "VALIDATION_ERROR": "Girdiğiniz bilgileri kontrol edin",
+    "USER_NOT_FOUND": "User not found",
+    "SUPER_ADMIN_PROTECTED": "A superAdmin cannot be blocked or have their role changed",
+    "NOT_ENOUGH_DIAMONDS": "Yeterli elmas yok",
+    "ASSIGNMENT_NOT_FOUND": "Ödev bulunamadı, sayfayı yenileyin",
+    "ASSIGNMENT_GRADED": "Scores have already been given, the maximum score cannot be changed",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Students have already submitted this task, it cannot be deleted",
+    "ATTEMPT_NOT_FOUND": "Deneme bulunamadı",
+    "TIME_IS_UP": "Süre doldu, yanıt sayılmadı",
+    "ATTEMPT_FINISHED": "Deneme zaten bitti",
+    "EMAIL_TAKEN": "Bu email zaten kullanılıyor",
+    "ACCOUNT_BLOCKED": "Hesap engellendi",
+    "BLOCKED_UNTIL": "Hesap şu tarihe kadar engellendi: {date}. Neden: {reason}",
+    "BLOCKED_FOREVER": "Hesap kalıcı olarak engellendi. Neden: {reason}",
+    "INVALID_CREDENTIALS": "Email veya şifre yanlış",
+    "INVALID_REFRESH_TOKEN": "Oturum süresi doldu, yeniden giriş yapın",
+    "INVALID_TOKEN": "Oturum süresi doldu, yeniden giriş yapın",
+    "CATEGORY_NOT_FOUND": "Bölüm bulunamadı",
+    "SLUG_TAKEN": "A section with this address already exists",
+    "CATEGORY_NOT_EMPTY": "This section has courses, it cannot be deleted",
+    "COURSE_NOT_FOUND": "Kurs bulunamadı",
+    "COURSE_EXISTS": "A course with this language and level already exists",
+    "COURSE_STARTED": "Students have already started this course, it cannot be deleted. You can hide it",
+    "COURSE_NOT_EMPTY": "This course has lessons, it cannot be deleted",
+    "ITEM_NOT_OWNED": "Önce bu ürünü satın alın",
+    "COUNTRY_REQUIRED": "Ülke seçin",
+    "NO_REGIONS": "Ülkeniz için henüz bölge sıralaması yok",
+    "REGION_REQUIRED": "Bölge seçin",
+    "LESSON_CHANGED": "The lesson has already been changed somewhere else",
+    "LESSON_NOT_FOUND": "Ders bulunamadı",
+    "TEST_STARTED": "Students have already taken this test, neither it nor its lesson can be deleted",
+    "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
+    "COURSE_NOT_AVAILABLE": "Kurs henüz açık değil",
+    "COURSE_NOT_STARTED": "Önce kursa başlayın",
+    "LESSON_LOCKED": "Önce önceki dersi tamamlayın",
+    "TEST_REQUIRED": "Bu dersi tamamlamak için testi geçin",
+    "PUZZLE_CHANGED": "Yeni bir gün başladı ve problem değişti",
+    "PUZZLE_ALREADY_SOLVED": "Bugünkü problemi zaten çözdünüz",
+    "COURSE_NOT_READY": "To open the course, add: {missing}",
+    "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
+    "DAILY_ALREADY_CLAIMED": "Bugünkü ödülü zaten aldınız",
+    "ITEM_NOT_FOUND": "Ürün bulunamadı",
+    "ITEM_SOLD": "Someone has already bought this item: it cannot be deleted or change its type. You can turn it off",
+    "ALREADY_OWNED": "Bu ürün zaten sizde var",
+    "ASSIGNMENT_LOCKED": "Ödev, dersi tamamlayınca açılacak",
+    "SUBMISSION_GRADED": "Çalışmaya not verildi, artık değiştirilemez",
+    "SUBMISSION_NOT_FOUND": "Çalışma bulunamadı",
+    "SUBMISSION_CHANGED": "The work has changed, open it again",
+    "TEST_NOT_FOUND": "Test bulunamadı",
+    "TEST_EXISTS": "This lesson already has a test",
+    "PROFILE_CHANGED": "Profil değişti, sayfayı yenileyin",
+    "ROLE_NOT_CHANGED": "The user already has this role",
+    "REQUIRED": "Bu alanı doldurun",
+    "TOO_SHORT": {
+      "one": "En az {count} karakter",
+      "other": "En az {count} karakter"
+    },
+    "TOO_LONG": {
+      "one": "En fazla {count} karakter",
+      "other": "En fazla {count} karakter"
+    },
+    "TOO_SMALL": "En az {limit}",
+    "TOO_BIG": "En fazla {limit}",
+    "TOO_FEW": "At least this many: {limit}",
+    "TOO_MANY": "No more than this many: {limit}",
+    "WRONG_EMAIL": "Geçersiz email",
+    "WRONG_URL": "Bağlantı https:// ile başlamalı",
+    "WRONG_VALUE": "Bu değeri kontrol edin",
+    "WRONG_REGION": "Bu ülkede böyle bir bölge yok",
+    "EMPTY_ANSWER": "Bir yanıt yazın veya bağlantı ekleyin.",
+    "NOTHING_TO_CHANGE": "Hiçbir şey değişmedi",
+    "REPEATED_OPTIONS": "The options must be different",
+    "NO_SUCH_OPTION": "There is no such option",
+    "NOT_ZERO": "The number cannot be 0"
+  },
+  "names": {
+    "Языки": "Diller",
+    "Школьные предметы": "Okul dersleri",
+    "Науки и экзамены": "Bilim ve sınavlar",
+    "Математика": "Matematik",
+    "Шахматы": "Satranç",
+    "IT": "IT",
+    "Развитие мышления": "Düşünme becerileri",
+    "Знания о мире": "Dünya bilgisi",
+    "Бизнес и финансы": "İş ve finans",
+    "Дизайн и творчество": "Tasarım ve sanat",
+    "Английский A0": "İngilizce A0",
+    "Английский A1": "İngilizce A1",
+    "Английский A2": "İngilizce A2",
+    "Английский B1": "İngilizce B1",
+    "Английский B2": "İngilizce B2",
+    "Английский C1": "İngilizce C1",
+    "Испанский A0": "İspanyolca A0",
+    "Испанский A1": "İspanyolca A1",
+    "Испанский A2": "İspanyolca A2",
+    "Испанский B1": "İspanyolca B1",
+    "Испанский B2": "İspanyolca B2",
+    "Испанский C1": "İspanyolca C1",
+    "Французский A0": "Fransızca A0",
+    "Французский A1": "Fransızca A1",
+    "Французский A2": "Fransızca A2",
+    "Французский B1": "Fransızca B1",
+    "Французский B2": "Fransızca B2",
+    "Французский C1": "Fransızca C1",
+    "Немецкий A0": "Almanca A0",
+    "Немецкий A1": "Almanca A1",
+    "Немецкий A2": "Almanca A2",
+    "Немецкий B1": "Almanca B1",
+    "Немецкий B2": "Almanca B2",
+    "Немецкий C1": "Almanca C1",
+    "Русский A0": "Rusça A0",
+    "Русский A1": "Rusça A1",
+    "Русский A2": "Rusça A2",
+    "Русский B1": "Rusça B1",
+    "Русский B2": "Rusça B2",
+    "Русский C1": "Rusça C1",
+    "Шахматы A1": "Satranç A1",
+    "Шахматы A2": "Satranç A2",
+    "Шахматы B1": "Satranç B1",
+    "Шахматы B2": "Satranç B2",
+    "Шахматы C1": "Satranç C1",
+    "Алгебра": "Cebir",
+    "Геометрия": "Geometri",
+    "Арифметика": "Aritmetik",
+    "Логика": "Mantık",
+    "HTML и CSS": "HTML ve CSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "Oyun geliştirme",
+    "Искусственный интеллект": "Yapay zekâ",
+    "Кибербезопасность": "Siber güvenlik",
+    "Figma": "Figma",
+    "Мобильные приложения": "Mobil uygulamalar",
+    "Базы данных": "Veritabanları",
+    "Облачные технологии": "Bulut teknolojileri",
+    "Машинное обучение": "Makine öğrenmesi",
+    "Компьютерная грамотность": "Bilgisayar okuryazarlığı",
+    "Физика": "Fizik",
+    "Химия": "Kimya",
+    "Биология": "Biyoloji",
+    "История": "Tarih",
+    "География": "Coğrafya",
+    "Информатика": "Bilişim",
+    "Литература": "Edebiyat",
+    "Русский язык": "Rus dili",
+    "Узбекский язык": "Özbek dili",
+    "Подготовка к экзаменам": "Sınavlara hazırlık",
+    "Подготовка к олимпиадам": "Olimpiyatlara hazırlık",
+    "Астрономия": "Astronomi",
+    "Генетика": "Genetik",
+    "Экология": "Ekoloji",
+    "Философия": "Felsefe",
+    "Право": "Hukuk",
+    "Основы медицины": "Tıbbın temelleri",
+    "Логические задачи": "Mantık soruları",
+    "Память": "Hafıza",
+    "Внимание": "Dikkat",
+    "Математические головоломки": "Matematik bulmacaları",
+    "Детективные загадки": "Dedektif bilmeceleri",
+    "Тесты на мышление": "Düşünme testleri",
+    "Скорочтение": "Hızlı okuma",
+    "Поиск закономерностей": "Örüntü bulma",
+    "Пространственное мышление": "Uzamsal düşünme",
+    "Страны": "Ülkeler",
+    "Столицы": "Başkentler",
+    "Флаги": "Bayraklar",
+    "Карты": "Haritalar",
+    "Горы и океаны": "Dağlar ve okyanuslar",
+    "Древние цивилизации": "Eski uygarlıklar",
+    "Космос и планеты": "Uzay ve gezegenler",
+    "Животный мир": "Hayvanlar dünyası",
+    "Природные явления": "Doğa olayları",
+    "Культуры народов": "Halkların kültürleri",
+    "Финансовая грамотность": "Finansal okuryazarlık",
+    "Инвестирование": "Yatırım",
+    "Банковская грамотность": "Bankacılık bilgisi",
+    "Предпринимательство": "Girişimcilik",
+    "Стартапы": "Girişimler",
+    "Экономика": "Ekonomi",
+    "Бюджет": "Bütçe",
+    "Маркетинг": "Pazarlama",
+    "Реклама": "Reklam",
+    "Переговоры": "Müzakere",
+    "Основы дизайна": "Tasarımın temelleri",
+    "Рисование": "Çizim",
+    "Графический дизайн": "Grafik tasarım",
+    "Цифровое рисование": "Dijital çizim",
+    "Видеомонтаж": "Video düzenleme",
+    "Фотография": "Fotoğrafçılık",
+    "UI/UX-дизайн": "UI/UX tasarımı",
+    "3D-моделирование": "3D modelleme",
+    "Иллюстрация": "İllüstrasyon",
+    "Бронзовая рамка": "Bronz çerçeve",
+    "Серебряная рамка": "Gümüş çerçeve",
+    "Золотая рамка": "Altın çerçeve",
+    "Алмазная рамка": "Elmas çerçeve",
+    "Фон «Небо»": "“Gökyüzü” arka planı",
+    "Фон «Космос»": "“Uzay” arka planı",
+    "Значок «Звезда»": "“Yıldız” rozeti",
+    "Значок «Корона»": "“Taç” rozeti",
+    "Колпак": "Parti şapkası",
+    "Кепка": "Kasket",
+    "Цилиндр": "Silindir şapka",
+    "Наушники": "Kulaklık",
+    "Шапка выпускника": "Mezuniyet kepi",
+    "Корона": "Taç",
+    "Круглые очки": "Yuvarlak gözlük",
+    "Тёмные очки": "Güneş gözlüğü",
+    "Бабочка": "Papyon",
+    "Медаль": "Madalya"
+  },
+  "regions": {
+    "tashkent-city": "Taşkent",
+    "andijan": "Andican bölgesi",
+    "bukhara": "Buhara bölgesi",
+    "jizzakh": "Cizzak bölgesi",
+    "kashkadarya": "Kaşkaderya bölgesi",
+    "navoi": "Nevai bölgesi",
+    "namangan": "Namangan bölgesi",
+    "samarkand": "Semerkant bölgesi",
+    "surkhandarya": "Surhanderya bölgesi",
+    "syrdarya": "Sirderya bölgesi",
+    "tashkent": "Taşkent bölgesi",
+    "fergana": "Fergana bölgesi",
+    "khorezm": "Harezm bölgesi",
+    "karakalpakstan": "Karakalpakistan Cumhuriyeti"
+  }
+}

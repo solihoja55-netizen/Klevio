@@ -52,7 +52,7 @@ function flatten(value, path = '') {
 // В одних языках две формы числа, в других три и больше. Какие нужны, знает Intl.
 // Дробных чисел на сайте нет, поэтому форма только для дробей (в русском это other) не нужна
 function getNeededForms(code) {
-  const rules = new Intl.PluralRules(code);
+  const rules = new Intl.PluralRules([code, DEFAULT_LOCALE]); // так же, как в lib/locale.js
   const forms = new Set(Array.from({ length: 1001 }, (_, count) => rules.select(count)));
   return [...forms];
 }

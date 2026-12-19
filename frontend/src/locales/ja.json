@@ -1,0 +1,1090 @@
+{
+  "meta": {
+    "title": "Klevio：無料の学習プラットフォーム",
+    "description": "語学、チェス、数学、IT。コースを選んでレッスンを進め、ダイヤを集めましょう。"
+  },
+  "common": {
+    "retry": "もう一度試す",
+    "toHome": "ホームへ",
+    "close": "閉じる",
+    "more": "もっと見る"
+  },
+  "header": {
+    "menu": "メインメニュー",
+    "courses": "コース",
+    "toggleTheme": "ライトとダークのテーマを切り替える",
+    "login": "ログイン",
+    "register": "登録",
+    "logout": "ログアウト",
+    "loggingOut": "ログアウト中…",
+    "logoutError": "ログアウトできませんでした。もう一度お試しください。",
+    "diamonds": "ダイヤ",
+    "loading": "読み込み中…",
+    "offline": "サーバーに接続できません",
+    "retry": "再試行",
+    "cabinet": "マイページ",
+    "language": "言語を学ぶ"
+  },
+  "footer": {
+    "about": "無料の学習プラットフォーム"
+  },
+  "loading": {
+    "text": "読み込み中…",
+    "slow": "サーバーを起動しています。お待ちください",
+    "slowHint": "通常は1分もかかりません。"
+  },
+  "error": {
+    "title": "問題が発生しました",
+    "text": "操作を完了できませんでした。もう一度お試しください。",
+    "noAnswer": "サーバーが応答しません。少し後でもう一度お試しください。"
+  },
+  "notFound": {
+    "title": "このページはありません",
+    "text": "アドレスが間違っているか、ページが削除された可能性があります。"
+  },
+  "heroes": {
+    "book": "クリョーヴィ",
+    "calc": "プリューシク",
+    "queen": "ガンビット",
+    "robot": "ピクセル",
+    "flask": "ブーリ",
+    "atom": "アトミク",
+    "bulb": "ランピク",
+    "globe": "グロービク",
+    "pig": "コーピ",
+    "paint": "マゾーク"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "パスワード",
+    "success": "完了！開いています…",
+    "login": {
+      "title": "おかえりなさい！",
+      "text": "ログインして学習を続けましょう。",
+      "submit": "ログイン",
+      "sending": "ログイン中…",
+      "noAccount": "アカウントをお持ちでないですか？",
+      "toRegister": "登録する"
+    },
+    "register": {
+      "title": "コースを保存します",
+      "text": "レッスンとダイヤを失わないために、アカウントが必要です。",
+      "submit": "アカウントを作って始める",
+      "sending": "アカウントを作成中…",
+      "hasAccount": "すでにアカウントをお持ちですか？",
+      "toLogin": "ログイン",
+      "name": "名前",
+      "nameHint": "ランキングでほかの生徒に表示されます。",
+      "passwordHint": "8文字以上。",
+      "country": "国",
+      "countryPlaceholder": "国を選択",
+      "countryLoading": "国を読み込み中…",
+      "region": "州",
+      "regionPlaceholder": "州を選択",
+      "firstLesson": "最初のレッスン：{title}"
+    },
+    "only": {
+      "text": "レッスンは無料です。アカウントだけ必要です。ログイン後、ここに戻ります。",
+      "login": "ログイン",
+      "choose": "コースを選ぶ"
+    }
+  },
+  "home": {
+    "title": "無料で学んでダイヤを集めよう",
+    "text": "語学、チェス、数学、IT。コースを選んでレッスンを進め、地域のランキングで上を目指しましょう。",
+    "start": "学習を始める",
+    "stairs": "クリョーヴィ、プリューシク、ガンビット、ピクセルが知識の階段に立っています",
+    "how": {
+      "title": "使い方",
+      "text": "最初のレッスンから最初のダイヤまで、たったの4ステップ。",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "コースを選ぶ",
+          "text": "語学、チェス、IT、ほかに7つの分野。"
+        },
+        {
+          "hero": "robot",
+          "title": "レッスンを受ける",
+          "text": "文章、絵、音声、自分のメモ。"
+        },
+        {
+          "hero": "queen",
+          "title": "テストに合格する",
+          "text": "5問以上、ライフは3つ。"
+        },
+        {
+          "hero": "calc",
+          "title": "ダイヤをもらう",
+          "text": "1回のテストで最大5個。間違えると1個減ります。"
+        }
+      ]
+    },
+    "quiz": {
+      "title": "キャラクターを選ぶと質問が出ます",
+      "text": "登録は不要です。ウォーミングアップです。",
+      "heroes": "キャラクター",
+      "wrong": "残念。もう一度どうぞ。",
+      "questions": {
+        "book": {
+          "text": "「本」は英語で何と言いますか？",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "正解！Bookは私です。"
+        },
+        "calc": {
+          "text": "7 × 8はいくつですか？",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "正解、56です。計算が速いですね！"
+        },
+        "queen": {
+          "text": "チェス盤のマスはいくつありますか？",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "正解、8かける8で64です。"
+        },
+        "robot": {
+          "text": "サイトの見た目を決めるのは何ですか？",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "正解！CSSは色、文字、余白です。"
+        },
+        "flask": {
+          "text": "生きるために吸っている気体は何ですか？",
+          "options": [
+            "ヘリウム",
+            "酸素",
+            "水素"
+          ],
+          "correct": 1,
+          "explanation": "正解、酸素（O₂）です。"
+        },
+        "atom": {
+          "text": "太陽に一番近い惑星はどれですか？",
+          "options": [
+            "水星",
+            "火星",
+            "地球"
+          ],
+          "correct": 0,
+          "explanation": "正解、水星です。"
+        },
+        "bulb": {
+          "text": "続きはいくつですか：2、4、8、16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "正解！数は毎回2倍になります。"
+        },
+        "globe": {
+          "text": "一番大きい海はどれですか？",
+          "options": [
+            "太平洋",
+            "大西洋",
+            "インド洋"
+          ],
+          "correct": 0,
+          "explanation": "正解、太平洋が一番大きいです。"
+        },
+        "pig": {
+          "text": "収入100、支出70。いくら貯金できますか？",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "正解：100 − 70 = 30。"
+        },
+        "paint": {
+          "text": "青と黄色の絵の具を混ぜると何色になりますか？",
+          "options": [
+            "赤",
+            "緑",
+            "白"
+          ],
+          "correct": 1,
+          "explanation": "正解、緑になります！"
+        }
+      }
+    },
+    "chess": {
+      "title": "1手でチェックメイト",
+      "text": "白の番です。ルークは選択済みです。動かす先のマスを押してください。",
+      "board": "チェス盤",
+      "hint": "ヒント：黒のキングは自分のポーンに邪魔されています。",
+      "mate": "チェックメイト！キングは逃げられません。自分のポーンが道をふさいでいます。",
+      "rook": "これはあなたのルークです。動かす先のマスを押してください。",
+      "notMate": "その手は指せますが、チェックメイトではありません。",
+      "blocked": "自分のキングがルークの道をふさいでいます。",
+      "notStraight": "ルークはまっすぐにしか動けません。",
+      "pieces": {
+        "whiteKing": "白のキング",
+        "whiteRook": "白のルーク",
+        "whitePawn": "白のポーン",
+        "blackKing": "黒のキング",
+        "blackPawn": "黒のポーン"
+      }
+    },
+    "tryOn": {
+      "title": "フレームと背景を試そう",
+      "text": "Klevioのショップではすべてダイヤだけで買えます。本物のお金は使いません。",
+      "frame": "フレーム",
+      "background": "背景",
+      "items": {
+        "frame-bronze": "ブロンズのフレーム",
+        "frame-silver": "シルバーのフレーム",
+        "frame-gold": "ゴールドのフレーム",
+        "frame-diamond": "ダイヤのフレーム",
+        "background-sky": "背景「空」",
+        "background-space": "背景「宇宙」"
+      }
+    },
+    "faq": {
+      "title": "よくある質問",
+      "items": [
+        {
+          "question": "Klevioは本当に無料ですか？",
+          "answer": "はい。コース、レッスン、テストはすべて無料です。ダイヤは買えません。学習で集めます。"
+        },
+        {
+          "question": "どのレベルから始めればいいですか？",
+          "answer": "語学はA0、つまりゼロから始まります。レベルは自分で選べます。ほかのコースにレベルはありません。最初のレッスンから始めてください。"
+        },
+        {
+          "question": "ライフがなくなったらどうなりますか？",
+          "answer": "テストをやり直します。回数に制限はありません。"
+        },
+        {
+          "question": "買い物をするとランキングが下がりますか？",
+          "answer": "いいえ。順位は残りのダイヤではなく、これまでに集めたすべてのダイヤで決まります。"
+        }
+      ]
+    },
+    "team": {
+      "title": "仲間が待っています",
+      "text": "まずは1レッスンから。数分で終わります。",
+      "choose": "コースを選ぶ"
+    }
+  },
+  "courseCount": {
+    "other": "{count}コース"
+  },
+  "catalog": {
+    "title": "何を学びたいですか？",
+    "pageTitle": "コース",
+    "search": "分野やコースを検索",
+    "courses": "コース",
+    "nothing": "見つかりませんでした",
+    "nothingText": "入力ミスがないか確認するか、別の言葉をお試しください。",
+    "empty": "まだ分野がありません",
+    "emptyText": "少し後でまたご覧ください。",
+    "partial": "{total}件中、最初の{shown}件を表示しています。検索を絞り込んでください。",
+    "text": "分野を選んでコースを見ましょう。"
+  },
+  "category": {
+    "pageTitle": "分野",
+    "back": "すべての分野",
+    "notFound": "この分野はありません",
+    "notFoundText": "アドレスが間違っている可能性があります。すべての分野をご覧ください。",
+    "helper": "{hero}がお手伝いします。",
+    "empty": "まだコースがありません",
+    "emptyText": "この分野は準備中です。ほかの分野をご覧ください。",
+    "other": "ほかのコース",
+    "languages": "言語",
+    "levels": "レベル",
+    "chooseLevel": "階段で開いているレベルを選んでください。",
+    "allSoon": "レッスンを準備中のため、レベルはまだ開いていません。",
+    "levelSoon": "レベル{level}は準備中で、まだ開けません。",
+    "tracks": {
+      "en": {
+        "name": "英語",
+        "title": "英語はどのくらいできますか？"
+      },
+      "es": {
+        "name": "スペイン語",
+        "title": "スペイン語はどのくらいできますか？"
+      },
+      "fr": {
+        "name": "フランス語",
+        "title": "フランス語はどのくらいできますか？"
+      },
+      "de": {
+        "name": "ドイツ語",
+        "title": "ドイツ語はどのくらいできますか？"
+      },
+      "ru": {
+        "name": "ロシア語",
+        "title": "ロシア語はどのくらいできますか？"
+      }
+    },
+    "languageLevels": {
+      "A0": "ゼロから始める",
+      "A1": "単語が少しわかる",
+      "A2": "簡単な文で話せる",
+      "B1": "自分のことや予定を話せる",
+      "B2": "いろいろな話題を自由に話せる",
+      "C1": "正確で美しく話したい"
+    }
+  },
+  "course": {
+    "pageTitle": "コース",
+    "soon": "近日公開",
+    "open": "公開中",
+    "soonClick": "レッスンを準備中です",
+    "notFound": "このコースはありません",
+    "notFoundText": "アドレスが間違っているか、コースが削除された可能性があります。",
+    "toCatalog": "すべてのコース",
+    "soonTitle": "コースは準備中です",
+    "soonText": "まだ始められません。レッスンを準備しています。後でまたご覧ください。",
+    "toOthers": "ほかのコースを見る",
+    "start": "学習を始める",
+    "starting": "開始しています…",
+    "loading": "読み込み中…",
+    "progressError": "進み具合を読み込めませんでした。",
+    "progress": "完了したレッスン：{done}/{total}",
+    "lessons": "最初のレッスン",
+    "lessonsSoon": "コースの準備ができると、レッスン一覧が表示されます。",
+    "continue": "続ける",
+    "free": "無料",
+    "more": "ほかに{lessons}。",
+    "lessonCount": {
+      "other": "{count}レッスン"
+    },
+    "reward": "テストごとに最大5"
+  },
+  "lesson": {
+    "pageTitle": "レッスン",
+    "position": "レッスン{number}/{total}",
+    "notFound": {
+      "title": "このレッスンはありません",
+      "text": "アドレスが間違っているか、レッスンが削除された可能性があります。"
+    },
+    "newTitle": "まずコースを始めましょう",
+    "newText": "レッスンはコースを始めると開きます。無料です。コースを開いて「学習を始める」を押してください。",
+    "toCourse": "コースを開く",
+    "empty": "このレッスンの内容は準備中です。",
+    "footnotes": "脚注",
+    "board": "チェス盤",
+    "boardError": "盤面を表示できませんでした。",
+    "turn": {
+      "w": "白の番です。",
+      "b": "黒の番です。"
+    },
+    "white": "白",
+    "black": "黒",
+    "pieces": {
+      "k": "キング",
+      "q": "クイーン",
+      "r": "ルーク",
+      "b": "ビショップ",
+      "n": "ナイト",
+      "p": "ポーン"
+    },
+    "words": "新しい単語",
+    "terms": "新しい用語",
+    "wordsTip": "カードを押すと、裏に訳があります。",
+    "termsTip": "カードを押すと、裏に説明があります。",
+    "wordsOpened": "開いたカード：{opened}/{total}",
+    "note": {
+      "title": "自分のメモ",
+      "placeholder": "あなただけに見えます",
+      "typing": "まだ保存していません…",
+      "saving": "保存中…",
+      "saved": "保存しました",
+      "error": "保存できませんでした。{reason}文章はこのブラウザに残っています。",
+      "retry": "もう一度保存",
+      "loadError": "メモを読み込めませんでした。"
+    },
+    "finish": {
+      "testTitle": "力試し",
+      "testText": "{questions}、時間：{time}。",
+      "testNeeded": "レッスンを完了するには、テストに合格してください。",
+      "questions": {
+        "other": "{count}問"
+      },
+      "test": "テストを受ける",
+      "markTitle": "わかりましたか？",
+      "markText": "レッスンに印を付けると、進み具合に入ります。",
+      "mark": "レッスンを完了する",
+      "marking": "記録中…",
+      "done": "レッスン完了！"
+    },
+    "homework": {
+      "title": "宿題",
+      "afterTest": "宿題はテストに合格すると開きます。",
+      "afterMark": "宿題は「レッスンを完了する」を押すと開きます。",
+      "answer": "あなたの回答",
+      "url": "作品のリンク",
+      "urlHint": "任意。https://で始まります",
+      "send": "提出する",
+      "resend": "もう一度提出する",
+      "sending": "送信中…",
+      "submitted": "提出しました。確認されるまで回答を変更できます。",
+      "returned": "宿題が返却されました。直してもう一度提出してください。",
+      "graded": "点数：{score}/{max}",
+      "feedback": "コメント：{text}"
+    },
+    "nav": "ほかのレッスン",
+    "previous": "前のレッスン",
+    "next": "次のレッスン",
+    "lockedTitle": "レッスンはまだ開いていません",
+    "lockedText": "前のレッスンを完了すると開きます。",
+    "toLessons": "レッスン一覧へ",
+    "listen": "単語「{word}」を聞く",
+    "noVoice": "この端末にはこの言語の音声がありません。システム設定で追加できます。",
+    "favorite": {
+      "add": "お気に入りに追加",
+      "remove": "お気に入りから外す",
+      "added": "レッスンをお気に入りに追加しました",
+      "removed": "レッスンをお気に入りから外しました"
+    },
+    "visual": {
+      "rule": "ルール",
+      "examples": "例文",
+      "reading": "読む",
+      "listening": "聞く",
+      "translation": "訳",
+      "hideTranslation": "訳を隠す",
+      "showTranslation": "訳を表示",
+      "wordsHint": "単語を押すと聞けます。",
+      "termsHint": "説明を隠して力試しをしましょう。押すと1つ開きます。",
+      "play": "文章を聞く",
+      "stop": "停止",
+      "speed": "読む速さ",
+      "normal": "ふつう",
+      "slow": "ゆっくり",
+      "details": "くわしい説明",
+      "alphabet": "アルファベット全部",
+      "alphabetHint": "文字を押すと聞けます。"
+    },
+    "canGo": "ここに動かせます",
+    "explanations": {
+      "ru": "説明はロシア語です",
+      "uz": "説明はウズベク語です"
+    }
+  },
+  "test": {
+    "pageTitle": "テスト",
+    "title": "テスト：{lesson}",
+    "notFound": {
+      "title": "このテストはありません",
+      "text": "アドレスが間違っているか、テストが削除された可能性があります。"
+    },
+    "rules": {
+      "questions": "{questions}、全部で{time}。",
+      "timer": "時間は「始める」を押してから進みます。",
+      "lives": "ライフは3つです。3回間違えるとテストは終わります。",
+      "diamonds": "間違いなしで5ダイヤ。間違えるたびに：ライフ−1、ダイヤ−1。",
+      "reload": "ページを閉じたり再読み込みしたりしても、テストは同じところから続きます。ただし時間は止まりません。"
+    },
+    "start": "始める",
+    "starting": "開始しています…",
+    "question": "問題{number}/{total}",
+    "lives": "ライフ：{count}",
+    "diamonds": "テストのダイヤ：{count}",
+    "time": "残り時間",
+    "right": [
+      "正解！その調子です。",
+      "すばらしい、正解！",
+      "正解！次へ進みましょう。"
+    ],
+    "sending": "回答を確認中…",
+    "next": "次の問題",
+    "toResult": "結果を見る",
+    "wrong": "不正解：ライフ−1、−{diamonds}。",
+    "diamondCount": {
+      "other": "{count}ダイヤ"
+    },
+    "progress": "回答済み：{done}/{total}"
+  },
+  "result": {
+    "pageTitle": "テストの結果",
+    "notFound": {
+      "title": "この結果はありません",
+      "text": "アドレスが間違っているか、ほかの生徒の結果です。"
+    },
+    "passed": "テスト合格！",
+    "noLives": "ライフがなくなりました",
+    "timeUp": "時間切れ",
+    "failed": "テスト不合格",
+    "sad": "大丈夫です。レッスンを復習しましょうか？",
+    "sum": {
+      "test": "テスト",
+      "mistakes": "間違い：{count}",
+      "failed": "間違い：{count}、テスト不合格",
+      "before": "以前に獲得済み",
+      "balance": "残高へ"
+    },
+    "again": "もう一度",
+    "repeatLesson": "レッスンを復習する",
+    "toLesson": "レッスンへ",
+    "review": "答え合わせ",
+    "reviewLocked": "テストに合格すると正しい答えが見られます。",
+    "answer": "あなたの回答：{text}",
+    "correct": "正しい答え：{text}",
+    "right": "正解",
+    "wrong": "不正解",
+    "skipped": "未回答",
+    "next": "次へ"
+  },
+  "uiKit": {
+    "title": "Interface parts",
+    "text": "A page for development. It does not open on the real site.",
+    "buttons": "Buttons",
+    "primary": "Start learning",
+    "light": "Light button",
+    "disabled": "Disabled",
+    "inputs": "Fields",
+    "name": "Name",
+    "namePlaceholder": "For example, Malika",
+    "email": "Email",
+    "emailError": "Invalid email",
+    "states": "Page states",
+    "slow": "Loading for more than 5 seconds",
+    "slowNote": "The text changes by itself 5 seconds after the page opens.",
+    "error": "Error",
+    "empty": "Empty",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "When there is data, it will appear here.",
+    "characters": {
+      "title": "Characters",
+      "text": "First the four states, then each item separately and sets of three items.",
+      "idle": "Normal",
+      "win": "Happy",
+      "sad": "Sad",
+      "talking": "Talking",
+      "set": "Set"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "ログインしてマイページを開く",
+    "menu": "マイページのメニュー",
+    "changeCourse": "コースを変える",
+    "nav": {
+      "learn": "学習",
+      "words": "単語",
+      "tasks": "今日の課題",
+      "homework": "宿題",
+      "chess": "チェス",
+      "top": "ランキング",
+      "shop": "ショップ",
+      "favorites": "お気に入り",
+      "notes": "メモ",
+      "profile": "プロフィール"
+    },
+    "courses": {
+      "mine": "マイコース",
+      "pickTitle": "ほかに何を学びたいですか？",
+      "pickHint": "複数のコースを同時に進められます。進み具合はコースごとに別です。",
+      "another": "別のコースを選ぶ",
+      "now": "学習中",
+      "open": "開く",
+      "already": "このコースはもう追加されています",
+      "added": "コースを追加しました：{title}",
+      "progress": "完了したレッスン：{done}/{total}",
+      "noneTitle": "最初のコースを選びましょう",
+      "noneText": "選ぶと、ここにレッスンが表示されます。"
+    },
+    "learn": {
+      "first": "準備完了。最初のレッスンから始めましょう！",
+      "finished": "コース完了！レッスンは復習できます。",
+      "done": "完了、復習できます",
+      "now": "レッスンを始める",
+      "locked": "前のレッスンの後に開きます",
+      "lockedClick": "先に前のレッスンを完了してください",
+      "closed": "レッスンは一時的に閉じています。進み具合は保存されています。",
+      "moreTitle": "ほかのことも学ぶ",
+      "moreText": "複数のコースを同時に進められます。"
+    },
+    "words": {
+      "title": "単語と用語",
+      "hint": "{course}。カードを押すと裏返ります。",
+      "hintSpeak": "{course}。カードを押すと裏返り、スピーカーを押すと聞けます。",
+      "repeat": "レッスンを復習する",
+      "empty": "まだ単語がありません",
+      "emptyText": "新しい単語のあるレッスンまで進むと、ここに表示されます。"
+    },
+    "homework": {
+      "empty": "まだ宿題がありません",
+      "emptyText": "レッスンを完了すると、ここに宿題が表示されます。"
+    },
+    "favorites": {
+      "empty": "まだ何もありません",
+      "emptyText": "レッスンで「お気に入りに追加」を押すと、すぐに見つけられます。"
+    },
+    "notes": {
+      "empty": "まだメモがありません",
+      "emptyText": "レッスンでメモを書くと、ここに表示されます。",
+      "edit": "変更",
+      "toLesson": "レッスンを開く"
+    },
+    "waiting": "が待っています",
+    "tasks": {
+      "text": "毎日更新されます。合計で最大10",
+      "daily": "今日サイトに来る",
+      "test": "テストに1つ合格する",
+      "puzzle": "今日のチェス問題を解く",
+      "reward": "ごほうび：{diamonds}",
+      "testReward": "最大5ダイヤ",
+      "done": "完了",
+      "claim": "受け取る",
+      "start": "始める",
+      "solve": "解く",
+      "claimed": "+{diamonds}。また明日！"
+    },
+    "chess": {
+      "title": "今日のチェス問題",
+      "text": "白が1手でチェックメイトします。ごほうび：",
+      "start": "白の駒を選び、次に動かす先のマスを選んでください。",
+      "selected": "動かす先のマスを押してください。",
+      "notYours": "白の番です。先に白の駒を選んでください。",
+      "illegal": "その駒はそのようには動けません。",
+      "notMate": "その手は指せますが、チェックメイトではありません。もう一度どうぞ。",
+      "mate": "チェックメイト！",
+      "solved": "チェックメイト！新しい問題は明日出ます。"
+    },
+    "top": {
+      "title": "生徒ランキング",
+      "scope": "表示するランキング",
+      "scopes": {
+        "world": "世界",
+        "country": "国",
+        "region": "州"
+      },
+      "you": "{name}（あなた）",
+      "mine": "あなたの順位：{place}",
+      "next": "{place}位まであと{diamonds}。",
+      "first": "あなたは1位です！",
+      "start": "最初のダイヤを集めるとランキングに入ります。",
+      "admin": "管理者はランキングに参加しません。",
+      "empty": "まだだれもいません",
+      "profileText": "選ぶと、近くのランキングが見られます。",
+      "toProfile": "プロフィールを開く",
+      "panel": "ランキングの順位",
+      "open": "ランキングを開く"
+    },
+    "shop": {
+      "text": "アイテムを押すと無料で試着できます。買い物をしても順位は変わりません。",
+      "try": "試着：{name}",
+      "buy": "買う",
+      "buying": "購入中…",
+      "wear": "着ける",
+      "takeOff": "外す",
+      "owned": "購入済み",
+      "bought": "購入しました：{name}",
+      "lack": {
+        "other": "あと{count}ダイヤ足りません"
+      },
+      "stop": "試着をやめる",
+      "empty": "ショップはまだ空です",
+      "emptyText": "新しいアイテムがもうすぐ入ります。"
+    },
+    "toAdmin": "管理パネル",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "レッスン",
+        "bot": "コンピューター",
+        "friend": "2人で",
+        "puzzles": "問題"
+      },
+      "titles": {
+        "bot": "コンピューターと対戦",
+        "friend": "2人で対戦",
+        "puzzles": "問題"
+      },
+      "chooseBot": "相手を選ぶ",
+      "levels": [
+        "初心者向け",
+        "やさしい",
+        "ふつう",
+        "むずかしい"
+      ],
+      "side": "あなたの色",
+      "sides": {
+        "w": "白",
+        "random": "ランダム",
+        "b": "黒"
+      },
+      "time": "時間",
+      "minutes": {
+        "0": "時計なし",
+        "5": "5分",
+        "10": "10分"
+      },
+      "friendText": "となりに座り、1つの画面で順番に指してください。",
+      "play": "対戦する",
+      "pressPlay": "「対戦する」を押すと始まります",
+      "you": "あなた",
+      "took": "取った駒",
+      "hello": "あなたの番です。がんばって！",
+      "yourTurn": "あなたの番です。",
+      "thinking": "考え中…",
+      "check": "チェック！",
+      "botTook": "相手が駒を取りました：{piece}。あなたの番です。",
+      "hintText": "緑のマスを見てください。",
+      "draw": "引き分け。",
+      "youWon": "あなたの勝ち！",
+      "youLost": "相手の勝ち。",
+      "lost": {
+        "w": "黒の勝ち。",
+        "b": "白の勝ち。"
+      },
+      "reasons": {
+        "mate": "チェックメイトです。",
+        "time": "時間切れ。",
+        "resign": "投了で終わりました。",
+        "stalemate": "ステイルメイト：指せる手がなく、チェックでもありません。",
+        "fewPieces": "チェックメイトに必要な駒が足りません。",
+        "repetition": "同じ局面が3回ありました。",
+        "fiftyMoves": "駒を取る手もポーンの手もないまま50手。"
+      },
+      "moves": "対局の手",
+      "noMoves": "ここに手が表示されます",
+      "showMove": "{move}の手を表示",
+      "steps": {
+        "first": "最初へ",
+        "previous": "1手戻る",
+        "next": "1手進む",
+        "last": "最後の手へ"
+      },
+      "turnBoard": "盤を回す",
+      "letters": {
+        "K": "K",
+        "Q": "Q",
+        "R": "R",
+        "B": "B",
+        "N": "N"
+      },
+      "hint": "ヒント",
+      "undo": "待った",
+      "resign": "投了",
+      "resignTitle": "投了しますか？",
+      "resignText": "この対局は負けになります。",
+      "newGame": "新しい対局",
+      "promotion": "ポーンをどの駒に変えますか？",
+      "puzzle": "問題{number}/{total}",
+      "nextPuzzle": "次の問題",
+      "training": "ダイヤなしの練習です。白が1手でチェックメイトします。",
+      "puzzleSolved": "チェックメイト！すばらしい手です。",
+      "puzzleHint": "動かす駒：{piece}。"
+    }
+  },
+  "profile": {
+    "balance": "残高：{count}",
+    "earned": "合計獲得：{count}",
+    "courseCount": "コース：{count}",
+    "hero": "あなたのキャラクター",
+    "courses": "マイコース",
+    "noCourses": "まだコースを始めていません。",
+    "data": "自分の情報",
+    "save": "保存",
+    "saving": "保存中…",
+    "saved": "プロフィールを保存しました",
+    "history": "ダイヤの履歴",
+    "historyEmpty": "テストと今日の課題でもらった最初のダイヤがここに表示されます。",
+    "reasons": {
+      "daily": "毎日のごほうび",
+      "test": "テスト",
+      "purchase": "購入",
+      "puzzle": "今日のチェス問題",
+      "admin": "残高の変更"
+    },
+    "reasonsWithTitle": {
+      "test": "テスト：{title}",
+      "purchase": "購入：{title}",
+      "admin": "残高の変更：{title}"
+    },
+    "theme": "テーマ",
+    "themes": {
+      "light": "ライト",
+      "dark": "ダーク"
+    },
+    "themeError": "テーマはこのブラウザだけで変わりました。サーバーが応答しませんでした。",
+    "logout": "アカウントからログアウト"
+  },
+  "guest": {
+    "step": "ステップ{step}/{total}",
+    "chooseTitle": "まずコースを選びましょう",
+    "chooseText": "分野と最初のレッスンをご覧ください。「学習を始める」を押すときにアカウントが必要です。"
+  },
+  "diamondCount": {
+    "other": "{count}ダイヤ"
+  },
+  "locale": {
+    "title": "言語を選択",
+    "button": "サイトの言語",
+    "search": "言語を検索",
+    "nothing": "この言語はまだありません",
+    "error": "言語を変更できませんでした。インターネット接続を確認して、もう一度お試しください。"
+  },
+  "missing": {
+    "description": "a course description",
+    "lesson": "a first lesson",
+    "text": "text in the first lesson",
+    "test": "a test in the first lesson"
+  },
+  "errors": {
+    "OTHER_USER": "このブラウザで別の生徒がログインしました。",
+    "TRY_AGAIN": "セッションを更新しました。もう一度押してください。",
+    "REGISTER_NO_ANSWER": "サーバーが応答しませんでした。アカウントはもう作成されているかもしれません。まずログインをお試しください。",
+    "LOCATIONS_ERROR": "国の一覧を読み込めませんでした。",
+    "ANSWER_NOT_SENT": "接続が切れ、回答が届きませんでした。ライフは減っていません。もう一度回答を選んでください。",
+    "BACKEND_TIMEOUT": "サーバーが応答しません。後でお試しください",
+    "BACKEND_UNAVAILABLE": "サーバーが応答しません。後でお試しください",
+    "INVALID_JSON": "リクエストに誤りがあります。ページを更新して、もう一度お試しください",
+    "BODY_TOO_LARGE": "リクエストのデータが多すぎます",
+    "INTERNAL_ERROR": "サーバー内部エラー",
+    "NOT_FOUND": "アドレスが見つかりません",
+    "TOO_MANY_REQUESTS": "試行回数が多すぎます。後でお試しください",
+    "UNAUTHORIZED": "アカウントにログインしてください",
+    "SERVICE_UNAVAILABLE": "サービスは一時的に利用できません。後でお試しください",
+    "FORBIDDEN": "権限がありません",
+    "VALIDATION_ERROR": "入力内容を確認してください",
+    "USER_NOT_FOUND": "User not found",
+    "SUPER_ADMIN_PROTECTED": "A superAdmin cannot be blocked or have their role changed",
+    "NOT_ENOUGH_DIAMONDS": "ダイヤが足りません",
+    "ASSIGNMENT_NOT_FOUND": "宿題が見つかりません。ページを更新してください",
+    "ASSIGNMENT_GRADED": "Scores have already been given, the maximum score cannot be changed",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Students have already submitted this task, it cannot be deleted",
+    "ATTEMPT_NOT_FOUND": "テストの記録が見つかりません",
+    "TIME_IS_UP": "時間切れのため、回答は無効です",
+    "ATTEMPT_FINISHED": "このテストはもう終わっています",
+    "EMAIL_TAKEN": "このメールアドレスはすでに使われています",
+    "ACCOUNT_BLOCKED": "アカウントは停止されています",
+    "BLOCKED_UNTIL": "アカウントは{date}まで停止されています。理由：{reason}",
+    "BLOCKED_FOREVER": "アカウントは無期限に停止されています。理由：{reason}",
+    "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが違います",
+    "INVALID_REFRESH_TOKEN": "セッションの期限が切れました。もう一度ログインしてください",
+    "INVALID_TOKEN": "セッションの期限が切れました。もう一度ログインしてください",
+    "CATEGORY_NOT_FOUND": "分野が見つかりません",
+    "SLUG_TAKEN": "A section with this address already exists",
+    "CATEGORY_NOT_EMPTY": "This section has courses, it cannot be deleted",
+    "COURSE_NOT_FOUND": "コースが見つかりません",
+    "COURSE_EXISTS": "A course with this language and level already exists",
+    "COURSE_STARTED": "Students have already started this course, it cannot be deleted. You can hide it",
+    "COURSE_NOT_EMPTY": "This course has lessons, it cannot be deleted",
+    "ITEM_NOT_OWNED": "先にこのアイテムを買ってください",
+    "COUNTRY_REQUIRED": "国を選択",
+    "NO_REGIONS": "あなたの国には地域別ランキングがまだありません",
+    "REGION_REQUIRED": "州を選択",
+    "LESSON_CHANGED": "The lesson has already been changed somewhere else",
+    "LESSON_NOT_FOUND": "レッスンが見つかりません",
+    "TEST_STARTED": "Students have already taken this test, neither it nor its lesson can be deleted",
+    "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
+    "COURSE_NOT_AVAILABLE": "コースはまだ開いていません",
+    "COURSE_NOT_STARTED": "まずコースを始めましょう",
+    "LESSON_LOCKED": "先に前のレッスンを完了してください",
+    "TEST_REQUIRED": "このレッスンを完了するには、テストに合格してください",
+    "PUZZLE_CHANGED": "新しい日になり、問題が変わりました",
+    "PUZZLE_ALREADY_SOLVED": "今日の問題はもう解きました",
+    "COURSE_NOT_READY": "To open the course, add: {missing}",
+    "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
+    "DAILY_ALREADY_CLAIMED": "今日のごほうびはもう受け取りました",
+    "ITEM_NOT_FOUND": "アイテムが見つかりません",
+    "ITEM_SOLD": "Someone has already bought this item: it cannot be deleted or change its type. You can turn it off",
+    "ALREADY_OWNED": "このアイテムはもう持っています",
+    "ASSIGNMENT_LOCKED": "宿題はレッスンを完了すると開きます",
+    "SUBMISSION_GRADED": "宿題は採点済みのため、変更できません",
+    "SUBMISSION_NOT_FOUND": "宿題が見つかりません",
+    "SUBMISSION_CHANGED": "The work has changed, open it again",
+    "TEST_NOT_FOUND": "テストが見つかりません",
+    "TEST_EXISTS": "This lesson already has a test",
+    "PROFILE_CHANGED": "プロフィールが変更されています。ページを更新してください",
+    "ROLE_NOT_CHANGED": "The user already has this role",
+    "REQUIRED": "この項目を入力してください",
+    "TOO_SHORT": {
+      "other": "{count}文字以上"
+    },
+    "TOO_LONG": {
+      "other": "{count}文字以内"
+    },
+    "TOO_SMALL": "{limit}以上",
+    "TOO_BIG": "{limit}以下",
+    "TOO_FEW": "At least this many: {limit}",
+    "TOO_MANY": "No more than this many: {limit}",
+    "WRONG_EMAIL": "メールアドレスが正しくありません",
+    "WRONG_URL": "リンクはhttps://で始めてください",
+    "WRONG_VALUE": "この値を確認してください",
+    "WRONG_REGION": "この国にその州はありません",
+    "EMPTY_ANSWER": "回答を書くか、リンクを追加してください。",
+    "NOTHING_TO_CHANGE": "変更はありません",
+    "REPEATED_OPTIONS": "The options must be different",
+    "NO_SUCH_OPTION": "There is no such option",
+    "NOT_ZERO": "The number cannot be 0"
+  },
+  "names": {
+    "Языки": "語学",
+    "Школьные предметы": "学校の教科",
+    "Науки и экзамены": "科学と試験",
+    "Математика": "数学",
+    "Шахматы": "チェス",
+    "IT": "IT",
+    "Развитие мышления": "考える力",
+    "Знания о мире": "世界の知識",
+    "Бизнес и финансы": "ビジネスと金融",
+    "Дизайн и творчество": "デザインと創作",
+    "Английский A0": "英語 A0",
+    "Английский A1": "英語 A1",
+    "Английский A2": "英語 A2",
+    "Английский B1": "英語 B1",
+    "Английский B2": "英語 B2",
+    "Английский C1": "英語 C1",
+    "Испанский A0": "スペイン語 A0",
+    "Испанский A1": "スペイン語 A1",
+    "Испанский A2": "スペイン語 A2",
+    "Испанский B1": "スペイン語 B1",
+    "Испанский B2": "スペイン語 B2",
+    "Испанский C1": "スペイン語 C1",
+    "Французский A0": "フランス語 A0",
+    "Французский A1": "フランス語 A1",
+    "Французский A2": "フランス語 A2",
+    "Французский B1": "フランス語 B1",
+    "Французский B2": "フランス語 B2",
+    "Французский C1": "フランス語 C1",
+    "Немецкий A0": "ドイツ語 A0",
+    "Немецкий A1": "ドイツ語 A1",
+    "Немецкий A2": "ドイツ語 A2",
+    "Немецкий B1": "ドイツ語 B1",
+    "Немецкий B2": "ドイツ語 B2",
+    "Немецкий C1": "ドイツ語 C1",
+    "Русский A0": "ロシア語 A0",
+    "Русский A1": "ロシア語 A1",
+    "Русский A2": "ロシア語 A2",
+    "Русский B1": "ロシア語 B1",
+    "Русский B2": "ロシア語 B2",
+    "Русский C1": "ロシア語 C1",
+    "Шахматы A1": "チェス A1",
+    "Шахматы A2": "チェス A2",
+    "Шахматы B1": "チェス B1",
+    "Шахматы B2": "チェス B2",
+    "Шахматы C1": "チェス C1",
+    "Алгебра": "代数",
+    "Геометрия": "幾何",
+    "Арифметика": "算数",
+    "Логика": "論理",
+    "HTML и CSS": "HTMLとCSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "ゲーム開発",
+    "Искусственный интеллект": "人工知能",
+    "Кибербезопасность": "サイバーセキュリティ",
+    "Figma": "Figma",
+    "Мобильные приложения": "モバイルアプリ",
+    "Базы данных": "データベース",
+    "Облачные технологии": "クラウド技術",
+    "Машинное обучение": "機械学習",
+    "Компьютерная грамотность": "パソコンの基礎",
+    "Физика": "物理",
+    "Химия": "化学",
+    "Биология": "生物",
+    "История": "歴史",
+    "География": "地理",
+    "Информатика": "情報",
+    "Литература": "文学",
+    "Русский язык": "ロシア語（教科）",
+    "Узбекский язык": "ウズベク語（教科）",
+    "Подготовка к экзаменам": "試験対策",
+    "Подготовка к олимпиадам": "オリンピック対策",
+    "Астрономия": "天文学",
+    "Генетика": "遺伝学",
+    "Экология": "生態学",
+    "Философия": "哲学",
+    "Право": "法律",
+    "Основы медицины": "医学の基礎",
+    "Логические задачи": "論理問題",
+    "Память": "記憶力",
+    "Внимание": "注意力",
+    "Математические головоломки": "数学パズル",
+    "Детективные загадки": "推理クイズ",
+    "Тесты на мышление": "思考力テスト",
+    "Скорочтение": "速読",
+    "Поиск закономерностей": "規則性さがし",
+    "Пространственное мышление": "空間認識",
+    "Страны": "国",
+    "Столицы": "首都",
+    "Флаги": "国旗",
+    "Карты": "地図",
+    "Горы и океаны": "山と海",
+    "Древние цивилизации": "古代文明",
+    "Космос и планеты": "宇宙と惑星",
+    "Животный мир": "動物の世界",
+    "Природные явления": "自然現象",
+    "Культуры народов": "世界の文化",
+    "Финансовая грамотность": "お金の知識",
+    "Инвестирование": "投資",
+    "Банковская грамотность": "銀行の知識",
+    "Предпринимательство": "起業",
+    "Стартапы": "スタートアップ",
+    "Экономика": "経済",
+    "Бюджет": "予算",
+    "Маркетинг": "マーケティング",
+    "Реклама": "広告",
+    "Переговоры": "交渉",
+    "Основы дизайна": "デザインの基礎",
+    "Рисование": "絵を描く",
+    "Графический дизайн": "グラフィックデザイン",
+    "Цифровое рисование": "デジタル絵画",
+    "Видеомонтаж": "動画編集",
+    "Фотография": "写真",
+    "UI/UX-дизайн": "UI/UXデザイン",
+    "3D-моделирование": "3Dモデリング",
+    "Иллюстрация": "イラスト",
+    "Бронзовая рамка": "ブロンズのフレーム",
+    "Серебряная рамка": "シルバーのフレーム",
+    "Золотая рамка": "ゴールドのフレーム",
+    "Алмазная рамка": "ダイヤのフレーム",
+    "Фон «Небо»": "背景「空」",
+    "Фон «Космос»": "背景「宇宙」",
+    "Значок «Звезда»": "バッジ「星」",
+    "Значок «Корона»": "バッジ「王冠」",
+    "Колпак": "パーティー帽",
+    "Кепка": "キャップ",
+    "Цилиндр": "シルクハット",
+    "Наушники": "ヘッドホン",
+    "Шапка выпускника": "卒業帽",
+    "Корона": "王冠",
+    "Круглые очки": "丸めがね",
+    "Тёмные очки": "サングラス",
+    "Бабочка": "蝶ネクタイ",
+    "Медаль": "メダル"
+  },
+  "regions": {
+    "tashkent-city": "タシケント",
+    "andijan": "アンディジャン州",
+    "bukhara": "ブハラ州",
+    "jizzakh": "ジザフ州",
+    "kashkadarya": "カシュカダリヤ州",
+    "navoi": "ナヴォイ州",
+    "namangan": "ナマンガン州",
+    "samarkand": "サマルカンド州",
+    "surkhandarya": "スルハンダリヤ州",
+    "syrdarya": "シルダリヤ州",
+    "tashkent": "タシケント州",
+    "fergana": "フェルガナ州",
+    "khorezm": "ホラズム州",
+    "karakalpakstan": "カラカルパクスタン共和国"
+  }
+}

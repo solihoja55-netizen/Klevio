@@ -39,8 +39,12 @@ export function DiamondHistory({ path = '/users/me/diamonds', emptyText }) {
               <small>{formatDateTime(item.createdAt)}</small>
             </span>
             <b className={item.amount > 0 ? styles.plus : styles.minus}>
-              {item.amount > 0 ? '+' : '−'}
-              {formatNumber(Math.abs(item.amount))} <Diamond />
+              {/* dir: знак всегда перед числом, даже в арабском */}
+              <bdi dir="ltr">
+                {item.amount > 0 ? '+' : '−'}
+                {formatNumber(Math.abs(item.amount))}
+              </bdi>{' '}
+              <Diamond />
             </b>
           </li>
         ))}

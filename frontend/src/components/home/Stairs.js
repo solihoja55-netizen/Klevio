@@ -16,7 +16,13 @@ const STEP_RISE = 55; // насколько каждая ступень выше
 export function Stairs() {
   const { ui } = useLocale();
   return (
-    <svg className={styles.stairs} viewBox="0 -78 520 408" role="img" aria-label={ui.home.stairs}>
+    <svg
+      className={styles.stairs}
+      viewBox="0 -78 520 408"
+      direction="ltr" // чтобы √x не перевернулся в арабском
+      role="img"
+      aria-label={ui.home.stairs}
+    >
       {STEPS.map(({ hero, sign }, i) => {
         const x = 20 + i * STEP_WIDTH;
         const y = 240 - i * STEP_RISE;

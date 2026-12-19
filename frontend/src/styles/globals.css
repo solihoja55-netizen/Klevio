@@ -86,6 +86,20 @@ h3 {
   overflow-wrap: break-word;
 }
 
+/* В хинди есть знаки над и под буквами: при маленькой высоте строки они налезают друг на друга */
+:is(h1, h2, h3):lang(hi) {
+  line-height: 1.4;
+}
+
+/* Корейский и японский: не разрывать слово посередине */
+:lang(ko) {
+  word-break: keep-all;
+}
+
+:lang(ja) {
+  word-break: auto-phrase;
+}
+
 h1 {
   margin: 0 0 12px;
   font-size: clamp(30px, 4.6vw, 48px);

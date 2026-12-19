@@ -1,0 +1,1106 @@
+{
+  "meta": {
+    "title": "Klevio: bezpłatna platforma do nauki",
+    "description": "Języki, szachy, matematyka i IT. Wybierz kurs, przechodź lekcje i zbieraj diamenty."
+  },
+  "common": {
+    "retry": "Spróbuj ponownie",
+    "toHome": "Na stronę główną",
+    "close": "Zamknij",
+    "more": "Pokaż więcej"
+  },
+  "header": {
+    "menu": "Menu główne",
+    "courses": "Kursy",
+    "toggleTheme": "Zmień motyw jasny lub ciemny",
+    "login": "Zaloguj się",
+    "register": "Rejestracja",
+    "logout": "Wyloguj się",
+    "loggingOut": "Wylogowywanie…",
+    "logoutError": "Nie udało się wylogować. Spróbuj ponownie.",
+    "diamonds": "Diamenty",
+    "loading": "Ładowanie…",
+    "offline": "Brak połączenia z serwerem",
+    "retry": "Ponów",
+    "cabinet": "Panel ucznia",
+    "language": "Nauka języka"
+  },
+  "footer": {
+    "about": "Bezpłatna platforma do nauki"
+  },
+  "loading": {
+    "text": "Ładowanie…",
+    "slow": "Serwer się budzi, poczekaj",
+    "slowHint": "Zwykle trwa to nie dłużej niż minutę."
+  },
+  "error": {
+    "title": "Coś poszło nie tak",
+    "text": "Nie udało się wykonać działania. Spróbuj ponownie.",
+    "noAnswer": "Serwer nie odpowiada. Spróbuj ponownie trochę później."
+  },
+  "notFound": {
+    "title": "Nie ma takiej strony",
+    "text": "Być może w adresie jest błąd albo strona została usunięta."
+  },
+  "heroes": {
+    "book": "Klyovi",
+    "calc": "Plusik",
+    "queen": "Gambit",
+    "robot": "Pixel",
+    "flask": "Bul",
+    "atom": "Atomik",
+    "bulb": "Lampik",
+    "globe": "Globik",
+    "pig": "Kopi",
+    "paint": "Mazok"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Hasło",
+    "success": "Gotowe! Otwieranie…",
+    "login": {
+      "title": "Witaj ponownie!",
+      "text": "Zaloguj się, aby uczyć się dalej.",
+      "submit": "Zaloguj się",
+      "sending": "Logowanie…",
+      "noAccount": "Nie masz jeszcze konta?",
+      "toRegister": "Zarejestruj się"
+    },
+    "register": {
+      "title": "Zapiszemy Twój kurs",
+      "text": "Konto jest potrzebne, aby nie stracić lekcji i diamentów.",
+      "submit": "Załóż konto i zacznij",
+      "sending": "Tworzenie konta…",
+      "hasAccount": "Masz już konto?",
+      "toLogin": "Zaloguj się",
+      "name": "Imię",
+      "nameHint": "Zobaczą je inni uczniowie w rankingu.",
+      "passwordHint": "Co najmniej 8 znaków.",
+      "country": "Kraj",
+      "countryPlaceholder": "Wybierz kraj",
+      "countryLoading": "Ładowanie krajów…",
+      "region": "Region",
+      "regionPlaceholder": "Wybierz region",
+      "firstLesson": "Pierwsza lekcja: {title}"
+    },
+    "only": {
+      "text": "Lekcje są bezpłatne, potrzebne jest tylko konto. Po zalogowaniu wrócisz tutaj.",
+      "login": "Zaloguj się",
+      "choose": "Wybierz kurs"
+    }
+  },
+  "home": {
+    "title": "Ucz się za darmo i zbieraj diamenty",
+    "text": "Języki, szachy, matematyka i IT. Wybierz kurs, przechodź lekcje i awansuj w rankingu swojego regionu.",
+    "start": "Zacznij naukę",
+    "stairs": "Klyovi, Plusik, Gambit i Pixel stoją na schodach wiedzy",
+    "how": {
+      "title": "Jak to działa",
+      "text": "Od pierwszej lekcji do pierwszych diamentów są tylko cztery kroki.",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "Wybierz kurs",
+          "text": "Języki, szachy, IT i jeszcze siedem działów."
+        },
+        {
+          "hero": "robot",
+          "title": "Przejdź lekcję",
+          "text": "Tekst, obrazki, nagrania i własne notatki."
+        },
+        {
+          "hero": "queen",
+          "title": "Zdaj test",
+          "text": "Od pięciu pytań i trzy życia."
+        },
+        {
+          "hero": "calc",
+          "title": "Zdobądź diamenty",
+          "text": "Do pięciu za test. Błąd kosztuje jeden."
+        }
+      ]
+    },
+    "quiz": {
+      "title": "Wybierz bohatera, a zada Ci pytanie",
+      "text": "Bez rejestracji, to tylko rozgrzewka.",
+      "heroes": "Bohaterowie",
+      "wrong": "Niestety nie. Spróbuj ponownie.",
+      "questions": {
+        "book": {
+          "text": "Jak po angielsku jest „książka”?",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "Dobrze! Book to ja."
+        },
+        "calc": {
+          "text": "Ile to jest 7 × 8?",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "Dobrze, 56. Szybko liczysz!"
+        },
+        "queen": {
+          "text": "Ile pól ma szachownica?",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "Dobrze, 8 razy 8 to 64."
+        },
+        "robot": {
+          "text": "Co odpowiada za wygląd strony internetowej?",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "Dobrze! CSS to kolory, czcionki i odstępy."
+        },
+        "flask": {
+          "text": "Jakim gazem oddychamy, żeby żyć?",
+          "options": [
+            "Hel",
+            "Tlen",
+            "Wodór"
+          ],
+          "correct": 1,
+          "explanation": "Dobrze, to tlen, O₂."
+        },
+        "atom": {
+          "text": "Która planeta jest najbliżej Słońca?",
+          "options": [
+            "Merkury",
+            "Mars",
+            "Ziemia"
+          ],
+          "correct": 0,
+          "explanation": "Dobrze, to Merkury."
+        },
+        "bulb": {
+          "text": "Dokończ ciąg: 2, 4, 8, 16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "Dobrze! Każda liczba jest dwa razy większa."
+        },
+        "globe": {
+          "text": "Który ocean jest największy?",
+          "options": [
+            "Spokojny",
+            "Atlantycki",
+            "Indyjski"
+          ],
+          "correct": 0,
+          "explanation": "Dobrze, największy jest Ocean Spokojny."
+        },
+        "pig": {
+          "text": "Dochód 100, wydatki 70. Ile można odłożyć?",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "Dobrze: 100 − 70 = 30."
+        },
+        "paint": {
+          "text": "Co powstanie po zmieszaniu niebieskiej i żółtej farby?",
+          "options": [
+            "Czerwony",
+            "Zielony",
+            "Biały"
+          ],
+          "correct": 1,
+          "explanation": "Dobrze, powstanie zielony!"
+        }
+      }
+    },
+    "chess": {
+      "title": "Daj mata w jednym ruchu",
+      "text": "Ruch białych. Wieża jest już wybrana, naciśnij pole, na które pójdzie.",
+      "board": "Szachownica",
+      "hint": "Podpowiedź: czarnemu królowi przeszkadzają jego własne pionki.",
+      "mate": "Mat! Król nie może uciec: własne pionki zamknęły mu drogę.",
+      "rook": "To Twoja wieża. Teraz naciśnij pole, na które ma pójść.",
+      "notMate": "Taki ruch jest możliwy, ale to nie mat.",
+      "blocked": "Drogę wieży zamyka Twój król.",
+      "notStraight": "Wieża chodzi tylko po linii prostej.",
+      "pieces": {
+        "whiteKing": "biały król",
+        "whiteRook": "biała wieża",
+        "whitePawn": "biały pionek",
+        "blackKing": "czarny król",
+        "blackPawn": "czarny pionek"
+      }
+    },
+    "tryOn": {
+      "title": "Przymierz ramkę i tło",
+      "text": "W sklepie Klevio kupujesz tylko za diamenty, bez prawdziwych pieniędzy.",
+      "frame": "Ramka",
+      "background": "Tło",
+      "items": {
+        "frame-bronze": "Brązowa ramka",
+        "frame-silver": "Srebrna ramka",
+        "frame-gold": "Złota ramka",
+        "frame-diamond": "Diamentowa ramka",
+        "background-sky": "Tło „Niebo”",
+        "background-space": "Tło „Kosmos”"
+      }
+    },
+    "faq": {
+      "title": "Częste pytania",
+      "items": [
+        {
+          "question": "Czy Klevio jest naprawdę bezpłatne?",
+          "answer": "Tak. Wszystkie kursy, lekcje i testy są bezpłatne. Diamentów nie można kupić, można je tylko zdobyć."
+        },
+        {
+          "question": "Od jakiego poziomu zacząć?",
+          "answer": "Języki zaczynają się od A0, czyli od zera. Poziom możesz wybrać samodzielnie. Inne kursy nie mają poziomów: zacznij od pierwszej lekcji."
+        },
+        {
+          "question": "Co się stanie, gdy stracę wszystkie życia?",
+          "answer": "Test trzeba zrobić od nowa. Liczba prób jest nieograniczona."
+        },
+        {
+          "question": "Czy przez zakupy można spaść w rankingu?",
+          "answer": "Nie. Miejsce zależy od wszystkich zdobytych diamentów, a nie od tego, ile zostało."
+        }
+      ]
+    },
+    "team": {
+      "title": "Twoja drużyna już czeka",
+      "text": "Zacznij od jednej lekcji, zajmie tylko kilka minut.",
+      "choose": "Wybierz kurs"
+    }
+  },
+  "courseCount": {
+    "one": "{count} kurs",
+    "few": "{count} kursy",
+    "many": "{count} kursów"
+  },
+  "catalog": {
+    "title": "Czego chcesz się nauczyć?",
+    "pageTitle": "Kursy",
+    "search": "Znajdź dział lub kurs",
+    "courses": "Kursy",
+    "nothing": "Nic nie znaleziono",
+    "nothingText": "Sprawdź, czy nie ma literówki, albo spróbuj innego słowa.",
+    "empty": "Nie ma jeszcze działów",
+    "emptyText": "Zajrzyj tu trochę później.",
+    "partial": "Pokazano {shown} z {total}. Doprecyzuj wyszukiwanie.",
+    "text": "Wybierz dział i zobacz kursy."
+  },
+  "category": {
+    "pageTitle": "Dział",
+    "back": "Wszystkie działy",
+    "notFound": "Nie ma takiego działu",
+    "notFoundText": "Być może w adresie jest błąd. Zobacz wszystkie działy.",
+    "helper": "Pomoże Ci {hero}.",
+    "empty": "Nie ma jeszcze kursów",
+    "emptyText": "Przygotowujemy ten dział. Zobacz inne.",
+    "other": "Inne kursy",
+    "languages": "Język",
+    "levels": "Poziomy",
+    "chooseLevel": "Wybierz otwarty poziom na schodach.",
+    "allSoon": "Lekcje są jeszcze w przygotowaniu, dlatego poziomy są na razie zamknięte.",
+    "levelSoon": "Poziom {level} jest jeszcze w przygotowaniu, nie można go otworzyć.",
+    "tracks": {
+      "en": {
+        "name": "Angielski",
+        "title": "Jak dobrze znasz angielski?"
+      },
+      "es": {
+        "name": "Hiszpański",
+        "title": "Jak dobrze znasz hiszpański?"
+      },
+      "fr": {
+        "name": "Francuski",
+        "title": "Jak dobrze znasz francuski?"
+      },
+      "de": {
+        "name": "Niemiecki",
+        "title": "Jak dobrze znasz niemiecki?"
+      },
+      "ru": {
+        "name": "Rosyjski",
+        "title": "Jak dobrze znasz rosyjski?"
+      }
+    },
+    "languageLevels": {
+      "A0": "Zaczynam od zera",
+      "A1": "Znam pojedyncze słowa",
+      "A2": "Mówię prostymi zdaniami",
+      "B1": "Opowiadam o sobie i swoich planach",
+      "B2": "Swobodnie rozmawiam na wiele tematów",
+      "C1": "Chcę mówić precyzyjnie i pięknie"
+    }
+  },
+  "course": {
+    "pageTitle": "Kurs",
+    "soon": "Wkrótce",
+    "open": "Otwarty",
+    "soonClick": "Lekcje są jeszcze w przygotowaniu",
+    "notFound": "Nie ma takiego kursu",
+    "notFoundText": "Być może w adresie jest błąd albo kurs został usunięty.",
+    "toCatalog": "Wszystkie kursy",
+    "soonTitle": "Kurs jest jeszcze w przygotowaniu",
+    "soonText": "Nie można go jeszcze zacząć: przygotowujemy lekcje. Zajrzyj później.",
+    "toOthers": "Zobacz inne kursy",
+    "start": "Zacznij naukę",
+    "starting": "Rozpoczynanie…",
+    "loading": "Ładowanie…",
+    "progressError": "Nie udało się wczytać Twoich postępów.",
+    "progress": "Ukończone lekcje: {done} z {total}",
+    "lessons": "Pierwsze lekcje",
+    "lessonsSoon": "Lista lekcji pojawi się, gdy kurs będzie gotowy.",
+    "continue": "Kontynuuj",
+    "free": "Bezpłatnie",
+    "more": "I jeszcze {lessons}.",
+    "lessonCount": {
+      "one": "{count} lekcja",
+      "few": "{count} lekcje",
+      "many": "{count} lekcji"
+    },
+    "reward": "Za każdy test do 5"
+  },
+  "lesson": {
+    "pageTitle": "Lekcja",
+    "position": "Lekcja {number} z {total}",
+    "notFound": {
+      "title": "Nie ma takiej lekcji",
+      "text": "Być może w adresie jest błąd albo lekcja została usunięta."
+    },
+    "newTitle": "Najpierw zacznij kurs",
+    "newText": "Lekcje otwierają się po rozpoczęciu kursu. To nic nie kosztuje: otwórz kurs i naciśnij „Zacznij naukę”.",
+    "toCourse": "Otwórz kurs",
+    "empty": "Tekst tej lekcji jest jeszcze w przygotowaniu.",
+    "footnotes": "Przypisy",
+    "board": "Szachownica",
+    "boardError": "Nie udało się pokazać pozycji na szachownicy.",
+    "turn": {
+      "w": "Ruch białych.",
+      "b": "Ruch czarnych."
+    },
+    "white": "Białe",
+    "black": "Czarne",
+    "pieces": {
+      "k": "król",
+      "q": "hetman",
+      "r": "wieża",
+      "b": "goniec",
+      "n": "skoczek",
+      "p": "pionek"
+    },
+    "words": "Nowe słowa",
+    "terms": "Nowe pojęcia",
+    "wordsTip": "Naciskaj karty, tłumaczenie jest na odwrocie.",
+    "termsTip": "Naciskaj karty, wyjaśnienie jest na odwrocie.",
+    "wordsOpened": "Odkryto {opened} z {total}",
+    "note": {
+      "title": "Moja notatka",
+      "placeholder": "Widzisz ją tylko Ty",
+      "typing": "Jeszcze nie zapisano…",
+      "saving": "Zapisywanie…",
+      "saved": "Zapisano",
+      "error": "Nie zapisano. {reason} Tekst został w tej przeglądarce.",
+      "retry": "Zapisz ponownie",
+      "loadError": "Nie udało się wczytać notatki."
+    },
+    "finish": {
+      "testTitle": "Sprawdź się",
+      "testText": "{questions}, czas: {time}.",
+      "testNeeded": "Aby ukończyć lekcję, zdaj test.",
+      "questions": {
+        "one": "{count} pytanie",
+        "few": "{count} pytania",
+        "many": "{count} pytań"
+      },
+      "test": "Rozwiąż test",
+      "markTitle": "Wszystko jasne?",
+      "markText": "Zaznacz lekcję, a trafi do Twoich postępów.",
+      "mark": "Lekcja ukończona",
+      "marking": "Zaznaczanie…",
+      "done": "Lekcja ukończona!"
+    },
+    "homework": {
+      "title": "Praca domowa",
+      "afterTest": "Zadanie otworzy się po zdanym teście.",
+      "afterMark": "Zadanie otworzy się, gdy naciśniesz „Lekcja ukończona”.",
+      "answer": "Twoja odpowiedź",
+      "url": "Link do pracy",
+      "urlHint": "Nieobowiązkowe. Zaczyna się od https://",
+      "send": "Wyślij do sprawdzenia",
+      "resend": "Wyślij ponownie",
+      "sending": "Wysyłanie…",
+      "submitted": "Wysłano do sprawdzenia. Do tego czasu możesz zmienić odpowiedź.",
+      "returned": "Praca została zwrócona. Popraw ją i wyślij ponownie.",
+      "graded": "Ocena: {score} z {max}",
+      "feedback": "Komentarz: {text}"
+    },
+    "nav": "Inne lekcje",
+    "previous": "Poprzednia lekcja",
+    "next": "Następna lekcja",
+    "lockedTitle": "Lekcja jest jeszcze zamknięta",
+    "lockedText": "Otworzy się, gdy ukończysz poprzednią lekcję.",
+    "toLessons": "Do lekcji",
+    "listen": "Posłuchaj słowa „{word}”",
+    "noVoice": "Na tym urządzeniu nie ma głosu dla tego języka. Możesz go dodać w ustawieniach systemu.",
+    "favorite": {
+      "add": "Do ulubionych",
+      "remove": "Usuń z ulubionych",
+      "added": "Lekcja dodana do ulubionych",
+      "removed": "Lekcja usunięta z ulubionych"
+    },
+    "visual": {
+      "rule": "Zasada",
+      "examples": "Przykłady",
+      "reading": "Czytamy",
+      "listening": "Słuchamy",
+      "translation": "Tłumaczenie",
+      "hideTranslation": "Ukryj tłumaczenie",
+      "showTranslation": "Pokaż tłumaczenie",
+      "wordsHint": "Naciśnij słowo, aby je usłyszeć.",
+      "termsHint": "Ukryj wyjaśnienia i sprawdź się. Naciśnięcie odkryje jedno z nich.",
+      "play": "Posłuchaj tekstu",
+      "stop": "Zatrzymaj",
+      "speed": "Szybkość czytania",
+      "normal": "Zwykła",
+      "slow": "Wolna",
+      "details": "Dokładne wyjaśnienie",
+      "alphabet": "Cały alfabet",
+      "alphabetHint": "Naciśnij literę, aby ją usłyszeć."
+    },
+    "canGo": "tu można pójść",
+    "explanations": {
+      "ru": "Wyjaśnienia po rosyjsku",
+      "uz": "Wyjaśnienia po uzbecku"
+    }
+  },
+  "test": {
+    "pageTitle": "Test",
+    "title": "Test: {lesson}",
+    "notFound": {
+      "title": "Nie ma takiego testu",
+      "text": "Być może w adresie jest błąd albo test został usunięty."
+    },
+    "rules": {
+      "questions": "{questions}, na wszystko {time}.",
+      "timer": "Czas ruszy dopiero po naciśnięciu „Zacznij”.",
+      "lives": "Masz 3 życia. Po trzecim błędzie test się kończy.",
+      "diamonds": "Za test bez błędów dostaniesz 5 diamentów. Każdy błąd: −1 życie i −1 diament.",
+      "reload": "Jeśli zamkniesz lub odświeżysz stronę, test będzie trwał od tego samego miejsca, ale czas się nie zatrzyma."
+    },
+    "start": "Zacznij",
+    "starting": "Rozpoczynanie…",
+    "question": "Pytanie {number} z {total}",
+    "lives": "Życia: {count}",
+    "diamonds": "Diamenty za test: {count}",
+    "time": "Pozostały czas",
+    "right": [
+      "Dobrze! Tak trzymaj.",
+      "Świetnie, dobrze!",
+      "Dobrze! Idziemy dalej."
+    ],
+    "sending": "Sprawdzanie odpowiedzi…",
+    "next": "Następne pytanie",
+    "toResult": "Zobacz wynik",
+    "wrong": "Źle: −1 życie i −{diamonds}.",
+    "diamondCount": {
+      "one": "{count} diament",
+      "few": "{count} diamenty",
+      "many": "{count} diamentów"
+    },
+    "progress": "Odpowiedzi: {done} z {total}"
+  },
+  "result": {
+    "pageTitle": "Wynik testu",
+    "notFound": {
+      "title": "Nie ma takiego wyniku",
+      "text": "Być może w adresie jest błąd albo to wynik innego ucznia."
+    },
+    "passed": "Test zdany!",
+    "noLives": "Życia się skończyły",
+    "timeUp": "Czas minął",
+    "failed": "Test niezdany",
+    "sad": "Nic się nie stało. Powtórzymy lekcję?",
+    "sum": {
+      "test": "Za test",
+      "mistakes": "Błędy: {count}",
+      "failed": "Błędy: {count}, test niezdany",
+      "before": "Otrzymane wcześniej",
+      "balance": "Na saldo"
+    },
+    "again": "Jeszcze raz",
+    "repeatLesson": "Powtórz lekcję",
+    "toLesson": "Do lekcji",
+    "review": "Omówienie",
+    "reviewLocked": "Poprawne odpowiedzi zobaczysz, gdy zdasz test.",
+    "answer": "Twoja odpowiedź: {text}",
+    "correct": "Poprawnie: {text}",
+    "right": "Dobrze",
+    "wrong": "Błąd",
+    "skipped": "Brak odpowiedzi",
+    "next": "Dalej"
+  },
+  "uiKit": {
+    "title": "Interface parts",
+    "text": "A page for development. It does not open on the real site.",
+    "buttons": "Buttons",
+    "primary": "Start learning",
+    "light": "Light button",
+    "disabled": "Disabled",
+    "inputs": "Fields",
+    "name": "Name",
+    "namePlaceholder": "For example, Malika",
+    "email": "Email",
+    "emailError": "Invalid email",
+    "states": "Page states",
+    "slow": "Loading for more than 5 seconds",
+    "slowNote": "The text changes by itself 5 seconds after the page opens.",
+    "error": "Error",
+    "empty": "Empty",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "When there is data, it will appear here.",
+    "characters": {
+      "title": "Characters",
+      "text": "First the four states, then each item separately and sets of three items.",
+      "idle": "Normal",
+      "win": "Happy",
+      "sad": "Sad",
+      "talking": "Talking",
+      "set": "Set"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "Zaloguj się, aby otworzyć panel",
+    "menu": "Menu panelu",
+    "changeCourse": "Zmień kurs",
+    "nav": {
+      "learn": "Nauka",
+      "words": "Słowa",
+      "tasks": "Zadania dnia",
+      "homework": "Prace domowe",
+      "chess": "Szachy",
+      "top": "Ranking",
+      "shop": "Sklep",
+      "favorites": "Ulubione",
+      "notes": "Notatki",
+      "profile": "Profil"
+    },
+    "courses": {
+      "mine": "Moje kursy",
+      "pickTitle": "Czego jeszcze chcesz się nauczyć?",
+      "pickHint": "Możesz przechodzić kilka kursów naraz, każdy ma własne postępy.",
+      "another": "Wybierz inny kurs",
+      "now": "Teraz",
+      "open": "Otwórz",
+      "already": "Masz już ten kurs",
+      "added": "Dodano kurs: {title}",
+      "progress": "Ukończone lekcje: {done} z {total}",
+      "noneTitle": "Wybierz pierwszy kurs",
+      "noneText": "Potem pojawią się tu Twoje lekcje."
+    },
+    "learn": {
+      "first": "Wszystko gotowe, zaczynamy od pierwszej lekcji!",
+      "finished": "Kurs ukończony! Lekcje można powtarzać.",
+      "done": "Ukończona, można powtórzyć",
+      "now": "Zacznij lekcję",
+      "locked": "Otworzy się po poprzedniej",
+      "lockedClick": "Najpierw ukończ poprzednią lekcję",
+      "closed": "Lekcje są chwilowo zamknięte. Twoje postępy są zapisane.",
+      "moreTitle": "Ucz się czegoś jeszcze",
+      "moreText": "Możesz przechodzić kilka kursów naraz."
+    },
+    "words": {
+      "title": "Słowa i pojęcia",
+      "hint": "{course}. Naciśnij kartę, aby ją odwrócić.",
+      "hintSpeak": "{course}. Naciśnij kartę, aby ją odwrócić, albo głośnik, aby posłuchać.",
+      "repeat": "Powtórz lekcję",
+      "empty": "Nie ma jeszcze słów",
+      "emptyText": "Pojawią się tutaj, gdy dojdziesz do lekcji z nowymi słowami."
+    },
+    "homework": {
+      "empty": "Nie ma jeszcze zadań",
+      "emptyText": "Ukończ lekcję, a pojawi się tu zadanie."
+    },
+    "favorites": {
+      "empty": "Na razie jest tu pusto",
+      "emptyText": "Naciśnij w lekcji „Do ulubionych”, aby szybko ją znaleźć."
+    },
+    "notes": {
+      "empty": "Nie ma jeszcze notatek",
+      "emptyText": "Napisz notatkę w lekcji, a pojawi się tutaj.",
+      "edit": "Zmień",
+      "toLesson": "Otwórz lekcję"
+    },
+    "waiting": "czeka na Ciebie",
+    "tasks": {
+      "text": "Zmieniają się codziennie. Razem można zdobyć do 10",
+      "daily": "Zajrzyj dzisiaj",
+      "test": "Zdaj jeden test",
+      "puzzle": "Rozwiąż zadanie dnia",
+      "reward": "Nagroda: {diamonds}",
+      "testReward": "Do 5 diamentów",
+      "done": "Gotowe",
+      "claim": "Odbierz",
+      "start": "Zacznij",
+      "solve": "Rozwiąż",
+      "claimed": "+{diamonds}. Wróć jutro!"
+    },
+    "chess": {
+      "title": "Zadanie dnia",
+      "text": "Białe dają mata w jednym ruchu. Nagroda:",
+      "start": "Wybierz białą figurę, a potem pole, na które pójdzie.",
+      "selected": "Teraz naciśnij pole, na które ma pójść.",
+      "notYours": "Teraz ruch białych. Najpierw wybierz białą figurę.",
+      "illegal": "Ta figura nie może tak pójść.",
+      "notMate": "Taki ruch jest możliwy, ale to nie mat. Próbuj dalej.",
+      "mate": "Mat!",
+      "solved": "Mat! Nowe zadanie będzie jutro."
+    },
+    "top": {
+      "title": "Ranking uczniów",
+      "scope": "Który ranking pokazać",
+      "scopes": {
+        "world": "Świat",
+        "country": "Kraj",
+        "region": "Region"
+      },
+      "you": "{name} (Ty)",
+      "mine": "Twoje miejsce: {place}",
+      "next": "Do miejsca {place} brakuje Ci: {diamonds}.",
+      "first": "Jesteś na pierwszym miejscu!",
+      "start": "Zdobądź pierwsze diamenty, a trafisz do rankingu.",
+      "admin": "Administratorzy nie biorą udziału w rankingu.",
+      "empty": "Na razie nikogo tu nie ma",
+      "profileText": "Potem zobaczysz ranking w swojej okolicy.",
+      "toProfile": "Otwórz profil",
+      "panel": "Twoje miejsce w rankingu",
+      "open": "Otwórz ranking"
+    },
+    "shop": {
+      "text": "Naciśnij rzecz, aby przymierzyć ją za darmo. Zakupy nie zmieniają Twojego miejsca w rankingu.",
+      "try": "Przymierz: {name}",
+      "buy": "Kup",
+      "buying": "Kupowanie…",
+      "wear": "Załóż",
+      "takeOff": "Zdejmij",
+      "owned": "Kupione",
+      "bought": "Kupiono: {name}",
+      "lack": {
+        "one": "Brakuje {count} diamentu",
+        "few": "Brakuje {count} diamentów",
+        "many": "Brakuje {count} diamentów"
+      },
+      "stop": "Zakończ przymierzanie",
+      "empty": "Sklep jest na razie pusty",
+      "emptyText": "Nowe rzeczy pojawią się wkrótce."
+    },
+    "toAdmin": "Panel administratora",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "Lekcje",
+        "bot": "Z komputerem",
+        "friend": "We dwoje",
+        "puzzles": "Zadania"
+      },
+      "titles": {
+        "bot": "Gra z komputerem",
+        "friend": "Gra we dwoje",
+        "puzzles": "Zadania"
+      },
+      "chooseBot": "Wybierz przeciwnika",
+      "levels": [
+        "Dla początkujących",
+        "Łatwy",
+        "Średni",
+        "Trudny"
+      ],
+      "side": "Grasz",
+      "sides": {
+        "w": "Białymi",
+        "random": "Losowo",
+        "b": "Czarnymi"
+      },
+      "time": "Czas",
+      "minutes": {
+        "0": "Bez zegara",
+        "5": "5 minut",
+        "10": "10 minut"
+      },
+      "friendText": "Usiądźcie obok siebie i wykonujcie ruchy na zmianę na jednym ekranie.",
+      "play": "Graj",
+      "pressPlay": "Naciśnij „Graj”, aby zacząć partię",
+      "you": "Ty",
+      "took": "Zbite figury",
+      "hello": "Twój ruch. Powodzenia!",
+      "yourTurn": "Twój ruch.",
+      "thinking": "Myślę…",
+      "check": "Szach!",
+      "botTook": "Przeciwnik zbił figurę: {piece}. Twój ruch.",
+      "hintText": "Spójrz na zielone pola.",
+      "draw": "Remis.",
+      "youWon": "Wygrywasz!",
+      "youLost": "Wygrał przeciwnik.",
+      "lost": {
+        "w": "Wygrały czarne.",
+        "b": "Wygrały białe."
+      },
+      "reasons": {
+        "mate": "To mat.",
+        "time": "Czas minął.",
+        "resign": "Partia poddana.",
+        "stalemate": "Pat: nie ma ruchu, ale nie ma też szacha.",
+        "fewPieces": "Za mało figur, aby dać mata.",
+        "repetition": "Pozycja powtórzyła się trzy razy.",
+        "fiftyMoves": "50 ruchów bez bicia i bez ruchu pionkiem."
+      },
+      "moves": "Ruchy w partii",
+      "noMoves": "Tu pojawią się ruchy",
+      "showMove": "Pokaż ruch {move}",
+      "steps": {
+        "first": "Na początek partii",
+        "previous": "Ruch wstecz",
+        "next": "Ruch naprzód",
+        "last": "Do ostatniego ruchu"
+      },
+      "turnBoard": "Obróć szachownicę",
+      "letters": {
+        "K": "K",
+        "Q": "H",
+        "R": "W",
+        "B": "G",
+        "N": "S"
+      },
+      "hint": "Podpowiedź",
+      "undo": "Cofnij ruch",
+      "resign": "Poddaj się",
+      "resignTitle": "Poddać partię?",
+      "resignText": "Partia zakończy się przegraną.",
+      "newGame": "Nowa partia",
+      "promotion": "W jaką figurę zamienić pionka?",
+      "puzzle": "Zadanie {number} z {total}",
+      "nextPuzzle": "Następne zadanie",
+      "training": "Trening bez diamentów. Białe dają mata w jednym ruchu.",
+      "puzzleSolved": "Mat! Świetny ruch.",
+      "puzzleHint": "Ruch wykonuje {piece}."
+    }
+  },
+  "profile": {
+    "balance": "Saldo: {count}",
+    "earned": "Razem zdobyto: {count}",
+    "courseCount": "Kursy: {count}",
+    "hero": "Twój bohater",
+    "courses": "Moje kursy",
+    "noCourses": "Nie masz jeszcze żadnego rozpoczętego kursu.",
+    "data": "Moje dane",
+    "save": "Zapisz",
+    "saving": "Zapisywanie…",
+    "saved": "Profil zapisany",
+    "history": "Historia diamentów",
+    "historyEmpty": "Tu pojawią się Twoje pierwsze diamenty za testy i zadania dnia.",
+    "reasons": {
+      "daily": "Codzienna nagroda",
+      "test": "Test",
+      "purchase": "Zakup",
+      "puzzle": "Szachowe zadanie dnia",
+      "admin": "Zmiana salda"
+    },
+    "reasonsWithTitle": {
+      "test": "Test: {title}",
+      "purchase": "Zakup: {title}",
+      "admin": "Zmiana salda: {title}"
+    },
+    "theme": "Motyw",
+    "themes": {
+      "light": "Jasny",
+      "dark": "Ciemny"
+    },
+    "themeError": "Motyw zmienił się tylko w tej przeglądarce: serwer nie odpowiedział.",
+    "logout": "Wyloguj się z konta"
+  },
+  "guest": {
+    "step": "Krok {step} z {total}",
+    "chooseTitle": "Najpierw wybierz kurs",
+    "chooseText": "Zobacz działy i pierwsze lekcje. Konto będzie potrzebne, gdy naciśniesz „Zacznij naukę”."
+  },
+  "diamondCount": {
+    "one": "{count} diament",
+    "few": "{count} diamenty",
+    "many": "{count} diamentów"
+  },
+  "locale": {
+    "title": "Wybierz język",
+    "button": "Język strony",
+    "search": "Znajdź język",
+    "nothing": "Nie ma jeszcze takiego języka",
+    "error": "Nie udało się zmienić języka. Sprawdź połączenie z internetem i spróbuj ponownie."
+  },
+  "missing": {
+    "description": "a course description",
+    "lesson": "a first lesson",
+    "text": "text in the first lesson",
+    "test": "a test in the first lesson"
+  },
+  "errors": {
+    "OTHER_USER": "W tej przeglądarce zalogował się inny uczeń.",
+    "TRY_AGAIN": "Sesja została odświeżona. Naciśnij jeszcze raz.",
+    "REGISTER_NO_ANSWER": "Serwer nie odpowiedział. Być może konto już istnieje: najpierw spróbuj się zalogować.",
+    "LOCATIONS_ERROR": "Nie udało się wczytać listy krajów.",
+    "ANSWER_NOT_SENT": "Połączenie zostało przerwane, odpowiedź nie dotarła. Życia są bez zmian, wybierz odpowiedź jeszcze raz.",
+    "BACKEND_TIMEOUT": "Serwer nie odpowiada, spróbuj później",
+    "BACKEND_UNAVAILABLE": "Serwer nie odpowiada, spróbuj później",
+    "INVALID_JSON": "Błędne żądanie. Odśwież stronę i spróbuj ponownie",
+    "BODY_TOO_LARGE": "Żądanie zawiera zbyt dużo danych",
+    "INTERNAL_ERROR": "Wewnętrzny błąd serwera",
+    "NOT_FOUND": "Nie znaleziono takiego adresu",
+    "TOO_MANY_REQUESTS": "Zbyt wiele prób, spróbuj później",
+    "UNAUTHORIZED": "Zaloguj się na konto",
+    "SERVICE_UNAVAILABLE": "Usługa jest chwilowo niedostępna, spróbuj później",
+    "FORBIDDEN": "Brak uprawnień",
+    "VALIDATION_ERROR": "Sprawdź wpisane dane",
+    "USER_NOT_FOUND": "User not found",
+    "SUPER_ADMIN_PROTECTED": "A superAdmin cannot be blocked or have their role changed",
+    "NOT_ENOUGH_DIAMONDS": "Za mało diamentów",
+    "ASSIGNMENT_NOT_FOUND": "Nie znaleziono zadania, odśwież stronę",
+    "ASSIGNMENT_GRADED": "Scores have already been given, the maximum score cannot be changed",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Students have already submitted this task, it cannot be deleted",
+    "ATTEMPT_NOT_FOUND": "Nie znaleziono próby",
+    "TIME_IS_UP": "Czas minął, odpowiedź się nie liczy",
+    "ATTEMPT_FINISHED": "Ta próba jest już zakończona",
+    "EMAIL_TAKEN": "Ten email jest już zajęty",
+    "ACCOUNT_BLOCKED": "Konto jest zablokowane",
+    "BLOCKED_UNTIL": "Konto jest zablokowane do {date}. Powód: {reason}",
+    "BLOCKED_FOREVER": "Konto jest zablokowane na stałe. Powód: {reason}",
+    "INVALID_CREDENTIALS": "Błędny email lub hasło",
+    "INVALID_REFRESH_TOKEN": "Sesja wygasła, zaloguj się ponownie",
+    "INVALID_TOKEN": "Sesja wygasła, zaloguj się ponownie",
+    "CATEGORY_NOT_FOUND": "Nie znaleziono działu",
+    "SLUG_TAKEN": "A section with this address already exists",
+    "CATEGORY_NOT_EMPTY": "This section has courses, it cannot be deleted",
+    "COURSE_NOT_FOUND": "Nie znaleziono kursu",
+    "COURSE_EXISTS": "A course with this language and level already exists",
+    "COURSE_STARTED": "Students have already started this course, it cannot be deleted. You can hide it",
+    "COURSE_NOT_EMPTY": "This course has lessons, it cannot be deleted",
+    "ITEM_NOT_OWNED": "Najpierw kup tę rzecz",
+    "COUNTRY_REQUIRED": "Wybierz kraj",
+    "NO_REGIONS": "Dla Twojego kraju nie ma jeszcze rankingu według regionów",
+    "REGION_REQUIRED": "Wybierz region",
+    "LESSON_CHANGED": "The lesson has already been changed somewhere else",
+    "LESSON_NOT_FOUND": "Nie znaleziono lekcji",
+    "TEST_STARTED": "Students have already taken this test, neither it nor its lesson can be deleted",
+    "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
+    "COURSE_NOT_AVAILABLE": "Kurs nie jest jeszcze otwarty",
+    "COURSE_NOT_STARTED": "Najpierw zacznij kurs",
+    "LESSON_LOCKED": "Najpierw ukończ poprzednią lekcję",
+    "TEST_REQUIRED": "Aby ukończyć tę lekcję, zdaj test",
+    "PUZZLE_CHANGED": "Zaczął się nowy dzień i zadanie się zmieniło",
+    "PUZZLE_ALREADY_SOLVED": "Dzisiejsze zadanie jest już rozwiązane",
+    "COURSE_NOT_READY": "To open the course, add: {missing}",
+    "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
+    "DAILY_ALREADY_CLAIMED": "Dzisiejsza nagroda jest już odebrana",
+    "ITEM_NOT_FOUND": "Nie znaleziono rzeczy",
+    "ITEM_SOLD": "Someone has already bought this item: it cannot be deleted or change its type. You can turn it off",
+    "ALREADY_OWNED": "Masz już tę rzecz",
+    "ASSIGNMENT_LOCKED": "Zadanie otworzy się, gdy ukończysz lekcję",
+    "SUBMISSION_GRADED": "Praca jest już oceniona, nie można jej zmienić",
+    "SUBMISSION_NOT_FOUND": "Nie znaleziono pracy",
+    "SUBMISSION_CHANGED": "The work has changed, open it again",
+    "TEST_NOT_FOUND": "Nie znaleziono testu",
+    "TEST_EXISTS": "This lesson already has a test",
+    "PROFILE_CHANGED": "Profil się zmienił, odśwież stronę",
+    "ROLE_NOT_CHANGED": "The user already has this role",
+    "REQUIRED": "Wypełnij to pole",
+    "TOO_SHORT": {
+      "one": "Co najmniej {count} znak",
+      "few": "Co najmniej {count} znaki",
+      "many": "Co najmniej {count} znaków"
+    },
+    "TOO_LONG": {
+      "one": "Najwyżej {count} znak",
+      "few": "Najwyżej {count} znaki",
+      "many": "Najwyżej {count} znaków"
+    },
+    "TOO_SMALL": "Nie mniej niż {limit}",
+    "TOO_BIG": "Nie więcej niż {limit}",
+    "TOO_FEW": "At least this many: {limit}",
+    "TOO_MANY": "No more than this many: {limit}",
+    "WRONG_EMAIL": "Niepoprawny email",
+    "WRONG_URL": "Link musi zaczynać się od https://",
+    "WRONG_VALUE": "Sprawdź tę wartość",
+    "WRONG_REGION": "W tym kraju nie ma takiego regionu",
+    "EMPTY_ANSWER": "Napisz odpowiedź albo dodaj link.",
+    "NOTHING_TO_CHANGE": "Nic się nie zmieniło",
+    "REPEATED_OPTIONS": "The options must be different",
+    "NO_SUCH_OPTION": "There is no such option",
+    "NOT_ZERO": "The number cannot be 0"
+  },
+  "names": {
+    "Языки": "Języki",
+    "Школьные предметы": "Przedmioty szkolne",
+    "Науки и экзамены": "Nauki i egzaminy",
+    "Математика": "Matematyka",
+    "Шахматы": "Szachy",
+    "IT": "IT",
+    "Развитие мышления": "Rozwój myślenia",
+    "Знания о мире": "Wiedza o świecie",
+    "Бизнес и финансы": "Biznes i finanse",
+    "Дизайн и творчество": "Design i twórczość",
+    "Английский A0": "Angielski A0",
+    "Английский A1": "Angielski A1",
+    "Английский A2": "Angielski A2",
+    "Английский B1": "Angielski B1",
+    "Английский B2": "Angielski B2",
+    "Английский C1": "Angielski C1",
+    "Испанский A0": "Hiszpański A0",
+    "Испанский A1": "Hiszpański A1",
+    "Испанский A2": "Hiszpański A2",
+    "Испанский B1": "Hiszpański B1",
+    "Испанский B2": "Hiszpański B2",
+    "Испанский C1": "Hiszpański C1",
+    "Французский A0": "Francuski A0",
+    "Французский A1": "Francuski A1",
+    "Французский A2": "Francuski A2",
+    "Французский B1": "Francuski B1",
+    "Французский B2": "Francuski B2",
+    "Французский C1": "Francuski C1",
+    "Немецкий A0": "Niemiecki A0",
+    "Немецкий A1": "Niemiecki A1",
+    "Немецкий A2": "Niemiecki A2",
+    "Немецкий B1": "Niemiecki B1",
+    "Немецкий B2": "Niemiecki B2",
+    "Немецкий C1": "Niemiecki C1",
+    "Русский A0": "Rosyjski A0",
+    "Русский A1": "Rosyjski A1",
+    "Русский A2": "Rosyjski A2",
+    "Русский B1": "Rosyjski B1",
+    "Русский B2": "Rosyjski B2",
+    "Русский C1": "Rosyjski C1",
+    "Шахматы A1": "Szachy A1",
+    "Шахматы A2": "Szachy A2",
+    "Шахматы B1": "Szachy B1",
+    "Шахматы B2": "Szachy B2",
+    "Шахматы C1": "Szachy C1",
+    "Алгебра": "Algebra",
+    "Геометрия": "Geometria",
+    "Арифметика": "Arytmetyka",
+    "Логика": "Logika",
+    "HTML и CSS": "HTML i CSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "Tworzenie gier",
+    "Искусственный интеллект": "Sztuczna inteligencja",
+    "Кибербезопасность": "Cyberbezpieczeństwo",
+    "Figma": "Figma",
+    "Мобильные приложения": "Aplikacje mobilne",
+    "Базы данных": "Bazy danych",
+    "Облачные технологии": "Technologie chmurowe",
+    "Машинное обучение": "Uczenie maszynowe",
+    "Компьютерная грамотность": "Podstawy obsługi komputera",
+    "Физика": "Fizyka",
+    "Химия": "Chemia",
+    "Биология": "Biologia",
+    "История": "Historia",
+    "География": "Geografia",
+    "Информатика": "Informatyka",
+    "Литература": "Literatura",
+    "Русский язык": "Język rosyjski",
+    "Узбекский язык": "Język uzbecki",
+    "Подготовка к экзаменам": "Przygotowanie do egzaminów",
+    "Подготовка к олимпиадам": "Przygotowanie do olimpiad",
+    "Астрономия": "Astronomia",
+    "Генетика": "Genetyka",
+    "Экология": "Ekologia",
+    "Философия": "Filozofia",
+    "Право": "Prawo",
+    "Основы медицины": "Podstawy medycyny",
+    "Логические задачи": "Zadania logiczne",
+    "Память": "Pamięć",
+    "Внимание": "Uwaga",
+    "Математические головоломки": "Łamigłówki matematyczne",
+    "Детективные загадки": "Zagadki detektywistyczne",
+    "Тесты на мышление": "Testy na myślenie",
+    "Скорочтение": "Szybkie czytanie",
+    "Поиск закономерностей": "Szukanie prawidłowości",
+    "Пространственное мышление": "Myślenie przestrzenne",
+    "Страны": "Kraje",
+    "Столицы": "Stolice",
+    "Флаги": "Flagi",
+    "Карты": "Mapy",
+    "Горы и океаны": "Góry i oceany",
+    "Древние цивилизации": "Starożytne cywilizacje",
+    "Космос и планеты": "Kosmos i planety",
+    "Животный мир": "Świat zwierząt",
+    "Природные явления": "Zjawiska przyrody",
+    "Культуры народов": "Kultury narodów",
+    "Финансовая грамотность": "Wiedza o finansach",
+    "Инвестирование": "Inwestowanie",
+    "Банковская грамотность": "Wiedza o bankach",
+    "Предпринимательство": "Przedsiębiorczość",
+    "Стартапы": "Startupy",
+    "Экономика": "Ekonomia",
+    "Бюджет": "Budżet",
+    "Маркетинг": "Marketing",
+    "Реклама": "Reklama",
+    "Переговоры": "Negocjacje",
+    "Основы дизайна": "Podstawy designu",
+    "Рисование": "Rysowanie",
+    "Графический дизайн": "Grafika",
+    "Цифровое рисование": "Rysunek cyfrowy",
+    "Видеомонтаж": "Montaż wideo",
+    "Фотография": "Fotografia",
+    "UI/UX-дизайн": "Projektowanie UI/UX",
+    "3D-моделирование": "Modelowanie 3D",
+    "Иллюстрация": "Ilustracja",
+    "Бронзовая рамка": "Brązowa ramka",
+    "Серебряная рамка": "Srebrna ramka",
+    "Золотая рамка": "Złota ramka",
+    "Алмазная рамка": "Diamentowa ramka",
+    "Фон «Небо»": "Tło „Niebo”",
+    "Фон «Космос»": "Tło „Kosmos”",
+    "Значок «Звезда»": "Odznaka „Gwiazda”",
+    "Значок «Корона»": "Odznaka „Korona”",
+    "Колпак": "Czapeczka urodzinowa",
+    "Кепка": "Czapka z daszkiem",
+    "Цилиндр": "Cylinder",
+    "Наушники": "Słuchawki",
+    "Шапка выпускника": "Czapka absolwenta",
+    "Корона": "Korona",
+    "Круглые очки": "Okrągłe okulary",
+    "Тёмные очки": "Ciemne okulary",
+    "Бабочка": "Muszka",
+    "Медаль": "Medal"
+  },
+  "regions": {
+    "tashkent-city": "Taszkent",
+    "andijan": "Obwód andiżański",
+    "bukhara": "Obwód bucharski",
+    "jizzakh": "Obwód dżyzacki",
+    "kashkadarya": "Obwód kaszkadaryjski",
+    "navoi": "Obwód nawojski",
+    "namangan": "Obwód namangański",
+    "samarkand": "Obwód samarkandzki",
+    "surkhandarya": "Obwód surchandaryjski",
+    "syrdarya": "Obwód syrdaryjski",
+    "tashkent": "Obwód taszkencki",
+    "fergana": "Obwód fergański",
+    "khorezm": "Obwód chorezmijski",
+    "karakalpakstan": "Republika Karakałpacji"
+  }
+}

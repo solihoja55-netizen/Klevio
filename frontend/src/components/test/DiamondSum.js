@@ -34,8 +34,12 @@ function Row({ label, value }) {
     <div className={styles.row}>
       <dt>{label}</dt>
       <dd className={`${styles.value} ${colors[sign] ?? ''}`}>
-        {sign}
-        {Math.abs(value)} <Diamond />
+        {/* dir: знак всегда перед числом, даже в арабском */}
+        <bdi dir="ltr">
+          {sign}
+          {Math.abs(value)}
+        </bdi>{' '}
+        <Diamond />
       </dd>
     </div>
   );

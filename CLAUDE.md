@@ -19,7 +19,7 @@ Bu Full Stack diplom ishi. Muddat: 7 hafta. Hozir faqat **1-bosqich** qilinadi.
 - Backend: Node.js, Express, Mongoose, Zod. Hosting: Render, Railway yoki o'xshashi
 - Baza: MongoDB Atlas
 - Bot: Telegraf, Express ichida, webhook orqali (6-hafta)
-- Interfeys tillari: rus, o'zbek (lotin), ingliz; keyin 24 ta bo'ladi. Matnlarni komponentlarga sochma, `frontend/src/locales/<kod>.json` fayllarida saqla. Admin paneli matnlari alohida: `locales/admin/<kod>.json` (faqat ru, uz, en)
+- Interfeys tillari: 24 ta, ro'yxati `frontend/src/lib/locales.js` da. Asosiylari: rus, o'zbek (lotin), ingliz. Matnlarni komponentlarga sochma, `frontend/src/locales/<kod>.json` fayllarida saqla. Admin paneli matnlari alohida: `locales/admin/<kod>.json` (faqat ru, uz, en)
 
 ## Papkalar
 
@@ -97,7 +97,7 @@ klevio/
         ├── hooks/
         ├── context/           # AuthContext, ThemeContext, LocaleContext (matnlar, sonlar, sanalar), LocaleChoiceContext (tilni almashtirish), CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
         ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. locales.js: tillar ro'yxati, locale.js: tilga bog'liq hamma narsa, dictionary.js: lug'atni serverda yig'ish. alphabets.json: ingliz va ispan alifbosi. chess/ — o'yin qoidalari va kompyuter raqib
-        ├── locales/           # ru.json, uz.json, en.json; admin/ — admin paneli matnlari
+        ├── locales/           # har bir til uchun bitta fayl: ru.json, uz.json, en.json, es.json…; admin/ — admin paneli matnlari
         └── styles/
 ```
 
@@ -337,6 +337,8 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Test javobi variant raqami bo'yicha tekshiriladi. Variantlar hamma tilda bir xil aralashtiriladi, til test o'rtasida almashsa ham hech narsa buzilmaydi.
 - Interfeys tili almashganda `useApi` ma'lumotni o'zi qayta so'raydi.
 - Ingliz va ispan A0 kursining birinchi darsida qoidadan keyin «Весь алфавит» bloki turadi (`AlphabetBlock`).
+- Yangi interfeys tili qo'shilganda faqat lug'at tarjima qilinadi. Harf nomlari (`alphabets.json`, faqat ru va uz) va darslar tarjima qilinmaydi: harf nomi ko'rinmaydi, dars ruscha chiqadi.
+- O'ngdan chapga tillarda `fill` qo'yilgan matnni ko'rinmas belgilar bilan o'raydi (`lib/locale.js`). Bazadan kelgan matnga `dir="auto"` yoki `<bdi>`, ishorali songa `<bdi dir="ltr">` qo'yiladi.
 - CSS'da `left/right` o'rniga `inline-start/inline-end`, strelkalarga `.arrow` klassi. Doska va grafiklar doim `dir="ltr"`.
 - Har o'zgarishdan keyin: `npm run check-locales`.
 
@@ -370,7 +372,7 @@ Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi,
 
 ### Qayerda to'xtadik (2026-12-19)
 
-Interfeys tillari tayyor: rus, o'zbek, ingliz. Qolgan tillar lug'at bilan qo'shiladi.
+Interfeys tillari tayyor: 24 ta. Admin paneli faqat ru, uz, en da, qolgan tillarda inglizcha chiqadi.
 
 Darslar tarjimasi va alifbo tayyor. Hozir faqat `english-a0.uz.json` bor, uni ishchi bazaga foydalanuvchi o'zi yuklaydi.
 

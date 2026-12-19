@@ -5,9 +5,9 @@ import { useLocale } from '@/context/LocaleContext';
 import { LOCALES } from '@/lib/locales';
 import styles from './LocaleDialog.module.css';
 
-// Язык находится по своему названию, по английскому и по названию на языке страницы
+// Язык находится по своему названию, по английскому, по русскому и по названию на языке страницы
 function getSearchText({ code, name }, pageCode, ui) {
-  const names = [pageCode, 'en'].map((tag) =>
+  const names = [pageCode, 'en', 'ru'].map((tag) =>
     new Intl.DisplayNames([tag, 'en'], { type: 'language' }).of(code),
   );
   return [name, code, ui.intl?.languages[code], ...names].join(' ');

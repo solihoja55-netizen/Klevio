@@ -1,0 +1,1090 @@
+{
+  "meta": {
+    "title": "Klevio: platform belajar gratis",
+    "description": "Bahasa, catur, matematika, dan TI. Pilih kursus, selesaikan pelajaran, dan kumpulkan berlian."
+  },
+  "common": {
+    "retry": "Coba lagi",
+    "toHome": "Ke beranda",
+    "close": "Tutup",
+    "more": "Tampilkan lagi"
+  },
+  "header": {
+    "menu": "Menu utama",
+    "courses": "Kursus",
+    "toggleTheme": "Ganti tema terang atau gelap",
+    "login": "Masuk",
+    "register": "Daftar",
+    "logout": "Keluar",
+    "loggingOut": "Sedang keluar…",
+    "logoutError": "Gagal keluar. Coba lagi.",
+    "diamonds": "Berlian",
+    "loading": "Memuat…",
+    "offline": "Tidak ada koneksi ke server",
+    "retry": "Ulangi",
+    "cabinet": "Ruang belajar",
+    "language": "Belajar bahasa"
+  },
+  "footer": {
+    "about": "Platform belajar gratis"
+  },
+  "loading": {
+    "text": "Memuat…",
+    "slow": "Server sedang bangun, mohon tunggu",
+    "slowHint": "Biasanya tidak lebih dari satu menit."
+  },
+  "error": {
+    "title": "Ada yang salah",
+    "text": "Tindakan gagal. Coba lagi.",
+    "noAnswer": "Server tidak merespons. Coba lagi sebentar lagi."
+  },
+  "notFound": {
+    "title": "Halaman ini tidak ada",
+    "text": "Mungkin alamatnya salah atau halamannya sudah dihapus."
+  },
+  "heroes": {
+    "book": "Klyovi",
+    "calc": "Plusik",
+    "queen": "Gambit",
+    "robot": "Pixel",
+    "flask": "Bul",
+    "atom": "Atomik",
+    "bulb": "Lampik",
+    "globe": "Globik",
+    "pig": "Kopi",
+    "paint": "Mazok"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Kata sandi",
+    "success": "Selesai! Membuka…",
+    "login": {
+      "title": "Selamat datang kembali!",
+      "text": "Masuk untuk melanjutkan belajar.",
+      "submit": "Masuk",
+      "sending": "Sedang masuk…",
+      "noAccount": "Belum punya akun?",
+      "toRegister": "Daftar"
+    },
+    "register": {
+      "title": "Kami simpan kursusmu",
+      "text": "Akun diperlukan agar pelajaran dan berlianmu tidak hilang.",
+      "submit": "Buat akun dan mulai",
+      "sending": "Membuat akun…",
+      "hasAccount": "Sudah punya akun?",
+      "toLogin": "Masuk",
+      "name": "Nama",
+      "nameHint": "Siswa lain akan melihatnya di peringkat.",
+      "passwordHint": "Minimal 8 karakter.",
+      "country": "Negara",
+      "countryPlaceholder": "Pilih negara",
+      "countryLoading": "Memuat negara…",
+      "region": "Provinsi",
+      "regionPlaceholder": "Pilih provinsi",
+      "firstLesson": "Pelajaran pertama: {title}"
+    },
+    "only": {
+      "text": "Pelajarannya gratis, hanya perlu akun. Setelah masuk, kamu kembali ke sini.",
+      "login": "Masuk",
+      "choose": "Pilih kursus"
+    }
+  },
+  "home": {
+    "title": "Belajar gratis dan kumpulkan berlian",
+    "text": "Bahasa, catur, matematika, dan TI. Pilih kursus, selesaikan pelajaran, dan naiklah di peringkat daerahmu.",
+    "start": "Mulai belajar",
+    "stairs": "Klyovi, Plusik, Gambit, dan Pixel berdiri di tangga pengetahuan",
+    "how": {
+      "title": "Cara kerjanya",
+      "text": "Dari pelajaran pertama ke berlian pertama hanya empat langkah.",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "Pilih kursus",
+          "text": "Bahasa, catur, TI, dan tujuh bagian lain."
+        },
+        {
+          "hero": "robot",
+          "title": "Selesaikan pelajaran",
+          "text": "Teks, gambar, suara, dan catatanmu sendiri."
+        },
+        {
+          "hero": "queen",
+          "title": "Lulus tes",
+          "text": "Mulai dari lima soal dengan tiga nyawa."
+        },
+        {
+          "hero": "calc",
+          "title": "Dapatkan berlian",
+          "text": "Sampai lima per tes. Satu kesalahan mengurangi satu."
+        }
+      ]
+    },
+    "quiz": {
+      "title": "Pilih karakter, ia akan memberimu pertanyaan",
+      "text": "Tidak perlu daftar, ini hanya pemanasan.",
+      "heroes": "Karakter",
+      "wrong": "Belum tepat. Coba lagi.",
+      "questions": {
+        "book": {
+          "text": "Apa bahasa Inggrisnya “buku”?",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "Benar! Book itu aku."
+        },
+        "calc": {
+          "text": "Berapa 7 × 8?",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "Benar, 56. Cepat sekali!"
+        },
+        "queen": {
+          "text": "Ada berapa kotak di papan catur?",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "Benar, 8 kali 8 sama dengan 64."
+        },
+        "robot": {
+          "text": "Apa yang mengatur tampilan situs web?",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "Benar! CSS adalah warna, huruf, dan jarak."
+        },
+        "flask": {
+          "text": "Gas apa yang kita hirup untuk hidup?",
+          "options": [
+            "Helium",
+            "Oksigen",
+            "Hidrogen"
+          ],
+          "correct": 1,
+          "explanation": "Benar, itu oksigen, O₂."
+        },
+        "atom": {
+          "text": "Planet mana yang paling dekat dengan Matahari?",
+          "options": [
+            "Merkurius",
+            "Mars",
+            "Bumi"
+          ],
+          "correct": 0,
+          "explanation": "Benar, itu Merkurius."
+        },
+        "bulb": {
+          "text": "Lanjutkan deretnya: 2, 4, 8, 16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "Benar! Setiap angka dua kali lebih besar."
+        },
+        "globe": {
+          "text": "Samudra mana yang terbesar?",
+          "options": [
+            "Pasifik",
+            "Atlantik",
+            "Hindia"
+          ],
+          "correct": 0,
+          "explanation": "Benar, Samudra Pasifik yang terbesar."
+        },
+        "pig": {
+          "text": "Pemasukan 100, pengeluaran 70. Berapa yang bisa ditabung?",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "Benar: 100 − 70 = 30."
+        },
+        "paint": {
+          "text": "Apa hasil campuran cat biru dan kuning?",
+          "options": [
+            "Merah",
+            "Hijau",
+            "Putih"
+          ],
+          "correct": 1,
+          "explanation": "Benar, jadinya hijau!"
+        }
+      }
+    },
+    "chess": {
+      "title": "Skakmat dalam satu langkah",
+      "text": "Giliran putih. Benteng sudah dipilih, tekan kotak tujuannya.",
+      "board": "Papan catur",
+      "hint": "Petunjuk: raja hitam terhalang pionnya sendiri.",
+      "mate": "Skakmat! Raja tidak bisa kabur: pionnya sendiri menutup jalan.",
+      "rook": "Ini bentengmu. Sekarang tekan kotak tujuannya.",
+      "notMate": "Langkah itu bisa, tetapi bukan skakmat.",
+      "blocked": "Jalan benteng tertutup rajamu sendiri.",
+      "notStraight": "Benteng hanya berjalan lurus.",
+      "pieces": {
+        "whiteKing": "raja putih",
+        "whiteRook": "benteng putih",
+        "whitePawn": "pion putih",
+        "blackKing": "raja hitam",
+        "blackPawn": "pion hitam"
+      }
+    },
+    "tryOn": {
+      "title": "Coba bingkai dan latar",
+      "text": "Di toko Klevio semuanya dibeli hanya dengan berlian, tanpa uang sungguhan.",
+      "frame": "Bingkai",
+      "background": "Latar",
+      "items": {
+        "frame-bronze": "Bingkai perunggu",
+        "frame-silver": "Bingkai perak",
+        "frame-gold": "Bingkai emas",
+        "frame-diamond": "Bingkai berlian",
+        "background-sky": "Latar “Langit”",
+        "background-space": "Latar “Luar angkasa”"
+      }
+    },
+    "faq": {
+      "title": "Pertanyaan umum",
+      "items": [
+        {
+          "question": "Apakah Klevio benar-benar gratis?",
+          "answer": "Ya. Semua kursus, pelajaran, dan tes gratis. Berlian tidak bisa dibeli, hanya bisa didapatkan."
+        },
+        {
+          "question": "Mulai dari tingkat mana?",
+          "answer": "Bahasa dimulai dari A0, yaitu dari nol. Kamu bisa memilih tingkat sendiri. Kursus lain tidak punya tingkat: mulailah dari pelajaran pertama."
+        },
+        {
+          "question": "Bagaimana jika semua nyawa habis?",
+          "answer": "Tes harus diulang. Jumlah percobaan tidak dibatasi."
+        },
+        {
+          "question": "Apakah peringkatku bisa turun karena belanja?",
+          "answer": "Tidak. Peringkat bergantung pada semua berlian yang didapatkan, bukan sisanya."
+        }
+      ]
+    },
+    "team": {
+      "title": "Timmu sudah berkumpul",
+      "text": "Mulai dari satu pelajaran, hanya beberapa menit.",
+      "choose": "Pilih kursus"
+    }
+  },
+  "courseCount": {
+    "other": "{count} kursus"
+  },
+  "catalog": {
+    "title": "Mau belajar apa?",
+    "pageTitle": "Kursus",
+    "search": "Cari bagian atau kursus",
+    "courses": "Kursus",
+    "nothing": "Tidak ada hasil",
+    "nothingText": "Periksa salah ketik atau coba kata lain.",
+    "empty": "Belum ada bagian",
+    "emptyText": "Kembali lagi sebentar lagi.",
+    "partial": "Menampilkan {shown} pertama dari {total}. Persempit pencarian.",
+    "text": "Pilih bagian dan lihat kursusnya."
+  },
+  "category": {
+    "pageTitle": "Bagian",
+    "back": "Semua bagian",
+    "notFound": "Bagian ini tidak ada",
+    "notFoundText": "Mungkin alamatnya salah. Lihat semua bagian.",
+    "helper": "{hero} akan membantumu.",
+    "empty": "Belum ada kursus",
+    "emptyText": "Bagian ini masih kami siapkan. Lihat yang lain.",
+    "other": "Kursus lain",
+    "languages": "Bahasa",
+    "levels": "Tingkat",
+    "chooseLevel": "Pilih tingkat yang terbuka di tangga.",
+    "allSoon": "Pelajaran masih disiapkan, jadi tingkatnya masih tertutup.",
+    "levelSoon": "Tingkat {level} masih disiapkan dan belum bisa dibuka.",
+    "tracks": {
+      "en": {
+        "name": "Bahasa Inggris",
+        "title": "Seberapa baik bahasa Inggrismu?"
+      },
+      "es": {
+        "name": "Bahasa Spanyol",
+        "title": "Seberapa baik bahasa Spanyolmu?"
+      },
+      "fr": {
+        "name": "Bahasa Prancis",
+        "title": "Seberapa baik bahasa Prancismu?"
+      },
+      "de": {
+        "name": "Bahasa Jerman",
+        "title": "Seberapa baik bahasa Jermanmu?"
+      },
+      "ru": {
+        "name": "Bahasa Rusia",
+        "title": "Seberapa baik bahasa Rusiamu?"
+      }
+    },
+    "languageLevels": {
+      "A0": "Mulai dari nol",
+      "A1": "Tahu beberapa kata",
+      "A2": "Bicara dengan kalimat sederhana",
+      "B1": "Bercerita tentang diri dan rencana",
+      "B2": "Lancar membahas banyak topik",
+      "C1": "Ingin berbicara tepat dan indah"
+    }
+  },
+  "course": {
+    "pageTitle": "Kursus",
+    "soon": "Segera",
+    "open": "Terbuka",
+    "soonClick": "Pelajaran masih disiapkan",
+    "notFound": "Kursus ini tidak ada",
+    "notFoundText": "Mungkin alamatnya salah atau kursusnya sudah dihapus.",
+    "toCatalog": "Semua kursus",
+    "soonTitle": "Kursus masih disiapkan",
+    "soonText": "Belum bisa dimulai: kami sedang menyiapkan pelajarannya. Kembali lagi nanti.",
+    "toOthers": "Lihat kursus lain",
+    "start": "Mulai belajar",
+    "starting": "Memulai…",
+    "loading": "Memuat…",
+    "progressError": "Gagal memuat kemajuanmu.",
+    "progress": "Pelajaran selesai: {done} dari {total}",
+    "lessons": "Pelajaran pertama",
+    "lessonsSoon": "Daftar pelajaran akan muncul saat kursus siap.",
+    "continue": "Lanjutkan",
+    "free": "Gratis",
+    "more": "Dan {lessons} lagi.",
+    "lessonCount": {
+      "other": "{count} pelajaran"
+    },
+    "reward": "Setiap tes sampai 5"
+  },
+  "lesson": {
+    "pageTitle": "Pelajaran",
+    "position": "Pelajaran {number} dari {total}",
+    "notFound": {
+      "title": "Pelajaran ini tidak ada",
+      "text": "Mungkin alamatnya salah atau pelajarannya sudah dihapus."
+    },
+    "newTitle": "Mulai kursusnya dulu",
+    "newText": "Pelajaran terbuka setelah kursus dimulai. Gratis: buka kursus lalu tekan “Mulai belajar”.",
+    "toCourse": "Buka kursus",
+    "empty": "Teks pelajaran ini masih disiapkan.",
+    "footnotes": "Catatan kaki",
+    "board": "Papan catur",
+    "boardError": "Gagal menampilkan posisi di papan.",
+    "turn": {
+      "w": "Giliran putih.",
+      "b": "Giliran hitam."
+    },
+    "white": "Putih",
+    "black": "Hitam",
+    "pieces": {
+      "k": "raja",
+      "q": "menteri",
+      "r": "benteng",
+      "b": "gajah",
+      "n": "kuda",
+      "p": "pion"
+    },
+    "words": "Kata baru",
+    "terms": "Istilah baru",
+    "wordsTip": "Tekan kartu, terjemahannya di belakang.",
+    "termsTip": "Tekan kartu, penjelasannya di belakang.",
+    "wordsOpened": "Dibuka {opened} dari {total}",
+    "note": {
+      "title": "Catatanku",
+      "placeholder": "Hanya kamu yang melihat",
+      "typing": "Belum disimpan…",
+      "saving": "Menyimpan…",
+      "saved": "Tersimpan",
+      "error": "Tidak tersimpan. {reason} Teksnya masih ada di peramban ini.",
+      "retry": "Simpan lagi",
+      "loadError": "Gagal memuat catatan."
+    },
+    "finish": {
+      "testTitle": "Uji dirimu",
+      "testText": "{questions}, waktu: {time}.",
+      "testNeeded": "Untuk menyelesaikan pelajaran, luluskan tesnya.",
+      "questions": {
+        "other": "{count} soal"
+      },
+      "test": "Kerjakan tes",
+      "markTitle": "Sudah jelas semua?",
+      "markText": "Tandai pelajaran ini agar masuk ke kemajuanmu.",
+      "mark": "Pelajaran selesai",
+      "marking": "Menandai…",
+      "done": "Pelajaran selesai!"
+    },
+    "homework": {
+      "title": "Tugas rumah",
+      "afterTest": "Tugas terbuka setelah kamu lulus tes.",
+      "afterMark": "Tugas terbuka setelah kamu menekan “Pelajaran selesai”.",
+      "answer": "Jawabanmu",
+      "url": "Tautan tugas",
+      "urlHint": "Opsional. Diawali dengan https://",
+      "send": "Kirim untuk diperiksa",
+      "resend": "Kirim lagi",
+      "sending": "Mengirim…",
+      "submitted": "Sudah dikirim. Jawaban masih bisa diubah sebelum diperiksa.",
+      "returned": "Tugas dikembalikan. Perbaiki dan kirim lagi.",
+      "graded": "Nilai: {score} dari {max}",
+      "feedback": "Ulasan: {text}"
+    },
+    "nav": "Pelajaran lain",
+    "previous": "Pelajaran sebelumnya",
+    "next": "Pelajaran berikutnya",
+    "lockedTitle": "Pelajaran masih tertutup",
+    "lockedText": "Akan terbuka setelah pelajaran sebelumnya selesai.",
+    "toLessons": "Ke pelajaran",
+    "listen": "Dengarkan kata “{word}”",
+    "noVoice": "Perangkat ini tidak punya suara untuk bahasa ini. Kamu bisa menambahkannya di pengaturan sistem.",
+    "favorite": {
+      "add": "Tambah ke favorit",
+      "remove": "Hapus dari favorit",
+      "added": "Pelajaran ditambahkan ke favorit",
+      "removed": "Pelajaran dihapus dari favorit"
+    },
+    "visual": {
+      "rule": "Aturan",
+      "examples": "Contoh",
+      "reading": "Membaca",
+      "listening": "Mendengarkan",
+      "translation": "Terjemahan",
+      "hideTranslation": "Sembunyikan terjemahan",
+      "showTranslation": "Tampilkan terjemahan",
+      "wordsHint": "Tekan kata untuk mendengarnya.",
+      "termsHint": "Sembunyikan penjelasan dan uji dirimu. Tekan untuk membuka salah satunya.",
+      "play": "Dengarkan teks",
+      "stop": "Berhenti",
+      "speed": "Kecepatan membaca",
+      "normal": "Biasa",
+      "slow": "Lambat",
+      "details": "Penjelasan lengkap",
+      "alphabet": "Seluruh alfabet",
+      "alphabetHint": "Tekan huruf untuk mendengarnya."
+    },
+    "canGo": "bisa melangkah ke sini",
+    "explanations": {
+      "ru": "Penjelasan dalam bahasa Rusia",
+      "uz": "Penjelasan dalam bahasa Uzbek"
+    }
+  },
+  "test": {
+    "pageTitle": "Tes",
+    "title": "Tes: {lesson}",
+    "notFound": {
+      "title": "Tes ini tidak ada",
+      "text": "Mungkin alamatnya salah atau tesnya sudah dihapus."
+    },
+    "rules": {
+      "questions": "{questions}, total waktu {time}.",
+      "timer": "Waktu baru berjalan setelah kamu menekan “Mulai”.",
+      "lives": "Kamu punya 3 nyawa. Setelah kesalahan ketiga, tes berakhir.",
+      "diamonds": "Tes tanpa kesalahan bernilai 5 berlian. Setiap kesalahan: −1 nyawa dan −1 berlian.",
+      "reload": "Jika halaman ditutup atau dimuat ulang, tes berlanjut dari tempat yang sama, tetapi waktu tidak berhenti."
+    },
+    "start": "Mulai",
+    "starting": "Memulai…",
+    "question": "Soal {number} dari {total}",
+    "lives": "Nyawa: {count}",
+    "diamonds": "Berlian untuk tes: {count}",
+    "time": "Sisa waktu",
+    "right": [
+      "Benar! Teruskan.",
+      "Hebat, benar!",
+      "Benar! Lanjut."
+    ],
+    "sending": "Memeriksa jawaban…",
+    "next": "Soal berikutnya",
+    "toResult": "Lihat hasil",
+    "wrong": "Salah: −1 nyawa dan −{diamonds}.",
+    "diamondCount": {
+      "other": "{count} berlian"
+    },
+    "progress": "Terjawab: {done} dari {total}"
+  },
+  "result": {
+    "pageTitle": "Hasil tes",
+    "notFound": {
+      "title": "Hasil ini tidak ada",
+      "text": "Mungkin alamatnya salah atau ini hasil siswa lain."
+    },
+    "passed": "Kamu lulus tes!",
+    "noLives": "Nyawa habis",
+    "timeUp": "Waktu habis",
+    "failed": "Tes belum lulus",
+    "sad": "Tidak apa-apa. Ulangi pelajarannya?",
+    "sum": {
+      "test": "Untuk tes",
+      "mistakes": "Kesalahan: {count}",
+      "failed": "Kesalahan: {count}, tes belum lulus",
+      "before": "Sudah diterima sebelumnya",
+      "balance": "Ke saldo"
+    },
+    "again": "Sekali lagi",
+    "repeatLesson": "Ulangi pelajaran",
+    "toLesson": "Ke pelajaran",
+    "review": "Pembahasan",
+    "reviewLocked": "Jawaban benar akan terbuka setelah kamu lulus tes.",
+    "answer": "Jawabanmu: {text}",
+    "correct": "Yang benar: {text}",
+    "right": "Benar",
+    "wrong": "Salah",
+    "skipped": "Tidak dijawab",
+    "next": "Lanjut"
+  },
+  "uiKit": {
+    "title": "Interface parts",
+    "text": "A page for development. It does not open on the real site.",
+    "buttons": "Buttons",
+    "primary": "Start learning",
+    "light": "Light button",
+    "disabled": "Disabled",
+    "inputs": "Fields",
+    "name": "Name",
+    "namePlaceholder": "For example, Malika",
+    "email": "Email",
+    "emailError": "Invalid email",
+    "states": "Page states",
+    "slow": "Loading for more than 5 seconds",
+    "slowNote": "The text changes by itself 5 seconds after the page opens.",
+    "error": "Error",
+    "empty": "Empty",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "When there is data, it will appear here.",
+    "characters": {
+      "title": "Characters",
+      "text": "First the four states, then each item separately and sets of three items.",
+      "idle": "Normal",
+      "win": "Happy",
+      "sad": "Sad",
+      "talking": "Talking",
+      "set": "Set"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "Masuk untuk membuka ruang belajar",
+    "menu": "Menu ruang belajar",
+    "changeCourse": "Ganti kursus",
+    "nav": {
+      "learn": "Belajar",
+      "words": "Kata",
+      "tasks": "Tugas harian",
+      "homework": "Tugas rumah",
+      "chess": "Catur",
+      "top": "Peringkat",
+      "shop": "Toko",
+      "favorites": "Favorit",
+      "notes": "Catatan",
+      "profile": "Profil"
+    },
+    "courses": {
+      "mine": "Kursusku",
+      "pickTitle": "Mau belajar apa lagi?",
+      "pickHint": "Kamu bisa mengikuti beberapa kursus sekaligus, masing-masing punya kemajuan sendiri.",
+      "another": "Pilih kursus lain",
+      "now": "Sekarang",
+      "open": "Buka",
+      "already": "Kamu sudah punya kursus ini",
+      "added": "Kursus ditambahkan: {title}",
+      "progress": "Pelajaran selesai: {done} dari {total}",
+      "noneTitle": "Pilih kursus pertama",
+      "noneText": "Setelah itu pelajaranmu akan muncul di sini."
+    },
+    "learn": {
+      "first": "Semua siap, mulai dari pelajaran pertama!",
+      "finished": "Kursus selesai! Pelajaran bisa diulang.",
+      "done": "Selesai, bisa diulang",
+      "now": "Mulai pelajaran",
+      "locked": "Terbuka setelah yang sebelumnya",
+      "lockedClick": "Selesaikan dulu pelajaran sebelumnya",
+      "closed": "Pelajaran ditutup sementara. Kemajuanmu tersimpan.",
+      "moreTitle": "Belajar hal lain",
+      "moreText": "Kamu bisa mengikuti beberapa kursus sekaligus."
+    },
+    "words": {
+      "title": "Kata dan istilah",
+      "hint": "{course}. Tekan kartu untuk membaliknya.",
+      "hintSpeak": "{course}. Tekan kartu untuk membaliknya, atau pengeras suara untuk mendengar.",
+      "repeat": "Ulangi pelajaran",
+      "empty": "Belum ada kata",
+      "emptyText": "Kata akan muncul di sini saat kamu sampai di pelajaran dengan kata baru."
+    },
+    "homework": {
+      "empty": "Belum ada tugas",
+      "emptyText": "Selesaikan pelajaran dan tugasnya akan muncul di sini."
+    },
+    "favorites": {
+      "empty": "Di sini masih kosong",
+      "emptyText": "Tekan “Tambah ke favorit” di pelajaran agar mudah ditemukan."
+    },
+    "notes": {
+      "empty": "Belum ada catatan",
+      "emptyText": "Tulis catatan di pelajaran dan catatan itu akan muncul di sini.",
+      "edit": "Ubah",
+      "toLesson": "Buka pelajaran"
+    },
+    "waiting": "menunggumu",
+    "tasks": {
+      "text": "Diperbarui setiap hari. Totalnya bisa dapat sampai 10",
+      "daily": "Masuk hari ini",
+      "test": "Lulus satu tes",
+      "puzzle": "Pecahkan soal hari ini",
+      "reward": "Hadiah: {diamonds}",
+      "testReward": "Sampai 5 berlian",
+      "done": "Selesai",
+      "claim": "Ambil",
+      "start": "Mulai",
+      "solve": "Pecahkan",
+      "claimed": "+{diamonds}. Datang lagi besok!"
+    },
+    "chess": {
+      "title": "Soal hari ini",
+      "text": "Putih skakmat dalam satu langkah. Hadiah:",
+      "start": "Pilih bidak putih, lalu kotak tujuannya.",
+      "selected": "Sekarang tekan kotak tujuannya.",
+      "notYours": "Sekarang giliran putih. Pilih bidak putih dulu.",
+      "illegal": "Bidak ini tidak bisa melangkah begitu.",
+      "notMate": "Langkah itu bisa, tetapi bukan skakmat. Coba lagi.",
+      "mate": "Skakmat!",
+      "solved": "Skakmat! Soal baru ada besok."
+    },
+    "top": {
+      "title": "Peringkat siswa",
+      "scope": "Peringkat yang ditampilkan",
+      "scopes": {
+        "world": "Dunia",
+        "country": "Negara",
+        "region": "Provinsi"
+      },
+      "you": "{name} (kamu)",
+      "mine": "Peringkatmu: {place}",
+      "next": "Menuju peringkat {place} kurang {diamonds} lagi.",
+      "first": "Kamu di peringkat pertama!",
+      "start": "Dapatkan berlian pertama dan kamu masuk peringkat.",
+      "admin": "Administrator tidak ikut peringkat.",
+      "empty": "Di sini belum ada siapa-siapa",
+      "profileText": "Setelah itu kamu akan melihat peringkat di sekitarmu.",
+      "toProfile": "Buka profil",
+      "panel": "Posisimu di peringkat",
+      "open": "Buka peringkat"
+    },
+    "shop": {
+      "text": "Tekan barang untuk mencobanya gratis. Belanja tidak mengubah peringkatmu.",
+      "try": "Coba: {name}",
+      "buy": "Beli",
+      "buying": "Membeli…",
+      "wear": "Pakai",
+      "takeOff": "Lepas",
+      "owned": "Sudah dibeli",
+      "bought": "Dibeli: {name}",
+      "lack": {
+        "other": "Kurang {count} berlian"
+      },
+      "stop": "Selesai mencoba",
+      "empty": "Toko masih kosong",
+      "emptyText": "Barang baru akan segera hadir."
+    },
+    "toAdmin": "Panel admin",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "Pelajaran",
+        "bot": "Lawan komputer",
+        "friend": "Berdua",
+        "puzzles": "Soal"
+      },
+      "titles": {
+        "bot": "Main lawan komputer",
+        "friend": "Main berdua",
+        "puzzles": "Soal"
+      },
+      "chooseBot": "Pilih lawan",
+      "levels": [
+        "Untuk pemula",
+        "Mudah",
+        "Sedang",
+        "Sulit"
+      ],
+      "side": "Kamu bermain",
+      "sides": {
+        "w": "Putih",
+        "random": "Acak",
+        "b": "Hitam"
+      },
+      "time": "Waktu",
+      "minutes": {
+        "0": "Tanpa jam",
+        "5": "5 menit",
+        "10": "10 menit"
+      },
+      "friendText": "Duduklah berdampingan dan melangkah bergantian di satu layar.",
+      "play": "Main",
+      "pressPlay": "Tekan “Main” untuk memulai",
+      "you": "Kamu",
+      "took": "Bidak yang dimakan",
+      "hello": "Giliranmu. Semoga berhasil!",
+      "yourTurn": "Giliranmu.",
+      "thinking": "Berpikir…",
+      "check": "Skak!",
+      "botTook": "Lawan memakan bidak: {piece}. Giliranmu.",
+      "hintText": "Lihat kotak hijau.",
+      "draw": "Seri.",
+      "youWon": "Kamu menang!",
+      "youLost": "Lawan menang.",
+      "lost": {
+        "w": "Hitam menang.",
+        "b": "Putih menang."
+      },
+      "reasons": {
+        "mate": "Ini skakmat.",
+        "time": "Waktu habis.",
+        "resign": "Permainan diserahkan.",
+        "stalemate": "Pat: tidak ada langkah, tetapi juga tidak skak.",
+        "fewPieces": "Bidak tidak cukup untuk skakmat.",
+        "repetition": "Posisi terulang tiga kali.",
+        "fiftyMoves": "50 langkah tanpa makan bidak dan tanpa langkah pion."
+      },
+      "moves": "Langkah permainan",
+      "noMoves": "Langkah akan muncul di sini",
+      "showMove": "Tampilkan langkah {move}",
+      "steps": {
+        "first": "Ke awal permainan",
+        "previous": "Langkah mundur",
+        "next": "Langkah maju",
+        "last": "Ke langkah terakhir"
+      },
+      "turnBoard": "Putar papan",
+      "letters": {
+        "K": "R",
+        "Q": "M",
+        "R": "B",
+        "B": "G",
+        "N": "K"
+      },
+      "hint": "Petunjuk",
+      "undo": "Batalkan langkah",
+      "resign": "Menyerah",
+      "resignTitle": "Menyerah?",
+      "resignText": "Permainan akan berakhir dengan kekalahan.",
+      "newGame": "Permainan baru",
+      "promotion": "Pion diubah menjadi apa?",
+      "puzzle": "Soal {number} dari {total}",
+      "nextPuzzle": "Soal berikutnya",
+      "training": "Latihan tanpa berlian. Putih skakmat dalam satu langkah.",
+      "puzzleSolved": "Skakmat! Langkah hebat.",
+      "puzzleHint": "Bidak yang melangkah: {piece}."
+    }
+  },
+  "profile": {
+    "balance": "Saldo: {count}",
+    "earned": "Total didapat: {count}",
+    "courseCount": "Kursus: {count}",
+    "hero": "Karaktermu",
+    "courses": "Kursusku",
+    "noCourses": "Kamu belum memulai kursus apa pun.",
+    "data": "Dataku",
+    "save": "Simpan",
+    "saving": "Menyimpan…",
+    "saved": "Profil tersimpan",
+    "history": "Riwayat berlian",
+    "historyEmpty": "Berlian pertamamu dari tes dan tugas harian akan muncul di sini.",
+    "reasons": {
+      "daily": "Hadiah harian",
+      "test": "Tes",
+      "purchase": "Pembelian",
+      "puzzle": "Soal catur harian",
+      "admin": "Perubahan saldo"
+    },
+    "reasonsWithTitle": {
+      "test": "Tes: {title}",
+      "purchase": "Pembelian: {title}",
+      "admin": "Perubahan saldo: {title}"
+    },
+    "theme": "Tema",
+    "themes": {
+      "light": "Terang",
+      "dark": "Gelap"
+    },
+    "themeError": "Tema hanya berubah di peramban ini: server tidak merespons.",
+    "logout": "Keluar dari akun"
+  },
+  "guest": {
+    "step": "Langkah {step} dari {total}",
+    "chooseTitle": "Pilih kursus dulu",
+    "chooseText": "Lihat bagian dan pelajaran pertama. Akun diperlukan saat kamu menekan “Mulai belajar”."
+  },
+  "diamondCount": {
+    "other": "{count} berlian"
+  },
+  "locale": {
+    "title": "Pilih bahasa",
+    "button": "Bahasa situs",
+    "search": "Cari bahasa",
+    "nothing": "Bahasa ini belum ada",
+    "error": "Gagal mengganti bahasa. Periksa internet dan coba lagi."
+  },
+  "missing": {
+    "description": "a course description",
+    "lesson": "a first lesson",
+    "text": "text in the first lesson",
+    "test": "a test in the first lesson"
+  },
+  "errors": {
+    "OTHER_USER": "Siswa lain sudah masuk di peramban ini.",
+    "TRY_AGAIN": "Sesi diperbarui. Tekan sekali lagi.",
+    "REGISTER_NO_ANSWER": "Server tidak merespons. Mungkin akun sudah dibuat: coba masuk dulu.",
+    "LOCATIONS_ERROR": "Gagal memuat daftar negara.",
+    "ANSWER_NOT_SENT": "Koneksi terputus, jawaban tidak sampai. Nyawa tidak berkurang, pilih jawaban lagi.",
+    "BACKEND_TIMEOUT": "Server tidak merespons, coba nanti",
+    "BACKEND_UNAVAILABLE": "Server tidak merespons, coba nanti",
+    "INVALID_JSON": "Permintaan salah. Muat ulang halaman dan coba lagi",
+    "BODY_TOO_LARGE": "Data dalam permintaan terlalu banyak",
+    "INTERNAL_ERROR": "Kesalahan internal server",
+    "NOT_FOUND": "Alamat tidak ditemukan",
+    "TOO_MANY_REQUESTS": "Terlalu banyak percobaan, coba nanti",
+    "UNAUTHORIZED": "Masuk ke akunmu",
+    "SERVICE_UNAVAILABLE": "Layanan sedang tidak tersedia, coba nanti",
+    "FORBIDDEN": "Kamu tidak punya izin",
+    "VALIDATION_ERROR": "Periksa data yang diisi",
+    "USER_NOT_FOUND": "User not found",
+    "SUPER_ADMIN_PROTECTED": "A superAdmin cannot be blocked or have their role changed",
+    "NOT_ENOUGH_DIAMONDS": "Berlian tidak cukup",
+    "ASSIGNMENT_NOT_FOUND": "Tugas tidak ditemukan, muat ulang halaman",
+    "ASSIGNMENT_GRADED": "Scores have already been given, the maximum score cannot be changed",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Students have already submitted this task, it cannot be deleted",
+    "ATTEMPT_NOT_FOUND": "Percobaan tidak ditemukan",
+    "TIME_IS_UP": "Waktu habis, jawaban tidak dihitung",
+    "ATTEMPT_FINISHED": "Percobaan sudah selesai",
+    "EMAIL_TAKEN": "Email ini sudah dipakai",
+    "ACCOUNT_BLOCKED": "Akun diblokir",
+    "BLOCKED_UNTIL": "Akun diblokir sampai {date}. Alasan: {reason}",
+    "BLOCKED_FOREVER": "Akun diblokir selamanya. Alasan: {reason}",
+    "INVALID_CREDENTIALS": "Email atau kata sandi salah",
+    "INVALID_REFRESH_TOKEN": "Sesi berakhir, masuk lagi",
+    "INVALID_TOKEN": "Sesi berakhir, masuk lagi",
+    "CATEGORY_NOT_FOUND": "Bagian tidak ditemukan",
+    "SLUG_TAKEN": "A section with this address already exists",
+    "CATEGORY_NOT_EMPTY": "This section has courses, it cannot be deleted",
+    "COURSE_NOT_FOUND": "Kursus tidak ditemukan",
+    "COURSE_EXISTS": "A course with this language and level already exists",
+    "COURSE_STARTED": "Students have already started this course, it cannot be deleted. You can hide it",
+    "COURSE_NOT_EMPTY": "This course has lessons, it cannot be deleted",
+    "ITEM_NOT_OWNED": "Beli dulu barang ini",
+    "COUNTRY_REQUIRED": "Pilih negara",
+    "NO_REGIONS": "Belum ada peringkat provinsi untuk negaramu",
+    "REGION_REQUIRED": "Pilih provinsi",
+    "LESSON_CHANGED": "The lesson has already been changed somewhere else",
+    "LESSON_NOT_FOUND": "Pelajaran tidak ditemukan",
+    "TEST_STARTED": "Students have already taken this test, neither it nor its lesson can be deleted",
+    "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
+    "COURSE_NOT_AVAILABLE": "Kursus belum dibuka",
+    "COURSE_NOT_STARTED": "Mulai kursusnya dulu",
+    "LESSON_LOCKED": "Selesaikan dulu pelajaran sebelumnya",
+    "TEST_REQUIRED": "Untuk menyelesaikan pelajaran ini, luluskan tesnya",
+    "PUZZLE_CHANGED": "Hari baru dimulai dan soalnya berganti",
+    "PUZZLE_ALREADY_SOLVED": "Kamu sudah memecahkan soal hari ini",
+    "COURSE_NOT_READY": "To open the course, add: {missing}",
+    "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
+    "DAILY_ALREADY_CLAIMED": "Hadiah hari ini sudah diambil",
+    "ITEM_NOT_FOUND": "Barang tidak ditemukan",
+    "ITEM_SOLD": "Someone has already bought this item: it cannot be deleted or change its type. You can turn it off",
+    "ALREADY_OWNED": "Kamu sudah punya barang ini",
+    "ASSIGNMENT_LOCKED": "Tugas terbuka setelah kamu menyelesaikan pelajaran",
+    "SUBMISSION_GRADED": "Tugas sudah dinilai dan tidak bisa diubah",
+    "SUBMISSION_NOT_FOUND": "Tugas tidak ditemukan",
+    "SUBMISSION_CHANGED": "The work has changed, open it again",
+    "TEST_NOT_FOUND": "Tes tidak ditemukan",
+    "TEST_EXISTS": "This lesson already has a test",
+    "PROFILE_CHANGED": "Profil sudah berubah, muat ulang halaman",
+    "ROLE_NOT_CHANGED": "The user already has this role",
+    "REQUIRED": "Isi kolom ini",
+    "TOO_SHORT": {
+      "other": "Minimal {count} karakter"
+    },
+    "TOO_LONG": {
+      "other": "Maksimal {count} karakter"
+    },
+    "TOO_SMALL": "Minimal {limit}",
+    "TOO_BIG": "Maksimal {limit}",
+    "TOO_FEW": "At least this many: {limit}",
+    "TOO_MANY": "No more than this many: {limit}",
+    "WRONG_EMAIL": "Email tidak valid",
+    "WRONG_URL": "Tautan harus diawali dengan https://",
+    "WRONG_VALUE": "Periksa nilai ini",
+    "WRONG_REGION": "Provinsi ini tidak ada di negara tersebut",
+    "EMPTY_ANSWER": "Tulis jawaban atau tambahkan tautan.",
+    "NOTHING_TO_CHANGE": "Tidak ada yang berubah",
+    "REPEATED_OPTIONS": "The options must be different",
+    "NO_SUCH_OPTION": "There is no such option",
+    "NOT_ZERO": "The number cannot be 0"
+  },
+  "names": {
+    "Языки": "Bahasa",
+    "Школьные предметы": "Pelajaran sekolah",
+    "Науки и экзамены": "Sains dan ujian",
+    "Математика": "Matematika",
+    "Шахматы": "Catur",
+    "IT": "IT",
+    "Развитие мышления": "Melatih pikiran",
+    "Знания о мире": "Pengetahuan dunia",
+    "Бизнес и финансы": "Bisnis dan keuangan",
+    "Дизайн и творчество": "Desain dan kreativitas",
+    "Английский A0": "Bahasa Inggris A0",
+    "Английский A1": "Bahasa Inggris A1",
+    "Английский A2": "Bahasa Inggris A2",
+    "Английский B1": "Bahasa Inggris B1",
+    "Английский B2": "Bahasa Inggris B2",
+    "Английский C1": "Bahasa Inggris C1",
+    "Испанский A0": "Bahasa Spanyol A0",
+    "Испанский A1": "Bahasa Spanyol A1",
+    "Испанский A2": "Bahasa Spanyol A2",
+    "Испанский B1": "Bahasa Spanyol B1",
+    "Испанский B2": "Bahasa Spanyol B2",
+    "Испанский C1": "Bahasa Spanyol C1",
+    "Французский A0": "Bahasa Prancis A0",
+    "Французский A1": "Bahasa Prancis A1",
+    "Французский A2": "Bahasa Prancis A2",
+    "Французский B1": "Bahasa Prancis B1",
+    "Французский B2": "Bahasa Prancis B2",
+    "Французский C1": "Bahasa Prancis C1",
+    "Немецкий A0": "Bahasa Jerman A0",
+    "Немецкий A1": "Bahasa Jerman A1",
+    "Немецкий A2": "Bahasa Jerman A2",
+    "Немецкий B1": "Bahasa Jerman B1",
+    "Немецкий B2": "Bahasa Jerman B2",
+    "Немецкий C1": "Bahasa Jerman C1",
+    "Русский A0": "Bahasa Rusia A0",
+    "Русский A1": "Bahasa Rusia A1",
+    "Русский A2": "Bahasa Rusia A2",
+    "Русский B1": "Bahasa Rusia B1",
+    "Русский B2": "Bahasa Rusia B2",
+    "Русский C1": "Bahasa Rusia C1",
+    "Шахматы A1": "Catur A1",
+    "Шахматы A2": "Catur A2",
+    "Шахматы B1": "Catur B1",
+    "Шахматы B2": "Catur B2",
+    "Шахматы C1": "Catur C1",
+    "Алгебра": "Aljabar",
+    "Геометрия": "Geometri",
+    "Арифметика": "Aritmetika",
+    "Логика": "Logika",
+    "HTML и CSS": "HTML dan CSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "Membuat gim",
+    "Искусственный интеллект": "Kecerdasan buatan",
+    "Кибербезопасность": "Keamanan siber",
+    "Figma": "Figma",
+    "Мобильные приложения": "Aplikasi seluler",
+    "Базы данных": "Basis data",
+    "Облачные технологии": "Teknologi awan",
+    "Машинное обучение": "Pembelajaran mesin",
+    "Компьютерная грамотность": "Literasi komputer",
+    "Физика": "Fisika",
+    "Химия": "Kimia",
+    "Биология": "Biologi",
+    "История": "Sejarah",
+    "География": "Geografi",
+    "Информатика": "Informatika",
+    "Литература": "Sastra",
+    "Русский язык": "Pelajaran bahasa Rusia",
+    "Узбекский язык": "Pelajaran bahasa Uzbek",
+    "Подготовка к экзаменам": "Persiapan ujian",
+    "Подготовка к олимпиадам": "Persiapan olimpiade",
+    "Астрономия": "Astronomi",
+    "Генетика": "Genetika",
+    "Экология": "Ekologi",
+    "Философия": "Filsafat",
+    "Право": "Hukum",
+    "Основы медицины": "Dasar kedokteran",
+    "Логические задачи": "Soal logika",
+    "Память": "Daya ingat",
+    "Внимание": "Perhatian",
+    "Математические головоломки": "Teka-teki matematika",
+    "Детективные загадки": "Teka-teki detektif",
+    "Тесты на мышление": "Tes berpikir",
+    "Скорочтение": "Membaca cepat",
+    "Поиск закономерностей": "Mencari pola",
+    "Пространственное мышление": "Berpikir spasial",
+    "Страны": "Negara",
+    "Столицы": "Ibu kota",
+    "Флаги": "Bendera",
+    "Карты": "Peta",
+    "Горы и океаны": "Gunung dan samudra",
+    "Древние цивилизации": "Peradaban kuno",
+    "Космос и планеты": "Antariksa dan planet",
+    "Животный мир": "Dunia hewan",
+    "Природные явления": "Fenomena alam",
+    "Культуры народов": "Budaya bangsa-bangsa",
+    "Финансовая грамотность": "Literasi keuangan",
+    "Инвестирование": "Investasi",
+    "Банковская грамотность": "Literasi perbankan",
+    "Предпринимательство": "Kewirausahaan",
+    "Стартапы": "Startup",
+    "Экономика": "Ekonomi",
+    "Бюджет": "Anggaran",
+    "Маркетинг": "Pemasaran",
+    "Реклама": "Periklanan",
+    "Переговоры": "Negosiasi",
+    "Основы дизайна": "Dasar desain",
+    "Рисование": "Menggambar",
+    "Графический дизайн": "Desain grafis",
+    "Цифровое рисование": "Gambar digital",
+    "Видеомонтаж": "Penyuntingan video",
+    "Фотография": "Fotografi",
+    "UI/UX-дизайн": "Desain UI/UX",
+    "3D-моделирование": "Pemodelan 3D",
+    "Иллюстрация": "Ilustrasi",
+    "Бронзовая рамка": "Bingkai perunggu",
+    "Серебряная рамка": "Bingkai perak",
+    "Золотая рамка": "Bingkai emas",
+    "Алмазная рамка": "Bingkai berlian",
+    "Фон «Небо»": "Latar “Langit”",
+    "Фон «Космос»": "Latar “Luar angkasa”",
+    "Значок «Звезда»": "Lencana “Bintang”",
+    "Значок «Корона»": "Lencana “Mahkota”",
+    "Колпак": "Topi pesta",
+    "Кепка": "Topi",
+    "Цилиндр": "Topi tinggi",
+    "Наушники": "Headphone",
+    "Шапка выпускника": "Topi wisuda",
+    "Корона": "Mahkota",
+    "Круглые очки": "Kacamata bulat",
+    "Тёмные очки": "Kacamata hitam",
+    "Бабочка": "Dasi kupu-kupu",
+    "Медаль": "Medali"
+  },
+  "regions": {
+    "tashkent-city": "Tashkent",
+    "andijan": "Provinsi Andijan",
+    "bukhara": "Provinsi Bukhara",
+    "jizzakh": "Provinsi Jizzakh",
+    "kashkadarya": "Provinsi Kashkadarya",
+    "navoi": "Provinsi Navoi",
+    "namangan": "Provinsi Namangan",
+    "samarkand": "Provinsi Samarkand",
+    "surkhandarya": "Provinsi Surkhandarya",
+    "syrdarya": "Provinsi Syrdarya",
+    "tashkent": "Provinsi Tashkent",
+    "fergana": "Provinsi Fergana",
+    "khorezm": "Provinsi Khorezm",
+    "karakalpakstan": "Republik Karakalpakstan"
+  }
+}

@@ -12,6 +12,7 @@ export function createLocale(code, ui) {
   const plurals = new Intl.PluralRules(tags);
   const countryNames = new Intl.DisplayNames(tags, { type: 'region' });
   const collator = new Intl.Collator(tags);
+  const isRtl = getDirection(code) === 'rtl';
 
   const getCountry = (country) => ui.intl?.countries[country] ?? countryNames.of(country);
 
@@ -41,11 +42,16 @@ export function createLocale(code, ui) {
     };
   }
 
-  // Подставляет значения: fill('{count} курсов', { count: 5 }) → «5 курсов»
+  // Подставляет значения: fill('{count} курсов', { count: 5 }) → «5 курсов».
+  // В арабском и персидском текст вставки окружаем невидимыми знаками \u2068 и \u2069:
+  // без них точка или скобка рядом с английским словом прыгает на другую сторону
   function fill(text, values) {
     return text.replace(/\{(\w+)\}/g, (match, key) => {
       const value = values[key] ?? match;
-      return typeof value === 'number' ? formatNumber(value) : value;
+      if (typeof value === 'number') {
+        return formatNumber(value);
+      }
+      return isRtl ? `\u2068${value}\u2069` : value;
     });
   }
 
@@ -61,8 +67,15 @@ export function createLocale(code, ui) {
     return ui.names[text] ?? text;
   }
 
-  // Апостроф пишут по-разному: o‘zbek, oʻzbek, o'zbek. Для поиска это одно и то же
-  const simplify = (text) => text.toLocaleLowerCase(code).replace(/[ʻʼ‘’`]/g, "'");
+  // Для поиска o‘zbek, oʻzbek и o'zbek — одно и то же, как и español с espanol.
+  // normalize('NFD') отделяет от буквы её значки, а ı — турецкая i без точки
+  const simplify = (text) =>
+    text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/ı/g, 'i')
+      .replace(/[ʻʼ‘’`]/g, "'");
 
   function matches(text, query) {
     return simplify(text).includes(simplify(query));
