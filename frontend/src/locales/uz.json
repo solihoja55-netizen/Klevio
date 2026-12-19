@@ -1,0 +1,1096 @@
+{
+  "meta": {
+    "title": "Klevio — bepul ta’lim platformasi",
+    "description": "Tillar, shaxmat, matematika va IT. Kurs tanlang, darslardan o‘ting va olmos yig‘ing."
+  },
+  "common": {
+    "retry": "Qayta urinib ko‘rish",
+    "toHome": "Bosh sahifaga",
+    "close": "Yopish",
+    "more": "Yana ko‘rsatish"
+  },
+  "header": {
+    "menu": "Asosiy menyu",
+    "courses": "Kurslar",
+    "toggleTheme": "Yorug‘ yoki qorong‘i mavzuga o‘tish",
+    "login": "Kirish",
+    "register": "Ro‘yxatdan o‘tish",
+    "logout": "Chiqish",
+    "loggingOut": "Chiqyapmiz…",
+    "logoutError": "Chiqib bo‘lmadi. Qayta urinib ko‘ring.",
+    "diamonds": "Olmoslar",
+    "loading": "Yuklanmoqda…",
+    "offline": "Server bilan aloqa yo‘q",
+    "retry": "Qaytarish",
+    "cabinet": "O‘quvchi kabineti",
+    "language": "Til o‘rganish"
+  },
+  "footer": {
+    "about": "Bepul ta’lim platformasi"
+  },
+  "loading": {
+    "text": "Yuklanmoqda…",
+    "slow": "Server uyg‘onmoqda, biroz kuting",
+    "slowHint": "Odatda bu bir daqiqadan oshmaydi."
+  },
+  "error": {
+    "title": "Nimadir xato ketdi",
+    "text": "Amalni bajarib bo‘lmadi. Qayta urinib ko‘ring.",
+    "noAnswer": "Server javob bermayapti. Birozdan keyin qayta urinib ko‘ring."
+  },
+  "notFound": {
+    "title": "Bunday sahifa yo‘q",
+    "text": "Manzilda xato bo‘lishi yoki sahifa o‘chirilgan bo‘lishi mumkin."
+  },
+  "heroes": {
+    "book": "Klyovi",
+    "calc": "Plyusik",
+    "queen": "Gambit",
+    "robot": "Piksel",
+    "flask": "Bul",
+    "atom": "Atomik",
+    "bulb": "Lampik",
+    "globe": "Globik",
+    "pig": "Kopi",
+    "paint": "Mazok"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Parol",
+    "success": "Tayyor! Ochilmoqda…",
+    "login": {
+      "title": "Xush kelibsiz!",
+      "text": "O‘qishni davom ettirish uchun kiring.",
+      "submit": "Kirish",
+      "sending": "Kiryapmiz…",
+      "noAccount": "Akkauntingiz yo‘qmi?",
+      "toRegister": "Ro‘yxatdan o‘tish"
+    },
+    "register": {
+      "title": "Kursingizni saqlab qo‘yamiz",
+      "text": "Darslar va olmoslar yo‘qolmasligi uchun akkaunt kerak.",
+      "submit": "Akkaunt ochish va boshlash",
+      "sending": "Akkaunt ochilmoqda…",
+      "hasAccount": "Akkauntingiz bormi?",
+      "toLogin": "Kirish",
+      "name": "Ism",
+      "nameHint": "Uni topda boshqa o‘quvchilar ko‘radi.",
+      "passwordHint": "Kamida 8 ta belgi.",
+      "country": "Davlat",
+      "countryPlaceholder": "Davlatni tanlang",
+      "countryLoading": "Davlatlar yuklanmoqda…",
+      "region": "Viloyat",
+      "regionPlaceholder": "Viloyatni tanlang",
+      "firstLesson": "Birinchi dars: {title}"
+    },
+    "only": {
+      "text": "Darslar bepul, faqat akkaunt kerak. Kirganingizdan keyin shu yerga qaytasiz.",
+      "login": "Kirish",
+      "choose": "Kurs tanlash"
+    }
+  },
+  "home": {
+    "title": "Bepul o‘qing va olmos yig‘ing",
+    "text": "Tillar, shaxmat, matematika va IT. Kurs tanlang, darslardan o‘ting va viloyatingiz topida yuqoriga ko‘tariling.",
+    "start": "O‘qishni boshlash",
+    "stairs": "Klyovi, Plyusik, Gambit va Piksel bilim zinasida turishibdi",
+    "how": {
+      "title": "Bu qanday ishlaydi",
+      "text": "Birinchi darsdan birinchi olmoslargacha atigi to‘rt qadam.",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "Kurs tanlang",
+          "text": "Tillar, shaxmat, IT va yana yetti bo‘lim."
+        },
+        {
+          "hero": "robot",
+          "title": "Darsdan o‘ting",
+          "text": "Matn, rasmlar, ovoz va o‘z eslatmalaringiz."
+        },
+        {
+          "hero": "queen",
+          "title": "Testni topshiring",
+          "text": "Kamida beshta savol va uchta jon."
+        },
+        {
+          "hero": "calc",
+          "title": "Olmos oling",
+          "text": "Bitta test uchun beshtagacha. Har bir xato bitta olmosni oladi."
+        }
+      ]
+    },
+    "quiz": {
+      "title": "Qahramonni tanlang, u savol beradi",
+      "text": "Ro‘yxatdan o‘tish shart emas, bu shunchaki mashq.",
+      "heroes": "Qahramonlar",
+      "wrong": "Topa olmadingiz. Yana urinib ko‘ring.",
+      "questions": {
+        "book": {
+          "text": "Ingliz tilida «kitob» qanday bo‘ladi?",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "To‘g‘ri! Book — bu menman."
+        },
+        "calc": {
+          "text": "7 × 8 nechaga teng?",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "To‘g‘ri, 56. Tez hisoblaysiz!"
+        },
+        "queen": {
+          "text": "Shaxmat doskasida nechta katak bor?",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "To‘g‘ri, 8 ga 8 — bu 64."
+        },
+        "robot": {
+          "text": "Saytning tashqi ko‘rinishiga nima javob beradi?",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "To‘g‘ri! CSS — bu ranglar, shriftlar va oraliqlar."
+        },
+        "flask": {
+          "text": "Yashash uchun qaysi gazdan nafas olamiz?",
+          "options": [
+            "Geliy",
+            "Kislorod",
+            "Vodorod"
+          ],
+          "correct": 1,
+          "explanation": "To‘g‘ri, bu kislorod, O₂."
+        },
+        "atom": {
+          "text": "Quyoshga eng yaqin sayyora qaysi?",
+          "options": [
+            "Merkuriy",
+            "Mars",
+            "Yer"
+          ],
+          "correct": 0,
+          "explanation": "To‘g‘ri, bu Merkuriy."
+        },
+        "bulb": {
+          "text": "Qatorni davom ettiring: 2, 4, 8, 16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "To‘g‘ri! Har bir son ikki baravar katta."
+        },
+        "globe": {
+          "text": "Eng katta okean qaysi?",
+          "options": [
+            "Tinch okeani",
+            "Atlantika okeani",
+            "Hind okeani"
+          ],
+          "correct": 0,
+          "explanation": "To‘g‘ri, Tinch okeani eng katta."
+        },
+        "pig": {
+          "text": "Daromad 100, xarajat 70. Qancha jamg‘arish mumkin?",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "To‘g‘ri: 100 − 70 = 30."
+        },
+        "paint": {
+          "text": "Ko‘k va sariq bo‘yoq aralashtirilsa, qaysi rang chiqadi?",
+          "options": [
+            "Qizil",
+            "Yashil",
+            "Oq"
+          ],
+          "correct": 1,
+          "explanation": "To‘g‘ri, yashil rang chiqadi!"
+        }
+      }
+    },
+    "chess": {
+      "title": "Bir yurishda mot qiling",
+      "text": "Oqlar yuradi. Ruh tanlangan, u boradigan katakni bosing.",
+      "board": "Shaxmat doskasi",
+      "hint": "Maslahat: qora shohga o‘z piyodalari xalaqit beryapti.",
+      "mate": "Mot! Shoh qocha olmaydi: yo‘lini o‘z piyodalari to‘sgan.",
+      "rook": "Bu sizning ruhingiz. Endi u boradigan katakni bosing.",
+      "notMate": "Bunday yurish mumkin, lekin bu mot emas.",
+      "blocked": "Ruhning yo‘lini o‘z shohingiz to‘sib turibdi.",
+      "notStraight": "Ruh faqat to‘g‘ri chiziq bo‘ylab yuradi.",
+      "pieces": {
+        "whiteKing": "oq shoh",
+        "whiteRook": "oq ruh",
+        "whitePawn": "oq piyoda",
+        "blackKing": "qora shoh",
+        "blackPawn": "qora piyoda"
+      }
+    },
+    "tryOn": {
+      "title": "Ramka va fonni kiyib ko‘ring",
+      "text": "Klevio do‘konida hamma narsa faqat olmosga sotiladi, haqiqiy pul kerak emas.",
+      "frame": "Ramka",
+      "background": "Fon",
+      "items": {
+        "frame-bronze": "Bronza ramka",
+        "frame-silver": "Kumush ramka",
+        "frame-gold": "Oltin ramka",
+        "frame-diamond": "Olmos ramka",
+        "background-sky": "«Osmon» foni",
+        "background-space": "«Koinot» foni"
+      }
+    },
+    "faq": {
+      "title": "Ko‘p beriladigan savollar",
+      "items": [
+        {
+          "question": "Klevio rostdan ham bepulmi?",
+          "answer": "Ha. Barcha kurslar, darslar va testlar bepul. Olmosni sotib olib bo‘lmaydi, uni faqat ishlab topish mumkin."
+        },
+        {
+          "question": "Qaysi darajadan boshlash kerak?",
+          "answer": "Tillar va shaxmat A0 dan, ya’ni noldan boshlanadi. Darajani o‘zingiz tanlashingiz mumkin."
+        },
+        {
+          "question": "Hamma jonlar tugasa nima bo‘ladi?",
+          "answer": "Testni qaytadan topshirish kerak. Urinishlar soni cheklanmagan."
+        },
+        {
+          "question": "Xaridlar tufayli topdagi o‘rnimni yo‘qotishim mumkinmi?",
+          "answer": "Yo‘q. O‘rin qolgan olmoslarga emas, jami ishlab topilgan olmoslarga bog‘liq."
+        }
+      ]
+    },
+    "team": {
+      "title": "Jamoangiz allaqachon yig‘ilgan",
+      "text": "Bitta darsdan boshlang, u bir necha daqiqa vaqt oladi.",
+      "choose": "Kurs tanlash"
+    }
+  },
+  "courseCount": {
+    "one": "{count} ta kurs",
+    "other": "{count} ta kurs"
+  },
+  "catalog": {
+    "title": "Nimani o‘rganmoqchisiz?",
+    "pageTitle": "Kurslar",
+    "search": "Bo‘lim yoki kursni topish",
+    "courses": "Kurslar",
+    "nothing": "Hech narsa topilmadi",
+    "nothingText": "Yozuvda xato yo‘qligini tekshiring yoki boshqa so‘z bilan qidiring.",
+    "empty": "Bo‘limlar hozircha yo‘q",
+    "emptyText": "Birozdan keyin qayta kiring.",
+    "partial": "{total} tadan birinchi {shown} tasi ko‘rsatildi. Qidiruvni aniqlashtiring.",
+    "text": "Bo‘limni tanlang va kurslarni ko‘ring."
+  },
+  "category": {
+    "pageTitle": "Bo‘lim",
+    "back": "Barcha bo‘limlar",
+    "notFound": "Bunday bo‘lim yo‘q",
+    "notFoundText": "Manzilda xato bo‘lishi mumkin. Barcha bo‘limlarni ko‘ring.",
+    "helper": "Sizga {hero} yordam beradi.",
+    "empty": "Kurslar hozircha yo‘q",
+    "emptyText": "Bu bo‘limni hali tayyorlayapmiz. Boshqalarini ko‘ring.",
+    "other": "Boshqa kurslar",
+    "languages": "Til",
+    "levels": "Darajalar",
+    "chooseLevel": "Zinadan ochiq darajani tanlang.",
+    "allSoon": "Darslar hali tayyorlanmoqda, shuning uchun darajalar yopiq.",
+    "levelSoon": "{level} darajasi hali tayyorlanmoqda, uni hozircha ochib bo‘lmaydi.",
+    "tracks": {
+      "en": {
+        "name": "Ingliz tili",
+        "title": "Ingliz tilini qanchalik bilasiz?"
+      },
+      "es": {
+        "name": "Ispan tili",
+        "title": "Ispan tilini qanchalik bilasiz?"
+      },
+      "fr": {
+        "name": "Fransuz tili",
+        "title": "Fransuz tilini qanchalik bilasiz?"
+      },
+      "de": {
+        "name": "Nemis tili",
+        "title": "Nemis tilini qanchalik bilasiz?"
+      },
+      "ru": {
+        "name": "Rus tili",
+        "title": "Rus tilini qanchalik bilasiz?"
+      }
+    },
+    "languageLevels": {
+      "A0": "Noldan boshlayman",
+      "A1": "Ayrim so‘zlarni bilaman",
+      "A2": "Oddiy iboralar bilan gapiraman",
+      "B1": "O‘zim va rejalarim haqida gapira olaman",
+      "B2": "Ko‘p mavzularda erkin suhbatlashaman",
+      "C1": "Aniq va chiroyli gapirmoqchiman"
+    }
+  },
+  "course": {
+    "pageTitle": "Kurs",
+    "soon": "Tez orada",
+    "open": "Ochiq",
+    "soonClick": "Darslar hali tayyorlanmoqda",
+    "notFound": "Bunday kurs yo‘q",
+    "notFoundText": "Manzilda xato bo‘lishi yoki kurs olib tashlangan bo‘lishi mumkin.",
+    "toCatalog": "Barcha kurslar",
+    "soonTitle": "Kurs hali tayyorlanmoqda",
+    "soonText": "Uni hozircha boshlab bo‘lmaydi: darslarni tayyorlayapmiz. Keyinroq kiring.",
+    "toOthers": "Boshqa kurslarni ko‘rish",
+    "start": "O‘qishni boshlash",
+    "starting": "Boshlanmoqda…",
+    "loading": "Yuklanmoqda…",
+    "progressError": "Natijalaringizni yuklab bo‘lmadi.",
+    "progress": "O‘tilgan darslar: {total} tadan {done} tasi",
+    "lessons": "Birinchi darslar",
+    "lessonsSoon": "Darslar ro‘yxati kurs tayyor bo‘lganda chiqadi.",
+    "continue": "Davom etish",
+    "free": "Bepul",
+    "more": "Va yana {lessons}.",
+    "lessonCount": {
+      "one": "{count} ta dars",
+      "other": "{count} ta dars"
+    },
+    "reward": "Har bir test uchun ko‘pi bilan 5"
+  },
+  "lesson": {
+    "pageTitle": "Dars",
+    "position": "{number}-dars, jami {total} ta",
+    "notFound": {
+      "title": "Bunday dars yo‘q",
+      "text": "Manzilda xato bo‘lishi yoki dars olib tashlangan bo‘lishi mumkin."
+    },
+    "newTitle": "Avval kursni boshlang",
+    "newText": "Darslar kurs boshlanganda ochiladi. Bu bepul: kursni oching va «O‘qishni boshlash» tugmasini bosing.",
+    "toCourse": "Kursni ochish",
+    "empty": "Bu darsning matni hali tayyorlanmoqda.",
+    "footnotes": "Izohlar",
+    "board": "Shaxmat doskasi",
+    "boardError": "Pozitsiyani doskada ko‘rsatib bo‘lmadi.",
+    "turn": {
+      "w": "Oqlar yuradi.",
+      "b": "Qoralar yuradi."
+    },
+    "white": "Oqlar",
+    "black": "Qoralar",
+    "pieces": {
+      "k": "shoh",
+      "q": "farzin",
+      "r": "ruh",
+      "b": "fil",
+      "n": "ot",
+      "p": "piyoda"
+    },
+    "words": "Yangi so‘zlar",
+    "terms": "Yangi tushunchalar",
+    "wordsTip": "Kartochkalarni bosing, tarjimasi orqa tomonida.",
+    "termsTip": "Kartochkalarni bosing, izohi orqa tomonida.",
+    "wordsOpened": "{total} tadan {opened} tasi ochildi",
+    "note": {
+      "title": "Mening eslatmam",
+      "placeholder": "Uni faqat siz ko‘rasiz",
+      "typing": "Hali saqlanmadi…",
+      "saving": "Saqlanmoqda…",
+      "saved": "Saqlandi",
+      "error": "Saqlanmadi. {reason} Matn shu brauzerda qoldi.",
+      "retry": "Qayta saqlash",
+      "loadError": "Eslatmani yuklab bo‘lmadi."
+    },
+    "finish": {
+      "testTitle": "O‘zingizni sinang",
+      "testText": "{questions}, vaqt: {time}.",
+      "testNeeded": "Darsdan o‘tish uchun testni topshiring.",
+      "questions": {
+        "one": "{count} ta savol",
+        "other": "{count} ta savol"
+      },
+      "test": "Testni boshlash",
+      "markTitle": "Hammasi tushunarlimi?",
+      "markText": "Darsni belgilang, u natijalaringizga qo‘shiladi.",
+      "mark": "Dars o‘tildi",
+      "marking": "Belgilanmoqda…",
+      "done": "Dars o‘tildi!"
+    },
+    "homework": {
+      "title": "Uy vazifasi",
+      "afterTest": "Vazifa test muvaffaqiyatli topshirilgach ochiladi.",
+      "afterMark": "Vazifa «Dars o‘tildi» tugmasini bosganingizda ochiladi.",
+      "answer": "Javobingiz",
+      "url": "Ishingizga havola",
+      "urlHint": "Majburiy emas. https:// bilan boshlanadi",
+      "send": "Tekshiruvga yuborish",
+      "resend": "Qayta yuborish",
+      "sending": "Yuborilmoqda…",
+      "submitted": "Tekshiruvga yuborildi. Tekshirilguncha javobni o‘zgartirish mumkin.",
+      "returned": "Ish qaytarildi. Uni tuzatib, yana yuboring.",
+      "graded": "Baho: {score}, eng yuqorisi {max}",
+      "feedback": "Fikr: {text}"
+    },
+    "nav": "Boshqa darslar",
+    "previous": "Oldingi dars",
+    "next": "Keyingi dars",
+    "lockedTitle": "Dars hozircha yopiq",
+    "lockedText": "U oldingi darsdan o‘tganingizda ochiladi.",
+    "toLessons": "Darslarga",
+    "listen": "«{word}» so‘zini eshitish",
+    "noVoice": "Bu qurilmada shu til uchun ovoz yo‘q. Uni tizim sozlamalarida qo‘shish mumkin.",
+    "favorite": {
+      "add": "Sevimlilarga qo‘shish",
+      "remove": "Sevimlilardan olib tashlash",
+      "added": "Dars sevimlilarga qo‘shildi",
+      "removed": "Dars sevimlilardan olib tashlandi"
+    },
+    "visual": {
+      "rule": "Qoida",
+      "examples": "Misollar",
+      "reading": "O‘qiymiz",
+      "listening": "Tinglaymiz",
+      "translation": "Tarjima",
+      "hideTranslation": "Tarjimani yashirish",
+      "showTranslation": "Tarjimani ko‘rsatish",
+      "wordsHint": "So‘zni eshitish uchun uni bosing.",
+      "termsHint": "Izohlarni yashiring va o‘zingizni sinang. Bosilganda bittasi ochiladi.",
+      "play": "Matnni tinglash",
+      "stop": "To‘xtatish",
+      "speed": "O‘qish tezligi",
+      "normal": "Odatiy",
+      "slow": "Sekin",
+      "details": "Batafsil tushuntirish"
+    },
+    "canGo": "bu yerga yurish mumkin",
+    "explanations": {
+      "ru": "Tushuntirishlar rus tilida",
+      "uz": "Tushuntirishlar o‘zbek tilida"
+    }
+  },
+  "test": {
+    "pageTitle": "Test",
+    "title": "Test: {lesson}",
+    "notFound": {
+      "title": "Bunday test yo‘q",
+      "text": "Manzilda xato bo‘lishi yoki test olib tashlangan bo‘lishi mumkin."
+    },
+    "rules": {
+      "questions": "{questions}, hammasiga {time}.",
+      "timer": "Vaqt faqat «Boshlash» tugmasidan keyin ketadi.",
+      "lives": "Sizda 3 ta jon bor. Uchinchi xatodan keyin test tugaydi.",
+      "diamonds": "Xatosiz test uchun 5 ta olmos. Har bir xato: −1 jon va −1 olmos.",
+      "reload": "Sahifani yopsangiz yoki yangilasangiz, test o‘sha joydan davom etadi, lekin vaqt to‘xtamaydi."
+    },
+    "start": "Boshlash",
+    "starting": "Boshlanmoqda…",
+    "question": "{number}-savol, jami {total} ta",
+    "lives": "Jonlar: {count}",
+    "diamonds": "Test uchun olmoslar: {count}",
+    "time": "Qolgan vaqt",
+    "right": [
+      "To‘g‘ri! Shunday davom eting.",
+      "Ajoyib, to‘g‘ri!",
+      "To‘g‘ri! Davom etamiz."
+    ],
+    "sending": "Javob tekshirilmoqda…",
+    "next": "Keyingi savol",
+    "toResult": "Natijani ko‘rish",
+    "wrong": "Noto‘g‘ri: −1 jon va −{diamonds}.",
+    "diamondCount": {
+      "one": "{count} ta olmos",
+      "other": "{count} ta olmos"
+    },
+    "progress": "Javob berildi: {total} tadan {done} tasi"
+  },
+  "result": {
+    "pageTitle": "Test natijasi",
+    "notFound": {
+      "title": "Bunday natija yo‘q",
+      "text": "Manzilda xato bo‘lishi yoki bu boshqa o‘quvchining natijasi bo‘lishi mumkin."
+    },
+    "passed": "Test topshirildi!",
+    "noLives": "Jonlar tugadi",
+    "timeUp": "Vaqt tugadi",
+    "failed": "Test topshirilmadi",
+    "sad": "Hechqisi yo‘q. Darsni takrorlaymizmi?",
+    "sum": {
+      "test": "Test uchun",
+      "mistakes": "Xatolar: {count}",
+      "failed": "Xatolar: {count}, test topshirilmadi",
+      "before": "Avval olingan",
+      "balance": "Balansga"
+    },
+    "again": "Yana bir marta",
+    "repeatLesson": "Darsni takrorlash",
+    "toLesson": "Darsga",
+    "review": "Tahlil",
+    "reviewLocked": "To‘g‘ri javoblar testni topshirganingizda ochiladi.",
+    "answer": "Javobingiz: {text}",
+    "correct": "To‘g‘ri javob: {text}",
+    "right": "To‘g‘ri",
+    "wrong": "Xato",
+    "skipped": "Javob yo‘q",
+    "next": "Keyingisi"
+  },
+  "uiKit": {
+    "title": "Interfeys qismlari",
+    "text": "Ishlab chiqish uchun sahifa. Haqiqiy saytda u ochilmaydi.",
+    "buttons": "Tugmalar",
+    "primary": "O‘qishni boshlash",
+    "light": "Yorug‘ tugma",
+    "disabled": "Mavjud emas",
+    "inputs": "Maydonlar",
+    "name": "Ism",
+    "namePlaceholder": "Masalan, Malika",
+    "email": "Email",
+    "emailError": "Email noto‘g‘ri",
+    "states": "Sahifa holatlari",
+    "slow": "5 soniyadan uzoq yuklanish",
+    "slowNote": "Yozuv sahifa ochilgandan 5 soniya keyin o‘zi almashadi.",
+    "error": "Xato",
+    "empty": "Bo‘sh",
+    "emptyTitle": "Bu yerda hozircha hech narsa yo‘q",
+    "emptyText": "Ma’lumot paydo bo‘lganda, u shu yerda chiqadi.",
+    "characters": {
+      "title": "Qahramonlar",
+      "text": "Avval to‘rtta holat, keyin har bir buyum alohida va uchta buyumdan to‘plamlar.",
+      "idle": "Oddiy",
+      "win": "Xursand",
+      "sad": "Xafa",
+      "talking": "Gapiryapti",
+      "set": "To‘plam"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "Kabinetni ochish uchun kiring",
+    "menu": "Kabinet menyusi",
+    "changeCourse": "Kursni almashtirish",
+    "nav": {
+      "learn": "O‘qish",
+      "words": "So‘zlar",
+      "tasks": "Kun topshiriqlari",
+      "homework": "Uy vazifalari",
+      "chess": "Shaxmat",
+      "top": "Top",
+      "shop": "Do‘kon",
+      "favorites": "Sevimlilar",
+      "notes": "Eslatmalar",
+      "profile": "Profil"
+    },
+    "courses": {
+      "mine": "Mening kurslarim",
+      "pickTitle": "Yana nimani o‘rganmoqchisiz?",
+      "pickHint": "Bir vaqtda bir nechta kursda o‘qish mumkin, har birining natijasi alohida.",
+      "another": "Boshqa kurs tanlash",
+      "now": "Hozir",
+      "open": "Ochish",
+      "already": "Bu kurs sizda allaqachon bor",
+      "added": "Kurs qo‘shildi: {title}",
+      "progress": "O‘tilgan darslar: {total} tadan {done} tasi",
+      "noneTitle": "Birinchi kursni tanlang",
+      "noneText": "Shundan keyin darslaringiz shu yerda chiqadi."
+    },
+    "learn": {
+      "first": "Hammasi tayyor, birinchi darsdan boshlaymiz!",
+      "finished": "Kurs tugadi! Darslarni takrorlash mumkin.",
+      "done": "O‘tilgan, takrorlash mumkin",
+      "now": "Darsni boshlash",
+      "locked": "Oldingisidan keyin ochiladi",
+      "lockedClick": "Avval oldingi darsdan o‘ting",
+      "closed": "Darslar vaqtincha yopiq. Natijalaringiz saqlangan.",
+      "moreTitle": "Yana biror narsa o‘rganish",
+      "moreText": "Bir vaqtda bir nechta kursda o‘qish mumkin."
+    },
+    "words": {
+      "title": "So‘zlar va tushunchalar",
+      "hint": "{course}. Aylantirish uchun kartochkani bosing.",
+      "hintSpeak": "{course}. Aylantirish uchun kartochkani, eshitish uchun karnayni bosing.",
+      "repeat": "Darsni takrorlash",
+      "empty": "So‘zlar hozircha yo‘q",
+      "emptyText": "Ular yangi so‘zlar bor darsga yetganingizda shu yerda chiqadi."
+    },
+    "homework": {
+      "empty": "Vazifalar hozircha yo‘q",
+      "emptyText": "Darsdan o‘ting, vazifa shu yerda chiqadi."
+    },
+    "favorites": {
+      "empty": "Bu yer hozircha bo‘sh",
+      "emptyText": "Darsni tez topish uchun unda «Sevimlilarga qo‘shish» tugmasini bosing."
+    },
+    "notes": {
+      "empty": "Eslatmalar hozircha yo‘q",
+      "emptyText": "Darsda eslatma yozing, u shu yerda chiqadi.",
+      "edit": "O‘zgartirish",
+      "toLesson": "Darsni ochish"
+    },
+    "waiting": "sizni kutmoqda",
+    "tasks": {
+      "text": "Har kuni yangilanadi. Hammasidan 10 tagacha olish mumkin",
+      "daily": "Bugun kirish",
+      "test": "Bitta test topshirish",
+      "puzzle": "Kun masalasini yechish",
+      "reward": "Mukofot: {diamonds}",
+      "testReward": "5 tagacha olmos",
+      "done": "Tayyor",
+      "claim": "Olish",
+      "start": "Boshlash",
+      "solve": "Yechish",
+      "claimed": "+{diamonds}. Ertaga yana keling!"
+    },
+    "chess": {
+      "title": "Kun masalasi",
+      "text": "Oqlar bir yurishda mot qiladi. Mukofot",
+      "start": "Oq donani, keyin u boradigan katakni tanlang.",
+      "selected": "Endi u boradigan katakni bosing.",
+      "notYours": "Hozir oqlar yuradi. Avval oq donani tanlang.",
+      "illegal": "Bu dona bunday yura olmaydi.",
+      "notMate": "Bunday yurish mumkin, lekin bu mot emas. Yana urinib ko‘ring.",
+      "mate": "Mot!",
+      "solved": "Mot! Yangi masala ertaga chiqadi."
+    },
+    "top": {
+      "title": "O‘quvchilar topi",
+      "scope": "Qaysi topni ko‘rsatish",
+      "scopes": {
+        "world": "Dunyo",
+        "country": "Davlat",
+        "region": "Viloyat"
+      },
+      "you": "{name} (siz)",
+      "mine": "Sizning o‘rningiz: {place}",
+      "next": "{place}-o‘ringa yana {diamonds} kerak.",
+      "first": "Siz birinchi o‘rindasiz!",
+      "start": "Birinchi olmoslarni ishlab toping va topga kirasiz.",
+      "admin": "Administratorlar topda qatnashmaydi.",
+      "empty": "Bu yerda hozircha hech kim yo‘q",
+      "profileText": "Shundan keyin yaqiningizdagi topni ko‘rasiz.",
+      "toProfile": "Profilni ochish",
+      "panel": "Topdagi o‘rningiz",
+      "open": "Topni ochish"
+    },
+    "shop": {
+      "text": "Bepul kiyib ko‘rish uchun buyumni bosing. Xaridlar topdagi o‘rningizni o‘zgartirmaydi.",
+      "try": "Kiyib ko‘rish: {name}",
+      "buy": "Sotib olish",
+      "buying": "Sotib olinmoqda…",
+      "wear": "Kiyish",
+      "takeOff": "Yechish",
+      "owned": "Sotib olingan",
+      "bought": "Sotib olindi: {name}",
+      "lack": {
+        "one": "{count} ta olmos yetmaydi",
+        "other": "{count} ta olmos yetmaydi"
+      },
+      "stop": "Kiyib ko‘rishni tugatish",
+      "empty": "Do‘kon hozircha bo‘sh",
+      "emptyText": "Yangi buyumlar tez orada chiqadi."
+    },
+    "toAdmin": "Admin panel",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "Darslar",
+        "bot": "Kompyuter bilan",
+        "friend": "Ikkovlon",
+        "puzzles": "Masalalar"
+      },
+      "titles": {
+        "bot": "Kompyuter bilan o‘yin",
+        "friend": "Ikki kishilik o‘yin",
+        "puzzles": "Masalalar"
+      },
+      "chooseBot": "Raqibni tanlang",
+      "levels": [
+        "Boshlovchilar uchun",
+        "Oson",
+        "O‘rtacha",
+        "Qiyin"
+      ],
+      "side": "Siz o‘ynaysiz",
+      "sides": {
+        "w": "Oqlar bilan",
+        "random": "Tasodifiy",
+        "b": "Qoralar bilan"
+      },
+      "time": "Vaqt",
+      "minutes": {
+        "0": "Soatsiz",
+        "5": "5 daqiqa",
+        "10": "10 daqiqa"
+      },
+      "friendText": "Yonma-yon o‘tiring va bitta ekranda navbat bilan yuring.",
+      "play": "O‘ynash",
+      "pressPlay": "Partiyani boshlash uchun «O‘ynash» tugmasini bosing",
+      "you": "Siz",
+      "took": "Olingan donalar",
+      "hello": "Sizning yurishingiz. Omad!",
+      "yourTurn": "Sizning yurishingiz.",
+      "thinking": "O‘ylayapman…",
+      "check": "Shoh!",
+      "botTook": "Raqib dona oldi: {piece}. Sizning yurishingiz.",
+      "hintText": "Yashil kataklarga qarang.",
+      "draw": "Durang.",
+      "youWon": "Siz yutdingiz!",
+      "youLost": "Raqib yutdi.",
+      "lost": {
+        "w": "Qoralar yutdi.",
+        "b": "Oqlar yutdi."
+      },
+      "reasons": {
+        "mate": "Bu mot.",
+        "time": "Vaqt tugadi.",
+        "resign": "Partiya taslim qilindi.",
+        "stalemate": "Pat: yuradigan joy yo‘q, lekin shoh ham berilmagan.",
+        "fewPieces": "Mot uchun donalar yetmaydi.",
+        "repetition": "Pozitsiya uch marta takrorlandi.",
+        "fiftyMoves": "50 yurish davomida dona olinmadi va piyoda yurilmadi."
+      },
+      "moves": "Partiya yurishlari",
+      "noMoves": "Yurishlar shu yerda chiqadi",
+      "showMove": "{move} yurishini ko‘rsatish",
+      "steps": {
+        "first": "Partiya boshiga",
+        "previous": "Bir yurish orqaga",
+        "next": "Bir yurish oldinga",
+        "last": "Oxirgi yurishga"
+      },
+      "turnBoard": "Doskani aylantirish",
+      "letters": {
+        "K": "Sh",
+        "Q": "F",
+        "R": "R",
+        "B": "Fl",
+        "N": "O"
+      },
+      "hint": "Maslahat",
+      "undo": "Yurishni qaytarish",
+      "resign": "Taslim bo‘lish",
+      "resignTitle": "Taslim bo‘lasizmi?",
+      "resignText": "Partiya mag‘lubiyat bilan tugaydi.",
+      "newGame": "Yangi partiya",
+      "promotion": "Piyoda nimaga aylansin?",
+      "puzzle": "{number}-masala, jami {total} ta",
+      "nextPuzzle": "Keyingi masala",
+      "training": "Olmossiz mashq. Oqlar bir yurishda mot qiladi.",
+      "puzzleSolved": "Mot! Ajoyib yurish.",
+      "puzzleHint": "Yuradigan dona: {piece}."
+    }
+  },
+  "profile": {
+    "balance": "Balansda {count}",
+    "earned": "Jami ishlab topilgan: {count}",
+    "courseCount": "Kurslar: {count}",
+    "hero": "Qahramoningiz",
+    "courses": "Mening kurslarim",
+    "noCourses": "Siz hali birorta kursni boshlamagansiz.",
+    "data": "Mening ma’lumotlarim",
+    "save": "Saqlash",
+    "saving": "Saqlanmoqda…",
+    "saved": "Profil saqlandi",
+    "history": "Olmoslar tarixi",
+    "historyEmpty": "Testlar va kun topshiriqlari uchun birinchi olmoslaringiz shu yerda chiqadi.",
+    "reasons": {
+      "daily": "Kunlik mukofot",
+      "test": "Test",
+      "purchase": "Xarid",
+      "puzzle": "Kun shaxmat masalasi",
+      "admin": "Balans o‘zgarishi"
+    },
+    "reasonsWithTitle": {
+      "test": "Test: {title}",
+      "purchase": "Xarid: {title}",
+      "admin": "Balans o‘zgarishi: {title}"
+    },
+    "theme": "Mavzu",
+    "themes": {
+      "light": "Yorug‘",
+      "dark": "Qorong‘i"
+    },
+    "themeError": "Mavzu faqat shu brauzerda almashdi: server javob bermadi.",
+    "logout": "Akkauntdan chiqish"
+  },
+  "guest": {
+    "step": "{step}-qadam, jami {total} ta",
+    "chooseTitle": "Avval kursni tanlang",
+    "chooseText": "Bo‘limlar va birinchi darslarni ko‘ring. Akkaunt «O‘qishni boshlash» tugmasini bosganingizda kerak bo‘ladi."
+  },
+  "diamondCount": {
+    "one": "{count} ta olmos",
+    "other": "{count} ta olmos"
+  },
+  "locale": {
+    "title": "Tilni tanlang",
+    "button": "Sayt tili",
+    "search": "Tilni qidirish",
+    "nothing": "Bunday til hozircha yo‘q",
+    "error": "Tilni almashtirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring."
+  },
+  "missing": {
+    "description": "kurs tavsifi",
+    "lesson": "birinchi dars",
+    "text": "birinchi dars matni",
+    "test": "birinchi dars testi"
+  },
+  "errors": {
+    "OTHER_USER": "Bu brauzerda boshqa o‘quvchi kirgan.",
+    "TRY_AGAIN": "Sessiya yangilandi. Yana bir marta bosing.",
+    "REGISTER_NO_ANSWER": "Server javob bermadi. Akkaunt ochilgan bo‘lishi mumkin: avval kirib ko‘ring.",
+    "LOCATIONS_ERROR": "Davlatlar ro‘yxatini yuklab bo‘lmadi.",
+    "ANSWER_NOT_SENT": "Aloqa uzildi, javob yetib bormadi. Jonlaringiz joyida, javobni qayta tanlang.",
+    "BACKEND_TIMEOUT": "Server javob bermayapti, keyinroq urinib ko‘ring",
+    "BACKEND_UNAVAILABLE": "Server javob bermayapti, keyinroq urinib ko‘ring",
+    "INVALID_JSON": "So‘rov noto‘g‘ri. Sahifani yangilab, qayta urinib ko‘ring",
+    "BODY_TOO_LARGE": "So‘rovda ma’lumot juda ko‘p",
+    "INTERNAL_ERROR": "Serverning ichki xatosi",
+    "NOT_FOUND": "Bunday manzil topilmadi",
+    "TOO_MANY_REQUESTS": "Urinishlar juda ko‘p, keyinroq urinib ko‘ring",
+    "UNAUTHORIZED": "Akkauntingizga kiring",
+    "SERVICE_UNAVAILABLE": "Xizmat vaqtincha ishlamayapti, keyinroq urinib ko‘ring",
+    "FORBIDDEN": "Bunga huquqingiz yetarli emas",
+    "VALIDATION_ERROR": "Kiritilgan ma’lumotlarni tekshiring",
+    "USER_NOT_FOUND": "Foydalanuvchi topilmadi",
+    "SUPER_ADMIN_PROTECTED": "superAdmin rolini o‘zgartirib ham, uni bloklab ham bo‘lmaydi",
+    "NOT_ENOUGH_DIAMONDS": "Olmos yetarli emas",
+    "ASSIGNMENT_NOT_FOUND": "Vazifa topilmadi, sahifani yangilang",
+    "ASSIGNMENT_GRADED": "Baholar qo‘yilgan, eng yuqori bahoni o‘zgartirib bo‘lmaydi",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Vazifani topshirganlar bor, uni o‘chirib bo‘lmaydi",
+    "ATTEMPT_NOT_FOUND": "Urinish topilmadi",
+    "TIME_IS_UP": "Vaqt tugadi, javob hisobga olinmadi",
+    "ATTEMPT_FINISHED": "Bu urinish tugagan",
+    "EMAIL_TAKEN": "Bu email band",
+    "ACCOUNT_BLOCKED": "Akkauntingiz bloklangan",
+    "BLOCKED_UNTIL": "Akkaunt bloklangan, tugash vaqti: {date}. Sabab: {reason}",
+    "BLOCKED_FOREVER": "Akkaunt butunlay bloklangan. Sabab: {reason}",
+    "INVALID_CREDENTIALS": "Email yoki parol noto‘g‘ri",
+    "INVALID_REFRESH_TOKEN": "Sessiya tugadi, qaytadan kiring",
+    "INVALID_TOKEN": "Sessiya tugadi, qaytadan kiring",
+    "CATEGORY_NOT_FOUND": "Bo‘lim topilmadi",
+    "SLUG_TAKEN": "Bunday manzilli bo‘lim allaqachon bor",
+    "CATEGORY_NOT_EMPTY": "Bo‘limda kurslar bor, uni o‘chirib bo‘lmaydi",
+    "COURSE_NOT_FOUND": "Kurs topilmadi",
+    "COURSE_EXISTS": "Bunday yo‘nalish va darajadagi kurs allaqachon bor",
+    "COURSE_STARTED": "Kursni boshlaganlar bor, uni o‘chirib bo‘lmaydi. Uni yashirish mumkin",
+    "COURSE_NOT_EMPTY": "Kursda darslar bor, uni o‘chirib bo‘lmaydi",
+    "ITEM_NOT_OWNED": "Avval bu buyumni sotib oling",
+    "COUNTRY_REQUIRED": "Davlatni tanlang",
+    "NO_REGIONS": "Davlatingiz uchun viloyatlar topi hozircha yo‘q",
+    "REGION_REQUIRED": "Viloyatni tanlang",
+    "LESSON_CHANGED": "Dars boshqa joyda o‘zgartirilgan",
+    "LESSON_NOT_FOUND": "Dars topilmadi",
+    "TEST_STARTED": "Testni topshirganlar bor, uni ham, uning darsini ham o‘chirib bo‘lmaydi",
+    "LAST_LESSON": "Bu ochiq kursning oxirgi darsi, uni o‘chirib bo‘lmaydi",
+    "COURSE_NOT_AVAILABLE": "Kurs hali ochilmagan",
+    "COURSE_NOT_STARTED": "Avval kursni boshlang",
+    "LESSON_LOCKED": "Avval oldingi darsdan o‘ting",
+    "TEST_REQUIRED": "Bu darsdan o‘tish uchun testni topshiring",
+    "PUZZLE_CHANGED": "Yangi kun boshlandi va masala almashdi",
+    "PUZZLE_ALREADY_SOLVED": "Bugungi masalani yechib bo‘lgansiz",
+    "COURSE_NOT_READY": "Kursni ochish uchun qo‘shing: {missing}",
+    "COURSE_PUBLISHED": "Kurs o‘quvchilarga ochiq, unga kerak: {missing}. Avval kursni yashiring",
+    "DAILY_ALREADY_CLAIMED": "Bugungi mukofot olingan",
+    "ITEM_NOT_FOUND": "Buyum topilmadi",
+    "ITEM_SOLD": "Buyumni sotib olganlar bor: uni o‘chirib ham, turini o‘zgartirib ham bo‘lmaydi. Uni sotuvdan olish mumkin",
+    "ALREADY_OWNED": "Bu buyum sizda allaqachon bor",
+    "ASSIGNMENT_LOCKED": "Vazifa darsdan o‘tganingizda ochiladi",
+    "SUBMISSION_GRADED": "Ish baholangan, uni o‘zgartirib bo‘lmaydi",
+    "SUBMISSION_NOT_FOUND": "Ish topilmadi",
+    "SUBMISSION_CHANGED": "Ish o‘zgardi, uni qaytadan oching",
+    "TEST_NOT_FOUND": "Test topilmadi",
+    "TEST_EXISTS": "Bu darsda allaqachon test bor",
+    "PROFILE_CHANGED": "Profil o‘zgargan, sahifani yangilang",
+    "ROLE_NOT_CHANGED": "Foydalanuvchida allaqachon shu rol",
+    "REQUIRED": "Bu maydonni to‘ldiring",
+    "TOO_SHORT": {
+      "one": "Kamida {count} ta belgi",
+      "other": "Kamida {count} ta belgi"
+    },
+    "TOO_LONG": {
+      "one": "Ko‘pi bilan {count} ta belgi",
+      "other": "Ko‘pi bilan {count} ta belgi"
+    },
+    "TOO_SMALL": "Eng kami {limit}",
+    "TOO_BIG": "Eng ko‘pi {limit}",
+    "TOO_FEW": "Kamida {limit} ta bo‘lsin",
+    "TOO_MANY": "Ko‘pi bilan {limit} ta bo‘lsin",
+    "WRONG_EMAIL": "Email noto‘g‘ri",
+    "WRONG_URL": "Havola https:// bilan boshlanishi kerak",
+    "WRONG_VALUE": "Bu qiymatni tekshiring",
+    "WRONG_REGION": "Bu davlatda bunday viloyat yo‘q",
+    "EMPTY_ANSWER": "Javob yozing yoki havola qo‘shing.",
+    "NOTHING_TO_CHANGE": "Hech narsa o‘zgartirilmadi",
+    "REPEATED_OPTIONS": "Variantlar takrorlanmasligi kerak",
+    "NO_SUCH_OPTION": "Bunday variant yo‘q",
+    "NOT_ZERO": "Son 0 bo‘lishi mumkin emas"
+  },
+  "names": {
+    "Языки": "Tillar",
+    "Школьные предметы": "Maktab fanlari",
+    "Науки и экзамены": "Fanlar va imtihonlar",
+    "Математика": "Matematika",
+    "Шахматы": "Shaxmat",
+    "IT": "IT",
+    "Развитие мышления": "Tafakkurni rivojlantirish",
+    "Знания о мире": "Dunyo haqida bilim",
+    "Бизнес и финансы": "Biznes va moliya",
+    "Дизайн и творчество": "Dizayn va ijod",
+    "Английский A0": "Ingliz tili A0",
+    "Английский A1": "Ingliz tili A1",
+    "Английский A2": "Ingliz tili A2",
+    "Английский B1": "Ingliz tili B1",
+    "Английский B2": "Ingliz tili B2",
+    "Английский C1": "Ingliz tili C1",
+    "Испанский A0": "Ispan tili A0",
+    "Испанский A1": "Ispan tili A1",
+    "Испанский A2": "Ispan tili A2",
+    "Испанский B1": "Ispan tili B1",
+    "Испанский B2": "Ispan tili B2",
+    "Испанский C1": "Ispan tili C1",
+    "Французский A0": "Fransuz tili A0",
+    "Французский A1": "Fransuz tili A1",
+    "Французский A2": "Fransuz tili A2",
+    "Французский B1": "Fransuz tili B1",
+    "Французский B2": "Fransuz tili B2",
+    "Французский C1": "Fransuz tili C1",
+    "Немецкий A0": "Nemis tili A0",
+    "Немецкий A1": "Nemis tili A1",
+    "Немецкий A2": "Nemis tili A2",
+    "Немецкий B1": "Nemis tili B1",
+    "Немецкий B2": "Nemis tili B2",
+    "Немецкий C1": "Nemis tili C1",
+    "Русский A0": "Rus tili A0",
+    "Русский A1": "Rus tili A1",
+    "Русский A2": "Rus tili A2",
+    "Русский B1": "Rus tili B1",
+    "Русский B2": "Rus tili B2",
+    "Русский C1": "Rus tili C1",
+    "Шахматы A1": "Shaxmat A1",
+    "Шахматы A2": "Shaxmat A2",
+    "Шахматы B1": "Shaxmat B1",
+    "Шахматы B2": "Shaxmat B2",
+    "Шахматы C1": "Shaxmat C1",
+    "Алгебра": "Algebra",
+    "Геометрия": "Geometriya",
+    "Арифметика": "Arifmetika",
+    "Логика": "Mantiq",
+    "HTML и CSS": "HTML va CSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "O‘yinlar yaratish",
+    "Искусственный интеллект": "Sun’iy intellekt",
+    "Кибербезопасность": "Kiberxavfsizlik",
+    "Figma": "Figma",
+    "Мобильные приложения": "Mobil ilovalar",
+    "Базы данных": "Ma’lumotlar bazalari",
+    "Облачные технологии": "Bulutli texnologiyalar",
+    "Машинное обучение": "Mashinali o‘qitish",
+    "Компьютерная грамотность": "Kompyuter savodxonligi",
+    "Физика": "Fizika",
+    "Химия": "Kimyo",
+    "Биология": "Biologiya",
+    "История": "Tarix",
+    "География": "Geografiya",
+    "Информатика": "Informatika",
+    "Литература": "Adabiyot",
+    "Русский язык": "Rus tili",
+    "Узбекский язык": "O‘zbek tili",
+    "Подготовка к экзаменам": "Imtihonlarga tayyorgarlik",
+    "Подготовка к олимпиадам": "Olimpiadalarga tayyorgarlik",
+    "Астрономия": "Astronomiya",
+    "Генетика": "Genetika",
+    "Экология": "Ekologiya",
+    "Философия": "Falsafa",
+    "Право": "Huquq",
+    "Основы медицины": "Tibbiyot asoslari",
+    "Логические задачи": "Mantiqiy masalalar",
+    "Память": "Xotira",
+    "Внимание": "Diqqat",
+    "Математические головоломки": "Matematik boshqotirmalar",
+    "Детективные загадки": "Detektiv jumboqlar",
+    "Тесты на мышление": "Tafakkur testlari",
+    "Скорочтение": "Tez o‘qish",
+    "Поиск закономерностей": "Qonuniyatlarni topish",
+    "Пространственное мышление": "Fazoviy tafakkur",
+    "Страны": "Davlatlar",
+    "Столицы": "Poytaxtlar",
+    "Флаги": "Bayroqlar",
+    "Карты": "Xaritalar",
+    "Горы и океаны": "Tog‘lar va okeanlar",
+    "Древние цивилизации": "Qadimgi sivilizatsiyalar",
+    "Космос и планеты": "Koinot va sayyoralar",
+    "Животный мир": "Hayvonot dunyosi",
+    "Природные явления": "Tabiat hodisalari",
+    "Культуры народов": "Xalqlar madaniyati",
+    "Финансовая грамотность": "Moliyaviy savodxonlik",
+    "Инвестирование": "Investitsiya",
+    "Банковская грамотность": "Bank savodxonligi",
+    "Предпринимательство": "Tadbirkorlik",
+    "Стартапы": "Startaplar",
+    "Экономика": "Iqtisodiyot",
+    "Бюджет": "Byudjet",
+    "Маркетинг": "Marketing",
+    "Реклама": "Reklama",
+    "Переговоры": "Muzokaralar",
+    "Основы дизайна": "Dizayn asoslari",
+    "Рисование": "Rasm chizish",
+    "Графический дизайн": "Grafik dizayn",
+    "Цифровое рисование": "Raqamli rasm",
+    "Видеомонтаж": "Video montaj",
+    "Фотография": "Fotografiya",
+    "UI/UX-дизайн": "UI/UX dizayn",
+    "3D-моделирование": "3D modellashtirish",
+    "Иллюстрация": "Illyustratsiya",
+    "Бронзовая рамка": "Bronza ramka",
+    "Серебряная рамка": "Kumush ramka",
+    "Золотая рамка": "Oltin ramka",
+    "Алмазная рамка": "Olmos ramka",
+    "Фон «Небо»": "«Osmon» foni",
+    "Фон «Космос»": "«Koinot» foni",
+    "Значок «Звезда»": "«Yulduz» nishoni",
+    "Значок «Корона»": "«Toj» nishoni",
+    "Колпак": "Bayram qalpoqchasi",
+    "Кепка": "Kepka",
+    "Цилиндр": "Silindr shlyapa",
+    "Наушники": "Quloqchin",
+    "Шапка выпускника": "Bitiruvchi shapkasi",
+    "Корона": "Toj",
+    "Круглые очки": "Dumaloq ko‘zoynak",
+    "Тёмные очки": "Qora ko‘zoynak",
+    "Бабочка": "Kapalak bo‘yinbog‘",
+    "Медаль": "Medal"
+  },
+  "regions": {
+    "tashkent-city": "Toshkent shahri",
+    "andijan": "Andijon viloyati",
+    "bukhara": "Buxoro viloyati",
+    "jizzakh": "Jizzax viloyati",
+    "kashkadarya": "Qashqadaryo viloyati",
+    "navoi": "Navoiy viloyati",
+    "namangan": "Namangan viloyati",
+    "samarkand": "Samarqand viloyati",
+    "surkhandarya": "Surxondaryo viloyati",
+    "syrdarya": "Sirdaryo viloyati",
+    "tashkent": "Toshkent viloyati",
+    "fergana": "Farg‘ona viloyati",
+    "khorezm": "Xorazm viloyati",
+    "karakalpakstan": "Qoraqalpog‘iston Respublikasi"
+  }
+}
