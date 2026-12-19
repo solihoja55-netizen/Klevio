@@ -5,8 +5,17 @@ import { ForeignText } from './ForeignText';
 import styles from './LessonHero.module.css';
 
 // Верх урока: название, главная мысль и сцена с двумя героями.
+// track — курс: у языка могут быть свои фоны.
 // titleAs: в админ-панели это предпросмотр, там h1 уже есть. children — ссылка над названием
-export function LessonHero({ title, visual, lang, position, titleAs: Title = 'h1', children }) {
+export function LessonHero({
+  title,
+  visual,
+  track,
+  lang,
+  position,
+  titleAs: Title = 'h1',
+  children,
+}) {
   return (
     <div className={styles.place}>
       <div className={styles.hero} style={HERO_THEMES[visual.hero]}>
@@ -21,7 +30,7 @@ export function LessonHero({ title, visual, lang, position, titleAs: Title = 'h1
           {position && <p className={styles.position}>{position}</p>}
         </div>
         <div className={styles.picture}>
-          <Scene name={visual.scene} className={styles.scene} />
+          <Scene name={visual.scene} track={track} className={styles.scene} />
           <div className={styles.friend}>
             <Character hero={visual.friend} decorative />
           </div>
