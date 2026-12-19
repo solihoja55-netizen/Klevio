@@ -9,14 +9,14 @@
   gap: 8px;
   width: 100%;
   min-height: 46px;
-  padding: 0 14px;
+  padding: 0 10px;
   border: 2px solid var(--line);
   border-bottom-width: 4px;
   border-radius: 15px;
   background: var(--bg);
   color: var(--ink);
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.15; /* на телефоне длинный текст занимает две строки */
   cursor: pointer;
 }
 
