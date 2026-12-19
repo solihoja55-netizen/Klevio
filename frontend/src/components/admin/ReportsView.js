@@ -4,37 +4,42 @@ import { useState } from 'react';
 import { PageState } from '@/components/cabinet/PageState';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { downloadCsv } from '@/lib/csv';
-import { formatDate } from '@/lib/dates';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import reportStyles from './ReportsView.module.css';
 import { Tabs } from './Tabs';
 
-const t = ru.admin.reports;
 const ROWS_ON_PAGE = 50;
-const TABS = Object.entries(t.tabs).map(([name, text]) => ({ name, text }));
-
 // Значение ячейки: таблица и файл показывают одно и то же
-function getValue(row, column) {
+function getValue(row, column, locale) {
+  const { ui, formatDate, getName, formatLocation } = locale;
   if (column === 'status') {
-    return ru.admin.statuses[row.status];
+    return ui.admin.statuses[row.status];
   }
   if (column === 'createdAt') {
     return formatDate(row.createdAt);
+  }
+  if (column === 'location') {
+    return formatLocation(row);
+  }
+  if (column === 'title' || column === 'category') {
+    return getName(row[column]) ?? '';
   }
   return row[column] ?? '';
 }
 
 export function ReportsView() {
+  const { ui } = useLocale();
+  const t = ui.admin.reports;
+  const TABS = Object.entries(t.tabs).map(([name, text]) => ({ name, text }));
   const [name, setName] = useState('students');
 
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.reports}</h1>
+        <h1>{ui.admin.nav.reports}</h1>
       </div>
       <Tabs label={t.tabsLabel} tabs={TABS} value={name} onChange={setName} />
       <Report key={name} name={name} />
@@ -43,6 +48,9 @@ export function ReportsView() {
 }
 
 function Report({ name }) {
+  const locale = useLocale();
+  const { ui, fill, plural } = locale;
+  const t = ui.admin.reports;
   const state = useApi(`/admin/reports/${name}`);
   const columns = Object.keys(t.columns[name]);
   const headers = Object.values(t.columns[name]);
@@ -51,7 +59,7 @@ function Report({ name }) {
     const today = new Date().toLocaleDateString('sv'); // 2026-12-18
     downloadCsv(`klevio-${name}-${today}.csv`, [
       headers,
-      ...rows.map((row) => columns.map((column) => getValue(row, column))),
+      ...rows.map((row) => columns.map((column) => getValue(row, column, locale))),
     ]);
   }
 
@@ -91,7 +99,7 @@ function Report({ name }) {
                   {rows.slice(0, ROWS_ON_PAGE).map((row) => (
                     <tr key={row._id}>
                       {columns.map((column) => (
-                        <td key={column}>{getValue(row, column)}</td>
+                        <td key={column}>{getValue(row, column, locale)}</td>
                       ))}
                     </tr>
                   ))}

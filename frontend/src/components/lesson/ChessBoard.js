@@ -1,7 +1,6 @@
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './ChessBoard.module.css';
 
-const t = ru.lesson;
 const FILES = 'abcdefgh';
 
 // Цвет задаёт CSS, поэтому символы одинаковые для белых и чёрных.
@@ -30,14 +29,18 @@ export function parseFen(fen) {
 }
 
 // Текст для программы чтения экрана: «Белые: король g1, ладья e1»
-function describe(squares, isWhite) {
+function describe(squares, isWhite, locale) {
+  const { ui } = locale;
+  const t = ui.lesson;
   const pieces = squares.filter((square) => square.kind && square.isWhite === isWhite);
   const list = pieces.map(({ kind, name }) => `${t.pieces[kind]} ${name}`).join(', ');
   return `${isWhite ? t.white : t.black}: ${list}.`;
 }
 
 // Название поля для кнопки: «e1, белые: ладья, сюда можно пойти»
-function getSquareLabel({ name, kind, isWhite }, isTarget) {
+function getSquareLabel({ name, kind, isWhite }, isTarget, locale) {
+  const { ui } = locale;
+  const t = ui.lesson;
   const piece = kind && `${(isWhite ? t.white : t.black).toLowerCase()}: ${t.pieces[kind]}`;
   return [name, piece, isTarget && t.canGo].filter(Boolean).join(', ');
 }
@@ -55,6 +58,9 @@ export function ChessBoard({
   hideTurn = false,
   isFlipped = false,
 }) {
+  const locale = useLocale();
+  const { ui } = locale;
+  const t = ui.lesson;
   const squares = parseFen(fen);
 
   if (!squares) {
@@ -63,10 +69,10 @@ export function ChessBoard({
 
   const shown = isFlipped ? [...squares].reverse() : squares;
   const Square = onSquare ? 'button' : 'span';
-  const label = `${t.board}. ${describe(squares, true)} ${describe(squares, false)}`;
+  const label = `${t.board}. ${describe(squares, true, locale)} ${describe(squares, false, locale)}`;
   return (
     <div className={styles.wrapper}>
-      <div className={styles.board} role={onSquare ? 'group' : 'img'} aria-label={label}>
+      <div className={styles.board} dir="ltr" role={onSquare ? 'group' : 'img'} aria-label={label}>
         {shown.map((square, i) => {
           const { name, isDark, kind, isWhite } = square;
           const isMarked = marked.includes(name);
@@ -85,7 +91,7 @@ export function ChessBoard({
               className={classes.filter(Boolean).join(' ')}
               {...(onSquare && {
                 type: 'button',
-                'aria-label': getSquareLabel(square, targets.includes(name)),
+                'aria-label': getSquareLabel(square, targets.includes(name), locale),
                 'aria-pressed': isMarked,
                 onClick: () => onSquare(square),
               })}

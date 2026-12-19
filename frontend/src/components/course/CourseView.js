@@ -5,10 +5,10 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useCourseProgress } from '@/hooks/useCourseProgress';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import ru from '@/locales/ru.json';
 import { GuestSteps } from '@/components/layout/GuestSteps';
 import { BackLink } from './BackLink';
 import { getCategoryHero } from './categoryHeroes';
@@ -18,11 +18,11 @@ import styles from './CourseView.module.css';
 import { FirstLessons } from './FirstLessons';
 import { Flag, hasFlag } from './Flag';
 
-const t = ru.course;
-
 export function CourseView({ id }) {
+  const { ui, getErrorText, getName } = useLocale();
+  const t = ui.course;
   const { data: course, error, isLoading, reload } = useApi(`/courses/${encodeURIComponent(id)}`);
-  usePageTitle(course?.title);
+  usePageTitle(getName(course?.title));
 
   if (isLoading) {
     return (
@@ -41,7 +41,7 @@ export function CourseView({ id }) {
             <Button href="/courses">{t.toCatalog}</Button>
           </EmptyState>
         ) : (
-          <ErrorState titleAs="h1" text={error.message} onRetry={reload} />
+          <ErrorState titleAs="h1" text={getErrorText(error)} onRetry={reload} />
         )}
       </Section>
     );
@@ -50,17 +50,21 @@ export function CourseView({ id }) {
 }
 
 // Куда вернуться из курса: в раздел, а у языков ещё и к нужному языку
-function getBack({ category, track }) {
+function getBack({ category, track }, locale) {
+  const { ui, getName } = locale;
+  const t = ui.course;
   if (!category) {
     return { href: '/courses', text: t.toCatalog };
   }
   const query = hasFlag(track) ? `?track=${track}` : '';
-  return { href: `/categories/${category.slug}${query}`, text: category.name };
+  return { href: `/categories/${category.slug}${query}`, text: getName(category.name) };
 }
 
 function CourseContent({ course }) {
+  const locale = useLocale();
+  const { getName } = locale;
   const enrollment = useCourseProgress(course);
-  const back = getBack(course);
+  const back = getBack(course, locale);
 
   return (
     <Section>
@@ -70,7 +74,7 @@ function CourseContent({ course }) {
         <div>
           <CourseCardBig
             hero={getCategoryHero(course.category?.slug)}
-            title={course.title}
+            title={getName(course.title)}
             titleAs="h1"
           >
             {hasFlag(course.track) && (

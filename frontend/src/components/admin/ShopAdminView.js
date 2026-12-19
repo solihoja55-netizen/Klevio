@@ -8,27 +8,25 @@ import { Diamond } from '@/components/ui/Diamond';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
-import { formatDateTime } from '@/lib/dates';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { ErrorText, useConfirm } from './ConfirmDialog';
 import { HeroIcon } from './HeroIcon';
 import shopStyles from './ShopAdminView.module.css';
 import { DRAWINGS } from './shopDrawings';
 
-const t = ru.admin.shop;
-
 export function ShopAdminView() {
+  const { ui } = useLocale();
+  const t = ui.admin.shop;
   const state = useApi('/admin/shop-items?limit=50');
 
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.shop}</h1>
+        <h1>{ui.admin.nav.shop}</h1>
         {state.data && <NewItem items={state.data} onChange={state.refresh} />}
       </div>
       <p className={styles.soft}>{t.text}</p>
@@ -53,6 +51,8 @@ export function ShopAdminView() {
 }
 
 function ShopItem({ item, onChange }) {
+  const { ui, fill, getName } = useLocale();
+  const t = ui.admin.shop;
   const { showToast } = useAdmin();
   const { isSending, error, run } = useAction();
   const { ask, dialog } = useConfirm();
@@ -70,7 +70,7 @@ function ShopItem({ item, onChange }) {
 
   function askDelete() {
     ask({
-      title: fill(t.deleteTitle, { name: item.name }),
+      title: fill(t.deleteTitle, { name: getName(item.name) }),
       text: t.deleteText,
       confirmText: t.delete,
       async onConfirm() {
@@ -86,7 +86,7 @@ function ShopItem({ item, onChange }) {
       <span className={`${shopStyles.picture} ${item.isActive ? '' : shopStyles.off}`}>
         <ItemPicture item={item} />
       </span>
-      <strong>{item.name}</strong>
+      <strong>{getName(item.name)}</strong>
       <span className={styles.soft}>
         {fill(t.sold, { count: item.soldCount })}
         {!item.isActive && ` · ${t.isOff}`}
@@ -133,6 +133,8 @@ function ShopItem({ item, onChange }) {
 
 // Новая вещь — это рисунок, который уже есть в коде сайта, но ещё не продаётся
 function NewItem({ items, onChange }) {
+  const { ui } = useLocale();
+  const t = ui.admin.shop;
   const { showToast } = useAdmin();
   const { ask, dialog } = useConfirm();
   const free = DRAWINGS.filter(({ image }) => !items.some((item) => item.image === image));
@@ -185,6 +187,8 @@ function NewItem({ items, onChange }) {
 }
 
 function Purchases() {
+  const { ui, formatDateTime, formatNumber, getName } = useLocale();
+  const t = ui.admin.shop;
   const state = useApi('/admin/purchases');
 
   return (
@@ -200,14 +204,14 @@ function Purchases() {
                 <li key={_id}>
                   <HeroIcon hero={user?.hero ?? 'book'} />
                   <span className={styles.itemText}>
-                    <strong>{user?.name ?? ru.admin.submissions.noUser}</strong>
+                    <strong>{user?.name ?? ui.admin.submissions.noUser}</strong>
                     <span>
-                      {item?.name}, {formatDateTime(createdAt)}
+                      {getName(item?.name)}, {formatDateTime(createdAt)}
                     </span>
                   </span>
                   <b>
-                    {price} <Diamond />
-                    <span className="visually-hidden">{ru.header.diamonds}</span>
+                    {formatNumber(price)} <Diamond />
+                    <span className="visually-hidden">{ui.header.diamonds}</span>
                   </b>
                 </li>
               ))}

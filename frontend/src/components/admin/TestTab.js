@@ -2,19 +2,19 @@ import { useId } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
+import { useLocale } from '@/context/LocaleContext';
 import { EMPTY_QUESTION } from '@/lib/lessonDraft';
 import { replaceAt } from '@/lib/replaceAt';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import editorStyles from './LessonEditor.module.css';
 
-const t = ru.admin.lesson;
 const MAX_QUESTIONS = 50;
 const MIN_OPTIONS = 2;
 const MAX_OPTIONS = 6;
 
 export function TestTab({ draft: { minutes, questions }, change }) {
+  const { ui } = useLocale();
+  const t = ui.admin.lesson;
   return (
     <>
       {questions.length > 0 ? (
@@ -58,6 +58,8 @@ export function TestTab({ draft: { minutes, questions }, change }) {
 }
 
 function QuestionFields({ number, question, onChange, onRemove }) {
+  const { ui, fill } = useLocale();
+  const t = ui.admin.lesson;
   const { text, options, correct, explanation } = question;
   const group = useId(); // общее имя кружков: верный ответ только один
 

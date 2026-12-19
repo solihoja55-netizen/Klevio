@@ -11,15 +11,15 @@ import { Button } from '@/components/ui/Button';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
-import ru from '@/locales/ru.json';
 import { AnswerReview } from './AnswerReview';
 import { DiamondSum } from './DiamondSum';
 import styles from './ResultView.module.css';
 
-const t = ru.result;
-
 export function ResultView({ id }) {
+  const { ui } = useLocale();
+  const t = ui.result;
   const router = useRouter();
   const { data: attempt, error, reload } = useApi(`/attempts/${encodeURIComponent(id)}`);
 
@@ -41,7 +41,9 @@ export function ResultView({ id }) {
   );
 }
 
-function getTitle({ status, lives, finishedAt, expiresAt }) {
+function getTitle({ status, lives, finishedAt, expiresAt }, locale) {
+  const { ui } = locale;
+  const t = ui.result;
   if (status === 'passed') {
     return t.passed;
   }
@@ -52,6 +54,9 @@ function getTitle({ status, lives, finishedAt, expiresAt }) {
 }
 
 function Result({ attempt }) {
+  const locale = useLocale();
+  const { ui } = locale;
+  const t = ui.result;
   const { refresh } = useCabinet();
   // Из урока берём героя и домашнее задание. Если он не загрузился, результат всё равно покажем
   const { data: lesson, isLoading } = useApi(`/lessons/${attempt.lessonId}`);
@@ -77,7 +82,7 @@ function Result({ attempt }) {
     <Section>
       <div className={styles.grid}>
         <div>
-          <h1>{getTitle(attempt)}</h1>
+          <h1>{getTitle(attempt, locale)}</h1>
           {isPassed ? <Team hero={hero} /> : <SadHero hero={hero} />}
           <DiamondSum attempt={attempt} />
           <div className={styles.buttons}>
@@ -113,6 +118,8 @@ function Team({ hero }) {
 }
 
 function SadHero({ hero }) {
+  const { ui } = useLocale();
+  const t = ui.result;
   return (
     <div className={styles.say}>
       <Character hero={hero} state="sad" className={styles.sad} decorative />

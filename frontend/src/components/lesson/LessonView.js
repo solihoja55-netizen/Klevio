@@ -3,14 +3,14 @@
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
-import ru from '@/locales/ru.json';
 import { AccessError } from './AccessError';
 import { LessonContent } from './LessonContent';
 
-const t = ru.lesson;
-
 export function LessonView({ id }) {
+  const { ui } = useLocale();
+  const t = ui.lesson;
   const { user } = useCabinet();
   const { data, error, reload } = useApi(`/lessons/${encodeURIComponent(id)}`);
 

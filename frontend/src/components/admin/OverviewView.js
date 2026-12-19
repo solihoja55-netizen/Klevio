@@ -7,12 +7,10 @@ import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useEveryMinute } from '@/hooks/useEveryMinute';
 import { api } from '@/lib/api';
-import { formatDateTime } from '@/lib/dates';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { ActivityChart } from './ActivityChart';
 import styles from './Admin.module.css';
 import { HeroIcon } from './HeroIcon';
@@ -20,9 +18,7 @@ import { HoursMap } from './HoursMap';
 import overviewStyles from './OverviewView.module.css';
 import { Ring } from './Ring';
 
-const t = ru.admin.overview;
 const PERIODS = [7, 30, 90];
-const numbers = new Intl.NumberFormat('ru');
 
 // Часовой пояс браузера: +05:00
 function getTimeZone() {
@@ -37,6 +33,8 @@ function getPath(days) {
 }
 
 export function OverviewView() {
+  const { ui, fill } = useLocale();
+  const t = ui.admin.overview;
   const { user } = useAdmin();
   const state = useApi(getPath(PERIODS[0]));
   useEveryMinute(state.refresh); // чтобы число «Сейчас онлайн» не устаревало
@@ -76,6 +74,8 @@ export function OverviewView() {
 }
 
 function Cards({ data: { students, activity, courses, lessons, diamonds } }) {
+  const { ui, fill, formatNumber } = useLocale();
+  const t = ui.admin.overview;
   const today = activity.at(-1).students;
   const yesterday = activity.at(-2).students;
   const cards = [
@@ -84,7 +84,7 @@ function Cards({ data: { students, activity, courses, lessons, diamonds } }) {
     ['active', today, { count: yesterday }, '#137a55', 'bulb'],
     ['courses', courses.total, { count: courses.published }, '#6a35c9', 'globe'],
     ['lessons', lessons.total, { count: lessons.withTest }, '#a84a14', 'robot'],
-    ['diamonds', diamonds.total, { count: numbers.format(diamonds.week) }, '#0d6d8c', 'pig'],
+    ['diamonds', diamonds.total, { count: diamonds.week }, '#0d6d8c', 'pig'],
   ];
 
   return (
@@ -92,7 +92,7 @@ function Cards({ data: { students, activity, courses, lessons, diamonds } }) {
       {cards.map(([name, value, values, background, hero]) => (
         <li key={name} style={{ background }}>
           {t.cards[name].title}
-          <b>{numbers.format(value)}</b>
+          <b>{formatNumber(value)}</b>
           <small>{fill(t.cards[name].note, values)}</small>
           <Character hero={hero} decorative />
         </li>
@@ -103,9 +103,11 @@ function Cards({ data: { students, activity, courses, lessons, diamonds } }) {
 
 // Первые 7 дней уже пришли вместе со страницей, другие периоды загружаем по нажатию
 function Activity({ first }) {
+  const { ui, plural, getErrorText } = useLocale();
+  const t = ui.admin.overview;
   const [days, setDays] = useState(PERIODS[0]);
   const [activity, setActivity] = useState(first);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (days === PERIODS[0]) {
@@ -115,7 +117,7 @@ function Activity({ first }) {
     let isActual = true; // пока ждали ответ, могли выбрать другой период
     api('GET', getPath(days)).then(
       ({ data }) => isActual && setActivity(data.activity),
-      (problem) => isActual && setError(problem.message),
+      (problem) => isActual && setError(problem),
     );
     return () => {
       isActual = false;
@@ -133,7 +135,7 @@ function Activity({ first }) {
               type="button"
               aria-pressed={count === days}
               onClick={() => {
-                setError('');
+                setError(null);
                 setDays(count);
               }}
             >
@@ -144,7 +146,7 @@ function Activity({ first }) {
       </div>
       {error && (
         <p className={styles.error} role="alert">
-          {error}
+          {getErrorText(error)}
         </p>
       )}
       <div className={activity.length === days ? undefined : overviewStyles.old}>
@@ -155,6 +157,8 @@ function Activity({ first }) {
 }
 
 function Categories({ categories }) {
+  const { ui, plural, getName, formatPercent } = useLocale();
+  const t = ui.admin.overview;
   const total = categories.reduce((sum, { count }) => sum + count, 0);
 
   return (
@@ -169,11 +173,11 @@ function Categories({ categories }) {
               <span className={overviewStyles.hero} style={HERO_THEMES[hero]}>
                 <Character hero={hero} decorative />
               </span>
-              <span>{name}</span>
+              <span>{getName(name)}</span>
               <span className={overviewStyles.track}>
                 <i style={{ width: `${(count / total) * 100}%` }} />
               </span>
-              <b>{Math.round((count / total) * 100)}%</b>
+              <b>{formatPercent(Math.round((count / total) * 100))}</b>
             </li>
           );
         })}
@@ -184,6 +188,8 @@ function Categories({ categories }) {
 }
 
 function Waiting({ count }) {
+  const { ui, formatNumber } = useLocale();
+  const t = ui.admin.overview;
   return (
     <section className={styles.panel}>
       <h2>{count > 0 ? t.attention : t.calm}</h2>
@@ -193,7 +199,7 @@ function Waiting({ count }) {
           <span className={styles.itemText}>
             <strong>{t.waiting}</strong>
           </span>
-          <span className={`${styles.tag} ${styles.warm}`}>{count}</span>
+          <span className={`${styles.tag} ${styles.warm}`}>{formatNumber(count)}</span>
         </Link>
       ) : (
         <div className={overviewStyles.winner}>
@@ -205,6 +211,8 @@ function Waiting({ count }) {
 }
 
 function Recent({ actions }) {
+  const { ui, fill, getName, formatDateTime } = useLocale();
+  const t = ui.admin.overview;
   return (
     <section className={styles.panel}>
       <h2>{t.recent}</h2>
@@ -215,7 +223,7 @@ function Recent({ actions }) {
             <HeroIcon hero={user.hero} />
             <span className={styles.itemText}>
               <strong>{user.name}</strong>
-              {fill(t.actions[type], { title })}
+              {fill(t.actions[type], { title: getName(title) })}
               <span>{formatDateTime(at)}</span>
             </span>
           </li>
@@ -226,6 +234,8 @@ function Recent({ actions }) {
 }
 
 function Quality({ tests: { finishedAttempts, passedAttempts, averageResult } }) {
+  const { ui, plural } = useLocale();
+  const t = ui.admin.overview;
   const passed =
     finishedAttempts > 0 ? Math.round((passedAttempts / finishedAttempts) * 100) : null;
 

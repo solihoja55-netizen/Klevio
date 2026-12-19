@@ -1,11 +1,12 @@
 import { Diamond } from '@/components/ui/Diamond';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 
 export function Earned({ count }) {
+  const { ui, formatNumber } = useLocale();
   return (
     <>
-      {count} <Diamond />
-      <span className="visually-hidden">{ru.header.diamonds}</span>
+      {formatNumber(count)} <Diamond />
+      <span className="visually-hidden">{ui.header.diamonds}</span>
     </>
   );
 }

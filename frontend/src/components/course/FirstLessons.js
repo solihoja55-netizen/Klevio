@@ -1,13 +1,13 @@
 import { Diamond } from '@/components/ui/Diamond';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './FirstLessons.module.css';
 
-const t = ru.course;
 const SHOWN = 5;
 
 // С чего начинается курс. Открывают уроки уже в кабинете
 export function FirstLessons({ lessons }) {
+  const { ui, fill, plural } = useLocale();
+  const t = ui.course;
   const rest = lessons.length - SHOWN;
 
   return (
@@ -25,7 +25,7 @@ export function FirstLessons({ lessons }) {
           {rest > 0 && <p className={styles.soft}>{fill(t.more, { lessons: plural(rest, t.lessonCount) })}</p>}
           <p className={styles.soft}>
             {t.reward} <Diamond />
-            <span className="visually-hidden">{ru.header.diamonds}</span>
+            <span className="visually-hidden">{ui.header.diamonds}</span>
           </p>
         </>
       )}

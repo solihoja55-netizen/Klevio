@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { Button } from './Button';
 import styles from './Dialog.module.css';
 
 // Окно поверх страницы. Пока компонент на экране, окно открыто.
 // <dialog> сам держит фокус внутри и закрывается по Esc
 export function Dialog({ title, onClose, children }) {
+  const { ui } = useLocale();
   const ref = useRef(null);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export function Dialog({ title, onClose, children }) {
         <div className={styles.head}>
           <h2>{title}</h2>
           <Button variant="plain" onClick={onClose}>
-            {ru.common.close}
+            {ui.common.close}
           </Button>
         </div>
         {children}

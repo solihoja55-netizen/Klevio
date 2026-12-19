@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useLocale } from '@/context/LocaleContext';
 import { getCourseLang } from '@/lib/language';
 import { canSpeak, speak, stopSpeaking } from '@/lib/speech';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './WordDeck.module.css';
-
-const t = ru.lesson;
 
 // Карточки — обычные кнопки, поэтому Enter и пробел работают сами.
 // В курсах языков на карточке есть вторая кнопка: послушать слово.
 // onOpen(номер) — карточку перевернули
 export function WordDeck({ words, track, onOpen }) {
+  const { ui, fill } = useLocale();
+  const t = ui.lesson;
   const [flipped, setFlipped] = useState([]); // повёрнуты сейчас
   const [hasNoVoice, setHasNoVoice] = useState(false);
 

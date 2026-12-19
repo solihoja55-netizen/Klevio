@@ -1,13 +1,15 @@
+'use client';
+
 import { Character } from '@/components/character/Character';
 import { HEROES } from '@/components/character/heroes';
 import { Button } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './Team.module.css';
 
-const t = ru.home.team;
-
 export function Team({ startHref }) {
+  const { ui } = useLocale();
+  const t = ui.home.team;
   return (
     <Section tone="primary">
       <div className={styles.center}>

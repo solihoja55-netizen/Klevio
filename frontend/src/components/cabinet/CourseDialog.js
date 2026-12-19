@@ -4,15 +4,14 @@ import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { Tag } from '@/components/ui/Tag';
 import { useCabinet } from '@/context/CabinetContext';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { CoursePicker } from './CoursePicker';
 import { CourseRow, RowList } from './Row';
 
-const t = ru.cabinet.courses;
-
 // Окно с курсами: сначала свои (mine), потом выбор нового (all)
 export function CourseDialog() {
+  const { ui, fill, getName } = useLocale();
+  const t = ui.cabinet.courses;
   const { courses, dialog, setDialog, startCourse, selectCourse, showToast } = useCabinet();
   const router = useRouter();
   const [isStarting, setIsStarting] = useState(false);
@@ -33,7 +32,7 @@ export function CourseDialog() {
     setIsStarting(true);
     try {
       await startCourse(course._id);
-      showToast(isMine ? t.already : fill(t.added, { title: course.title }));
+      showToast(isMine ? t.already : fill(t.added, { title: getName(course.title) }));
       close();
       router.push('/learn');
     } finally {
@@ -58,6 +57,8 @@ export function CourseDialog() {
 
 // Мои курсы: в окне и в профиле
 export function MyCourses({ onOpen }) {
+  const { ui } = useLocale();
+  const t = ui.cabinet.courses;
   const { courses, current } = useCabinet();
 
   return (

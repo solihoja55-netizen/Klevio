@@ -5,19 +5,17 @@ import { Select } from '@/components/ui/Select';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { Textarea } from '@/components/ui/Textarea';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { ErrorText, useConfirm } from './ConfirmDialog';
 
-const t = ru.admin.course;
-const LEVELS = Object.entries(ru.admin.levels).map(([code, name]) => ({ code, name }));
-
 // У языков и шахмат раздел, уровень и значок не меняются: их задаёт направление курса
 export function CourseForm({ course, onChange }) {
+  const { ui, fill, getName } = useLocale();
+  const t = ui.admin.course;
   const { showToast } = useAdmin();
   const { ask, dialog } = useConfirm();
   const { isSending, error, run } = useAction();
@@ -36,7 +34,7 @@ export function CourseForm({ course, onChange }) {
   function askDelete() {
     ask({
       title: t.deleteTitle,
-      text: fill(t.deleteText, { title: course.title }),
+      text: fill(t.deleteText, { title: getName(course.title) }),
       confirmText: t.delete,
       async onConfirm() {
         await api('DELETE', `/admin/courses/${course._id}`);
@@ -61,7 +59,7 @@ export function CourseForm({ course, onChange }) {
         <ErrorText error={error} />
         <div className={styles.row}>
           <Button type="submit" disabled={isSending}>
-            {isSending ? ru.admin.sending : t.save}
+            {isSending ? ui.admin.sending : t.save}
           </Button>
           {course.lessons.length === 0 && (
             <Button variant="danger" onClick={askDelete}>
@@ -78,18 +76,24 @@ export function CourseForm({ course, onChange }) {
 }
 
 function GeneralFields({ course }) {
+  const { ui, getName } = useLocale();
+  const t = ui.admin.course;
+  const LEVELS = Object.entries(ui.admin.levels).map(([code, name]) => ({ code, name }));
   const categories = useApi('/admin/categories');
   // Пока список не пришёл, в нём есть хотя бы нынешний раздел
-  const options = (categories.data ?? [course.category]).map(({ _id, name }) => ({ code: _id, name }));
+  const options = (categories.data ?? [course.category]).map(({ _id, name }) => ({
+    code: _id,
+    name: getName(name),
+  }));
 
   return (
     <>
       <Select
         key={categories.data ? 'ready' : 'loading'}
-        label={ru.admin.courses.category}
+        label={ui.admin.courses.category}
         name="categoryId"
         defaultValue={course.categoryId}
-        placeholder={ru.admin.courses.chooseCategory}
+        placeholder={ui.admin.courses.chooseCategory}
         options={options}
       />
       <Select

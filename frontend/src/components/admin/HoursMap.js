@@ -1,8 +1,6 @@
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './HoursMap.module.css';
 
-const t = ru.admin.overview;
 const HOURS = Array.from({ length: 12 }, (_, i) => i * 2); // 0, 2, … 22
 
 function formatHours(hour) {
@@ -12,13 +10,15 @@ function formatHours(hour) {
 // Чем темнее клетка, тем больше учеников занималось в это время.
 // hours: [{ weekday: 1–7, hour, count }], пустых клеток в ответе нет
 export function HoursMap({ hours }) {
+  const { ui, fill, plural } = useLocale();
+  const t = ui.admin.overview;
   const counts = new Map(hours.map(({ weekday, hour, count }) => [`${weekday}-${hour}`, count]));
   const max = Math.max(...hours.map(({ count }) => count));
   const best = hours.find(({ count }) => count === max);
 
   return (
     <>
-      <div className={styles.map} role="img" aria-label={t.hours}>
+      <div className={styles.map} dir="ltr" role="img" aria-label={t.hours}>
         {t.weekdays.map((name, i) => (
           <Row key={name} name={name} weekday={i + 1} counts={counts} max={max} />
         ))}

@@ -1,20 +1,19 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { readSaved, save } from '@/lib/chess/saved';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { DailyPuzzle } from '../DailyPuzzle';
 import { PageState } from '../PageState';
 import styles from './Chess.module.css';
 import { TrainingPuzzle } from './TrainingPuzzle';
 
-const t = ru.cabinet.chessRoom;
-
 // Вкладка «Задачи». Первая — задача дня: её проверяет сервер, за неё 2 алмаза.
 // Остальные для тренировки, их проверяет браузер
 export function ChessPuzzles() {
+  const { ui, fill } = useLocale();
+  const t = ui.cabinet.chessRoom;
   const { user, tasks } = useCabinet();
   const state = useApi('/rewards/puzzles');
   const isDailyDone = tasks.data?.puzzle.isDone;

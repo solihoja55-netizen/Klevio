@@ -71,7 +71,7 @@
 }
 
 .count {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0 9px;
   border-radius: 12px;
   background: #ffc83d;
@@ -121,7 +121,7 @@
 }
 
 a.link {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 
 .toast {
@@ -151,7 +151,7 @@ a.link {
   }
 
   a.link {
-    margin-right: 0;
+    margin-inline-end: 0;
   }
 }
 

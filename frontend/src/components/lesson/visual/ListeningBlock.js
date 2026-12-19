@@ -1,8 +1,6 @@
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { VoiceProblem } from './Block';
 import styles from './ListeningBlock.module.css';
-
-const t = ru.lesson.visual;
 
 // Высота и задержка палочек «волны». Числа подобраны, чтобы палочки были разными
 const WAVE = Array.from({ length: 44 }, (item, i) => ({
@@ -10,13 +8,14 @@ const WAVE = Array.from({ length: 44 }, (item, i) => ({
   '--delay': `-${((i * 0.13) % 1).toFixed(2)}s`,
 }));
 
-const SPEEDS = [
-  { text: t.normal, isSlow: false },
-  { text: t.slow, isSlow: true },
-];
-
 // Читает вслух текст из блока «Читаем». Скорость действует и на слова с примерами
 export function ListeningBlock({ lines, speech }) {
+  const { ui } = useLocale();
+  const t = ui.lesson.visual;
+  const SPEEDS = [
+    { text: t.normal, isSlow: false },
+    { text: t.slow, isSlow: true },
+  ];
   const isPlaying = speech.isPlaying('reading');
 
   function handlePlay() {

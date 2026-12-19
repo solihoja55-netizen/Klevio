@@ -1,7 +1,7 @@
 import { UsersView } from '@/components/admin/UsersView';
-import ru from '@/locales/ru.json';
+import { adminTitleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.admin.nav.users };
+export const generateMetadata = adminTitleOf((admin) => admin.nav.users);
 
 export default function AdminUsersPage() {
   return <UsersView />;

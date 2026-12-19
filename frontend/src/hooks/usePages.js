@@ -6,16 +6,16 @@ import { useApi } from './useApi';
 // для другого списка ставьте другой key
 export function usePages(path) {
   const first = useApi(path);
-  const [extra, setExtra] = useState({ rows: [], page: 1, isSending: false, error: '' });
+  const [extra, setExtra] = useState({ rows: [], page: 1, isSending: false, error: null });
 
   async function loadMore() {
     const page = extra.page + 1;
-    setExtra((state) => ({ ...state, isSending: true, error: '' }));
+    setExtra((state) => ({ ...state, isSending: true, error: null }));
     try {
       const { data } = await api('GET', `${path}${path.includes('?') ? '&' : '?'}page=${page}`);
-      setExtra((state) => ({ rows: [...state.rows, ...data], page, isSending: false, error: '' }));
+      setExtra((state) => ({ rows: [...state.rows, ...data], page, isSending: false, error: null }));
     } catch (error) {
-      setExtra((state) => ({ ...state, isSending: false, error: error.message }));
+      setExtra((state) => ({ ...state, isSending: false, error }));
     }
   }
 

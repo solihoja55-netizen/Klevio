@@ -1,7 +1,7 @@
 import { TestView } from '@/components/test/TestView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.test.pageTitle };
+export const generateMetadata = titleOf((ui) => ui.test.pageTitle);
 
 export default async function TestPage({ params }) {
   const { id } = await params;

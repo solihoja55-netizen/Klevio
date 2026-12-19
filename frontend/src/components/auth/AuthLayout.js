@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
 import { SlowNote } from '@/components/ui/SlowNote';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './AuthLayout.module.css';
 
 const MOODS = { idle: 'idle', sending: 'talking', error: 'sad', success: 'win' };
@@ -13,6 +13,7 @@ const MOODS = { idle: 'idle', sending: 'talking', error: 'sad', success: 'win' }
 // Герой слева, форма справа. Вход и регистрация отличаются только полями и текстами.
 // top — что показать над формой, card — карточка вместо площадки с героем
 export function AuthLayout({ hero, top, card, texts, form, onSubmit, linkText, linkHref, question, children }) {
+  const { ui, getErrorText } = useLocale();
   const { stage, errors, formRef, handleChange, isChecking } = form;
 
   if (isChecking) {
@@ -43,13 +44,13 @@ export function AuthLayout({ hero, top, card, texts, form, onSubmit, linkText, l
               {children}
               {errors.form && (
                 <p className={styles.error} role="alert">
-                  {errors.form}
+                  {getErrorText(errors.form)}
                 </p>
               )}
               <Button type="submit">{stage === 'sending' ? texts.sending : texts.submit}</Button>
             </fieldset>
             <p className={styles.status} role="status">
-              {stage === 'success' && <strong className={styles.success}>{ru.auth.success}</strong>}
+              {stage === 'success' && <strong className={styles.success}>{ui.auth.success}</strong>}
               <SlowNote isWaiting={stage === 'sending'} />
             </p>
           </form>

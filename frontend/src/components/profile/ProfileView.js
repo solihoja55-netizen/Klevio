@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { MyCourses } from '@/components/cabinet/CourseDialog';
+import { LocaleButton } from '@/components/layout/LocaleButton';
 import { Button } from '@/components/ui/Button';
 import { Diamond } from '@/components/ui/Diamond';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -10,17 +11,16 @@ import { Loader } from '@/components/ui/Loader';
 import { Tag } from '@/components/ui/Tag';
 import { useAuth } from '@/context/AuthContext';
 import { useCabinet } from '@/context/CabinetContext';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { DiamondHistory } from './DiamondHistory';
 import { HeroPicker } from './HeroPicker';
 import { ProfileForm } from './ProfileForm';
 import styles from './ProfileView.module.css';
 import { ThemePicker } from './ThemePicker';
 
-const t = ru.profile;
-
 export function ProfileView() {
+  const { ui, fill } = useLocale();
+  const t = ui.profile;
   const { user, courses } = useCabinet();
 
   return (
@@ -53,6 +53,10 @@ export function ProfileView() {
         <DiamondHistory key={`${user.diamonds.earned}-${user.diamonds.balance}`} />
       </section>
       <section>
+        <h2>{ui.locale.button}</h2>
+        <LocaleButton withName />
+      </section>
+      <section>
         <h2>{t.theme}</h2>
         <ThemePicker />
       </section>
@@ -62,6 +66,8 @@ export function ProfileView() {
 }
 
 function Courses() {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.profile;
   const { courses, selectCourse, setDialog } = useCabinet();
   const router = useRouter();
 
@@ -71,7 +77,7 @@ function Courses() {
   }
 
   if (courses.error) {
-    return <ErrorState text={courses.error.message} onRetry={courses.reload} />;
+    return <ErrorState text={getErrorText(courses.error)} onRetry={courses.reload} />;
   }
   if (!courses.data) {
     return <Loader />;
@@ -80,13 +86,15 @@ function Courses() {
     <>
       {courses.data.length > 0 ? <MyCourses onOpen={open} /> : <p>{t.noCourses}</p>}
       <Button onClick={() => setDialog('all')}>
-        {courses.data.length > 0 ? ru.cabinet.courses.another : ru.home.team.choose}
+        {courses.data.length > 0 ? ui.cabinet.courses.another : ui.home.team.choose}
       </Button>
     </>
   );
 }
 
 function LogoutButton() {
+  const { ui } = useLocale();
+  const t = ui.profile;
   const { logout } = useAuth();
   const { showToast } = useCabinet();
   const [isSending, setIsSending] = useState(false);
@@ -96,14 +104,14 @@ function LogoutButton() {
     try {
       await logout(); // после выхода кабинет закроется сам
     } catch {
-      showToast(ru.header.logoutError);
+      showToast(ui.header.logoutError);
       setIsSending(false);
     }
   }
 
   return (
     <Button variant="plain" onClick={handleClick} disabled={isSending}>
-      {isSending ? ru.header.loggingOut : t.logout}
+      {isSending ? ui.header.loggingOut : t.logout}
     </Button>
   );
 }

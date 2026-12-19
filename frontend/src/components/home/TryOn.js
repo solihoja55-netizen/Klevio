@@ -4,13 +4,13 @@ import { useState } from 'react';
 import { Character } from '@/components/character/Character';
 import { BACKGROUNDS, FRAMES, LIMBS } from '@/components/character/decor';
 import { Section } from '@/components/ui/Section';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { SectionTitle } from './SectionTitle';
 import styles from './TryOn.module.css';
 
-const t = ru.home.tryOn;
-
 export function TryOn() {
+  const { ui } = useLocale();
+  const t = ui.home.tryOn;
   const [frame, setFrame] = useState(null);
   const [background, setBackground] = useState(null);
 
@@ -38,6 +38,8 @@ export function TryOn() {
 
 // Ряд цветных кружков. Повторное нажатие снимает выбранное
 function Swatches({ title, colors, selected, onSelect }) {
+  const { ui } = useLocale();
+  const t = ui.home.tryOn;
   return (
     <>
       <h3 className={styles.subtitle}>{title}</h3>

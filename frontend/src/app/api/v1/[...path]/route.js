@@ -33,7 +33,7 @@ function makeRequestHeaders(request) {
 
 function errorResponse(status, code) {
   return Response.json(
-    { error: { code, message: 'Сервер не отвечает, попробуйте позже' } },
+    { error: { code, message: 'Backend does not answer' } },
     { status, headers: { 'Cache-Control': 'no-store' } },
   );
 }

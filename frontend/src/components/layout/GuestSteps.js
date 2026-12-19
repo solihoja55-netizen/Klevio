@@ -1,14 +1,14 @@
 'use client';
 
 import { useAuth } from '@/context/AuthContext';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './GuestSteps.module.css';
 
 const STEPS = [1, 2, 3];
 
 // Путь гостя: выбрать раздел, посмотреть курс, создать аккаунт. Тому, кто вошёл, он не нужен
 export function GuestSteps({ step }) {
+  const { ui, fill } = useLocale();
   const { status } = useAuth();
   if (status === 'user') {
     return null;
@@ -17,7 +17,7 @@ export function GuestSteps({ step }) {
     <div
       className={styles.steps}
       role="img"
-      aria-label={fill(ru.guest.step, { step, total: STEPS.length })}
+      aria-label={fill(ui.guest.step, { step, total: STEPS.length })}
     >
       {STEPS.map((number) => (
         <i key={number} className={number <= step ? styles.done : ''} />

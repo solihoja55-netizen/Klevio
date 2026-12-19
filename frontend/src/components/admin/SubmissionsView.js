@@ -9,22 +9,21 @@ import { MoreButton } from '@/components/ui/MoreButton';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { Textarea } from '@/components/ui/Textarea';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { usePages } from '@/hooks/usePages';
 import { api } from '@/lib/api';
-import { formatDateTime } from '@/lib/dates';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { ErrorText } from './ConfirmDialog';
 import { HeroIcon } from './HeroIcon';
 import reviewStyles from './SubmissionsView.module.css';
 import { Tabs } from './Tabs';
 
-const t = ru.admin.submissions;
 const EMPTY_REVIEW = { score: '', feedback: '' };
 
 export function SubmissionsView() {
+  const { ui } = useLocale();
+  const t = ui.admin.submissions;
   const { counts, refreshCounts } = useAdmin();
   const [status, setStatus] = useState('submitted');
   const [attempt, setAttempt] = useState(0);
@@ -45,7 +44,7 @@ export function SubmissionsView() {
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.submissions}</h1>
+        <h1>{ui.admin.nav.submissions}</h1>
       </div>
       <Tabs
         label={t.tabsLabel}
@@ -70,6 +69,8 @@ export function SubmissionsView() {
 }
 
 function SubmissionList({ status, reviews, setReviews, onReviewed, onReload }) {
+  const { ui, formatDateTime } = useLocale();
+  const t = ui.admin.submissions;
   const state = usePages(`/admin/submissions?status=${status}&limit=20`);
   const [chosenId, setChosenId] = useState(null);
   const detailsRef = useRef(null);
@@ -130,6 +131,8 @@ function SubmissionList({ status, reviews, setReviews, onReviewed, onReload }) {
 }
 
 function Details({ submission, review, onChange, onReviewed, onReload }) {
+  const { ui, fill, getName } = useLocale();
+  const t = ui.admin.submissions;
   const { userId: user, assignmentId: assignment, text, url, status, score, feedback } = submission;
   const lesson = assignment?.lessonId;
 
@@ -137,7 +140,7 @@ function Details({ submission, review, onChange, onReviewed, onReload }) {
     <>
       <h2>{user?.name ?? t.noUser}</h2>
       <p className={styles.soft}>
-        {[lesson?.courseId?.title, lesson?.title, assignment?.title].filter(Boolean).join(' · ')}
+        {[getName(lesson?.courseId?.title), lesson?.title, assignment?.title].filter(Boolean).join(' · ')}
       </p>
       <p className={reviewStyles.task}>{assignment?.description}</p>
       <div className={reviewStyles.answer}>
@@ -171,13 +174,15 @@ function Details({ submission, review, onChange, onReviewed, onReload }) {
 }
 
 function ReviewForm({ submission, review, onChange, onReviewed, onReload }) {
+  const { ui, fill } = useLocale();
+  const t = ui.admin.submissions;
   const { showToast } = useAdmin();
   const { isSending, error, run } = useAction();
-  const [problem, setProblem] = useState('');
+  const [problem, setProblem] = useState(null); // имя текста в словаре
   const max = submission.assignmentId.maxScore;
 
   async function send(body, done) {
-    setProblem('');
+    setProblem(null);
     const isSaved = await run(() =>
       // version: если ученик успел изменить работу, сервер не примет оценку за старый вариант
       api('PATCH', `/admin/submissions/${submission._id}`, { ...body, version: submission.version }),
@@ -192,7 +197,7 @@ function ReviewForm({ submission, review, onChange, onReviewed, onReload }) {
     event.preventDefault();
     const score = Number(review.score);
     if (review.score === '' || !Number.isInteger(score) || score < 0 || score > max) {
-      setProblem(fill(t.scoreError, { max }));
+      setProblem('scoreError');
       return;
     }
     send({ status: 'graded', score, feedback: review.feedback }, t.graded);
@@ -200,7 +205,7 @@ function ReviewForm({ submission, review, onChange, onReviewed, onReload }) {
 
   function giveBack() {
     if (!review.feedback.trim()) {
-      setProblem(t.feedbackError);
+      setProblem('feedbackError');
       return;
     }
     send({ status: 'returned', feedback: review.feedback }, t.returned);
@@ -228,7 +233,7 @@ function ReviewForm({ submission, review, onChange, onReviewed, onReload }) {
       />
       {problem && (
         <p className={styles.error} role="alert">
-          {problem}
+          {fill(t[problem], { max })}
         </p>
       )}
       <ErrorText error={error} />
@@ -238,7 +243,7 @@ function ReviewForm({ submission, review, onChange, onReviewed, onReload }) {
         ) : (
           <>
             <Button type="submit" disabled={isSending}>
-              {isSending ? ru.admin.sending : t.grade}
+              {isSending ? ui.admin.sending : t.grade}
             </Button>
             <Button variant="plain" onClick={giveBack} disabled={isSending}>
               {t.giveBack}

@@ -1,12 +1,12 @@
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
-import ru from '@/locales/ru.json';
-
-const t = ru.admin.user;
-const TERMS = Object.entries(t.terms).map(([code, name]) => ({ code, name }));
+import { useLocale } from '@/context/LocaleContext';
 
 // Поля окна блокировки: причина и срок
 export function BlockFields() {
+  const { ui } = useLocale();
+  const t = ui.admin.user;
+  const TERMS = Object.entries(t.terms).map(([code, name]) => ({ code, name }));
   return (
     <>
       <Textarea

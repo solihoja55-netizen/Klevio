@@ -1,7 +1,7 @@
 import { LearnView } from '@/components/cabinet/LearnView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.cabinet.nav.learn };
+export const generateMetadata = titleOf((ui) => ui.cabinet.nav.learn);
 
 export default function LearnPage() {
   return <LearnView />;

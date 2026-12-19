@@ -37,7 +37,7 @@ export function useCourseProgress(course) {
       setState({ stage: 'started', progress: data });
       return true;
     } catch (error) {
-      setState({ stage: 'new', startError: error.message });
+      setState({ stage: 'new', startError: error });
       return false;
     }
   }

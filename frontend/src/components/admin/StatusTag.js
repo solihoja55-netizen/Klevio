@@ -1,9 +1,10 @@
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './Admin.module.css';
 
 const TONES = { published: styles.good, soon: styles.warm, hidden: '' };
 
 // Статус курса
 export function StatusTag({ status }) {
-  return <span className={`${styles.tag} ${TONES[status]}`}>{ru.admin.statuses[status]}</span>;
+  const { ui } = useLocale();
+  return <span className={`${styles.tag} ${TONES[status]}`}>{ui.admin.statuses[status]}</span>;
 }

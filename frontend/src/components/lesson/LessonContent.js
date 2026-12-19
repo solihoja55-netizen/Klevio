@@ -3,11 +3,11 @@ import { BackLink } from '@/components/course/BackLink';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { Section } from '@/components/ui/Section';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { ChessBoard } from './ChessBoard';
+import { ContentLanguage, getContentLang } from './ContentLanguage';
 import { FavoriteButton } from './FavoriteButton';
 import { Homework } from './Homework';
 import styles from './LessonContent.module.css';
@@ -18,9 +18,9 @@ import { NoteEditor } from './NoteEditor';
 import { VisualLesson } from './visual/VisualLesson';
 import { WordCards } from './WordCards';
 
-const t = ru.lesson;
-
 export function LessonContent({ initialLesson, userId }) {
+  const { ui, fill } = useLocale();
+  const t = ui.lesson;
   const { selectCourse, refresh } = useCabinet();
   const [lesson, setLesson] = useState(initialLesson);
   usePageTitle(lesson.title);
@@ -75,16 +75,27 @@ export function LessonContent({ initialLesson, userId }) {
 
 // Урок без оформления: обычный текст и карточки слов
 function PlainLesson({ lesson, position }) {
+  const { ui } = useLocale();
+  const t = ui.lesson;
   const { course, words } = lesson;
 
   return (
     <>
       <BackLink href="/learn" text={t.toLessons} />
-      <h1 className={styles.title}>{lesson.title}</h1>
+      <h1 className={styles.title} lang={getContentLang(course.track)} dir="auto">
+        {lesson.title}
+      </h1>
       <p className={styles.position}>{position}</p>
+      <ContentLanguage track={course.track} />
       <FavoriteButton lessonId={lesson._id} initialIsFavorite={lesson.isFavorite} />
       <Section>
-        {lesson.content.trim() ? <LessonText text={lesson.content} /> : <p>{t.empty}</p>}
+        {lesson.content.trim() ? (
+          <div lang={getContentLang(course.track)} dir="ltr">
+            <LessonText text={lesson.content} />
+          </div>
+        ) : (
+          <p>{t.empty}</p>
+        )}
         {lesson.images.map((image, i) => (
           <Figure key={i} src={image.url} caption={image.alt} />
         ))}

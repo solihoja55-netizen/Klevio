@@ -3,28 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 import { saveCurrentCourse } from '@/lib/currentCourse';
+import { toFieldErrors } from '@/lib/errors';
 import { getHome } from '@/lib/safePath';
 import { getSessionUserId } from '@/lib/session';
-import ru from '@/locales/ru.json';
 
 const JOY_MS = 1200; // столько герой радуется, прежде чем откроется страница
-
-// Ошибки API → { поле: текст }. Ключ form — ошибка всей формы
-function toErrors(error, fields, noAnswerText) {
-  if (error.isUnavailable) {
-    return { form: noAnswerText };
-  }
-  if (error.code === 'EMAIL_TAKEN') {
-    return { email: error.message };
-  }
-
-  const errors = {};
-  for (const { field, message } of error.details ?? []) {
-    const key = fields.includes(field) ? field : 'form';
-    errors[key] ??= message; // у одного поля показываем одну ошибку
-  }
-  return Object.keys(errors).length > 0 ? errors : { form: error.message };
-}
 
 // Вошли с выбранным курсом: начинаем его и возвращаем страницу, которую открыть.
 // Аккаунт уже есть, поэтому неудача здесь не ошибка формы: на странице курса его можно начать снова
@@ -41,7 +24,7 @@ async function startCourse(courseId) {
 // Общая логика входа и регистрации. courseId — курс, который выбрали до входа.
 // nextPath — страница, с которой пришли. Её нет: ученика ведём в кабинет, админа в админ-панель
 // stage: idle (заполняют), sending (ждём ответ), error, success
-export function useAuthForm({ send, nextPath, courseId, noAnswerText = ru.error.noAnswer }) {
+export function useAuthForm({ send, nextPath, courseId }) {
   const { user, status } = useAuth();
   const router = useRouter();
   const formRef = useRef(null);
@@ -84,7 +67,7 @@ export function useAuthForm({ send, nextPath, courseId, noAnswerText = ru.error.
     try {
       await send(values);
     } catch (error) {
-      fail(toErrors(error, Object.keys(values), noAnswerText));
+      fail(toFieldErrors(error, Object.keys(values)));
       return;
     }
     if (courseId) {

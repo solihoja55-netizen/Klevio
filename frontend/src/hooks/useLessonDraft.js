@@ -18,7 +18,8 @@ export function useLessonDraft(lessonId, userId) {
   const path = `/admin/lessons/${lessonId}/editor`;
   const [state, setState] = useState(LOADING);
   const [isSending, setIsSending] = useState(false);
-  const [errors, setErrors] = useState([]);
+  const [errors, setErrors] = useState([]); // что нашли сами, ещё до отправки
+  const [serverError, setServerError] = useState(null);
   const [isStored, setIsStored] = useState(true); // запомнил ли браузер правки
 
   // Показывает урок с сервера. Если с прошлого раза остались правки, возвращает их в поля
@@ -72,6 +73,7 @@ export function useLessonDraft(lessonId, userId) {
     const hasChanges = !isSameDraft(next, toDraft(lesson));
     setIsStored(writeLessonDraft(userId, lessonId, hasChanges ? next : null));
     setErrors([]);
+    setServerError(null);
     setState((old) => ({ ...old, draft: next }));
   }
 
@@ -79,6 +81,7 @@ export function useLessonDraft(lessonId, userId) {
   async function save() {
     const found = findErrors(draft);
     setErrors(found);
+    setServerError(null);
     if (found.length > 0 || isSending) {
       return false;
     }
@@ -90,7 +93,7 @@ export function useLessonDraft(lessonId, userId) {
       open(data);
       return true;
     } catch (error) {
-      setErrors(getTexts(error));
+      setServerError(error);
       if (error.code === 'LESSON_CHANGED') {
         await showConflict();
       }
@@ -104,7 +107,7 @@ export function useLessonDraft(lessonId, userId) {
   async function showConflict() {
     try {
       const { data } = await api('GET', path, null, { ownerId: userId });
-      setErrors([]);
+      setServerError(null);
       setState((old) => ({ ...old, lesson: data }));
     } catch {
       // Останется текст ошибки, сохранить можно попробовать ещё раз
@@ -119,6 +122,7 @@ export function useLessonDraft(lessonId, userId) {
     isSending,
     isStored,
     errors,
+    serverError,
     change: (changes) => setDraft({ ...draft, ...changes }),
     save,
     reset: () => {
@@ -129,9 +133,4 @@ export function useLessonDraft(lessonId, userId) {
     keepMine: () => setDraft({ ...draft, version: lesson.version }),
     forget: () => writeLessonDraft(userId, lessonId, null),
   };
-}
-
-function getTexts(error) {
-  const fields = Array.isArray(error.details) ? error.details : [];
-  return fields.length > 0 ? [...new Set(fields.map(({ message }) => message))] : [error.message];
 }

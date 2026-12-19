@@ -5,18 +5,17 @@ import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { ErrorText, useConfirm } from './ConfirmDialog';
 import { HeroIcon } from './HeroIcon';
 
-const t = ru.admin.categories;
-
 export function CategoriesView() {
+  const { ui, fill, plural, getName } = useLocale();
+  const t = ui.admin.categories;
   const state = useApi('/admin/categories');
   const { showToast } = useAdmin();
   const { ask, dialog } = useConfirm();
@@ -34,7 +33,7 @@ export function CategoriesView() {
     ask({
       title: t.renameTitle,
       text: t.renameText,
-      confirmText: ru.admin.save,
+      confirmText: ui.admin.save,
       async onConfirm(values) {
         await api('PATCH', `/admin/categories/${_id}`, values);
         await state.refresh();
@@ -49,7 +48,7 @@ export function CategoriesView() {
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.categories}</h1>
+        <h1>{ui.admin.nav.categories}</h1>
       </div>
       <p className={styles.soft}>{t.text}</p>
       <ErrorText error={moving.error} />
@@ -60,13 +59,13 @@ export function CategoriesView() {
               <li key={category._id} className={styles.item}>
                 <HeroIcon hero={getCategoryHero(category.slug)} />
                 <span className={styles.itemText}>
-                  <strong>{category.name}</strong>
-                  <span>{plural(category.courseCount, ru.courseCount)}</span>
+                  <strong>{getName(category.name)}</strong>
+                  <span>{plural(category.courseCount, ui.courseCount)}</span>
                 </span>
                 <span className={styles.row}>
                   <Button
                     variant="plain"
-                    aria-label={fill(ru.admin.moveUp, { title: category.name })}
+                    aria-label={fill(ui.admin.moveUp, { title: getName(category.name) })}
                     disabled={index === 0 || moving.isSending}
                     onClick={() => moveUp(category, index)}
                   >

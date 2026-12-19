@@ -1,7 +1,7 @@
 import { ProfileView } from '@/components/profile/ProfileView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.cabinet.nav.profile };
+export const generateMetadata = titleOf((ui) => ui.cabinet.nav.profile);
 
 export default function ProfilePage() {
   return <ProfileView />;

@@ -6,21 +6,21 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
 import { useAuth } from '@/context/AuthContext';
+import { useLocale } from '@/context/LocaleContext';
 import { withNext } from '@/lib/safePath';
-import ru from '@/locales/ru.json';
 import styles from './GuestNotice.module.css';
-
-const t = ru.auth.only;
 
 // Что видит в кабинете тот, кто ещё не вошёл. После входа он вернётся на path
 export function GuestNotice({ title, path }) {
+  const { ui } = useLocale();
+  const t = ui.auth.only;
   const { status, restore } = useAuth();
 
   return (
     <Section>
       {status === 'loading' && <Loader />}
       {status === 'error' && (
-        <ErrorState titleAs="h1" text={ru.error.noAnswer} onRetry={restore} />
+        <ErrorState titleAs="h1" text={ui.error.noAnswer} onRetry={restore} />
       )}
       {status === 'guest' && (
         <EmptyState titleAs="h1" title={title} text={t.text}>

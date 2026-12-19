@@ -1,7 +1,7 @@
 import { Catalog } from '@/components/course/Catalog';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.catalog.pageTitle };
+export const generateMetadata = titleOf((ui) => ui.catalog.pageTitle);
 
 export default function CoursesPage() {
   return <Catalog />;

@@ -1,10 +1,10 @@
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './cards.module.css';
 import { CourseCard } from './CourseCard';
 
 // getHero(course) → герой карточки. total: сколько курсов всего, если пришли не все
 export function CourseGrid({ courses, total, getHero }) {
+  const { ui, fill } = useLocale();
   return (
     <>
       <ul className={`${styles.grid} ${styles.courses}`}>
@@ -15,7 +15,7 @@ export function CourseGrid({ courses, total, getHero }) {
         ))}
       </ul>
       {total > courses.length && (
-        <p className={styles.note}>{fill(ru.catalog.partial, { shown: courses.length, total })}</p>
+        <p className={styles.note}>{fill(ui.catalog.partial, { shown: courses.length, total })}</p>
       )}
     </>
   );

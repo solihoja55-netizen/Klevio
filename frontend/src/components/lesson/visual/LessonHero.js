@@ -21,10 +21,10 @@ export function LessonHero({
       <div className={styles.hero} style={HERO_THEMES[visual.hero]}>
         <div className={styles.text}>
           {children}
-          <Title className={styles.title}>
+          <Title className={styles.title} dir="auto">
             <ForeignText text={title} lang={lang} />
           </Title>
-          <p>
+          <p dir="auto">
             <ForeignText text={visual.lead} lang={lang} />
           </p>
           {position && <p className={styles.position}>{position}</p>}
@@ -37,7 +37,7 @@ export function LessonHero({
           <div className={styles.main}>
             <Character hero={visual.hero} state="talking" decorative />
           </div>
-          <p className={styles.bubble} lang={lang}>
+          <p className={styles.bubble} lang={lang} dir="auto">
             <Emphasis text={visual.bubble} />
           </p>
         </div>

@@ -1,4 +1,4 @@
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './Block.module.css';
 
 // Пронумерованный блок урока. action — кнопка справа от заголовка
@@ -19,9 +19,10 @@ export function Block({ number, title, action, children }) {
 
 // Сообщение появляется в том блоке, где нажали
 export function VoiceProblem() {
+  const { ui } = useLocale();
   return (
     <p className={styles.problem} role="alert">
-      {ru.lesson.noVoice}
+      {ui.lesson.noVoice}
     </p>
   );
 }

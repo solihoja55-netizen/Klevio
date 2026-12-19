@@ -8,21 +8,18 @@ import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { useApi } from '@/hooks/useApi';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
 import { readLessonDraft } from '@/lib/lessonDraft';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { ErrorText, useConfirm } from './ConfirmDialog';
 import { CourseForm } from './CourseForm';
 import courseStyles from './CourseView.module.css';
 import { HeroIcon } from './HeroIcon';
 import { StatusTag } from './StatusTag';
-
-const t = ru.admin.course;
 
 // Какой статус можно поставить из нынешнего
 const NEXT_STATUSES = {
@@ -32,8 +29,10 @@ const NEXT_STATUSES = {
 };
 
 export function CourseView({ id }) {
+  const { ui, getName } = useLocale();
+  const t = ui.admin.course;
   const state = useApi(`/admin/courses/${id}`);
-  usePageTitle(state.data?.title);
+  usePageTitle(getName(state.data?.title));
 
   return (
     <>
@@ -57,6 +56,8 @@ export function CourseView({ id }) {
 }
 
 function CourseHead({ course, onChange }) {
+  const { ui, getName } = useLocale();
+  const t = ui.admin.course;
   const { showToast } = useAdmin();
   const { ask, dialog } = useConfirm();
   const isReady = course.readiness.every(({ isDone }) => isDone);
@@ -79,7 +80,7 @@ function CourseHead({ course, onChange }) {
     <div className={styles.head}>
       <div className={styles.row}>
         <HeroIcon hero={getCategoryHero(course.category?.slug)} />
-        <h1>{course.title}</h1>
+        <h1>{getName(course.title)}</h1>
         <StatusTag status={course.status} />
       </div>
       <div className={styles.row}>
@@ -101,6 +102,8 @@ function CourseHead({ course, onChange }) {
 
 // Что должно быть готово, чтобы открыть курс. То же самое проверяет сервер
 function Readiness({ course }) {
+  const { ui, plural } = useLocale();
+  const t = ui.admin.course;
   const isReady = course.readiness.every(({ isDone }) => isDone);
 
   return (
@@ -122,11 +125,13 @@ function Readiness({ course }) {
   );
 }
 
-function describe({ hasText, questionCount, assignmentCount }) {
+function describe({ hasText, questionCount, assignmentCount }, locale) {
+  const { ui, fill, plural } = locale;
+  const t = ui.admin.course;
   return [
     hasText ? t.text : t.noText,
     questionCount > 0
-      ? fill(t.test, { questions: plural(questionCount, ru.lesson.finish.questions) })
+      ? fill(t.test, { questions: plural(questionCount, ui.lesson.finish.questions) })
       : t.noTest,
     assignmentCount > 0 && t.homework,
   ]
@@ -135,6 +140,9 @@ function describe({ hasText, questionCount, assignmentCount }) {
 }
 
 function Lessons({ course, onChange }) {
+  const locale = useLocale();
+  const { ui, fill } = locale;
+  const t = ui.admin.course;
   const { user } = useAdmin();
   const { ask, dialog } = useConfirm();
   const router = useRouter();
@@ -159,7 +167,7 @@ function Lessons({ course, onChange }) {
     ask({
       title: t.newLesson,
       text: t.newLessonText,
-      confirmText: ru.admin.courses.create,
+      confirmText: ui.admin.courses.create,
       async onConfirm({ title }) {
         const { data } = await api('POST', '/admin/lessons', { courseId: course._id, title });
         router.push(`/admin/lessons/${data._id}`);
@@ -181,7 +189,7 @@ function Lessons({ course, onChange }) {
             </span>
             <span className={styles.itemText}>
               <strong>{lesson.title}</strong>
-              <span>{describe(lesson)}</span>
+              <span>{describe(lesson, locale)}</span>
             </span>
             {draftIds.includes(lesson._id) && (
               <span className={`${styles.tag} ${styles.warm}`}>{t.draft}</span>
@@ -189,7 +197,7 @@ function Lessons({ course, onChange }) {
             <span className={styles.row}>
               <Button
                 variant="plain"
-                aria-label={fill(ru.admin.moveUp, { title: lesson.title })}
+                aria-label={fill(ui.admin.moveUp, { title: lesson.title })}
                 disabled={index === 0 || moving.isSending}
                 onClick={() => moveUp(lesson, index)}
               >

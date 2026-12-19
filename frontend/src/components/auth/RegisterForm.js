@@ -6,23 +6,22 @@ import { CourseCardBig } from '@/components/course/CourseCardBig';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { GuestSteps } from '@/components/layout/GuestSteps';
 import { useAuth } from '@/context/AuthContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
 import { withCourse } from '@/lib/safePath';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { AuthLayout } from './AuthLayout';
 import { LocationFields } from './LocationFields';
 import { useAuthForm } from './useAuthForm';
 
-const t = ru.auth.register;
-
 // Регистрация после «Начать учиться». Курс начнётся сам, а его герой станет героем ученика
 export function RegisterForm({ courseId }) {
+  const { ui, fill, getName } = useLocale();
+  const t = ui.auth.register;
   const { register, updateUser } = useAuth();
   const { data: course } = useApi(`/courses/${courseId}`); // не загрузился — форма работает и без него
   const hero = getCategoryHero(course?.category?.slug);
-  const form = useAuthForm({ send, courseId, noAnswerText: t.noAnswer });
+  const form = useAuthForm({ send, courseId });
   const { errors } = form;
 
   const locations = useApi('/locations');
@@ -30,7 +29,12 @@ export function RegisterForm({ courseId }) {
   const regions = locations.data?.find((item) => item.code === country)?.regions ?? [];
 
   async function send(values) {
-    await register(values);
+    try {
+      await register(values);
+    } catch (error) {
+      // Ответ потерялся, но аккаунт мог создаться: советуем попробовать войти
+      throw error.isUnavailable ? { code: 'REGISTER_NO_ANSWER' } : error;
+    }
     if (course) {
       // Мелочь, ради которой нельзя сорвать регистрацию: героя можно сменить в профиле
       await api('PATCH', '/users/me', { hero }).then(({ data }) => updateUser(data), () => {});
@@ -44,11 +48,11 @@ export function RegisterForm({ courseId }) {
 
     // Для сервера страна необязательна, но без неё ученик не попадёт в топ страны
     if (!country) {
-      form.fail({ country: t.countryRequired });
+      form.fail({ country: { code: 'COUNTRY_REQUIRED' } });
       return;
     }
     if (regions.length > 0 && !region) {
-      form.fail({ region: t.regionRequired });
+      form.fail({ region: { code: 'REGION_REQUIRED' } });
       return;
     }
     form.submit({
@@ -66,7 +70,7 @@ export function RegisterForm({ courseId }) {
       top={<GuestSteps step={3} />}
       card={
         course && (
-          <CourseCardBig hero={hero} heroState="win" title={course.title}>
+          <CourseCardBig hero={hero} heroState="win" title={getName(course.title)}>
             {course.lessons.length > 0 && (
               <p>{fill(t.firstLesson, { title: course.lessons[0].title })}</p>
             )}
@@ -81,9 +85,9 @@ export function RegisterForm({ courseId }) {
       linkHref={withCourse('/login', courseId)}
     >
       <Input label={t.name} name="name" autoComplete="name" hint={t.nameHint} error={errors.name} />
-      <Input label={ru.auth.email} name="email" type="email" autoComplete="email" error={errors.email} />
+      <Input label={ui.auth.email} name="email" type="email" autoComplete="email" error={errors.email} />
       <Input
-        label={ru.auth.password}
+        label={ui.auth.password}
         name="password"
         type="password"
         autoComplete="new-password"
@@ -93,7 +97,6 @@ export function RegisterForm({ courseId }) {
       <LocationFields
         locations={locations}
         country={country}
-        regions={regions}
         onCountryChange={setCountry}
         errors={errors}
       />

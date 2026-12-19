@@ -7,17 +7,15 @@ import { StatusTag } from '@/components/course/StatusTag';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Loader } from '@/components/ui/Loader';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { isChess } from '@/lib/chess/isChess';
-import { plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './CoursePicker.module.css';
-
-const t = ru.cabinet.courses;
 
 // Выбор нового курса, не выходя из кабинета: раздел, потом курс.
 // onPick(course) начинает курс и может бросить ошибку
 export function CoursePicker({ onPick, isStarting }) {
+  const { ui, plural, getErrorText, getName } = useLocale();
   const { data, error, reload } = useApi('/categories');
   const [category, setCategory] = useState(null);
 
@@ -25,21 +23,24 @@ export function CoursePicker({ onPick, isStarting }) {
     return (
       <>
         <button type="button" className={styles.back} onClick={() => setCategory(null)}>
-          ← {ru.category.back}
+          <span className="arrow" aria-hidden="true">
+            ←
+          </span>{' '}
+          {ui.category.back}
         </button>
-        <h3 className={styles.title}>{category.name}</h3>
+        <h3 className={styles.title}>{getName(category.name)}</h3>
         <CategoryCourses category={category} onPick={onPick} isStarting={isStarting} />
       </>
     );
   }
   if (error) {
-    return <ErrorState text={error.message} onRetry={reload} />;
+    return <ErrorState text={getErrorText(error)} onRetry={reload} />;
   }
   if (!data) {
     return <Loader />;
   }
   if (data.length === 0) {
-    return <EmptyState title={ru.catalog.empty} text={ru.catalog.emptyText} />;
+    return <EmptyState title={ui.catalog.empty} text={ui.catalog.emptyText} />;
   }
   return (
     <div className={styles.cards}>
@@ -53,8 +54,8 @@ export function CoursePicker({ onPick, isStarting }) {
             style={HERO_THEMES[hero]}
             onClick={() => setCategory(item)}
           >
-            <strong>{item.name}</strong>
-            <span>{plural(item.courseCount, ru.courseCount)}</span>
+            <strong>{getName(item.name)}</strong>
+            <span>{plural(item.courseCount, ui.courseCount)}</span>
             <Character hero={hero} className={styles.hero} decorative />
           </button>
         );
@@ -64,19 +65,22 @@ export function CoursePicker({ onPick, isStarting }) {
 }
 
 function CategoryCourses({ category, onPick, isStarting }) {
+  const { ui, getErrorText, getName } = useLocale();
+  const t = ui.cabinet.courses;
   const path = `/courses?category=${encodeURIComponent(category.slug)}&limit=50`;
   const { data, error, reload } = useApi(path);
   const [track, setTrack] = useState(null);
-  const [message, setMessage] = useState('');
+  const [isSoon, setIsSoon] = useState(false); // нажали на курс, который ещё не открыт
+  const [startError, setStartError] = useState(null);
 
   if (error) {
-    return <ErrorState text={error.message} onRetry={reload} />;
+    return <ErrorState text={getErrorText(error)} onRetry={reload} />;
   }
   if (!data) {
     return <Loader />;
   }
   if (data.length === 0) {
-    return <EmptyState title={ru.category.empty} text={ru.category.emptyText} />;
+    return <EmptyState title={ui.category.empty} text={ui.category.emptyText} />;
   }
 
   // У языков сначала выбирают язык. Первым показываем тот, где уже есть открытый курс
@@ -93,22 +97,24 @@ function CategoryCourses({ category, onPick, isStarting }) {
     );
 
   async function pick(course) {
+    setStartError(null);
+    setIsSoon(course.status !== 'published');
     if (course.status !== 'published') {
-      setMessage(ru.course.soonClick);
       return;
     }
-    setMessage('');
     try {
       await onPick(course);
     } catch (failure) {
-      setMessage(failure.message);
+      setStartError(failure);
     }
   }
+
+  const hint = isSoon ? ui.course.soonClick : t.pickHint;
 
   return (
     <>
       {tracks.length > 1 && (
-        <div className={styles.tracks} role="group" aria-label={ru.category.languages}>
+        <div className={styles.tracks} role="group" aria-label={ui.category.languages}>
           {tracks.map((code) => (
             <button
               key={code}
@@ -118,13 +124,13 @@ function CategoryCourses({ category, onPick, isStarting }) {
               onClick={() => setTrack(code)}
             >
               <Flag track={code} />
-              {ru.category.tracks[code].name}
+              {ui.category.tracks[code].name}
             </button>
           ))}
         </div>
       )}
       <p className={styles.message} role="status">
-        {isStarting ? ru.course.starting : message || t.pickHint}
+        {isStarting ? ui.course.starting : getErrorText(startError) || hint}
       </p>
       <ul className={styles.courses}>
         {courses.map((course) => (
@@ -138,7 +144,7 @@ function CategoryCourses({ category, onPick, isStarting }) {
               <span className={styles.badge} aria-hidden="true">
                 {isChess(course) ? '♟️' : (course.icon ?? course.level)}
               </span>
-              <span className={styles.name}>{course.title}</span>
+              <span className={styles.name}>{getName(course.title)}</span>
               <StatusTag isOpen={course.status === 'published'} />
             </button>
           </li>

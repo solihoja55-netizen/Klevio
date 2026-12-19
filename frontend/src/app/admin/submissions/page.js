@@ -1,7 +1,7 @@
 import { SubmissionsView } from '@/components/admin/SubmissionsView';
-import ru from '@/locales/ru.json';
+import { adminTitleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.admin.nav.submissions };
+export const generateMetadata = adminTitleOf((admin) => admin.nav.submissions);
 
 export default function AdminSubmissionsPage() {
   return <SubmissionsView />;

@@ -1,12 +1,11 @@
 import { Character } from '@/components/character/Character';
+import { useLocale } from '@/context/LocaleContext';
 import { BOTS } from '@/lib/chess/bot';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Chess.module.css';
 
-const t = ru.cabinet.chessRoom;
-
-function getResultText({ game, result: { reason, loser } }, mode) {
+function getResultText({ game, result: { reason, loser } }, mode, locale) {
+  const { ui } = locale;
+  const t = ui.cabinet.chessRoom;
   let title = t.draw;
   if (loser && mode === 'friend') {
     title = t.lost[loser];
@@ -16,10 +15,12 @@ function getResultText({ game, result: { reason, loser } }, mode) {
   return `${title} ${t.reasons[reason]}`;
 }
 
-function getText(party, mode, hasHint) {
+function getText(party, mode, hasHint, locale) {
+  const { ui, fill } = locale;
+  const t = ui.cabinet.chessRoom;
   const { chess, game, result, isThinking } = party;
   if (result) {
-    return getResultText(party, mode);
+    return getResultText(party, mode, locale);
   }
   if (isThinking) {
     return t.thinking;
@@ -30,13 +31,13 @@ function getText(party, mode, hasHint) {
   if (mode === 'bot' && game.moves.length === 0) {
     return t.hello;
   }
-  const turn = mode === 'friend' ? ru.lesson.turn[chess.turn()] : t.yourTurn;
+  const turn = mode === 'friend' ? ui.lesson.turn[chess.turn()] : t.yourTurn;
   if (chess.isCheck()) {
     return `${t.check} ${turn}`;
   }
   const last = chess.history({ verbose: true }).at(-1);
   if (mode === 'bot' && last.captured) {
-    return fill(t.botTook, { piece: ru.lesson.pieces[last.captured] });
+    return fill(t.botTook, { piece: ui.lesson.pieces[last.captured] });
   }
   return turn;
 }
@@ -51,6 +52,7 @@ function getState({ game, result, isThinking }, mode) {
 
 // Что происходит в партии, словами соперника
 export function GameTalk({ mode, party, hasHint }) {
+  const locale = useLocale();
   return (
     <div className={styles.talk}>
       <Character
@@ -59,7 +61,7 @@ export function GameTalk({ mode, party, hasHint }) {
         className={styles.hero}
         decorative
       />
-      <p role="status">{getText(party, mode, hasHint)}</p>
+      <p role="status">{getText(party, mode, hasHint, locale)}</p>
     </div>
   );
 }

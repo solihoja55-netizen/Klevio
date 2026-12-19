@@ -11,23 +11,22 @@ import { Input } from '@/components/ui/Input';
 import { MoreButton } from '@/components/ui/MoreButton';
 import { Select } from '@/components/ui/Select';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useDebounced } from '@/hooks/useDebounced';
 import { usePages } from '@/hooks/usePages';
 import { api } from '@/lib/api';
-import { plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { useConfirm } from './ConfirmDialog';
 import { FilterSelect } from './FilterSelect';
 import { HeroIcon } from './HeroIcon';
 import { StatusTag } from './StatusTag';
 
-const t = ru.admin.courses;
 const DEFAULT_ICON = '📘';
-const STATUSES = Object.entries(ru.admin.statuses).map(([code, name]) => ({ code, name }));
-
 export function CoursesView() {
+  const { ui, getName, findNames } = useLocale();
+  const t = ui.admin.courses;
+  const STATUSES = Object.entries(ui.admin.statuses).map(([code, name]) => ({ code, name }));
   const categories = useApi('/admin/categories');
   const [filter, setFilter] = useState({ search: '', category: '', status: '' });
   const search = useDebounced(filter.search.trim());
@@ -38,6 +37,10 @@ export function CoursesView() {
       query.set(key, value);
     }
   }
+  // Название могли набрать и на языке страницы
+  for (const name of search ? findNames(search) : []) {
+    query.append('names', name);
+  }
 
   function change(event) {
     const { name, value } = event.target;
@@ -47,7 +50,7 @@ export function CoursesView() {
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.courses}</h1>
+        <h1>{ui.admin.nav.courses}</h1>
         <NewCourse categories={categories.data ?? []} />
       </div>
       <PageState state={categories}>
@@ -69,7 +72,7 @@ export function CoursesView() {
                 value={filter.category}
                 onChange={change}
                 all={t.allCategories}
-                options={list.map(({ slug, name }) => ({ code: slug, name }))}
+                options={list.map(({ slug, name }) => ({ code: slug, name: getName(name) }))}
               />
               <FilterSelect
                 label={t.status}
@@ -90,6 +93,8 @@ export function CoursesView() {
 }
 
 function CourseList({ query, categories }) {
+  const { ui, plural } = useLocale();
+  const t = ui.admin.courses;
   const state = usePages(`/admin/courses?${query}`);
 
   return (
@@ -99,7 +104,7 @@ function CourseList({ query, categories }) {
           <EmptyState title={t.nothing} text={t.nothingText} />
         ) : (
           <>
-            <p className={styles.soft}>{plural(state.meta.total, ru.courseCount)}</p>
+            <p className={styles.soft}>{plural(state.meta.total, ui.courseCount)}</p>
             <ul className={styles.list}>
               {courses.map((course) => (
                 <li key={course._id}>
@@ -119,14 +124,16 @@ function CourseList({ query, categories }) {
 }
 
 function CourseRow({ course, category }) {
+  const { ui, plural, getName } = useLocale();
+  const t = ui.admin.courses;
   return (
     <Link href={`/admin/courses/${course._id}`} className={styles.item}>
       <HeroIcon hero={getCategoryHero(category?.slug)}>{course.icon ?? course.level}</HeroIcon>
       <span className={styles.itemText}>
-        <strong>{course.title}</strong>
+        <strong>{getName(course.title)}</strong>
         <span>
-          {category?.name} ·{' '}
-          {course.lessonCount > 0 ? plural(course.lessonCount, ru.course.lessonCount) : t.noLessons}
+          {getName(category?.name)} ·{' '}
+          {course.lessonCount > 0 ? plural(course.lessonCount, ui.course.lessonCount) : t.noLessons}
         </span>
       </span>
       <StatusTag status={course.status} />
@@ -135,6 +142,8 @@ function CourseRow({ course, category }) {
 }
 
 function NewCourse({ categories }) {
+  const { ui, getName } = useLocale();
+  const t = ui.admin.courses;
   const { showToast } = useAdmin();
   const { ask, dialog } = useConfirm();
   const router = useRouter();
@@ -165,7 +174,7 @@ function NewCourse({ categories }) {
             required
             defaultValue=""
             placeholder={t.chooseCategory}
-            options={categories.map(({ _id, name }) => ({ code: _id, name }))}
+            options={categories.map(({ _id, name }) => ({ code: _id, name: getName(name) }))}
           />
         </>
       ),

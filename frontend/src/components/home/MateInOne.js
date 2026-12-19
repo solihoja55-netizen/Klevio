@@ -3,11 +3,9 @@
 import { useState } from 'react';
 import { Character } from '@/components/character/Character';
 import { Section } from '@/components/ui/Section';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './MateInOne.module.css';
 import { SectionTitle } from './SectionTitle';
-
-const t = ru.home.chess;
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
@@ -36,31 +34,33 @@ const SIGNS = {
   whitePawn: '♟\uFE0E',
 };
 
-// Что сказать про поле, на которое нажали. Вертикаль e свободна, а справа от ладьи стоит король
+// Что сказать про поле, на которое нажали: имя текста в словаре. Вертикаль e свободна, а справа от ладьи стоит король
 function explainMove(square) {
   const [file, rank] = square;
 
   if (square === ROOK_START) {
-    return t.rook;
+    return 'rook';
   }
   if (square === MATE) {
-    return t.mate;
+    return 'mate';
   }
   if (square === 'g1' || square === 'h1') {
-    return t.blocked;
+    return 'blocked';
   }
-  return file === 'e' || rank === '1' ? t.notMate : t.notStraight;
+  return file === 'e' || rank === '1' ? 'notMate' : 'notStraight';
 }
 
 export function MateInOne() {
-  const [message, setMessage] = useState(t.hint);
-  const isSolved = message === t.mate;
+  const { ui } = useLocale();
+  const t = ui.home.chess;
+  const [message, setMessage] = useState('hint');
+  const isSolved = message === 'mate';
   const pieces = { ...PIECES, [isSolved ? MATE : ROOK_START]: 'whiteRook' };
 
   return (
     <Section>
       <div className={styles.grid}>
-        <div className={styles.board} role="group" aria-label={t.board}>
+        <div className={styles.board} dir="ltr" role="group" aria-label={t.board}>
           {RANKS.map((rank, y) =>
             FILES.map((file, x) => {
               const square = `${file}${rank}`;
@@ -94,7 +94,7 @@ export function MateInOne() {
           />
           <SectionTitle title={t.title} text={t.text} />
           <p className={styles.message} aria-live="polite">
-            {message}
+            {t[message]}
           </p>
         </div>
       </div>

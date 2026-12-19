@@ -6,18 +6,17 @@ import { Button } from '@/components/ui/Button';
 import { Diamond } from '@/components/ui/Diamond';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useShop } from '@/hooks/useShop';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { ItemPicture } from './ItemPicture';
 import { PageState } from './PageState';
 import styles from './ShopView.module.css';
 
-const t = ru.cabinet.shop;
-
 export function ShopView() {
+  const { ui, fill, plural, formatNumber, getName, getErrorText } = useLocale();
+  const t = ui.cabinet.shop;
   const { user, showToast } = useCabinet();
-  const shop = useShop({ onError: showToast });
+  const shop = useShop({ onError: (error) => showToast(getErrorText(error)) });
   const [fitting, setFitting] = useState({}); // что примеряют: { hat: товар }. Сервер об этом не знает
   const isFitting = Object.keys(fitting).length > 0;
 
@@ -39,7 +38,7 @@ export function ShopView() {
   function buy(item) {
     shop.buy(item, () => {
       stopFitting(item);
-      showToast(fill(t.bought, { name: item.name }));
+      showToast(fill(t.bought, { name: getName(item.name) }));
     });
   }
 
@@ -82,7 +81,7 @@ export function ShopView() {
 
   return (
     <>
-      <h1>{ru.cabinet.nav.shop}</h1>
+      <h1>{ui.cabinet.nav.shop}</h1>
       <p className={styles.soft}>{t.text}</p>
       <PageState state={shop}>
         {(items) =>
@@ -110,20 +109,20 @@ export function ShopView() {
                     <button
                       type="button"
                       className={styles.picture}
-                      aria-label={fill(t.try, { name: item.name })}
+                      aria-label={fill(t.try, { name: getName(item.name) })}
                       aria-pressed={isTried(item)}
                       onClick={() => tryOn(item)}
                     >
                       <ItemPicture item={item} />
                     </button>
-                    <strong>{item.name}</strong>
+                    <strong>{getName(item.name)}</strong>
                     <span className={styles.price}>
                       {shop.isOwned(item) ? (
                         t.owned
                       ) : (
                         <>
-                          {item.price} <Diamond />
-                          <span className="visually-hidden">{ru.header.diamonds}</span>
+                          {formatNumber(item.price)} <Diamond />
+                          <span className="visually-hidden">{ui.header.diamonds}</span>
                         </>
                       )}
                     </span>

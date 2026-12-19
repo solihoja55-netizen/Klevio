@@ -4,30 +4,29 @@ import { useState } from 'react';
 import { AccessError } from '@/components/lesson/AccessError';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { TestGame } from './TestGame';
 import { TestRules } from './TestRules';
 
-const t = ru.test;
-
 // Правила → «Начать» → вопросы. Если попытка уже начата, сразу вопросы
 export function TestView({ id }) {
+  const { ui, fill } = useLocale();
+  const t = ui.test;
   const { data: test, error, reload } = useApi(`/tests/${encodeURIComponent(id)}`);
   const [attempt, setAttempt] = useState(null);
-  const [startError, setStartError] = useState('');
+  const [startError, setStartError] = useState(null);
   usePageTitle(test && fill(t.title, { lesson: test.lesson.title }));
 
   async function start() {
-    setStartError('');
+    setStartError(null);
     try {
       const { data } = await api('POST', `/tests/${id}/attempts`);
       setAttempt(data);
     } catch (failure) {
-      setStartError(failure.message);
+      setStartError(failure);
       // Ответ мог потеряться по дороге, а попытка уже идёт. Спрашиваем сервер
       if (failure.isUnavailable) {
         reload();
@@ -52,6 +51,8 @@ export function TestView({ id }) {
 }
 
 function ResumedTest({ attemptId, course }) {
+  const { ui } = useLocale();
+  const t = ui.test;
   const { data, error, reload } = useApi(`/attempts/${attemptId}`);
 
   if (data) {

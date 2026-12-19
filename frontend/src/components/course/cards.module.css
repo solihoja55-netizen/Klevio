@@ -19,7 +19,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 24px;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.15s;
@@ -58,7 +58,7 @@
 
 .badge {
   position: absolute;
-  right: -18px;
+  inset-inline-end: -18px;
   bottom: 20px;
   display: grid;
   place-items: center;
@@ -93,7 +93,7 @@
   }
 
   .badge {
-    right: -22px;
+    inset-inline-end: -22px;
     width: 54px;
     height: 54px;
     font-size: 28px;
@@ -140,7 +140,7 @@
     grid-template-rows: auto 1fr;
     column-gap: 8px;
     min-height: 124px;
-    padding-right: 24px; /* значок выходит за героя вправо */
+    padding-inline-end: 24px; /* значок выходит за героя вправо */
   }
 
   .courses .name {

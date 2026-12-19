@@ -6,16 +6,11 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
+import { useLocale } from '@/context/LocaleContext';
 import { EMPTY_VISUAL } from '@/lib/lessonDraft';
 import { replaceAt } from '@/lib/replaceAt';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import editorStyles from './LessonEditor.module.css';
-
-const t = ru.admin.lesson.visual;
-const SCENE_OPTIONS = Object.keys(SCENES).map((code) => ({ code, name: t.scenes[code] }));
-const HERO_OPTIONS = Object.keys(HERO_THEMES).map((code) => ({ code, name: ru.heroes[code] }));
 
 // Поля каждого списка. Размеры те же, что проверяет сервер
 const RULE = { max: 8, fields: { left: 100, right: 100 } };
@@ -23,6 +18,10 @@ const EXAMPLES = { max: 6, fields: { text: 200, translation: 300, picture: 16 } 
 const LINES = { max: 12, fields: { text: 300, translation: 300 } };
 
 export function VisualTab({ draft: { title, visual }, change, course }) {
+  const { ui } = useLocale();
+  const t = ui.admin.lesson.visual;
+  const SCENE_OPTIONS = Object.keys(SCENES).map((code) => ({ code, name: t.scenes[code] }));
+  const HERO_OPTIONS = Object.keys(HERO_THEMES).map((code) => ({ code, name: ui.heroes[code] }));
   const preview = useDeferredValue(visual);
 
   if (!visual) {
@@ -120,6 +119,8 @@ export function VisualTab({ draft: { title, visual }, change, course }) {
 
 // Список одинаковых строк. settings: { max, fields: { поле: наибольшая длина } }
 function Rows({ settings: { max, fields }, rows, onChange }) {
+  const { ui, fill } = useLocale();
+  const t = ui.admin.lesson.visual;
   const names = Object.keys(fields);
   const emptyRow = Object.fromEntries(names.map((name) => [name, '']));
 

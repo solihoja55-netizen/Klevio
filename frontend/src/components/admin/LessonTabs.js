@@ -4,14 +4,12 @@ import { LessonText } from '@/components/lesson/LessonText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
+import { useLocale } from '@/context/LocaleContext';
 import { EMPTY_ASSIGNMENT, isFenCorrect } from '@/lib/lessonDraft';
 import { replaceAt } from '@/lib/replaceAt';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import editorStyles from './LessonEditor.module.css';
 
-const t = ru.admin.lesson;
 const MAX_WORDS = 100;
 const MAX_IMAGES = 20;
 const MAX_ASSIGNMENTS = 10;
@@ -19,6 +17,8 @@ const MAX_ASSIGNMENTS = 10;
 // Вкладки редактора. draft — черновик урока, change({ поле: значение }) его меняет
 
 export function TextTab({ draft, change }) {
+  const { ui } = useLocale();
+  const t = ui.admin.lesson;
   // Длинный урок рисуется заметное время. Поле не ждёт предпросмотр, тот обновится чуть позже
   const preview = useDeferredValue(draft.content);
 
@@ -50,6 +50,8 @@ export function TextTab({ draft, change }) {
 }
 
 export function WordsTab({ draft: { words }, change }) {
+  const { ui, fill } = useLocale();
+  const t = ui.admin.lesson;
   function edit(index, changes) {
     change({ words: replaceAt(words, index, { ...words[index], ...changes }) });
   }
@@ -104,6 +106,8 @@ export function WordsTab({ draft: { words }, change }) {
 }
 
 export function ImagesTab({ draft: { images }, change }) {
+  const { ui, fill } = useLocale();
+  const t = ui.admin.lesson;
   function edit(index, changes) {
     change({ images: replaceAt(images, index, { ...images[index], ...changes }) });
   }
@@ -152,6 +156,8 @@ export function ImagesTab({ draft: { images }, change }) {
 }
 
 export function BoardTab({ draft, change }) {
+  const { ui } = useLocale();
+  const t = ui.admin.lesson;
   const fen = draft.fen.trim();
 
   return (
@@ -172,6 +178,8 @@ export function BoardTab({ draft, change }) {
 }
 
 export function HomeworkTab({ draft: { assignments }, change }) {
+  const { ui } = useLocale();
+  const t = ui.admin.lesson;
   function edit(index, changes) {
     change({ assignments: replaceAt(assignments, index, { ...assignments[index], ...changes }) });
   }

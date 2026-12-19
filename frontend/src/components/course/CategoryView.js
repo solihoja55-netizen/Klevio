@@ -5,25 +5,23 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { Banner } from './Banner';
 import { getCategoryHero } from './categoryHeroes';
 import { CourseGrid } from './CourseGrid';
 import { hasFlag } from './Flag';
 import { LevelPicker } from './LevelPicker';
 
-const t = ru.category;
-const BACK = { href: '/courses', text: t.back };
-
 export function CategoryView({ slug }) {
+  const { ui, getErrorText, getName } = useLocale();
+  const t = ui.category;
   const categories = useApi('/categories');
   const courses = useApi(`/courses?category=${encodeURIComponent(slug)}&limit=50`);
 
   const category = categories.data?.find((item) => item.slug === slug);
-  usePageTitle(category?.name);
+  usePageTitle(getName(category?.name));
 
   // Сначала раздел: если его нет, ответ о курсах уже не важен
   if (categories.data && !category) {
@@ -51,7 +49,7 @@ export function CategoryView({ slug }) {
       <Section>
         <ErrorState
           titleAs="h1"
-          text={failed[0].error.message}
+          text={getErrorText(failed[0].error)}
           onRetry={() => failed.forEach(({ reload }) => reload())}
         />
       </Section>
@@ -62,6 +60,9 @@ export function CategoryView({ slug }) {
 
 // Языки стоят на лестнице уровней, остальные курсы — на карточках
 function CategoryCourses({ category, courses, total }) {
+  const { ui, fill, plural, getName } = useLocale();
+  const t = ui.category;
+  const BACK = { href: '/courses', text: t.back };
   const hero = getCategoryHero(category.slug);
   const trackCourses = courses.filter(({ track }) => hasFlag(track));
   const otherCourses = courses.filter(({ track }) => !hasFlag(track));
@@ -72,9 +73,9 @@ function CategoryCourses({ category, courses, total }) {
       {hasLadder ? (
         <LevelPicker courses={trackCourses} back={BACK} />
       ) : (
-        <Banner hero={hero} back={BACK} title={category.name}>
+        <Banner hero={hero} back={BACK} title={getName(category.name)}>
           <p>
-            {plural(category.courseCount, ru.courseCount)}. {fill(t.helper, { hero: ru.heroes[hero] })}
+            {plural(category.courseCount, ui.courseCount)}. {fill(t.helper, { hero: ui.heroes[hero] })}
           </p>
         </Banner>
       )}

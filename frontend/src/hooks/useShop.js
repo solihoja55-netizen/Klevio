@@ -23,7 +23,7 @@ export function useShop({ onError }) {
     try {
       await work();
     } catch (error) {
-      onError(error.message);
+      onError(error);
       purchases.refresh(); // товар могли купить в другой вкладке
     } finally {
       isBusy.current = false;

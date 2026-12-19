@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { Character } from '@/components/character/Character';
+import { useLocale } from '@/context/LocaleContext';
 import { canSpeak } from '@/lib/speech';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './WordCards.module.css';
 import { WordDeck } from './WordDeck';
 
-const t = ru.lesson;
-
 // Слова урока. В курсе языка это слова с переводом, в остальных — понятия с объяснением
 export function WordCards({ words, hero, track }) {
+  const { ui, fill } = useLocale();
+  const t = ui.lesson;
   const [opened, setOpened] = useState([]); // открывали хотя бы раз
   const isLanguage = canSpeak(track);
 

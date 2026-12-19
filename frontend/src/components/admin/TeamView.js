@@ -6,18 +6,18 @@ import { UserAvatar } from '@/components/character/UserAvatar';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useDebounced } from '@/hooks/useDebounced';
 import { api } from '@/lib/api';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { useConfirm } from './ConfirmDialog';
 
-const t = ru.admin.team;
 const MIN_SEARCH = 2;
 
 export function TeamView() {
+  const { ui, fill } = useLocale();
+  const t = ui.admin.team;
   const team = useApi('/admin/users?role=team&limit=50');
   const { showToast } = useAdmin();
   const { ask, dialog } = useConfirm();
@@ -41,7 +41,7 @@ export function TeamView() {
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.team}</h1>
+        <h1>{ui.admin.nav.team}</h1>
       </div>
       <PageState state={team}>
         {(users) => (
@@ -65,7 +65,7 @@ export function TeamView() {
         <p className={styles.soft}>{t.addText}</p>
         <div className={styles.search}>
           <Input
-            label={ru.admin.users.searchSuper}
+            label={ui.admin.users.searchSuper}
             type="search"
             value={text}
             onChange={(event) => setText(event.target.value)}
@@ -90,6 +90,7 @@ export function TeamView() {
 }
 
 function Person({ user, children }) {
+  const { ui } = useLocale();
   return (
     <li className={styles.item}>
       <span className={styles.avatar}>
@@ -100,15 +101,17 @@ function Person({ user, children }) {
         <span>{user.email}</span>
       </span>
       {user.block && (
-        <span className={`${styles.tag} ${styles.bad}`}>{ru.admin.users.blocked}</span>
+        <span className={`${styles.tag} ${styles.bad}`}>{ui.admin.users.blocked}</span>
       )}
-      <span className={styles.tag}>{ru.admin.roles[user.role]}</span>
+      <span className={styles.tag}>{ui.admin.roles[user.role]}</span>
       {children}
     </li>
   );
 }
 
 function Candidates({ search, onChoose }) {
+  const { ui } = useLocale();
+  const t = ui.admin.team;
   const query = new URLSearchParams({ role: 'user', limit: 5, search });
   const state = useApi(`/admin/users?${query}`);
 
@@ -116,7 +119,7 @@ function Candidates({ search, onChoose }) {
     <PageState state={state}>
       {(users) =>
         users.length === 0 ? (
-          <p>{ru.admin.users.nothing}</p>
+          <p>{ui.admin.users.nothing}</p>
         ) : (
           <ul className={styles.list}>
             {users.map((user) => (

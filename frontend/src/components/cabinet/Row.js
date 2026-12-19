@@ -1,8 +1,7 @@
 import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './Row.module.css';
 
 // Строка «герой, название, подпись» и кнопка справа (children)
@@ -23,11 +22,12 @@ export function Row({ hero, wear, title, text, children }) {
 
 // Начатый курс и сколько уроков пройдено
 export function CourseRow({ course, progress, children }) {
+  const { ui, fill, getName } = useLocale();
   return (
     <Row
       hero={getCategoryHero(course.category?.slug)}
-      title={course.title}
-      text={fill(ru.cabinet.courses.progress, {
+      title={getName(course.title)}
+      text={fill(ui.cabinet.courses.progress, {
         done: progress.completedLessons.length,
         total: progress.total,
       })}

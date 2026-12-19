@@ -2,12 +2,11 @@ import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { SIGNS } from '@/components/lesson/ChessBoard';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { BOTS } from '@/lib/chess/bot';
 import { getCaptured } from '@/lib/chess/rules';
-import ru from '@/locales/ru.json';
 import styles from './Chess.module.css';
 
-const t = ru.cabinet.chessRoom;
 const LOW_TIME_MS = 30_000;
 
 // 272000 → «4:32»
@@ -16,11 +15,13 @@ function formatTime(ms) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-function getPlayer({ color, mode, party, user }) {
+function getPlayer({ color, mode, party, user }, locale) {
+  const { ui } = locale;
+  const t = ui.cabinet.chessRoom;
   if (mode === 'friend') {
     return color === 'w'
-      ? { hero: 'book', name: ru.lesson.white }
-      : { hero: 'robot', name: ru.lesson.black };
+      ? { hero: 'book', name: ui.lesson.white }
+      : { hero: 'robot', name: ui.lesson.black };
   }
   // Пока партия не началась, «Случайно» показываем как игру белыми
   const me = party.game?.me ?? (party.settings.side === 'b' ? 'b' : 'w');
@@ -28,15 +29,18 @@ function getPlayer({ color, mode, party, user }) {
     return { hero: user.hero, name: t.you };
   }
   const { hero } = BOTS[party.settings.bot];
-  return { hero, name: ru.heroes[hero] };
+  return { hero, name: ui.heroes[hero] };
 }
 
 // Строка игрока над доской и под ней: кто это, что он взял и сколько времени осталось
 export function PlayerRow({ color, mode, party }) {
+  const locale = useLocale();
+  const { ui } = locale;
+  const t = ui.cabinet.chessRoom;
   const { user } = useCabinet();
-  const { hero, name } = getPlayer({ color, mode, party, user });
+  const { hero, name } = getPlayer({ color, mode, party, user }, locale);
   const { pieces, lead } = getCaptured(party.chess, color);
-  const names = pieces.map((kind) => ru.lesson.pieces[kind]).join(', ');
+  const names = pieces.map((kind) => ui.lesson.pieces[kind]).join(', ');
   const left = party.game?.clock?.[color];
   const isOn = party.chess.turn() === color && !party.result;
 

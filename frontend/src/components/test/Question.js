@@ -2,11 +2,8 @@ import { useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/Button';
 import { OptionButton } from '@/components/ui/OptionButton';
 import { SlowNote } from '@/components/ui/SlowNote';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './Question.module.css';
-
-const t = ru.test;
 
 // Один вопрос. chosen: вариант, который проверяет сервер. question.answer: уже проверенный ответ
 export function Question({
@@ -20,6 +17,8 @@ export function Question({
   onAnswer,
   onNext,
 }) {
+  const { ui, fill, plural, getErrorText } = useLocale();
+  const t = ui.test;
   const titleRef = useRef(null);
   const { answer } = question;
 
@@ -38,7 +37,7 @@ export function Question({
   return (
     <div>
       <p className={styles.number}>{fill(t.question, { number, total })}</p>
-      <h1 ref={titleRef} tabIndex={-1} className={styles.title}>
+      <h1 ref={titleRef} tabIndex={-1} className={styles.title} dir="auto">
         {question.text}
       </h1>
       {question.options.map((option, i) => (
@@ -48,7 +47,7 @@ export function Question({
           disabled={Boolean(answer) || chosen !== null}
           onClick={() => onAnswer(i)}
         >
-          {option}
+          <span dir="auto">{option}</span>
         </OptionButton>
       ))}
       <div className={styles.feedback} aria-live="polite">
@@ -65,7 +64,7 @@ export function Question({
           </>
         )}
         {!answer && chosen !== null && <span className={styles.sending}>{t.sending}</span>}
-        {!answer && error && <strong className={styles.wrong}>{error}</strong>}
+        {!answer && error && <strong className={styles.wrong}>{getErrorText(error)}</strong>}
         <SlowNote isWaiting={chosen !== null} />
       </div>
     </div>

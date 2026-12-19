@@ -8,14 +8,12 @@ import { Button } from '@/components/ui/Button';
 import { Diamond } from '@/components/ui/Diamond';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useEveryMinute } from '@/hooks/useEveryMinute';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
-import { formatClock, formatDate, formatDateTime } from '@/lib/dates';
 import { formatDuration } from '@/lib/presence';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { BlockFields } from './BlockFields';
 import { useConfirm } from './ConfirmDialog';
@@ -24,9 +22,9 @@ import { Presence } from './Presence';
 import { Ring } from './Ring';
 import userStyles from './UserView.module.css';
 
-const t = ru.admin.user;
-
 export function UserView({ id }) {
+  const { ui, formatNumber } = useLocale();
+  const t = ui.admin.user;
   const state = useApi(`/admin/users/${id}`);
   const { isSuper } = useAdmin();
   usePageTitle(state.data?.name);
@@ -48,13 +46,13 @@ export function UserView({ id }) {
                   <div>
                     <dt>{t.balance}</dt>
                     <dd>
-                      {user.diamonds.balance} <Diamond />
+                      {formatNumber(user.diamonds.balance)} <Diamond />
                     </dd>
                   </div>
                   <div>
                     <dt>{t.earned}</dt>
                     <dd>
-                      {user.diamonds.earned} <Diamond />
+                      {formatNumber(user.diamonds.earned)} <Diamond />
                     </dd>
                   </div>
                 </dl>
@@ -81,6 +79,9 @@ export function UserView({ id }) {
 }
 
 function TimeOnSite({ activity }) {
+  const locale = useLocale();
+  const { ui, fill, formatClock } = locale;
+  const t = ui.admin.user;
   return (
     <section className={styles.panel}>
       <h2>{t.onSite}</h2>
@@ -91,7 +92,7 @@ function TimeOnSite({ activity }) {
         {Object.entries(t.time).map(([name, text]) => (
           <div key={name}>
             <dt>{text}</dt>
-            <dd>{formatDuration(activity[name])}</dd>
+            <dd>{formatDuration(activity[name], locale)}</dd>
           </div>
         ))}
       </dl>
@@ -104,6 +105,8 @@ function TimeOnSite({ activity }) {
 }
 
 function UserHead({ user, onChange }) {
+  const { ui, fill, formatDate, formatLocation } = useLocale();
+  const t = ui.admin.user;
   const { isSuper, showToast } = useAdmin();
   const { ask, dialog } = useConfirm();
   const canBlock = user.role === 'user' || (isSuper && user.role === 'admin');
@@ -148,8 +151,8 @@ function UserHead({ user, onChange }) {
           <h1>{user.name}</h1>
           <p className={styles.soft}>
             {[
-              user.role !== 'user' && ru.admin.roles[user.role],
-              user.location || ru.admin.users.noLocation,
+              user.role !== 'user' && ui.admin.roles[user.role],
+              formatLocation(user) || ui.admin.users.noLocation,
               user.email,
               fill(t.since, { date: formatDate(user.createdAt) }),
             ]
@@ -174,6 +177,8 @@ function UserHead({ user, onChange }) {
 }
 
 function BlockNotice({ block }) {
+  const { ui, fill, formatDateTime } = useLocale();
+  const t = ui.admin.user;
   return (
     <div className={userStyles.block}>
       <strong>
@@ -188,18 +193,20 @@ function BlockNotice({ block }) {
 }
 
 function Study({ user: { stats, courses } }) {
+  const { ui, fill, plural, getName } = useLocale();
+  const t = ui.admin.user;
   const { finishedAttempts, passedAttempts, averageResult } = stats;
 
   return (
     <section className={styles.panel}>
       <h2>{t.study}</h2>
       <div className={userStyles.rings}>
-        <Ring percent={averageResult} text={ru.admin.overview.correct} color="#2f9e63" />
+        <Ring percent={averageResult} text={ui.admin.overview.correct} color="#2f9e63" />
         <Ring
           percent={
             finishedAttempts > 0 ? Math.round((passedAttempts / finishedAttempts) * 100) : null
           }
-          text={ru.admin.overview.passed}
+          text={ui.admin.overview.passed}
         />
       </div>
       <p>
@@ -209,9 +216,9 @@ function Study({ user: { stats, courses } }) {
       <ul className={userStyles.courses}>
         {courses.map(({ _id, title, percent, completed, total }) => (
           <li key={_id}>
-            <strong>{title}</strong>
+            <strong>{getName(title)}</strong>
             <span className={styles.soft}>{fill(t.progress, { completed, total })}</span>
-            <ProgressBar percent={percent} label={title} />
+            <ProgressBar percent={percent} label={getName(title)} />
           </li>
         ))}
       </ul>

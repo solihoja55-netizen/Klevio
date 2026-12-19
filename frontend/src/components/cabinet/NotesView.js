@@ -5,25 +5,25 @@ import { NoteEditor } from '@/components/lesson/NoteEditor';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
-import ru from '@/locales/ru.json';
 import styles from './Cards.module.css';
 import { PageState } from './PageState';
 import { Panel } from './Panel';
 
-const t = ru.cabinet.notes;
-
 export function NotesView() {
+  const { ui } = useLocale();
+  const t = ui.cabinet.notes;
   const state = useApi('/users/me/notes');
 
   return (
     <>
-      <h1>{ru.cabinet.nav.notes}</h1>
+      <h1>{ui.cabinet.nav.notes}</h1>
       <PageState state={state}>
         {(notes) =>
           notes.length === 0 ? (
             <EmptyState title={t.empty} text={t.emptyText}>
-              <Button href="/learn">{ru.lesson.toLessons}</Button>
+              <Button href="/learn">{ui.lesson.toLessons}</Button>
             </EmptyState>
           ) : (
             <div className={styles.cards}>
@@ -40,12 +40,14 @@ export function NotesView() {
 
 // Редактор тот же, что в уроке: сохраняет сам. Пустая заметка удаляется
 function NoteCard({ note }) {
+  const { ui, getName } = useLocale();
+  const t = ui.cabinet.notes;
   const { user } = useCabinet();
   const [isEditing, setIsEditing] = useState(false);
 
   return (
     <Panel title={note.lesson.title}>
-      <p className={styles.place}>{note.course.title}</p>
+      <p className={styles.place}>{getName(note.course.title)}</p>
       {isEditing ? (
         <NoteEditor lessonId={note.lesson._id} userId={user._id} />
       ) : (

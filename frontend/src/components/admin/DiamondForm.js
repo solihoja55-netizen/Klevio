@@ -3,17 +3,18 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { api } from '@/lib/api';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { ErrorText } from './ConfirmDialog';
 
-const t = ru.admin.user;
 const EMPTY = { amount: '', reason: '' };
 
 // Правка баланса, видна только superAdmin
 export function DiamondForm({ user, onChange }) {
+  const { ui } = useLocale();
+  const t = ui.admin.user;
   const { showToast } = useAdmin();
   const { isSending, error, run } = useAction();
   const [values, setValues] = useState(EMPTY);
@@ -73,7 +74,7 @@ export function DiamondForm({ user, onChange }) {
       />
       <ErrorText error={error} />
       <Button type="submit" disabled={isSending}>
-        {isSending ? ru.admin.sending : t.changeBalance}
+        {isSending ? ui.admin.sending : t.changeBalance}
       </Button>
       <SlowNote isWaiting={isSending} />
     </form>

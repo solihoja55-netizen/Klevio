@@ -2,19 +2,18 @@ import { Chess } from 'chess.js';
 import { useState } from 'react';
 import { ChessBoard } from '@/components/lesson/ChessBoard';
 import { Button } from '@/components/ui/Button';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { PuzzleLayout } from '../PuzzleLayout';
 import styles from './Chess.module.css';
 
-const t = ru.cabinet.chess;
-const room = ru.cabinet.chessRoom;
-
 // Мат в один ход без награды. Первыми всегда ходят белые
 export function TrainingPuzzle({ fen }) {
+  const { ui, fill } = useLocale();
+  const t = ui.cabinet.chess;
+  const room = ui.cabinet.chessRoom;
   const [selected, setSelected] = useState(null);
-  const [hint, setHint] = useState([]);
-  const [message, setMessage] = useState(room.training);
+  const [hinted, setHinted] = useState(null); // ход-подсказка
+  const [message, setMessage] = useState('training'); // имя текста
   const [solution, setSolution] = useState(null); // { fen, move }
 
   const moves = new Chess(fen).moves({ verbose: true });
@@ -25,9 +24,9 @@ export function TrainingPuzzle({ fen }) {
     position.move({ from: selected, to, promotion: 'q' });
     if (position.isCheckmate()) {
       setSolution({ fen: position.fen(), move: [selected, to] });
-      setMessage(room.puzzleSolved);
+      setMessage('solved');
     } else {
-      setMessage(t.notMate);
+      setMessage('notMate');
     }
     setSelected(null);
   }
@@ -36,24 +35,29 @@ export function TrainingPuzzle({ fen }) {
     if (kind && isWhite) {
       // Второе нажатие на ту же фигуру отменяет выбор
       setSelected(name === selected ? null : name);
-      setMessage(name === selected ? t.start : t.selected);
+      setMessage(name === selected ? 'start' : 'selected');
     } else if (!selected) {
-      setMessage(t.notYours);
+      setMessage('notYours');
     } else if (targets.includes(name)) {
       tryMove(name);
     } else {
-      setMessage(t.illegal);
+      setMessage('illegal');
     }
   }
 
   // Показываем только фигуру, поле ученик находит сам
   function showHint() {
-    const { from, piece } = moves.find(({ san }) => san.endsWith('#'));
     setSelected(null);
-    setHint([from]);
-    setMessage(fill(room.puzzleHint, { piece: ru.lesson.pieces[piece] }));
+    setHinted(moves.find(({ san }) => san.endsWith('#')));
+    setMessage('hint');
   }
 
+  const texts = {
+    ...t,
+    training: room.training,
+    solved: room.puzzleSolved,
+    hint: hinted && fill(room.puzzleHint, { piece: ui.lesson.pieces[hinted.piece] }),
+  };
   const board = solution ? (
     <ChessBoard fen={solution.fen} marked={solution.move} hideTurn />
   ) : (
@@ -61,14 +65,14 @@ export function TrainingPuzzle({ fen }) {
       fen={fen}
       marked={selected ? [selected] : []}
       targets={targets}
-      hinted={hint}
+      hinted={hinted ? [hinted.from] : []}
       onSquare={handleSquare}
       hideTurn
     />
   );
 
   return (
-    <PuzzleLayout isSolved={Boolean(solution)} message={message} board={board}>
+    <PuzzleLayout isSolved={Boolean(solution)} message={texts[message]} board={board}>
       {!solution && (
         <div className={styles.row}>
           <Button variant="plain" onClick={showHint}>

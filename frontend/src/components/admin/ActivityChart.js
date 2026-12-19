@@ -1,21 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './ActivityChart.module.css';
 
-const t = ru.admin.overview;
 const HEIGHT = 250;
 const TOP = 16;
 const BOTTOM = 214;
 const LEFT = 40;
 const RIGHT = 14;
-
-const days = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-
-// «2026-12-18» → «18 дек.». Дату уже посчитал сервер, поэтому часовой пояс не сдвигаем
-function formatDay(day) {
-  return days.format(new Date(day));
-}
 
 // Верх шкалы: ближайшее круглое число, которое делится на 4 деления
 function getMax(values) {
@@ -27,6 +18,8 @@ function getMax(values) {
 
 // Линия по дням. activity: [{ day, students }]
 export function ActivityChart({ activity }) {
+  const { ui, fill, formatDay } = useLocale();
+  const t = ui.admin.overview;
   const ref = useRef(null);
   const [width, setWidth] = useState(0); // рисуем по ширине блока, чтобы подписи не сжимались
   const [chosen, setChosen] = useState(null); // день под пальцем или мышью
@@ -65,6 +58,7 @@ export function ActivityChart({ activity }) {
       <div
         ref={ref}
         className={styles.chart}
+        dir="ltr"
         role="img"
         tabIndex={0}
         aria-label={`${t.chartLabel}. ${text}`}
@@ -108,13 +102,14 @@ export function ActivityChart({ activity }) {
 }
 
 function Grid({ max, width, getY }) {
+  const { formatNumber } = useLocale();
   return [0, 1, 2, 3, 4].map((step) => {
     const value = (max / 4) * step;
     return (
       <g key={step}>
         <path className={styles.grid} d={`M${LEFT} ${getY(value)}H${width - RIGHT}`} />
         <text x={LEFT - 10} y={getY(value) + 4} textAnchor="end">
-          {value}
+          {formatNumber(value)}
         </text>
       </g>
     );
@@ -122,6 +117,7 @@ function Grid({ max, width, getY }) {
 }
 
 function DayLabels({ activity, width, getX }) {
+  const { formatDay } = useLocale();
   const last = activity.length - 1;
   const step = Math.ceil(activity.length / (width < 480 ? 4 : 7));
   // Отсчитываем от конца, чтобы сегодняшний день был подписан всегда

@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 import { UiKit } from './UiKit';
 
-export const metadata = { title: ru.uiKit.title };
+export const generateMetadata = titleOf((ui) => ui.uiKit.title);
 
 // Страница только для разработки: посмотреть все детали сразу
 export default function UiKitPage() {
