@@ -15,6 +15,9 @@ export const LOCALES = [
   { code: 'uk', name: 'Українська' },
   { code: 'tr', name: 'Türkçe' },
   { code: 'az', name: 'Azərbaycanca', isRare: true },
+  { code: 'kk', name: 'Қазақша', isRare: true },
+  { code: 'ky', name: 'Кыргызча', isRare: true },
+  { code: 'tg', name: 'Тоҷикӣ', isRare: true },
 ];
 
 // Этот язык берём, если нет нужного языка или перевода
