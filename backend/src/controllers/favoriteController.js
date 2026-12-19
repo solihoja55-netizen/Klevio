@@ -1,12 +1,12 @@
 import * as favoriteService from '../services/favoriteService.js';
 
 export async function list(req, res) {
-  const courses = await favoriteService.listFavorites(req.user);
+  const courses = await favoriteService.listFavorites(req.user, req.locale);
   res.json({ data: courses, meta: { total: courses.length } });
 }
 
 export async function listLessons(req, res) {
-  const lessons = await favoriteService.listFavoriteLessons(req.user);
+  const lessons = await favoriteService.listFavoriteLessons(req.user, req.locale);
   res.json({ data: lessons, meta: { total: lessons.length } });
 }
 

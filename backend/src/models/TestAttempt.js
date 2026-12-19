@@ -2,6 +2,12 @@ import mongoose from 'mongoose';
 
 const { Schema } = mongoose;
 
+// Вопрос на другом языке. Варианты стоят в том же порядке, что и в options вопроса
+const translationSchema = new Schema(
+  { text: String, options: [String], explanation: String },
+  { _id: false },
+);
+
 // Копия вопросов теста, уже перемешанная. Правки админа её не меняют.
 // _id у каждого вопроса создаётся сам, по нему ученик отвечает
 const questionSchema = new Schema({
@@ -9,6 +15,8 @@ const questionSchema = new Schema({
   options: { type: [String], required: true },
   correct: { type: Number, required: true }, // номер в перемешанном списке options
   explanation: { type: String, default: '' },
+  // Все языки сразу: язык можно сменить посреди теста
+  translations: { type: Map, of: translationSchema },
 });
 
 const answerSchema = new Schema(

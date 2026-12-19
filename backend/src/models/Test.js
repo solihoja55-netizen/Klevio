@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { addTranslations } from '../utils/translations.js';
 
 const { Schema } = mongoose;
 
@@ -21,5 +22,13 @@ const testSchema = new Schema(
   },
   { timestamps: true, toJSON: { versionKey: false } },
 );
+
+// Номера вопросов и вариантов те же, что в оригинале, поэтому correct переводу не нужен
+addTranslations(testSchema, {
+  questions: {
+    type: [new Schema({ text: String, options: [String], explanation: String }, { _id: false })],
+    default: undefined,
+  },
+});
 
 export const Test = mongoose.model('Test', testSchema);

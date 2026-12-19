@@ -5,6 +5,7 @@ import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { getTitle, getTranslation, titleFields } from '../utils/translations.js';
 import {
   findVisibleCourse,
   onlyStudentCourses,
@@ -101,8 +102,9 @@ export async function getLessonForStudent(userId, lessonId) {
 }
 
 // Все уроки, которые ученику сейчас открыты: пройденные и следующий. Курсы идут от нового к старому.
-// fields: какие поля урока нужны кроме названия. courseId: только этот курс
-export async function listOpenLessons(userId, { fields = '', courseId } = {}) {
+// locale: язык названий. withWords: нужны и слова. courseId: только этот курс
+export async function listOpenLessons(userId, { locale = 'ru', withWords = false, courseId } = {}) {
+  const fields = withWords ? `words translations.${locale}.words` : '';
   const progresses = await Progress.find({ userId, ...(courseId && { courseId }) }).sort({
     startedAt: -1,
   });
@@ -115,7 +117,7 @@ export async function listOpenLessons(userId, { fields = '', courseId } = {}) {
       ...onlyStudentCourses(),
     }),
     Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
-      .select(`courseId title ${fields}`)
+      .select(`courseId ${titleFields(locale)} ${fields}`)
       .sort({ order: 1, _id: 1 }),
   ]);
   const courses = await withCategories(found);
@@ -131,7 +133,11 @@ export async function listOpenLessons(userId, { fields = '', courseId } = {}) {
     return own
       .filter((lesson) => lesson === next || isLessonCompleted(progress, lesson._id))
       .map((lesson) => ({
-        lesson,
+        lesson: {
+          _id: lesson._id,
+          title: getTitle(lesson, locale),
+          ...(withWords && { words: getTranslation(lesson, locale)?.words ?? lesson.words }),
+        },
         course: { _id, title, track, category },
         isCompleted: lesson !== next,
       }));
@@ -139,13 +145,13 @@ export async function listOpenLessons(userId, { fields = '', courseId } = {}) {
 }
 
 // Слова открытых уроков курса. Закрытые уроки не показываем: до них ещё нужно дойти
-export async function listCourseWords(userId, courseId) {
+export async function listCourseWords(userId, courseId, locale) {
   await getCourseProgress(userId, courseId); // проверяет, что курс начат
-  const open = await listOpenLessons(userId, { courseId, fields: 'words' });
+  const open = await listOpenLessons(userId, { courseId, locale, withWords: true });
 
   return open
     .filter(({ lesson }) => lesson.words.length > 0)
-    .map(({ lesson: { _id, title, words } }) => ({ _id, title, words }));
+    .map(({ lesson }) => lesson);
 }
 
 export async function completeLesson(progressId, lessonId) {
@@ -175,7 +181,7 @@ export async function getCourseProgress(userId, courseId) {
 }
 
 // Начатые курсы с процентами, новые первыми. Скрытых нет, но их прогресс остаётся в базе
-export async function listMyCourses(userId) {
+export async function listMyCourses(userId, locale) {
   const progresses = await Progress.find({ userId }).sort({ startedAt: -1 });
   const courseIds = progresses.map((progress) => progress.courseId);
 
@@ -186,7 +192,7 @@ export async function listMyCourses(userId) {
       .select('courseId')
       .sort({ order: 1, _id: 1 }),
   ]);
-  const courses = await withCategories(found);
+  const courses = await withCategories(found, locale);
 
   return progresses.flatMap((progress) => {
     const course = courses.find((item) => item._id.equals(progress.courseId));

@@ -14,8 +14,8 @@ export async function getNote(userId, lessonId) {
 }
 
 // Все заметки ученика, свежие первыми. Если курс скрыли, его заметок в списке нет, но в базе они остаются
-export async function listNotes(userId) {
-  const open = await listOpenLessons(userId);
+export async function listNotes(userId, locale) {
+  const open = await listOpenLessons(userId, { locale });
   const notes = await Note.find({
     userId,
     lessonId: mongoose.trusted({ $in: open.map(({ lesson }) => lesson._id) }),
@@ -23,7 +23,7 @@ export async function listNotes(userId) {
 
   return notes.map(({ _id, lessonId, text, updatedAt }) => {
     const { lesson, course } = open.find((item) => item.lesson._id.equals(lessonId));
-    return { _id, text, updatedAt, lesson: { _id: lessonId, title: lesson.title }, course };
+    return { _id, text, updatedAt, lesson, course };
   });
 }
 

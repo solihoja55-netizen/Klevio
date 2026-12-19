@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 
+import { addTranslations } from '../utils/translations.js';
 import { SCENES } from '../utils/visualOptions.js';
 import { HEROES } from './User.js';
 
@@ -28,15 +29,21 @@ const visualSchema = new Schema(
   { _id: false },
 );
 
+// _id: false — картинкам и словам отдельные id не нужны
+const imageSchema = new Schema({ url: String, alt: String }, { _id: false });
+// picture — эмодзи или короткая надпись, её может не быть
+const wordSchema = new Schema(
+  { word: String, translation: String, picture: String },
+  { _id: false },
+);
+
 const lessonSchema = new Schema(
   {
     courseId: { type: Schema.Types.ObjectId, ref: 'Course', required: true },
     title: { type: String, required: true },
     content: { type: String, default: '' }, // текст урока в Markdown
-    // _id: false — картинкам и словам отдельные id не нужны
-    images: [new Schema({ url: String, alt: String }, { _id: false })],
-    // picture — эмодзи или короткая надпись, её может не быть
-    words: [new Schema({ word: String, translation: String, picture: String }, { _id: false })],
+    images: [imageSchema],
+    words: [wordSchema],
     visual: { type: visualSchema, default: null }, // null: урок показываем обычным текстом
     chessPosition: { type: String, default: null }, // расстановка фигур в формате FEN
     order: { type: Number, required: true }, // номер урока в курсе
@@ -48,5 +55,14 @@ const lessonSchema = new Schema(
 
 // Уроки всегда ищем по курсу и сортируем по номеру
 lessonSchema.index({ courseId: 1, order: 1 });
+
+// default: undefined — если из базы взяли только название, пустые списки не появятся
+addTranslations(lessonSchema, {
+  title: String,
+  content: String,
+  images: { type: [imageSchema], default: undefined },
+  words: { type: [wordSchema], default: undefined },
+  visual: visualSchema,
+});
 
 export const Lesson = mongoose.model('Lesson', lessonSchema);

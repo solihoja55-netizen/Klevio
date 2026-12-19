@@ -14,13 +14,13 @@ export function getCourseLang(track) {
 }
 
 // «have и has» → ['', 'have', ' и ', 'has', '']. Иностранное — на нечётных местах.
-// В курсе русского языка латиницей написаны узбекские объяснения, их не трогаем
-export function splitByLang(text, lang) {
-  return lang && lang !== 'ru' ? text.split(LATIN) : [text];
+// Ищем латиницу, поэтому годится только русский текст: в узбекском латиницей написано всё
+export function splitByLang(text, lang, contentLang) {
+  return lang && contentLang === 'ru' ? text.split(LATIN) : [text];
 }
 
 // Плагин для Markdown: то же самое в тексте урока. Код не трогаем
-export function markForeign(lang) {
+export function markForeign(lang, contentLang) {
   function visit(node) {
     if (!node.children || node.tagName === 'code') {
       return;
@@ -30,7 +30,7 @@ export function markForeign(lang) {
         visit(child);
         return [child];
       }
-      return splitByLang(child.value, lang).flatMap((value, i) => {
+      return splitByLang(child.value, lang, contentLang).flatMap((value, i) => {
         if (!value) {
           return [];
         }

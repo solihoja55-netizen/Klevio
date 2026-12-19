@@ -5,7 +5,7 @@ export async function getNote(req, res) {
 }
 
 export async function listMyNotes(req, res) {
-  const notes = await noteService.listNotes(req.user._id);
+  const notes = await noteService.listNotes(req.user._id, req.locale);
   res.json({ data: notes, meta: { total: notes.length } });
 }
 

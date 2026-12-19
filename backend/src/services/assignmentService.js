@@ -3,6 +3,7 @@ import { Assignment } from '../models/Assignment.js';
 import { Lesson } from '../models/Lesson.js';
 import { Submission } from '../models/Submission.js';
 import { AppError } from '../utils/AppError.js';
+import { getTitle, translate } from '../utils/translations.js';
 import { listOpenLessons } from './progressService.js';
 
 // Список для админа
@@ -21,10 +22,14 @@ export async function listAssignments({ lessonId, page, limit }) {
 
 // Задания урока вместе с работой самого ученика. Если он ещё не сдавал, submission: null.
 // isOpen: урок пройден. До этого отдаём только названия, без условия задания
-export async function listForStudent(userId, lessonId, { isOpen }) {
+export async function listForStudent(userId, lessonId, { isOpen, locale }) {
   const assignments = await Assignment.find({ lessonId }).sort({ _id: 1 });
   if (!isOpen) {
-    return assignments.map(({ _id, title }) => ({ _id, title, isOpen }));
+    return assignments.map((assignment) => ({
+      _id: assignment._id,
+      title: getTitle(assignment, locale),
+      isOpen,
+    }));
   }
 
   const submissions = await Submission.find({
@@ -33,15 +38,16 @@ export async function listForStudent(userId, lessonId, { isOpen }) {
   });
 
   return assignments.map((assignment) => ({
-    ...assignment.toJSON(),
+    ...translate(assignment, locale),
     isOpen,
     submission: submissions.find((item) => item.assignmentId.equals(assignment._id)) ?? null,
   }));
 }
 
 // Задания всех пройденных уроков. Первыми те, где ученику есть что делать
-export async function listMyAssignments(userId) {
-  const passed = (await listOpenLessons(userId)).filter(({ isCompleted }) => isCompleted);
+export async function listMyAssignments(userId, locale) {
+  const open = await listOpenLessons(userId, { locale });
+  const passed = open.filter(({ isCompleted }) => isCompleted);
   const assignments = await Assignment.find({
     lessonId: mongoose.trusted({ $in: passed.map(({ lesson }) => lesson._id) }),
   }).sort({ _id: 1 });
@@ -56,9 +62,9 @@ export async function listMyAssignments(userId) {
       const submission =
         submissions.find((item) => item.assignmentId.equals(assignment._id)) ?? null;
       return {
-        ...assignment.toJSON(),
+        ...translate(assignment, locale),
         isOpen: true,
-        lesson: { _id: lesson._id, title: lesson.title },
+        lesson,
         course,
         submission,
         isWaiting: !submission || submission.status === 'returned', // ждёт ученика

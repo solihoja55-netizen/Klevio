@@ -6,12 +6,12 @@ const STATUS_NAMES = { soon: 'Скоро', published: 'Опубликован', 
 
 // Для всех: без скрытых курсов
 export async function list(req, res) {
-  const { courses, meta } = await courseService.listPublicCourses(req.validQuery);
+  const { courses, meta } = await courseService.listPublicCourses(req.validQuery, req.locale);
   res.json({ data: courses, meta });
 }
 
 export async function getOne(req, res) {
-  res.json({ data: await courseService.getPublicCourse(req.params.id) });
+  res.json({ data: await courseService.getPublicCourse(req.params.id, req.locale) });
 }
 
 // Для админа: все курсы
@@ -21,7 +21,7 @@ export async function adminList(req, res) {
 }
 
 export async function adminGetOne(req, res) {
-  res.json({ data: await courseService.getAdminCourse(req.params.id) });
+  res.json({ data: await courseService.getAdminCourse(req.params.id, req.locale) });
 }
 
 export async function create(req, res) {

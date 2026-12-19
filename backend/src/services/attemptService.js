@@ -5,6 +5,7 @@ import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { shuffle } from '../utils/shuffle.js';
+import { getTitle, getTranslation } from '../utils/translations.js';
 import { changeDiamonds } from './diamondService.js';
 import { getPublicCourse } from './courseService.js';
 import { getLessonForStudent } from './progressService.js';
@@ -98,7 +99,7 @@ async function rewardAttempt(attempt, session) {
 }
 
 // Что видит ученик. Попытку из базы напрямую не отдаём: в ней есть правильные ответы
-function toResponse(attempt) {
+function toResponse(attempt, locale) {
   // Правильные ответы и объяснения только после успеха: провалив тест, его пересдают
   const isPassed = attempt.status === 'passed';
   const answers = new Map(attempt.answers.map((answer) => [String(answer.questionId), answer]));
@@ -107,12 +108,13 @@ function toResponse(attempt) {
     ...toSummary(attempt),
     questions: attempt.questions.map((question) => {
       const answer = answers.get(String(question._id));
+      const { text, options, explanation } = question.translations?.get(locale) ?? question;
       return {
         _id: question._id,
-        text: question.text,
-        options: question.options,
+        text,
+        options,
         answer: answer ? { option: answer.option, isCorrect: answer.isCorrect } : null,
-        ...(isPassed && { correct: question.correct, explanation: question.explanation }),
+        ...(isPassed && { correct: question.correct, explanation }),
       };
     }),
   };
@@ -142,20 +144,44 @@ function toSummary(attempt) {
   };
 }
 
-// Копия вопроса, в которой варианты стоят в случайном порядке
-function copyQuestion({ text, options, correct, explanation }) {
-  const mixed = shuffle(options);
-  return { text, options: mixed, correct: mixed.indexOf(options[correct]), explanation };
+// Копии вопросов теста в случайном порядке. Варианты тоже перемешаны, на всех языках одинаково
+function copyQuestions(test) {
+  const locales = [...(test.translations?.keys() ?? [])].filter((code) => getTranslation(test, code));
+
+  const copies = test.questions.map(({ text, options, correct, explanation }, i) => {
+    // Перемешиваем не сами варианты, а их номера: [2, 0, 1]
+    const order = shuffle(options.map((option, index) => index));
+    const mix = (list) => order.map((index) => list[index]);
+    const translations = locales.map((code) => {
+      const translated = getTranslation(test, code).questions[i];
+      return [
+        code,
+        {
+          text: translated.text,
+          options: mix(translated.options),
+          explanation: translated.explanation,
+        },
+      ];
+    });
+    return {
+      text,
+      options: mix(options),
+      correct: order.indexOf(correct),
+      explanation,
+      translations: Object.fromEntries(translations),
+    };
+  });
+  return shuffle(copies);
 }
 
 // Страница теста до кнопки «Начать». Вопросов здесь нет, время не идёт.
 // activeAttemptId: начатая попытка, которую нужно продолжить
-export async function getTestInfo(userId, testId) {
+export async function getTestInfo(userId, testId, locale) {
   const test = await getTest(testId);
   const { lesson } = await getLessonForStudent(userId, test.lessonId);
 
   const [{ _id, title, category }, existing] = await Promise.all([
-    getPublicCourse(lesson.courseId),
+    getPublicCourse(lesson.courseId, locale),
     TestAttempt.findOne({ userId, testId, status: 'active' }),
   ]);
   const attempt = existing && (await settleAttempt(existing));
@@ -164,14 +190,14 @@ export async function getTestInfo(userId, testId) {
     _id: test._id,
     timeLimit: test.timeLimit,
     questionCount: test.questions.length,
-    lesson: { _id: lesson._id, title: lesson.title },
+    lesson: { _id: lesson._id, title: getTitle(lesson, locale) },
     course: { _id, title, category },
     activeAttemptId: attempt?.status === 'active' ? attempt._id : null,
   };
 }
 
 // created: true, если попытка новая, false, если продолжаем начатую
-export async function startAttempt(userId, testId) {
+export async function startAttempt(userId, testId, locale) {
   const test = await getTest(testId);
   const { lesson } = await getLessonForStudent(userId, test.lessonId);
 
@@ -180,7 +206,7 @@ export async function startAttempt(userId, testId) {
   if (existing) {
     const current = await settleAttempt(existing);
     if (current.status === 'active') {
-      return { attempt: toResponse(current), created: false };
+      return { attempt: toResponse(current, locale), created: false };
     }
   }
 
@@ -191,15 +217,15 @@ export async function startAttempt(userId, testId) {
       testId,
       lessonId: lesson._id,
       courseId: lesson.courseId,
-      questions: shuffle(test.questions).map(copyQuestion),
+      questions: copyQuestions(test),
       startedAt,
       expiresAt: new Date(startedAt.getTime() + test.timeLimit * 1000),
     });
-    return { attempt: toResponse(attempt), created: true };
+    return { attempt: toResponse(attempt, locale), created: true };
   } catch (error) {
     // Второй одновременный запрос успел создать попытку. Начинаем сначала и найдём её
     if (isDuplicateKey(error, 'userId')) {
-      return startAttempt(userId, testId);
+      return startAttempt(userId, testId, locale);
     }
     throw error;
   }
@@ -214,14 +240,14 @@ async function findOwnAttempt(userId, attemptId) {
   return attempt;
 }
 
-export async function getAttempt(userId, attemptId) {
-  return toResponse(await settleAttempt(await findOwnAttempt(userId, attemptId)));
+export async function getAttempt(userId, attemptId, locale) {
+  return toResponse(await settleAttempt(await findOwnAttempt(userId, attemptId)), locale);
 }
 
 // Сдаться досрочно
-export async function giveUpAttempt(userId, attemptId) {
+export async function giveUpAttempt(userId, attemptId, locale) {
   await findOwnAttempt(userId, attemptId);
-  return toResponse(await finishAttempt(attemptId, { giveUp: true }));
+  return toResponse(await finishAttempt(attemptId, { giveUp: true }), locale);
 }
 
 // История попыток, новые первыми

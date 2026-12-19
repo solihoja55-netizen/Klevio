@@ -2,6 +2,7 @@ import { listForStudent } from '../services/assignmentService.js';
 import { getPublicCourse } from '../services/courseService.js';
 import * as progressService from '../services/progressService.js';
 import { getTestSummary } from '../services/testService.js';
+import { getTranslation, translate } from '../utils/translations.js';
 
 export async function enroll(req, res) {
   const { progress, created } = await progressService.enroll(req.user._id, req.params.id);
@@ -12,13 +13,25 @@ export async function enroll(req, res) {
 export async function getLesson(req, res) {
   const isCompleted = progressService.isLessonCompleted(req.progress, req.lesson._id);
   const [course, test, assignments] = await Promise.all([
-    getPublicCourse(req.lesson.courseId), // герой раздела, прошлый и следующий урок
+    getPublicCourse(req.lesson.courseId, req.locale), // герой раздела, прошлый и следующий урок
     getTestSummary(req.lesson._id),
-    listForStudent(req.user._id, req.lesson._id, { isOpen: isCompleted }),
+    listForStudent(req.user._id, req.lesson._id, {
+      isOpen: isCompleted,
+      locale: req.locale,
+    }),
   ]);
   const isFavorite = req.user.favoriteLessons.some((id) => id.equals(req.lesson._id));
   res.json({
-    data: { ...req.lesson.toJSON(), isCompleted, isFavorite, course, test, assignments },
+    data: {
+      ...translate(req.lesson, req.locale),
+      // null: перевода нет, урок на языке оригинала
+      contentLocale: getTranslation(req.lesson, req.locale) ? req.locale : null,
+      isCompleted,
+      isFavorite,
+      course,
+      test,
+      assignments,
+    },
   });
 }
 
@@ -31,11 +44,15 @@ export async function getCourseProgress(req, res) {
 }
 
 export async function listCourseWords(req, res) {
-  const lessons = await progressService.listCourseWords(req.user._id, req.params.id);
+  const lessons = await progressService.listCourseWords(
+    req.user._id,
+    req.params.id,
+    req.locale,
+  );
   res.json({ data: lessons, meta: { total: lessons.length } });
 }
 
 export async function listMyCourses(req, res) {
-  const courses = await progressService.listMyCourses(req.user._id);
+  const courses = await progressService.listMyCourses(req.user._id, req.locale);
   res.json({ data: courses, meta: { total: courses.length } });
 }

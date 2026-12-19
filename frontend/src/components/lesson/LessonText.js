@@ -51,14 +51,14 @@ const COMPONENTS = {
 };
 
 // skipHtml: HTML из текста не выводим совсем.
-// lang: иностранные слова в тексте пометить этим языком
-export function LessonText({ text, lang }) {
+// lang: иностранные слова в тексте пометить этим языком. contentLang: язык самого текста
+export function LessonText({ text, lang, contentLang }) {
   const { ui } = useLocale();
   return (
     <div className={styles.text}>
       <Markdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={lang ? [[markForeign, lang]] : []}
+        rehypePlugins={lang ? [[markForeign, lang, contentLang]] : []}
         remarkRehypeOptions={{ footnoteLabel: ui.lesson.footnotes }}
         components={COMPONENTS}
         urlTransform={keepSafeUrl}

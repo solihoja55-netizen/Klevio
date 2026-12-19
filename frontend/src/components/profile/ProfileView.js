@@ -19,7 +19,7 @@ import styles from './ProfileView.module.css';
 import { ThemePicker } from './ThemePicker';
 
 export function ProfileView() {
-  const { ui, fill } = useLocale();
+  const { ui, code, fill } = useLocale();
   const t = ui.profile;
   const { user, courses } = useCabinet();
 
@@ -50,7 +50,7 @@ export function ProfileView() {
       <section>
         <h2>{t.history}</h2>
         {/* key: алмазов стало больше или меньше, значит, в истории новая строка */}
-        <DiamondHistory key={`${user.diamonds.earned}-${user.diamonds.balance}`} />
+        <DiamondHistory key={`${user.diamonds.earned}-${user.diamonds.balance}-${code}`} />
       </section>
       <section>
         <h2>{ui.locale.button}</h2>

@@ -4,6 +4,7 @@ import { ShopItem } from '../models/ShopItem.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
+import { getTitle, titleFields } from '../utils/translations.js';
 
 // Единственное место, где меняются алмазы. Вызывать только внутри runInTransaction:
 // тогда баланс и запись в истории сохранятся вместе.
@@ -33,7 +34,7 @@ export async function changeDiamonds({ userId, amount, reason, sourceId, comment
 
 // За что были алмазы: у теста это название урока, у покупки название товара,
 // у правки админа её причина (поле comment). Возвращает Map: id источника → название
-async function findTitles(transactions) {
+async function findTitles(transactions, locale) {
   function idsOf(reason) {
     const ids = transactions.filter((item) => item.reason === reason).map((item) => item.sourceId);
     return mongoose.trusted({ $in: ids });
@@ -42,17 +43,20 @@ async function findTitles(transactions) {
   const [attempts, items] = await Promise.all([
     TestAttempt.find({ _id: idsOf('test') })
       .select('lessonId')
-      .populate('lessonId', 'title'),
+      .populate('lessonId', titleFields(locale)),
     ShopItem.find({ _id: idsOf('purchase') }).select('name'),
   ]);
   return new Map([
-    ...attempts.map((attempt) => [attempt.id, attempt.lessonId?.title]),
+    ...attempts.map((attempt) => [
+      attempt.id,
+      attempt.lessonId && getTitle(attempt.lessonId, locale),
+    ]),
     ...items.map((item) => [item.id, item.name]),
   ]);
 }
 
 // История алмазов ученика, новые первыми
-export async function listTransactions(userId, { page, limit }) {
+export async function listTransactions(userId, { page, limit }, locale) {
   const [transactions, total] = await Promise.all([
     DiamondTransaction.find({ userId })
       .sort({ createdAt: -1, _id: -1 })
@@ -60,7 +64,7 @@ export async function listTransactions(userId, { page, limit }) {
       .limit(limit),
     DiamondTransaction.countDocuments({ userId }),
   ]);
-  const titles = await findTitles(transactions);
+  const titles = await findTitles(transactions, locale);
 
   return {
     transactions: transactions.map(({ _id, amount, reason, sourceId, comment, createdAt }) => ({

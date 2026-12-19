@@ -17,6 +17,7 @@ import editorStyles from './LessonEditor.module.css';
 import { BoardTab, HomeworkTab, ImagesTab, TextTab, WordsTab } from './LessonTabs';
 import { Tabs } from './Tabs';
 import { TestTab } from './TestTab';
+import { OriginalNote, TranslationNotice } from './TranslationNotice';
 import { VisualTab } from './VisualTab';
 
 const TABS = {
@@ -88,6 +89,8 @@ function Editor({ editor }) {
         <DeleteLesson editor={editor} />
       </div>
       <Notice editor={editor} />
+      <TranslationNotice translations={lesson.translations} />
+      <OriginalNote track={lesson.course.track} />
       <Tabs label={t.tabsLabel} tabs={getTabs(draft, lesson.course, locale)} value={tab} onChange={setTab} />
       {/* disabled выключает сразу все поля, пока урок сохраняется */}
       <fieldset className={editorStyles.fields} disabled={isSending}>

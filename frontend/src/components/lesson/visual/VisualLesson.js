@@ -7,6 +7,7 @@ import { ChessBoard } from '../ChessBoard';
 import { ContentLanguage, getContentLang } from '../ContentLanguage';
 import { FavoriteButton } from '../FavoriteButton';
 import { Figure, LessonText } from '../LessonText';
+import { AlphabetBlock, hasAlphabet } from './AlphabetBlock';
 import { ExamplesBlock } from './ExamplesBlock';
 import { LessonHero } from './LessonHero';
 import { ListeningBlock } from './ListeningBlock';
@@ -22,6 +23,8 @@ export function VisualLesson({ lesson, position }) {
   const t = ui.lesson;
   const { course, visual, words } = lesson;
   const lang = getCourseLang(course.track);
+  const contentLang = getContentLang({ ...course, contentLocale: lesson.contentLocale });
+  const isFirst = hasAlphabet(lesson);
   const speech = useSpeech(course.track);
   const { background, color } = HERO_THEMES[visual.hero];
 
@@ -32,6 +35,7 @@ export function VisualLesson({ lesson, position }) {
         visual={visual}
         track={course.track}
         lang={lang}
+        contentLang={contentLang}
         position={position}
       >
         <Link href="/learn" className={styles.back}>
@@ -42,30 +46,37 @@ export function VisualLesson({ lesson, position }) {
         </Link>
       </LessonHero>
       <div className={styles.favorite}>
-        <ContentLanguage track={course.track} />
+        <ContentLanguage lang={contentLang} />
         <FavoriteButton lessonId={lesson._id} initialIsFavorite={lesson.isFavorite} />
       </div>
       <div className={styles.blocks} style={{ '--lesson-bg': background, '--lesson-ink': color }}>
-        <div className={styles.grid}>
-          <RuleBlock rule={visual.rule} note={visual.note} lang={lang} />
+        <div className={`${styles.grid} ${isFirst ? styles.withAlphabet : ''}`}>
+          <RuleBlock
+            rule={visual.rule}
+            note={visual.note}
+            lang={lang}
+            contentLang={contentLang}
+          />
+          {isFirst && <AlphabetBlock lang={lang} speech={speech} />}
           <ExamplesBlock visual={visual} lang={lang} speech={speech} />
           {words.length > 0 && <WordsBlock words={words} lang={lang} speech={speech} />}
           <ReadingBlock
             reading={visual.reading}
             friend={visual.friend}
             lang={lang}
+            contentLang={contentLang}
             speech={speech}
           />
           {lang && <ListeningBlock lines={visual.reading.lines} speech={speech} />}
         </div>
       </div>
-      <Details lesson={lesson} lang={lang} />
+      <Details lesson={lesson} lang={lang} contentLang={contentLang} />
     </>
   );
 }
 
 // Подробное объяснение. Заголовок в начале текста повторяет название урока, здесь он не нужен
-function Details({ lesson: { content, images, chessPosition, course }, lang }) {
+function Details({ lesson: { content, images, chessPosition }, lang, contentLang }) {
   const { ui } = useLocale();
   const t = ui.lesson;
   const text = content.replace(/^\s*# .*(\n|$)/, '').trim();
@@ -77,8 +88,8 @@ function Details({ lesson: { content, images, chessPosition, course }, lang }) {
       <summary>{t.visual.details}</summary>
       <div className={styles.explanation}>
         {text && (
-          <div lang={getContentLang(course.track)} dir="ltr">
-            <LessonText text={text} lang={lang} />
+          <div lang={contentLang} dir="ltr">
+            <LessonText text={text} lang={lang} contentLang={contentLang} />
           </div>
         )}
         {images.map((image, i) => (

@@ -1,16 +1,20 @@
 import * as attemptService from '../services/attemptService.js';
 
 export async function getTestInfo(req, res) {
-  res.json({ data: await attemptService.getTestInfo(req.user._id, req.params.id) });
+  res.json({ data: await attemptService.getTestInfo(req.user._id, req.params.id, req.locale) });
 }
 
 export async function start(req, res) {
-  const { attempt, created } = await attemptService.startAttempt(req.user._id, req.params.id);
+  const { attempt, created } = await attemptService.startAttempt(
+    req.user._id,
+    req.params.id,
+    req.locale,
+  );
   res.status(created ? 201 : 200).json({ data: attempt });
 }
 
 export async function getOne(req, res) {
-  res.json({ data: await attemptService.getAttempt(req.user._id, req.params.id) });
+  res.json({ data: await attemptService.getAttempt(req.user._id, req.params.id, req.locale) });
 }
 
 export async function listMy(req, res) {
@@ -19,7 +23,7 @@ export async function listMy(req, res) {
 }
 
 export async function finish(req, res) {
-  res.json({ data: await attemptService.giveUpAttempt(req.user._id, req.params.id) });
+  res.json({ data: await attemptService.giveUpAttempt(req.user._id, req.params.id, req.locale) });
 }
 
 export async function answer(req, res) {
