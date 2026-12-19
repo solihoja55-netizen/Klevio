@@ -9,6 +9,9 @@ export const LOCALES = [
   { code: 'es', name: 'Español' },
   { code: 'fr', name: 'Français' },
   { code: 'de', name: 'Deutsch' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'pt', name: 'Português' },
+  { code: 'pl', name: 'Polski' },
 ];
 
 // Этот язык берём, если нет нужного языка или перевода
