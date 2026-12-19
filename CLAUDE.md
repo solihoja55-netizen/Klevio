@@ -31,7 +31,7 @@ klevio/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
-│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json
+│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json. translations/ — tarjimalar: english-a0.uz.json
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
@@ -40,11 +40,11 @@ klevio/
 │   │   ├── routes/            # faqat yo'llar
 │   │   ├── controllers/       # so'rov va javob
 │   │   ├── services/          # butun biznes-logika
-│   │   ├── middleware/        # auth, rol, validate, limit, xatolar
+│   │   ├── middleware/        # auth, rol, validate, limit, til (setLocale), xatolar
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash)
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), importTranslations (ularning tarjimasi)
 │   └── tests/
 └── frontend/
     ├── .env.example
@@ -96,7 +96,7 @@ klevio/
         │   └── profile/
         ├── hooks/
         ├── context/           # AuthContext, ThemeContext, LocaleContext (matnlar, sonlar, sanalar), LocaleChoiceContext (tilni almashtirish), CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
-        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. locales.js: tillar ro'yxati, locale.js: tilga bog'liq hamma narsa, dictionary.js: lug'atni serverda yig'ish. chess/ — o'yin qoidalari va kompyuter raqib
+        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. locales.js: tillar ro'yxati, locale.js: tilga bog'liq hamma narsa, dictionary.js: lug'atni serverda yig'ish. alphabets.json: ingliz va ispan alifbosi. chess/ — o'yin qoidalari va kompyuter raqib
         ├── locales/           # ru.json, uz.json, en.json; admin/ — admin paneli matnlari
         └── styles/
 ```
@@ -132,6 +132,8 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | shopItems | type (frame, background, badge, hat, eyes, neck), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
 | purchases | userId + itemId (unique), price, createdAt |
 | auditLogs | adminId, action, target { type, id, name }, fields, details, createdAt |
+
+`courses`, `lessons`, `tests` va `assignments` da `translations` maydoni ham bor: `{ uz: { title, content, …, isOutdated } }`. `testAttempts.questions` da ham savolning tarjimasi nusxalanadi.
 
 Qiymatlar: qahramon (`hero`) `book | calc | queen | robot | flask | atom | bulb | globe | pig | paint`, odatda `book`; kurs `soon | published | hidden`; daraja — `track` bor kurslarda `A0 | A1 | A2 | B1 | B2 | C1`, qolganlarida `beginner | intermediate | advanced`; vazifa `submitted | returned | graded`; urinish `active | passed | failed`.
 
@@ -329,7 +331,12 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Son, sana va ko'plik shakllari faqat `lib/locale.js` dagi Intl funksiyalari bilan chiqariladi.
 - Server xatosi kodi bo'yicha tarjima qilinadi (`errors` bo'limi), maydon xatolari ham: `details` da `code` va `limit` bor. Yangi `AppError` kodi qo'shilsa, uni hamma lug'atga yoz.
 - Seed'dagi bo'lim, kurs va buyum nomlari `names` bo'limida, viloyatlar `regions` da tarjima qilinadi. Bazadagi nom o'zgarsa, admin yozgani ko'rinadi. `seed` ga yangi nom qo'shilsa, lug'atlarga ham qo'sh.
-- Dars, test va uy vazifalari tarjima qilinmaydi: boshqa tildagi interfeysda «Объяснения на русском» belgisi chiqadi.
+- Dars, test, uy vazifasi va kurs tavsifining tarjimasi asl matndan alohida, `translations` maydonida turadi (`utils/translations.js`). Sayt tilni `Accept-Language` da yuboradi, `setLocale` uni `req.locale` ga yozadi, API matnni shu tilda qaytaradi. Tarjima yo'q bo'lsa, asl matn va «Объяснения на русском» belgisi chiqadi (`contentLocale: null`).
+- `npm run import-translations -- english-a0 uz` (yoki `english-all uz`, `spanish-all uz`): avval butun fayl asl fayl bilan solishtiriladi, keyin bitta tranzaksiyada yoziladi. Bazadagi matni fayldan farq qiladigan dars o'tkazib yuboriladi.
+- Asl matn o'zgarsa, shu qism tarjimasi `isOutdated: true` bo'ladi: o'quvchi uni asl tilda ko'radi, admin esa ogohlantirishni. Bu `save()` da ishlaydi, shuning uchun bu modellarda matnni `updateOne` bilan o'zgartirma.
+- Test javobi variant raqami bo'yicha tekshiriladi. Variantlar hamma tilda bir xil aralashtiriladi, til test o'rtasida almashsa ham hech narsa buzilmaydi.
+- Interfeys tili almashganda `useApi` ma'lumotni o'zi qayta so'raydi.
+- Ingliz va ispan A0 kursining birinchi darsida qoidadan keyin «Весь алфавит» bloki turadi (`AlphabetBlock`).
 - CSS'da `left/right` o'rniga `inline-start/inline-end`, strelkalarga `.arrow` klassi. Doska va grafiklar doim `dir="ltr"`.
 - Har o'zgarishdan keyin: `npm run check-locales`.
 
@@ -364,6 +371,8 @@ Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi,
 ### Qayerda to'xtadik (2026-12-19)
 
 Interfeys tillari tayyor: rus, o'zbek, ingliz. Qolgan tillar lug'at bilan qo'shiladi.
+
+Darslar tarjimasi va alifbo tayyor. Hozir faqat `english-a0.uz.json` bor, uni ishchi bazaga foydalanuvchi o'zi yuklaydi.
 
 Sarlavhadagi til tanlash, shaxmat kursi (o'yin va masalalar) va ispancha darslarni yuklash tayyor. Hozir faqat `spanish-a0.json` bor.
 
