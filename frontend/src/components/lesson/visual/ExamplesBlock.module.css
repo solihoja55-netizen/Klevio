@@ -12,13 +12,14 @@
   gap: 12px;
   width: 100%;
   min-height: 92px;
-  padding: 9px 12px 9px 9px;
+  padding-block: 9px;
+  padding-inline: 9px 12px;
   border: 0;
   border-radius: 20px;
   background: var(--tint);
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
 }
 
 button.card {

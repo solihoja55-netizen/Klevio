@@ -1,8 +1,8 @@
 import { SuperOnly } from '@/components/admin/SuperOnly';
 import { TeamView } from '@/components/admin/TeamView';
-import ru from '@/locales/ru.json';
+import { adminTitleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.admin.nav.team };
+export const generateMetadata = adminTitleOf((admin) => admin.nav.team);
 
 export default function AdminTeamPage() {
   return (

@@ -1,7 +1,7 @@
 import { HomeworkView } from '@/components/cabinet/HomeworkView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.cabinet.nav.homework };
+export const generateMetadata = titleOf((ui) => ui.cabinet.nav.homework);
 
 export default function HomeworkPage() {
   return <HomeworkView />;

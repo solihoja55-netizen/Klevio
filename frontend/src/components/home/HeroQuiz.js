@@ -4,15 +4,15 @@ import { useState } from 'react';
 import { Character } from '@/components/character/Character';
 import { OptionButton } from '@/components/ui/OptionButton';
 import { Section } from '@/components/ui/Section';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './HeroQuiz.module.css';
 import { SectionTitle } from './SectionTitle';
 
-const t = ru.home.quiz;
-const HEROES = Object.keys(t.questions);
-
 // Разминка на главной. Это не тест: алмазы не начисляются, поэтому ответы лежат прямо в ru.json
 export function HeroQuiz() {
+  const { ui } = useLocale();
+  const t = ui.home.quiz;
+  const HEROES = Object.keys(t.questions);
   const [hero, setHero] = useState(HEROES[0]);
   const [answer, setAnswer] = useState(null); // номер выбранного варианта
 
@@ -44,7 +44,7 @@ export function HeroQuiz() {
             onClick={() => chooseHero(name)}
           >
             <Character hero={name} className={styles.small} decorative />
-            {ru.heroes[name]}
+            {ui.heroes[name]}
           </button>
         ))}
       </div>
@@ -55,7 +55,7 @@ export function HeroQuiz() {
           <h3 className={styles.question}>{question.text}</h3>
           {question.options.map((option, i) => (
             <OptionButton
-              key={option}
+              key={i}
               state={answer === i ? result : 'idle'}
               disabled={isCorrect}
               onClick={() => setAnswer(i)}

@@ -4,21 +4,21 @@ import { Input } from '@/components/ui/Input';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { Textarea } from '@/components/ui/Textarea';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { toFieldErrors } from '@/lib/errors';
 import styles from './Homework.module.css';
-
-const t = ru.lesson.homework;
 
 // Условие закрытого задания сервер не присылает, здесь есть только название
 export function Homework({ assignments, hasTest }) {
+  const { ui } = useLocale();
+  const t = ui.lesson.homework;
   return (
     <div className={styles.homework}>
       <h2>{t.title}</h2>
       {assignments.map((assignment) => (
         <div key={assignment._id} className={styles.card}>
-          <h3 className={styles.title}>{assignment.title}</h3>
+          <h3 className={styles.title} dir="auto">{assignment.title}</h3>
           {assignment.isOpen ? (
             <Assignment assignment={assignment} />
           ) : (
@@ -32,6 +32,8 @@ export function Homework({ assignments, hasTest }) {
 
 // Условие, ответ и оценка. Нужны и в уроке, и на странице «Домашние работы»
 export function Assignment({ assignment }) {
+  const { ui, fill } = useLocale();
+  const t = ui.lesson.homework;
   const { refresh } = useCabinet();
   const [submission, setSubmission] = useState(assignment.submission);
   const isGraded = submission?.status === 'graded';
@@ -43,7 +45,8 @@ export function Assignment({ assignment }) {
 
   return (
     <>
-      <p className={styles.multiline}>{assignment.description}</p>
+      <p className={styles.multiline} dir="auto">
+        {assignment.description}</p>
       {submission && (
         <div className={styles.result} role="status">
           <strong>
@@ -67,6 +70,8 @@ export function Assignment({ assignment }) {
 
 // Поля не очищаем: до проверки ответ можно изменить, а при ошибке текст остаётся
 function WorkForm({ assignmentId, submission, onSent }) {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.lesson.homework;
   const [isSending, setIsSending] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -75,7 +80,7 @@ function WorkForm({ assignmentId, submission, onSent }) {
     const data = new FormData(event.currentTarget);
     const work = { text: data.get('text').trim(), url: data.get('url').trim() || null };
     if (!work.text && !work.url) {
-      setErrors({ text: t.empty });
+      setErrors({ text: { code: 'EMPTY_ANSWER' } });
       return;
     }
 
@@ -85,9 +90,7 @@ function WorkForm({ assignmentId, submission, onSent }) {
       const { data: sent } = await api('PUT', `/assignments/${assignmentId}/submission`, work);
       onSent(sent);
     } catch (error) {
-      const fields = Array.isArray(error.details) ? error.details : [];
-      const byField = Object.fromEntries(fields.map(({ field, message }) => [field, message]));
-      setErrors(byField.text || byField.url ? byField : { form: error.message });
+      setErrors(toFieldErrors(error, ['text', 'url']));
     } finally {
       setIsSending(false);
     }
@@ -115,7 +118,7 @@ function WorkForm({ assignmentId, submission, onSent }) {
       />
       {errors.form && (
         <p className={styles.error} role="alert">
-          {errors.form}
+          {getErrorText(errors.form)}
         </p>
       )}
       <Button type="submit" disabled={isSending}>

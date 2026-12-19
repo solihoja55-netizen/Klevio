@@ -44,6 +44,15 @@
   box-sizing: border-box;
 }
 
+/* Стрелка «назад» или «дальше». В языках справа налево она смотрит в другую сторону */
+.arrow {
+  display: inline-block;
+}
+
+[dir='rtl'] .arrow {
+  transform: scaleX(-1);
+}
+
 /* Плавная прокрутка к #id, если человек не отключил движение */
 @media (prefers-reduced-motion: no-preference) {
   html {

@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Flag, LANGUAGES } from '@/components/course/Flag';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './LanguageMenu.module.css';
 
-// Список языков. Ссылка ведёт на лестницу уровней этого языка
+// Языки, которые можно изучать. Язык интерфейса меняет LocaleButton. Ссылка ведёт на лестницу уровней этого языка
 export function LanguageMenu() {
+  const { ui } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const boxRef = useRef(null);
   const buttonRef = useRef(null);
@@ -48,7 +49,7 @@ export function LanguageMenu() {
         aria-controls="languages"
         onClick={() => setIsOpen(!isOpen)}
       >
-        {ru.header.language}
+        {ui.header.language}
         <svg className={styles.arrow} viewBox="0 0 12 8" aria-hidden="true">
           <path d="M1 1.500l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
@@ -62,7 +63,7 @@ export function LanguageMenu() {
               onClick={() => setIsOpen(false)}
             >
               <Flag track={track} />
-              {ru.category.tracks[track].name}
+              {ui.category.tracks[track].name}
             </Link>
           </li>
         ))}

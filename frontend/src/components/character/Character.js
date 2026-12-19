@@ -1,4 +1,4 @@
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { ACCESSORIES, ANCHORS } from './accessories';
 import styles from './Character.module.css';
 import { HEROES } from './heroes';
@@ -11,9 +11,10 @@ const SLOTS = ['neck', 'eyes', 'hat'];
 // wear: надетые вещи, например { hat: 'hat-cap', eyes: 'eyes-sun' }
 // decorative: рядом уже есть имя или текст, поэтому программе чтения экрана герой не нужен
 export function Character({ hero, state = 'idle', wear = {}, decorative = false, className = '' }) {
+  const { ui } = useLocale();
   // Незнакомый герой не должен ломать страницу
   const name = HEROES[hero] ? hero : 'book';
-  const label = decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': ru.heroes[name] };
+  const label = decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': ui.heroes[name] };
 
   return (
     <svg viewBox="-10 -4 120 140" className={`${styles.character} ${className}`} {...label}>

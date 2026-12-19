@@ -7,19 +7,18 @@ import { BackLink } from '@/components/course/BackLink';
 import { Button } from '@/components/ui/Button';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useLessonDraft } from '@/hooks/useLessonDraft';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
-import { useConfirm } from './ConfirmDialog';
+import { ErrorText, useConfirm } from './ConfirmDialog';
 import editorStyles from './LessonEditor.module.css';
 import { BoardTab, HomeworkTab, ImagesTab, TextTab, WordsTab } from './LessonTabs';
 import { Tabs } from './Tabs';
 import { TestTab } from './TestTab';
 import { VisualTab } from './VisualTab';
 
-const t = ru.admin.lesson;
 const TABS = {
   text: TextTab,
   visual: VisualTab,
@@ -42,7 +41,9 @@ export function LessonEditor({ id }) {
 }
 
 // Число рядом с вкладкой: сколько внутри слов, картинок, вопросов
-function getTabs({ words, images, questions, assignments, fen }, course) {
+function getTabs({ words, images, questions, assignments, fen }, course, locale) {
+  const { ui } = locale;
+  const t = ui.admin.lesson;
   const counts = {
     words: words.length,
     images: images.length,
@@ -57,7 +58,10 @@ function getTabs({ words, images, questions, assignments, fen }, course) {
 }
 
 function Editor({ editor }) {
-  const { lesson, draft, isDirty, isConflict, isSending, errors, change } = editor;
+  const locale = useLocale();
+  const { ui, fill, getName } = locale;
+  const t = ui.admin.lesson;
+  const { lesson, draft, isDirty, isConflict, isSending, errors, serverError, change } = editor;
   const { showToast } = useAdmin();
   const [tab, setTab] = useState('text');
   const errorsRef = useRef(null);
@@ -65,10 +69,10 @@ function Editor({ editor }) {
   usePageTitle(lesson.title);
 
   useEffect(() => {
-    if (errors.length > 0) {
+    if (errors.length > 0 || serverError) {
       errorsRef.current.scrollIntoView({ block: 'center' });
     }
-  }, [errors]);
+  }, [errors, serverError]);
 
   async function handleSave() {
     if (await editor.save()) {
@@ -78,34 +82,37 @@ function Editor({ editor }) {
 
   return (
     <>
-      <BackLink href={`/admin/courses/${lesson.courseId}`} text={lesson.course.title} />
+      <BackLink href={`/admin/courses/${lesson.courseId}`} text={getName(lesson.course.title)} />
       <div className={styles.head}>
         <h1>{lesson.title}</h1>
         <DeleteLesson editor={editor} />
       </div>
       <Notice editor={editor} />
-      <Tabs label={t.tabsLabel} tabs={getTabs(draft, lesson.course)} value={tab} onChange={setTab} />
+      <Tabs label={t.tabsLabel} tabs={getTabs(draft, lesson.course, locale)} value={tab} onChange={setTab} />
       {/* disabled выключает сразу все поля, пока урок сохраняется */}
       <fieldset className={editorStyles.fields} disabled={isSending}>
         <Tab draft={draft} change={change} course={lesson.course} />
       </fieldset>
       <div ref={errorsRef} className={styles.error} role="alert">
-        {errors.map((text) => (
-          <p key={text}>{text}</p>
+        {errors.map(({ name, n, count }) => (
+          <p key={`${name}-${n}`}>{fill(t.errors[name], { n, count })}</p>
         ))}
+        <ErrorText error={serverError} />
       </div>
       <div className={editorStyles.save}>
         <Button onClick={handleSave} disabled={isSending || isConflict || !isDirty}>
-          {isSending ? ru.admin.sending : t.save}
+          {isSending ? ui.admin.sending : t.save}
         </Button>
-        <span role="status">{getStatus(editor)}</span>
+        <span role="status">{getStatus(editor, locale)}</span>
         <SlowNote isWaiting={isSending} />
       </div>
     </>
   );
 }
 
-function getStatus({ isDirty, isStored }) {
+function getStatus({ isDirty, isStored }, locale) {
+  const { ui } = locale;
+  const t = ui.admin.lesson;
   if (!isDirty) {
     return t.clean;
   }
@@ -114,6 +121,8 @@ function getStatus({ isDirty, isStored }) {
 
 // Вернули правки с прошлого раза или урок тем временем изменили в другом месте
 function Notice({ editor }) {
+  const { ui } = useLocale();
+  const t = ui.admin.lesson;
   const { ask, dialog } = useConfirm();
 
   if (editor.isConflict) {
@@ -156,6 +165,8 @@ function Notice({ editor }) {
 }
 
 function DeleteLesson({ editor }) {
+  const { ui } = useLocale();
+  const t = ui.admin.lesson;
   const { lesson, forget } = editor;
   const { showToast } = useAdmin();
   const { ask, dialog } = useConfirm();

@@ -6,19 +6,18 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { MoreButton } from '@/components/ui/MoreButton';
 import { useAdmin } from '@/context/AdminContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useDebounced } from '@/hooks/useDebounced';
 import { useEveryMinute } from '@/hooks/useEveryMinute';
 import { usePages } from '@/hooks/usePages';
-import { plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 import { Tabs } from './Tabs';
 import { UserRow } from './UserRow';
 
-const t = ru.admin.users;
-const FILTERS = Object.entries(t.filters).map(([name, text]) => ({ name, text }));
-
 export function UsersView() {
+  const { ui } = useLocale();
+  const t = ui.admin.users;
+  const FILTERS = Object.entries(t.filters).map(([name, text]) => ({ name, text }));
   const { isSuper } = useAdmin();
   const [text, setText] = useState('');
   const search = useDebounced(text.trim());
@@ -27,7 +26,7 @@ export function UsersView() {
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.users}</h1>
+        <h1>{ui.admin.nav.users}</h1>
       </div>
       <div className={styles.search}>
         <Input
@@ -45,6 +44,8 @@ export function UsersView() {
 }
 
 function UserList({ search, isOnline }) {
+  const { ui, plural } = useLocale();
+  const t = ui.admin.users;
   const query = new URLSearchParams({
     role: 'user',
     limit: 20,

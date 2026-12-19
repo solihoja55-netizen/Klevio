@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { HERO_THEMES } from '@/components/character/heroThemes';
+import { useLocale } from '@/context/LocaleContext';
 import { useSpeech } from '@/hooks/useSpeech';
 import { getCourseLang } from '@/lib/language';
-import ru from '@/locales/ru.json';
 import { ChessBoard } from '../ChessBoard';
+import { ContentLanguage, getContentLang } from '../ContentLanguage';
 import { FavoriteButton } from '../FavoriteButton';
 import { Figure, LessonText } from '../LessonText';
 import { ExamplesBlock } from './ExamplesBlock';
@@ -14,11 +15,11 @@ import { RuleBlock } from './RuleBlock';
 import styles from './VisualLesson.module.css';
 import { WordsBlock } from './WordsBlock';
 
-const t = ru.lesson;
-
 // Урок с оформлением: сцена и пять блоков. Тест, заметка и домашняя работа одинаковы
 // у всех уроков, они остаются в LessonContent
 export function VisualLesson({ lesson, position }) {
+  const { ui } = useLocale();
+  const t = ui.lesson;
   const { course, visual, words } = lesson;
   const lang = getCourseLang(course.track);
   const speech = useSpeech(course.track);
@@ -34,10 +35,14 @@ export function VisualLesson({ lesson, position }) {
         position={position}
       >
         <Link href="/learn" className={styles.back}>
-          <span aria-hidden="true">←</span> {t.toLessons}
+          <span className="arrow" aria-hidden="true">
+            ←
+          </span>{' '}
+          {t.toLessons}
         </Link>
       </LessonHero>
       <div className={styles.favorite}>
+        <ContentLanguage track={course.track} />
         <FavoriteButton lessonId={lesson._id} initialIsFavorite={lesson.isFavorite} />
       </div>
       <div className={styles.blocks} style={{ '--lesson-bg': background, '--lesson-ink': color }}>
@@ -60,7 +65,9 @@ export function VisualLesson({ lesson, position }) {
 }
 
 // Подробное объяснение. Заголовок в начале текста повторяет название урока, здесь он не нужен
-function Details({ lesson: { content, images, chessPosition }, lang }) {
+function Details({ lesson: { content, images, chessPosition, course }, lang }) {
+  const { ui } = useLocale();
+  const t = ui.lesson;
   const text = content.replace(/^\s*# .*(\n|$)/, '').trim();
   if (!text && images.length === 0 && !chessPosition) {
     return null;
@@ -69,7 +76,11 @@ function Details({ lesson: { content, images, chessPosition }, lang }) {
     <details className={styles.details}>
       <summary>{t.visual.details}</summary>
       <div className={styles.explanation}>
-        {text && <LessonText text={text} lang={lang} />}
+        {text && (
+          <div lang={getContentLang(course.track)} dir="ltr">
+            <LessonText text={text} lang={lang} />
+          </div>
+        )}
         {images.map((image, i) => (
           <Figure key={i} src={image.url} caption={image.alt} />
         ))}

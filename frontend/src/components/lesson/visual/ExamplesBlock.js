@@ -1,5 +1,5 @@
 import { Character } from '@/components/character/Character';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { Block, SpeakerIcon, VoiceProblem } from './Block';
 import styles from './ExamplesBlock.module.css';
 
@@ -7,8 +7,9 @@ const BACKGROUNDS = ['#bfe6ff', '#ffdcb5', '#cdf2cf'];
 
 // В курсе языка пример — кнопка: нажали и услышали
 export function ExamplesBlock({ visual, lang, speech }) {
+  const { ui } = useLocale();
   return (
-    <Block number={2} title={ru.lesson.visual.examples}>
+    <Block number={2} title={ui.lesson.visual.examples}>
       <ul className={styles.list}>
         {visual.examples.map(({ text, translation, picture }, i) => {
           const isActive = speech.isActive('examples', i);
@@ -27,7 +28,10 @@ export function ExamplesBlock({ visual, lang, speech }) {
                 <span className={styles.emoji}>{picture}</span>
               </span>
               <span className={styles.text}>
-                <strong lang={lang}>{text}</strong> <span>{translation}</span>
+                <strong lang={lang} dir="auto">
+                  {text}
+                </strong>{' '}
+                <span dir="auto">{translation}</span>
               </span>
             </>
           );

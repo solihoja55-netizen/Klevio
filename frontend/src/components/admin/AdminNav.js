@@ -3,11 +3,9 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { Character } from '@/components/character/Character';
 import { useAdmin } from '@/context/AdminContext';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { AdminIcon } from './adminIcons';
 import styles from './AdminShell.module.css';
-
-const t = ru.admin;
 
 // paths: какие ещё адреса относятся к этому пункту
 const ITEMS = [
@@ -32,6 +30,8 @@ function isActive({ href, paths = [], isExact }, pathname) {
 
 // Меню: на компьютере слева, на телефоне полосой сверху
 export function AdminNav() {
+  const { ui } = useLocale();
+  const t = ui.admin;
   const pathname = usePathname();
   const { counts, isSuper } = useAdmin();
   const navRef = useRef(null);
@@ -41,8 +41,10 @@ export function AdminNav() {
     const nav = navRef.current;
     const item = nav.querySelector('[aria-current]');
     if (item) {
-      const isVisible = item.offsetLeft + item.offsetWidth < nav.clientWidth;
-      nav.scrollLeft = isVisible ? 0 : item.offsetLeft - 90;
+      // Сдвигаем так, чтобы пункт оказался посередине. Годится и для языков справа налево
+      const navBox = nav.getBoundingClientRect();
+      const itemBox = item.getBoundingClientRect();
+      nav.scrollLeft += itemBox.left + itemBox.width / 2 - navBox.left - navBox.width / 2;
     }
   }, [pathname]);
 

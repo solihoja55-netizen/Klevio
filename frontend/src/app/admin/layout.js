@@ -1,9 +1,18 @@
 import { AdminShell } from '@/components/admin/AdminShell';
-import ru from '@/locales/ru.json';
+import { AdminTextsProvider } from '@/context/LocaleContext';
+import { getAdminDictionary } from '@/lib/dictionary';
 
 // robots: поисковикам админ-панель не нужна
-export const metadata = { title: ru.admin.title, robots: { index: false } };
+export async function generateMetadata() {
+  const { title } = await getAdminDictionary();
+  return { title, robots: { index: false } };
+}
 
-export default function AdminLayout({ children }) {
-  return <AdminShell>{children}</AdminShell>;
+// Тексты панели загружаются только здесь, ученики их не получают
+export default async function AdminLayout({ children }) {
+  return (
+    <AdminTextsProvider dictionary={await getAdminDictionary()}>
+      <AdminShell>{children}</AdminShell>
+    </AdminTextsProvider>
+  );
 }

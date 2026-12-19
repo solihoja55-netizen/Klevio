@@ -1,7 +1,7 @@
 import { ChessView } from '@/components/cabinet/ChessView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.cabinet.chess.title };
+export const generateMetadata = titleOf((ui) => ui.cabinet.chess.title);
 
 export default function ChessPage() {
   return <ChessView />;

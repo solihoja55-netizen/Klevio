@@ -1,7 +1,7 @@
 import { ShopView } from '@/components/cabinet/ShopView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.cabinet.nav.shop };
+export const generateMetadata = titleOf((ui) => ui.cabinet.nav.shop);
 
 export default function ShopPage() {
   return <ShopView />;

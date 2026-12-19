@@ -1,5 +1,5 @@
 import { CharacterFigure } from '@/components/character/Character';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './Stairs.module.css';
 
 // \uFE0E просит показать символ буквой, а не цветным эмодзи
@@ -14,8 +14,9 @@ const STEP_WIDTH = 120;
 const STEP_RISE = 55; // насколько каждая ступень выше прошлой
 
 export function Stairs() {
+  const { ui } = useLocale();
   return (
-    <svg className={styles.stairs} viewBox="0 -78 520 408" role="img" aria-label={ru.home.stairs}>
+    <svg className={styles.stairs} viewBox="0 -78 520 408" role="img" aria-label={ui.home.stairs}>
       {STEPS.map(({ hero, sign }, i) => {
         const x = 20 + i * STEP_WIDTH;
         const y = 240 - i * STEP_RISE;

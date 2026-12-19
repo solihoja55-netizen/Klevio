@@ -1,7 +1,7 @@
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useLocale } from '@/context/LocaleContext';
 import { markForeign } from '@/lib/language';
-import ru from '@/locales/ru.json';
 import styles from './LessonText.module.css';
 
 // Ссылки и картинки только https. Ссылка с # ведёт к сноске на этой же странице
@@ -53,12 +53,13 @@ const COMPONENTS = {
 // skipHtml: HTML из текста не выводим совсем.
 // lang: иностранные слова в тексте пометить этим языком
 export function LessonText({ text, lang }) {
+  const { ui } = useLocale();
   return (
     <div className={styles.text}>
       <Markdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={lang ? [[markForeign, lang]] : []}
-        remarkRehypeOptions={{ footnoteLabel: ru.lesson.footnotes }}
+        remarkRehypeOptions={{ footnoteLabel: ui.lesson.footnotes }}
         components={COMPONENTS}
         urlTransform={keepSafeUrl}
         skipHtml

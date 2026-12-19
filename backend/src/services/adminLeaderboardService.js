@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { User } from '../models/User.js';
-import { getLocationName } from '../utils/locations.js';
 import { EQUIPPED_ITEMS } from './equipmentService.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -28,7 +27,7 @@ export async function getAdminLeaderboard({ period, country, region }) {
 }
 
 function toRow({ _id, name, hero, equipped, country, region }, earned) {
-  return { _id, name, hero, equipped, location: getLocationName(country, region), earned };
+  return { _id, name, hero, equipped, country, region, earned };
 }
 
 async function getAllTime(students) {

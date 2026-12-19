@@ -3,25 +3,26 @@ import { ChessBoard } from '@/components/lesson/ChessBoard';
 import { Diamond } from '@/components/ui/Diamond';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
-import ru from '@/locales/ru.json';
 import styles from './ChessView.module.css';
 import { PageState } from './PageState';
 import { PuzzleLayout } from './PuzzleLayout';
 
-const t = ru.cabinet.chess;
 // Задача уже другая или её решили в соседней вкладке: загружаем заново
 const OUTDATED = ['PUZZLE_CHANGED', 'PUZZLE_ALREADY_SOLVED'];
 
 // Задача дня: одна на день для всех учеников, за неё 2 алмаза.
 // Нужна и на своей странице, и на вкладке «Задачи» в курсе шахмат
 export function DailyPuzzle() {
+  const { ui } = useLocale();
+  const t = ui.cabinet.chess;
   const state = useApi('/rewards/puzzle');
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(null); // почему задача загрузилась заново
 
-  function handleOutdated(text) {
-    setNotice(text);
+  function handleOutdated(error) {
+    setNotice(error);
     state.reload();
   }
 
@@ -41,10 +42,13 @@ export function DailyPuzzle() {
 
 // Мат проверяет только сервер. Здесь известны лишь фигуры на доске и выбранное поле
 function Puzzle({ puzzle, notice, onOutdated }) {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.cabinet.chess;
   const { refresh } = useCabinet();
   const [solution, setSolution] = useState(puzzle.isSolved ? puzzle : null);
   const [selected, setSelected] = useState(null);
-  const [message, setMessage] = useState(notice || t.start);
+  const [hint, setHint] = useState('start'); // имя текста в словаре
+  const [error, setError] = useState(notice);
   const [isSending, setIsSending] = useState(false);
 
   async function sendMove(to) {
@@ -55,13 +59,13 @@ function Puzzle({ puzzle, notice, onOutdated }) {
         setSolution(data);
         refresh();
       }
-      setMessage(t[data.result]);
-    } catch (error) {
-      if (OUTDATED.includes(error.code)) {
-        onOutdated(error.message);
+      setHint(data.result);
+    } catch (failure) {
+      if (OUTDATED.includes(failure.code)) {
+        onOutdated(failure);
         return;
       }
-      setMessage(error.message);
+      setError(failure);
     } finally {
       setSelected(null);
       setIsSending(false);
@@ -72,14 +76,15 @@ function Puzzle({ puzzle, notice, onOutdated }) {
     if (isSending) {
       return;
     }
+    setError(null);
     if (kind && isWhite) {
       // Второе нажатие на ту же фигуру отменяет выбор
       setSelected(name === selected ? null : name);
-      setMessage(name === selected ? t.start : t.selected);
+      setHint(name === selected ? 'start' : 'selected');
     } else if (selected) {
       sendMove(name);
     } else {
-      setMessage(t.notYours);
+      setHint('notYours');
     }
   }
 
@@ -97,7 +102,7 @@ function Puzzle({ puzzle, notice, onOutdated }) {
   return (
     <PuzzleLayout
       isSolved={Boolean(solution)}
-      message={solution ? t.solved : message}
+      message={solution ? t.solved : getErrorText(error) || t[hint]}
       board={board}
     >
       <SlowNote isWaiting={isSending} />

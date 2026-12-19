@@ -3,17 +3,16 @@ import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useAuth } from '@/context/AuthContext';
+import { useLocale } from '@/context/LocaleContext';
 import { saveCurrentCourse } from '@/lib/currentCourse';
 import { withCourse } from '@/lib/safePath';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import styles from './CourseAction.module.css';
 import { StatusTag } from './StatusTag';
 
-const t = ru.course;
-
 // Что человек может сделать с курсом прямо сейчас. enrollment — результат useCourseProgress
 export function CourseAction({ course, enrollment, backHref }) {
+  const { ui, fill, getErrorText } = useLocale();
+  const t = ui.course;
   const { stage, progress, startError, start, retry } = enrollment;
   const { user } = useAuth();
   const router = useRouter();
@@ -58,7 +57,7 @@ export function CourseAction({ course, enrollment, backHref }) {
     return (
       <div role="alert">
         <p className={styles.problem}>{t.progressError}</p>
-        <Button onClick={retry}>{ru.common.retry}</Button>
+        <Button onClick={retry}>{ui.common.retry}</Button>
       </div>
     );
   }
@@ -89,7 +88,7 @@ export function CourseAction({ course, enrollment, backHref }) {
       <SlowNote isWaiting={stage !== 'new'} />
       {startError && (
         <p className={styles.problem} role="alert">
-          {startError}
+          {getErrorText(startError)}
         </p>
       )}
     </>

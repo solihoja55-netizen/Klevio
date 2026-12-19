@@ -8,18 +8,18 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { MoreButton } from '@/components/ui/MoreButton';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { usePages } from '@/hooks/usePages';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { getPlaceText } from './MyPlace';
 import { PageState } from './PageState';
 import styles from './TopView.module.css';
 
-const t = ru.cabinet.top;
 const SCOPES = ['world', 'country', 'region'];
 const NEED_PROFILE = ['COUNTRY_REQUIRED', 'REGION_REQUIRED'];
 
 export function TopView() {
+  const { ui } = useLocale();
+  const t = ui.cabinet.top;
   const [scope, setScope] = useState('world');
 
   return (
@@ -44,18 +44,21 @@ export function TopView() {
 }
 
 function Top({ scope }) {
+  const locale = useLocale();
+  const { ui, fill, getErrorText } = locale;
+  const t = ui.cabinet.top;
   const state = usePages(`/leaderboard?scope=${scope}&limit=10`);
 
   // Это не поломка: в профиле не хватает данных или в стране нет областей
   if (NEED_PROFILE.includes(state.error?.code)) {
     return (
-      <EmptyState title={state.error.message} text={t.profileText}>
+      <EmptyState title={getErrorText(state.error)} text={t.profileText}>
         <Button href="/learn/profile">{t.toProfile}</Button>
       </EmptyState>
     );
   }
   if (state.error?.code === 'NO_REGIONS') {
-    return <EmptyState title={state.error.message} />;
+    return <EmptyState title={getErrorText(state.error)} />;
   }
   return (
     <PageState state={state}>
@@ -76,7 +79,7 @@ function Top({ scope }) {
           )}
           <div className={styles.mine}>
             {state.meta.me?.place && <p>{fill(t.mine, { place: state.meta.me.place })}</p>}
-            <p>{getPlaceText(state.meta.me)}</p>
+            <p>{getPlaceText(state.meta.me, locale)}</p>
           </div>
         </div>
       )}
@@ -86,6 +89,8 @@ function Top({ scope }) {
 
 // «Малика (вы)»
 function Name({ row }) {
+  const { ui, fill } = useLocale();
+  const t = ui.cabinet.top;
   const { user } = useCabinet();
   return row._id === user._id ? fill(t.you, { name: row.name }) : row.name;
 }

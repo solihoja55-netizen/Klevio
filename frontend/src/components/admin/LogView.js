@@ -3,20 +3,19 @@
 import { PageState } from '@/components/cabinet/PageState';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { MoreButton } from '@/components/ui/MoreButton';
+import { useLocale } from '@/context/LocaleContext';
 import { usePages } from '@/hooks/usePages';
-import { formatDateTime } from '@/lib/dates';
-import ru from '@/locales/ru.json';
 import styles from './Admin.module.css';
 
-const t = ru.admin.log;
-
 export function LogView() {
+  const { ui, getName, formatDateTime } = useLocale();
+  const t = ui.admin.log;
   const state = usePages('/admin/audit-logs?limit=20');
 
   return (
     <>
       <div className={styles.head}>
-        <h1>{ru.admin.nav.log}</h1>
+        <h1>{ui.admin.nav.log}</h1>
       </div>
       <p className={styles.soft}>{t.text}</p>
       <PageState state={state}>
@@ -32,7 +31,7 @@ export function LogView() {
                       <strong>
                         {admin?.name ?? t.noAdmin}: {t.actions[action] ?? action}
                       </strong>
-                      <span>{[target.name, details].filter(Boolean).join(' · ')}</span>
+                      <span>{[getName(target.name), details].filter(Boolean).join(' · ')}</span>
                     </span>
                     <time className={styles.soft} dateTime={createdAt}>
                       {formatDateTime(createdAt)}

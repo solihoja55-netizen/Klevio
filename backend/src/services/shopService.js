@@ -12,7 +12,9 @@ function itemNotFound() {
 }
 
 function invalidField(field, message) {
-  return new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [{ field, message }]);
+  return new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
+    { field, message, code: 'WRONG_VALUE' },
+  ]);
 }
 
 // Дешёвые первыми

@@ -42,7 +42,7 @@
   background: none;
   color: var(--ink);
   font-weight: 700;
-  text-align: left;
+  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
@@ -50,7 +50,7 @@
 
 .diamonds {
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 7px 14px;
   border-radius: 14px;
   background: var(--tint);

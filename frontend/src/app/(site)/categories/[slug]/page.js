@@ -1,8 +1,8 @@
 import { CategoryView } from '@/components/course/CategoryView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
 // Название раздела поставит CategoryView, когда придёт ответ
-export const metadata = { title: ru.category.pageTitle };
+export const generateMetadata = titleOf((ui) => ui.category.pageTitle);
 
 export default async function CategoryPage({ params }) {
   const { slug } = await params;

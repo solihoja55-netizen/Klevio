@@ -1,16 +1,17 @@
 import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { Button } from '@/components/ui/Button';
+import { useLocale } from '@/context/LocaleContext';
 import { BOTS } from '@/lib/chess/bot';
-import ru from '@/locales/ru.json';
 import styles from './Chess.module.css';
 
-const t = ru.cabinet.chessRoom;
 const SIDES = ['w', 'random', 'b'];
 const MINUTES = [0, 5, 10];
 
 // Что выбрать перед партией: соперника, цвет и время
 export function GameSetup({ mode, party: { settings, changeSettings, start } }) {
+  const { ui } = useLocale();
+  const t = ui.cabinet.chessRoom;
   return (
     <div className={styles.panel}>
       {mode === 'bot' ? (
@@ -29,7 +30,7 @@ export function GameSetup({ mode, party: { settings, changeSettings, start } }) 
                   <Character hero={hero} decorative />
                 </span>
                 <span>
-                  <strong>{ru.heroes[hero]}</strong>
+                  <strong>{ui.heroes[hero]}</strong>
                   <small>{t.levels[i]}</small>
                 </span>
               </button>

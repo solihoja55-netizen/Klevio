@@ -5,20 +5,21 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { GuestNotice } from '@/components/auth/GuestNotice';
 import { UserAvatar } from '@/components/character/UserAvatar';
+import { LocaleButton } from '@/components/layout/LocaleButton';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Diamond } from '@/components/ui/Diamond';
 import { useAuth } from '@/context/AuthContext';
 import { CabinetProvider, useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useTheme } from '@/context/ThemeContext';
-import ru from '@/locales/ru.json';
 import { CabinetNav } from './CabinetNav';
 import styles from './CabinetShell.module.css';
 import { CourseDialog } from './CourseDialog';
 
-const t = ru.cabinet;
-
 // Кабинет только для вошедших. Гость видит обычный сайт и объяснение
 export function CabinetShell({ children }) {
+  const { ui } = useLocale();
+  const t = ui.cabinet;
   const { user, status } = useAuth();
   const pathname = usePathname();
 
@@ -58,6 +59,8 @@ function Shell({ children }) {
 }
 
 function TopBar() {
+  const { ui, getName, formatNumber } = useLocale();
+  const t = ui.cabinet;
   const { user, current, setDialog } = useCabinet();
 
   return (
@@ -67,13 +70,14 @@ function TopBar() {
       </Link>
       {current && (
         <button type="button" className={styles.course} onClick={() => setDialog('mine')}>
-          {current.course.title}
+          {getName(current.course.title)}
         </button>
       )}
       <span className={styles.diamonds}>
-        {user.diamonds.balance} <Diamond />
-        <span className="visually-hidden">{ru.header.diamonds}</span>
+        {formatNumber(user.diamonds.balance)} <Diamond />
+        <span className="visually-hidden">{ui.header.diamonds}</span>
       </span>
+      <LocaleButton />
       <Link href="/learn/profile" className={styles.me} aria-label={t.nav.profile}>
         <UserAvatar hero={user.hero} equipped={user.equipped} />
       </Link>

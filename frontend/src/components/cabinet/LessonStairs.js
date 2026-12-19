@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { Character } from '@/components/character/Character';
 import { useCabinet } from '@/context/CabinetContext';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './LessonStairs.module.css';
-
-const t = ru.cabinet.learn;
 
 // Насколько ступень сдвинута вправо: лестница идёт вверх, потом обратно
 const SHIFTS = [0, 1, 2, 3, 2, 1];
 
 // Какой урок открыт, решает сервер (progress.nextLessonId). Закрытый урок он не отдаст и по прямой ссылке
 export function LessonStairs({ lessons, progress, hero }) {
+  const { ui } = useLocale();
+  const t = ui.cabinet.learn;
   const { showToast } = useCabinet();
 
   return (

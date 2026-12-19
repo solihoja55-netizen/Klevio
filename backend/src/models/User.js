@@ -65,6 +65,8 @@ const userSchema = new Schema(
 
     theme: { type: String, enum: ['light', 'dark'], default: 'light' },
 
+    language: { type: String, default: null }, // язык интерфейса, например uz. null — не выбирали
+
     // sparse: уникальность проверяется только у тех, кто привязал Telegram.
     // Поэтому здесь нет default: null
     telegramId: { type: String, unique: true, sparse: true },

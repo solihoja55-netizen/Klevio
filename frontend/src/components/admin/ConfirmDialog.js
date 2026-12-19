@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { SlowNote } from '@/components/ui/SlowNote';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
-import ru from '@/locales/ru.json';
+import { getDetails } from '@/lib/errors';
 import styles from './Admin.module.css';
 
 // Окно «вы уверены?». children — поля формы, их значения получит onConfirm(values).
 // Если onConfirm бросит ошибку, окно останется открытым и покажет её
 function ConfirmDialog({ title, text, confirmText, onConfirm, onClose, children }) {
+  const { ui } = useLocale();
   const { isSending, error, run } = useAction();
 
   async function handleSubmit(event) {
@@ -27,10 +29,10 @@ function ConfirmDialog({ title, text, confirmText, onConfirm, onClose, children 
         <ErrorText error={error} />
         <div className={styles.row}>
           <Button type="submit" disabled={isSending}>
-            {isSending ? ru.admin.sending : confirmText}
+            {isSending ? ui.admin.sending : confirmText}
           </Button>
           <Button variant="plain" onClick={onClose} disabled={isSending}>
-            {ru.admin.cancel}
+            {ui.admin.cancel}
           </Button>
           <SlowNote isWaiting={isSending} />
         </div>
@@ -41,11 +43,18 @@ function ConfirmDialog({ title, text, confirmText, onConfirm, onClose, children 
 
 // Ошибка API. У ошибки проверки важнее подробности: «Название не короче 2 символов»
 export function ErrorText({ error }) {
+  const { ui, getErrorText } = useLocale();
   if (!error) {
     return null;
   }
-  const fields = Array.isArray(error.details) ? error.details : [];
-  const texts = fields.length > 0 ? fields.map(({ message }) => message) : [error.message];
+
+  // «Название: не короче 2 символов». У поля из списка путь длинный: questions.3.text
+  function getText(item) {
+    const label = ui.admin.fields[item.field?.split('.').at(-1)];
+    return label ? `${label}: ${getErrorText(item)}` : getErrorText(item);
+  }
+  const details = getDetails(error);
+  const texts = (details.length > 0 ? details : [error]).map(getText);
   return (
     <div className={styles.error} role="alert">
       {[...new Set(texts)].map((text) => (

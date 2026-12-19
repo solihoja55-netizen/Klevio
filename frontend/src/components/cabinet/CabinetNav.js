@@ -4,13 +4,11 @@ import { useEffect, useRef } from 'react';
 import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
+import { useLocale } from '@/context/LocaleContext';
 import { isChess } from '@/lib/chess/isChess';
 import { useCabinet } from '@/context/CabinetContext';
-import ru from '@/locales/ru.json';
 import styles from './CabinetNav.module.css';
 import { NavIcon } from './navIcons';
-
-const t = ru.cabinet;
 
 const ITEMS = [
   { name: 'learn', href: '/learn' },
@@ -43,6 +41,8 @@ function getCounts(tasks) {
 
 // Меню: на компьютере слева, на телефоне внизу
 export function CabinetNav() {
+  const { ui } = useLocale();
+  const t = ui.cabinet;
   const active = findActive(usePathname());
   const { user, tasks, current } = useCabinet();
   const counts = getCounts(tasks.data);
@@ -95,6 +95,8 @@ export function CabinetNav() {
 
 // Выбранный курс. Нажатие открывает список своих курсов
 function CourseButton() {
+  const { ui, getName } = useLocale();
+  const t = ui.cabinet;
   const { current, setDialog } = useCabinet();
   if (!current) {
     return null;
@@ -110,7 +112,7 @@ function CourseButton() {
     >
       <Character hero={hero} className={styles.courseHero} decorative />
       <span className={styles.courseName}>
-        {current.course.title}
+        {getName(current.course.title)}
         <small>{t.changeCourse}</small>
       </span>
     </button>

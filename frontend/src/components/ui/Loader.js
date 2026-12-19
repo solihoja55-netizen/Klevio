@@ -1,11 +1,12 @@
 'use client';
 
+import { useLocale } from '@/context/LocaleContext';
 import { useIsSlow } from '@/hooks/useIsSlow';
-import ru from '@/locales/ru.json';
 import styles from './Loader.module.css';
 
 // Пока Loader на экране, мы ждём ответа. Дольше 5 секунд — сервер, скорее всего, спал
 export function Loader() {
+  const { ui } = useLocale();
   const isSlow = useIsSlow(true);
 
   return (
@@ -15,8 +16,8 @@ export function Loader() {
         <i />
         <i />
       </span>
-      <strong>{isSlow ? ru.loading.slow : ru.loading.text}</strong>
-      {isSlow && <span className={styles.hint}>{ru.loading.slowHint}</span>}
+      <strong>{isSlow ? ui.loading.slow : ui.loading.text}</strong>
+      {isSlow && <span className={styles.hint}>{ui.loading.slowHint}</span>}
     </div>
   );
 }

@@ -6,13 +6,13 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Input } from '@/components/ui/Input';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { CharacterKit } from './CharacterKit';
 import styles from './UiKit.module.css';
 
-const t = ru.uiKit;
-
 export function UiKit() {
+  const { ui } = useLocale();
+  const t = ui.uiKit;
   return (
     <>
       <Section>

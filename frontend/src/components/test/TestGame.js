@@ -4,13 +4,11 @@ import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { Section } from '@/components/ui/Section';
 import { useSecondsLeft } from '@/hooks/useSecondsLeft';
 import { api } from '@/lib/api';
-import ru from '@/locales/ru.json';
 import { HeroStage } from './HeroStage';
 import { Question } from './Question';
 import styles from './TestGame.module.css';
 import { TestHud } from './TestHud';
 
-const t = ru.test;
 const GUARD_MS = 400;
 
 function findNext(attempt) {
@@ -24,7 +22,7 @@ export function TestGame({ initialAttempt, course }) {
   const [questionId, setQuestionId] = useState(() => findNext(initialAttempt));
   const [chosen, setChosen] = useState(null); // ответ, который сейчас проверяет сервер
   const [loss, setLoss] = useState(null); // что отнял последний ответ: { lives, diamonds }
-  const [error, setError] = useState('');
+  const [error, setError] = useState(null);
   const isBusy = useRef(false);
   const shownAt = useRef(0);
 
@@ -76,10 +74,10 @@ export function TestGame({ initialAttempt, course }) {
         openResult(); // время вышло раньше, чем ответ дошёл
       } else {
         setAttempt(fresh);
-        setError(failure.isUnavailable ? t.notSent : failure.message);
+        setError(failure.isUnavailable ? { code: 'ANSWER_NOT_SENT' } : failure);
       }
     } catch (secondFailure) {
-      setError(secondFailure.message); // можно нажать ещё раз: дважды сервер не засчитает
+      setError(secondFailure); // можно нажать ещё раз: дважды сервер не засчитает
     }
   }
 
@@ -90,7 +88,7 @@ export function TestGame({ initialAttempt, course }) {
       return;
     }
     isBusy.current = true;
-    setError('');
+    setError(null);
     setChosen(option);
     try {
       const { data } = await api('POST', `/attempts/${attempt._id}/answer`, { questionId, option });

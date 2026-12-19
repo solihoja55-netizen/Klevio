@@ -1,12 +1,11 @@
 import { Diamond } from '@/components/ui/Diamond';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './DiamondSum.module.css';
-
-const t = ru.result.sum;
 
 // Из чего сложились алмазы. Все числа посчитал сервер
 export function DiamondSum({ attempt }) {
+  const { ui, fill } = useLocale();
+  const t = ui.result.sum;
   const { status, mistakes, maxDiamonds, diamonds, diamondsAdded } = attempt;
   const isPassed = status === 'passed';
   const alreadyHad = diamonds - diamondsAdded;

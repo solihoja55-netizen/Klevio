@@ -1,13 +1,14 @@
 'use client';
 
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { DailyPuzzle } from './DailyPuzzle';
 
 // Страница задачи дня. Сюда ведёт задание дня у всех, кто сейчас учит не шахматы
 export function ChessView() {
+  const { ui } = useLocale();
   return (
     <>
-      <h1>{ru.cabinet.chess.title}</h1>
+      <h1>{ui.cabinet.chess.title}</h1>
       <DailyPuzzle />
     </>
   );

@@ -1,11 +1,10 @@
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './AnswerReview.module.css';
-
-const t = ru.result;
 
 // Разбор ответов. correct и explanation сервер присылает только после успешного теста
 export function AnswerReview({ questions, isPassed }) {
+  const { ui, fill } = useLocale();
+  const t = ui.result;
   return (
     <div>
       <h2>{t.review}</h2>

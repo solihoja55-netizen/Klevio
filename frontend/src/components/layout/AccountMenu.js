@@ -8,14 +8,14 @@ import { getWear } from '@/components/character/getWear';
 import { Diamond } from '@/components/ui/Diamond';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useAuth } from '@/context/AuthContext';
+import { useLocale } from '@/context/LocaleContext';
 import { withNext } from '@/lib/safePath';
-import ru from '@/locales/ru.json';
 import styles from './AccountMenu.module.css';
-
-const t = ru.header;
 
 // Правая часть шапки: гость видит «Войти», ученик — героя, имя, алмазы и «Выйти»
 export function AccountMenu() {
+  const { ui } = useLocale();
+  const t = ui.header;
   const { user, status, restore } = useAuth();
   const pathname = usePathname();
 
@@ -52,6 +52,8 @@ export function AccountMenu() {
 }
 
 function UserPanel({ user }) {
+  const { ui, formatNumber } = useLocale();
+  const t = ui.header;
   const { logout } = useAuth();
   const [stage, setStage] = useState('idle'); // idle, sending, error
 
@@ -72,14 +74,14 @@ function UserPanel({ user }) {
       {/* Админа после входа ждёт панель. Отсюда он попадает в неё с любой страницы сайта */}
       {user.role !== 'user' && (
         <Link href="/admin" className={styles.link}>
-          {ru.cabinet.toAdmin}
+          {ui.cabinet.toAdmin}
         </Link>
       )}
       <span className={styles.name} title={user.name}>
         {user.name}
       </span>
       <span className={styles.diamonds} title={t.diamonds}>
-        {user.diamonds.balance} <Diamond />
+        {formatNumber(user.diamonds.balance)} <Diamond />
         <span className="visually-hidden">{t.diamonds}</span>
       </span>
       <button

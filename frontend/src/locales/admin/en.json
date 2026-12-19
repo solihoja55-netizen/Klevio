@@ -1,0 +1,639 @@
+{
+  "title": "Admin panel",
+  "menu": "Admin panel sections",
+  "guestTitle": "Login for the Klevio team",
+  "guestText": "Log in to your administrator account. After that you will come back here.",
+  "login": "Log in",
+  "noAccess": "This page is only for the Klevio team",
+  "noAccessText": "Your account does not have administrator rights.",
+  "toCabinet": "To my learning",
+  "toSite": "My learning",
+  "cancel": "Cancel",
+  "save": "Save",
+  "sending": "Saving…",
+  "moveUp": "Move up: {title}",
+  "nav": {
+    "courses": "Courses and lessons",
+    "categories": "Sections",
+    "submissions": "Work review",
+    "overview": "Overview",
+    "users": "Students",
+    "top": "Leaderboard",
+    "shop": "Shop",
+    "reports": "Reports",
+    "team": "Team and roles",
+    "log": "Activity log"
+  },
+  "roles": {
+    "user": "Student",
+    "admin": "admin",
+    "superAdmin": "superAdmin"
+  },
+  "statuses": {
+    "soon": "Coming soon",
+    "published": "Published",
+    "hidden": "Hidden"
+  },
+  "levels": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "courses": {
+    "new": "New course",
+    "newText": "It will appear with the “Coming soon” status. You can add a description and lessons on its page.",
+    "create": "Create",
+    "created": "Course created",
+    "name": "Name",
+    "search": "Search",
+    "searchPlaceholder": "For example, Python",
+    "category": "Section",
+    "allCategories": "All sections",
+    "chooseCategory": "Choose a section",
+    "status": "Status",
+    "anyStatus": "Any",
+    "noLessons": "no lessons",
+    "nothing": "Nothing found",
+    "nothingText": "Check for typos or remove the filters."
+  },
+  "course": {
+    "all": "All courses",
+    "lessons": "Lessons",
+    "noLessons": "No lessons yet. Add the first one.",
+    "open": "Open",
+    "text": "text",
+    "noText": "no text",
+    "test": "test, {questions}",
+    "noTest": "no test",
+    "homework": "homework",
+    "draft": "Not saved",
+    "addLesson": "Add a lesson",
+    "newLesson": "New lesson",
+    "newLessonText": "It will be placed at the end of the course.",
+    "visible": "Students can see the course",
+    "before": "Before publishing",
+    "ready": {
+      "description": "Course description",
+      "lesson": "At least one lesson",
+      "text": "The first lesson has text",
+      "test": "The first lesson has a test"
+    },
+    "isDone": "done",
+    "isMissing": "not done",
+    "notReady": "The “Publish” button will work when everything is ticked.",
+    "students": {
+      "one": "{count} student has started.",
+      "other": "{count} students have started."
+    },
+    "name": "Name",
+    "description": "Description",
+    "level": "Level",
+    "chooseLevel": "Choose a level",
+    "icon": "Icon",
+    "iconHint": "One emoji.",
+    "save": "Save course",
+    "saved": "Course saved",
+    "delete": "Delete course",
+    "deleteTitle": "Delete the course?",
+    "deleteText": "“{title}” will be deleted forever.",
+    "cannotDelete": "Only a course without lessons can be deleted. You can hide this course.",
+    "deleted": "Course deleted",
+    "actions": {
+      "published": {
+        "button": "Publish",
+        "title": "Publish the course?",
+        "text": "All students will see it right away.",
+        "done": "Course published"
+      },
+      "hidden": {
+        "button": "Hide",
+        "title": "Hide the course?",
+        "text": "It will disappear from the catalogue. Students’ progress will be kept.",
+        "done": "Course hidden"
+      },
+      "soon": {
+        "button": "Show as “Coming soon”",
+        "title": "Show the course as “Coming soon”?",
+        "text": "Students will see it in the catalogue but will not be able to start it.",
+        "done": "The course is now shown as “Coming soon”"
+      }
+    }
+  },
+  "lesson": {
+    "pageTitle": "Lesson editor",
+    "tabsLabel": "Parts of the lesson",
+    "tabs": {
+      "text": "Text",
+      "words": "Words",
+      "images": "Pictures",
+      "board": "Board",
+      "test": "Test",
+      "homework": "Homework",
+      "visual": "Design"
+    },
+    "name": "Lesson name",
+    "content": "Lesson text",
+    "contentHint": "# heading, ## subheading, **bold**, - list item",
+    "preview": "What the student will see",
+    "previewEmpty": "The lesson will appear here as the student will see it.",
+    "wordsHint": "Each row becomes a word card. The picture is an emoji, it is shown in a lesson with design.",
+    "word": "Word",
+    "wordN": "Word {n}",
+    "translation": "Translation",
+    "translationN": "Translation {n}",
+    "addWord": "Add a word",
+    "removeWord": "Delete word {n}",
+    "imagesHint": "Paste an https:// link and describe the picture for those who cannot see it.",
+    "imageUrlN": "Link to picture {n}",
+    "imageAlt": "What is in the picture",
+    "imageAltN": "Description of picture {n}",
+    "addImage": "Add a picture",
+    "removeImage": "Delete picture {n}",
+    "fen": "FEN position",
+    "fenHint": "Paste a position in FEN format and a board will appear here.",
+    "fenWrong": "The position is written incorrectly.",
+    "minutes": "Time, minutes",
+    "testHint": "You need 5 to 50 questions. Mark the correct answer with the circle.",
+    "noTest": "This lesson has no test. Without a test the student marks the lesson as completed.",
+    "questionN": "Question {n}",
+    "questionText": "Text of question {n}",
+    "correct": "Question {question}, correct answer: option {n}",
+    "optionN": "Option {n}",
+    "removeOption": "Delete option {n}",
+    "addOption": "Add an option",
+    "explanation": "Explanation after the test",
+    "addQuestion": "Add a question",
+    "removeQuestion": "Delete question {n}",
+    "remove": "Delete",
+    "noHomework": "This lesson has no homework.",
+    "homeworkName": "Name",
+    "homeworkText": "What to do",
+    "maxScore": "Maximum score",
+    "homeworkHint": "The student will see the task after completing the lesson.",
+    "addHomework": "Add homework",
+    "removeHomework": "Remove homework",
+    "save": "Save lesson",
+    "saved": "Lesson saved",
+    "clean": "Everything is saved",
+    "dirty": "There are unsaved changes. They will be kept if you leave the page.",
+    "dirtyUnsafe": "There are unsaved changes. The browser cannot keep them: save the lesson before you leave.",
+    "restored": "We restored the changes you had not saved.",
+    "reset": "Discard changes",
+    "resetTitle": "Discard the changes?",
+    "resetText": "The lesson will go back to the last saved version.",
+    "resetConfirm": "Discard changes",
+    "conflict": "The lesson was changed somewhere else, and there are unsaved changes here. Which version should be kept?",
+    "keepMine": "My changes",
+    "takeServer": "The saved lesson",
+    "delete": "Delete lesson",
+    "deleteTitle": "Delete the lesson?",
+    "deleteText": "The lesson will be deleted forever with its test and homework.",
+    "deleted": "Lesson deleted",
+    "errors": {
+      "title": "The lesson name must have at least 2 characters.",
+      "words": "Words: fill in the word and the translation, or delete the empty row.",
+      "images": "Pictures: the link must start with https://, and a description is needed.",
+      "fen": "Board: the position is written incorrectly.",
+      "fewQuestions": "Test: at least 5 questions are needed, now there are {count}.",
+      "minutes": "Test: the time must be from 1 to 120 minutes.",
+      "question": "Question {n}: fill in the text and all the options.",
+      "options": "Question {n}: the options must be different.",
+      "homework": "Homework: fill in the name and the description.",
+      "maxScore": "Homework: the score must be a whole number from 1 to 100.",
+      "visual": "Design: fill in all the fields. Only the translation can be empty."
+    },
+    "picture": "Picture",
+    "pictureN": "Picture for word {n}",
+    "visual": {
+      "empty": "The lesson is shown as plain text now. With design it will have a scene with heroes, a rule, examples and reading.",
+      "add": "Add design",
+      "remove": "Remove design",
+      "scene": "Scene",
+      "place": "Place",
+      "hero": "Hero",
+      "friend": "Their friend",
+      "bubble": "What the hero says",
+      "bubbleHint": "A word between *asterisks* will be highlighted.",
+      "lead": "What the lesson is about, in one phrase",
+      "rule": "Rule",
+      "note": "What to remember",
+      "examples": "Examples",
+      "reading": "Reading",
+      "readingTitle": "Name of the text",
+      "fields": {
+        "left": "Left",
+        "right": "Right",
+        "text": "Text",
+        "translation": "Translation",
+        "picture": "Picture"
+      },
+      "fieldN": "{name}, row {n}",
+      "addRow": "Add a row",
+      "removeRow": "Delete row {n}",
+      "scenes": {
+        "letters": "Letters",
+        "sea": "Sea",
+        "morning": "Morning",
+        "park": "Park",
+        "school": "School",
+        "numbers": "Numbers",
+        "city": "City",
+        "room": "Room",
+        "paint": "Paints and a rainbow",
+        "home": "House",
+        "calendar": "Calendar",
+        "shop": "Shop",
+        "finish": "Celebration",
+        "chess": "Chess",
+        "board": "School board",
+        "office": "Office",
+        "airport": "Airport",
+        "mountains": "Mountains",
+        "kitchen": "Kitchen",
+        "library": "Library",
+        "stage": "Theatre stage",
+        "code": "Code"
+      }
+    }
+  },
+  "categories": {
+    "text": "Students see them in this order in the catalogue.",
+    "rename": "Rename",
+    "renameTitle": "Rename the section",
+    "renameText": "Students will see the new name right away.",
+    "name": "Name",
+    "saved": "Section renamed"
+  },
+  "submissions": {
+    "tabsLabel": "Status of works",
+    "statuses": {
+      "submitted": "Waiting for review",
+      "returned": "Returned",
+      "graded": "Graded"
+    },
+    "allDone": "Everything is reviewed, great job!",
+    "empty": "Nothing here yet",
+    "noUser": "Student deleted",
+    "result": "Score {score} of {max}",
+    "wasReturned": "Returned for changes",
+    "noFeedback": "No feedback",
+    "score": "Score from 0 to {max}",
+    "scoreError": "Enter the score as a whole number from 0 to {max}.",
+    "feedback": "Feedback for the student",
+    "feedbackPlaceholder": "What went well and what to fix",
+    "feedbackError": "Write in the feedback what needs to be fixed.",
+    "grade": "Give a score",
+    "giveBack": "Return for changes",
+    "graded": "The score was sent to the student",
+    "returned": "The work was returned to the student",
+    "openNew": "Open the new version"
+  },
+  "overview": {
+    "hello": "Hello, {name}!",
+    "cards": {
+      "students": {
+        "title": "Students",
+        "note": "new this week: {count}"
+      },
+      "online": {
+        "title": "Online now",
+        "note": "on the site in the last 2 minutes"
+      },
+      "active": {
+        "title": "Studied today",
+        "note": "yesterday: {count}"
+      },
+      "courses": {
+        "title": "Courses",
+        "note": "open: {count}"
+      },
+      "lessons": {
+        "title": "Lessons",
+        "note": "with a test: {count}"
+      },
+      "diamonds": {
+        "title": "Diamonds earned",
+        "note": "this week: {count}"
+      }
+    },
+    "activity": "Active students",
+    "period": "Period",
+    "days": {
+      "one": "{count} day",
+      "other": "{count} days"
+    },
+    "chartLabel": "How many students studied each day",
+    "chartPoint": "{day}: {count}",
+    "chartTable": "Show as numbers",
+    "chartZero": "Nobody studied on the other days.",
+    "categories": "What students learn",
+    "noCategories": "Nobody has started a course yet.",
+    "starts": {
+      "one": "Courses were started {count} time in total.",
+      "other": "Courses were started {count} times in total."
+    },
+    "attention": "Needs attention",
+    "waiting": "Works are waiting for review",
+    "calm": "All works are reviewed",
+    "recent": "Recent activity",
+    "noActions": "Students have not done anything yet.",
+    "actions": {
+      "test": "Passed the test “{title}”",
+      "purchase": "Bought “{title}”",
+      "course": "Started the course “{title}”",
+      "work": "Submitted the work “{title}”"
+    },
+    "quality": "Learning quality",
+    "correct": "Correct answers",
+    "passed": "Tests passed",
+    "attempts": {
+      "one": "Based on {count} attempt.",
+      "other": "Based on {count} attempts."
+    },
+    "noAttempts": "Nobody has taken a test yet.",
+    "hours": "When students learn, last 30 days",
+    "weekdays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "bestTime": "The most active time: {day}, {hours}, {students}.",
+    "visits": {
+      "one": "{count} session",
+      "other": "{count} sessions"
+    },
+    "noActivity": "Nobody studied in the last 30 days.",
+    "note": "Only students are counted here, without admins. An active day is a day when a student started a course or a test, submitted a work, received or spent diamonds."
+  },
+  "users": {
+    "search": "Search by name",
+    "searchSuper": "Search by name or email",
+    "nothing": "There is no such student",
+    "empty": "No students yet",
+    "count": {
+      "one": "{count} student",
+      "other": "{count} students"
+    },
+    "noLocation": "Country is not set",
+    "blocked": "Blocked",
+    "filter": "Who to show",
+    "filters": {
+      "all": "All",
+      "online": "Online now"
+    },
+    "nobodyOnline": "Nobody is on the site now"
+  },
+  "user": {
+    "all": "All students",
+    "since": "with us since {date}",
+    "diamonds": "Diamonds",
+    "balance": "balance",
+    "earned": "earned in total",
+    "amount": "How many to add or remove",
+    "amountHint": "For example, 5 or -5. It does not affect the place in the leaderboard.",
+    "reason": "Reason",
+    "diamondReasonHint": "The student will see it.",
+    "changeBalance": "Change balance",
+    "diamondsDone": "Balance changed",
+    "study": "Learning",
+    "lessons": {
+      "one": "{count} lesson completed",
+      "other": "{count} lessons completed"
+    },
+    "attempts": {
+      "one": "{count} test attempt",
+      "other": "{count} test attempts"
+    },
+    "noCourses": "Has not started any courses yet.",
+    "progress": "{completed} of {total}",
+    "history": "Diamond history",
+    "noHistory": "No diamonds yet.",
+    "block": "Block",
+    "blockTitle": "Block: {name}?",
+    "blockText": "The student will be logged out on all devices right away. Progress and diamonds will be kept.",
+    "reasonHint": "The student will see it when trying to log in.",
+    "term": "Term",
+    "chooseTerm": "Choose a term",
+    "terms": {
+      "1": "1 day",
+      "7": "7 days",
+      "30": "30 days",
+      "forever": "Forever"
+    },
+    "blockDone": "Student blocked",
+    "unblock": "Unblock",
+    "unblockTitle": "Unblock: {name}?",
+    "unblockText": "The student will be able to log in and continue learning.",
+    "unblockDone": "Student unblocked",
+    "blockedUntil": "Blocked until {date}",
+    "blockedForever": "Blocked forever",
+    "blockReason": "Reason: {reason}",
+    "blockedBy": "Who and when: {name}, {date}",
+    "onSite": "Time on the site",
+    "time": {
+      "today": "today",
+      "week": "in 7 days",
+      "total": "in total"
+    },
+    "dayStart": "A new day starts at {time}."
+  },
+  "superOnly": "This section is open only to superAdmin",
+  "shop": {
+    "text": "An item removed from sale cannot be bought, but students who have it will keep it.",
+    "empty": "The shop is empty",
+    "sold": "Sold: {count}",
+    "isOff": "not for sale",
+    "price": "Price in diamonds",
+    "savePrice": "Save price",
+    "priceSaved": "Price changed",
+    "turnOff": "Remove from sale",
+    "turnOn": "Return to sale",
+    "turnedOff": "The item was removed from sale",
+    "turnedOn": "The item is on sale again",
+    "delete": "Delete",
+    "deleteTitle": "Delete: {name}?",
+    "deleteText": "Nobody has bought it yet. The drawing will stay on the site and you can add the item again.",
+    "deleted": "Item deleted",
+    "new": "New item",
+    "newText": "These are drawings that exist on the site but are not on sale yet.",
+    "drawing": "Drawing",
+    "types": {
+      "frame": "Frame",
+      "background": "Background",
+      "badge": "Badge",
+      "hat": "Headwear",
+      "eyes": "Glasses",
+      "neck": "Neckwear"
+    },
+    "name": "Name",
+    "add": "Add",
+    "added": "The item is now in the shop",
+    "purchases": "Recent purchases",
+    "noPurchases": "Nobody has bought anything yet."
+  },
+  "top": {
+    "title": "Student leaderboard",
+    "scopes": {
+      "world": "Whole world",
+      "country": "Country",
+      "region": "Region"
+    },
+    "period": "Period",
+    "periods": {
+      "all": "All time",
+      "week": "Last 7 days",
+      "month": "Last 30 days"
+    },
+    "text": "The first 50 students are shown here. The place depends on earned diamonds: purchases and balance changes do not affect it."
+  },
+  "reports": {
+    "tabsLabel": "Report",
+    "tabs": {
+      "students": "Students",
+      "courses": "Courses",
+      "diamonds": "Diamonds"
+    },
+    "columns": {
+      "students": {
+        "name": "Name",
+        "location": "Location",
+        "createdAt": "Signed up",
+        "courses": "Courses started",
+        "lessons": "Lessons completed",
+        "attempts": "Test attempts",
+        "percent": "Correct, %",
+        "earned": "Diamonds earned"
+      },
+      "courses": {
+        "title": "Course",
+        "status": "Status",
+        "lessons": "Lessons",
+        "started": "Started",
+        "finished": "Finished",
+        "attempts": "Test attempts",
+        "percent": "Correct, %"
+      },
+      "diamonds": {
+        "name": "Student",
+        "earned": "Earned",
+        "spent": "Spent",
+        "corrected": "Changed by admin",
+        "balance": "Balance"
+      }
+    },
+    "rows": {
+      "one": "{count} row",
+      "other": "{count} rows"
+    },
+    "firstRows": "The first {count} are shown here, the file will have all of them",
+    "isCut": "The report fits only the first 5000",
+    "download": "Download CSV for Excel",
+    "empty": "No data for the report yet"
+  },
+  "team": {
+    "protected": "Cannot be changed",
+    "remove": "Remove from the team",
+    "make": "Make admin",
+    "confirm": "Confirm",
+    "done": "Role changed",
+    "titles": {
+      "admin": "Make admin: {name}?",
+      "user": "Remove from the team: {name}?"
+    },
+    "texts": {
+      "admin": "An admin can change courses, lessons and the shop, review works and block students.",
+      "user": "The admin panel will close for this person right away. They can continue learning."
+    },
+    "add": "Add a person",
+    "addText": "First the person signs up on the site as a student. Then find them here.",
+    "rights": "What the roles can do",
+    "rightsList": [
+      "admin: courses, lessons, tests, sections, work review, shop, leaderboard, reports, blocking students.",
+      "superAdmin: all of the above, plus roles, students’ diamonds, blocking admins and the activity log.",
+      "A superAdmin cannot be demoted or blocked. They can be appointed only with a command on the server."
+    ]
+  },
+  "log": {
+    "text": "Records cannot be changed or deleted. Only superAdmin can see them.",
+    "empty": "No records yet",
+    "noAdmin": "Account deleted",
+    "actions": {
+      "category.create": "new section",
+      "category.update": "section changed",
+      "category.move": "section order changed",
+      "category.delete": "section deleted",
+      "course.create": "new course",
+      "course.update": "course changed",
+      "course.delete": "course deleted",
+      "lesson.create": "new lesson",
+      "lesson.update": "lesson changed",
+      "lesson.move": "lesson order changed",
+      "lesson.delete": "lesson deleted",
+      "test.create": "new test",
+      "test.update": "test changed",
+      "test.delete": "test deleted",
+      "assignment.create": "new homework",
+      "assignment.update": "homework changed",
+      "assignment.delete": "homework deleted",
+      "submission.review": "work reviewed",
+      "shopItem.create": "new item in the shop",
+      "shopItem.update": "shop item changed",
+      "shopItem.delete": "item deleted from the shop",
+      "user.role": "role changed",
+      "user.block": "account blocked",
+      "user.unblock": "account unblocked",
+      "user.diamonds": "diamond balance changed"
+    }
+  },
+  "presence": {
+    "online": "Online",
+    "never": "Has not visited yet",
+    "minutesAgo": {
+      "one": "Was here {count} minute ago",
+      "other": "Was here {count} minutes ago"
+    },
+    "today": "Was here today at {time}",
+    "yesterday": "Was here yesterday at {time}",
+    "earlier": "Was here on {date}",
+    "todayTime": "today {time}",
+    "hours": "{hours} h",
+    "minutes": "{minutes} min",
+    "lessThanMinute": "less than a minute"
+  },
+  "fields": {
+    "name": "Name",
+    "title": "Name",
+    "description": "Description",
+    "content": "Text",
+    "icon": "Icon",
+    "level": "Level",
+    "categoryId": "Section",
+    "maxScore": "Maximum score",
+    "score": "Score",
+    "feedback": "Feedback",
+    "reason": "Reason",
+    "days": "Term",
+    "amount": "Amount",
+    "price": "Price",
+    "image": "Drawing",
+    "url": "Link",
+    "alt": "Picture description",
+    "word": "Word",
+    "translation": "Translation",
+    "picture": "Picture",
+    "text": "Text",
+    "options": "Options",
+    "correct": "Correct answer",
+    "explanation": "Explanation",
+    "timeLimit": "Time",
+    "questions": "Questions",
+    "words": "Words",
+    "images": "Pictures",
+    "assignments": "Homework",
+    "chessPosition": "Board"
+  }
+}

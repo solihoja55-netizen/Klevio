@@ -1,5 +1,3 @@
-import ru from '@/locales/ru.json';
-
 // Отправка запросов без токена. Обычным страницам нужен api.js
 
 const RETRY_EVERY_MS = 3000;
@@ -10,11 +8,12 @@ const ASLEEP_AFTER_MS = 10 * 60 * 1000; // засыпает он через 15 �
 let lastAnswerAt = 0;
 
 export class ApiError extends Error {
+  // message — для разработчика. Человеку текст по коду подбирает getErrorText (lib/locale.js)
   constructor(status, { code, message, details } = {}) {
-    super(message ?? ru.error.noAnswer);
+    super(message ?? code ?? 'No answer');
     this.status = status; // 0 — ответа не было совсем
     this.code = code;
-    // Ошибки полей: [{ field, message }]. У COURSE_NOT_STARTED здесь { courseId }
+    // Ошибки полей: [{ field, code, limit }]. У COURSE_NOT_STARTED здесь { courseId }
     this.details = details ?? [];
   }
 
@@ -45,9 +44,7 @@ async function sendOnce(method, path, { body, token, keepalive }) {
 
   if (!response.ok) {
     const error = new ApiError(response.status, answer?.error);
-    if (error.isUnavailable) {
-      error.message = ru.error.noAnswer;
-    } else {
+    if (!error.isUnavailable) {
       lastAnswerAt = Date.now();
     }
     throw error;

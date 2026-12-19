@@ -5,15 +5,16 @@ import { Input } from '@/components/ui/Input';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useAuth } from '@/context/AuthContext';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
-import ru from '@/locales/ru.json';
+import { toFieldErrors } from '@/lib/errors';
 import styles from './ProfileForm.module.css';
-
-const t = ru.profile;
 
 // Имя, страна и область. От страны и области зависит, в каком топе ученик
 export function ProfileForm() {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.profile;
   const { updateUser } = useAuth();
   const { user, showToast } = useCabinet();
   const locations = useApi('/locations');
@@ -27,7 +28,7 @@ export function ProfileForm() {
     const data = new FormData(event.currentTarget);
     const region = data.get('region') || null;
     if (regions.length > 0 && !region) {
-      setErrors({ region: ru.auth.register.regionRequired });
+      setErrors({ region: { code: 'REGION_REQUIRED' } });
       return;
     }
 
@@ -39,9 +40,7 @@ export function ProfileForm() {
       updateUser(saved);
       showToast(t.saved);
     } catch (error) {
-      const fields = Array.isArray(error.details) ? error.details : [];
-      const byField = Object.fromEntries(fields.map(({ field, message }) => [field, message]));
-      setErrors(fields.length > 0 ? byField : { form: error.message });
+      setErrors(toFieldErrors(error, ['name', 'country', 'region']));
     } finally {
       setIsSending(false);
     }
@@ -50,7 +49,7 @@ export function ProfileForm() {
   return (
     <form className={styles.form} noValidate onSubmit={handleSubmit}>
       <Input
-        label={ru.auth.register.name}
+        label={ui.auth.register.name}
         name="name"
         autoComplete="name"
         maxLength={50}
@@ -61,13 +60,12 @@ export function ProfileForm() {
         locations={locations}
         country={country}
         region={country === user.country ? user.region : null}
-        regions={regions}
         onCountryChange={setCountry}
         errors={errors}
       />
       {errors.form && (
         <p className={styles.error} role="alert">
-          {errors.form}
+          {getErrorText(errors.form)}
         </p>
       )}
       {/* Пока стран нет, сохранять нельзя: область пришла бы пустой и стёрлась */}

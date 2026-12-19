@@ -1,7 +1,7 @@
 import { ShopAdminView } from '@/components/admin/ShopAdminView';
-import ru from '@/locales/ru.json';
+import { adminTitleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.admin.nav.shop };
+export const generateMetadata = adminTitleOf((admin) => admin.nav.shop);
 
 export default function AdminShopPage() {
   return <ShopAdminView />;

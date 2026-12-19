@@ -1,7 +1,7 @@
 import { ReportsView } from '@/components/admin/ReportsView';
-import ru from '@/locales/ru.json';
+import { adminTitleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.admin.nav.reports };
+export const generateMetadata = adminTitleOf((admin) => admin.nav.reports);
 
 export default function AdminReportsPage() {
   return <ReportsView />;

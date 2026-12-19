@@ -4,7 +4,6 @@ import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { Progress } from '../models/Progress.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { User } from '../models/User.js';
-import { getLocationName } from '../utils/locations.js';
 
 const MAX_ROWS = 5000;
 
@@ -81,7 +80,8 @@ async function getStudents() {
     return {
       _id: user._id,
       name: user.name,
-      location: getLocationName(user.country, user.region),
+      country: user.country,
+      region: user.region,
       createdAt: user.createdAt,
       courses: progress?.courses ?? 0,
       lessons: progress?.lessons ?? 0,

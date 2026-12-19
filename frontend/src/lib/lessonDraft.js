@@ -1,11 +1,8 @@
 import { parseFen } from '@/components/lesson/ChessBoard';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 
 // Черновик урока: то, что сейчас в полях редактора.
 // Отличается от ответа сервера тем, что время в минутах, а пустые строки разрешены
 
-const t = ru.admin.lesson.errors;
 const DEFAULT_MINUTES = '10';
 const FEN =
   /^([1-8pnbrqkPNBRQK]{1,8}\/){7}[1-8pnbrqkPNBRQK]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
@@ -107,36 +104,36 @@ function isBetween(value, min, max) {
   return value >= min && value <= max;
 }
 
-// Ошибки текстом: в какой части урока и что исправить. Сервер проверяет то же самое ещё раз
+// Ошибки: { name, n }. name — текст в словаре (admin.lesson.errors), n — номер вопроса. Сервер проверяет то же самое ещё раз
 export function findErrors(draft) {
   const { title, words, visual, images, chessPosition, test, assignments } = toBody(draft);
   const errors = [];
 
   if (title.length < 2) {
-    errors.push(t.title);
+    errors.push({ name: 'title' });
   }
   if (words.some(({ word, translation }) => !word || !translation)) {
-    errors.push(t.words);
+    errors.push({ name: 'words' });
   }
   if (visual && !isVisualFilled(visual)) {
-    errors.push(t.visual);
+    errors.push({ name: 'visual' });
   }
   if (images.some(({ url, alt }) => !url.startsWith('https://') || !URL.canParse(url) || !alt)) {
-    errors.push(t.images);
+    errors.push({ name: 'images' });
   }
   if (chessPosition && !isFenCorrect(chessPosition)) {
-    errors.push(t.fen);
+    errors.push({ name: 'fen' });
   }
   if (test) {
     errors.push(...findTestErrors(test));
   }
   if (assignments.some((item) => item.title.length < 2 || !item.description)) {
-    errors.push(t.homework);
+    errors.push({ name: 'homework' });
   }
   if (
     assignments.some(({ maxScore }) => !Number.isInteger(maxScore) || !isBetween(maxScore, 1, 100))
   ) {
-    errors.push(t.maxScore);
+    errors.push({ name: 'maxScore' });
   }
   return errors;
 }
@@ -155,16 +152,16 @@ function findTestErrors({ timeLimit, questions }) {
   const errors = [];
 
   if (questions.length < 5) {
-    errors.push(fill(t.fewQuestions, { count: questions.length }));
+    errors.push({ name: 'fewQuestions', count: questions.length });
   }
   if (!isBetween(timeLimit, 60, 7200)) {
-    errors.push(t.minutes);
+    errors.push({ name: 'minutes' });
   }
   questions.forEach(({ text, options }, i) => {
     if (!text || options.some((option) => !option)) {
-      errors.push(fill(t.question, { n: i + 1 }));
+      errors.push({ name: 'question', n: i + 1 });
     } else if (new Set(options).size < options.length) {
-      errors.push(fill(t.options, { n: i + 1 }));
+      errors.push({ name: 'options', n: i + 1 });
     }
   });
   return errors;

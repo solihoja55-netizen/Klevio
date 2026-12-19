@@ -4,24 +4,23 @@ import Link from 'next/link';
 import { WordDeck } from '@/components/lesson/WordDeck';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { canSpeak } from '@/lib/speech';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { CourseGate } from './CourseGate';
 import { PageState } from './PageState';
 import styles from './WordsView.module.css';
 
-const t = ru.cabinet.words;
-
 export function WordsView() {
+  const { ui, fill, getName } = useLocale();
+  const t = ui.cabinet.words;
   return (
     <CourseGate>
       {({ course }) => (
         <>
           <h1>{t.title}</h1>
           <p className={styles.soft}>
-            {fill(canSpeak(course.track) ? t.hintSpeak : t.hint, { course: course.title })}
+            {fill(canSpeak(course.track) ? t.hintSpeak : t.hint, { course: getName(course.title) })}
           </p>
           <Words key={course._id} course={course} />
         </>
@@ -31,6 +30,8 @@ export function WordsView() {
 }
 
 function Words({ course }) {
+  const { ui } = useLocale();
+  const t = ui.cabinet.words;
   const state = useApi(`/courses/${course._id}/words`);
 
   return (
@@ -38,7 +39,7 @@ function Words({ course }) {
       {(lessons) =>
         lessons.length === 0 ? (
           <EmptyState title={t.empty} text={t.emptyText}>
-            <Button href="/learn">{ru.lesson.toLessons}</Button>
+            <Button href="/learn">{ui.lesson.toLessons}</Button>
           </EmptyState>
         ) : (
           lessons.map(({ _id, title, words }) => (

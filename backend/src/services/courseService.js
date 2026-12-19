@@ -17,7 +17,9 @@ function courseNotFound() {
 }
 
 function invalidField(field, message) {
-  return new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [{ field, message }]);
+  return new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
+    { field, message, code: 'WRONG_VALUE' },
+  ]);
 }
 
 // trusted: оператор $ne написали мы сами, sanitizeFilter его пропустит
@@ -37,11 +39,12 @@ export function visibleToStudents() {
 }
 
 // Условие поиска из параметров адреса. null: такого раздела нет, значит, и курсов нет
-async function buildFilter(startFilter, { search, category, track, level }) {
+async function buildFilter(startFilter, { search, names = [], category, track, level }) {
   const filter = { ...startFilter };
 
   if (search) {
-    filter.title = new RegExp(escapeRegex(search), 'i'); // i: большие и маленькие буквы равны
+    // i: большие и маленькие буквы равны. $in принимает и образец, и точные названия
+    filter.title = mongoose.trusted({ $in: [new RegExp(escapeRegex(search), 'i'), ...names] });
   }
   if (track) {
     filter.track = track;

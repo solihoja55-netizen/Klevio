@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
-import ru from '@/locales/ru.json';
-
-const t = ru.lesson.favorite;
 
 export function FavoriteButton({ lessonId, initialIsFavorite }) {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.lesson.favorite;
   const { showToast } = useCabinet();
   const [isFavorite, setIsFavorite] = useState(initialIsFavorite);
   const [isSending, setIsSending] = useState(false);
@@ -18,7 +18,7 @@ export function FavoriteButton({ lessonId, initialIsFavorite }) {
       setIsFavorite(!isFavorite);
       showToast(isFavorite ? t.removed : t.added);
     } catch (error) {
-      showToast(error.message);
+      showToast(getErrorText(error));
     } finally {
       setIsSending(false);
     }

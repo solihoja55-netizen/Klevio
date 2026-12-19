@@ -1,16 +1,17 @@
 import { Diamond } from '@/components/ui/Diamond';
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { fill, formatTime } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
+import { formatTime } from '@/lib/text';
 import styles from './TestHud.module.css';
 
-const t = ru.test;
 const MAX_LIVES = 3;
 const HURRY_SECONDS = 30;
 
 // Верхняя строка теста: сколько пройдено, время, жизни и алмазы.
 // loss: что отнял последний ответ, вылетает рядом со значком
 export function TestHud({ attempt, secondsLeft, loss }) {
+  const { ui, fill } = useLocale();
+  const t = ui.test;
   const { questions, lives, possibleDiamonds } = attempt;
   const answered = questions.filter(({ answer }) => answer).length;
 

@@ -1,0 +1,639 @@
+{
+  "title": "Admin panel",
+  "menu": "Admin panel bo‘limlari",
+  "guestTitle": "Klevio jamoasi uchun kirish",
+  "guestText": "Administrator akkauntiga kiring. Kirganingizdan keyin shu yerga qaytasiz.",
+  "login": "Kirish",
+  "noAccess": "Bu sahifa faqat Klevio jamoasi uchun",
+  "noAccessText": "Akkauntingizda administrator huquqlari yo‘q.",
+  "toCabinet": "O‘quvchi kabinetiga",
+  "toSite": "O‘quvchi kabineti",
+  "cancel": "Bekor qilish",
+  "save": "Saqlash",
+  "sending": "Saqlanmoqda…",
+  "moveUp": "Yuqoriga ko‘tarish: {title}",
+  "nav": {
+    "courses": "Kurslar va darslar",
+    "categories": "Bo‘limlar",
+    "submissions": "Ishlarni tekshirish",
+    "overview": "Umumiy ko‘rinish",
+    "users": "O‘quvchilar",
+    "top": "Top",
+    "shop": "Do‘kon",
+    "reports": "Hisobotlar",
+    "team": "Jamoa va rollar",
+    "log": "Amallar jurnali"
+  },
+  "roles": {
+    "user": "O‘quvchi",
+    "admin": "admin",
+    "superAdmin": "superAdmin"
+  },
+  "statuses": {
+    "soon": "Tez orada",
+    "published": "Ochiq",
+    "hidden": "Yashirilgan"
+  },
+  "levels": {
+    "beginner": "Boshlang‘ich",
+    "intermediate": "O‘rta",
+    "advanced": "Yuqori"
+  },
+  "courses": {
+    "new": "Yangi kurs",
+    "newText": "U «Tez orada» holatida paydo bo‘ladi. Tavsif va darslarni uning sahifasida qo‘shasiz.",
+    "create": "Yaratish",
+    "created": "Kurs yaratildi",
+    "name": "Nomi",
+    "search": "Qidiruv",
+    "searchPlaceholder": "Masalan, Python",
+    "category": "Bo‘lim",
+    "allCategories": "Barcha bo‘limlar",
+    "chooseCategory": "Bo‘limni tanlang",
+    "status": "Holati",
+    "anyStatus": "Istalgan",
+    "noLessons": "darslar yo‘q",
+    "nothing": "Hech narsa topilmadi",
+    "nothingText": "Yozuvda xato yo‘qligini tekshiring yoki filtrlarni olib tashlang."
+  },
+  "course": {
+    "all": "Barcha kurslar",
+    "lessons": "Darslar",
+    "noLessons": "Darslar hozircha yo‘q. Birinchisini qo‘shing.",
+    "open": "Ochish",
+    "text": "matn",
+    "noText": "matn yo‘q",
+    "test": "test, {questions}",
+    "noTest": "test yo‘q",
+    "homework": "uy vazifasi",
+    "draft": "Saqlanmagan",
+    "addLesson": "Dars qo‘shish",
+    "newLesson": "Yangi dars",
+    "newLessonText": "U kurs oxiriga qo‘shiladi.",
+    "visible": "Kursni o‘quvchilar ko‘radi",
+    "before": "Ochishdan oldin",
+    "ready": {
+      "description": "Kurs tavsifi",
+      "lesson": "Kamida bitta dars",
+      "text": "Birinchi darsda matn bor",
+      "test": "Birinchi darsda test bor"
+    },
+    "isDone": "tayyor",
+    "isMissing": "tayyor emas",
+    "notReady": "Hammasi belgilanganda «Ochish» tugmasi ishlaydi.",
+    "students": {
+      "one": "{count} ta o‘quvchi boshlagan.",
+      "other": "{count} ta o‘quvchi boshlagan."
+    },
+    "name": "Nomi",
+    "description": "Tavsif",
+    "level": "Daraja",
+    "chooseLevel": "Darajani tanlang",
+    "icon": "Belgi",
+    "iconHint": "Bitta emoji.",
+    "save": "Kursni saqlash",
+    "saved": "Kurs saqlandi",
+    "delete": "Kursni o‘chirish",
+    "deleteTitle": "Kurs o‘chirilsinmi?",
+    "deleteText": "«{title}» butunlay o‘chiriladi.",
+    "cannotDelete": "Faqat darslari yo‘q kursni o‘chirish mumkin. Bu kursni yashirsa bo‘ladi.",
+    "deleted": "Kurs o‘chirildi",
+    "actions": {
+      "published": {
+        "button": "Ochish",
+        "title": "Kurs ochilsinmi?",
+        "text": "Uni barcha o‘quvchilar darhol ko‘radi.",
+        "done": "Kurs ochildi"
+      },
+      "hidden": {
+        "button": "Yashirish",
+        "title": "Kurs yashirilsinmi?",
+        "text": "U katalogdan yo‘qoladi. O‘quvchilarning natijalari saqlanadi.",
+        "done": "Kurs yashirildi"
+      },
+      "soon": {
+        "button": "«Tez orada» deb ko‘rsatish",
+        "title": "Kurs «Tez orada» deb ko‘rsatilsinmi?",
+        "text": "O‘quvchilar uni katalogda ko‘radi, lekin boshlay olmaydi.",
+        "done": "Endi kurs «Tez orada» deb ko‘rinadi"
+      }
+    }
+  },
+  "lesson": {
+    "pageTitle": "Dars muharriri",
+    "tabsLabel": "Dars qismlari",
+    "tabs": {
+      "text": "Matn",
+      "words": "So‘zlar",
+      "images": "Rasmlar",
+      "board": "Doska",
+      "test": "Test",
+      "homework": "Uy vazifasi",
+      "visual": "Bezak"
+    },
+    "name": "Dars nomi",
+    "content": "Dars matni",
+    "contentHint": "# sarlavha, ## kichik sarlavha, **qalin**, - ro‘yxat bandi",
+    "preview": "O‘quvchi shunday ko‘radi",
+    "previewEmpty": "Bu yerda dars o‘quvchi ko‘radigan holatda chiqadi.",
+    "wordsHint": "Har bir qator so‘z kartochkasiga aylanadi. Rasm — emoji, u bezakli darsda ko‘rinadi.",
+    "word": "So‘z",
+    "wordN": "{n}-so‘z",
+    "translation": "Tarjima",
+    "translationN": "{n}-tarjima",
+    "addWord": "So‘z qo‘shish",
+    "removeWord": "{n}-so‘zni o‘chirish",
+    "imagesHint": "https:// havolani qo‘ying va rasmni uni ko‘ra olmaydiganlar uchun tasvirlang.",
+    "imageUrlN": "{n}-rasm havolasi",
+    "imageAlt": "Rasmda nima bor",
+    "imageAltN": "{n}-rasm tavsifi",
+    "addImage": "Rasm qo‘shish",
+    "removeImage": "{n}-rasmni o‘chirish",
+    "fen": "FEN pozitsiyasi",
+    "fenHint": "Pozitsiyani FEN formatida qo‘ying, shu yerda doska chiqadi.",
+    "fenWrong": "Pozitsiya noto‘g‘ri yozilgan.",
+    "minutes": "Vaqt, daqiqa",
+    "testHint": "5 tadan 50 tagacha savol kerak. To‘g‘ri javobni doiracha bilan belgilang.",
+    "noTest": "Bu darsda test yo‘q. Testsiz darsni o‘quvchi o‘zi o‘tilgan deb belgilaydi.",
+    "questionN": "{n}-savol",
+    "questionText": "{n}-savol matni",
+    "correct": "{question}-savol, to‘g‘ri javob: {n}-variant",
+    "optionN": "{n}-variant",
+    "removeOption": "{n}-variantni o‘chirish",
+    "addOption": "Variant qo‘shish",
+    "explanation": "Testdan keyingi izoh",
+    "addQuestion": "Savol qo‘shish",
+    "removeQuestion": "{n}-savolni o‘chirish",
+    "remove": "O‘chirish",
+    "noHomework": "Bu darsda vazifa yo‘q.",
+    "homeworkName": "Nomi",
+    "homeworkText": "Nima qilish kerak",
+    "maxScore": "Eng yuqori baho",
+    "homeworkHint": "O‘quvchi vazifani darsdan o‘tgandan keyin ko‘radi.",
+    "addHomework": "Vazifa qo‘shish",
+    "removeHomework": "Vazifani olib tashlash",
+    "save": "Darsni saqlash",
+    "saved": "Dars saqlandi",
+    "clean": "Hammasi saqlangan",
+    "dirty": "Saqlanmagan o‘zgarishlar bor. Sahifadan chiqsangiz ham, ular yo‘qolmaydi.",
+    "dirtyUnsafe": "Saqlanmagan o‘zgarishlar bor. Brauzer ularni eslab qololmaydi: chiqishdan oldin darsni saqlang.",
+    "restored": "Saqlab ulgurmagan o‘zgarishlaringizni qaytardik.",
+    "reset": "O‘zgarishlarni bekor qilish",
+    "resetTitle": "O‘zgarishlar bekor qilinsinmi?",
+    "resetText": "Dars oxirgi saqlangan holatiga qaytadi.",
+    "resetConfirm": "O‘zgarishlarni bekor qilish",
+    "conflict": "Dars boshqa joyda o‘zgartirilgan, bu yerda esa saqlanmagan o‘zgarishlar bor. Qaysi birini qoldiramiz?",
+    "keepMine": "Mening o‘zgarishlarim",
+    "takeServer": "Saqlangan dars",
+    "delete": "Darsni o‘chirish",
+    "deleteTitle": "Dars o‘chirilsinmi?",
+    "deleteText": "Dars testi va vazifasi bilan birga butunlay o‘chiriladi.",
+    "deleted": "Dars o‘chirildi",
+    "errors": {
+      "title": "Dars nomi kamida 2 ta belgidan iborat bo‘lsin.",
+      "words": "So‘zlar: so‘z va tarjimani to‘ldiring yoki bo‘sh qatorni o‘chiring.",
+      "images": "Rasmlar: havola https:// bilan boshlanishi va tavsifi bo‘lishi kerak.",
+      "fen": "Doska: pozitsiya noto‘g‘ri yozilgan.",
+      "fewQuestions": "Test: kamida 5 ta savol kerak, hozir {count} ta.",
+      "minutes": "Test: vaqt 1 daqiqadan 120 daqiqagacha bo‘lsin.",
+      "question": "{n}-savol: matnni va barcha variantlarni to‘ldiring.",
+      "options": "{n}-savol: variantlar takrorlanmasligi kerak.",
+      "homework": "Uy vazifasi: nomi va tavsifini to‘ldiring.",
+      "maxScore": "Uy vazifasi: baho 1 dan 100 gacha butun son bo‘lsin.",
+      "visual": "Bezak: barcha maydonlarni to‘ldiring. Faqat tarjima bo‘sh qolishi mumkin."
+    },
+    "picture": "Rasm",
+    "pictureN": "{n}-so‘z rasmi",
+    "visual": {
+      "empty": "Hozir dars oddiy matn bo‘lib ko‘rinadi. Bezak bilan unda qahramonli sahna, qoida, misollar va o‘qish matni bo‘ladi.",
+      "add": "Bezak qo‘shish",
+      "remove": "Bezakni olib tashlash",
+      "scene": "Sahna",
+      "place": "Joy",
+      "hero": "Qahramon",
+      "friend": "Uning do‘sti",
+      "bubble": "Qahramon nima deydi",
+      "bubbleHint": "*Yulduzchalar* orasidagi so‘z rang bilan ajratiladi.",
+      "lead": "Dars nima haqida, bitta gapda",
+      "rule": "Qoida",
+      "note": "Nimani eslab qolish muhim",
+      "examples": "Misollar",
+      "reading": "O‘qish",
+      "readingTitle": "Matn nomi",
+      "fields": {
+        "left": "Chapda",
+        "right": "O‘ngda",
+        "text": "Matn",
+        "translation": "Tarjima",
+        "picture": "Rasm"
+      },
+      "fieldN": "{name}, {n}-qator",
+      "addRow": "Qator qo‘shish",
+      "removeRow": "{n}-qatorni o‘chirish",
+      "scenes": {
+        "letters": "Harflar",
+        "sea": "Dengiz",
+        "morning": "Tong",
+        "park": "Bog‘",
+        "school": "Maktab",
+        "numbers": "Sonlar",
+        "city": "Shahar",
+        "room": "Xona",
+        "paint": "Bo‘yoqlar va kamalak",
+        "home": "Uy",
+        "calendar": "Taqvim",
+        "shop": "Do‘kon",
+        "finish": "Bayram",
+        "chess": "Shaxmat",
+        "board": "Sinf doskasi",
+        "office": "Ofis",
+        "airport": "Aeroport",
+        "mountains": "Tog‘lar",
+        "kitchen": "Oshxona",
+        "library": "Kutubxona",
+        "stage": "Teatr sahnasi",
+        "code": "Kod"
+      }
+    }
+  },
+  "categories": {
+    "text": "O‘quvchilar ularni katalogda shu tartibda ko‘radi.",
+    "rename": "Nomini o‘zgartirish",
+    "renameTitle": "Bo‘lim nomini o‘zgartirish",
+    "renameText": "O‘quvchilar yangi nomni darhol ko‘radi.",
+    "name": "Nomi",
+    "saved": "Bo‘lim nomi o‘zgardi"
+  },
+  "submissions": {
+    "tabsLabel": "Ishlar holati",
+    "statuses": {
+      "submitted": "Tekshiruvni kutmoqda",
+      "returned": "Qaytarilgan",
+      "graded": "Tekshirilgan"
+    },
+    "allDone": "Hammasi tekshirildi, ajoyib ish!",
+    "empty": "Bu yer hozircha bo‘sh",
+    "noUser": "O‘quvchi o‘chirilgan",
+    "result": "Baho: {score}, eng yuqorisi {max}",
+    "wasReturned": "Tuzatishga qaytarilgan",
+    "noFeedback": "Fikr yozilmagan",
+    "score": "0 dan {max} gacha baho",
+    "scoreError": "0 dan {max} gacha butun son bilan baho qo‘ying.",
+    "feedback": "O‘quvchiga fikr",
+    "feedbackPlaceholder": "Nima yaxshi chiqdi, nimani tuzatish kerak",
+    "feedbackError": "Nimani tuzatish kerakligini fikrda yozing.",
+    "grade": "Baho qo‘yish",
+    "giveBack": "Tuzatishga qaytarish",
+    "graded": "Baho o‘quvchiga yuborildi",
+    "returned": "Ish o‘quvchiga qaytarildi",
+    "openNew": "Yangi variantni ochish"
+  },
+  "overview": {
+    "hello": "Salom, {name}!",
+    "cards": {
+      "students": {
+        "title": "O‘quvchilar",
+        "note": "bir haftada yangi: {count}"
+      },
+      "online": {
+        "title": "Hozir onlayn",
+        "note": "oxirgi 2 daqiqada saytda"
+      },
+      "active": {
+        "title": "Bugun o‘qiganlar",
+        "note": "kecha: {count}"
+      },
+      "courses": {
+        "title": "Kurslar",
+        "note": "ochiq: {count}"
+      },
+      "lessons": {
+        "title": "Darslar",
+        "note": "testi bor: {count}"
+      },
+      "diamonds": {
+        "title": "Ishlab topilgan olmoslar",
+        "note": "bir haftada: {count}"
+      }
+    },
+    "activity": "Faol o‘quvchilar",
+    "period": "Davr",
+    "days": {
+      "one": "{count} kun",
+      "other": "{count} kun"
+    },
+    "chartLabel": "Kunlar bo‘yicha nechta o‘quvchi o‘qigan",
+    "chartPoint": "{day}: {count}",
+    "chartTable": "Raqamlarda ko‘rsatish",
+    "chartZero": "Qolgan kunlarda hech kim o‘qimagan.",
+    "categories": "Nimani o‘rganishadi",
+    "noCategories": "Hozircha hech kim kurs boshlamagan.",
+    "starts": {
+      "one": "Kurslar jami {count} marta boshlangan.",
+      "other": "Kurslar jami {count} marta boshlangan."
+    },
+    "attention": "E’tibor kerak",
+    "waiting": "Ishlar tekshiruvni kutmoqda",
+    "calm": "Barcha ishlar tekshirilgan",
+    "recent": "Oxirgi amallar",
+    "noActions": "O‘quvchilar hozircha hech narsa qilmagan.",
+    "actions": {
+      "test": "Test topshirildi: «{title}»",
+      "purchase": "Xarid: «{title}»",
+      "course": "Kurs boshlandi: «{title}»",
+      "work": "Ish topshirildi: «{title}»"
+    },
+    "quality": "Ta’lim sifati",
+    "correct": "To‘g‘ri javoblar",
+    "passed": "Topshirilgan testlar",
+    "attempts": {
+      "one": "{count} ta urinish bo‘yicha.",
+      "other": "{count} ta urinish bo‘yicha."
+    },
+    "noAttempts": "Testlarni hali hech kim topshirmagan.",
+    "hours": "Qachon o‘qishadi, oxirgi 30 kun",
+    "weekdays": [
+      "Du",
+      "Se",
+      "Cho",
+      "Pa",
+      "Ju",
+      "Sha",
+      "Ya"
+    ],
+    "bestTime": "Eng faol vaqt: {day}, {hours}, {students}.",
+    "visits": {
+      "one": "{count} ta mashg‘ulot",
+      "other": "{count} ta mashg‘ulot"
+    },
+    "noActivity": "Oxirgi 30 kunda hech kim o‘qimagan.",
+    "note": "Bu yerda faqat o‘quvchilar, adminlarsiz. Faol kun — o‘quvchi kurs yoki test boshlagan, ish topshirgan, olmos olgan yoki sarflagan kun."
+  },
+  "users": {
+    "search": "Ism bo‘yicha qidiruv",
+    "searchSuper": "Ism yoki email bo‘yicha qidiruv",
+    "nothing": "Bunday o‘quvchi yo‘q",
+    "empty": "O‘quvchilar hozircha yo‘q",
+    "count": {
+      "one": "{count} ta o‘quvchi",
+      "other": "{count} ta o‘quvchi"
+    },
+    "noLocation": "Davlat ko‘rsatilmagan",
+    "blocked": "Bloklangan",
+    "filter": "Kimni ko‘rsatish",
+    "filters": {
+      "all": "Hammasi",
+      "online": "Hozir onlayn"
+    },
+    "nobodyOnline": "Hozir saytda hech kim yo‘q"
+  },
+  "user": {
+    "all": "Barcha o‘quvchilar",
+    "since": "biz bilan: {date} dan",
+    "diamonds": "Olmoslar",
+    "balance": "balansda",
+    "earned": "jami ishlab topilgan",
+    "amount": "Nechta qo‘shish yoki olish kerak",
+    "amountHint": "Masalan, 5 yoki -5. Bu topdagi o‘ringa ta’sir qilmaydi.",
+    "reason": "Sabab",
+    "diamondReasonHint": "Uni o‘quvchi ko‘radi.",
+    "changeBalance": "Balansni o‘zgartirish",
+    "diamondsDone": "Balans o‘zgardi",
+    "study": "O‘qish",
+    "lessons": {
+      "one": "{count} ta dars o‘tilgan",
+      "other": "{count} ta dars o‘tilgan"
+    },
+    "attempts": {
+      "one": "{count} ta test urinishi",
+      "other": "{count} ta test urinishi"
+    },
+    "noCourses": "Hali birorta kursni boshlamagan.",
+    "progress": "{total} tadan {completed} tasi",
+    "history": "Olmoslar tarixi",
+    "noHistory": "Olmoslar hozircha bo‘lmagan.",
+    "block": "Bloklash",
+    "blockTitle": "Bloklansinmi: {name}?",
+    "blockText": "O‘quvchi barcha qurilmalarda darhol chiqib ketadi. Natijalari va olmoslari saqlanadi.",
+    "reasonHint": "O‘quvchi uni kirmoqchi bo‘lganida ko‘radi.",
+    "term": "Muddat",
+    "chooseTerm": "Muddatni tanlang",
+    "terms": {
+      "1": "1 kun",
+      "7": "7 kun",
+      "30": "30 kun",
+      "forever": "Butunlay"
+    },
+    "blockDone": "O‘quvchi bloklandi",
+    "unblock": "Blokdan chiqarish",
+    "unblockTitle": "Blokdan chiqarilsinmi: {name}?",
+    "unblockText": "O‘quvchi yana kirib, o‘qishni davom ettira oladi.",
+    "unblockDone": "O‘quvchi blokdan chiqarildi",
+    "blockedUntil": "Bloklangan, tugash vaqti: {date}",
+    "blockedForever": "Butunlay bloklangan",
+    "blockReason": "Sabab: {reason}",
+    "blockedBy": "Kim va qachon: {name}, {date}",
+    "onSite": "Saytdagi vaqt",
+    "time": {
+      "today": "bugun",
+      "week": "7 kunda",
+      "total": "jami"
+    },
+    "dayStart": "Yangi kun soat {time} da boshlanadi."
+  },
+  "superOnly": "Bu bo‘lim faqat superAdmin uchun ochiq",
+  "shop": {
+    "text": "Sotuvdan olingan buyumni sotib olib bo‘lmaydi, lekin o‘quvchilarda u qoladi.",
+    "empty": "Do‘kon hozircha bo‘sh",
+    "sold": "Sotildi: {count}",
+    "isOff": "sotilmaydi",
+    "price": "Olmosdagi narxi",
+    "savePrice": "Narxni saqlash",
+    "priceSaved": "Narx o‘zgardi",
+    "turnOff": "Sotuvdan olish",
+    "turnOn": "Sotuvga qaytarish",
+    "turnedOff": "Buyum sotuvdan olindi",
+    "turnedOn": "Buyum yana sotuvda",
+    "delete": "O‘chirish",
+    "deleteTitle": "O‘chirilsinmi: {name}?",
+    "deleteText": "Uni hali hech kim sotib olmagan. Rasm saytda qoladi, buyumni yana qo‘shish mumkin.",
+    "deleted": "Buyum o‘chirildi",
+    "new": "Yangi buyum",
+    "newText": "Bu yerda saytda bor, lekin hali sotilmayotgan rasmlar.",
+    "drawing": "Rasm",
+    "types": {
+      "frame": "Ramka",
+      "background": "Fon",
+      "badge": "Nishon",
+      "hat": "Bosh kiyim",
+      "eyes": "Ko‘zoynak",
+      "neck": "Bo‘yinga"
+    },
+    "name": "Nomi",
+    "add": "Qo‘shish",
+    "added": "Buyum do‘konda paydo bo‘ldi",
+    "purchases": "Oxirgi xaridlar",
+    "noPurchases": "Hozircha hech kim hech narsa sotib olmagan."
+  },
+  "top": {
+    "title": "O‘quvchilar topi",
+    "scopes": {
+      "world": "Butun dunyo",
+      "country": "Davlat",
+      "region": "Viloyat"
+    },
+    "period": "Davr",
+    "periods": {
+      "all": "Butun davr",
+      "week": "7 kunda",
+      "month": "30 kunda"
+    },
+    "text": "Bu yerda birinchi 50 ta o‘quvchi. O‘rin ishlab topilgan olmoslarga bog‘liq: xaridlar va balans o‘zgarishi unga ta’sir qilmaydi."
+  },
+  "reports": {
+    "tabsLabel": "Hisobot",
+    "tabs": {
+      "students": "O‘quvchilar",
+      "courses": "Kurslar",
+      "diamonds": "Olmoslar"
+    },
+    "columns": {
+      "students": {
+        "name": "Ism",
+        "location": "Yashash joyi",
+        "createdAt": "Ro‘yxatdan o‘tgan",
+        "courses": "Boshlangan kurslar",
+        "lessons": "O‘tilgan darslar",
+        "attempts": "Test urinishlari",
+        "percent": "To‘g‘ri, %",
+        "earned": "Ishlab topilgan olmoslar"
+      },
+      "courses": {
+        "title": "Kurs",
+        "status": "Holati",
+        "lessons": "Darslar",
+        "started": "Boshlagan",
+        "finished": "Tugatgan",
+        "attempts": "Test urinishlari",
+        "percent": "To‘g‘ri, %"
+      },
+      "diamonds": {
+        "name": "O‘quvchi",
+        "earned": "Ishlab topgan",
+        "spent": "Sarflagan",
+        "corrected": "Admin o‘zgartirgan",
+        "balance": "Balans"
+      }
+    },
+    "rows": {
+      "one": "{count} ta qator",
+      "other": "{count} ta qator"
+    },
+    "firstRows": "Bu yerda birinchi {count} tasi, faylda hammasi bo‘ladi",
+    "isCut": "Hisobotga faqat birinchi 5000 tasi sig‘adi",
+    "download": "Excel uchun CSV yuklab olish",
+    "empty": "Hisobot uchun ma’lumot hozircha yo‘q"
+  },
+  "team": {
+    "protected": "O‘zgartirib bo‘lmaydi",
+    "remove": "Jamoadan chiqarish",
+    "make": "Admin qilish",
+    "confirm": "Tasdiqlash",
+    "done": "Rol o‘zgardi",
+    "titles": {
+      "admin": "Admin qilinsinmi: {name}?",
+      "user": "Jamoadan chiqarilsinmi: {name}?"
+    },
+    "texts": {
+      "admin": "Admin kurslar, darslar va do‘konni o‘zgartira oladi, ishlarni tekshiradi va o‘quvchilarni bloklaydi.",
+      "user": "Admin panel bu odam uchun darhol yopiladi. U o‘qishni davom ettira oladi."
+    },
+    "add": "Odam qo‘shish",
+    "addText": "Avval odam saytda o‘quvchi sifatida ro‘yxatdan o‘tadi. Keyin uni shu yerdan toping.",
+    "rights": "Rollar nima qila oladi",
+    "rightsList": [
+      "admin: kurslar, darslar, testlar, bo‘limlar, ishlarni tekshirish, do‘kon, top, hisobotlar, o‘quvchilarni bloklash.",
+      "superAdmin: xuddi shularning hammasi, yana rollar, o‘quvchilarning olmoslari, adminlarni bloklash va amallar jurnali.",
+      "superAdmin darajasini tushirib yoki uni bloklab bo‘lmaydi. Uni faqat serverdagi buyruq bilan tayinlash mumkin."
+    ]
+  },
+  "log": {
+    "text": "Yozuvlarni o‘zgartirib yoki o‘chirib bo‘lmaydi. Ularni faqat superAdmin ko‘radi.",
+    "empty": "Yozuvlar hozircha yo‘q",
+    "noAdmin": "Akkaunt o‘chirilgan",
+    "actions": {
+      "category.create": "yangi bo‘lim",
+      "category.update": "bo‘lim o‘zgartirildi",
+      "category.move": "bo‘limlar tartibi o‘zgardi",
+      "category.delete": "bo‘lim o‘chirildi",
+      "course.create": "yangi kurs",
+      "course.update": "kurs o‘zgartirildi",
+      "course.delete": "kurs o‘chirildi",
+      "lesson.create": "yangi dars",
+      "lesson.update": "dars o‘zgartirildi",
+      "lesson.move": "darslar tartibi o‘zgardi",
+      "lesson.delete": "dars o‘chirildi",
+      "test.create": "yangi test",
+      "test.update": "test o‘zgartirildi",
+      "test.delete": "test o‘chirildi",
+      "assignment.create": "yangi uy vazifasi",
+      "assignment.update": "uy vazifasi o‘zgartirildi",
+      "assignment.delete": "uy vazifasi o‘chirildi",
+      "submission.review": "ish tekshirildi",
+      "shopItem.create": "do‘konda yangi buyum",
+      "shopItem.update": "do‘kondagi buyum o‘zgartirildi",
+      "shopItem.delete": "buyum do‘kondan o‘chirildi",
+      "user.role": "rol o‘zgartirildi",
+      "user.block": "akkaunt bloklandi",
+      "user.unblock": "akkaunt blokdan chiqarildi",
+      "user.diamonds": "olmoslar balansi o‘zgartirildi"
+    }
+  },
+  "presence": {
+    "online": "Onlayn",
+    "never": "Hali kirmagan",
+    "minutesAgo": {
+      "one": "{count} daqiqa oldin kirgan",
+      "other": "{count} daqiqa oldin kirgan"
+    },
+    "today": "Bugun {time} da kirgan",
+    "yesterday": "Kecha {time} da kirgan",
+    "earlier": "Oxirgi kirishi: {date}",
+    "todayTime": "bugun {time}",
+    "hours": "{hours} soat",
+    "minutes": "{minutes} daqiqa",
+    "lessThanMinute": "bir daqiqadan kam"
+  },
+  "fields": {
+    "name": "Nomi",
+    "title": "Nomi",
+    "description": "Tavsif",
+    "content": "Matn",
+    "icon": "Belgi",
+    "level": "Daraja",
+    "categoryId": "Bo‘lim",
+    "maxScore": "Eng yuqori baho",
+    "score": "Baho",
+    "feedback": "Fikr",
+    "reason": "Sabab",
+    "days": "Muddat",
+    "amount": "Miqdor",
+    "price": "Narx",
+    "image": "Rasm",
+    "url": "Havola",
+    "alt": "Rasm tavsifi",
+    "word": "So‘z",
+    "translation": "Tarjima",
+    "picture": "Rasm",
+    "text": "Matn",
+    "options": "Variantlar",
+    "correct": "To‘g‘ri javob",
+    "explanation": "Izoh",
+    "timeLimit": "Vaqt",
+    "questions": "Savollar",
+    "words": "So‘zlar",
+    "images": "Rasmlar",
+    "assignments": "Uy vazifasi",
+    "chessPosition": "Doska"
+  }
+}

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { SlowNote } from '@/components/ui/SlowNote';
-import { fill, formatTime, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
+import { formatTime } from '@/lib/text';
 import styles from './LessonFinish.module.css';
-
-const t = ru.lesson.finish;
 
 // Конец урока: тест, а если его нет, отметка «Урок пройден»
 export function LessonFinish({ test, isCompleted, onComplete }) {
+  const { ui } = useLocale();
+  const t = ui.lesson.finish;
   return (
     <div>
       <h2>{test ? t.testTitle : t.markTitle}</h2>
@@ -24,6 +24,8 @@ export function LessonFinish({ test, isCompleted, onComplete }) {
 }
 
 function TestInvitation({ test, isCompleted }) {
+  const { ui, fill, plural } = useLocale();
+  const t = ui.lesson.finish;
   const questions = plural(test.questionCount, t.questions);
   return (
     <>
@@ -37,16 +39,18 @@ function TestInvitation({ test, isCompleted }) {
 }
 
 function MarkButton({ onComplete }) {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.lesson.finish;
   const [isSending, setIsSending] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(null);
 
   async function handleClick() {
-    setError('');
+    setError(null);
     setIsSending(true);
     try {
       await onComplete(); // после успеха эта кнопка исчезнет
     } catch (failure) {
-      setError(failure.message);
+      setError(failure);
       setIsSending(false);
     }
   }
@@ -62,7 +66,7 @@ function MarkButton({ onComplete }) {
       </div>
       {error && (
         <p className={styles.error} role="alert">
-          {error}
+          {getErrorText(error)}
         </p>
       )}
     </>

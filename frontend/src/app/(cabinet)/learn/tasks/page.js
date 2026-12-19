@@ -1,7 +1,7 @@
 import { TasksView } from '@/components/cabinet/TasksView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.cabinet.nav.tasks };
+export const generateMetadata = titleOf((ui) => ui.cabinet.nav.tasks);
 
 export default function TasksPage() {
   return <TasksView />;

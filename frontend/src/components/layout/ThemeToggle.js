@@ -1,11 +1,12 @@
 'use client';
 
+import { useLocale } from '@/context/LocaleContext';
 import { useTheme } from '@/context/ThemeContext';
-import ru from '@/locales/ru.json';
 import styles from './ThemeToggle.module.css';
 
 // В разметке обе картинки, нужную показывает CSS. Так она верна ещё до запуска React
 export function ThemeToggle() {
+  const { ui } = useLocale();
   const { toggleTheme } = useTheme();
 
   return (
@@ -13,8 +14,8 @@ export function ThemeToggle() {
       type="button"
       className={styles.toggle}
       onClick={toggleTheme}
-      aria-label={ru.header.toggleTheme}
-      title={ru.header.toggleTheme}
+      aria-label={ui.header.toggleTheme}
+      title={ui.header.toggleTheme}
     >
       <svg className={styles.moon} viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" fill="currentColor" />

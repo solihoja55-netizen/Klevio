@@ -1,7 +1,7 @@
 import { FavoritesView } from '@/components/cabinet/FavoritesView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.cabinet.nav.favorites };
+export const generateMetadata = titleOf((ui) => ui.cabinet.nav.favorites);
 
 export default function FavoritesPage() {
   return <FavoritesView />;

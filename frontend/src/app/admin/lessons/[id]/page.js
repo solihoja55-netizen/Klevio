@@ -1,7 +1,7 @@
 import { LessonEditor } from '@/components/admin/LessonEditor';
-import ru from '@/locales/ru.json';
+import { adminTitleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.admin.lesson.pageTitle };
+export const generateMetadata = adminTitleOf((admin) => admin.lesson.pageTitle);
 
 export default async function AdminLessonPage({ params }) {
   const { id } = await params;

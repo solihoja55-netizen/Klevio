@@ -1,8 +1,8 @@
 import { CourseView } from '@/components/course/CourseView';
-import ru from '@/locales/ru.json';
+import { titleOf } from '@/lib/dictionary';
 
 // Название курса поставит CourseView, когда придёт ответ
-export const metadata = { title: ru.course.pageTitle };
+export const generateMetadata = titleOf((ui) => ui.course.pageTitle);
 
 export default async function CoursePage({ params }) {
   const { id } = await params;

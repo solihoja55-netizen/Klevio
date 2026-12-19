@@ -2,16 +2,17 @@ import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Section } from '@/components/ui/Section';
-import ru from '@/locales/ru.json';
+import { getDictionary, titleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.notFound.title };
+export const generateMetadata = titleOf((ui) => ui.notFound.title);
 
-export default function NotFound() {
+export default async function NotFound() {
+  const ui = await getDictionary();
   return (
     <SiteFrame>
       <Section>
-        <EmptyState titleAs="h1" title={ru.notFound.title} text={ru.notFound.text}>
-          <Button href="/">{ru.common.toHome}</Button>
+        <EmptyState titleAs="h1" title={ui.notFound.title} text={ui.notFound.text}>
+          <Button href="/">{ui.common.toHome}</Button>
         </EmptyState>
       </Section>
     </SiteFrame>

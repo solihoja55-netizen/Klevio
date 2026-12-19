@@ -1,13 +1,10 @@
-import ru from '@/locales/ru.json';
-import { formatClock, formatDateTime } from './dates';
-import { fill, plural } from './text';
-
-const t = ru.admin.presence;
 const MINUTE_MS = 60 * 1000;
 
 // Кто сейчас онлайн, решает сервер. Здесь только подбираем слова:
 // «Онлайн», «Был 25 минут назад», «Был вчера в 18:40», «Ещё не заходил»
-export function formatPresence({ isOnline, lastSeenAt }) {
+export function formatPresence({ isOnline, lastSeenAt }, locale) {
+  const { ui, fill, plural, formatClock, formatDateTime } = locale;
+  const t = ui.admin.presence;
   if (isOnline) {
     return t.online;
   }
@@ -34,7 +31,9 @@ export function formatPresence({ isOnline, lastSeenAt }) {
 }
 
 // 4830 секунд → «1 ч 20 мин»
-export function formatDuration(seconds) {
+export function formatDuration(seconds, locale) {
+  const { ui, fill } = locale;
+  const t = ui.admin.presence;
   const minutes = Math.floor(seconds / 60);
   if (minutes === 0) {
     return seconds > 0 ? t.lessThanMinute : fill(t.minutes, { minutes: 0 });

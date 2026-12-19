@@ -1,8 +1,9 @@
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './StatusTag.module.css';
 
 // «Открыт» или «Скоро» с замком: состояние видно не только по цвету
 export function StatusTag({ isOpen }) {
+  const { ui } = useLocale();
   return (
     <span className={`${styles.tag} ${isOpen ? styles.open : styles.soon}`}>
       {!isOpen && (
@@ -11,7 +12,7 @@ export function StatusTag({ isOpen }) {
           <rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor" />
         </svg>
       )}
-      {isOpen ? ru.course.open : ru.course.soon}
+      {isOpen ? ui.course.open : ui.course.soon}
     </span>
   );
 }

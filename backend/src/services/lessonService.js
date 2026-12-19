@@ -35,7 +35,7 @@ export async function getLesson(id) {
 export async function createLesson(data) {
   if (!(await Course.exists({ _id: data.courseId }))) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
-      { field: 'courseId', message: 'Такого курса нет' },
+      { field: 'courseId', message: 'Такого курса нет', code: 'WRONG_VALUE' },
     ]);
   }
 

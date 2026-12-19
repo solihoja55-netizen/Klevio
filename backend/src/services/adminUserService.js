@@ -5,7 +5,6 @@ import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { isBlocked } from '../utils/block.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
-import { getLocationName } from '../utils/locations.js';
 import { getPresence, getTimeOnSite, getTodaySeconds, onlineFilter } from './activityService.js';
 import { changeDiamonds, listTransactions } from './diamondService.js';
 import { EQUIPPED_ITEMS } from './equipmentService.js';
@@ -38,7 +37,8 @@ function toRow(user, admin) {
     role,
     hero,
     equipped,
-    location: getLocationName(country, region),
+    country,
+    region,
     diamonds,
     createdAt,
     block: isBlocked(user) ? { reason: user.block.reason, until: user.block.until } : null,

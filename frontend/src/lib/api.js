@@ -1,4 +1,3 @@
-import ru from '@/locales/ru.json';
 import { ApiError, send } from './send';
 import { getAccessToken, getSessionUserId, refreshSession } from './session';
 
@@ -7,7 +6,7 @@ import { getAccessToken, getSessionUserId, refreshSession } from './session';
 async function getTokenOf(ownerId) {
   const token = await getAccessToken();
   if (ownerId && getSessionUserId() !== ownerId) {
-    throw new ApiError(401, { message: ru.error.otherUser });
+    throw new ApiError(401, { code: 'OTHER_USER' });
   }
   return token;
 }
@@ -26,7 +25,7 @@ export async function api(method, path, body, { ownerId } = {}) {
     // Токен не подошёл раньше срока. Получаем новый
     await refreshSession();
     if (method === 'POST') {
-      error.message = ru.error.tryAgain; // POST сами не повторяем
+      error.code = 'TRY_AGAIN'; // POST сами не повторяем
       throw error;
     }
     return send(method, path, { body, token: await getTokenOf(ownerId) });

@@ -42,7 +42,10 @@ export const submitSchema = z
     },
     NOT_JSON,
   )
-  .refine((body) => body.text || body.url, 'Напишите текст или добавьте ссылку');
+  .refine((body) => body.text || body.url, {
+    error: 'Напишите текст или добавьте ссылку',
+    params: { code: 'EMPTY_ANSWER' },
+  });
 
 export const submissionQuerySchema = z.object({
   status: z

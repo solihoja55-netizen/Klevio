@@ -27,13 +27,13 @@
 
 .cards small {
   display: block;
-  padding-right: 52px;
+  padding-inline-end: 52px;
   font-size: 15px;
 }
 
 .cards svg {
   position: absolute;
-  right: -4px;
+  inset-inline-end: -4px;
   bottom: -10px;
   width: 56px;
 }
@@ -124,14 +124,15 @@
   display: block;
   height: 100%;
   min-width: 4px;
-  border-radius: 0 6px 6px 0;
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
   background: var(--accent);
 }
 
 .shares b {
   grid-row: 1 / span 2;
   grid-column: 3;
-  text-align: right;
+  text-align: end;
 }
 
 .line {

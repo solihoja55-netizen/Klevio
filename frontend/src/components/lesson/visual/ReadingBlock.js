@@ -1,23 +1,24 @@
 import { Character } from '@/components/character/Character';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { Block } from './Block';
 import { ForeignText } from './ForeignText';
 import styles from './ReadingBlock.module.css';
 
 // Строка, которую сейчас читает голос, подсвечена и в тексте, и в переводе
 export function ReadingBlock({ reading, friend, lang, speech }) {
+  const { ui } = useLocale();
   const hasTranslation = reading.lines.some(({ translation }) => translation);
   const getClass = (i) => (speech.isActive('reading', i) ? styles.active : undefined);
 
   return (
-    <Block number={4} title={ru.lesson.visual.reading}>
+    <Block number={4} title={ui.lesson.visual.reading}>
       <div className={styles.reading}>
         <div className={styles.text}>
-          <h3>
+          <h3 dir="auto">
             <ForeignText text={reading.title} lang={lang} />
           </h3>
           {reading.lines.map(({ text }, i) => (
-            <p key={i} lang={lang} className={getClass(i)}>
+            <p key={i} lang={lang} dir="auto" className={getClass(i)}>
               {text}
             </p>
           ))}
@@ -26,9 +27,9 @@ export function ReadingBlock({ reading, friend, lang, speech }) {
       </div>
       {hasTranslation && (
         <div className={styles.translation}>
-          <strong>{ru.lesson.visual.translation}</strong>
+          <strong>{ui.lesson.visual.translation}</strong>
           {reading.lines.map(({ translation }, i) => (
-            <p key={i} className={getClass(i)}>
+            <p key={i} dir="auto" className={getClass(i)}>
               {translation}
             </p>
           ))}

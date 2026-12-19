@@ -2,18 +2,18 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Tag } from '@/components/ui/Tag';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
 import { isChess } from '@/lib/chess/isChess';
-import { fill, plural } from '@/lib/text';
-import ru from '@/locales/ru.json';
 import { NavIcon } from './navIcons';
 import { PageState } from './PageState';
 import styles from './TaskList.module.css';
 
-const t = ru.cabinet.tasks;
-
 // Три задания дня. Нужны и на своей странице, и сбоку на «Учёбе»
 export function TaskList() {
+  const locale = useLocale();
+  const { ui } = locale;
+  const t = ui.cabinet.tasks;
   const { tasks, current } = useCabinet();
   // Тест лежит в уроке, поэтому ведём сразу в следующий урок
   const nextLessonId = current?.course.status === 'published' && current.progress.nextLessonId;
@@ -24,7 +24,7 @@ export function TaskList() {
     <PageState state={tasks}>
       {({ daily, test, puzzle }) => (
         <ul className={styles.list}>
-          <Task icon="tasks" title={t.daily} text={getReward(daily.amount)} isDone={daily.isDone}>
+          <Task icon="tasks" title={t.daily} text={getReward(daily.amount, locale)} isDone={daily.isDone}>
             <DailyButton amount={daily.amount} />
           </Task>
           <Task icon="learn" title={t.test} text={t.testReward} isDone={test.isDone}>
@@ -32,7 +32,7 @@ export function TaskList() {
               {t.start}
             </Button>
           </Task>
-          <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount)} isDone={puzzle.isDone}>
+          <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount, locale)} isDone={puzzle.isDone}>
             <Button variant="plain" href={puzzleHref}>
               {t.solve}
             </Button>
@@ -43,11 +43,15 @@ export function TaskList() {
   );
 }
 
-function getReward(amount) {
-  return fill(t.reward, { diamonds: plural(amount, ru.diamondCount) });
+function getReward(amount, locale) {
+  const { ui, fill, plural } = locale;
+  const t = ui.cabinet.tasks;
+  return fill(t.reward, { diamonds: plural(amount, ui.diamondCount) });
 }
 
 function Task({ icon, title, text, isDone, children }) {
+  const { ui } = useLocale();
+  const t = ui.cabinet.tasks;
   return (
     <li className={styles.task}>
       <NavIcon name={icon} className={styles.icon} />
@@ -62,6 +66,8 @@ function Task({ icon, title, text, isDone, children }) {
 
 // Двойное нажатие не страшно: вторую награду за день сервер не выдаст
 function DailyButton({ amount }) {
+  const { ui, fill, plural, getErrorText } = useLocale();
+  const t = ui.cabinet.tasks;
   const { refresh, showToast } = useCabinet();
   const [isSending, setIsSending] = useState(false);
 
@@ -69,9 +75,9 @@ function DailyButton({ amount }) {
     setIsSending(true);
     try {
       await api('POST', '/rewards/daily');
-      showToast(fill(t.claimed, { diamonds: plural(amount, ru.diamondCount) }));
+      showToast(fill(t.claimed, { diamonds: plural(amount, ui.diamondCount) }));
     } catch (error) {
-      showToast(error.message);
+      showToast(getErrorText(error));
     }
     await refresh(); // награду могли забрать и в другой вкладке
     setIsSending(false);

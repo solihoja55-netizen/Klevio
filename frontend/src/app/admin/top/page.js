@@ -1,7 +1,7 @@
 import { TopAdminView } from '@/components/admin/TopAdminView';
-import ru from '@/locales/ru.json';
+import { adminTitleOf } from '@/lib/dictionary';
 
-export const metadata = { title: ru.admin.nav.top };
+export const generateMetadata = adminTitleOf((admin) => admin.nav.top);
 
 export default function AdminTopPage() {
   return <TopAdminView />;

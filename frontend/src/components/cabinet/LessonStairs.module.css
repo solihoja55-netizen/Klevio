@@ -23,7 +23,7 @@
   background: var(--tint);
   color: var(--ink);
   font-weight: 700;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
 }
@@ -78,7 +78,7 @@
 .hero {
   position: absolute;
   bottom: 0;
-  left: calc(100% + 4px);
+  inset-inline-start: calc(100% + 4px);
   width: 62px;
   pointer-events: none;
 }
@@ -86,7 +86,7 @@
 @media (min-width: 601px) {
   .row {
     width: 64%;
-    margin-left: calc(var(--shift) * 8%);
+    margin-inline-start: calc(var(--shift) * 8%);
   }
 
   .step {
@@ -104,7 +104,7 @@
   }
 
   .hero {
-    left: calc(100% + 10px);
+    inset-inline-start: calc(100% + 10px);
     width: 84px;
   }
 }

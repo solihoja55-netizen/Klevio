@@ -3,10 +3,10 @@ import { ChessBoard } from '@/components/lesson/ChessBoard';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { useCabinet } from '@/context/CabinetContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useChessGame } from '@/hooks/useChessGame';
 import { findMove } from '@/lib/chess/bot';
 import { getKingInCheck, replay } from '@/lib/chess/rules';
-import ru from '@/locales/ru.json';
 import styles from './Chess.module.css';
 import { GameSetup } from './GameSetup';
 import { GameTalk } from './GameTalk';
@@ -14,10 +14,10 @@ import { MoveList } from './MoveList';
 import { PlayerRow } from './PlayerRow';
 import { PromotionDialog } from './PromotionDialog';
 
-const t = ru.cabinet.chessRoom;
-
 // mode: bot (с компьютером) или friend (вдвоём на одном экране)
 export function ChessGame({ mode }) {
+  const { ui } = useLocale();
+  const t = ui.cabinet.chessRoom;
   const { user, showToast } = useCabinet();
   const party = useChessGame(user._id, mode);
   const { settings, game, chess, result, isThinking, canMove } = party;

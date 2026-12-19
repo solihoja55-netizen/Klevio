@@ -37,7 +37,7 @@ export async function getTestSummary(lessonId) {
 export async function createTest(data) {
   if (!(await Lesson.exists({ _id: data.lessonId }))) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
-      { field: 'lessonId', message: 'Такого урока нет' },
+      { field: 'lessonId', message: 'Такого урока нет', code: 'WRONG_VALUE' },
     ]);
   }
 

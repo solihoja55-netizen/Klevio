@@ -7,15 +7,15 @@ import { GuestSteps } from '@/components/layout/GuestSteps';
 import { Input } from '@/components/ui/Input';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
-import ru from '@/locales/ru.json';
 import styles from './Catalog.module.css';
 import { CategoryGrid } from './CategoryGrid';
 import { CourseResults } from './CourseResults';
 
-const t = ru.catalog;
-
 export function Catalog() {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.catalog;
   const { data: categories, error, isLoading, reload } = useApi('/categories');
 
   return (
@@ -24,7 +24,7 @@ export function Catalog() {
       <h1>{t.title}</h1>
       <p className={styles.text}>{t.text}</p>
       {isLoading && <Loader />}
-      {error && <ErrorState text={error.message} onRetry={reload} />}
+      {error && <ErrorState text={getErrorText(error)} onRetry={reload} />}
       {categories?.length === 0 && <EmptyState title={t.empty} text={t.emptyText} />}
       {categories?.length > 0 && <CatalogSearch categories={categories} />}
     </Section>
@@ -33,9 +33,11 @@ export function Catalog() {
 
 // Разделы уже загружены, их фильтруем сразу. Курсы по названию ищет сервер
 function CatalogSearch({ categories }) {
+  const { ui, getName, matches } = useLocale();
+  const t = ui.catalog;
   const [query, setQuery] = useState('');
   const search = query.trim();
-  const found = categories.filter(({ name }) => name.toLowerCase().includes(search.toLowerCase()));
+  const found = categories.filter(({ name }) => matches(getName(name), search));
 
   return (
     <>

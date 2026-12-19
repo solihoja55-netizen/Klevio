@@ -2,17 +2,16 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Section } from '@/components/ui/Section';
-import { fill } from '@/lib/text';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import { BackLink } from './BackLink';
 import { Flag, LANGUAGES } from './Flag';
 import styles from './LevelPicker.module.css';
 import { StatusTag } from './StatusTag';
 
-const t = ru.category;
-
 // Выбор языка и лестница уровней
 export function LevelPicker({ courses, back }) {
+  const { ui } = useLocale();
+  const t = ui.category;
   const tracks = LANGUAGES.filter((code) => courses.some((course) => course.track === code));
 
   // Язык хранится в адресе: ?track=es. Он не сбросится, если вернуться сюда со страницы курса
@@ -52,6 +51,8 @@ export function LevelPicker({ courses, back }) {
 }
 
 function Ladder({ levels }) {
+  const { ui, fill } = useLocale();
+  const t = ui.category;
   const [closedLevel, setClosedLevel] = useState(null);
   const hasOpen = levels.some(({ status }) => status === 'published');
   const hint = hasOpen ? t.chooseLevel : t.allSoon;
@@ -75,6 +76,8 @@ function Ladder({ levels }) {
 
 // Открытый уровень — ссылка. Уровень «Скоро» — кнопка: страницу не открывает, а показывает пояснение
 function Step({ course, onClosedClick }) {
+  const { ui } = useLocale();
+  const t = ui.category;
   const isOpen = course.status === 'published';
 
   const content = (

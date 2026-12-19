@@ -2,10 +2,9 @@ import { ACCESSORIES } from '@/components/character/accessories';
 import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { Section } from '@/components/ui/Section';
-import ru from '@/locales/ru.json';
+import { useLocale } from '@/context/LocaleContext';
 import styles from './CharacterKit.module.css';
 
-const t = ru.uiKit.characters;
 const STATES = ['idle', 'win', 'sad', 'talking'];
 
 // Вещи сразу на всех трёх местах: видно, не мешают ли они друг другу
@@ -20,6 +19,8 @@ function wearOne(code) {
 }
 
 export function CharacterKit() {
+  const { ui } = useLocale();
+  const t = ui.uiKit.characters;
   return (
     <Section>
       <h2>{t.title}</h2>
@@ -27,7 +28,7 @@ export function CharacterKit() {
       {Object.entries(HERO_THEMES).map(([hero, theme]) => (
         <article key={hero} data-hero={hero}>
           <h3>
-            {ru.heroes[hero]} ({hero})
+            {ui.heroes[hero]} ({hero})
           </h3>
           <div className={styles.grid}>
             {STATES.map((state) => (

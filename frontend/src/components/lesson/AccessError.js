@@ -1,12 +1,12 @@
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
-import ru from '@/locales/ru.json';
-
-const t = ru.lesson;
+import { useLocale } from '@/context/LocaleContext';
 
 // Почему не открылся урок или тест. notFound: { title, text }
 export function AccessError({ error, notFound, onRetry }) {
+  const { ui, getErrorText } = useLocale();
+  const t = ui.lesson;
   if (error.code === 'COURSE_NOT_STARTED') {
     return (
       <EmptyState titleAs="h1" title={t.newTitle} text={t.newText}>
@@ -26,9 +26,9 @@ export function AccessError({ error, notFound, onRetry }) {
   if (error.status === 404 || error.status === 400) {
     return (
       <EmptyState titleAs="h1" title={notFound.title} text={notFound.text}>
-        <Button href="/courses">{ru.course.toCatalog}</Button>
+        <Button href="/courses">{ui.course.toCatalog}</Button>
       </EmptyState>
     );
   }
-  return <ErrorState titleAs="h1" text={error.message} onRetry={onRetry} />;
+  return <ErrorState titleAs="h1" text={getErrorText(error)} onRetry={onRetry} />;
 }

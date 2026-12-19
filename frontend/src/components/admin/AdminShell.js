@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { LocaleButton } from '@/components/layout/LocaleButton';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { Button } from '@/components/ui/Button';
@@ -11,13 +12,11 @@ import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
 import { AdminProvider, useAdmin } from '@/context/AdminContext';
 import { useAuth } from '@/context/AuthContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { withNext } from '@/lib/safePath';
-import ru from '@/locales/ru.json';
 import { AdminNav } from './AdminNav';
 import styles from './AdminShell.module.css';
-
-const t = ru.admin;
 
 // Панель только для admin и superAdmin. Здесь лишь выбираем экран:
 // сами данные сервер без прав не отдаст
@@ -42,6 +41,8 @@ export function AdminShell({ children }) {
 }
 
 function Closed() {
+  const { ui } = useLocale();
+  const t = ui.admin;
   const { status, restore } = useAuth();
   const pathname = usePathname();
 
@@ -49,7 +50,7 @@ function Closed() {
     return <Loader />;
   }
   if (status === 'error') {
-    return <ErrorState titleAs="h1" text={ru.error.noAnswer} onRetry={restore} />;
+    return <ErrorState titleAs="h1" text={ui.error.noAnswer} onRetry={restore} />;
   }
   if (status === 'guest') {
     return (
@@ -84,6 +85,8 @@ function Shell({ children }) {
 }
 
 function TopBar() {
+  const { ui } = useLocale();
+  const t = ui.admin;
   const { user } = useAdmin();
   const { logout } = useAuth();
   const { isSending, error, run } = useAction();
@@ -96,11 +99,12 @@ function TopBar() {
       <Link href="/learn" className={styles.link}>
         {t.toSite}
       </Link>
+      <LocaleButton />
       <ThemeToggle />
       <button type="button" className={styles.link} disabled={isSending} onClick={() => run(logout)}>
-        {isSending ? ru.header.loggingOut : ru.header.logout}
+        {isSending ? ui.header.loggingOut : ui.header.logout}
       </button>
-      {error && <span role="alert">{ru.header.logoutError}</span>}
+      {error && <span role="alert">{ui.header.logoutError}</span>}
     </div>
   );
 }

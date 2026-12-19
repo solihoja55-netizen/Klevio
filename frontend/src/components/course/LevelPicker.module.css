@@ -11,7 +11,8 @@
   align-items: center;
   gap: 9px;
   min-height: 46px;
-  padding: 0 16px 0 11px;
+  padding-block: 0;
+  padding-inline: 11px 16px;
   border: 0;
   border-bottom: 4px solid #a9c9f7;
   border-radius: 14px;
@@ -67,7 +68,7 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
 }
@@ -117,7 +118,7 @@
     height: 100%;
     padding: 12px;
     border-top: 9px solid #bcd8ff;
-    border-left: 1px solid #cfe1fb;
+    border-inline-start: 1px solid #cfe1fb;
     border-radius: 16px 16px 0 0;
   }
 

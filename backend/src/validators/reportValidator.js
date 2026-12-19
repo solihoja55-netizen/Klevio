@@ -16,4 +16,5 @@ export const adminLeaderboardQuerySchema = z
   .refine(({ country, region }) => !region || isRegionOf(country, region), {
     path: ['region'],
     error: 'В этой стране нет такой области',
+    params: { code: 'WRONG_REGION' },
   });

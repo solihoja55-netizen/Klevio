@@ -39,6 +39,11 @@ export const updateCourseSchema = makeUpdateSchema(createCourseSchema);
 
 export const courseQuerySchema = z.object({
   search: searchText.optional(),
+  // Названия, которые фронтенд нашёл по переводу: в базе они на русском.
+  // Одно название Express отдаёт строкой, несколько — массивом
+  names: z
+    .preprocess((value) => [value].flat(), z.array(searchText).max(30, 'Не больше 30 названий'))
+    .optional(),
   category: slug.optional(),
   track: track.optional(),
   level: level.optional(),

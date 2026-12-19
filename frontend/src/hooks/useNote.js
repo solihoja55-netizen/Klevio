@@ -91,7 +91,7 @@ export function useNote(lessonId, userId) {
         schedule();
       }
     } catch (error) {
-      setStatus({ stage: 'error', reason: error.message });
+      setStatus({ stage: 'error', error });
     } finally {
       current.isSending = false;
     }
