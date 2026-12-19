@@ -19,7 +19,7 @@ Bu Full Stack diplom ishi. Muddat: 7 hafta. Hozir faqat **1-bosqich** qilinadi.
 - Backend: Node.js, Express, Mongoose, Zod. Hosting: Render, Railway yoki o'xshashi
 - Baza: MongoDB Atlas
 - Bot: Telegraf, Express ichida, webhook orqali (6-hafta)
-- Interfeys tili: ruscha. Matnlarni komponentlarga sochma, `frontend/src/locales/ru.json` faylida saqla
+- Interfeys tillari: rus, o'zbek (lotin), ingliz; keyin 24 ta bo'ladi. Matnlarni komponentlarga sochma, `frontend/src/locales/<kod>.json` fayllarida saqla. Admin paneli matnlari alohida: `locales/admin/<kod>.json` (faqat ru, uz, en)
 
 ## Papkalar
 
@@ -50,6 +50,7 @@ klevio/
     ├── .env.example
     ├── package.json
     ├── next.config.mjs        # Next.js sozlamalari
+    ├── scripts/checkLocales.js # npm run check-locales: lug'atlarni tekshirish
     ├── public/                # rasmlar, avatarlar
     └── src/
         ├── app/
@@ -82,7 +83,7 @@ klevio/
         │       └── log/page.js              # jurnal, faqat superAdmin
         ├── components/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
-        │   ├── layout/        # Header, LanguageMenu (til tanlash), Footer, AdminSidebar
+        │   ├── layout/        # Header, LanguageMenu (o'rganiladigan til), LocaleButton va LocaleDialog (interfeys tili), Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
         │   ├── auth/          # kirish va ro'yxatdan o'tish formalari
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
@@ -94,9 +95,9 @@ klevio/
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
-        ├── context/           # AuthContext, ThemeContext, CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
-        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. chess/ — o'yin qoidalari va kompyuter raqib
-        ├── locales/
+        ├── context/           # AuthContext, ThemeContext, LocaleContext (matnlar, sonlar, sanalar), LocaleChoiceContext (tilni almashtirish), CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
+        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. locales.js: tillar ro'yxati, locale.js: tilga bog'liq hamma narsa, dictionary.js: lug'atni serverda yig'ish. chess/ — o'yin qoidalari va kompyuter raqib
+        ├── locales/           # ru.json, uz.json, en.json; admin/ — admin paneli matnlari
         └── styles/
 ```
 
@@ -114,7 +115,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, block { reason, until, at, by }, lastSeenAt, theme, telegramId |
+| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, block { reason, until, at, by }, lastSeenAt, theme, language, telegramId |
 | activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
@@ -224,7 +225,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | PUT /users/me/equipment | kirgan |
 | GET /locations | hamma |
 | GET /categories | hamma |
-| GET /courses?search=&category=&track=&level=&page=&limit= | hamma |
+| GET /courses?search=&names=&category=&track=&level=&page=&limit= (`names` — tarjimasi qidiruvga mos kelgan asl nomlar) | hamma |
 | GET /courses/:id | hamma |
 | POST /courses/:id/enroll | kirgan |
 | GET /courses/:id/progress, /courses/:id/words | kursni boshlagan |
@@ -319,6 +320,19 @@ Dars matnini o'ylab topma, uni foydalanuvchi beradi.
 
 Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Informatika, Algebra, Shaxmat asoslari, HTML va CSS. Qolgan kurslar `soon` holatida. Bayroq va davlat faqat til kurslarida ko'rinadi.
 
+## Interfeys tillari
+
+- Yangi til: `locales/<kod>.json` va `lib/locales.js` dagi ro'yxatga bitta qator. O'ngdan chapga yoziladigan tilga `dir: 'rtl'`, Chrome bilmaydigan tilga `isRare: true` qo'shiladi: uning oy va davlat nomlarini server tayyorlaydi (`lib/intlData.js`).
+- Komponentda matn `const { ui, fill, plural } = useLocale()` orqali olinadi, sahifa sarlavhasi `titleOf(...)` orqali. Kodda ruscha matn yozilmaydi.
+- Brauzerga faqat tanlangan til lug'ati boradi. Tarjimasi yo'q matn inglizcha chiqadi.
+- Til `klevio-locale` cookie'sida, kirgan odamda `users.language` da ham saqlanadi. Kirganda profildagi til olinadi.
+- Son, sana va ko'plik shakllari faqat `lib/locale.js` dagi Intl funksiyalari bilan chiqariladi.
+- Server xatosi kodi bo'yicha tarjima qilinadi (`errors` bo'limi), maydon xatolari ham: `details` da `code` va `limit` bor. Yangi `AppError` kodi qo'shilsa, uni hamma lug'atga yoz.
+- Seed'dagi bo'lim, kurs va buyum nomlari `names` bo'limida, viloyatlar `regions` da tarjima qilinadi. Bazadagi nom o'zgarsa, admin yozgani ko'rinadi. `seed` ga yangi nom qo'shilsa, lug'atlarga ham qo'sh.
+- Dars, test va uy vazifalari tarjima qilinmaydi: boshqa tildagi interfeysda «Объяснения на русском» belgisi chiqadi.
+- CSS'da `left/right` o'rniga `inline-start/inline-end`, strelkalarga `.arrow` klassi. Doska va grafiklar doim `dir="ltr"`.
+- Har o'zgarishdan keyin: `npm run check-locales`.
+
 ## Frontend qoidalari
 
 - Har bir sahifada loading, bo'sh holat va xato holati bor.
@@ -347,7 +361,9 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 
 Vaqt yetmasa, birinchi bo'lib keyinga suriladi: shaxmat doskasi, so'z talaffuzi, eslatmalar. Telegram bot TZ bo'yicha majburiy.
 
-### Qayerda to'xtadik (2026-12-18)
+### Qayerda to'xtadik (2026-12-19)
+
+Interfeys tillari tayyor: rus, o'zbek, ingliz. Qolgan tillar lug'at bilan qo'shiladi.
 
 Sarlavhadagi til tanlash, shaxmat kursi (o'yin va masalalar) va ispancha darslarni yuklash tayyor. Hozir faqat `spanish-a0.json` bor.
 
@@ -364,7 +380,7 @@ Moderatorlar, o'quvchilarga xabarlar, darsga shikoyatlar, savat (o'chirilganini 
 ## Keyingi bosqichlar (hozir qilinmaydi)
 
 2. Challenge, kunlik topshiriqlar, yutuqlar, kurslarga sharhlar
-3. Kartochkalar, kalendar, bildirishnomalar, kutubxona, sertifikatlar, interfeys tillari
+3. Kartochkalar, kalendar, bildirishnomalar, kutubxona, sertifikatlar
 4. AI: vazifa tekshirish, konspekt, test yaratish, tarjimon, talaffuz, o'quv rejasi
 5. Do'stlar, WebSocket, duellar, jamoalar, turnirlar
 6. Laboratoriyalar, brauzerda kod muharriri, Google orqali kirish
