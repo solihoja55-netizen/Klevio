@@ -1,0 +1,1090 @@
+{
+  "meta": {
+    "title": "Klevio: nền tảng học tập miễn phí",
+    "description": "Ngoại ngữ, cờ vua, toán và CNTT. Chọn khóa học, hoàn thành bài học và thu thập kim cương."
+  },
+  "common": {
+    "retry": "Thử lại",
+    "toHome": "Về trang chủ",
+    "close": "Đóng",
+    "more": "Xem thêm"
+  },
+  "header": {
+    "menu": "Menu chính",
+    "courses": "Khóa học",
+    "toggleTheme": "Đổi giao diện sáng hoặc tối",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "logout": "Đăng xuất",
+    "loggingOut": "Đang đăng xuất…",
+    "logoutError": "Không đăng xuất được. Hãy thử lại.",
+    "diamonds": "Kim cương",
+    "loading": "Đang tải…",
+    "offline": "Không kết nối được với máy chủ",
+    "retry": "Thử lại",
+    "cabinet": "Góc học tập",
+    "language": "Học ngoại ngữ"
+  },
+  "footer": {
+    "about": "Nền tảng học tập miễn phí"
+  },
+  "loading": {
+    "text": "Đang tải…",
+    "slow": "Máy chủ đang khởi động, vui lòng chờ",
+    "slowHint": "Thường không quá một phút."
+  },
+  "error": {
+    "title": "Đã xảy ra lỗi",
+    "text": "Không thực hiện được. Hãy thử lại.",
+    "noAnswer": "Máy chủ không phản hồi. Hãy thử lại sau ít phút."
+  },
+  "notFound": {
+    "title": "Trang này không tồn tại",
+    "text": "Có thể địa chỉ bị sai hoặc trang đã bị xóa."
+  },
+  "heroes": {
+    "book": "Klyovi",
+    "calc": "Plusik",
+    "queen": "Gambit",
+    "robot": "Pixel",
+    "flask": "Bul",
+    "atom": "Atomik",
+    "bulb": "Lampik",
+    "globe": "Globik",
+    "pig": "Kopi",
+    "paint": "Mazok"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Mật khẩu",
+    "success": "Xong! Đang mở…",
+    "login": {
+      "title": "Chào mừng bạn trở lại!",
+      "text": "Đăng nhập để học tiếp.",
+      "submit": "Đăng nhập",
+      "sending": "Đang đăng nhập…",
+      "noAccount": "Chưa có tài khoản?",
+      "toRegister": "Đăng ký"
+    },
+    "register": {
+      "title": "Chúng tôi sẽ lưu khóa học của bạn",
+      "text": "Bạn cần tài khoản để không mất bài học và kim cương.",
+      "submit": "Tạo tài khoản và bắt đầu",
+      "sending": "Đang tạo tài khoản…",
+      "hasAccount": "Đã có tài khoản?",
+      "toLogin": "Đăng nhập",
+      "name": "Tên",
+      "nameHint": "Các học viên khác sẽ thấy tên này trong bảng xếp hạng.",
+      "passwordHint": "Ít nhất 8 ký tự.",
+      "country": "Quốc gia",
+      "countryPlaceholder": "Chọn quốc gia",
+      "countryLoading": "Đang tải danh sách quốc gia…",
+      "region": "Tỉnh",
+      "regionPlaceholder": "Chọn tỉnh",
+      "firstLesson": "Bài học đầu tiên: {title}"
+    },
+    "only": {
+      "text": "Bài học miễn phí, chỉ cần tài khoản. Sau khi đăng nhập, bạn sẽ quay lại đây.",
+      "login": "Đăng nhập",
+      "choose": "Chọn khóa học"
+    }
+  },
+  "home": {
+    "title": "Học miễn phí và thu thập kim cương",
+    "text": "Ngoại ngữ, cờ vua, toán và CNTT. Chọn khóa học, hoàn thành bài học và thăng hạng trong khu vực của bạn.",
+    "start": "Bắt đầu học",
+    "stairs": "Klyovi, Plusik, Gambit và Pixel đứng trên bậc thang tri thức",
+    "how": {
+      "title": "Cách hoạt động",
+      "text": "Từ bài học đầu tiên đến những viên kim cương đầu tiên chỉ có bốn bước.",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "Chọn khóa học",
+          "text": "Ngoại ngữ, cờ vua, CNTT và bảy mục khác."
+        },
+        {
+          "hero": "robot",
+          "title": "Học bài",
+          "text": "Văn bản, hình ảnh, âm thanh và ghi chú của bạn."
+        },
+        {
+          "hero": "queen",
+          "title": "Làm bài kiểm tra",
+          "text": "Từ năm câu hỏi và có ba mạng."
+        },
+        {
+          "hero": "calc",
+          "title": "Nhận kim cương",
+          "text": "Tối đa năm viên mỗi bài kiểm tra. Mỗi lỗi mất một viên."
+        }
+      ]
+    },
+    "quiz": {
+      "title": "Chọn một nhân vật, bạn ấy sẽ hỏi bạn",
+      "text": "Không cần đăng ký, đây chỉ là khởi động.",
+      "heroes": "Nhân vật",
+      "wrong": "Chưa đúng. Hãy thử lại.",
+      "questions": {
+        "book": {
+          "text": "“Quyển sách” tiếng Anh là gì?",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "Đúng rồi! Book chính là mình."
+        },
+        "calc": {
+          "text": "7 × 8 bằng bao nhiêu?",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "Đúng, 56. Bạn tính nhanh thật!"
+        },
+        "queen": {
+          "text": "Bàn cờ vua có bao nhiêu ô?",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "Đúng, 8 nhân 8 bằng 64."
+        },
+        "robot": {
+          "text": "Cái gì quyết định giao diện của trang web?",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "Đúng rồi! CSS là màu sắc, phông chữ và khoảng cách."
+        },
+        "flask": {
+          "text": "Chúng ta hít khí nào để sống?",
+          "options": [
+            "Heli",
+            "Oxy",
+            "Hydro"
+          ],
+          "correct": 1,
+          "explanation": "Đúng, đó là oxy, O₂."
+        },
+        "atom": {
+          "text": "Hành tinh nào gần Mặt Trời nhất?",
+          "options": [
+            "Sao Thủy",
+            "Sao Hỏa",
+            "Trái Đất"
+          ],
+          "correct": 0,
+          "explanation": "Đúng, đó là Sao Thủy."
+        },
+        "bulb": {
+          "text": "Viết tiếp dãy số: 2, 4, 8, 16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "Đúng rồi! Mỗi số gấp đôi số trước."
+        },
+        "globe": {
+          "text": "Đại dương nào lớn nhất?",
+          "options": [
+            "Thái Bình Dương",
+            "Đại Tây Dương",
+            "Ấn Độ Dương"
+          ],
+          "correct": 0,
+          "explanation": "Đúng, Thái Bình Dương lớn nhất."
+        },
+        "pig": {
+          "text": "Thu 100, chi 70. Có thể tiết kiệm bao nhiêu?",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "Đúng: 100 − 70 = 30."
+        },
+        "paint": {
+          "text": "Trộn màu xanh dương và màu vàng được màu gì?",
+          "options": [
+            "Đỏ",
+            "Xanh lá",
+            "Trắng"
+          ],
+          "correct": 1,
+          "explanation": "Đúng, được màu xanh lá!"
+        }
+      }
+    },
+    "chess": {
+      "title": "Chiếu hết trong một nước",
+      "text": "Đến lượt trắng. Xe đã được chọn, hãy nhấn vào ô xe sẽ đi tới.",
+      "board": "Bàn cờ vua",
+      "hint": "Gợi ý: vua đen bị chính các quân tốt của mình cản.",
+      "mate": "Chiếu hết! Vua không chạy được: các quân tốt của mình đã chặn đường.",
+      "rook": "Đây là xe của bạn. Giờ hãy nhấn vào ô muốn đi.",
+      "notMate": "Nước này đi được, nhưng chưa phải chiếu hết.",
+      "blocked": "Vua của bạn đang chặn đường của xe.",
+      "notStraight": "Xe chỉ đi thẳng.",
+      "pieces": {
+        "whiteKing": "vua trắng",
+        "whiteRook": "xe trắng",
+        "whitePawn": "tốt trắng",
+        "blackKing": "vua đen",
+        "blackPawn": "tốt đen"
+      }
+    },
+    "tryOn": {
+      "title": "Thử khung và nền",
+      "text": "Trong cửa hàng Klevio, mọi thứ chỉ mua bằng kim cương, không dùng tiền thật.",
+      "frame": "Khung",
+      "background": "Nền",
+      "items": {
+        "frame-bronze": "Khung đồng",
+        "frame-silver": "Khung bạc",
+        "frame-gold": "Khung vàng",
+        "frame-diamond": "Khung kim cương",
+        "background-sky": "Nền “Bầu trời”",
+        "background-space": "Nền “Vũ trụ”"
+      }
+    },
+    "faq": {
+      "title": "Câu hỏi thường gặp",
+      "items": [
+        {
+          "question": "Klevio có thật sự miễn phí không?",
+          "answer": "Có. Mọi khóa học, bài học và bài kiểm tra đều miễn phí. Kim cương không mua được, chỉ có thể kiếm được."
+        },
+        {
+          "question": "Nên bắt đầu từ trình độ nào?",
+          "answer": "Ngoại ngữ bắt đầu từ A0, tức là từ con số không. Bạn có thể tự chọn trình độ. Các khóa học khác không chia trình độ: hãy bắt đầu từ bài học đầu tiên."
+        },
+        {
+          "question": "Nếu mất hết mạng thì sao?",
+          "answer": "Bạn phải làm lại bài kiểm tra. Số lần làm không giới hạn."
+        },
+        {
+          "question": "Mua đồ có làm tôi tụt hạng không?",
+          "answer": "Không. Thứ hạng dựa trên tổng số kim cương đã kiếm được, không phải số còn lại."
+        }
+      ]
+    },
+    "team": {
+      "title": "Đội của bạn đã sẵn sàng",
+      "text": "Bắt đầu với một bài học, chỉ mất vài phút.",
+      "choose": "Chọn khóa học"
+    }
+  },
+  "courseCount": {
+    "other": "{count} khóa học"
+  },
+  "catalog": {
+    "title": "Bạn muốn học gì?",
+    "pageTitle": "Khóa học",
+    "search": "Tìm mục hoặc khóa học",
+    "courses": "Khóa học",
+    "nothing": "Không tìm thấy gì",
+    "nothingText": "Kiểm tra lỗi chính tả hoặc thử từ khác.",
+    "empty": "Chưa có mục nào",
+    "emptyText": "Hãy quay lại sau ít phút.",
+    "partial": "Đang hiện {shown} trên {total} kết quả. Hãy tìm cụ thể hơn.",
+    "text": "Chọn một mục và xem các khóa học."
+  },
+  "category": {
+    "pageTitle": "Mục",
+    "back": "Tất cả các mục",
+    "notFound": "Mục này không tồn tại",
+    "notFoundText": "Có thể địa chỉ bị sai. Hãy xem tất cả các mục.",
+    "helper": "{hero} sẽ giúp bạn.",
+    "empty": "Chưa có khóa học nào",
+    "emptyText": "Mục này đang được chuẩn bị. Hãy xem các mục khác.",
+    "other": "Khóa học khác",
+    "languages": "Ngôn ngữ",
+    "levels": "Trình độ",
+    "chooseLevel": "Chọn trình độ đang mở trên bậc thang.",
+    "allSoon": "Bài học đang được chuẩn bị nên các trình độ tạm thời chưa mở.",
+    "levelSoon": "Trình độ {level} đang được chuẩn bị, chưa mở được.",
+    "tracks": {
+      "en": {
+        "name": "Tiếng Anh",
+        "title": "Bạn biết tiếng Anh đến đâu?"
+      },
+      "es": {
+        "name": "Tiếng Tây Ban Nha",
+        "title": "Bạn biết tiếng Tây Ban Nha đến đâu?"
+      },
+      "fr": {
+        "name": "Tiếng Pháp",
+        "title": "Bạn biết tiếng Pháp đến đâu?"
+      },
+      "de": {
+        "name": "Tiếng Đức",
+        "title": "Bạn biết tiếng Đức đến đâu?"
+      },
+      "ru": {
+        "name": "Tiếng Nga",
+        "title": "Bạn biết tiếng Nga đến đâu?"
+      }
+    },
+    "languageLevels": {
+      "A0": "Bắt đầu từ con số không",
+      "A1": "Biết một vài từ",
+      "A2": "Nói được câu đơn giản",
+      "B1": "Kể được về bản thân và kế hoạch",
+      "B2": "Trò chuyện thoải mái về nhiều chủ đề",
+      "C1": "Muốn nói chính xác và hay"
+    }
+  },
+  "course": {
+    "pageTitle": "Khóa học",
+    "soon": "Sắp có",
+    "open": "Đang mở",
+    "soonClick": "Bài học đang được chuẩn bị",
+    "notFound": "Khóa học này không tồn tại",
+    "notFoundText": "Có thể địa chỉ bị sai hoặc khóa học đã bị xóa.",
+    "toCatalog": "Tất cả khóa học",
+    "soonTitle": "Khóa học đang được chuẩn bị",
+    "soonText": "Chưa thể bắt đầu: chúng tôi đang chuẩn bị bài học. Hãy quay lại sau.",
+    "toOthers": "Xem khóa học khác",
+    "start": "Bắt đầu học",
+    "starting": "Đang bắt đầu…",
+    "loading": "Đang tải…",
+    "progressError": "Không tải được tiến độ của bạn.",
+    "progress": "Đã học: {done} trên {total} bài",
+    "lessons": "Những bài học đầu tiên",
+    "lessonsSoon": "Danh sách bài học sẽ hiện khi khóa học sẵn sàng.",
+    "continue": "Tiếp tục",
+    "free": "Miễn phí",
+    "more": "Và {lessons} nữa.",
+    "lessonCount": {
+      "other": "{count} bài học"
+    },
+    "reward": "Mỗi bài kiểm tra tối đa 5"
+  },
+  "lesson": {
+    "pageTitle": "Bài học",
+    "position": "Bài {number} trên {total}",
+    "notFound": {
+      "title": "Bài học này không tồn tại",
+      "text": "Có thể địa chỉ bị sai hoặc bài học đã bị xóa."
+    },
+    "newTitle": "Trước tiên hãy bắt đầu khóa học",
+    "newText": "Bài học mở khi khóa học đã bắt đầu. Hoàn toàn miễn phí: mở khóa học và nhấn “Bắt đầu học”.",
+    "toCourse": "Mở khóa học",
+    "empty": "Nội dung bài học này đang được chuẩn bị.",
+    "footnotes": "Chú thích",
+    "board": "Bàn cờ vua",
+    "boardError": "Không hiện được thế cờ trên bàn cờ.",
+    "turn": {
+      "w": "Đến lượt trắng.",
+      "b": "Đến lượt đen."
+    },
+    "white": "Trắng",
+    "black": "Đen",
+    "pieces": {
+      "k": "vua",
+      "q": "hậu",
+      "r": "xe",
+      "b": "tượng",
+      "n": "mã",
+      "p": "tốt"
+    },
+    "words": "Từ mới",
+    "terms": "Khái niệm mới",
+    "wordsTip": "Nhấn vào thẻ, bản dịch ở mặt sau.",
+    "termsTip": "Nhấn vào thẻ, lời giải thích ở mặt sau.",
+    "wordsOpened": "Đã mở {opened} trên {total}",
+    "note": {
+      "title": "Ghi chú của tôi",
+      "placeholder": "Chỉ mình bạn thấy",
+      "typing": "Chưa lưu…",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu",
+      "error": "Chưa lưu được. {reason} Nội dung vẫn còn trong trình duyệt này.",
+      "retry": "Lưu lại",
+      "loadError": "Không tải được ghi chú."
+    },
+    "finish": {
+      "testTitle": "Tự kiểm tra",
+      "testText": "{questions}, thời gian: {time}.",
+      "testNeeded": "Để hoàn thành bài học, hãy đạt bài kiểm tra.",
+      "questions": {
+        "other": "{count} câu hỏi"
+      },
+      "test": "Làm bài kiểm tra",
+      "markTitle": "Bạn hiểu hết chưa?",
+      "markText": "Đánh dấu bài học để tính vào tiến độ của bạn.",
+      "mark": "Đã học xong",
+      "marking": "Đang đánh dấu…",
+      "done": "Đã hoàn thành bài học!"
+    },
+    "homework": {
+      "title": "Bài tập về nhà",
+      "afterTest": "Bài tập sẽ mở sau khi bạn đạt bài kiểm tra.",
+      "afterMark": "Bài tập sẽ mở khi bạn nhấn “Đã học xong”.",
+      "answer": "Câu trả lời của bạn",
+      "url": "Liên kết bài làm",
+      "urlHint": "Không bắt buộc. Bắt đầu bằng https://",
+      "send": "Gửi để chấm",
+      "resend": "Gửi lại",
+      "sending": "Đang gửi…",
+      "submitted": "Đã gửi để chấm. Bạn có thể sửa câu trả lời trước khi được chấm.",
+      "returned": "Bài làm bị trả lại. Hãy sửa và gửi lại.",
+      "graded": "Điểm: {score} trên {max}",
+      "feedback": "Nhận xét: {text}"
+    },
+    "nav": "Bài học khác",
+    "previous": "Bài trước",
+    "next": "Bài tiếp theo",
+    "lockedTitle": "Bài học chưa mở",
+    "lockedText": "Bài sẽ mở khi bạn hoàn thành bài trước.",
+    "toLessons": "Về danh sách bài",
+    "listen": "Nghe từ “{word}”",
+    "noVoice": "Thiết bị này không có giọng đọc cho ngôn ngữ này. Bạn có thể thêm trong cài đặt hệ thống.",
+    "favorite": {
+      "add": "Thêm vào yêu thích",
+      "remove": "Bỏ khỏi yêu thích",
+      "added": "Đã thêm bài học vào yêu thích",
+      "removed": "Đã bỏ bài học khỏi yêu thích"
+    },
+    "visual": {
+      "rule": "Quy tắc",
+      "examples": "Ví dụ",
+      "reading": "Đọc",
+      "listening": "Nghe",
+      "translation": "Bản dịch",
+      "hideTranslation": "Ẩn bản dịch",
+      "showTranslation": "Hiện bản dịch",
+      "wordsHint": "Nhấn vào từ để nghe.",
+      "termsHint": "Ẩn lời giải thích và tự kiểm tra. Nhấn để mở từng cái.",
+      "play": "Nghe bài đọc",
+      "stop": "Dừng",
+      "speed": "Tốc độ đọc",
+      "normal": "Thường",
+      "slow": "Chậm",
+      "details": "Giải thích chi tiết",
+      "alphabet": "Toàn bộ bảng chữ cái",
+      "alphabetHint": "Nhấn vào chữ cái để nghe."
+    },
+    "canGo": "có thể đi vào đây",
+    "explanations": {
+      "ru": "Giải thích bằng tiếng Nga",
+      "uz": "Giải thích bằng tiếng Uzbek"
+    }
+  },
+  "test": {
+    "pageTitle": "Bài kiểm tra",
+    "title": "Bài kiểm tra: {lesson}",
+    "notFound": {
+      "title": "Bài kiểm tra này không tồn tại",
+      "text": "Có thể địa chỉ bị sai hoặc bài kiểm tra đã bị xóa."
+    },
+    "rules": {
+      "questions": "{questions}, tổng thời gian {time}.",
+      "timer": "Thời gian chỉ chạy sau khi bạn nhấn “Bắt đầu”.",
+      "lives": "Bạn có 3 mạng. Sau lỗi thứ ba, bài kiểm tra kết thúc.",
+      "diamonds": "Không có lỗi được 5 kim cương. Mỗi lỗi: −1 mạng và −1 kim cương.",
+      "reload": "Nếu đóng hoặc tải lại trang, bài kiểm tra vẫn tiếp tục từ chỗ cũ nhưng thời gian không dừng."
+    },
+    "start": "Bắt đầu",
+    "starting": "Đang bắt đầu…",
+    "question": "Câu {number} trên {total}",
+    "lives": "Số mạng: {count}",
+    "diamonds": "Kim cương cho bài kiểm tra: {count}",
+    "time": "Thời gian còn lại",
+    "right": [
+      "Đúng rồi! Cứ thế nhé.",
+      "Tuyệt vời, đúng rồi!",
+      "Đúng rồi! Đi tiếp nào."
+    ],
+    "sending": "Đang kiểm tra câu trả lời…",
+    "next": "Câu tiếp theo",
+    "toResult": "Xem kết quả",
+    "wrong": "Sai: −1 mạng và −{diamonds}.",
+    "diamondCount": {
+      "other": "{count} kim cương"
+    },
+    "progress": "Đã trả lời: {done} trên {total}"
+  },
+  "result": {
+    "pageTitle": "Kết quả bài kiểm tra",
+    "notFound": {
+      "title": "Kết quả này không tồn tại",
+      "text": "Có thể địa chỉ bị sai hoặc đây là kết quả của học viên khác."
+    },
+    "passed": "Bạn đã đạt bài kiểm tra!",
+    "noLives": "Hết mạng",
+    "timeUp": "Hết giờ",
+    "failed": "Chưa đạt bài kiểm tra",
+    "sad": "Không sao cả. Ôn lại bài học nhé?",
+    "sum": {
+      "test": "Cho bài kiểm tra",
+      "mistakes": "Số lỗi: {count}",
+      "failed": "Số lỗi: {count}, chưa đạt bài kiểm tra",
+      "before": "Đã nhận trước đó",
+      "balance": "Vào số dư"
+    },
+    "again": "Làm lại lần nữa",
+    "repeatLesson": "Ôn lại bài học",
+    "toLesson": "Về bài học",
+    "review": "Xem lại đáp án",
+    "reviewLocked": "Đáp án đúng sẽ mở khi bạn đạt bài kiểm tra.",
+    "answer": "Bạn trả lời: {text}",
+    "correct": "Đáp án đúng: {text}",
+    "right": "Đúng",
+    "wrong": "Sai",
+    "skipped": "Chưa trả lời",
+    "next": "Tiếp theo"
+  },
+  "uiKit": {
+    "title": "Interface parts",
+    "text": "A page for development. It does not open on the real site.",
+    "buttons": "Buttons",
+    "primary": "Start learning",
+    "light": "Light button",
+    "disabled": "Disabled",
+    "inputs": "Fields",
+    "name": "Name",
+    "namePlaceholder": "For example, Malika",
+    "email": "Email",
+    "emailError": "Invalid email",
+    "states": "Page states",
+    "slow": "Loading for more than 5 seconds",
+    "slowNote": "The text changes by itself 5 seconds after the page opens.",
+    "error": "Error",
+    "empty": "Empty",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "When there is data, it will appear here.",
+    "characters": {
+      "title": "Characters",
+      "text": "First the four states, then each item separately and sets of three items.",
+      "idle": "Normal",
+      "win": "Happy",
+      "sad": "Sad",
+      "talking": "Talking",
+      "set": "Set"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "Đăng nhập để mở góc học tập",
+    "menu": "Menu góc học tập",
+    "changeCourse": "Đổi khóa học",
+    "nav": {
+      "learn": "Học tập",
+      "words": "Từ vựng",
+      "tasks": "Nhiệm vụ hôm nay",
+      "homework": "Bài tập",
+      "chess": "Cờ vua",
+      "top": "Xếp hạng",
+      "shop": "Cửa hàng",
+      "favorites": "Yêu thích",
+      "notes": "Ghi chú",
+      "profile": "Hồ sơ"
+    },
+    "courses": {
+      "mine": "Khóa học của tôi",
+      "pickTitle": "Bạn muốn học thêm gì?",
+      "pickHint": "Bạn có thể học nhiều khóa cùng lúc, mỗi khóa có tiến độ riêng.",
+      "another": "Chọn khóa học khác",
+      "now": "Hiện tại",
+      "open": "Mở",
+      "already": "Bạn đã có khóa học này",
+      "added": "Đã thêm khóa học: {title}",
+      "progress": "Đã học: {done} trên {total} bài",
+      "noneTitle": "Chọn khóa học đầu tiên",
+      "noneText": "Sau đó các bài học của bạn sẽ hiện ở đây."
+    },
+    "learn": {
+      "first": "Mọi thứ đã sẵn sàng, bắt đầu từ bài đầu tiên nào!",
+      "finished": "Đã hoàn thành khóa học! Bạn có thể ôn lại các bài.",
+      "done": "Đã xong, có thể ôn lại",
+      "now": "Bắt đầu bài học",
+      "locked": "Mở sau bài trước",
+      "lockedClick": "Trước tiên hãy hoàn thành bài trước",
+      "closed": "Các bài học tạm thời đóng. Tiến độ của bạn đã được lưu.",
+      "moreTitle": "Học thêm điều khác",
+      "moreText": "Bạn có thể học nhiều khóa cùng lúc."
+    },
+    "words": {
+      "title": "Từ và khái niệm",
+      "hint": "{course}. Nhấn vào thẻ để lật.",
+      "hintSpeak": "{course}. Nhấn vào thẻ để lật hoặc vào loa để nghe.",
+      "repeat": "Ôn lại bài học",
+      "empty": "Chưa có từ nào",
+      "emptyText": "Từ sẽ hiện ở đây khi bạn học đến bài có từ mới."
+    },
+    "homework": {
+      "empty": "Chưa có bài tập nào",
+      "emptyText": "Hoàn thành một bài học, bài tập sẽ hiện ở đây."
+    },
+    "favorites": {
+      "empty": "Ở đây chưa có gì",
+      "emptyText": "Nhấn “Thêm vào yêu thích” trong bài học để tìm lại nhanh."
+    },
+    "notes": {
+      "empty": "Chưa có ghi chú nào",
+      "emptyText": "Viết ghi chú trong bài học, nó sẽ hiện ở đây.",
+      "edit": "Sửa",
+      "toLesson": "Mở bài học"
+    },
+    "waiting": "đang chờ bạn",
+    "tasks": {
+      "text": "Đổi mới mỗi ngày. Tổng cộng có thể nhận tối đa 10",
+      "daily": "Vào trang hôm nay",
+      "test": "Đạt một bài kiểm tra",
+      "puzzle": "Giải câu đố hôm nay",
+      "reward": "Phần thưởng: {diamonds}",
+      "testReward": "Tối đa 5 kim cương",
+      "done": "Xong",
+      "claim": "Nhận",
+      "start": "Bắt đầu",
+      "solve": "Giải",
+      "claimed": "+{diamonds}. Mai quay lại nhé!"
+    },
+    "chess": {
+      "title": "Câu đố hôm nay",
+      "text": "Trắng chiếu hết trong một nước. Phần thưởng:",
+      "start": "Chọn một quân trắng, rồi chọn ô nó sẽ đi tới.",
+      "selected": "Giờ hãy nhấn vào ô muốn đi.",
+      "notYours": "Đang là lượt trắng. Trước tiên hãy chọn một quân trắng.",
+      "illegal": "Quân này không đi như vậy được.",
+      "notMate": "Nước này đi được, nhưng chưa phải chiếu hết. Hãy thử tiếp.",
+      "mate": "Chiếu hết!",
+      "solved": "Chiếu hết! Ngày mai sẽ có câu đố mới."
+    },
+    "top": {
+      "title": "Bảng xếp hạng học viên",
+      "scope": "Hiện bảng xếp hạng nào",
+      "scopes": {
+        "world": "Thế giới",
+        "country": "Quốc gia",
+        "region": "Tỉnh"
+      },
+      "you": "{name} (bạn)",
+      "mine": "Hạng của bạn: {place}",
+      "next": "Để lên hạng {place} cần thêm {diamonds}.",
+      "first": "Bạn đang đứng đầu!",
+      "start": "Kiếm những viên kim cương đầu tiên để vào bảng xếp hạng.",
+      "admin": "Quản trị viên không tham gia xếp hạng.",
+      "empty": "Ở đây chưa có ai",
+      "profileText": "Sau đó bạn sẽ thấy bảng xếp hạng gần mình.",
+      "toProfile": "Mở hồ sơ",
+      "panel": "Thứ hạng của bạn",
+      "open": "Mở bảng xếp hạng"
+    },
+    "shop": {
+      "text": "Nhấn vào món đồ để thử miễn phí. Mua đồ không làm thay đổi thứ hạng của bạn.",
+      "try": "Thử: {name}",
+      "buy": "Mua",
+      "buying": "Đang mua…",
+      "wear": "Mặc",
+      "takeOff": "Tháo",
+      "owned": "Đã mua",
+      "bought": "Đã mua: {name}",
+      "lack": {
+        "other": "Còn thiếu {count} kim cương"
+      },
+      "stop": "Thôi thử",
+      "empty": "Cửa hàng đang trống",
+      "emptyText": "Sắp có đồ mới."
+    },
+    "toAdmin": "Trang quản trị",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "Bài học",
+        "bot": "Với máy",
+        "friend": "Hai người",
+        "puzzles": "Câu đố"
+      },
+      "titles": {
+        "bot": "Chơi với máy",
+        "friend": "Chơi hai người",
+        "puzzles": "Câu đố"
+      },
+      "chooseBot": "Chọn đối thủ",
+      "levels": [
+        "Người mới",
+        "Dễ",
+        "Trung bình",
+        "Khó"
+      ],
+      "side": "Bạn cầm quân",
+      "sides": {
+        "w": "Trắng",
+        "random": "Ngẫu nhiên",
+        "b": "Đen"
+      },
+      "time": "Thời gian",
+      "minutes": {
+        "0": "Không tính giờ",
+        "5": "5 phút",
+        "10": "10 phút"
+      },
+      "friendText": "Ngồi cạnh nhau và lần lượt đi trên cùng một màn hình.",
+      "play": "Chơi",
+      "pressPlay": "Nhấn “Chơi” để bắt đầu ván cờ",
+      "you": "Bạn",
+      "took": "Quân đã bị ăn",
+      "hello": "Đến lượt bạn. Chúc may mắn!",
+      "yourTurn": "Đến lượt bạn.",
+      "thinking": "Đang suy nghĩ…",
+      "check": "Chiếu!",
+      "botTook": "Đối thủ đã ăn một quân: {piece}. Đến lượt bạn.",
+      "hintText": "Hãy nhìn các ô màu xanh.",
+      "draw": "Hòa.",
+      "youWon": "Bạn thắng!",
+      "youLost": "Đối thủ thắng.",
+      "lost": {
+        "w": "Đen thắng.",
+        "b": "Trắng thắng."
+      },
+      "reasons": {
+        "mate": "Chiếu hết rồi.",
+        "time": "Hết giờ.",
+        "resign": "Ván cờ kết thúc do xin thua.",
+        "stalemate": "Hết nước đi: không còn nước nào nhưng cũng không bị chiếu.",
+        "fewPieces": "Không đủ quân để chiếu hết.",
+        "repetition": "Thế cờ lặp lại ba lần.",
+        "fiftyMoves": "50 nước không ăn quân và không đi tốt."
+      },
+      "moves": "Các nước đi",
+      "noMoves": "Các nước đi sẽ hiện ở đây",
+      "showMove": "Xem nước {move}",
+      "steps": {
+        "first": "Về đầu ván",
+        "previous": "Lùi một nước",
+        "next": "Tiến một nước",
+        "last": "Đến nước cuối"
+      },
+      "turnBoard": "Xoay bàn cờ",
+      "letters": {
+        "K": "V",
+        "Q": "H",
+        "R": "X",
+        "B": "T",
+        "N": "M"
+      },
+      "hint": "Gợi ý",
+      "undo": "Đi lại",
+      "resign": "Xin thua",
+      "resignTitle": "Xin thua?",
+      "resignText": "Ván cờ sẽ kết thúc và bạn bị tính thua.",
+      "newGame": "Ván mới",
+      "promotion": "Phong tốt thành quân nào?",
+      "puzzle": "Câu đố {number} trên {total}",
+      "nextPuzzle": "Câu đố tiếp theo",
+      "training": "Luyện tập không có kim cương. Trắng chiếu hết trong một nước.",
+      "puzzleSolved": "Chiếu hết! Nước đi tuyệt vời.",
+      "puzzleHint": "Quân cần đi: {piece}."
+    }
+  },
+  "profile": {
+    "balance": "Số dư: {count}",
+    "earned": "Tổng đã kiếm: {count}",
+    "courseCount": "Khóa học: {count}",
+    "hero": "Nhân vật của bạn",
+    "courses": "Khóa học của tôi",
+    "noCourses": "Bạn chưa bắt đầu khóa học nào.",
+    "data": "Thông tin của tôi",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu hồ sơ",
+    "history": "Lịch sử kim cương",
+    "historyEmpty": "Những viên kim cương đầu tiên từ bài kiểm tra và nhiệm vụ hôm nay sẽ hiện ở đây.",
+    "reasons": {
+      "daily": "Phần thưởng hằng ngày",
+      "test": "Bài kiểm tra",
+      "purchase": "Mua đồ",
+      "puzzle": "Câu đố cờ vua hôm nay",
+      "admin": "Thay đổi số dư"
+    },
+    "reasonsWithTitle": {
+      "test": "Bài kiểm tra: {title}",
+      "purchase": "Mua đồ: {title}",
+      "admin": "Thay đổi số dư: {title}"
+    },
+    "theme": "Giao diện",
+    "themes": {
+      "light": "Sáng",
+      "dark": "Tối"
+    },
+    "themeError": "Giao diện chỉ đổi trong trình duyệt này: máy chủ không phản hồi.",
+    "logout": "Đăng xuất khỏi tài khoản"
+  },
+  "guest": {
+    "step": "Bước {step} trên {total}",
+    "chooseTitle": "Trước tiên hãy chọn khóa học",
+    "chooseText": "Xem các mục và những bài học đầu tiên. Bạn sẽ cần tài khoản khi nhấn “Bắt đầu học”."
+  },
+  "diamondCount": {
+    "other": "{count} kim cương"
+  },
+  "locale": {
+    "title": "Chọn ngôn ngữ",
+    "button": "Ngôn ngữ trang",
+    "search": "Tìm ngôn ngữ",
+    "nothing": "Chưa có ngôn ngữ này",
+    "error": "Không đổi được ngôn ngữ. Kiểm tra mạng và thử lại."
+  },
+  "missing": {
+    "description": "a course description",
+    "lesson": "a first lesson",
+    "text": "text in the first lesson",
+    "test": "a test in the first lesson"
+  },
+  "errors": {
+    "OTHER_USER": "Một học viên khác đã đăng nhập trong trình duyệt này.",
+    "TRY_AGAIN": "Phiên đã được làm mới. Hãy nhấn lại lần nữa.",
+    "REGISTER_NO_ANSWER": "Máy chủ không phản hồi. Có thể tài khoản đã được tạo: hãy thử đăng nhập trước.",
+    "LOCATIONS_ERROR": "Không tải được danh sách quốc gia.",
+    "ANSWER_NOT_SENT": "Mất kết nối, câu trả lời chưa gửi được. Bạn không mất mạng nào, hãy chọn lại câu trả lời.",
+    "BACKEND_TIMEOUT": "Máy chủ không phản hồi, hãy thử lại sau",
+    "BACKEND_UNAVAILABLE": "Máy chủ không phản hồi, hãy thử lại sau",
+    "INVALID_JSON": "Yêu cầu bị lỗi. Tải lại trang và thử lại",
+    "BODY_TOO_LARGE": "Yêu cầu chứa quá nhiều dữ liệu",
+    "INTERNAL_ERROR": "Lỗi nội bộ của máy chủ",
+    "NOT_FOUND": "Không tìm thấy địa chỉ này",
+    "TOO_MANY_REQUESTS": "Quá nhiều lần thử, hãy thử lại sau",
+    "UNAUTHORIZED": "Hãy đăng nhập vào tài khoản",
+    "SERVICE_UNAVAILABLE": "Dịch vụ tạm thời không hoạt động, hãy thử lại sau",
+    "FORBIDDEN": "Bạn không có quyền",
+    "VALIDATION_ERROR": "Kiểm tra thông tin đã nhập",
+    "USER_NOT_FOUND": "User not found",
+    "SUPER_ADMIN_PROTECTED": "A superAdmin cannot be blocked or have their role changed",
+    "NOT_ENOUGH_DIAMONDS": "Không đủ kim cương",
+    "ASSIGNMENT_NOT_FOUND": "Không tìm thấy bài tập, hãy tải lại trang",
+    "ASSIGNMENT_GRADED": "Scores have already been given, the maximum score cannot be changed",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Students have already submitted this task, it cannot be deleted",
+    "ATTEMPT_NOT_FOUND": "Không tìm thấy lượt làm bài",
+    "TIME_IS_UP": "Hết giờ, câu trả lời không được tính",
+    "ATTEMPT_FINISHED": "Lượt làm bài đã kết thúc",
+    "EMAIL_TAKEN": "Email này đã được dùng",
+    "ACCOUNT_BLOCKED": "Tài khoản bị khóa",
+    "BLOCKED_UNTIL": "Tài khoản bị khóa đến {date}. Lý do: {reason}",
+    "BLOCKED_FOREVER": "Tài khoản bị khóa vĩnh viễn. Lý do: {reason}",
+    "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng",
+    "INVALID_REFRESH_TOKEN": "Phiên đã hết hạn, hãy đăng nhập lại",
+    "INVALID_TOKEN": "Phiên đã hết hạn, hãy đăng nhập lại",
+    "CATEGORY_NOT_FOUND": "Không tìm thấy mục này",
+    "SLUG_TAKEN": "A section with this address already exists",
+    "CATEGORY_NOT_EMPTY": "This section has courses, it cannot be deleted",
+    "COURSE_NOT_FOUND": "Không tìm thấy khóa học",
+    "COURSE_EXISTS": "A course with this language and level already exists",
+    "COURSE_STARTED": "Students have already started this course, it cannot be deleted. You can hide it",
+    "COURSE_NOT_EMPTY": "This course has lessons, it cannot be deleted",
+    "ITEM_NOT_OWNED": "Trước tiên hãy mua món đồ này",
+    "COUNTRY_REQUIRED": "Chọn quốc gia",
+    "NO_REGIONS": "Quốc gia của bạn chưa có bảng xếp hạng theo tỉnh",
+    "REGION_REQUIRED": "Chọn tỉnh",
+    "LESSON_CHANGED": "The lesson has already been changed somewhere else",
+    "LESSON_NOT_FOUND": "Không tìm thấy bài học",
+    "TEST_STARTED": "Students have already taken this test, neither it nor its lesson can be deleted",
+    "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
+    "COURSE_NOT_AVAILABLE": "Khóa học chưa mở",
+    "COURSE_NOT_STARTED": "Trước tiên hãy bắt đầu khóa học",
+    "LESSON_LOCKED": "Trước tiên hãy hoàn thành bài trước",
+    "TEST_REQUIRED": "Để hoàn thành bài học này, hãy đạt bài kiểm tra",
+    "PUZZLE_CHANGED": "Ngày mới đã bắt đầu và câu đố đã đổi",
+    "PUZZLE_ALREADY_SOLVED": "Bạn đã giải câu đố hôm nay rồi",
+    "COURSE_NOT_READY": "To open the course, add: {missing}",
+    "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
+    "DAILY_ALREADY_CLAIMED": "Phần thưởng hôm nay đã được nhận",
+    "ITEM_NOT_FOUND": "Không tìm thấy món đồ",
+    "ITEM_SOLD": "Someone has already bought this item: it cannot be deleted or change its type. You can turn it off",
+    "ALREADY_OWNED": "Bạn đã có món đồ này",
+    "ASSIGNMENT_LOCKED": "Bài tập sẽ mở khi bạn hoàn thành bài học",
+    "SUBMISSION_GRADED": "Bài làm đã được chấm, không thể sửa",
+    "SUBMISSION_NOT_FOUND": "Không tìm thấy bài làm",
+    "SUBMISSION_CHANGED": "The work has changed, open it again",
+    "TEST_NOT_FOUND": "Không tìm thấy bài kiểm tra",
+    "TEST_EXISTS": "This lesson already has a test",
+    "PROFILE_CHANGED": "Hồ sơ đã thay đổi, hãy tải lại trang",
+    "ROLE_NOT_CHANGED": "The user already has this role",
+    "REQUIRED": "Hãy điền ô này",
+    "TOO_SHORT": {
+      "other": "Ít nhất {count} ký tự"
+    },
+    "TOO_LONG": {
+      "other": "Tối đa {count} ký tự"
+    },
+    "TOO_SMALL": "Không nhỏ hơn {limit}",
+    "TOO_BIG": "Không lớn hơn {limit}",
+    "TOO_FEW": "At least this many: {limit}",
+    "TOO_MANY": "No more than this many: {limit}",
+    "WRONG_EMAIL": "Email không hợp lệ",
+    "WRONG_URL": "Liên kết phải bắt đầu bằng https://",
+    "WRONG_VALUE": "Kiểm tra giá trị này",
+    "WRONG_REGION": "Quốc gia này không có tỉnh đó",
+    "EMPTY_ANSWER": "Viết câu trả lời hoặc thêm liên kết.",
+    "NOTHING_TO_CHANGE": "Không có gì thay đổi",
+    "REPEATED_OPTIONS": "The options must be different",
+    "NO_SUCH_OPTION": "There is no such option",
+    "NOT_ZERO": "The number cannot be 0"
+  },
+  "names": {
+    "Языки": "Ngoại ngữ",
+    "Школьные предметы": "Môn học ở trường",
+    "Науки и экзамены": "Khoa học và thi cử",
+    "Математика": "Toán học",
+    "Шахматы": "Cờ vua",
+    "IT": "IT",
+    "Развитие мышления": "Phát triển tư duy",
+    "Знания о мире": "Hiểu biết về thế giới",
+    "Бизнес и финансы": "Kinh doanh và tài chính",
+    "Дизайн и творчество": "Thiết kế và sáng tạo",
+    "Английский A0": "Tiếng Anh A0",
+    "Английский A1": "Tiếng Anh A1",
+    "Английский A2": "Tiếng Anh A2",
+    "Английский B1": "Tiếng Anh B1",
+    "Английский B2": "Tiếng Anh B2",
+    "Английский C1": "Tiếng Anh C1",
+    "Испанский A0": "Tiếng Tây Ban Nha A0",
+    "Испанский A1": "Tiếng Tây Ban Nha A1",
+    "Испанский A2": "Tiếng Tây Ban Nha A2",
+    "Испанский B1": "Tiếng Tây Ban Nha B1",
+    "Испанский B2": "Tiếng Tây Ban Nha B2",
+    "Испанский C1": "Tiếng Tây Ban Nha C1",
+    "Французский A0": "Tiếng Pháp A0",
+    "Французский A1": "Tiếng Pháp A1",
+    "Французский A2": "Tiếng Pháp A2",
+    "Французский B1": "Tiếng Pháp B1",
+    "Французский B2": "Tiếng Pháp B2",
+    "Французский C1": "Tiếng Pháp C1",
+    "Немецкий A0": "Tiếng Đức A0",
+    "Немецкий A1": "Tiếng Đức A1",
+    "Немецкий A2": "Tiếng Đức A2",
+    "Немецкий B1": "Tiếng Đức B1",
+    "Немецкий B2": "Tiếng Đức B2",
+    "Немецкий C1": "Tiếng Đức C1",
+    "Русский A0": "Tiếng Nga A0",
+    "Русский A1": "Tiếng Nga A1",
+    "Русский A2": "Tiếng Nga A2",
+    "Русский B1": "Tiếng Nga B1",
+    "Русский B2": "Tiếng Nga B2",
+    "Русский C1": "Tiếng Nga C1",
+    "Шахматы A1": "Cờ vua A1",
+    "Шахматы A2": "Cờ vua A2",
+    "Шахматы B1": "Cờ vua B1",
+    "Шахматы B2": "Cờ vua B2",
+    "Шахматы C1": "Cờ vua C1",
+    "Алгебра": "Đại số",
+    "Геометрия": "Hình học",
+    "Арифметика": "Số học",
+    "Логика": "Logic",
+    "HTML и CSS": "HTML và CSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "Phát triển trò chơi",
+    "Искусственный интеллект": "Trí tuệ nhân tạo",
+    "Кибербезопасность": "An ninh mạng",
+    "Figma": "Figma",
+    "Мобильные приложения": "Ứng dụng di động",
+    "Базы данных": "Cơ sở dữ liệu",
+    "Облачные технологии": "Công nghệ đám mây",
+    "Машинное обучение": "Học máy",
+    "Компьютерная грамотность": "Tin học cơ bản",
+    "Физика": "Vật lý",
+    "Химия": "Hóa học",
+    "Биология": "Sinh học",
+    "История": "Lịch sử",
+    "География": "Địa lý",
+    "Информатика": "Tin học",
+    "Литература": "Văn học",
+    "Русский язык": "Môn tiếng Nga",
+    "Узбекский язык": "Môn tiếng Uzbek",
+    "Подготовка к экзаменам": "Luyện thi",
+    "Подготовка к олимпиадам": "Luyện thi học sinh giỏi",
+    "Астрономия": "Thiên văn học",
+    "Генетика": "Di truyền học",
+    "Экология": "Sinh thái học",
+    "Философия": "Triết học",
+    "Право": "Luật",
+    "Основы медицины": "Cơ sở y học",
+    "Логические задачи": "Bài toán logic",
+    "Память": "Trí nhớ",
+    "Внимание": "Sự chú ý",
+    "Математические головоломки": "Câu đố toán học",
+    "Детективные загадки": "Câu đố trinh thám",
+    "Тесты на мышление": "Bài kiểm tra tư duy",
+    "Скорочтение": "Đọc nhanh",
+    "Поиск закономерностей": "Tìm quy luật",
+    "Пространственное мышление": "Tư duy không gian",
+    "Страны": "Các quốc gia",
+    "Столицы": "Thủ đô",
+    "Флаги": "Quốc kỳ",
+    "Карты": "Bản đồ",
+    "Горы и океаны": "Núi và đại dương",
+    "Древние цивилизации": "Các nền văn minh cổ đại",
+    "Космос и планеты": "Vũ trụ và hành tinh",
+    "Животный мир": "Thế giới động vật",
+    "Природные явления": "Hiện tượng tự nhiên",
+    "Культуры народов": "Văn hóa các dân tộc",
+    "Финансовая грамотность": "Kiến thức tài chính",
+    "Инвестирование": "Đầu tư",
+    "Банковская грамотность": "Kiến thức ngân hàng",
+    "Предпринимательство": "Khởi nghiệp kinh doanh",
+    "Стартапы": "Startup",
+    "Экономика": "Kinh tế",
+    "Бюджет": "Ngân sách",
+    "Маркетинг": "Marketing",
+    "Реклама": "Quảng cáo",
+    "Переговоры": "Đàm phán",
+    "Основы дизайна": "Cơ bản về thiết kế",
+    "Рисование": "Vẽ",
+    "Графический дизайн": "Thiết kế đồ họa",
+    "Цифровое рисование": "Vẽ kỹ thuật số",
+    "Видеомонтаж": "Dựng video",
+    "Фотография": "Nhiếp ảnh",
+    "UI/UX-дизайн": "Thiết kế UI/UX",
+    "3D-моделирование": "Dựng hình 3D",
+    "Иллюстрация": "Minh họa",
+    "Бронзовая рамка": "Khung đồng",
+    "Серебряная рамка": "Khung bạc",
+    "Золотая рамка": "Khung vàng",
+    "Алмазная рамка": "Khung kim cương",
+    "Фон «Небо»": "Nền “Bầu trời”",
+    "Фон «Космос»": "Nền “Vũ trụ”",
+    "Значок «Звезда»": "Huy hiệu “Ngôi sao”",
+    "Значок «Корона»": "Huy hiệu “Vương miện”",
+    "Колпак": "Mũ tiệc",
+    "Кепка": "Mũ lưỡi trai",
+    "Цилиндр": "Mũ chóp cao",
+    "Наушники": "Tai nghe",
+    "Шапка выпускника": "Mũ tốt nghiệp",
+    "Корона": "Vương miện",
+    "Круглые очки": "Kính tròn",
+    "Тёмные очки": "Kính râm",
+    "Бабочка": "Nơ bướm",
+    "Медаль": "Huy chương"
+  },
+  "regions": {
+    "tashkent-city": "Tashkent",
+    "andijan": "Tỉnh Andijan",
+    "bukhara": "Tỉnh Bukhara",
+    "jizzakh": "Tỉnh Jizzakh",
+    "kashkadarya": "Tỉnh Kashkadarya",
+    "navoi": "Tỉnh Navoi",
+    "namangan": "Tỉnh Namangan",
+    "samarkand": "Tỉnh Samarkand",
+    "surkhandarya": "Tỉnh Surkhandarya",
+    "syrdarya": "Tỉnh Syrdarya",
+    "tashkent": "Tỉnh Tashkent",
+    "fergana": "Tỉnh Fergana",
+    "khorezm": "Tỉnh Khorezm",
+    "karakalpakstan": "Cộng hòa Karakalpakstan"
+  }
+}

@@ -21,6 +21,9 @@ export const LOCALES = [
   { code: 'tk', name: 'Türkmençe', isRare: true },
   { code: 'ar', name: 'العربية', dir: 'rtl' },
   { code: 'fa', name: 'فارسی', dir: 'rtl' },
+  { code: 'hi', name: 'हिन्दी' },
+  { code: 'id', name: 'Bahasa Indonesia' },
+  { code: 'vi', name: 'Tiếng Việt' },
 ];
 
 // Этот язык берём, если нет нужного языка или перевода
