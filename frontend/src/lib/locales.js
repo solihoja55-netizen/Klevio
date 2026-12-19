@@ -12,6 +12,9 @@ export const LOCALES = [
   { code: 'it', name: 'Italiano' },
   { code: 'pt', name: 'Português' },
   { code: 'pl', name: 'Polski' },
+  { code: 'uk', name: 'Українська' },
+  { code: 'tr', name: 'Türkçe' },
+  { code: 'az', name: 'Azərbaycanca', isRare: true },
 ];
 
 // Этот язык берём, если нет нужного языка или перевода
