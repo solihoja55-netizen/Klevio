@@ -16,6 +16,8 @@ export const updateProfileSchema = makeUpdateSchema(
       country,
       region,
       theme: z.enum(['light', 'dark'], 'theme: light, dark'),
+      // Список языков знает фронтенд: новый язык не должен требовать правок на сервере
+      language: z.string('Укажите код языка').regex(/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/, 'language: код, например uz'),
     },
     NOT_JSON,
   ),
@@ -57,7 +59,10 @@ export const adjustDiamondsSchema = z.object(
       .int('Укажите количество целым числом')
       .min(-10000, 'За один раз не больше 10000')
       .max(10000, 'За один раз не больше 10000')
-      .refine((value) => value !== 0, 'Количество не может быть 0'),
+      .refine((value) => value !== 0, {
+        error: 'Количество не может быть 0',
+        params: { code: 'NOT_ZERO' },
+      }),
     reason: reasonText(120),
     // Номер правки создаёт сайт: повтор того же запроса не изменит баланс второй раз
     requestId: z.uuid('Некорректный requestId'),

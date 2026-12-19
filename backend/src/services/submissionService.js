@@ -89,7 +89,12 @@ export async function reviewSubmission(id, { version, status, score = null, feed
   const assignment = await getAssignment(submission.assignmentId);
   if (score > assignment.maxScore) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
-      { field: 'score', message: `Оценка не больше ${assignment.maxScore}` },
+      {
+        field: 'score',
+        message: `Оценка не больше ${assignment.maxScore}`,
+        code: 'TOO_BIG',
+        limit: assignment.maxScore,
+      },
     ]);
   }
 

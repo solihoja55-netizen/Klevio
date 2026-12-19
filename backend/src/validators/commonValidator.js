@@ -56,5 +56,8 @@ export const positionSchema = z.object(
 export function makeUpdateSchema(createSchema) {
   return createSchema
     .partial()
-    .refine((body) => Object.keys(body).length > 0, 'Укажите хотя бы одно поле');
+    .refine((body) => Object.keys(body).length > 0, {
+      error: 'Укажите хотя бы одно поле',
+      params: { code: 'NOTHING_TO_CHANGE' },
+    });
 }

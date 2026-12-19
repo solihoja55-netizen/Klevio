@@ -8,7 +8,7 @@ import { EQUIPPED_ITEMS } from './equipmentService.js';
 export function checkRegion(country, region) {
   if (region && !isRegionOf(country, region)) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
-      { field: 'region', message: 'В этой стране нет такой области' },
+      { field: 'region', message: 'В этой стране нет такой области', code: 'WRONG_REGION' },
     ]);
   }
 }

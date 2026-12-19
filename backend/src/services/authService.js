@@ -45,7 +45,10 @@ export async function registerUser({ name, email, password, country, region }) {
 
 function accountBlocked(status, { block }) {
   const text = `Аккаунт заблокирован ${describeBlockTerm(block)}. Причина: ${block.reason}`;
-  return new AppError(status, 'ACCOUNT_BLOCKED', text);
+  return new AppError(status, 'ACCOUNT_BLOCKED', text, {
+    reason: block.reason,
+    until: block.until,
+  });
 }
 
 export async function loginUser({ email, password }) {

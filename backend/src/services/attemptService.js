@@ -259,8 +259,8 @@ export async function answerQuestion(userId, attemptId, { questionId, option }) 
   if (!question || option >= question.options.length) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
       question
-        ? { field: 'option', message: 'Такого варианта нет' }
-        : { field: 'questionId', message: 'Такого вопроса нет в этой попытке' },
+        ? { field: 'option', message: 'Такого варианта нет', code: 'NO_SUCH_OPTION' }
+        : { field: 'questionId', message: 'Такого вопроса нет в этой попытке', code: 'WRONG_VALUE' },
     ]);
   }
 

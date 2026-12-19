@@ -43,15 +43,6 @@ export function isRegionOf(country, region) {
   return Boolean(REGIONS[country]?.some((item) => item.code === region));
 }
 
-// «Узбекистан, Самаркандская область». Пустая строка, если страна не указана
-export function getLocationName(country, region) {
-  if (!country) {
-    return '';
-  }
-  const regionName = REGIONS[country]?.find((item) => item.code === region)?.name;
-  return [countryNames.of(country), regionName].filter(Boolean).join(', ');
-}
-
 // Узбекистан первый, остальные по алфавиту
 export const LOCATIONS = COUNTRY_CODES.map((code) => ({
   code,

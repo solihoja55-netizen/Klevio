@@ -25,13 +25,19 @@ const MISSING = {
 };
 
 function listMissing(readiness) {
-  return readiness.filter(({ isDone }) => !isDone).map(({ key }) => MISSING[key]);
+  return readiness.filter(({ isDone }) => !isDone).map(({ key }) => key);
+}
+
+function toText(missing) {
+  return missing.map((key) => MISSING[key]).join(', ');
 }
 
 export async function checkReady(course) {
   const missing = listMissing(await getReadiness(course));
   if (missing.length > 0) {
-    throw new AppError(409, 'COURSE_NOT_READY', `Чтобы открыть курс, добавьте: ${missing.join(', ')}`);
+    throw new AppError(409, 'COURSE_NOT_READY', `Чтобы открыть курс, добавьте: ${toText(missing)}`, {
+      missing,
+    });
   }
 }
 
@@ -53,7 +59,8 @@ export async function keepReady(courseId, work) {
     throw new AppError(
       409,
       'COURSE_PUBLISHED',
-      `Курс открыт ученикам, ему нужны: ${missing.join(', ')}. Сначала скройте курс`,
+      `Курс открыт ученикам, ему нужны: ${toText(missing)}. Сначала скройте курс`,
+      { missing },
     );
   }
   return result;

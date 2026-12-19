@@ -20,7 +20,10 @@ const question = z
         )
         .min(2, 'Не меньше 2 вариантов')
         .max(6, 'Не больше 6 вариантов')
-        .refine((options) => new Set(options).size === options.length, 'Варианты не должны повторяться'),
+        .refine((options) => new Set(options).size === options.length, {
+          error: 'Варианты не должны повторяться',
+          params: { code: 'REPEATED_OPTIONS' },
+        }),
       correct: z.int('Укажите номер правильного варианта, считая с 0').min(0, 'Номер не меньше 0'),
       explanation: z
         .string('Объяснение должно быть строкой')
@@ -33,6 +36,7 @@ const question = z
   .refine((item) => item.correct < item.options.length, {
     path: ['correct'],
     message: 'Варианта с таким номером нет',
+    params: { code: 'NO_SUCH_OPTION' },
   });
 
 export const createTestSchema = z.object(

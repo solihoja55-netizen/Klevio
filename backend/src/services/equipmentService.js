@@ -33,7 +33,7 @@ async function checkItem(userId, type, itemId) {
   }
   if (!(await ShopItem.exists({ _id: itemId, type }))) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
-      { field: type, message: 'Этот товар другого типа' },
+      { field: type, message: 'Этот товар другого типа', code: 'WRONG_VALUE' },
     ]);
   }
 }
