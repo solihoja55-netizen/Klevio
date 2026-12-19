@@ -22,7 +22,7 @@ const RULE = { max: 8, fields: { left: 100, right: 100 } };
 const EXAMPLES = { max: 6, fields: { text: 200, translation: 300, picture: 16 } };
 const LINES = { max: 12, fields: { text: 300, translation: 300 } };
 
-export function VisualTab({ draft: { title, visual }, change }) {
+export function VisualTab({ draft: { title, visual }, change, course }) {
   const preview = useDeferredValue(visual);
 
   if (!visual) {
@@ -41,7 +41,7 @@ export function VisualTab({ draft: { title, visual }, change }) {
 
   return (
     <>
-      {preview && <LessonHero title={title} visual={preview} titleAs="h2" />}
+      {preview && <LessonHero title={title} visual={preview} track={course.track} titleAs="h2" />}
       <section className={`${editorStyles.question} ${editorStyles.visual}`}>
         <h2>{t.scene}</h2>
         <div className={editorStyles.choices}>

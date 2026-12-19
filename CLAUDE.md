@@ -90,7 +90,7 @@ klevio/
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
-        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna
+        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ — ispancha fonlar
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
@@ -144,6 +144,7 @@ Kurs qoidalari:
 - Kursni `published` qilish uchun: tavsif, kamida bitta dars, birinchi darsda matn va test (`readinessService.js`). `published` kursdan bularni olib tashlab bo'lmaydi.
 - Dars muharriri darsni, testni va vazifalarni bitta so'rovda saqlaydi. `lessons.version` har o'zgarishda oshadi: dars boshqa joyda o'zgargan bo'lsa, 409 `LESSON_CHANGED`. Saqlanmagan o'zgarishlar brauzerda turadi (`lib/lessonDraft.js`).
 - `lessons.visual` — dars sahifasining bezagi (namuna: `design/lesson.html`): `scene`, `hero`, `friend`, `bubble`, `lead`, `rule`, `note`, `examples`, `reading`. `null` bo'lsa, dars oddiy matn ko'rinishida chiqadi. Sahnalar ro'yxati ikki joyda va bir xil bo'lishi kerak: `utils/visualOptions.js` va frontend'dagi `components/lesson/scenes/index.js`. Muharrir so'rovida `visual` kelmasa, bezak o'zgarmaydi; uni faqat `visual: null` olib tashlaydi.
+- Til kursining o'z fonlari bo'lishi mumkin: sahna nomi o'sha, rasm esa kurs `track` i bo'yicha tanlanadi (`TRACK_SCENES`, `scenes/index.js`). Hozir faqat `es` bor (15 ta, namuna: `design/lesson-spain.html`). Til papkasida yo'q sahna umumiy ro'yxatdan olinadi. Yangi til uchun `scenes/fr/` kabi papka va `TRACK_SCENES` ga bitta qator kifoya, baza va server o'zgarmaydi.
 - O'quvchi uchun shaxmat — darajasiz bitta kurs: `track: chess`, `level: A0` (`onlyStudentCourses`, `courseService.js`). Boshqa shaxmat darajalari bazada qoladi, ularni faqat admin ko'radi.
 - Shaxmat kursi tanlanganda menyuda «Учёба» o'rnida «Шахматы» turadi: Уроки, С компьютером, Вдвоём, Задачи. Partiya `sessionStorage` da saqlanadi (`hooks/useChessGame.js`), shuning uchun vkladka almashganda yo'qolmaydi. Kompyuter yurishini Web Worker hisoblaydi (`lib/chess/botWorker.js`). Partiya uchun olmos berilmaydi.
 - `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi. `spanish-all` faqat hozir bor ispancha fayllarni yuklaydi.

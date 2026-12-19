@@ -1,3 +1,4 @@
+import { SPANISH_SCENES } from './es';
 import { Airport, City, Home, Morning, Mountains, Park, School, Sea } from './outdoors';
 import { Calendar, Kitchen, Library, MyRoom, Office, SchoolBoard, Shop } from './indoors';
 import { Chess, Code, Finish, Letters, Numbers, Rainbow, Stage } from './festive';
@@ -28,9 +29,16 @@ export const SCENES = {
   code: Code,
 };
 
-// Фон за героями. Незнакомая сцена не должна ломать страницу
-export function Scene({ name, className }) {
-  const Picture = SCENES[name] ?? SCENES.letters;
+// Свои рисунки для курса языка, ключ — track курса. Чтобы добавить французские:
+// папка fr по образцу es и строка fr: FRENCH_SCENES здесь. Можно нарисовать не все сцены
+const TRACK_SCENES = {
+  es: SPANISH_SCENES,
+};
+
+// Фон за героями: сначала рисунок языка, потом общий.
+// Незнакомая сцена не должна ломать страницу
+export function Scene({ name, track, className }) {
+  const Picture = TRACK_SCENES[track]?.[name] ?? SCENES[name] ?? SCENES.letters;
   return (
     <svg
       viewBox="0 0 640 360"

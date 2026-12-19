@@ -87,7 +87,7 @@ function Editor({ editor }) {
       <Tabs label={t.tabsLabel} tabs={getTabs(draft, lesson.course)} value={tab} onChange={setTab} />
       {/* disabled выключает сразу все поля, пока урок сохраняется */}
       <fieldset className={editorStyles.fields} disabled={isSending}>
-        <Tab draft={draft} change={change} />
+        <Tab draft={draft} change={change} course={lesson.course} />
       </fieldset>
       <div ref={errorsRef} className={styles.error} role="alert">
         {errors.map((text) => (

@@ -26,7 +26,13 @@ export function VisualLesson({ lesson, position }) {
 
   return (
     <>
-      <LessonHero title={lesson.title} visual={visual} lang={lang} position={position}>
+      <LessonHero
+        title={lesson.title}
+        visual={visual}
+        track={course.track}
+        lang={lang}
+        position={position}
+      >
         <Link href="/learn" className={styles.back}>
           <span aria-hidden="true">←</span> {t.toLessons}
         </Link>
