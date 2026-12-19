@@ -10,6 +10,12 @@ import { AppError } from '../utils/AppError.js';
 import { GENERAL_LEVELS, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import {
+  getTitle,
+  getTranslationStates,
+  titleFields,
+  translate,
+} from '../utils/translations.js';
 import { checkReady, getReadiness, keepReady } from './readinessService.js';
 
 function courseNotFound() {
@@ -67,7 +73,7 @@ function emptyList({ page, limit }) {
 }
 
 // Каталог для всех: скрытых курсов нет
-export async function listPublicCourses({ page, limit, ...query }) {
+export async function listPublicCourses({ page, limit, ...query }, locale) {
   const filter = await buildFilter(visibleToStudents(), query);
   if (!filter) {
     return emptyList({ page, limit });
@@ -82,7 +88,10 @@ export async function listPublicCourses({ page, limit, ...query }) {
     Course.countDocuments(filter),
   ]);
 
-  return { courses, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
+  return {
+    courses: courses.map((course) => translate(course, locale)),
+    meta: { page, limit, total, pages: Math.ceil(total / limit) },
+  };
 }
 
 // Список для админа: все курсы или только с нужным статусом, и число уроков в каждом.
@@ -106,7 +115,7 @@ export async function listAllCourses({ status, page, limit, ...query }) {
         },
       },
       { $set: { lessonCount: { $size: '$lessons' } } },
-      { $unset: ['lessons', '__v'] },
+      { $unset: ['lessons', 'translations', '__v'] },
       { $sort: { lessonCount: -1, title: 1, _id: 1 } },
       { $skip: (page - 1) * limit },
       { $limit: limit },
@@ -116,15 +125,16 @@ export async function listAllCourses({ status, page, limit, ...query }) {
   return { courses, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
 }
 
-// Страница курса в админ-панели: уроки, чего не хватает для публикации, сколько учеников
-export async function getAdminCourse(id) {
+// Страница курса в админ-панели: уроки, чего не хватает для публикации, сколько учеников.
+// Названия уроков на языке админа, а описание — оригинал: его здесь редактируют
+export async function getAdminCourse(id, locale) {
   const course = await getCourse(id);
   const lessons = await Lesson.find({ courseId: id }).sort({ order: 1, _id: 1 });
   const ofLessons = { lessonId: mongoose.trusted({ $in: lessons.map((lesson) => lesson._id) }) };
   const [category, tests, assignments, students, readiness] = await Promise.all([
     Category.findById(course.categoryId).select('name slug'),
-    Test.find(ofLessons).select('lessonId questions'),
-    Assignment.find(ofLessons).select('lessonId'),
+    Test.find(ofLessons).select('lessonId questions translations'),
+    Assignment.find(ofLessons).select('lessonId translations'),
     Progress.countDocuments({ courseId: id }),
     getReadiness(course),
   ]);
@@ -134,13 +144,19 @@ export async function getAdminCourse(id) {
     category,
     students,
     readiness,
-    lessons: lessons.map(({ _id, title, content }) => ({
-      _id,
-      title,
-      hasText: Boolean(content.trim()),
-      questionCount: tests.find((test) => test.lessonId.equals(_id))?.questions.length ?? 0,
-      assignmentCount: assignments.filter((item) => item.lessonId.equals(_id)).length,
-    })),
+    translations: getTranslationStates([course]),
+    lessons: lessons.map((lesson) => {
+      const test = tests.find((item) => item.lessonId.equals(lesson._id));
+      const own = assignments.filter((item) => item.lessonId.equals(lesson._id));
+      return {
+        _id: lesson._id,
+        title: getTitle(lesson, locale),
+        hasText: Boolean(lesson.content.trim()),
+        questionCount: test?.questions.length ?? 0,
+        assignmentCount: own.length,
+        translations: getTranslationStates([lesson, ...(test ? [test] : []), ...own]),
+      };
+    }),
   };
 }
 
@@ -154,26 +170,34 @@ export async function findVisibleCourse(id) {
 }
 
 // Добавляет каждому курсу его раздел: по нему сайт узнаёт, какой герой ведёт курс
-export async function withCategories(courses) {
+export async function withCategories(courses, locale) {
   const categories = await Category.find({
     _id: mongoose.trusted({ $in: courses.map((course) => course.categoryId) }),
   }).select('name slug');
 
   return courses.map((course) => ({
-    ...course.toJSON(),
+    ...translate(course, locale),
     category: categories.find((category) => category._id.equals(course.categoryId)) ?? null,
   }));
 }
 
 // Курс, его раздел и названия уроков. Содержание здесь не отдаём: оно для тех, кто начал курс.
 // По разделу сайт узнаёт, какой герой ведёт курс
-export async function getPublicCourse(id) {
+export async function getPublicCourse(id, locale) {
   const course = await findVisibleCourse(id);
   const [category, lessons] = await Promise.all([
     Category.findById(course.categoryId).select('name slug'),
-    Lesson.find({ courseId: id }).select('title order').sort({ order: 1, _id: 1 }),
+    Lesson.find({ courseId: id }).select(`order ${titleFields(locale)}`).sort({ order: 1, _id: 1 }),
   ]);
-  return { ...course.toJSON(), category, lessons };
+  return {
+    ...translate(course, locale),
+    category,
+    lessons: lessons.map((lesson) => ({
+      _id: lesson._id,
+      title: getTitle(lesson, locale),
+      order: lesson.order,
+    })),
+  };
 }
 
 export async function getCourse(id) {

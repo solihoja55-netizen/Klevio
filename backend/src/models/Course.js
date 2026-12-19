@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { ALL_LEVELS, COURSE_STATUSES, TRACK_CODES } from '../utils/courseOptions.js';
+import { addTranslations } from '../utils/translations.js';
 
 const { Schema } = mongoose;
 
@@ -27,5 +28,7 @@ courseSchema.index(
   { track: 1, level: 1 },
   { unique: true, partialFilterExpression: { track: { $type: 'string' } } },
 );
+
+addTranslations(courseSchema, { description: String });
 
 export const Course = mongoose.model('Course', courseSchema);

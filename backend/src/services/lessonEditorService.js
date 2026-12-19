@@ -3,12 +3,14 @@ import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
+import { getTranslationStates } from '../utils/translations.js';
 import { createAssignment, deleteAssignment, updateAssignment } from './assignmentService.js';
 import { getLesson } from './lessonService.js';
 import { keepReady } from './readinessService.js';
 import { createTest, deleteTest, updateTest } from './testService.js';
 
-// Урок вместе с тестом и заданиями: всё, что админ меняет на одной странице
+// Урок вместе с тестом и заданиями: всё, что админ меняет на одной странице.
+// Тексты здесь всегда на языке оригинала. translations: какие есть переводы и не устарели ли они
 export async function getLessonEditor(id) {
   const lesson = await getLesson(id);
   const [course, test, assignments] = await Promise.all([
@@ -18,7 +20,13 @@ export async function getLessonEditor(id) {
   ]);
   const category = await Category.findById(course.categoryId).select('name slug');
 
-  return { ...lesson.toJSON(), course: { ...course.toJSON(), category }, test, assignments };
+  return {
+    ...lesson.toJSON(),
+    course: { ...course.toJSON(), category },
+    test,
+    assignments,
+    translations: getTranslationStates([lesson, ...(test ? [test] : []), ...assignments]),
+  };
 }
 
 async function saveTest(lessonId, data) {

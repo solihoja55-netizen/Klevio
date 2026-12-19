@@ -17,7 +17,11 @@ export async function setEquipment(req, res) {
 }
 
 export async function listMyDiamonds(req, res) {
-  const { transactions, meta } = await listTransactions(req.user._id, req.validQuery);
+  const { transactions, meta } = await listTransactions(
+    req.user._id,
+    req.validQuery,
+    req.locale,
+  );
   res.json({ data: transactions, meta });
 }
 

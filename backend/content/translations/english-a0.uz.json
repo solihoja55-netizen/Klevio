@@ -1,0 +1,2694 @@
+{
+  "locale": "uz",
+  "course": {
+    "track": "en",
+    "level": "A0",
+    "description": "Noldan boshlaysiz: harflarni o‘rganasiz, oddiy so‘zlarni o‘qish, salomlashish, o‘zingiz va oilangiz haqida gapirishni o‘rganasiz."
+  },
+  "lessons": [
+    {
+      "title": "Ingliz alifbosi",
+      "content": "# Ingliz alifbosi\n\nIngliz tilida **26 ta harf** bor. Har bir harfning nomi bor. U harf so‘zda beradigan tovushga har doim ham o‘xshamaydi.\n\n## Hamma harflar\n\n| Harf | Nomi | Harf | Nomi |\n| --- | --- | --- | --- |\n| A a | ey | N n | en |\n| B b | bi | O o | ou |\n| C c | si | P p | pi |\n| D d | di | Q q | kyu |\n| E e | i | R r | ar |\n| F f | ef | S s | es |\n| G g | ji | T t | ti |\n| H h | eych | U u | yu |\n| I i | ay | V v | vi |\n| J j | jey | W w | dabl-yu |\n| K k | key | X x | eks |\n| L l | el | Y y | uay |\n| M m | em | Z z | zed |\n\nAQSHda Z harfini «zi» deyishadi.\n\n## Adashtirmang\n\n- **G** bu «ji», **J** esa «jey».\n- **E** harfining nomi «i», **I** harfining nomi «ay».\n- **A** harfining nomi «ey», **R** harfining nomi «ar».\n\n## Harf nomlari nega kerak\n\nHarf nomlari ism yoki emailni harflab aytish uchun kerak. Masalan, **Ali** ismi shunday aytiladi: ey, el, ay.\n\n## O‘zingiz sinab ko‘ring\n\nHarflab ovoz chiqarib o‘qing: **CAT**, **BOOK**, **DOG**. Keyin o‘z ismingizni harflab ayting.",
+      "words": [
+        {
+          "word": "apple",
+          "translation": "olma",
+          "picture": "🍎"
+        },
+        {
+          "word": "book",
+          "translation": "kitob",
+          "picture": "📘"
+        },
+        {
+          "word": "cat",
+          "translation": "mushuk",
+          "picture": "🐱"
+        },
+        {
+          "word": "dog",
+          "translation": "kuchuk",
+          "picture": "🐶"
+        },
+        {
+          "word": "egg",
+          "translation": "tuxum",
+          "picture": "🥚"
+        },
+        {
+          "word": "fish",
+          "translation": "baliq",
+          "picture": "🐟"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ingliz alifbosida nechta harf bor?",
+            "options": [
+              "24",
+              "26",
+              "33"
+            ],
+            "correct": 1,
+            "explanation": "Ingliz alifbosida 26 ta harf bor."
+          },
+          {
+            "text": "G harfining nomi nima?",
+            "options": [
+              "ge",
+              "ji",
+              "jey"
+            ],
+            "correct": 1,
+            "explanation": "«Jey» bu J harfi."
+          },
+          {
+            "text": "I harfining nomi nima?",
+            "options": [
+              "i",
+              "ey",
+              "ay"
+            ],
+            "correct": 2,
+            "explanation": "«I» bu E harfining nomi."
+          },
+          {
+            "text": "C dan keyin qaysi harf keladi?",
+            "options": [
+              "B",
+              "D",
+              "E"
+            ],
+            "correct": 1,
+            "explanation": "Tartib shunday: A, B, C, D, E."
+          },
+          {
+            "text": "Qaysi so‘z harflab aytildi: si, ey, ti?",
+            "options": [
+              "dog",
+              "cat",
+              "egg"
+            ],
+            "correct": 1,
+            "explanation": "Si bu C, ey bu A, ti bu T."
+          },
+          {
+            "text": "Book so‘zi qanday tarjima qilinadi?",
+            "options": [
+              "baliq",
+              "olma",
+              "kitob"
+            ],
+            "correct": 2,
+            "explanation": "Book bu kitob, fish baliq, apple olma."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Ismim harflab",
+          "description": "Ismingizni ingliz harflari bilan yozing. Har bir harf tagiga uning nomini yozing. Keyin darsdan to‘rtta yangi so‘zni tarjimasi bilan ko‘chiring.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "letters",
+        "hero": "book",
+        "friend": "paint",
+        "bubble": "My name is *Ali*.\nA, L, I!",
+        "lead": "Alifboda 26 ta harf bor. Ism yoki emailni aytib turish uchun ularning nomini yodlang.",
+        "rule": [
+          {
+            "left": "A E I O U",
+            "right": "unlilar, ular 5 ta"
+          },
+          {
+            "left": "qolgan 21 tasi",
+            "right": "undoshlar"
+          },
+          {
+            "left": "A → «ey»",
+            "right": "nomi va tovushi boshqacha bo‘lishi mumkin"
+          }
+        ],
+        "note": "G harfi «ji», J harfi esa «jey». Adashtirmang!",
+        "examples": [
+          {
+            "text": "A is for apple.",
+            "translation": "A harfi «olma» so‘zida (apple).",
+            "picture": "🍎"
+          },
+          {
+            "text": "B is for book.",
+            "translation": "B harfi «kitob» so‘zida (book).",
+            "picture": "📘"
+          },
+          {
+            "text": "C is for cat.",
+            "translation": "C harfi «mushuk» so‘zida (cat).",
+            "picture": "🐱"
+          }
+        ],
+        "reading": {
+          "title": "Ismingiz nima?",
+          "lines": [
+            {
+              "text": "What is your name?",
+              "translation": "Ismingiz nima?"
+            },
+            {
+              "text": "My name is Ali.",
+              "translation": "Mening ismim Ali."
+            },
+            {
+              "text": "A, L, I.",
+              "translation": "Ey, el, ay."
+            },
+            {
+              "text": "Thank you, Ali!",
+              "translation": "Rahmat, Ali!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Unli va undoshlar",
+      "content": "# Unli va undoshlar\n\nHarflarni ko‘ramiz va yozamiz, tovushlarni eshitamiz va aytamiz. Ingliz tilida **26 ta harf** bor, lekin tovushlar ko‘proq, taxminan 44 ta. Shuning uchun bitta harf har xil o‘qilishi mumkin.\n\n## Unli harflar\n\nUlar beshta: **A, E, I, O, U**. **Y** harfi ham ba’zan unli bo‘lib o‘qiladi, masalan, *happy* so‘zida.\n\nQolgan harflar undosh: B, C, D, F, G va boshqalar.\n\n## Bitta harf, har xil tovush\n\n| Harf | Qisqa | Cho‘ziq |\n| --- | --- | --- |\n| A | c**a**t (ket) | n**a**me (neym) |\n| E | p**e**n (pen) | m**e** (mi) |\n| I | s**i**t (sit) | n**i**ne (nayn) |\n| O | d**o**g (dog) | n**o** (nou) |\n| U | c**u**p (kap) | st**u**dent (styudent) |\n\nQavs ichidagi o‘qilish taxminiy. Aniq eshitish uchun so‘zlar yozilgan kartochkalarni bosing.\n\n## Muhim farq\n\nO‘zbek tilida so‘z oxiri ko‘pincha jarangsiz eshitiladi: «kitob» deb yozamiz, «kitop» deb aytamiz. Ingliz tilida bunday qilib bo‘lmaydi, ma’no o‘zgarib ketadi:\n\n- **bad** (yomon) va **bat** (ko‘rshapalak)\n- **bag** (sumka) va **back** (orqa)\n\nOxirgi harfni aniq ayting.",
+      "words": [
+        {
+          "word": "name",
+          "translation": "ism",
+          "picture": "📛"
+        },
+        {
+          "word": "pen",
+          "translation": "ruchka",
+          "picture": "🖊️"
+        },
+        {
+          "word": "cup",
+          "translation": "piyola",
+          "picture": "☕"
+        },
+        {
+          "word": "student",
+          "translation": "o‘quvchi, talaba",
+          "picture": "🧑‍🎓"
+        },
+        {
+          "word": "bag",
+          "translation": "sumka",
+          "picture": "👜"
+        },
+        {
+          "word": "happy",
+          "translation": "baxtli",
+          "picture": "😊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Qaysi qatorda faqat unli harflar bor?",
+            "options": [
+              "A, E, O",
+              "I, T, U",
+              "A, B, C"
+            ],
+            "correct": 0,
+            "explanation": "Unli harflar: A, E, I, O, U."
+          },
+          {
+            "text": "Student so‘zida nechta unli harf bor?",
+            "options": [
+              "3",
+              "1",
+              "2"
+            ],
+            "correct": 2,
+            "explanation": "Bu yerda unlilar: U va E."
+          },
+          {
+            "text": "Qaysi so‘zda A harfi «ey» deb o‘qiladi?",
+            "options": [
+              "bag",
+              "cat",
+              "name"
+            ],
+            "correct": 2,
+            "explanation": "Name «neym» deb o‘qiladi, cat va bag so‘zlarida esa tovush qisqa."
+          },
+          {
+            "text": "Ingliz tilida nima ko‘proq?",
+            "options": [
+              "harflar",
+              "teng",
+              "tovushlar"
+            ],
+            "correct": 2,
+            "explanation": "Harflar 26 ta, tovushlar esa taxminan 44 ta."
+          },
+          {
+            "text": "Nega oxirgi harfni aniq aytish muhim?",
+            "options": [
+              "U har doim eng baland aytiladi",
+              "U har doim unli",
+              "Aks holda boshqa so‘z chiqishi mumkin"
+            ],
+            "correct": 2,
+            "explanation": "Bag bu sumka, back esa orqa."
+          },
+          {
+            "text": "Cup qanday tarjima qilinadi?",
+            "options": [
+              "piyola",
+              "ruchka",
+              "sumka"
+            ],
+            "correct": 0,
+            "explanation": "Cup bu piyola, pen ruchka, bag sumka."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Harflar va tovushlar",
+          "description": "Darsdan beshta so‘zni ko‘chiring va ulardagi unli harflarning tagiga chizing yoki ularni aylanaga oling. Klaviaturada yozsangiz, unlilarni yoniga yozing, masalan: cat, a.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "letters",
+        "hero": "atom",
+        "friend": "book",
+        "bubble": "c*a*t, n*a*me",
+        "lead": "Harflarni ko‘ramiz, tovushlarni eshitamiz. Bitta harf har xil o‘qilishi mumkin.",
+        "rule": [
+          {
+            "left": "cat, pen, dog",
+            "right": "unli qisqa o‘qiladi"
+          },
+          {
+            "left": "name, me, no",
+            "right": "unli alifbodagidek o‘qiladi"
+          },
+          {
+            "left": "bag ≠ back",
+            "right": "oxirgi harfni aniq aytamiz"
+          }
+        ],
+        "note": "Y ham ba’zan unli bo‘ladi, masalan, happy so‘zida.",
+        "examples": [
+          {
+            "text": "The cat is happy.",
+            "translation": "Mushuk baxtli.",
+            "picture": "🐱"
+          },
+          {
+            "text": "My name is Anna.",
+            "translation": "Mening ismim Anna.",
+            "picture": "👧"
+          },
+          {
+            "text": "This is a red cup.",
+            "translation": "Bu qizil piyola.",
+            "picture": "☕"
+          }
+        ],
+        "reading": {
+          "title": "Mushuk Sem",
+          "lines": [
+            {
+              "text": "This is a cat.",
+              "translation": "Bu mushuk."
+            },
+            {
+              "text": "His name is Sam.",
+              "translation": "Uning ismi Sem."
+            },
+            {
+              "text": "Sam is in a bag!",
+              "translation": "Sem sumkada!"
+            },
+            {
+              "text": "He is happy.",
+              "translation": "U baxtli."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "O‘qish qoidalari",
+      "content": "# O‘qish qoidalari\n\nIngliz tilida birga, bitta tovushdek o‘qiladigan harf birikmalari bor. Beshta asosiysini yodlang va yuzlab so‘zlarni o‘qiy olasiz.\n\n## Juft harflar\n\n| Harflar | Tovush | Misol |\n| --- | --- | --- |\n| **sh** | sh | **sh**ip (ship) kema |\n| **ch** | ch | **ch**air (chea) stul |\n| **th** | til tishlar orasida | **th**ree (sri) uch, **th**is (zis) bu |\n| **ee** | cho‘ziq «i» | tr**ee** (tri) daraxt |\n| **oo** | «u» | b**oo**k (buk) kitob |\n\nO‘zbek tilida **th** tovushi yo‘q. Til uchini tishlar orasiga qo‘ying va puflang. Uni «s» yoki «z» bilan almashtirmang: darsda ular faqat yordam uchun yozilgan.\n\n## O‘qilmaydigan E\n\nSo‘z **e** bilan tugasa, u odatda eshitilmaydi. Lekin undan oldingi unli alifbodagi nomidek o‘qiladi:\n\n- c**a**p (kep) → c**a**pe (keyp)\n- n**o**t (not) → n**o**te (nout)\n\n## -er qo‘shimchasi\n\nSo‘z oxiridagi **er** kuchsiz, deyarli «e» kabi eshitiladi: teach**er** (tiche) o‘qituvchi, sist**er** (siste) opa yoki singil.\n\n## Yodda tuting\n\nO‘qish qoidalarining istisnolari bor. Masalan, *have* (hev) so‘zida unli qisqa qoladi. Yangi so‘zni avval tinglab ko‘rgan yaxshi.",
+      "words": [
+        {
+          "word": "ship",
+          "translation": "kema",
+          "picture": "🚢"
+        },
+        {
+          "word": "chair",
+          "translation": "stul",
+          "picture": "🪑"
+        },
+        {
+          "word": "tree",
+          "translation": "daraxt",
+          "picture": "🌳"
+        },
+        {
+          "word": "three",
+          "translation": "uch",
+          "picture": "3️⃣"
+        },
+        {
+          "word": "teacher",
+          "translation": "o‘qituvchi",
+          "picture": "👩‍🏫"
+        },
+        {
+          "word": "note",
+          "translation": "qisqa xat",
+          "picture": "📝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ship so‘zida sh qanday o‘qiladi?",
+            "options": [
+              "ch",
+              "s",
+              "sh"
+            ],
+            "correct": 2,
+            "explanation": "Sh bu «sh», «ch» tovushi esa ch bilan yoziladi."
+          },
+          {
+            "text": "Qaysi so‘zda «ch» tovushi bor?",
+            "options": [
+              "ship",
+              "tree",
+              "chair"
+            ],
+            "correct": 2,
+            "explanation": "Ch «ch» deb o‘qiladi."
+          },
+          {
+            "text": "Note so‘zining oxiridagi E qanday o‘qiladi?",
+            "options": [
+              "O‘qilmaydi",
+              "«i» kabi",
+              "«e» kabi"
+            ],
+            "correct": 0,
+            "explanation": "Oxirgi E o‘zidan oldingi unlini o‘zgartiradi, o‘zi esa o‘qilmaydi."
+          },
+          {
+            "text": "Th ni qanday to‘g‘ri aytish kerak?",
+            "options": [
+              "«sh» kabi",
+              "Navbat bilan «t» va «h» kabi",
+              "Til uchi tishlar orasida"
+            ],
+            "correct": 2,
+            "explanation": "O‘zbek tilida bunday tovush yo‘q."
+          },
+          {
+            "text": "Qaysi so‘z «tri» deb o‘qiladi va «daraxt» degani?",
+            "options": [
+              "tree",
+              "three",
+              "teacher"
+            ],
+            "correct": 0,
+            "explanation": "Three bu 3 soni, unda th tovushi bor."
+          },
+          {
+            "text": "Teacher qanday tarjima qilinadi?",
+            "options": [
+              "o‘quvchi",
+              "o‘qituvchi",
+              "stul"
+            ],
+            "correct": 1,
+            "explanation": "Teacher bu o‘qituvchi, student o‘quvchi."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "O‘zimiz o‘qiymiz",
+          "description": "Sh, ch va ee bor ikkitadan so‘z toping. Ularni darsdan yoki lug‘atdan olish mumkin. Har bir so‘zni, tarjimasini va qanday o‘qilishini yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "sea",
+        "hero": "robot",
+        "friend": "globe",
+        "bubble": "*sh*ip, *ch*air, *th*ree",
+        "lead": "Ba’zi harflar juft bo‘lib, bitta tovushdek o‘qiladi.",
+        "rule": [
+          {
+            "left": "sh → sh",
+            "right": "ship"
+          },
+          {
+            "left": "ch → ch",
+            "right": "chair"
+          },
+          {
+            "left": "th → til tishlar orasida",
+            "right": "three"
+          },
+          {
+            "left": "ee → i, oo → u",
+            "right": "tree, book"
+          }
+        ],
+        "note": "So‘z oxiridagi E o‘qilmaydi, lekin unlini o‘zgartiradi: not, note.",
+        "examples": [
+          {
+            "text": "I see a ship.",
+            "translation": "Men kemani ko‘ryapman.",
+            "picture": "🚢"
+          },
+          {
+            "text": "Three green trees.",
+            "translation": "Uchta yashil daraxt.",
+            "picture": "🌳"
+          },
+          {
+            "text": "The teacher is on a chair.",
+            "translation": "O‘qituvchi stulda o‘tiribdi.",
+            "picture": "🪑"
+          }
+        ],
+        "reading": {
+          "title": "Kema",
+          "lines": [
+            {
+              "text": "I see a big ship.",
+              "translation": "Men katta kemani ko‘ryapman."
+            },
+            {
+              "text": "Three teachers are on the ship.",
+              "translation": "Kemada uchta o‘qituvchi bor."
+            },
+            {
+              "text": "They see a green tree.",
+              "translation": "Ular yashil daraxtni ko‘ryapti."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Salomlashish va xayrlashish",
+      "content": "# Salomlashish va xayrlashish\n\nEndi siz ilk haqiqiy gaplarni ayta olasiz.\n\n## Salomlashamiz\n\n| Ibora | Qachon |\n| --- | --- |\n| **Hello!** | Assalomu alaykum. Hammaga mos |\n| **Hi!** | Salom. Do‘stlarga |\n| **Good morning!** | Xayrli tong |\n| **Good afternoon!** | Xayrli kun, soat 12 dan keyin |\n| **Good evening!** | Xayrli kech |\n\n## Xayrlashamiz\n\n| Ibora | Tarjimasi |\n| --- | --- |\n| **Goodbye!** | Xayr, sog‘ bo‘ling |\n| **Bye!** | Xayr |\n| **See you!** | Ko‘rishguncha |\n| **Good night!** | Xayrli tun |\n\n**Good night** faqat xayrlashganda, uyqudan oldin aytiladi. Kechqurun xonaga kirganda **Good evening** deng.\n\n## Hol so‘raymiz\n\n> **Ali:** Hello, Anna! How are you?\n>\n> **Anna:** Hi, Ali! I'm fine, thank you. And you?\n>\n> **Ali:** I'm fine, thanks. Goodbye!\n>\n> **Anna:** See you!\n\n**How are you?** «Ishlaringiz qalay?» degani. Odatiy javob: **I'm fine, thank you** («Yaxshi, rahmat»).\n\n## O‘zingiz sinab ko‘ring\n\nDialogni ikki marta ovoz chiqarib o‘qing: avval Ali o‘rnida, keyin Anna o‘rnida.",
+      "words": [
+        {
+          "word": "hello",
+          "translation": "assalomu alaykum",
+          "picture": "👋"
+        },
+        {
+          "word": "goodbye",
+          "translation": "xayr",
+          "picture": "🙋"
+        },
+        {
+          "word": "morning",
+          "translation": "ertalab",
+          "picture": "🌅"
+        },
+        {
+          "word": "evening",
+          "translation": "kechqurun",
+          "picture": "🌆"
+        },
+        {
+          "word": "night",
+          "translation": "tun",
+          "picture": "🌙"
+        },
+        {
+          "word": "thank you",
+          "translation": "rahmat",
+          "picture": "🙏"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ertalab soat 9 da o‘qituvchini uchratdingiz. Nima deysiz?",
+            "options": [
+              "Good night!",
+              "Good evening!",
+              "Good morning!"
+            ],
+            "correct": 2,
+            "explanation": "Morning bu ertalab."
+          },
+          {
+            "text": "Uyqudan oldin nima deyishadi?",
+            "options": [
+              "Hello!",
+              "Good night!",
+              "Good evening!"
+            ],
+            "correct": 1,
+            "explanation": "Good night uyqudan oldin, xayrlashganda aytiladi."
+          },
+          {
+            "text": "Kechqurun mehmonga keldingiz. Nima deysiz?",
+            "options": [
+              "Good night!",
+              "Good evening!",
+              "Goodbye!"
+            ],
+            "correct": 1,
+            "explanation": "Good evening salomlashish, Good night esa xayrlashish."
+          },
+          {
+            "text": "How are you? savoliga qanday javob beriladi?",
+            "options": [
+              "Good morning.",
+              "I'm fine, thank you.",
+              "See you!"
+            ],
+            "correct": 1,
+            "explanation": "How are you? «Ishlaringiz qalay?» degani."
+          },
+          {
+            "text": "Do‘st bilan qaysi salom mosroq?",
+            "options": [
+              "Good night!",
+              "Hi!",
+              "Goodbye!"
+            ],
+            "correct": 1,
+            "explanation": "Hi bu «salom»."
+          },
+          {
+            "text": "See you? qanday tarjima qilinadi?",
+            "options": [
+              "Ko‘rishguncha",
+              "Xayrli tong",
+              "Rahmat"
+            ],
+            "correct": 0,
+            "explanation": "See you xayrlashganda aytiladi."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Birinchi dialogim",
+          "description": "Olti gapdan iborat dialog yozing. Ikki kishi salomlashadi, hol so‘raydi, javob beradi va xayrlashadi. Ularga ism o‘ylab toping.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "morning",
+        "hero": "globe",
+        "friend": "bulb",
+        "bubble": "*Good morning!*\nHow are you?",
+        "lead": "Uchrashganda va xayrlashganda aytiladigan ilk so‘zlar.",
+        "rule": [
+          {
+            "left": "Hello! Hi!",
+            "right": "uchrashganda"
+          },
+          {
+            "left": "Good morning / afternoon / evening",
+            "right": "ertalab, kunduzi, kechqurun"
+          },
+          {
+            "left": "Goodbye! See you!",
+            "right": "xayrlashganda"
+          }
+        ],
+        "note": "Good night faqat uyqudan oldin aytiladi, kechqurun uchrashganda emas.",
+        "examples": [
+          {
+            "text": "Good morning, teacher!",
+            "translation": "Xayrli tong, ustoz!",
+            "picture": "🌅"
+          },
+          {
+            "text": "Good evening, Anna!",
+            "translation": "Xayrli kech, Anna!",
+            "picture": "🌆"
+          },
+          {
+            "text": "Good night, mum!",
+            "translation": "Xayrli tun, oyi!",
+            "picture": "🌙"
+          }
+        ],
+        "reading": {
+          "title": "Ertalabki uchrashuv",
+          "lines": [
+            {
+              "text": "Hello, Anna! How are you?",
+              "translation": "Salom, Anna! Ishlaring qalay?"
+            },
+            {
+              "text": "Hi, Ali! I'm fine, thank you. And you?",
+              "translation": "Salom, Ali! Yaxshi, rahmat. O‘zingniki-chi?"
+            },
+            {
+              "text": "I'm fine, thanks. Goodbye!",
+              "translation": "Yaxshi, rahmat. Xayr!"
+            },
+            {
+              "text": "See you!",
+              "translation": "Ko‘rishguncha!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Olmoshlar",
+      "content": "# Olmoshlar\n\nOlmoshlar ismning o‘rnini bosadi: «Anna» o‘rniga «u» deymiz.\n\n## Hamma olmoshlar\n\n| Birlik | | Ko‘plik | |\n| --- | --- | --- | --- |\n| **I** (ay) | men | **we** (ui) | biz |\n| **you** (yu) | sen, siz | **you** (yu) | sizlar |\n| **he** (hi) | u, erkak haqida | **they** (zey) | ular |\n| **she** (shi) | u, ayol haqida | | |\n| **it** (it) | u yoki bu, narsa haqida | | |\n\n## Nimani yodda tutish kerak\n\n- **I** har doim katta harf bilan yoziladi, hatto gap o‘rtasida ham.\n- **You** ham «sen», ham «siz». Hurmat uchun alohida so‘z yo‘q.\n- **He** va **she** odamlar haqida. Narsalar haqida **it** deyiladi: kitob bu *it*, stol ham *it*.\n- O‘z uy hayvoningiz haqida *he* yoki *she* deyish mumkin, begonasi haqida odatda *it* deyiladi.\n- Bir nechta bo‘lsa, odamlar haqida ham, narsalar haqida ham **they** deyiladi.\n\n## Almashtirishga misollar\n\n| Kim yoki nima | Olmosh |\n| --- | --- |\n| Ali | he |\n| Anna | she |\n| a book | it |\n| Ali and Anna | they |\n| Anna and I | we |",
+      "words": [
+        {
+          "word": "I",
+          "translation": "men",
+          "picture": "🙋‍♂️"
+        },
+        {
+          "word": "you",
+          "translation": "sen, siz",
+          "picture": "👉"
+        },
+        {
+          "word": "he",
+          "translation": "u (erkak)",
+          "picture": "👦"
+        },
+        {
+          "word": "she",
+          "translation": "u (ayol)",
+          "picture": "👧"
+        },
+        {
+          "word": "it",
+          "translation": "bu, u (narsa)",
+          "picture": "📦"
+        },
+        {
+          "word": "we",
+          "translation": "biz",
+          "picture": "👫"
+        },
+        {
+          "word": "they",
+          "translation": "ular",
+          "picture": "👨‍👩‍👧"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Anna ismini nima bilan almashtiramiz?",
+            "options": [
+              "she",
+              "it",
+              "he"
+            ],
+            "correct": 0,
+            "explanation": "Anna ayol kishi, shuning uchun she."
+          },
+          {
+            "text": "A book so‘zlarini nima bilan almashtiramiz?",
+            "options": [
+              "it",
+              "he",
+              "they"
+            ],
+            "correct": 0,
+            "explanation": "Narsa haqida it deyiladi."
+          },
+          {
+            "text": "Ali and Anna o‘rniga nima deymiz?",
+            "options": [
+              "they",
+              "she",
+              "we"
+            ],
+            "correct": 0,
+            "explanation": "Ular ikki kishi, shuning uchun they."
+          },
+          {
+            "text": "Anna and I o‘rniga nima deymiz?",
+            "options": [
+              "they",
+              "you",
+              "we"
+            ],
+            "correct": 2,
+            "explanation": "Anna va men, ya’ni biz: we."
+          },
+          {
+            "text": "O‘qituvchiga «siz» deb qanday aytiladi?",
+            "options": [
+              "they",
+              "you",
+              "he"
+            ],
+            "correct": 1,
+            "explanation": "You ham «sen», ham «siz»."
+          },
+          {
+            "text": "I so‘zi haqida qaysi gap to‘g‘ri?",
+            "options": [
+              "Har doim kichik harf bilan yoziladi",
+              "Faqat gap boshida katta harf bilan yoziladi",
+              "Har doim katta harf bilan yoziladi"
+            ],
+            "correct": 2,
+            "explanation": "I gapning istalgan joyida katta harf bilan yoziladi."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Bu kim?",
+          "description": "Hayotingizdan beshta ism yoki narsani yozing, yoniga inglizcha olmoshini qo‘ying. Masalan: akam, he. He, she, it va they olmoshlarini kamida bir martadan ishlating.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "*We* are friends!",
+        "lead": "Olmosh ismning o‘rnini bosadi: «Anna» o‘rniga «u» deymiz.",
+        "rule": [
+          {
+            "left": "I, you",
+            "right": "men, sen yoki siz"
+          },
+          {
+            "left": "he, she, it",
+            "right": "u (erkak), u (ayol), u (narsa)"
+          },
+          {
+            "left": "we, they",
+            "right": "biz, ular"
+          }
+        ],
+        "note": "O‘zbekchada hammasi «u», inglizchada esa uchta so‘z bor: he, she, it.",
+        "examples": [
+          {
+            "text": "He is my friend.",
+            "translation": "U mening do‘stim.",
+            "picture": "👦"
+          },
+          {
+            "text": "She is a teacher.",
+            "translation": "U o‘qituvchi.",
+            "picture": "👩‍🏫"
+          },
+          {
+            "text": "It is a ball.",
+            "translation": "Bu to‘p.",
+            "picture": "⚽"
+          }
+        ],
+        "reading": {
+          "title": "Bog‘dagi do‘stlar",
+          "lines": [
+            {
+              "text": "This is Ali. He is a student.",
+              "translation": "Bu Ali. U o‘quvchi."
+            },
+            {
+              "text": "This is Anna. She is a student.",
+              "translation": "Bu Anna. U o‘quvchi."
+            },
+            {
+              "text": "They are friends.",
+              "translation": "Ular do‘st."
+            },
+            {
+              "text": "It is a nice park!",
+              "translation": "Bu yaxshi bog‘!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "To be fe’li",
+      "content": "# To be fe’li\n\nO‘zbek tilida «Men o‘quvchi**man**» deymiz, qo‘shimcha yetarli. Ingliz tilida esa fe’l har doim kerak: **I am a student**.\n\n## Uchta shakl\n\n| Olmosh | Shakl | Qisqa | Tarjimasi |\n| --- | --- | --- | --- |\n| I | **am** | I'm | men |\n| you, we, they | **are** | you're, we're, they're | sen, siz, biz, ular |\n| he, she, it | **is** | he's, she's, it's | u |\n\n## O‘zimiz va boshqalar haqida\n\n- I **am** a student. Men o‘quvchiman.\n- She **is** happy. U baxtli.\n- They **are** teachers. Ular o‘qituvchi.\n\n## «Emas» deymiz\n\nFe’ldan keyin **not** qo‘ying:\n\n- I am **not** a teacher. Men o‘qituvchi emasman.\n- He is **not** happy. U baxtli emas.\n- We are **not** students. Biz o‘quvchi emasmiz.\n\n## Savol beramiz\n\nFe’lni gap boshiga qo‘ying:\n\n- You are a student. → **Are** you a student?\n- She is a teacher. → **Is** she a teacher?\n\nQisqa javob: **Yes, I am.** yoki **No, I'm not.**\n\n## Ko‘p uchraydigan xato\n\n*I student* yoki *She happy* deb bo‘lmaydi. **Am, is, are** bo‘lmasa, gap to‘liq emas.",
+      "words": [
+        {
+          "word": "am",
+          "translation": "I uchun to be shakli",
+          "picture": "I"
+        },
+        {
+          "word": "is",
+          "translation": "he, she, it uchun to be shakli",
+          "picture": "he"
+        },
+        {
+          "word": "are",
+          "translation": "you, we, they uchun to be shakli",
+          "picture": "we"
+        },
+        {
+          "word": "not",
+          "translation": "emas",
+          "picture": "✕"
+        },
+        {
+          "word": "yes",
+          "translation": "ha",
+          "picture": "✅"
+        },
+        {
+          "word": "no",
+          "translation": "yo‘q",
+          "picture": "❌"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I ___ a student.",
+            "options": [
+              "am",
+              "is",
+              "are"
+            ],
+            "correct": 0,
+            "explanation": "I bilan har doim am."
+          },
+          {
+            "text": "She ___ a teacher.",
+            "options": [
+              "is",
+              "are",
+              "am"
+            ],
+            "correct": 0,
+            "explanation": "He, she, it bilan har doim is."
+          },
+          {
+            "text": "They ___ happy.",
+            "options": [
+              "am",
+              "are",
+              "is"
+            ],
+            "correct": 1,
+            "explanation": "You, we, they bilan har doim are."
+          },
+          {
+            "text": "«U o‘qituvchi emas» (erkak) qanday aytiladi?",
+            "options": [
+              "He no teacher.",
+              "He not is a teacher.",
+              "He is not a teacher."
+            ],
+            "correct": 2,
+            "explanation": "Not darhol is dan keyin turadi."
+          },
+          {
+            "text": "Qaysi savol to‘g‘ri?",
+            "options": [
+              "Is you a student?",
+              "You student?",
+              "Are you a student?"
+            ],
+            "correct": 2,
+            "explanation": "Fe’lni boshiga qo‘yamiz, you bilan esa are kerak."
+          },
+          {
+            "text": "Qaysi gap to‘g‘ri?",
+            "options": [
+              "We is students.",
+              "We students.",
+              "We are students."
+            ],
+            "correct": 2,
+            "explanation": "We bilan are fe’li kerak."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Uchta to‘g‘ri gap va savol",
+          "description": "O‘zingiz yoki oilangiz haqida am, is va are bilan uchta gap yozing. Keyin not bilan bitta gap va bitta savol yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "book",
+        "friend": "calc",
+        "bubble": "I *am* a student!",
+        "lead": "O‘zbekcha «Men o‘quvchiman»dagi «-man» o‘rnida inglizchada alohida fe’l turadi.",
+        "rule": [
+          {
+            "left": "I",
+            "right": "+ am"
+          },
+          {
+            "left": "he, she, it",
+            "right": "+ is"
+          },
+          {
+            "left": "you, we, they",
+            "right": "+ are"
+          }
+        ],
+        "note": "«Emas» deyish uchun fe’ldan keyin not qo‘ying: I am not a teacher.",
+        "examples": [
+          {
+            "text": "I am a student.",
+            "translation": "Men o‘quvchiman.",
+            "picture": "🎒"
+          },
+          {
+            "text": "She is happy.",
+            "translation": "U baxtli (ayol).",
+            "picture": "😊"
+          },
+          {
+            "text": "They are not teachers.",
+            "translation": "Ular o‘qituvchi emas.",
+            "picture": "🙅"
+          }
+        ],
+        "reading": {
+          "title": "Maktabda",
+          "lines": [
+            {
+              "text": "I am Ali. I am a student.",
+              "translation": "Men Aliman. Men o‘quvchiman."
+            },
+            {
+              "text": "This is my teacher. She is nice.",
+              "translation": "Bu mening o‘qituvchim. U yaxshi."
+            },
+            {
+              "text": "We are at school.",
+              "translation": "Biz maktabdamiz."
+            },
+            {
+              "text": "Are you a student?",
+              "translation": "Siz o‘quvchimisiz?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "1 dan 20 gacha sonlar",
+      "content": "# 1 dan 20 gacha sonlar\n\n## 1 dan 10 gacha\n\n| Son | So‘z | Son | So‘z |\n| --- | --- | --- | --- |\n| 1 | one (uan) | 6 | six (siks) |\n| 2 | two (tu) | 7 | seven (seven) |\n| 3 | three (sri) | 8 | eight (eyt) |\n| 4 | four (fo) | 9 | nine (nayn) |\n| 5 | five (fayv) | 10 | ten (ten) |\n\n## 11 dan 20 gacha\n\n| Son | So‘z | Son | So‘z |\n| --- | --- | --- | --- |\n| 11 | eleven | 16 | sixteen |\n| 12 | twelve | 17 | seventeen |\n| 13 | **thirteen** | 18 | eighteen |\n| 14 | fourteen | 19 | nineteen |\n| 15 | **fifteen** | 20 | twenty |\n\n13 dan 19 gacha oxirida **-teen** turadi. Ikkita alohida so‘zni eslab qoling: **thirteen** (threeteen emas) va **fifteen** (fiveteen emas).\n\n## Yosh haqida gapiramiz\n\nO‘zbekchada «16 yoshdaman» deymiz, inglizchada ham xuddi shunday to be fe’li kerak:\n\n- How old are you? Necha yoshdasiz?\n- I am sixteen. Men o‘n olti yoshdaman.\n- She is twelve. U o‘n ikki yoshda.\n\n*I have 16 years* deb bo‘lmaydi.\n\n## Telefon raqami\n\nTelefon raqami bittalab aytiladi. Raqamdagi nol **oh** yoki **zero** deb o‘qiladi.",
+      "words": [
+        {
+          "word": "one",
+          "translation": "bir",
+          "picture": "1️⃣"
+        },
+        {
+          "word": "five",
+          "translation": "besh",
+          "picture": "5️⃣"
+        },
+        {
+          "word": "eight",
+          "translation": "sakkiz",
+          "picture": "8️⃣"
+        },
+        {
+          "word": "eleven",
+          "translation": "o‘n bir",
+          "picture": "11"
+        },
+        {
+          "word": "twelve",
+          "translation": "o‘n ikki",
+          "picture": "12"
+        },
+        {
+          "word": "fifteen",
+          "translation": "o‘n besh",
+          "picture": "15"
+        },
+        {
+          "word": "twenty",
+          "translation": "yigirma",
+          "picture": "20"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Twelve qaysi son?",
+            "options": [
+              "11",
+              "12",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Twelve 12, twenty 20, eleven 11."
+          },
+          {
+            "text": "15 qanday yoziladi?",
+            "options": [
+              "fiveteen",
+              "fifteen",
+              "fifty"
+            ],
+            "correct": 1,
+            "explanation": "Fifteen alohida shakl, uni yodlash kerak."
+          },
+          {
+            "text": "13 qanday yoziladi?",
+            "options": [
+              "thirteen",
+              "threeteen",
+              "three"
+            ],
+            "correct": 0,
+            "explanation": "Thirteen ham alohida shakl."
+          },
+          {
+            "text": "«Men 16 yoshdaman» qanday aytiladi?",
+            "options": [
+              "I am sixteen.",
+              "Me sixteen.",
+              "I have sixteen."
+            ],
+            "correct": 0,
+            "explanation": "Yosh haqida to be fe’li bilan gapiriladi."
+          },
+          {
+            "text": "How old are you? nima haqida so‘raydi?",
+            "options": [
+              "Yosh haqida",
+              "Ism haqida",
+              "Hol-ahvol haqida"
+            ],
+            "correct": 0,
+            "explanation": "How old are you? «Necha yoshdasiz?» degani."
+          },
+          {
+            "text": "Six + two nechaga teng?",
+            "options": [
+              "eight",
+              "nine",
+              "seven"
+            ],
+            "correct": 0,
+            "explanation": "6 + 2 = 8, eight."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Mening sonlarim",
+          "description": "So‘z bilan yozing: yoshingiz, oilangizdan ikki kishining yoshi, bugungi darslar soni va ismingizdagi harflar soni. Yosh haqida to‘liq gap yozing, masalan: I am sixteen.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "numbers",
+        "hero": "calc",
+        "friend": "pig",
+        "bubble": "I am *sixteen*!",
+        "lead": "Sonlar yosh, raqam va vaqtni aytish uchun kerak.",
+        "rule": [
+          {
+            "left": "1–12",
+            "right": "bittalab yodlaymiz"
+          },
+          {
+            "left": "13–19",
+            "right": "oxirida -teen"
+          },
+          {
+            "left": "20",
+            "right": "twenty"
+          }
+        ],
+        "note": "Yosh haqida to be bilan gapiriladi: I am sixteen. I have sixteen deb bo‘lmaydi.",
+        "examples": [
+          {
+            "text": "I am sixteen.",
+            "translation": "Men o‘n olti yoshdaman.",
+            "picture": "🎂"
+          },
+          {
+            "text": "She is twelve.",
+            "translation": "U o‘n ikki yoshda.",
+            "picture": "👧"
+          },
+          {
+            "text": "I see five cats.",
+            "translation": "Men beshta mushukni ko‘ryapman.",
+            "picture": "🐱"
+          }
+        ],
+        "reading": {
+          "title": "Tug‘ilgan kun",
+          "lines": [
+            {
+              "text": "Today is my birthday!",
+              "translation": "Bugun mening tug‘ilgan kunim!"
+            },
+            {
+              "text": "How old are you?",
+              "translation": "Necha yoshdasan?"
+            },
+            {
+              "text": "I am fifteen.",
+              "translation": "Men o‘n besh yoshdaman."
+            },
+            {
+              "text": "Happy birthday!",
+              "translation": "Tug‘ilgan kuning bilan!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Tanishuv",
+      "content": "# Tanishuv\n\nSiz salomlashish, to be va sonlarni bilasiz. Ulardan o‘zingiz haqingizda hikoya tuzamiz.\n\n## Savol va javoblar\n\n| Savol | Javob |\n| --- | --- |\n| **What is your name?** Ismingiz nima? | My name is Ali. |\n| **How old are you?** Necha yoshdasiz? | I am sixteen. |\n| **Where are you from?** Qayerdansiz? | I am from Tashkent. |\n\nShahar va davlat oldidan **from** («-dan») qo‘yamiz: from Tashkent, from Uzbekistan.\n\n## Dialog\n\n> **Anna:** Hello! What is your name?\n>\n> **Ali:** Hi! My name is Ali. And you?\n>\n> **Anna:** I'm Anna. Nice to meet you!\n>\n> **Ali:** Nice to meet you too. Where are you from?\n>\n> **Anna:** I'm from Samarkand. How old are you?\n>\n> **Ali:** I'm sixteen. I'm a student.\n\n**Nice to meet you** «Tanishganimdan xursandman» degani. Javobi: **Nice to meet you too**.\n\n## O‘zim haqimda hikoya\n\nMana namuna, undagi ma’lumotlarni o‘zingiznikiga almashtiring:\n\n> Hello! My name is Ali. I am sixteen. I am from Tashkent. I am a student. Nice to meet you!\n\nHikoyangizni uch marta ovoz chiqarib o‘qing.",
+      "words": [
+        {
+          "word": "name",
+          "translation": "ism",
+          "picture": "📛"
+        },
+        {
+          "word": "from",
+          "translation": "-dan (qayerdan)",
+          "picture": "🧭"
+        },
+        {
+          "word": "where",
+          "translation": "qayerda, qayerdan",
+          "picture": "📍"
+        },
+        {
+          "word": "what",
+          "translation": "nima, qanday",
+          "picture": "❔"
+        },
+        {
+          "word": "old",
+          "translation": "eski; yosh haqida",
+          "picture": "👴"
+        },
+        {
+          "word": "nice to meet you",
+          "translation": "tanishganimdan xursandman",
+          "picture": "🤝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ismni qanday so‘raymiz?",
+            "options": [
+              "How old are you?",
+              "Where are you from?",
+              "What is your name?"
+            ],
+            "correct": 2,
+            "explanation": "Name bu ism."
+          },
+          {
+            "text": "Where are you from? ga nima deb javob beriladi?",
+            "options": [
+              "I am from Tashkent.",
+              "My name is Ali.",
+              "I am sixteen."
+            ],
+            "correct": 0,
+            "explanation": "Where are you from? shahar yoki davlat haqidagi savol."
+          },
+          {
+            "text": "I am ___ Uzbekistan.",
+            "options": [
+              "is",
+              "from",
+              "old"
+            ],
+            "correct": 1,
+            "explanation": "From «-dan» degani."
+          },
+          {
+            "text": "Nice to meet you ga nima deb javob beriladi?",
+            "options": [
+              "Good night.",
+              "I am fine.",
+              "Nice to meet you too."
+            ],
+            "correct": 2,
+            "explanation": "Too «ham» degani."
+          },
+          {
+            "text": "Qaysi gap to‘g‘ri?",
+            "options": [
+              "My name is Anna.",
+              "My name Anna.",
+              "My name am Anna."
+            ],
+            "correct": 0,
+            "explanation": "My name narsa haqida, ya’ni it, shuning uchun is kerak."
+          },
+          {
+            "text": "I am sixteen nima haqida?",
+            "options": [
+              "Yosh haqida",
+              "Ish haqida",
+              "Shahar haqida"
+            ],
+            "correct": 0,
+            "explanation": "Sixteen bu 16, demak, gap yosh haqida."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "O‘zim haqimda hikoya",
+          "description": "O‘zingiz haqingizda beshta gap yozing: salomlashing, ism, yosh, shaharni ayting va kimligingizni yozing. Haqiqiy ma’lumot yozgingiz kelmasa, qahramon o‘ylab toping.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "book",
+        "bubble": "I'm *from* Tashkent!",
+        "lead": "O‘zimiz haqimizda hikoya tuzamiz: ism, yosh, shahar.",
+        "rule": [
+          {
+            "left": "My name is …",
+            "right": "ism"
+          },
+          {
+            "left": "I am …",
+            "right": "yosh yoki kimligingiz"
+          },
+          {
+            "left": "I am from …",
+            "right": "shahar yoki davlat"
+          }
+        ],
+        "note": "Nice to meet you ga Nice to meet you too deb javob beriladi.",
+        "examples": [
+          {
+            "text": "My name is Ali.",
+            "translation": "Mening ismim Ali.",
+            "picture": "👋"
+          },
+          {
+            "text": "I am from Tashkent.",
+            "translation": "Men Toshkentdanman.",
+            "picture": "🏙️"
+          },
+          {
+            "text": "Nice to meet you!",
+            "translation": "Tanishganimdan xursandman!",
+            "picture": "🤝"
+          }
+        ],
+        "reading": {
+          "title": "Tanishuv",
+          "lines": [
+            {
+              "text": "Hi! What is your name?",
+              "translation": "Salom! Isming nima?"
+            },
+            {
+              "text": "My name is Ali. And you?",
+              "translation": "Mening ismim Ali. Seniki-chi?"
+            },
+            {
+              "text": "I'm Anna. I'm from Samarkand.",
+              "translation": "Men Annaman. Samarqanddanman."
+            },
+            {
+              "text": "Nice to meet you, Anna!",
+              "translation": "Tanishganimdan xursandman, Anna!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Narsalar va artikllar",
+      "content": "# Narsalar va artikllar\n\nIngliz tilida narsa nomi oldida odatda kichik so‘z turadi: **a**, **an** yoki **the**. Bular artikllar. O‘zbek tilida ular yo‘q.\n\n## A va an: istalgan, bitta\n\nNarsa bitta bo‘lsa va u haqda birinchi marta gapirsak, **a** yoki **an** deymiz.\n\n- undosh tovush oldidan **a**: **a** book, **a** pen, **a** table\n- unli tovush oldidan **an**: **an** apple, **an** egg, **an** orange\n\nHarfga emas, tovushga qarang. **An hour** (en aue) deymiz, chunki bu yerda H o‘qilmaydi.\n\n## The: aynan shu\n\nQaysi narsa haqida gap ketayotgani aniq bo‘lsa, **the** deymiz:\n\n- It is **a** door. Bu eshik, qandaydir eshik.\n- Open **the** door. Eshikni oching, aynan shu eshikni.\n\n## A va an qachon kerak emas\n\n- Narsalar ko‘p bo‘lsa: **books**, **apples**\n- Ism va shaharlar oldidan: **Ali**, **Tashkent**\n- *My* yoki *your* bo‘lsa: **my book**\n\n## Narsa haqida so‘raymiz\n\n- **What is this?** Bu nima?\n- **It is a chair.** Bu stul.\n\n## Xonada\n\n| Narsa | Tarjimasi |\n| --- | --- |\n| a table | stol |\n| a chair | stul |\n| a door | eshik |\n| a window | deraza |\n| an umbrella | soyabon |",
+      "words": [
+        {
+          "word": "table",
+          "translation": "stol",
+          "picture": "🍽️"
+        },
+        {
+          "word": "door",
+          "translation": "eshik",
+          "picture": "🚪"
+        },
+        {
+          "word": "window",
+          "translation": "deraza",
+          "picture": "🪟"
+        },
+        {
+          "word": "orange",
+          "translation": "apelsin",
+          "picture": "🍊"
+        },
+        {
+          "word": "umbrella",
+          "translation": "soyabon",
+          "picture": "☂️"
+        },
+        {
+          "word": "hour",
+          "translation": "soat (vaqt)",
+          "picture": "⏰"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ apple",
+            "options": [
+              "an",
+              "a",
+              "two"
+            ],
+            "correct": 0,
+            "explanation": "Apple unli tovushdan boshlanadi."
+          },
+          {
+            "text": "___ table",
+            "options": [
+              "are",
+              "an",
+              "a"
+            ],
+            "correct": 2,
+            "explanation": "Table undosh tovushdan boshlanadi."
+          },
+          {
+            "text": "Nega an hour deyiladi?",
+            "options": [
+              "Chunki bu vaqt",
+              "H o‘qilmaydi, unli tovush eshitiladi",
+              "H oldidan har doim an keladi"
+            ],
+            "correct": 1,
+            "explanation": "Harfga emas, tovushga qarab tanlaymiz."
+          },
+          {
+            "text": "Qaysi eshik haqida gap ketayotgani hammaga ma’lum. Open ___ door.",
+            "options": [
+              "a",
+              "the",
+              "an"
+            ],
+            "correct": 1,
+            "explanation": "The «aynan shu» degani."
+          },
+          {
+            "text": "Qaysi gap to‘g‘ri?",
+            "options": [
+              "This is an my book.",
+              "This is my book.",
+              "This is a my book."
+            ],
+            "correct": 1,
+            "explanation": "My bilan artikl kerak emas."
+          },
+          {
+            "text": "«Bu nima?» deb qanday so‘raladi?",
+            "options": [
+              "How is this?",
+              "Where is this?",
+              "What is this?"
+            ],
+            "correct": 2,
+            "explanation": "What «nima» degani."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Atrofimdagi narsalar",
+          "description": "Atrofga qarang va sakkizta narsani inglizcha a yoki an bilan yozing. Ikkitasi bilan It is deb boshlanadigan gap tuzing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "robot",
+        "friend": "bulb",
+        "bubble": "It is *an* umbrella.",
+        "lead": "Ingliz tilida narsa nomi oldida kichik so‘z, artikl turadi.",
+        "rule": [
+          {
+            "left": "a + undosh tovush",
+            "right": "a table"
+          },
+          {
+            "left": "an + unli tovush",
+            "right": "an apple"
+          },
+          {
+            "left": "the",
+            "right": "aynan shu narsa"
+          }
+        ],
+        "note": "Harfga emas, tovushga qarang: an hour.",
+        "examples": [
+          {
+            "text": "It is a door.",
+            "translation": "Bu eshik.",
+            "picture": "🚪"
+          },
+          {
+            "text": "It is an orange.",
+            "translation": "Bu apelsin.",
+            "picture": "🍊"
+          },
+          {
+            "text": "Open the window.",
+            "translation": "Derazani oching.",
+            "picture": "🪟"
+          }
+        ],
+        "reading": {
+          "title": "Mening xonam",
+          "lines": [
+            {
+              "text": "This is my room.",
+              "translation": "Bu mening xonam."
+            },
+            {
+              "text": "It is a table. It is a chair.",
+              "translation": "Bu stol. Bu stul."
+            },
+            {
+              "text": "An orange is on the table.",
+              "translation": "Stolda apelsin bor."
+            },
+            {
+              "text": "The orange is for you!",
+              "translation": "Bu apelsin senga!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ranglar",
+      "content": "# Ranglar\n\n## Asosiy ranglar\n\n| Rang | Tarjimasi | Rang | Tarjimasi |\n| --- | --- | --- | --- |\n| red (red) | qizil | black (blek) | qora |\n| blue (blu) | ko‘k, havorang | white (uayt) | oq |\n| green (grin) | yashil | brown (braun) | jigarrang |\n| yellow (yelou) | sariq | grey (grey) | kulrang |\n| orange (orinj) | to‘q sariq | pink (pink) | pushti |\n\n**Blue** ham ko‘k, ham havorang. Och rangni **light blue**, to‘qini **dark blue** deyish mumkin.\n\n## Rang qayerda turadi\n\n**Narsa nomidan oldin**, artikl esa undan ham oldin:\n\n- a red book, qizil kitob\n- a green apple, yashil olma\n- **an** orange bag, to‘q sariq sumka\n\nArtikl keyingi so‘zga bog‘liq: **an** apple, lekin **a** red apple.\n\n**To be fe’lidan keyin:**\n\n- The book is red. Kitob qizil.\n- My bag is black. Mening sumkam qora.\n\nRang o‘zgarmaydi: red book, red books. O‘zbek tilida ham shunday: qizil kitob, qizil kitoblar.\n\n## Rang haqida so‘raymiz\n\n- **What colour is it?** Bu qanaqa rangda?\n- **It is blue.** U ko‘k.\n\nBritaniyada *colour*, AQSHda *color* deb yoziladi. Ikkalasi ham to‘g‘ri.",
+      "words": [
+        {
+          "word": "red",
+          "translation": "qizil",
+          "picture": "🟥"
+        },
+        {
+          "word": "blue",
+          "translation": "ko‘k, havorang",
+          "picture": "🟦"
+        },
+        {
+          "word": "green",
+          "translation": "yashil",
+          "picture": "🟩"
+        },
+        {
+          "word": "yellow",
+          "translation": "sariq",
+          "picture": "🟨"
+        },
+        {
+          "word": "black",
+          "translation": "qora",
+          "picture": "⬛"
+        },
+        {
+          "word": "white",
+          "translation": "oq",
+          "picture": "⬜"
+        },
+        {
+          "word": "colour",
+          "translation": "rang",
+          "picture": "🎨"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "«Qizil kitob» qanday aytiladi?",
+            "options": [
+              "a book red",
+              "red a book",
+              "a red book"
+            ],
+            "correct": 2,
+            "explanation": "Tartib: artikl, rang, narsa."
+          },
+          {
+            "text": "___ green apple",
+            "options": [
+              "a",
+              "two",
+              "an"
+            ],
+            "correct": 0,
+            "explanation": "Artikl keyingi so‘zga qaraydi, green esa undosh tovushdan boshlanadi."
+          },
+          {
+            "text": "Qor qanaqa rangda?",
+            "options": [
+              "red",
+              "white",
+              "black"
+            ],
+            "correct": 1,
+            "explanation": "White bu oq."
+          },
+          {
+            "text": "Rang haqida qanday so‘raladi?",
+            "options": [
+              "Where is it from?",
+              "How old is it?",
+              "What colour is it?"
+            ],
+            "correct": 2,
+            "explanation": "Colour bu rang."
+          },
+          {
+            "text": "Qaysi gap to‘g‘ri?",
+            "options": [
+              "The bag is black.",
+              "The bag are black.",
+              "The bag black."
+            ],
+            "correct": 0,
+            "explanation": "Is fe’li kerak."
+          },
+          {
+            "text": "«Qizil kitoblar» qanday aytiladi?",
+            "options": [
+              "reds book",
+              "reds books",
+              "red books"
+            ],
+            "correct": 2,
+            "explanation": "Ingliz tilida rang o‘zgarmaydi."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Narsalarim va ranglar",
+          "description": "Narsalaringiz va ularning rangi haqida oltita gap yozing. Uchtasi It is a red book, uchtasi My bag is black namunasi bo‘yicha.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "robot",
+        "bubble": "It is a *red* book!",
+        "lead": "Rang narsa nomidan oldin turadi va hech qachon o‘zgarmaydi.",
+        "rule": [
+          {
+            "left": "a + rang + narsa",
+            "right": "a red book"
+          },
+          {
+            "left": "narsa + is + rang",
+            "right": "The book is red."
+          },
+          {
+            "left": "narsalar ko‘p",
+            "right": "red books"
+          }
+        ],
+        "note": "Artikl keyingi so‘zga qaraydi: an apple, lekin a green apple.",
+        "examples": [
+          {
+            "text": "It is a red apple.",
+            "translation": "Bu qizil olma.",
+            "picture": "🍎"
+          },
+          {
+            "text": "My bag is blue.",
+            "translation": "Mening sumkam ko‘k.",
+            "picture": "👜"
+          },
+          {
+            "text": "The sun is yellow.",
+            "translation": "Quyosh sariq.",
+            "picture": "☀️"
+          }
+        ],
+        "reading": {
+          "title": "Rassom Mazok",
+          "lines": [
+            {
+              "text": "This is a white cat.",
+              "translation": "Bu oq mushuk."
+            },
+            {
+              "text": "It is a black hat.",
+              "translation": "Bu qora shlyapa."
+            },
+            {
+              "text": "The tree is green.",
+              "translation": "Daraxt yashil."
+            },
+            {
+              "text": "What colour is your bag?",
+              "translation": "Sumkang qanaqa rangda?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Oila va my, your so‘zlari",
+      "content": "# Oila va my, your so‘zlari\n\n## Oila a’zolari\n\n| So‘z | Tarjimasi | So‘z | Tarjimasi |\n| --- | --- | --- | --- |\n| mother (maze) | ona | brother (braze) | aka yoki uka |\n| father (faze) | ota | sister (siste) | opa yoki singil |\n| parents | ota-ona | family | oila |\n| grandmother | buvi | grandfather | bobo |\n\nQisqa va mehr bilan: **mum** (oyi), **dad** (dada).\n\n## Mening va sening\n\n| Kim | Kimniki | Misol |\n| --- | --- | --- |\n| I | **my** mening | my mother |\n| you | **your** sening, sizning | your brother |\n\nBu so‘zlar o‘zgarmaydi: **my** brother, **my** sister, **my** parents. Ulardan keyin artikl kerak emas.\n\n## Oilani tanishtiramiz\n\n- **This is** my mother. Bu mening onam.\n- **These are** my parents. Bular mening ota-onam.\n\n**This** bitta, **these** bir nechta kishi yoki narsa haqida aytiladi.\n\n> **Anna:** Is this your sister?\n>\n> **Ali:** Yes, it is. This is my sister. Her name is Malika.\n>\n> **Anna:** How old is she?\n>\n> **Ali:** She is twelve.\n\n**Her name** «uning ismi» (ayol), **his name** «uning ismi» (erkak) degani. Ular haqida batafsil A1 darajasida bo‘ladi.",
+      "words": [
+        {
+          "word": "family",
+          "translation": "oila",
+          "picture": "👨‍👩‍👧‍👦"
+        },
+        {
+          "word": "mother",
+          "translation": "ona",
+          "picture": "👩"
+        },
+        {
+          "word": "father",
+          "translation": "ota",
+          "picture": "👨"
+        },
+        {
+          "word": "brother",
+          "translation": "aka yoki uka",
+          "picture": "👦"
+        },
+        {
+          "word": "sister",
+          "translation": "opa yoki singil",
+          "picture": "👧"
+        },
+        {
+          "word": "parents",
+          "translation": "ota-ona",
+          "picture": "👫"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Sister qanday tarjima qilinadi?",
+            "options": [
+              "opa yoki singil",
+              "aka yoki uka",
+              "ona"
+            ],
+            "correct": 0,
+            "explanation": "Sister opa yoki singil, brother aka yoki uka."
+          },
+          {
+            "text": "«Bu mening onam» qanday aytiladi?",
+            "options": [
+              "This is my mother.",
+              "This is a my mother.",
+              "This my mother."
+            ],
+            "correct": 0,
+            "explanation": "Is fe’li kerak, my bilan esa artikl qo‘yilmaydi."
+          },
+          {
+            "text": "___ are my parents.",
+            "options": [
+              "These",
+              "She",
+              "This"
+            ],
+            "correct": 0,
+            "explanation": "Ota-ona ikki kishi, shuning uchun these."
+          },
+          {
+            "text": "Do‘stingizdan akasi haqida so‘rayapsiz. Is this ___ brother?",
+            "options": [
+              "my",
+              "you",
+              "your"
+            ],
+            "correct": 2,
+            "explanation": "Your «sening» degani."
+          },
+          {
+            "text": "Grandfather kim?",
+            "options": [
+              "ota",
+              "aka yoki uka",
+              "bobo"
+            ],
+            "correct": 2,
+            "explanation": "Father ota, grandfather bobo."
+          },
+          {
+            "text": "Parents qanday tarjima qilinadi?",
+            "options": [
+              "oila",
+              "opa-singillar",
+              "ota-ona"
+            ],
+            "correct": 2,
+            "explanation": "Parents bu ota va ona birga."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Mening oilam",
+          "description": "Oilangizdan uch kishi haqida yozing. Har biri uchun ikkita gap: u kim va necha yoshda yoki qanaqa. Klevio qahramoniga oila o‘ylab topsangiz ham bo‘ladi.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "pig",
+        "friend": "book",
+        "bubble": "This is *my* family!",
+        "lead": "Oilada kim kimligini aytib beramiz.",
+        "rule": [
+          {
+            "left": "my",
+            "right": "mening"
+          },
+          {
+            "left": "your",
+            "right": "sening, sizning"
+          },
+          {
+            "left": "This is … / These are …",
+            "right": "bitta / bir nechta"
+          }
+        ],
+        "note": "My va your dan keyin artikl kerak emas: my book.",
+        "examples": [
+          {
+            "text": "This is my mother.",
+            "translation": "Bu mening onam.",
+            "picture": "👩"
+          },
+          {
+            "text": "These are my parents.",
+            "translation": "Bular mening ota-onam.",
+            "picture": "👫"
+          },
+          {
+            "text": "Is this your brother?",
+            "translation": "Bu sening akangmi?",
+            "picture": "👦"
+          }
+        ],
+        "reading": {
+          "title": "Mening oilam",
+          "lines": [
+            {
+              "text": "This is my family.",
+              "translation": "Bu mening oilam."
+            },
+            {
+              "text": "My mother is a teacher.",
+              "translation": "Onam o‘qituvchi."
+            },
+            {
+              "text": "My brother is ten.",
+              "translation": "Ukam o‘n yoshda."
+            },
+            {
+              "text": "We are happy!",
+              "translation": "Biz baxtlimiz!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Hafta kunlari va oylar",
+      "content": "# Hafta kunlari va oylar\n\nIngliz tilida kunlar va oylar **har doim katta harf bilan yoziladi**.\n\n## Hafta kunlari\n\n| So‘z | Tarjimasi |\n| --- | --- |\n| **Monday** (mandey) | dushanba |\n| **Tuesday** (tyuzdey) | seshanba |\n| **Wednesday** (uenzdey) | chorshanba |\n| **Thursday** (syozdey) | payshanba |\n| **Friday** (fraydey) | juma |\n| **Saturday** (setedey) | shanba |\n| **Sunday** (sandey) | yakshanba |\n\n*Wednesday* so‘zida birinchi D harfi o‘qilmaydi. **Tuesday** va **Thursday**ni adashtirmang.\n\n## Oylar\n\n| Qish | Bahor | Yoz | Kuz |\n| --- | --- | --- | --- |\n| December | March | June | September |\n| January | April | July | October |\n| February | May | August | November |\n\n## Kunlar haqida gapiramiz\n\n- **What day is it today?** Bugun qaysi kun?\n- Today **is** Monday. Bugun dushanba.\n- Tomorrow is Tuesday. Ertaga seshanba.\n\n## On yoki in\n\n- Kunlar bilan **on** qo‘yamiz: **on** Monday, dushanba kuni\n- Oylar bilan **in** qo‘yamiz: **in** May, may oyida\n\nMisol: My birthday is **in** June. The lesson is **on** Friday.",
+      "words": [
+        {
+          "word": "Monday",
+          "translation": "dushanba",
+          "picture": "1"
+        },
+        {
+          "word": "Tuesday",
+          "translation": "seshanba",
+          "picture": "2"
+        },
+        {
+          "word": "Thursday",
+          "translation": "payshanba",
+          "picture": "4"
+        },
+        {
+          "word": "Sunday",
+          "translation": "yakshanba",
+          "picture": "7"
+        },
+        {
+          "word": "today",
+          "translation": "bugun",
+          "picture": "📍"
+        },
+        {
+          "word": "tomorrow",
+          "translation": "ertaga",
+          "picture": "➡️"
+        },
+        {
+          "word": "birthday",
+          "translation": "tug‘ilgan kun",
+          "picture": "🎂"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Monday dan keyin qaysi kun keladi?",
+            "options": [
+              "Thursday",
+              "Tuesday",
+              "Sunday"
+            ],
+            "correct": 1,
+            "explanation": "Monday dushanba, Tuesday seshanba."
+          },
+          {
+            "text": "Thursday qanday tarjima qilinadi?",
+            "options": [
+              "chorshanba",
+              "seshanba",
+              "payshanba"
+            ],
+            "correct": 2,
+            "explanation": "Seshanba bu Tuesday."
+          },
+          {
+            "text": "The lesson is ___ Friday.",
+            "options": [
+              "in",
+              "on",
+              "from"
+            ],
+            "correct": 1,
+            "explanation": "Hafta kunlari bilan on qo‘yamiz."
+          },
+          {
+            "text": "My birthday is ___ June.",
+            "options": [
+              "in",
+              "is",
+              "on"
+            ],
+            "correct": 0,
+            "explanation": "Oylar bilan in qo‘yamiz."
+          },
+          {
+            "text": "Qanday yozish to‘g‘ri?",
+            "options": [
+              "today is monday.",
+              "Today is monday.",
+              "Today is Monday."
+            ],
+            "correct": 2,
+            "explanation": "Hafta kunlari va gap boshini katta harf bilan yozamiz."
+          },
+          {
+            "text": "August qaysi oy?",
+            "options": [
+              "avgust",
+              "oktabr",
+              "aprel"
+            ],
+            "correct": 0,
+            "explanation": "April aprel, October oktabr."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Mening haftam",
+          "description": "Haftaning yetti kunini tartib bilan yozing. Keyin to‘rtta gap: bugun qaysi kun, ertaga qaysi kun, tug‘ilgan kuningiz qaysi oyda va qaysi kunni yoqtirasiz. Oxirgisi uchun namuna: My favourite day is Saturday.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "globe",
+        "bubble": "Today is *Monday*!",
+        "lead": "Hafta kunlari va oylarni katta harf bilan yozamiz.",
+        "rule": [
+          {
+            "left": "on + kun",
+            "right": "on Monday"
+          },
+          {
+            "left": "in + oy",
+            "right": "in May"
+          },
+          {
+            "left": "Today is …",
+            "right": "Bugun …"
+          }
+        ],
+        "note": "Tuesday (seshanba) va Thursday (payshanba)ni adashtirmang.",
+        "examples": [
+          {
+            "text": "Today is Friday.",
+            "translation": "Bugun juma.",
+            "picture": "📅"
+          },
+          {
+            "text": "The lesson is on Monday.",
+            "translation": "Dars dushanba kuni.",
+            "picture": "📚"
+          },
+          {
+            "text": "My birthday is in June.",
+            "translation": "Tug‘ilgan kunim iyunda.",
+            "picture": "🎂"
+          }
+        ],
+        "reading": {
+          "title": "Alining haftasi",
+          "lines": [
+            {
+              "text": "Today is Saturday.",
+              "translation": "Bugun shanba."
+            },
+            {
+              "text": "The lesson is on Monday.",
+              "translation": "Dars dushanba kuni."
+            },
+            {
+              "text": "My birthday is on Sunday!",
+              "translation": "Tug‘ilgan kunim yakshanba kuni!"
+            },
+            {
+              "text": "See you on Sunday!",
+              "translation": "Yakshanba kuni ko‘rishguncha!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "100 gacha sonlar",
+      "content": "# 100 gacha sonlar\n\n## O‘nliklar\n\n| Son | So‘z | Son | So‘z |\n| --- | --- | --- | --- |\n| 20 | twenty | 60 | sixty |\n| 30 | **thirty** | 70 | seventy |\n| 40 | **forty** | 80 | eighty |\n| 50 | **fifty** | 90 | ninety |\n\n100 bu **one hundred** yoki **a hundred**.\n\nE’tibor bering: 4 bu f**ou**r, 40 esa f**o**rty, U harfisiz.\n\n## Istalgan sonni tuzamiz\n\nO‘nlik, chiziqcha, birlik:\n\n- 21 **twenty-one**\n- 48 **forty-eight**\n- 99 **ninety-nine**\n\n## -teen yoki -ty\n\n| -teen | -ty |\n| --- | --- |\n| 13 thir**teen** | 30 thir**ty** |\n| 15 fif**teen** | 50 fif**ty** |\n| 18 eigh**teen** | 80 eigh**ty** |\n\n*-teen* da urg‘u oxiriga yaqin, *-ty* da birinchi bo‘g‘inda: **thír**ty.\n\n## Narx\n\n- **How much is it?** Bu qancha turadi?\n- It is **twenty-five** dollars. Yigirma besh dollar.\n\n## Yil\n\nYil odatda ikkitadan raqamli ikki qismga bo‘linadi:\n\n- 1998: 19 va 98, **nineteen ninety-eight**\n- 2026: 20 va 26, **twenty twenty-six**\n\n2000 dan 2009 gacha bo‘lgan yillar boshqacha o‘qiladi: 2008 bu **two thousand and eight**.\n\nMisol: I was born in 2010 (twenty ten). Men 2010-yilda tug‘ilganman.",
+      "words": [
+        {
+          "word": "thirty",
+          "translation": "o‘ttiz",
+          "picture": "30"
+        },
+        {
+          "word": "forty",
+          "translation": "qirq",
+          "picture": "40"
+        },
+        {
+          "word": "fifty",
+          "translation": "ellik",
+          "picture": "50"
+        },
+        {
+          "word": "hundred",
+          "translation": "yuz",
+          "picture": "💯"
+        },
+        {
+          "word": "how much",
+          "translation": "qancha turadi",
+          "picture": "🏷️"
+        },
+        {
+          "word": "year",
+          "translation": "yil",
+          "picture": "🗓️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Forty-eight qaysi son?",
+            "options": [
+              "48",
+              "84",
+              "14"
+            ],
+            "correct": 0,
+            "explanation": "Forty 40 va eight 8."
+          },
+          {
+            "text": "40 qanday yoziladi?",
+            "options": [
+              "fourty",
+              "fourteen",
+              "forty"
+            ],
+            "correct": 2,
+            "explanation": "Forty so‘zida U harfi yo‘q."
+          },
+          {
+            "text": "Thirty qaysi son?",
+            "options": [
+              "30",
+              "3",
+              "13"
+            ],
+            "correct": 0,
+            "explanation": "13 bu thirteen."
+          },
+          {
+            "text": "Narx qanday so‘raladi?",
+            "options": [
+              "How much is it?",
+              "What colour is it?",
+              "How old is it?"
+            ],
+            "correct": 0,
+            "explanation": "How much «qancha turadi» degani."
+          },
+          {
+            "text": "2026-yil qanday o‘qiladi?",
+            "options": [
+              "two zero two six",
+              "twenty twenty-six",
+              "twenty-six twenty"
+            ],
+            "correct": 1,
+            "explanation": "Yil ikki qismga bo‘linadi: 20 va 26."
+          },
+          {
+            "text": "Fifty + thirty nechaga teng?",
+            "options": [
+              "eighty",
+              "ninety",
+              "eighteen"
+            ],
+            "correct": 0,
+            "explanation": "50 + 30 = 80, eighty."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Hayotdagi sonlar",
+          "description": "So‘z bilan yozing: beshta narsaning narxi, hozirgi yil va uyingiz raqami yoki 21 dan 99 gacha istalgan son. Bitta narxni to‘liq gap bilan yozing: It is twenty-five dollars.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "calc",
+        "bubble": "It is *twenty-five* dollars.",
+        "lead": "Narx va yilni aytamiz.",
+        "rule": [
+          {
+            "left": "o‘nlik-birlik",
+            "right": "forty-eight"
+          },
+          {
+            "left": "-teen yoki -ty",
+            "right": "13 thirteen, 30 thirty"
+          },
+          {
+            "left": "2026",
+            "right": "twenty twenty-six"
+          }
+        ],
+        "note": "Forty so‘zida U harfi yo‘q.",
+        "examples": [
+          {
+            "text": "How much is it?",
+            "translation": "Bu qancha turadi?",
+            "picture": "🏷️"
+          },
+          {
+            "text": "It is thirty dollars.",
+            "translation": "Bu o‘ttiz dollar turadi.",
+            "picture": "💵"
+          },
+          {
+            "text": "I was born in 2010.",
+            "translation": "Men 2010-yilda tug‘ilganman.",
+            "picture": "👶"
+          }
+        ],
+        "reading": {
+          "title": "Do‘konda",
+          "lines": [
+            {
+              "text": "Hello! How much is the bag?",
+              "translation": "Assalomu alaykum! Sumka qancha turadi?"
+            },
+            {
+              "text": "It is twenty-five dollars.",
+              "translation": "Yigirma besh dollar."
+            },
+            {
+              "text": "And the cup?",
+              "translation": "Piyola-chi?"
+            },
+            {
+              "text": "It is ten dollars. Thank you!",
+              "translation": "O‘n dollar. Rahmat!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Takrorlash",
+      "content": "# Takrorlash\n\nSiz 13 ta darsdan o‘tdingiz. Hammasi birga qanday ishlashini ko‘ramiz.\n\n## Yangi maktabdagi dialog\n\n> **Anna:** Good morning! What is your name?\n>\n> **Ali:** Hello! My name is Ali. And you?\n>\n> **Anna:** I'm Anna. Nice to meet you! Where are you from?\n>\n> **Ali:** I'm from Tashkent. How old are you?\n>\n> **Anna:** I'm fifteen. Is this your bag?\n>\n> **Ali:** No, it isn't. My bag is blue. This is a green bag.\n>\n> **Anna:** Oh, it is my sister's bag. What day is it today?\n>\n> **Ali:** Today is Monday.\n>\n> **Anna:** Thank you! See you on Tuesday!\n\n**My sister's bag** «opamning sumkasi» degani. **'s** belgisi narsa kimniki ekanini ko‘rsatadi.\n\n## Kursdagi eng muhimi\n\n| Mavzu | Namuna |\n| --- | --- |\n| To be | I am, you are, he is |\n| Inkor | She is not a teacher. |\n| Savol | Are you from Tashkent? |\n| Artikllar | a book, an apple, the door |\n| Rang | a red book |\n| Kimniki | my mother, your brother |\n| Qachon | on Monday, in May |\n\n## O‘zingizni tekshiring\n\nDarsni yoping va o‘zingiz haqingizda beshta gap aytib ko‘ring. Chiqmasa, 6 va 8-darslarga qayting, keyin yakuniy testga o‘ting.",
+      "words": [
+        {
+          "word": "school",
+          "translation": "maktab",
+          "picture": "🏫"
+        },
+        {
+          "word": "new",
+          "translation": "yangi",
+          "picture": "✨"
+        },
+        {
+          "word": "lesson",
+          "translation": "dars",
+          "picture": "📚"
+        },
+        {
+          "word": "question",
+          "translation": "savol",
+          "picture": "❓"
+        },
+        {
+          "word": "answer",
+          "translation": "javob",
+          "picture": "💬"
+        },
+        {
+          "word": "this",
+          "translation": "bu, shu",
+          "picture": "👇"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Dialogda Alining sumkasi qanaqa rangda?",
+            "options": [
+              "yashil rangda",
+              "qizil rangda",
+              "ko‘k rangda"
+            ],
+            "correct": 2,
+            "explanation": "Ali shunday deydi: My bag is blue."
+          },
+          {
+            "text": "Dialogda Anna necha yoshda?",
+            "options": [
+              "16",
+              "50",
+              "15"
+            ],
+            "correct": 2,
+            "explanation": "Anna: I'm fifteen."
+          },
+          {
+            "text": "Yashil sumka kimniki?",
+            "options": [
+              "O‘qituvchiniki",
+              "Annaning opasiniki",
+              "Aliniki"
+            ],
+            "correct": 1,
+            "explanation": "Anna shunday deydi: It is my sister's bag."
+          },
+          {
+            "text": "___ you from Tashkent?",
+            "options": [
+              "Am",
+              "Is",
+              "Are"
+            ],
+            "correct": 2,
+            "explanation": "You bilan are kerak, savolda u boshida turadi."
+          },
+          {
+            "text": "It is ___ orange bag.",
+            "options": [
+              "a",
+              "an",
+              "are"
+            ],
+            "correct": 1,
+            "explanation": "Orange unli tovushdan boshlanadi."
+          },
+          {
+            "text": "See you ___ Tuesday!",
+            "options": [
+              "in",
+              "from",
+              "on"
+            ],
+            "correct": 2,
+            "explanation": "Hafta kunlari bilan on qo‘yamiz."
+          },
+          {
+            "text": "«U o‘qituvchi emas» (ayol) qanday aytiladi?",
+            "options": [
+              "She not a teacher.",
+              "She is not a teacher.",
+              "She are not a teacher."
+            ],
+            "correct": 1,
+            "explanation": "She is, keyin not."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Yangi sinfdosh",
+          "description": "Sakkizta gapdan iborat dialog yozing: siz yangi o‘quvchini uchratdingiz. Ismini, yoshini, qayerdanligini so‘rang va biror narsani rangini aytib ko‘rsating.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "bulb",
+        "friend": "book",
+        "bubble": "Let's *review*!",
+        "lead": "Hammasini bitta suhbatda birlashtiramiz.",
+        "rule": [
+          {
+            "left": "to be",
+            "right": "I am, he is, they are"
+          },
+          {
+            "left": "a, an, the",
+            "right": "a book, an apple"
+          },
+          {
+            "left": "my, your",
+            "right": "my bag, your bag"
+          }
+        ],
+        "note": "'s belgisi narsa kimniki ekanini ko‘rsatadi: my sister's bag.",
+        "examples": [
+          {
+            "text": "Is this your bag?",
+            "translation": "Bu sening sumkangmi?",
+            "picture": "👜"
+          },
+          {
+            "text": "My bag is blue.",
+            "translation": "Mening sumkam ko‘k.",
+            "picture": "🟦"
+          },
+          {
+            "text": "See you on Tuesday!",
+            "translation": "Seshanba kuni ko‘rishguncha!",
+            "picture": "👋"
+          }
+        ],
+        "reading": {
+          "title": "Yangi maktab",
+          "lines": [
+            {
+              "text": "Good morning! What is your name?",
+              "translation": "Xayrli tong! Isming nima?"
+            },
+            {
+              "text": "My name is Ali. I'm from Tashkent.",
+              "translation": "Mening ismim Ali. Men Toshkentdanman."
+            },
+            {
+              "text": "Is this your bag?",
+              "translation": "Bu sening sumkangmi?"
+            },
+            {
+              "text": "No, it isn't. My bag is blue.",
+              "translation": "Yo‘q. Mening sumkam ko‘k."
+            },
+            {
+              "text": "See you on Tuesday!",
+              "translation": "Seshanba kuni ko‘rishguncha!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "A0 yakuniy testi",
+      "content": "# A0 yakuniy testi\n\nBu kursning oxirgi darsi. Testda hamma mavzular bo‘yicha **20 ta savol** va **20 daqiqa** bor.\n\nJonlar har doimgidek uchta. Uchinchi xatodan keyin testni boshidan boshlash kerak, shuning uchun shoshilmang va hamma variantni o‘qing.\n\n## Testdan oldin nimani takrorlash kerak\n\n| Dars | Nimani eslash kerak |\n| --- | --- |\n| 1–3 | Harf nomlari, unlilar, sh, ch, o‘qilmaydigan E |\n| 4 va 8 | Salomlashish va o‘zingiz haqingizda savollar |\n| 5–6 | Olmoshlar va am, is, are |\n| 7 va 13 | Sonlar, yosh, narx |\n| 9–10 | A, an, the va ranglar |\n| 11–12 | Oila, my va your, on va in |\n\n## Endi nimalarni bilasiz\n\n- oddiy so‘zlarni o‘qish;\n- salomlashish, xayrlashish va tanishish;\n- o‘zingiz va oilangiz haqida beshta gap aytish;\n- narsalar, ranglar, sonlar, kunlar va oylarni aytish.\n\nTestdan keyin siz **A1** darajasiga tayyorsiz. Omad! Good luck!",
+      "words": [
+        {
+          "word": "good luck",
+          "translation": "omad",
+          "picture": "🍀"
+        },
+        {
+          "word": "level",
+          "translation": "daraja",
+          "picture": "📶"
+        },
+        {
+          "word": "ready",
+          "translation": "tayyor",
+          "picture": "💪"
+        },
+        {
+          "word": "well done",
+          "translation": "barakalla",
+          "picture": "🏆"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "J harfining nomi nima?",
+            "options": [
+              "ji",
+              "jey",
+              "ay"
+            ],
+            "correct": 1,
+            "explanation": "Ji bu G, ay bu I."
+          },
+          {
+            "text": "Qaysi qatorda faqat unlilar bor?",
+            "options": [
+              "A, S, O",
+              "E, I, U",
+              "E, R, T"
+            ],
+            "correct": 1,
+            "explanation": "Unlilar: A, E, I, O, U."
+          },
+          {
+            "text": "Qaysi so‘zda «sh» tovushi bor?",
+            "options": [
+              "chair",
+              "tree",
+              "ship"
+            ],
+            "correct": 2,
+            "explanation": "Sh «sh» deb o‘qiladi."
+          },
+          {
+            "text": "Ertalab nima deyishadi?",
+            "options": [
+              "Good morning!",
+              "Good night!",
+              "Good evening!"
+            ],
+            "correct": 0,
+            "explanation": "Morning bu ertalab."
+          },
+          {
+            "text": "How are you? ga nima deb javob beriladi?",
+            "options": [
+              "I'm sixteen.",
+              "I'm from Tashkent.",
+              "I'm fine, thank you."
+            ],
+            "correct": 2,
+            "explanation": "How are you? «Ishlaringiz qalay?» degani."
+          },
+          {
+            "text": "My brother so‘zlarini nima bilan almashtiramiz?",
+            "options": [
+              "he",
+              "it",
+              "she"
+            ],
+            "correct": 0,
+            "explanation": "Aka yoki uka erkak kishi, shuning uchun he."
+          },
+          {
+            "text": "My mother and I o‘rniga nima deymiz?",
+            "options": [
+              "she",
+              "we",
+              "they"
+            ],
+            "correct": 1,
+            "explanation": "Onam va men, ya’ni biz."
+          },
+          {
+            "text": "He ___ a student.",
+            "options": [
+              "am",
+              "are",
+              "is"
+            ],
+            "correct": 2,
+            "explanation": "He, she, it bilan is kerak."
+          },
+          {
+            "text": "We ___ from Uzbekistan.",
+            "options": [
+              "are",
+              "am",
+              "is"
+            ],
+            "correct": 0,
+            "explanation": "You, we, they bilan are kerak."
+          },
+          {
+            "text": "Qaysi savol to‘g‘ri?",
+            "options": [
+              "Is she a teacher?",
+              "Are she a teacher?",
+              "She is teacher?"
+            ],
+            "correct": 0,
+            "explanation": "Is ni boshiga qo‘yamiz."
+          },
+          {
+            "text": "12 qanday yoziladi?",
+            "options": [
+              "twenty",
+              "eleven",
+              "twelve"
+            ],
+            "correct": 2,
+            "explanation": "20 bu twenty, 11 eleven."
+          },
+          {
+            "text": "Fifty-three qaysi son?",
+            "options": [
+              "15",
+              "35",
+              "53"
+            ],
+            "correct": 2,
+            "explanation": "Fifty 50 va three 3."
+          },
+          {
+            "text": "«Men o‘n besh yoshdaman» qanday aytiladi?",
+            "options": [
+              "I am fifteen.",
+              "I have fifteen.",
+              "I fifteen."
+            ],
+            "correct": 0,
+            "explanation": "Yosh haqida to be bilan gapiriladi."
+          },
+          {
+            "text": "It is ___ egg.",
+            "options": [
+              "two",
+              "an",
+              "a"
+            ],
+            "correct": 1,
+            "explanation": "Egg unli tovushdan boshlanadi."
+          },
+          {
+            "text": "«Oq eshik» qanday aytiladi?",
+            "options": [
+              "a door white",
+              "a white door",
+              "white a door"
+            ],
+            "correct": 1,
+            "explanation": "Tartib: artikl, rang, narsa."
+          },
+          {
+            "text": "Odam qayerdanligi qanday so‘raladi?",
+            "options": [
+              "How old are you?",
+              "What is your name?",
+              "Where are you from?"
+            ],
+            "correct": 2,
+            "explanation": "Where «qayerda» yoki «qayerdan» degani."
+          },
+          {
+            "text": "___ are my parents.",
+            "options": [
+              "This",
+              "It",
+              "These"
+            ],
+            "correct": 2,
+            "explanation": "Ota-ona ikki kishi, shuning uchun these."
+          },
+          {
+            "text": "Thursday dan oldin qaysi kun keladi?",
+            "options": [
+              "Wednesday",
+              "Friday",
+              "Tuesday"
+            ],
+            "correct": 0,
+            "explanation": "Chorshanba, payshanba: Wednesday, Thursday."
+          },
+          {
+            "text": "My birthday is ___ March.",
+            "options": [
+              "on",
+              "in",
+              "from"
+            ],
+            "correct": 1,
+            "explanation": "Oylar bilan in qo‘yamiz."
+          },
+          {
+            "text": "Narx qanday so‘raladi?",
+            "options": [
+              "How much is it?",
+              "What is this?",
+              "What day is it?"
+            ],
+            "correct": 0,
+            "explanation": "How much «qancha turadi» degani."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "A0 bo‘yicha yakunim",
+          "description": "O‘zingiz haqingizda inglizcha o‘nta gap yozing: ism, yosh, shahar, kimligingiz, oila haqida ikkita gap, narsalaringiz va ularning rangi haqida ikkita gap, bugun qaysi kun va tug‘ilgan kuningiz qaysi oyda.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "book",
+        "friend": "queen",
+        "bubble": "*Good luck!*",
+        "lead": "Butun kurs bo‘yicha 20 ta savol. Albatta uddalaysiz!",
+        "rule": [
+          {
+            "left": "20 ta savol",
+            "right": "20 daqiqa"
+          },
+          {
+            "left": "3 ta jon",
+            "right": "hamma variantni o‘qing"
+          },
+          {
+            "left": "testdan keyin",
+            "right": "sizni A1 darajasi kutmoqda"
+          }
+        ],
+        "note": "Shoshilmang: uchinchi xatodan keyin test boshidan boshlanadi.",
+        "examples": [
+          {
+            "text": "I am ready!",
+            "translation": "Men tayyorman!",
+            "picture": "💪"
+          },
+          {
+            "text": "My English is good.",
+            "translation": "Ingliz tilim yaxshi.",
+            "picture": "⭐"
+          },
+          {
+            "text": "Well done!",
+            "translation": "Barakalla!",
+            "picture": "🏆"
+          }
+        ],
+        "reading": {
+          "title": "Mening ingliz tilim",
+          "lines": [
+            {
+              "text": "Hello! I am Ali.",
+              "translation": "Assalomu alaykum! Men Aliman."
+            },
+            {
+              "text": "I am a student from Tashkent.",
+              "translation": "Men Toshkentlik o‘quvchiman."
+            },
+            {
+              "text": "My family is big.",
+              "translation": "Mening oilam katta."
+            },
+            {
+              "text": "I am ready for the test!",
+              "translation": "Men testga tayyorman!"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

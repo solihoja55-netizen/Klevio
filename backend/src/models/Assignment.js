@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { addTranslations } from '../utils/translations.js';
 
 const { Schema } = mongoose;
 
@@ -11,5 +12,7 @@ const assignmentSchema = new Schema(
   },
   { timestamps: true, toJSON: { versionKey: false } },
 );
+
+addTranslations(assignmentSchema, { title: String, description: String });
 
 export const Assignment = mongoose.model('Assignment', assignmentSchema);
