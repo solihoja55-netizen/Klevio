@@ -1,0 +1,1090 @@
+{
+  "meta": {
+    "title": "Klevio：免费学习平台",
+    "description": "语言、国际象棋、数学和IT。选择课程，完成课时，收集钻石。"
+  },
+  "common": {
+    "retry": "重试",
+    "toHome": "返回首页",
+    "close": "关闭",
+    "more": "显示更多"
+  },
+  "header": {
+    "menu": "主菜单",
+    "courses": "课程",
+    "toggleTheme": "切换浅色或深色主题",
+    "login": "登录",
+    "register": "注册",
+    "logout": "退出",
+    "loggingOut": "正在退出…",
+    "logoutError": "退出失败，请重试。",
+    "diamonds": "钻石",
+    "loading": "加载中…",
+    "offline": "无法连接服务器",
+    "retry": "重试",
+    "cabinet": "学习中心",
+    "language": "学语言"
+  },
+  "footer": {
+    "about": "免费学习平台"
+  },
+  "loading": {
+    "text": "加载中…",
+    "slow": "服务器正在启动，请稍候",
+    "slowHint": "通常不超过一分钟。"
+  },
+  "error": {
+    "title": "出了点问题",
+    "text": "操作失败，请重试。",
+    "noAnswer": "服务器没有响应，请稍后再试。"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "text": "可能是网址有误，或页面已被删除。"
+  },
+  "heroes": {
+    "book": "克廖维",
+    "calc": "普柳西克",
+    "queen": "甘比特",
+    "robot": "皮克塞",
+    "flask": "布尔",
+    "atom": "阿托米克",
+    "bulb": "兰皮克",
+    "globe": "格洛比克",
+    "pig": "科皮",
+    "paint": "马佐克"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "密码",
+    "success": "完成！正在打开…",
+    "login": {
+      "title": "欢迎回来！",
+      "text": "登录后继续学习。",
+      "submit": "登录",
+      "sending": "正在登录…",
+      "noAccount": "还没有账号？",
+      "toRegister": "注册"
+    },
+    "register": {
+      "title": "为你保存课程",
+      "text": "有了账号，课时和钻石就不会丢失。",
+      "submit": "创建账号并开始",
+      "sending": "正在创建账号…",
+      "hasAccount": "已有账号？",
+      "toLogin": "登录",
+      "name": "名字",
+      "nameHint": "其他学员会在排行榜上看到它。",
+      "passwordHint": "至少8个字符。",
+      "country": "国家",
+      "countryPlaceholder": "选择国家",
+      "countryLoading": "正在加载国家…",
+      "region": "州",
+      "regionPlaceholder": "选择州",
+      "firstLesson": "第一课：{title}"
+    },
+    "only": {
+      "text": "课程免费，只需要一个账号。登录后会回到这里。",
+      "login": "登录",
+      "choose": "选择课程"
+    }
+  },
+  "home": {
+    "title": "免费学习，收集钻石",
+    "text": "语言、国际象棋、数学和IT。选择课程，完成课时，在本地区排行榜上不断进步。",
+    "start": "开始学习",
+    "stairs": "克廖维、普柳西克、甘比特和皮克塞站在知识阶梯上",
+    "how": {
+      "title": "如何使用",
+      "text": "从第一课到第一批钻石，只需四步。",
+      "steps": [
+        {
+          "hero": "book",
+          "title": "选择课程",
+          "text": "语言、国际象棋、IT，还有另外七个分类。"
+        },
+        {
+          "hero": "robot",
+          "title": "完成课时",
+          "text": "文字、图片、语音和你自己的笔记。"
+        },
+        {
+          "hero": "queen",
+          "title": "通过测验",
+          "text": "五道题起，三条命。"
+        },
+        {
+          "hero": "calc",
+          "title": "获得钻石",
+          "text": "每次测验最多五颗，每错一题少一颗。"
+        }
+      ]
+    },
+    "quiz": {
+      "title": "选一个角色，它会向你提问",
+      "text": "无需注册，只是热身。",
+      "heroes": "角色",
+      "wrong": "不对，再试一次。",
+      "questions": {
+        "book": {
+          "text": "“书”用英语怎么说？",
+          "options": [
+            "book",
+            "cat",
+            "apple"
+          ],
+          "correct": 0,
+          "explanation": "正确！Book就是我。"
+        },
+        "calc": {
+          "text": "7 × 8等于多少？",
+          "options": [
+            "54",
+            "56",
+            "64"
+          ],
+          "correct": 1,
+          "explanation": "正确，是56。算得真快！"
+        },
+        "queen": {
+          "text": "国际象棋棋盘有多少格？",
+          "options": [
+            "32",
+            "64",
+            "100"
+          ],
+          "correct": 1,
+          "explanation": "正确，8乘8等于64。"
+        },
+        "robot": {
+          "text": "网站的外观由什么决定？",
+          "options": [
+            "HTML",
+            "Git",
+            "CSS"
+          ],
+          "correct": 2,
+          "explanation": "正确！CSS就是颜色、字体和间距。"
+        },
+        "flask": {
+          "text": "我们靠吸入哪种气体生存？",
+          "options": [
+            "氦气",
+            "氧气",
+            "氢气"
+          ],
+          "correct": 1,
+          "explanation": "正确，是氧气，O₂。"
+        },
+        "atom": {
+          "text": "哪颗行星离太阳最近？",
+          "options": [
+            "水星",
+            "火星",
+            "地球"
+          ],
+          "correct": 0,
+          "explanation": "正确，是水星。"
+        },
+        "bulb": {
+          "text": "继续这个数列：2、4、8、16…",
+          "options": [
+            "18",
+            "24",
+            "32"
+          ],
+          "correct": 2,
+          "explanation": "正确！每个数都是前一个的两倍。"
+        },
+        "globe": {
+          "text": "哪个大洋最大？",
+          "options": [
+            "太平洋",
+            "大西洋",
+            "印度洋"
+          ],
+          "correct": 0,
+          "explanation": "正确，太平洋最大。"
+        },
+        "pig": {
+          "text": "收入100，支出70，可以存下多少？",
+          "options": [
+            "30",
+            "70",
+            "170"
+          ],
+          "correct": 0,
+          "explanation": "正确：100 − 70 = 30。"
+        },
+        "paint": {
+          "text": "蓝色和黄色颜料混合会变成什么颜色？",
+          "options": [
+            "红色",
+            "绿色",
+            "白色"
+          ],
+          "correct": 1,
+          "explanation": "正确，会变成绿色！"
+        }
+      }
+    },
+    "chess": {
+      "title": "一步将死",
+      "text": "白方走。车已经选好，请点击它要去的格子。",
+      "board": "国际象棋棋盘",
+      "hint": "提示：黑王被自己的兵挡住了。",
+      "mate": "将死！王无路可逃：自己的兵堵住了去路。",
+      "rook": "这是你的车。现在点击要走到的格子。",
+      "notMate": "可以这样走，但这不是将死。",
+      "blocked": "你自己的王挡住了车的路。",
+      "notStraight": "车只能走直线。",
+      "pieces": {
+        "whiteKing": "白王",
+        "whiteRook": "白车",
+        "whitePawn": "白兵",
+        "blackKing": "黑王",
+        "blackPawn": "黑兵"
+      }
+    },
+    "tryOn": {
+      "title": "试试头像框和背景",
+      "text": "在Klevio商店，一切只用钻石购买，不需要真钱。",
+      "frame": "头像框",
+      "background": "背景",
+      "items": {
+        "frame-bronze": "青铜框",
+        "frame-silver": "白银框",
+        "frame-gold": "黄金框",
+        "frame-diamond": "钻石框",
+        "background-sky": "“天空”背景",
+        "background-space": "“太空”背景"
+      }
+    },
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        {
+          "question": "Klevio真的免费吗？",
+          "answer": "是的。所有课程、课时和测验都免费。钻石不能购买，只能赚取。"
+        },
+        {
+          "question": "应该从哪个级别开始？",
+          "answer": "语言从A0，也就是零基础开始。你可以自己选择级别。其他课程没有级别：从第一课开始即可。"
+        },
+        {
+          "question": "如果命用完了会怎样？",
+          "answer": "需要重新测验。次数不限。"
+        },
+        {
+          "question": "购物会让我的排名下降吗？",
+          "answer": "不会。排名取决于你赚到的全部钻石，而不是剩余的钻石。"
+        }
+      ]
+    },
+    "team": {
+      "title": "你的队伍已经集合",
+      "text": "从一课开始，只需几分钟。",
+      "choose": "选择课程"
+    }
+  },
+  "courseCount": {
+    "other": "{count}门课程"
+  },
+  "catalog": {
+    "title": "你想学什么？",
+    "pageTitle": "课程",
+    "search": "搜索分类或课程",
+    "courses": "课程",
+    "nothing": "没有找到",
+    "nothingText": "检查是否有错字，或换个词试试。",
+    "empty": "暂时没有分类",
+    "emptyText": "请稍后再来看看。",
+    "partial": "共{total}个结果，显示前{shown}个。请缩小搜索范围。",
+    "text": "选择分类，查看课程。"
+  },
+  "category": {
+    "pageTitle": "分类",
+    "back": "全部分类",
+    "notFound": "没有这个分类",
+    "notFoundText": "可能是网址有误。请查看全部分类。",
+    "helper": "{hero}会帮助你。",
+    "empty": "暂时没有课程",
+    "emptyText": "这个分类还在准备中，请看看其他分类。",
+    "other": "其他课程",
+    "languages": "语言",
+    "levels": "级别",
+    "chooseLevel": "在阶梯上选择已开放的级别。",
+    "allSoon": "课时还在准备中，所以级别暂未开放。",
+    "levelSoon": "级别{level}还在准备中，暂时无法打开。",
+    "tracks": {
+      "en": {
+        "name": "英语",
+        "title": "你的英语水平如何？"
+      },
+      "es": {
+        "name": "西班牙语",
+        "title": "你的西班牙语水平如何？"
+      },
+      "fr": {
+        "name": "法语",
+        "title": "你的法语水平如何？"
+      },
+      "de": {
+        "name": "德语",
+        "title": "你的德语水平如何？"
+      },
+      "ru": {
+        "name": "俄语",
+        "title": "你的俄语水平如何？"
+      }
+    },
+    "languageLevels": {
+      "A0": "从零开始",
+      "A1": "认识一些单词",
+      "A2": "会说简单的句子",
+      "B1": "能介绍自己和自己的计划",
+      "B2": "能流利地谈论许多话题",
+      "C1": "想说得准确又优美"
+    }
+  },
+  "course": {
+    "pageTitle": "课程",
+    "soon": "即将推出",
+    "open": "已开放",
+    "soonClick": "课时还在准备中",
+    "notFound": "没有这门课程",
+    "notFoundText": "可能是网址有误，或课程已被删除。",
+    "toCatalog": "全部课程",
+    "soonTitle": "课程还在准备中",
+    "soonText": "暂时无法开始：我们正在准备课时。请稍后再来。",
+    "toOthers": "查看其他课程",
+    "start": "开始学习",
+    "starting": "正在开始…",
+    "loading": "加载中…",
+    "progressError": "无法加载你的学习进度。",
+    "progress": "已完成课时：{done}/{total}",
+    "lessons": "前几课",
+    "lessonsSoon": "课程准备好后，这里会显示课时列表。",
+    "continue": "继续",
+    "free": "免费",
+    "more": "还有{lessons}。",
+    "lessonCount": {
+      "other": "{count}课"
+    },
+    "reward": "每次测验最多5颗"
+  },
+  "lesson": {
+    "pageTitle": "课时",
+    "position": "第{number}课，共{total}课",
+    "notFound": {
+      "title": "没有这一课",
+      "text": "可能是网址有误，或课时已被删除。"
+    },
+    "newTitle": "请先开始课程",
+    "newText": "开始课程后才能打开课时。完全免费：打开课程，点击“开始学习”。",
+    "toCourse": "打开课程",
+    "empty": "这一课的内容还在准备中。",
+    "footnotes": "脚注",
+    "board": "国际象棋棋盘",
+    "boardError": "无法显示棋盘局面。",
+    "turn": {
+      "w": "白方走。",
+      "b": "黑方走。"
+    },
+    "white": "白方",
+    "black": "黑方",
+    "pieces": {
+      "k": "王",
+      "q": "后",
+      "r": "车",
+      "b": "象",
+      "n": "马",
+      "p": "兵"
+    },
+    "words": "新单词",
+    "terms": "新概念",
+    "wordsTip": "点击卡片，翻译在背面。",
+    "termsTip": "点击卡片，解释在背面。",
+    "wordsOpened": "已翻开{opened}/{total}",
+    "note": {
+      "title": "我的笔记",
+      "placeholder": "只有你能看到",
+      "typing": "尚未保存…",
+      "saving": "正在保存…",
+      "saved": "已保存",
+      "error": "未能保存。{reason}文字仍保留在此浏览器中。",
+      "retry": "再次保存",
+      "loadError": "无法加载笔记。"
+    },
+    "finish": {
+      "testTitle": "检验一下自己",
+      "testText": "{questions}，时间：{time}。",
+      "testNeeded": "要完成这一课，请通过测验。",
+      "questions": {
+        "other": "{count}道题"
+      },
+      "test": "开始测验",
+      "markTitle": "都明白了吗？",
+      "markText": "标记这一课，它会计入你的进度。",
+      "mark": "完成本课",
+      "marking": "正在标记…",
+      "done": "本课已完成！"
+    },
+    "homework": {
+      "title": "作业",
+      "afterTest": "通过测验后，作业会开放。",
+      "afterMark": "点击“完成本课”后，作业会开放。",
+      "answer": "你的回答",
+      "url": "作业链接",
+      "urlHint": "选填。以https://开头",
+      "send": "提交检查",
+      "resend": "重新提交",
+      "sending": "正在提交…",
+      "submitted": "已提交。检查之前可以修改回答。",
+      "returned": "作业被退回。请修改后重新提交。",
+      "graded": "得分：{score}/{max}",
+      "feedback": "评语：{text}"
+    },
+    "nav": "其他课时",
+    "previous": "上一课",
+    "next": "下一课",
+    "lockedTitle": "这一课还没有开放",
+    "lockedText": "完成上一课后会开放。",
+    "toLessons": "返回课时列表",
+    "listen": "听单词“{word}”",
+    "noVoice": "此设备没有这种语言的语音。可以在系统设置中添加。",
+    "favorite": {
+      "add": "加入收藏",
+      "remove": "取消收藏",
+      "added": "课时已加入收藏",
+      "removed": "课时已取消收藏"
+    },
+    "visual": {
+      "rule": "规则",
+      "examples": "例句",
+      "reading": "阅读",
+      "listening": "听力",
+      "translation": "翻译",
+      "hideTranslation": "隐藏翻译",
+      "showTranslation": "显示翻译",
+      "wordsHint": "点击单词即可收听。",
+      "termsHint": "隐藏解释，检验一下自己。点击可打开其中一个。",
+      "play": "听课文",
+      "stop": "停止",
+      "speed": "朗读速度",
+      "normal": "正常",
+      "slow": "慢速",
+      "details": "详细解释",
+      "alphabet": "完整字母表",
+      "alphabetHint": "点击字母即可收听。"
+    },
+    "canGo": "可以走到这里",
+    "explanations": {
+      "ru": "解释为俄语",
+      "uz": "解释为乌兹别克语"
+    }
+  },
+  "test": {
+    "pageTitle": "测验",
+    "title": "测验：{lesson}",
+    "notFound": {
+      "title": "没有这个测验",
+      "text": "可能是网址有误，或测验已被删除。"
+    },
+    "rules": {
+      "questions": "{questions}，总时间{time}。",
+      "timer": "点击“开始”后才会计时。",
+      "lives": "你有3条命。错第三题时测验结束。",
+      "diamonds": "全部答对得5颗钻石。每错一题：−1条命，−1颗钻石。",
+      "reload": "关闭或刷新页面后，测验会从原处继续，但计时不会停止。"
+    },
+    "start": "开始",
+    "starting": "正在开始…",
+    "question": "第{number}题，共{total}题",
+    "lives": "剩余的命：{count}",
+    "diamonds": "测验钻石：{count}",
+    "time": "剩余时间",
+    "right": [
+      "正确！继续保持。",
+      "太棒了，正确！",
+      "正确！我们继续。"
+    ],
+    "sending": "正在检查答案…",
+    "next": "下一题",
+    "toResult": "查看结果",
+    "wrong": "错误：−1条命，−{diamonds}。",
+    "diamondCount": {
+      "other": "{count}颗钻石"
+    },
+    "progress": "已回答：{done}/{total}"
+  },
+  "result": {
+    "pageTitle": "测验结果",
+    "notFound": {
+      "title": "没有这个结果",
+      "text": "可能是网址有误，或这是其他学员的结果。"
+    },
+    "passed": "测验通过！",
+    "noLives": "命用完了",
+    "timeUp": "时间到",
+    "failed": "测验未通过",
+    "sad": "没关系。复习一下这一课吧？",
+    "sum": {
+      "test": "测验",
+      "mistakes": "错误：{count}",
+      "failed": "错误：{count}，测验未通过",
+      "before": "之前已获得",
+      "balance": "计入余额"
+    },
+    "again": "再来一次",
+    "repeatLesson": "复习本课",
+    "toLesson": "返回本课",
+    "review": "答案解析",
+    "reviewLocked": "通过测验后会显示正确答案。",
+    "answer": "你的回答：{text}",
+    "correct": "正确答案：{text}",
+    "right": "正确",
+    "wrong": "错误",
+    "skipped": "未作答",
+    "next": "下一步"
+  },
+  "uiKit": {
+    "title": "Interface parts",
+    "text": "A page for development. It does not open on the real site.",
+    "buttons": "Buttons",
+    "primary": "Start learning",
+    "light": "Light button",
+    "disabled": "Disabled",
+    "inputs": "Fields",
+    "name": "Name",
+    "namePlaceholder": "For example, Malika",
+    "email": "Email",
+    "emailError": "Invalid email",
+    "states": "Page states",
+    "slow": "Loading for more than 5 seconds",
+    "slowNote": "The text changes by itself 5 seconds after the page opens.",
+    "error": "Error",
+    "empty": "Empty",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "When there is data, it will appear here.",
+    "characters": {
+      "title": "Characters",
+      "text": "First the four states, then each item separately and sets of three items.",
+      "idle": "Normal",
+      "win": "Happy",
+      "sad": "Sad",
+      "talking": "Talking",
+      "set": "Set"
+    }
+  },
+  "cabinet": {
+    "guestTitle": "登录后打开学习中心",
+    "menu": "学习中心菜单",
+    "changeCourse": "切换课程",
+    "nav": {
+      "learn": "学习",
+      "words": "单词",
+      "tasks": "每日任务",
+      "homework": "作业",
+      "chess": "国际象棋",
+      "top": "排行榜",
+      "shop": "商店",
+      "favorites": "收藏",
+      "notes": "笔记",
+      "profile": "个人资料"
+    },
+    "courses": {
+      "mine": "我的课程",
+      "pickTitle": "你还想学什么？",
+      "pickHint": "可以同时学习多门课程，每门课程的进度分开计算。",
+      "another": "选择其他课程",
+      "now": "当前",
+      "open": "打开",
+      "already": "你已经有这门课程了",
+      "added": "已添加课程：{title}",
+      "progress": "已完成课时：{done}/{total}",
+      "noneTitle": "选择第一门课程",
+      "noneText": "之后你的课时会显示在这里。"
+    },
+    "learn": {
+      "first": "一切就绪，从第一课开始吧！",
+      "finished": "课程已完成！可以复习课时。",
+      "done": "已完成，可以复习",
+      "now": "开始这一课",
+      "locked": "完成上一课后开放",
+      "lockedClick": "请先完成上一课",
+      "closed": "课时暂时关闭。你的进度已保存。",
+      "moreTitle": "再学点别的",
+      "moreText": "可以同时学习多门课程。"
+    },
+    "words": {
+      "title": "单词和概念",
+      "hint": "{course}。点击卡片即可翻面。",
+      "hintSpeak": "{course}。点击卡片翻面，点击喇叭收听。",
+      "repeat": "复习本课",
+      "empty": "还没有单词",
+      "emptyText": "学到有新单词的课时后，它们会显示在这里。"
+    },
+    "homework": {
+      "empty": "还没有作业",
+      "emptyText": "完成一课后，作业会显示在这里。"
+    },
+    "favorites": {
+      "empty": "这里还是空的",
+      "emptyText": "在课时中点击“加入收藏”，方便快速找到它。"
+    },
+    "notes": {
+      "empty": "还没有笔记",
+      "emptyText": "在课时中写笔记，它会显示在这里。",
+      "edit": "修改",
+      "toLesson": "打开课时"
+    },
+    "waiting": "在等你",
+    "tasks": {
+      "text": "每天更新。总共最多可获得10",
+      "daily": "今天来访",
+      "test": "通过一次测验",
+      "puzzle": "解出今日棋题",
+      "reward": "奖励：{diamonds}",
+      "testReward": "最多5颗钻石",
+      "done": "已完成",
+      "claim": "领取",
+      "start": "开始",
+      "solve": "解题",
+      "claimed": "+{diamonds}。明天再来吧！"
+    },
+    "chess": {
+      "title": "今日棋题",
+      "text": "白方一步将死。奖励：",
+      "start": "选择一个白子，再选择它要去的格子。",
+      "selected": "现在点击要走到的格子。",
+      "notYours": "现在轮到白方。请先选择一个白子。",
+      "illegal": "这个棋子不能这样走。",
+      "notMate": "可以这样走，但这不是将死。再试试。",
+      "mate": "将死！",
+      "solved": "将死！明天会有新棋题。"
+    },
+    "top": {
+      "title": "学员排行榜",
+      "scope": "显示哪个排行榜",
+      "scopes": {
+        "world": "全球",
+        "country": "国家",
+        "region": "州"
+      },
+      "you": "{name}（你）",
+      "mine": "你的名次：{place}",
+      "next": "距离第{place}名还差{diamonds}。",
+      "first": "你是第一名！",
+      "start": "赚到第一批钻石，就能进入排行榜。",
+      "admin": "管理员不参加排名。",
+      "empty": "这里还没有人",
+      "profileText": "之后你会看到你附近的排行榜。",
+      "toProfile": "打开个人资料",
+      "panel": "你在排行榜上的名次",
+      "open": "打开排行榜"
+    },
+    "shop": {
+      "text": "点击物品即可免费试穿。购物不会影响你的排名。",
+      "try": "试穿：{name}",
+      "buy": "购买",
+      "buying": "正在购买…",
+      "wear": "穿上",
+      "takeOff": "取下",
+      "owned": "已购买",
+      "bought": "已购买：{name}",
+      "lack": {
+        "other": "还差{count}颗钻石"
+      },
+      "stop": "结束试穿",
+      "empty": "商店暂时是空的",
+      "emptyText": "新物品即将上架。"
+    },
+    "toAdmin": "管理后台",
+    "chessRoom": {
+      "tabs": {
+        "lessons": "课时",
+        "bot": "人机对弈",
+        "friend": "双人对弈",
+        "puzzles": "棋题"
+      },
+      "titles": {
+        "bot": "与电脑对弈",
+        "friend": "双人对弈",
+        "puzzles": "棋题"
+      },
+      "chooseBot": "选择对手",
+      "levels": [
+        "新手",
+        "简单",
+        "中等",
+        "困难"
+      ],
+      "side": "你执",
+      "sides": {
+        "w": "白方",
+        "random": "随机",
+        "b": "黑方"
+      },
+      "time": "时间",
+      "minutes": {
+        "0": "不计时",
+        "5": "5分钟",
+        "10": "10分钟"
+      },
+      "friendText": "坐在一起，在同一个屏幕上轮流走棋。",
+      "play": "开始对弈",
+      "pressPlay": "点击“开始对弈”开始一局",
+      "you": "你",
+      "took": "吃掉的棋子",
+      "hello": "轮到你了。祝你好运！",
+      "yourTurn": "轮到你了。",
+      "thinking": "思考中…",
+      "check": "将军！",
+      "botTook": "对手吃掉了一个棋子：{piece}。轮到你了。",
+      "hintText": "请看绿色的格子。",
+      "draw": "和棋。",
+      "youWon": "你赢了！",
+      "youLost": "对手赢了。",
+      "lost": {
+        "w": "黑方获胜。",
+        "b": "白方获胜。"
+      },
+      "reasons": {
+        "mate": "这是将死。",
+        "time": "时间到。",
+        "resign": "对局认输结束。",
+        "stalemate": "逼和：无棋可走，但没有被将军。",
+        "fewPieces": "棋子不足以将死。",
+        "repetition": "局面重复了三次。",
+        "fiftyMoves": "50步没有吃子，也没有走兵。"
+      },
+      "moves": "走棋记录",
+      "noMoves": "走棋会显示在这里",
+      "showMove": "显示第{move}步",
+      "steps": {
+        "first": "回到开局",
+        "previous": "上一步",
+        "next": "下一步",
+        "last": "到最后一步"
+      },
+      "turnBoard": "翻转棋盘",
+      "letters": {
+        "K": "王",
+        "Q": "后",
+        "R": "车",
+        "B": "象",
+        "N": "马"
+      },
+      "hint": "提示",
+      "undo": "悔棋",
+      "resign": "认输",
+      "resignTitle": "要认输吗？",
+      "resignText": "本局将以失败结束。",
+      "newGame": "新的一局",
+      "promotion": "兵要升变为什么棋子？",
+      "puzzle": "第{number}题，共{total}题",
+      "nextPuzzle": "下一题",
+      "training": "练习没有钻石奖励。白方一步将死。",
+      "puzzleSolved": "将死！走得漂亮。",
+      "puzzleHint": "要走的棋子：{piece}。"
+    }
+  },
+  "profile": {
+    "balance": "余额：{count}",
+    "earned": "累计获得：{count}",
+    "courseCount": "课程：{count}",
+    "hero": "你的角色",
+    "courses": "我的课程",
+    "noCourses": "你还没有开始任何课程。",
+    "data": "我的信息",
+    "save": "保存",
+    "saving": "正在保存…",
+    "saved": "个人资料已保存",
+    "history": "钻石记录",
+    "historyEmpty": "你从测验和每日任务中获得的第一批钻石会显示在这里。",
+    "reasons": {
+      "daily": "每日奖励",
+      "test": "测验",
+      "purchase": "购买",
+      "puzzle": "每日棋题",
+      "admin": "余额变动"
+    },
+    "reasonsWithTitle": {
+      "test": "测验：{title}",
+      "purchase": "购买：{title}",
+      "admin": "余额变动：{title}"
+    },
+    "theme": "主题",
+    "themes": {
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "themeError": "主题只在此浏览器中更改：服务器没有响应。",
+    "logout": "退出账号"
+  },
+  "guest": {
+    "step": "第{step}步，共{total}步",
+    "chooseTitle": "请先选择课程",
+    "chooseText": "看看分类和前几课。点击“开始学习”时才需要账号。"
+  },
+  "diamondCount": {
+    "other": "{count}颗钻石"
+  },
+  "locale": {
+    "title": "选择语言",
+    "button": "网站语言",
+    "search": "搜索语言",
+    "nothing": "暂时没有这种语言",
+    "error": "无法切换语言。请检查网络后重试。"
+  },
+  "missing": {
+    "description": "a course description",
+    "lesson": "a first lesson",
+    "text": "text in the first lesson",
+    "test": "a test in the first lesson"
+  },
+  "errors": {
+    "OTHER_USER": "另一位学员已在此浏览器登录。",
+    "TRY_AGAIN": "会话已更新，请再点一次。",
+    "REGISTER_NO_ANSWER": "服务器没有响应。账号可能已经创建：请先尝试登录。",
+    "LOCATIONS_ERROR": "无法加载国家列表。",
+    "ANSWER_NOT_SENT": "连接中断，回答没有送达。命没有减少，请重新选择答案。",
+    "BACKEND_TIMEOUT": "服务器没有响应，请稍后再试",
+    "BACKEND_UNAVAILABLE": "服务器没有响应，请稍后再试",
+    "INVALID_JSON": "请求有误。请刷新页面后重试",
+    "BODY_TOO_LARGE": "请求的数据太多",
+    "INTERNAL_ERROR": "服务器内部错误",
+    "NOT_FOUND": "找不到该地址",
+    "TOO_MANY_REQUESTS": "尝试次数过多，请稍后再试",
+    "UNAUTHORIZED": "请登录账号",
+    "SERVICE_UNAVAILABLE": "服务暂时不可用，请稍后再试",
+    "FORBIDDEN": "你没有权限",
+    "VALIDATION_ERROR": "请检查输入的信息",
+    "USER_NOT_FOUND": "User not found",
+    "SUPER_ADMIN_PROTECTED": "A superAdmin cannot be blocked or have their role changed",
+    "NOT_ENOUGH_DIAMONDS": "钻石不足",
+    "ASSIGNMENT_NOT_FOUND": "找不到作业，请刷新页面",
+    "ASSIGNMENT_GRADED": "Scores have already been given, the maximum score cannot be changed",
+    "ASSIGNMENT_HAS_SUBMISSIONS": "Students have already submitted this task, it cannot be deleted",
+    "ATTEMPT_NOT_FOUND": "找不到这次测验",
+    "TIME_IS_UP": "时间到，回答无效",
+    "ATTEMPT_FINISHED": "这次测验已经结束",
+    "EMAIL_TAKEN": "此邮箱已被使用",
+    "ACCOUNT_BLOCKED": "账号已被封禁",
+    "BLOCKED_UNTIL": "账号封禁至{date}。原因：{reason}",
+    "BLOCKED_FOREVER": "账号已被永久封禁。原因：{reason}",
+    "INVALID_CREDENTIALS": "邮箱或密码错误",
+    "INVALID_REFRESH_TOKEN": "会话已过期，请重新登录",
+    "INVALID_TOKEN": "会话已过期，请重新登录",
+    "CATEGORY_NOT_FOUND": "找不到分类",
+    "SLUG_TAKEN": "A section with this address already exists",
+    "CATEGORY_NOT_EMPTY": "This section has courses, it cannot be deleted",
+    "COURSE_NOT_FOUND": "找不到课程",
+    "COURSE_EXISTS": "A course with this language and level already exists",
+    "COURSE_STARTED": "Students have already started this course, it cannot be deleted. You can hide it",
+    "COURSE_NOT_EMPTY": "This course has lessons, it cannot be deleted",
+    "ITEM_NOT_OWNED": "请先购买此物品",
+    "COUNTRY_REQUIRED": "选择国家",
+    "NO_REGIONS": "你的国家暂时没有分地区排行榜",
+    "REGION_REQUIRED": "选择州",
+    "LESSON_CHANGED": "The lesson has already been changed somewhere else",
+    "LESSON_NOT_FOUND": "找不到课时",
+    "TEST_STARTED": "Students have already taken this test, neither it nor its lesson can be deleted",
+    "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
+    "COURSE_NOT_AVAILABLE": "课程还没有开放",
+    "COURSE_NOT_STARTED": "请先开始课程",
+    "LESSON_LOCKED": "请先完成上一课",
+    "TEST_REQUIRED": "要完成这一课，请通过测验",
+    "PUZZLE_CHANGED": "新的一天开始了，棋题已更换",
+    "PUZZLE_ALREADY_SOLVED": "你今天已经解出棋题",
+    "COURSE_NOT_READY": "To open the course, add: {missing}",
+    "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
+    "DAILY_ALREADY_CLAIMED": "今天的奖励已经领取",
+    "ITEM_NOT_FOUND": "找不到物品",
+    "ITEM_SOLD": "Someone has already bought this item: it cannot be deleted or change its type. You can turn it off",
+    "ALREADY_OWNED": "你已经有这件物品了",
+    "ASSIGNMENT_LOCKED": "完成课时后，作业会开放",
+    "SUBMISSION_GRADED": "作业已评分，无法修改",
+    "SUBMISSION_NOT_FOUND": "找不到作业",
+    "SUBMISSION_CHANGED": "The work has changed, open it again",
+    "TEST_NOT_FOUND": "找不到测验",
+    "TEST_EXISTS": "This lesson already has a test",
+    "PROFILE_CHANGED": "个人资料已更改，请刷新页面",
+    "ROLE_NOT_CHANGED": "The user already has this role",
+    "REQUIRED": "请填写此项",
+    "TOO_SHORT": {
+      "other": "至少{count}个字符"
+    },
+    "TOO_LONG": {
+      "other": "最多{count}个字符"
+    },
+    "TOO_SMALL": "不小于{limit}",
+    "TOO_BIG": "不大于{limit}",
+    "TOO_FEW": "At least this many: {limit}",
+    "TOO_MANY": "No more than this many: {limit}",
+    "WRONG_EMAIL": "邮箱格式不正确",
+    "WRONG_URL": "链接必须以https://开头",
+    "WRONG_VALUE": "请检查这个值",
+    "WRONG_REGION": "该国家没有这个州",
+    "EMPTY_ANSWER": "请写下回答或添加链接。",
+    "NOTHING_TO_CHANGE": "没有任何更改",
+    "REPEATED_OPTIONS": "The options must be different",
+    "NO_SUCH_OPTION": "There is no such option",
+    "NOT_ZERO": "The number cannot be 0"
+  },
+  "names": {
+    "Языки": "语言",
+    "Школьные предметы": "学校科目",
+    "Науки и экзамены": "科学与考试",
+    "Математика": "数学",
+    "Шахматы": "国际象棋",
+    "IT": "IT",
+    "Развитие мышления": "思维训练",
+    "Знания о мире": "了解世界",
+    "Бизнес и финансы": "商业与金融",
+    "Дизайн и творчество": "设计与创作",
+    "Английский A0": "英语 A0",
+    "Английский A1": "英语 A1",
+    "Английский A2": "英语 A2",
+    "Английский B1": "英语 B1",
+    "Английский B2": "英语 B2",
+    "Английский C1": "英语 C1",
+    "Испанский A0": "西班牙语 A0",
+    "Испанский A1": "西班牙语 A1",
+    "Испанский A2": "西班牙语 A2",
+    "Испанский B1": "西班牙语 B1",
+    "Испанский B2": "西班牙语 B2",
+    "Испанский C1": "西班牙语 C1",
+    "Французский A0": "法语 A0",
+    "Французский A1": "法语 A1",
+    "Французский A2": "法语 A2",
+    "Французский B1": "法语 B1",
+    "Французский B2": "法语 B2",
+    "Французский C1": "法语 C1",
+    "Немецкий A0": "德语 A0",
+    "Немецкий A1": "德语 A1",
+    "Немецкий A2": "德语 A2",
+    "Немецкий B1": "德语 B1",
+    "Немецкий B2": "德语 B2",
+    "Немецкий C1": "德语 C1",
+    "Русский A0": "俄语 A0",
+    "Русский A1": "俄语 A1",
+    "Русский A2": "俄语 A2",
+    "Русский B1": "俄语 B1",
+    "Русский B2": "俄语 B2",
+    "Русский C1": "俄语 C1",
+    "Шахматы A1": "国际象棋 A1",
+    "Шахматы A2": "国际象棋 A2",
+    "Шахматы B1": "国际象棋 B1",
+    "Шахматы B2": "国际象棋 B2",
+    "Шахматы C1": "国际象棋 C1",
+    "Алгебра": "代数",
+    "Геометрия": "几何",
+    "Арифметика": "算术",
+    "Логика": "逻辑",
+    "HTML и CSS": "HTML和CSS",
+    "JavaScript": "JavaScript",
+    "Python": "Python",
+    "React": "React",
+    "Node.js": "Node.js",
+    "Разработка игр": "游戏开发",
+    "Искусственный интеллект": "人工智能",
+    "Кибербезопасность": "网络安全",
+    "Figma": "Figma",
+    "Мобильные приложения": "移动应用",
+    "Базы данных": "数据库",
+    "Облачные технологии": "云技术",
+    "Машинное обучение": "机器学习",
+    "Компьютерная грамотность": "电脑基础",
+    "Физика": "物理",
+    "Химия": "化学",
+    "Биология": "生物",
+    "История": "历史",
+    "География": "地理",
+    "Информатика": "信息学",
+    "Литература": "文学",
+    "Русский язык": "俄语课",
+    "Узбекский язык": "乌兹别克语课",
+    "Подготовка к экзаменам": "考试准备",
+    "Подготовка к олимпиадам": "奥赛准备",
+    "Астрономия": "天文学",
+    "Генетика": "遗传学",
+    "Экология": "生态学",
+    "Философия": "哲学",
+    "Право": "法律",
+    "Основы медицины": "医学基础",
+    "Логические задачи": "逻辑题",
+    "Память": "记忆力",
+    "Внимание": "注意力",
+    "Математические головоломки": "数学谜题",
+    "Детективные загадки": "侦探谜题",
+    "Тесты на мышление": "思维测试",
+    "Скорочтение": "快速阅读",
+    "Поиск закономерностей": "寻找规律",
+    "Пространственное мышление": "空间思维",
+    "Страны": "国家",
+    "Столицы": "首都",
+    "Флаги": "国旗",
+    "Карты": "地图",
+    "Горы и океаны": "山脉与海洋",
+    "Древние цивилизации": "古代文明",
+    "Космос и планеты": "太空与行星",
+    "Животный мир": "动物世界",
+    "Природные явления": "自然现象",
+    "Культуры народов": "各民族文化",
+    "Финансовая грамотность": "理财知识",
+    "Инвестирование": "投资",
+    "Банковская грамотность": "银行知识",
+    "Предпринимательство": "创业",
+    "Стартапы": "初创公司",
+    "Экономика": "经济",
+    "Бюджет": "预算",
+    "Маркетинг": "市场营销",
+    "Реклама": "广告",
+    "Переговоры": "谈判",
+    "Основы дизайна": "设计基础",
+    "Рисование": "绘画",
+    "Графический дизайн": "平面设计",
+    "Цифровое рисование": "数字绘画",
+    "Видеомонтаж": "视频剪辑",
+    "Фотография": "摄影",
+    "UI/UX-дизайн": "UI/UX设计",
+    "3D-моделирование": "3D建模",
+    "Иллюстрация": "插画",
+    "Бронзовая рамка": "青铜框",
+    "Серебряная рамка": "白银框",
+    "Золотая рамка": "黄金框",
+    "Алмазная рамка": "钻石框",
+    "Фон «Небо»": "“天空”背景",
+    "Фон «Космос»": "“太空”背景",
+    "Значок «Звезда»": "“星星”徽章",
+    "Значок «Корона»": "“皇冠”徽章",
+    "Колпак": "派对帽",
+    "Кепка": "棒球帽",
+    "Цилиндр": "高礼帽",
+    "Наушники": "耳机",
+    "Шапка выпускника": "学士帽",
+    "Корона": "皇冠",
+    "Круглые очки": "圆框眼镜",
+    "Тёмные очки": "墨镜",
+    "Бабочка": "领结",
+    "Медаль": "奖牌"
+  },
+  "regions": {
+    "tashkent-city": "塔什干",
+    "andijan": "安集延州",
+    "bukhara": "布哈拉州",
+    "jizzakh": "吉扎克州",
+    "kashkadarya": "卡什卡达里亚州",
+    "navoi": "纳沃伊州",
+    "namangan": "纳曼干州",
+    "samarkand": "撒马尔罕州",
+    "surkhandarya": "苏尔汉河州",
+    "syrdarya": "锡尔河州",
+    "tashkent": "塔什干州",
+    "fergana": "费尔干纳州",
+    "khorezm": "花拉子模州",
+    "karakalpakstan": "卡拉卡尔帕克斯坦共和国"
+  }
+}

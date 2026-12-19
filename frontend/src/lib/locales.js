@@ -24,6 +24,9 @@ export const LOCALES = [
   { code: 'hi', name: 'हिन्दी' },
   { code: 'id', name: 'Bahasa Indonesia' },
   { code: 'vi', name: 'Tiếng Việt' },
+  { code: 'zh', name: '中文' },
+  { code: 'ja', name: '日本語' },
+  { code: 'ko', name: '한국어' },
 ];
 
 // Этот язык берём, если нет нужного языка или перевода
