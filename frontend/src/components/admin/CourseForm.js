@@ -11,6 +11,7 @@ import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
 import styles from './Admin.module.css';
 import { ErrorText, useConfirm } from './ConfirmDialog';
+import { OriginalNote, TranslationNotice } from './TranslationNotice';
 
 // У языков и шахмат раздел, уровень и значок не меняются: их задаёт направление курса
 export function CourseForm({ course, onChange }) {
@@ -47,6 +48,8 @@ export function CourseForm({ course, onChange }) {
   return (
     <>
       <form onSubmit={handleSubmit}>
+        <OriginalNote track={course.track} />
+        <TranslationNotice translations={course.translations} />
         <Input label={t.name} name="title" defaultValue={course.title} required minLength={2} maxLength={100} />
         <Textarea
           label={t.description}

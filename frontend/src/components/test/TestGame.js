@@ -2,6 +2,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { Section } from '@/components/ui/Section';
+import { useLocale } from '@/context/LocaleContext';
 import { useSecondsLeft } from '@/hooks/useSecondsLeft';
 import { api } from '@/lib/api';
 import { HeroStage } from './HeroStage';
@@ -13,6 +14,40 @@ const GUARD_MS = 400;
 
 function findNext(attempt) {
   return attempt.questions.find(({ answer }) => !answer)?._id;
+}
+
+// Сменили язык посреди теста: берём с сервера только тексты. Порядок вариантов на всех языках один,
+// поэтому ответы, жизни и открытый вопрос остаются как были
+function useTranslatedQuestions(attemptId, setAttempt) {
+  const { code } = useLocale();
+  const loadedCode = useRef(code);
+
+  useEffect(() => {
+    if (loadedCode.current === code) {
+      return undefined;
+    }
+    let isOld = false;
+    api('GET', `/attempts/${attemptId}`).then(
+      ({ data }) => {
+        if (isOld) {
+          return;
+        }
+        loadedCode.current = code;
+        const texts = new Map(data.questions.map((item) => [item._id, item]));
+        setAttempt((old) => ({
+          ...old,
+          questions: old.questions.map((item) => {
+            const { text, options } = texts.get(item._id);
+            return { ...item, text, options };
+          }),
+        }));
+      },
+      () => {}, // тест можно пройти и на прежнем языке
+    );
+    return () => {
+      isOld = true;
+    };
+  }, [code, attemptId, setAttempt]);
 }
 
 // Вопросы теста. Верно или нет, жизни и алмазы приходят с сервера, здесь их только показываем
@@ -47,19 +82,22 @@ export function TestGame({ initialAttempt, course }) {
     shownAt.current = Date.now();
   }, [questionId]);
 
+  useTranslatedQuestions(attempt._id, setAttempt);
+
   // Сервер засчитал ответ: сравниваем с тем, что было, и показываем разницу
   function showAnswer(summary, answer) {
     setLoss({
       lives: attempt.lives - summary.lives,
       diamonds: attempt.possibleDiamonds - summary.possibleDiamonds,
     });
-    setAttempt({
-      ...attempt,
+    // old, а не attempt: пока ждали ответ, вопросы могли перевестись на другой язык
+    setAttempt((old) => ({
+      ...old,
       ...summary,
-      questions: attempt.questions.map((item) =>
+      questions: old.questions.map((item) =>
         item._id === questionId ? { ...item, answer } : item,
       ),
-    });
+    }));
   }
 
   // Ответ не пришёл. Сам запрос не повторяем, а спрашиваем, успел ли сервер его засчитать

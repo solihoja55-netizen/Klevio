@@ -4,7 +4,7 @@ import { Block } from './Block';
 import { ForeignText } from './ForeignText';
 import styles from './RuleBlock.module.css';
 
-export function RuleBlock({ rule, note, lang }) {
+export function RuleBlock({ rule, note, lang, contentLang }) {
   const { ui } = useLocale();
   return (
     <Block number={1} title={ui.lesson.visual.rule}>
@@ -12,10 +12,10 @@ export function RuleBlock({ rule, note, lang }) {
         {rule.map(({ left, right }, i) => (
           <div key={i} className={styles.row}>
             <dt dir="auto">
-              <ForeignText text={left} lang={lang} />
+              <ForeignText text={left} lang={lang} contentLang={contentLang} />
             </dt>
             <dd dir="auto">
-              <ForeignText text={right} lang={lang} />
+              <ForeignText text={right} lang={lang} contentLang={contentLang} />
             </dd>
           </div>
         ))}
@@ -23,7 +23,7 @@ export function RuleBlock({ rule, note, lang }) {
       <div className={styles.note}>
         <Character hero="bulb" className={styles.hero} decorative />
         <p dir="auto">
-          <ForeignText text={note} lang={lang} />
+          <ForeignText text={note} lang={lang} contentLang={contentLang} />
         </p>
       </div>
     </Block>

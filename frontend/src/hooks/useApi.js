@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
 
 const LOADING = { data: null, meta: null, error: null, isLoading: true };
@@ -6,6 +7,7 @@ const LOADING = { data: null, meta: null, error: null, isLoading: true };
 // Загружает данные при открытии страницы: const { data, error, isLoading, reload } = useApi('/courses').
 // reload начинает заново и показывает загрузку, refresh обновляет данные незаметно
 export function useApi(path) {
+  const { code } = useLocale();
   const [state, setState] = useState(LOADING);
   const [attempt, setAttempt] = useState(0);
   const latest = useRef(0); // номер последнего запроса: ответы на прошлые уже не нужны
@@ -44,6 +46,15 @@ export function useApi(path) {
       }
     }
   }, [path]);
+
+  // Сменили язык интерфейса: сервер пришлёт те же данные с переводом
+  const loadedCode = useRef(code);
+  useEffect(() => {
+    if (loadedCode.current !== code) {
+      loadedCode.current = code;
+      refresh();
+    }
+  }, [code, refresh]);
 
   return { ...state, reload, refresh };
 }

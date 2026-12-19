@@ -9,7 +9,7 @@ export const maxDuration = 60;
 const TIMEOUT_MS = 55 * 1000;
 
 // Передаём только эти заголовки. Поддельные X-Klevio-* и X-Forwarded-For из браузера дальше не идут
-const REQUEST_HEADERS = ['authorization', 'content-type', 'cookie'];
+const REQUEST_HEADERS = ['accept-language', 'authorization', 'content-type', 'cookie'];
 const RESPONSE_HEADERS = ['content-type', 'retry-after', 'ratelimit', 'ratelimit-policy'];
 
 function makeRequestHeaders(request) {

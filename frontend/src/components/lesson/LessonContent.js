@@ -23,6 +23,7 @@ export function LessonContent({ initialLesson, userId }) {
   const t = ui.lesson;
   const { selectCourse, refresh } = useCabinet();
   const [lesson, setLesson] = useState(initialLesson);
+  useEffect(() => setLesson(initialLesson), [initialLesson]); // сменили язык — пришёл перевод
   usePageTitle(lesson.title);
 
   const { course } = lesson;
@@ -78,19 +79,20 @@ function PlainLesson({ lesson, position }) {
   const { ui } = useLocale();
   const t = ui.lesson;
   const { course, words } = lesson;
+  const contentLang = getContentLang({ ...course, contentLocale: lesson.contentLocale });
 
   return (
     <>
       <BackLink href="/learn" text={t.toLessons} />
-      <h1 className={styles.title} lang={getContentLang(course.track)} dir="auto">
+      <h1 className={styles.title} lang={contentLang} dir="auto">
         {lesson.title}
       </h1>
       <p className={styles.position}>{position}</p>
-      <ContentLanguage track={course.track} />
+      <ContentLanguage lang={contentLang} />
       <FavoriteButton lessonId={lesson._id} initialIsFavorite={lesson.isFavorite} />
       <Section>
         {lesson.content.trim() ? (
-          <div lang={getContentLang(course.track)} dir="ltr">
+          <div lang={contentLang} dir="ltr">
             <LessonText text={lesson.content} />
           </div>
         ) : (

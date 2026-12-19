@@ -5,13 +5,14 @@ import { ForeignText } from './ForeignText';
 import styles from './LessonHero.module.css';
 
 // Верх урока: название, главная мысль и сцена с двумя героями.
-// track — курс: у языка могут быть свои фоны.
+// track — курс: у языка могут быть свои фоны. contentLang — язык самого текста.
 // titleAs: в админ-панели это предпросмотр, там h1 уже есть. children — ссылка над названием
 export function LessonHero({
   title,
   visual,
   track,
   lang,
+  contentLang,
   position,
   titleAs: Title = 'h1',
   children,
@@ -22,10 +23,10 @@ export function LessonHero({
         <div className={styles.text}>
           {children}
           <Title className={styles.title} dir="auto">
-            <ForeignText text={title} lang={lang} />
+            <ForeignText text={title} lang={lang} contentLang={contentLang} />
           </Title>
           <p dir="auto">
-            <ForeignText text={visual.lead} lang={lang} />
+            <ForeignText text={visual.lead} lang={lang} contentLang={contentLang} />
           </p>
           {position && <p className={styles.position}>{position}</p>}
         </div>

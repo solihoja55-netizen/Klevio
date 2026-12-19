@@ -30,6 +30,8 @@ async function sendOnce(method, path, { body, token, keepalive }) {
       method,
       keepalive,
       headers: {
+        // На этом языке сервер пришлёт тексты уроков
+        'Accept-Language': document.documentElement.lang,
         ...(body && { 'Content-Type': 'application/json' }),
         ...(token && { Authorization: `Bearer ${token}` }),
       },

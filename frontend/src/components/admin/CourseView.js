@@ -20,6 +20,7 @@ import { CourseForm } from './CourseForm';
 import courseStyles from './CourseView.module.css';
 import { HeroIcon } from './HeroIcon';
 import { StatusTag } from './StatusTag';
+import { hasOutdated } from './TranslationNotice';
 
 // Какой статус можно поставить из нынешнего
 const NEXT_STATUSES = {
@@ -188,9 +189,12 @@ function Lessons({ course, onChange }) {
               {index + 1}
             </span>
             <span className={styles.itemText}>
-              <strong>{lesson.title}</strong>
+              <strong dir="auto">{lesson.title}</strong>
               <span>{describe(lesson, locale)}</span>
             </span>
+            {hasOutdated(lesson.translations) && (
+              <span className={`${styles.tag} ${styles.warm}`}>{ui.admin.translation.tag}</span>
+            )}
             {draftIds.includes(lesson._id) && (
               <span className={`${styles.tag} ${styles.warm}`}>{t.draft}</span>
             )}
