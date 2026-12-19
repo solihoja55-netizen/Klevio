@@ -61,8 +61,15 @@ export function createLocale(code, ui) {
     return ui.names[text] ?? text;
   }
 
-  // Апостроф пишут по-разному: o‘zbek, oʻzbek, o'zbek. Для поиска это одно и то же
-  const simplify = (text) => text.toLocaleLowerCase(code).replace(/[ʻʼ‘’`]/g, "'");
+  // Для поиска o‘zbek, oʻzbek и o'zbek — одно и то же, как и español с espanol.
+  // normalize('NFD') отделяет от буквы её значки, а ı — турецкая i без точки
+  const simplify = (text) =>
+    text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/ı/g, 'i')
+      .replace(/[ʻʼ‘’`]/g, "'");
 
   function matches(text, query) {
     return simplify(text).includes(simplify(query));

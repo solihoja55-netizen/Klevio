@@ -27,6 +27,7 @@ export function getIntlData(code) {
   };
 }
 
+// « at »: в азербайджанском Node.js забыл перевести это слово, вместо него ставим запятую
 // { pattern: '{day}-{month}, {hour}:{minute}', months: ['yanvar', …] }
 function getDateData(code, options) {
   const formatter = new Intl.DateTimeFormat(code, { ...options, timeZone: 'UTC', hourCycle: 'h23' });
@@ -35,7 +36,7 @@ function getDateData(code, options) {
   );
   return {
     pattern: year[0]
-      .map(({ type, value }) => (type === 'literal' ? value : `{${type}}`))
+      .map(({ type, value }) => (type === 'literal' ? value.replace(' at ', ', ') : `{${type}}`))
       .join(''),
     months: year.map((parts) => parts.find(({ type }) => type === 'month')?.value),
   };

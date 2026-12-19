@@ -337,6 +337,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Test javobi variant raqami bo'yicha tekshiriladi. Variantlar hamma tilda bir xil aralashtiriladi, til test o'rtasida almashsa ham hech narsa buzilmaydi.
 - Interfeys tili almashganda `useApi` ma'lumotni o'zi qayta so'raydi.
 - Ingliz va ispan A0 kursining birinchi darsida qoidadan keyin «Весь алфавит» bloki turadi (`AlphabetBlock`).
+- Yangi interfeys tili qo'shilganda faqat lug'at tarjima qilinadi. Harf nomlari (`alphabets.json`, faqat ru va uz) va darslar tarjima qilinmaydi: harf nomi ko'rinmaydi, dars ruscha chiqadi.
 - CSS'da `left/right` o'rniga `inline-start/inline-end`, strelkalarga `.arrow` klassi. Doska va grafiklar doim `dir="ltr"`.
 - Har o'zgarishdan keyin: `npm run check-locales`.
 
