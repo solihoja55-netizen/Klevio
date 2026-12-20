@@ -22,7 +22,7 @@ const visualSchema = new Schema(
     note: String, // что важно запомнить
     // Буквы урока. default: undefined — в остальных уроках пустой список не появится
     letters: { type: [String], default: undefined },
-    // Рисунок: { type: "grid", rows, … }. У каждого вида свои поля, их проверяет lessonFigureValidator
+    // Рисунок или код: { type: "grid", rows, … }. У каждого вида свои поля, их проверяет lessonFigureValidator
     figure: Schema.Types.Mixed,
     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
     reading: {

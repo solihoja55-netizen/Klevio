@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-// Рисунок к уроку математики: visual.figure. Рисует его LessonFigure на фронтенде
+// Рисунок к уроку математики или код к уроку IT: visual.figure.
+// На фронтенде рисунок показывает LessonFigure, код показывает CodeWindow
 const whole = (min, max) => z.number().int().min(min).max(max);
 const coordinate = z.number().min(-1000).max(1000);
 const text = z.string().trim().min(1).max(30);
@@ -90,6 +91,14 @@ export const lessonFigureSchema = z.discriminatedUnion(
         .array(z.strictObject({ x: coordinate, y: coordinate, text: text.optional() }))
         .max(10)
         .optional(),
+    }),
+    // html и js ученик меняет и запускает прямо в уроке. Остальное показываем с готовым output
+    z.strictObject({
+      type: z.literal('code'),
+      language: z.enum(['html', 'js', 'jsx', 'python', 'sql', 'shell', 'json', 'text']),
+      file: z.string().trim().min(1).max(40),
+      code: z.string().min(1).max(4000),
+      output: z.string().min(1).max(2000).optional(),
     }),
   ],
   'Неизвестный вид рисунка',
