@@ -2,7 +2,7 @@
   "course": {
     "track": "en",
     "level": "A1",
-    "description": "Вы научитесь рассказывать о своём дне, доме и семье, задавать вопросы, называть время и делать заказ в кафе."
+    "description": "Вы научитесь рассказывать о своём дне, доме и друзьях, задавать вопросы, спрашивать дорогу и делать заказ в кафе."
   },
   "lessons": [
     {
@@ -168,6 +168,178 @@
             {
               "text": "We talk in the evening.",
               "translation": "Мы разговариваем вечером."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "He works: окончание -s",
+      "content": "# He works: окончание -s\n\n## Как писать\n\n| Глагол | he, she, it | Правило |\n| --- | --- | --- |\n| work | works | обычно просто s |\n| watch, wash | watches, washes | после ch, sh, s, x добавляем es |\n| go, do | goes, does | после o добавляем es |\n| study, fly | studies, flies | согласная + y даёт ies |\n| play, buy | plays, buys | гласная + y не меняется |\n| have | has | запомнить |\n\n## Как читать\n\n- с: *works, sleeps*\n- з: *plays, goes*\n- из: *watches, washes*\n\nСлово *does* читается «даз», а не «доуз».\n\n## Кто прячется за именем\n\n*Ali* это he, *my sister* это she, *the bus* это it. Значит: *My sister work**s**. The bus stop**s** here.*\n\nА *Ali and Anna* это they: *Ali and Anna **work***.",
+      "words": [
+        {
+          "word": "go",
+          "translation": "идти, ходить",
+          "picture": "🚶"
+        },
+        {
+          "word": "teach",
+          "translation": "преподавать",
+          "picture": "👩‍🏫"
+        },
+        {
+          "word": "fly",
+          "translation": "летать",
+          "picture": "✈️"
+        },
+        {
+          "word": "wash",
+          "translation": "мыть",
+          "picture": "🧼"
+        },
+        {
+          "word": "carry",
+          "translation": "носить",
+          "picture": "🧺"
+        },
+        {
+          "word": "sleep",
+          "translation": "спать",
+          "picture": "😴"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "My brother ___ football.",
+            "options": [
+              "plays",
+              "play",
+              "plaies"
+            ],
+            "correct": 0,
+            "explanation": "Гласная + y: просто s."
+          },
+          {
+            "text": "She ___ English at school.",
+            "options": [
+              "studies",
+              "study",
+              "studys"
+            ],
+            "correct": 0,
+            "explanation": "Согласная + y даёт ies."
+          },
+          {
+            "text": "The bus ___ at nine.",
+            "options": [
+              "goes",
+              "gos",
+              "go"
+            ],
+            "correct": 0,
+            "explanation": "После o добавляем es."
+          },
+          {
+            "text": "Ali and Anna ___ in London.",
+            "options": [
+              "lives",
+              "live",
+              "livies"
+            ],
+            "correct": 1,
+            "explanation": "Они: they, без s."
+          },
+          {
+            "text": "He ___ two cats.",
+            "options": [
+              "has",
+              "have",
+              "haves"
+            ],
+            "correct": 0,
+            "explanation": "Особая форма."
+          },
+          {
+            "text": "Как читается es в watches?",
+            "options": [
+              "из",
+              "с",
+              "ес"
+            ],
+            "correct": 0,
+            "explanation": "Watches: «уочиз»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "День героя",
+          "description": "Выберите героя фильма или игры и опишите его обычный день в десяти предложениях с he или she. Подчеркните каждую -s.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "robot",
+        "friend": "calc",
+        "bubble": "He *works*. She *sleeps*. It *beeps*!",
+        "lead": "Второй урок о Present Simple: маленькая буква s для he, she, it.",
+        "rule": [
+          {
+            "left": "he, she, it",
+            "right": "works, plays"
+          },
+          {
+            "left": "после s, sh, ch, x, o",
+            "right": "watches, goes"
+          },
+          {
+            "left": "согласная + y",
+            "right": "studies"
+          },
+          {
+            "left": "have",
+            "right": "has"
+          }
+        ],
+        "note": "Забыть -s это самая частая ошибка в английском. Проверяйте каждое he и she.",
+        "examples": [
+          {
+            "text": "He works in a bank.",
+            "translation": "Он работает в банке.",
+            "picture": "🏦"
+          },
+          {
+            "text": "She watches films.",
+            "translation": "Она смотрит фильмы.",
+            "picture": "🎬"
+          },
+          {
+            "text": "The baby cries.",
+            "translation": "Малыш плачет.",
+            "picture": "👶"
+          }
+        ],
+        "reading": {
+          "title": "Семья Смит",
+          "lines": [
+            {
+              "text": "Mr Smith teaches music.",
+              "translation": "Мистер Смит преподаёт музыку."
+            },
+            {
+              "text": "Mrs Smith flies a plane.",
+              "translation": "Миссис Смит водит самолёт."
+            },
+            {
+              "text": "Their son watches TV and eats pizza.",
+              "translation": "Их сын смотрит телевизор и ест пиццу."
+            },
+            {
+              "text": "And who washes the plates? The dog does!",
+              "translation": "А кто моет тарелки? Собака!"
             }
           ]
         }
@@ -504,6 +676,351 @@
             {
               "text": "When do you have time?",
               "translation": "Когда у тебя есть время?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Вопросы с What, Where, When, Who",
+      "content": "# Вопросы с What, Where, When, Who\n\n## Порядок слов\n\n| Вопрос | Помощник | Кто | Глагол |\n| --- | --- | --- | --- |\n| Where | do | you | live? |\n| When | does | she | work? |\n| What | do | they | eat? |\n| How often | does | he | call? |\n\n## С to be помощник не нужен\n\n*Where **is** he? What **is** this? When **are** you free?*\n\n## Who: особый случай\n\n- **Who lives** here? Кто здесь живёт? (спрашиваем, кто это делает)\n- **Who do you know** here? Кого ты здесь знаешь?\n\n## Вопросы с How\n\n| Вопрос | Перевод |\n| --- | --- |\n| how old | сколько лет |\n| how often | как часто |\n| how long | как долго |\n| how far | как далеко |\n| how much | сколько стоит |\n\n**What do you do?** почти всегда вопрос о профессии: «Кем вы работаете?»",
+      "words": [
+        {
+          "word": "what",
+          "translation": "что, какой",
+          "picture": "❓"
+        },
+        {
+          "word": "where",
+          "translation": "где, куда",
+          "picture": "🗺️"
+        },
+        {
+          "word": "when",
+          "translation": "когда",
+          "picture": "📅"
+        },
+        {
+          "word": "who",
+          "translation": "кто",
+          "picture": "👤"
+        },
+        {
+          "word": "how often",
+          "translation": "как часто",
+          "picture": "🔁"
+        },
+        {
+          "word": "which",
+          "translation": "который",
+          "picture": "🔀"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Where ___ she work?",
+            "options": [
+              "do",
+              "does",
+              "is"
+            ],
+            "correct": 1,
+            "explanation": "С she помощник does."
+          },
+          {
+            "text": "Какой вопрос правильный?",
+            "options": [
+              "When you get up?",
+              "When do you get up?",
+              "When get you up?"
+            ],
+            "correct": 1,
+            "explanation": "Нужен помощник do."
+          },
+          {
+            "text": "Who ___ here? (Кто здесь живёт)",
+            "options": [
+              "does live",
+              "live do",
+              "lives"
+            ],
+            "correct": 2,
+            "explanation": "Без помощника, с -s."
+          },
+          {
+            "text": "___ do you go there? Twice a week.",
+            "options": [
+              "How old",
+              "How often",
+              "Who"
+            ],
+            "correct": 1,
+            "explanation": "Ответ о частоте."
+          },
+          {
+            "text": "What do you do? — о чём вопрос?",
+            "options": [
+              "О здоровье",
+              "О профессии",
+              "О времени"
+            ],
+            "correct": 1,
+            "explanation": "Кем вы работаете."
+          },
+          {
+            "text": "Where ___ my keys?",
+            "options": [
+              "are",
+              "does",
+              "do"
+            ],
+            "correct": 0,
+            "explanation": "Это to be, ключей несколько."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Интервью со звездой",
+          "description": "Напишите десять вопросов известному человеку: с What, Where, When, Who, How often, How long. На пять придумайте ответы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "globe",
+        "friend": "queen",
+        "bubble": "*What*? *Where*? *When*? So many questions!",
+        "lead": "Узнаём подробности, а не только «да» или «нет».",
+        "rule": [
+          {
+            "left": "слово + do, does + кто + глагол",
+            "right": "What do you do?"
+          },
+          {
+            "left": "Where",
+            "right": "где, куда"
+          },
+          {
+            "left": "How often",
+            "right": "как часто"
+          },
+          {
+            "left": "Who + глагол с -s",
+            "right": "Who lives here?"
+          }
+        ],
+        "note": "Если спрашиваем «кто это делает», помощник do не нужен.",
+        "examples": [
+          {
+            "text": "Where do you live?",
+            "translation": "Где ты живёшь?",
+            "picture": "🏠"
+          },
+          {
+            "text": "What time does it start?",
+            "translation": "Во сколько это начинается?",
+            "picture": "🕗"
+          },
+          {
+            "text": "Who knows the answer?",
+            "translation": "Кто знает ответ?",
+            "picture": "🙋"
+          }
+        ],
+        "reading": {
+          "title": "Интервью",
+          "lines": [
+            {
+              "text": "Where do you live?",
+              "translation": "Где вы живёте?"
+            },
+            {
+              "text": "I live on a ship.",
+              "translation": "Я живу на корабле."
+            },
+            {
+              "text": "What do you do there?",
+              "translation": "Чем вы там занимаетесь?"
+            },
+            {
+              "text": "I cook. And the captain cries: I put a lot of onion!",
+              "translation": "Готовлю. А капитан плачет: я кладу много лука!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Мой день",
+      "content": "# Мой день\n\n## День по шагам\n\n| Утро | День | Вечер |\n| --- | --- | --- |\n| wake up просыпаться | go to school идти в школу | come home приходить домой |\n| get up вставать | have lunch обедать | do homework делать уроки |\n| have a shower принимать душ | have lessons учиться | have dinner ужинать |\n| have breakfast завтракать | play football играть в футбол | go to bed ложиться |\n\n## Have делает многое\n\nПо-русски «завтракать, обедать, мыться», по-английски всё это **have**: *have breakfast, have lunch, have a shower*.\n\n## Wake up и get up\n\n**Wake up** открыть глаза. **Get up** встать с кровати. Между ними может пройти час.\n\n## Связываем рассказ\n\n**First** сначала → **then** потом → **after that** после этого → **finally** наконец\n\n## Go home\n\n*go **to** school, go **to** work*, но *go **home*** без to.",
+      "words": [
+        {
+          "word": "get up",
+          "translation": "вставать",
+          "picture": "⏰"
+        },
+        {
+          "word": "breakfast",
+          "translation": "завтрак",
+          "picture": "🥞"
+        },
+        {
+          "word": "lunch",
+          "translation": "обед",
+          "picture": "🥪"
+        },
+        {
+          "word": "dinner",
+          "translation": "ужин",
+          "picture": "🍝"
+        },
+        {
+          "word": "go to bed",
+          "translation": "ложиться спать",
+          "picture": "🛏️"
+        },
+        {
+          "word": "homework",
+          "translation": "домашняя работа",
+          "picture": "📝"
+        },
+        {
+          "word": "shower",
+          "translation": "душ",
+          "picture": "🚿"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I ___ breakfast at eight.",
+            "options": [
+              "eat a",
+              "do",
+              "have"
+            ],
+            "correct": 2,
+            "explanation": "Have breakfast."
+          },
+          {
+            "text": "She ___ up at six.",
+            "options": [
+              "get",
+              "gets",
+              "goes"
+            ],
+            "correct": 1,
+            "explanation": "Get up, с she нужна -s."
+          },
+          {
+            "text": "Что идёт первым?",
+            "options": [
+              "wake up",
+              "get up",
+              "have breakfast"
+            ],
+            "correct": 0,
+            "explanation": "Сначала открываем глаза."
+          },
+          {
+            "text": "After school I go ___.",
+            "options": [
+              "home",
+              "at home",
+              "to home"
+            ],
+            "correct": 0,
+            "explanation": "Go home без to."
+          },
+          {
+            "text": "He ___ his homework in the evening.",
+            "options": [
+              "does",
+              "has",
+              "makes"
+            ],
+            "correct": 0,
+            "explanation": "Do homework."
+          },
+          {
+            "text": "Finally значит:",
+            "options": [
+              "наконец",
+              "сначала",
+              "потом"
+            ],
+            "correct": 0,
+            "explanation": "Последний шаг рассказа."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой день и день робота",
+          "description": "Опишите свой день в восьми предложениях со словами first, then, after that, finally. Потом в пяти предложениях день робота или кота.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "morning",
+        "hero": "bulb",
+        "friend": "book",
+        "bubble": "I *get up* at seven. Well… at eight.",
+        "lead": "Рассказываем о дне по порядку.",
+        "rule": [
+          {
+            "left": "get up, go to bed",
+            "right": "вставать, ложиться"
+          },
+          {
+            "left": "have breakfast",
+            "right": "завтракать"
+          },
+          {
+            "left": "first, then, after that",
+            "right": "сначала, потом, после этого"
+          }
+        ],
+        "note": "С завтраком, обедом и ужином нет артикля: have breakfast.",
+        "examples": [
+          {
+            "text": "I get up at seven.",
+            "translation": "Я встаю в семь.",
+            "picture": "⏰"
+          },
+          {
+            "text": "Then I have breakfast.",
+            "translation": "Потом я завтракаю.",
+            "picture": "🥞"
+          },
+          {
+            "text": "She goes to bed late.",
+            "translation": "Она ложится поздно.",
+            "picture": "🌙"
+          }
+        ],
+        "reading": {
+          "title": "День кота",
+          "lines": [
+            {
+              "text": "First, my cat gets up at five.",
+              "translation": "Сначала мой кот встаёт в пять."
+            },
+            {
+              "text": "Then he wakes me up.",
+              "translation": "Потом он будит меня."
+            },
+            {
+              "text": "After that he has breakfast and goes to bed.",
+              "translation": "После этого он завтракает и ложится спать."
+            },
+            {
+              "text": "And I go to work.",
+              "translation": "А я иду на работу."
             }
           ]
         }
@@ -853,6 +1370,350 @@
             {
               "text": "It finishes at quarter past nine.",
               "translation": "Он заканчивается в четверть десятого."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "In, on, at: когда",
+      "content": "# In, on, at: когда\n\n## Представьте мишень\n\n| Предлог | Что | Примеры |\n| --- | --- | --- |\n| **at** точка | время на часах | at 7:30, at noon, at midnight |\n| **on** день | день и дата | on Monday, on 5 May, on my birthday |\n| **in** период | часть дня, месяц, сезон, год | in the morning, in May, in summer, in 2026 |\n\n## Запомнить отдельно\n\n- **at** night, ночью\n- **at the weekend**, на выходных (в США *on the weekend*)\n- **at** Christmas, на Рождество\n\n## Когда есть день и часть дня\n\nПобеждает день: ***on** Monday morning*, в понедельник утром.\n\n## Без предлога\n\n*every day, next week, last year, this evening, tomorrow*\n\n## От и до\n\n**from** nine **to** five: с девяти до пяти. **before** до, **after** после, **until** до (какого-то момента).",
+      "words": [
+        {
+          "word": "month",
+          "translation": "месяц",
+          "picture": "🗓️"
+        },
+        {
+          "word": "date",
+          "translation": "дата",
+          "picture": "📅"
+        },
+        {
+          "word": "weekend",
+          "translation": "выходные",
+          "picture": "🏖️"
+        },
+        {
+          "word": "midnight",
+          "translation": "полночь",
+          "picture": "🕛"
+        },
+        {
+          "word": "noon",
+          "translation": "полдень",
+          "picture": "🌞"
+        },
+        {
+          "word": "next",
+          "translation": "следующий",
+          "picture": "⏭️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "The lesson is ___ nine o'clock.",
+            "options": [
+              "at",
+              "on",
+              "in"
+            ],
+            "correct": 0,
+            "explanation": "Точное время."
+          },
+          {
+            "text": "My birthday is ___ 5 May.",
+            "options": [
+              "on",
+              "in",
+              "at"
+            ],
+            "correct": 0,
+            "explanation": "Дата."
+          },
+          {
+            "text": "It's cold ___ winter.",
+            "options": [
+              "in",
+              "at",
+              "on"
+            ],
+            "correct": 0,
+            "explanation": "Время года."
+          },
+          {
+            "text": "I'm free ___ Sunday morning.",
+            "options": [
+              "at",
+              "in",
+              "on"
+            ],
+            "correct": 2,
+            "explanation": "Побеждает день."
+          },
+          {
+            "text": "See you ___ next Monday!",
+            "options": [
+              "без предлога",
+              "in",
+              "on"
+            ],
+            "correct": 0,
+            "explanation": "С next предлога нет."
+          },
+          {
+            "text": "Owls don't sleep ___ night.",
+            "options": [
+              "on",
+              "in",
+              "at"
+            ],
+            "correct": 2,
+            "explanation": "Устойчиво: at night."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой календарь",
+          "description": "Напишите десять предложений о своих планах и привычках. Используйте at, on и in не меньше трёх раз каждый.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "flask",
+        "bubble": "*At* nine *on* Monday *in* May!",
+        "lead": "Три маленьких слова о времени: от точного к широкому.",
+        "rule": [
+          {
+            "left": "at",
+            "right": "часы: at nine"
+          },
+          {
+            "left": "on",
+            "right": "дни и даты: on Monday"
+          },
+          {
+            "left": "in",
+            "right": "месяцы, годы, части дня: in May"
+          },
+          {
+            "left": "at night, at the weekend",
+            "right": "запомнить"
+          }
+        ],
+        "note": "С next, last, every, today предлога нет: next Monday.",
+        "examples": [
+          {
+            "text": "The film starts at six.",
+            "translation": "Фильм начинается в шесть.",
+            "picture": "🎬"
+          },
+          {
+            "text": "I was born in July.",
+            "translation": "Я родился в июле.",
+            "picture": "🎂"
+          },
+          {
+            "text": "See you on Friday!",
+            "translation": "Увидимся в пятницу!",
+            "picture": "👋"
+          }
+        ],
+        "reading": {
+          "title": "Когда встретимся?",
+          "lines": [
+            {
+              "text": "Are you free on Friday?",
+              "translation": "Ты свободен в пятницу?"
+            },
+            {
+              "text": "No, I work on Fridays.",
+              "translation": "Нет, по пятницам я работаю."
+            },
+            {
+              "text": "At the weekend?",
+              "translation": "На выходных?"
+            },
+            {
+              "text": "In the morning I sleep, in the evening I eat. Call me at noon!",
+              "translation": "Утром я сплю, вечером ем. Звони в полдень!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Порядковые числа и даты",
+      "content": "# Порядковые числа и даты\n\n| Число | Порядковое | Число | Порядковое |\n| --- | --- | --- | --- |\n| 1 | first (1st) | 9 | ninth |\n| 2 | second (2nd) | 10 | tenth |\n| 3 | third (3rd) | 12 | twelfth |\n| 4 | fourth (4th) | 20 | twentieth |\n| 5 | fifth | 21 | twenty-first |\n| 8 | eighth | 30 | thirtieth |\n\nПеред порядковым числом обычно стоит **the**: *the second door*.\n\n## Даты\n\n| Пишем | Говорим |\n| --- | --- |\n| 5 May (Британия) | the fifth of May |\n| May 5 (США) | May fifth |\n\nОсторожно с цифрами! **05/06/2026** в Британии это 5 июня, а в США 6 мая.\n\n## Вопросы\n\n- **What's the date today?** Какое сегодня число?\n- **When is your birthday?** *It's on the ninth of March.*\n\n## Этажи\n\nВ Британии первый этаж называют **ground floor**, а *first floor* это уже наш второй.",
+      "words": [
+        {
+          "word": "first",
+          "translation": "первый",
+          "picture": "🥇"
+        },
+        {
+          "word": "second",
+          "translation": "второй",
+          "picture": "🥈"
+        },
+        {
+          "word": "third",
+          "translation": "третий",
+          "picture": "🥉"
+        },
+        {
+          "word": "floor",
+          "translation": "этаж, пол",
+          "picture": "🏢"
+        },
+        {
+          "word": "last",
+          "translation": "последний",
+          "picture": "🏁"
+        },
+        {
+          "word": "century",
+          "translation": "век",
+          "picture": "⏳"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "3rd читается:",
+            "options": [
+              "threeth",
+              "third",
+              "three"
+            ],
+            "correct": 1,
+            "explanation": "Особая форма."
+          },
+          {
+            "text": "Как написать «пятый»?",
+            "options": [
+              "fivth",
+              "fifth",
+              "fiveth"
+            ],
+            "correct": 1,
+            "explanation": "Five меняется на fif."
+          },
+          {
+            "text": "22nd это:",
+            "options": [
+              "twenty-two",
+              "twenty-second",
+              "twentieth-two"
+            ],
+            "correct": 1,
+            "explanation": "Меняется только последняя часть."
+          },
+          {
+            "text": "When is your birthday?",
+            "options": [
+              "It's on the ninth of March.",
+              "It's ninth years.",
+              "It's at March."
+            ],
+            "correct": 0,
+            "explanation": "С датой on."
+          },
+          {
+            "text": "First floor в Британии по-нашему:",
+            "options": [
+              "первый этаж",
+              "подвал",
+              "второй этаж"
+            ],
+            "correct": 2,
+            "explanation": "Внизу ground floor."
+          },
+          {
+            "text": "___ second door, please.",
+            "options": [
+              "The",
+              "An",
+              "A"
+            ],
+            "correct": 0,
+            "explanation": "С порядковыми обычно the."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Важные даты",
+          "description": "Запишите словами восемь дат: дни рождения родных, праздники, начало учёбы. Составьте с ними предложения.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "numbers",
+        "hero": "calc",
+        "friend": "globe",
+        "bubble": "I'm *first*! And you are… *second*.",
+        "lead": "Первый, второй, третий, и как назвать дату.",
+        "rule": [
+          {
+            "left": "1st, 2nd, 3rd",
+            "right": "first, second, third"
+          },
+          {
+            "left": "остальные",
+            "right": "+ th: fourth, sixth"
+          },
+          {
+            "left": "20th, 21st",
+            "right": "twentieth, twenty-first"
+          },
+          {
+            "left": "5 May",
+            "right": "the fifth of May"
+          }
+        ],
+        "note": "Осторожно в написании: fifth, eighth, ninth, twelfth.",
+        "examples": [
+          {
+            "text": "Today is the first of June.",
+            "translation": "Сегодня первое июня.",
+            "picture": "📅"
+          },
+          {
+            "text": "He lives on the third floor.",
+            "translation": "Он живёт на третьем этаже.",
+            "picture": "🏢"
+          },
+          {
+            "text": "It's her tenth birthday.",
+            "translation": "Это её десятый день рождения.",
+            "picture": "🎂"
+          }
+        ],
+        "reading": {
+          "title": "Гонка",
+          "lines": [
+            {
+              "text": "The rabbit is first.",
+              "translation": "Кролик первый."
+            },
+            {
+              "text": "The dog is second.",
+              "translation": "Собака вторая."
+            },
+            {
+              "text": "The horse is third.",
+              "translation": "Лошадь третья."
+            },
+            {
+              "text": "And the turtle? Last! But it is very happy: it has a pizza.",
+              "translation": "А черепаха? Последняя! Но очень довольна: у неё пицца."
             }
           ]
         }
@@ -1213,6 +2074,178 @@
       }
     },
     {
+      "title": "Притяжательное 's",
+      "content": "# Притяжательное 's\n\n## Где ставить апостроф\n\n| Хозяин | Как | Пример |\n| --- | --- | --- |\n| один | 's | my sister**'s** room |\n| много, уже есть -s | ' | my sister**s'** room |\n| много, без -s | 's | the children**'s** room |\n| двое вместе | 's у последнего | Ali and Anna**'s** house |\n\nОдин апостроф меняет число людей: *sister's* одна сестра, *sisters'* несколько.\n\n## Предмет или человек\n\nО людях и животных *'s*: *the cat's tail*. О вещах чаще **of**: *the colour **of** the car*.\n\n## Слова без предмета\n\n| my book | mine |\n| --- | --- |\n| your book | yours |\n| his book | his |\n| her book | hers |\n| our book | ours |\n| their book | theirs |\n\n*This isn't my pen. It's **yours**.* Здесь апострофа нет никогда!",
+      "words": [
+        {
+          "word": "whose",
+          "translation": "чей",
+          "picture": "❓"
+        },
+        {
+          "word": "mine",
+          "translation": "мой (без предмета)",
+          "picture": "🙋"
+        },
+        {
+          "word": "yours",
+          "translation": "твой, ваш",
+          "picture": "👉"
+        },
+        {
+          "word": "bike",
+          "translation": "велосипед",
+          "picture": "🚲"
+        },
+        {
+          "word": "umbrella",
+          "translation": "зонт",
+          "picture": "☂️"
+        },
+        {
+          "word": "wallet",
+          "translation": "кошелёк",
+          "picture": "👛"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Машина Али:",
+            "options": [
+              "Ali's car",
+              "car Ali's",
+              "Alis car"
+            ],
+            "correct": 0,
+            "explanation": "Один хозяин: 's."
+          },
+          {
+            "text": "Комната двух сестёр:",
+            "options": [
+              "my sisters' room",
+              "my sister's room",
+              "my sisters room's"
+            ],
+            "correct": 0,
+            "explanation": "Апостроф после -s."
+          },
+          {
+            "text": "___ phone is this?",
+            "options": [
+              "Who's",
+              "Who",
+              "Whose"
+            ],
+            "correct": 2,
+            "explanation": "Who's это who is."
+          },
+          {
+            "text": "It isn't my pen. It's ___.",
+            "options": [
+              "your's",
+              "yours",
+              "your"
+            ],
+            "correct": 1,
+            "explanation": "Без предмета и без апострофа."
+          },
+          {
+            "text": "Игрушки детей:",
+            "options": [
+              "the children toys",
+              "the childrens' toys",
+              "the children's toys"
+            ],
+            "correct": 2,
+            "explanation": "Children без -s."
+          },
+          {
+            "text": "Anna's here значит:",
+            "options": [
+              "Анна здесь",
+              "Это Аннино",
+              "Анны здесь нет"
+            ],
+            "correct": 0,
+            "explanation": "Здесь 's это is."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Чьи это вещи?",
+          "description": "Опишите десять вещей дома: чьи они. Используйте 's, s', а в трёх предложениях mine, hers или ours.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "paint",
+        "friend": "pig",
+        "bubble": "*Pixel's* pencil. Not yours!",
+        "lead": "Чья вещь? Одна буква и апостроф.",
+        "rule": [
+          {
+            "left": "один хозяин",
+            "right": "+ 's: Ali's bag"
+          },
+          {
+            "left": "много хозяев на -s",
+            "right": "+ ': my parents' car"
+          },
+          {
+            "left": "Whose…?",
+            "right": "Чей…?"
+          },
+          {
+            "left": "mine, yours",
+            "right": "мой, твой (без предмета)"
+          }
+        ],
+        "note": "Ali's может значить и «Али есть»: Ali's here. Смотрите на следующее слово.",
+        "examples": [
+          {
+            "text": "This is Anna's bike.",
+            "translation": "Это велосипед Анны.",
+            "picture": "🚲"
+          },
+          {
+            "text": "Whose book is this?",
+            "translation": "Чья это книга?",
+            "picture": "📕"
+          },
+          {
+            "text": "It's mine!",
+            "translation": "Моя!",
+            "picture": "🙋"
+          }
+        ],
+        "reading": {
+          "title": "Бюро находок",
+          "lines": [
+            {
+              "text": "Whose umbrella is this?",
+              "translation": "Чей это зонт?"
+            },
+            {
+              "text": "It's my father's.",
+              "translation": "Моего папы."
+            },
+            {
+              "text": "And whose wallet is this?",
+              "translation": "А чей это кошелёк?"
+            },
+            {
+              "text": "It's mine! Is there any money in it? No? Yes, it's mine.",
+              "translation": "Мой! В нём есть деньги? Нет? Да, точно мой."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "There is, there are",
       "content": "# There is, there are\n\nКогда хотим сказать, что где-то **что-то есть**, начинаем с **there is** или **there are**.\n\n| | Один | Много |\n| --- | --- | --- |\n| Да | There is a park. | There are shops. |\n| Нет | There isn't a park. | There aren't any shops. |\n| Вопрос | Is there a park? | Are there any shops? |\n\nВ отрицаниях и вопросах с множественным числом обычно добавляют **any**.\n\n## There и it\n\nСначала говорим, что предмет есть, потом описываем его:\n\n> There is a lamp in my room. **It** is yellow.",
       "words": [
@@ -1375,6 +2408,178 @@
             {
               "text": "Is there a school? Yes, there is!",
               "translation": "А школа есть? Да, есть!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Is there? Are there?",
+      "content": "# Is there? Are there?\n\n| | Один | Много |\n| --- | --- | --- |\n| Да | There **is a** park. | There **are some** parks. |\n| Нет | There **isn't a** park. | There **aren't any** parks. |\n| Вопрос | **Is there a** park? | **Are there any** parks? |\n\n## Короткие ответы\n\n- Is there a bank? *Yes, **there is**. No, **there isn't**.*\n- Are there any shops? *Yes, **there are**. No, **there aren't**.*\n\n## Сколько\n\n**How many** chairs **are there**? *There are six.*\n\n## There или it\n\nСначала говорим, что предмет есть, потом рассказываем о нём:\n\n> **There is** a café in our street. **It is** very small.\n\n## Вежливое начало\n\n**Excuse me** (извините) перед вопросом к незнакомцу. *Sorry* говорят, когда уже наступили на ногу.",
+      "words": [
+        {
+          "word": "pharmacy",
+          "translation": "аптека",
+          "picture": "💊"
+        },
+        {
+          "word": "museum",
+          "translation": "музей",
+          "picture": "🏛️"
+        },
+        {
+          "word": "bus stop",
+          "translation": "остановка",
+          "picture": "🚏"
+        },
+        {
+          "word": "seat",
+          "translation": "место, сиденье",
+          "picture": "💺"
+        },
+        {
+          "word": "street",
+          "translation": "улица",
+          "picture": "🛣️"
+        },
+        {
+          "word": "any",
+          "translation": "какие-нибудь, никаких",
+          "picture": "❔"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ a bus stop near here?",
+            "options": [
+              "Are there",
+              "There is it",
+              "Is there"
+            ],
+            "correct": 2,
+            "explanation": "Один предмет."
+          },
+          {
+            "text": "Are there ___ cafés?",
+            "options": [
+              "some a",
+              "any",
+              "a"
+            ],
+            "correct": 1,
+            "explanation": "Вопрос и много."
+          },
+          {
+            "text": "There aren't any seats значит:",
+            "options": [
+              "Есть одно место",
+              "Мест нет",
+              "Мест много"
+            ],
+            "correct": 1,
+            "explanation": "Отрицание."
+          },
+          {
+            "text": "Is there a park? Yes, ___.",
+            "options": [
+              "it is",
+              "there is",
+              "is there"
+            ],
+            "correct": 1,
+            "explanation": "Короткий ответ."
+          },
+          {
+            "text": "There is a museum. ___ is old.",
+            "options": [
+              "There",
+              "It",
+              "They"
+            ],
+            "correct": 1,
+            "explanation": "Рассказываем о нём: it."
+          },
+          {
+            "text": "How many rooms ___ there?",
+            "options": [
+              "do",
+              "is",
+              "are"
+            ],
+            "correct": 2,
+            "explanation": "Комнат много."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Город мечты",
+          "description": "Опишите выдуманный город: пять предложений о том, что там есть, и пять о том, чего нет. Потом три вопроса туриста с ответами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "pig",
+        "friend": "globe",
+        "bubble": "*Is there* a bank here? I'm a piggy bank!",
+        "lead": "Второй урок о there is: спрашиваем и говорим «нет».",
+        "rule": [
+          {
+            "left": "Is there a…?",
+            "right": "Есть ли (один)?"
+          },
+          {
+            "left": "Are there any…?",
+            "right": "Есть ли (много)?"
+          },
+          {
+            "left": "There isn't a…",
+            "right": "нет (одного)"
+          },
+          {
+            "left": "There aren't any…",
+            "right": "нет (многих)"
+          }
+        ],
+        "note": "Any ставим в вопросах и отрицаниях, когда предметов много.",
+        "examples": [
+          {
+            "text": "Is there a pharmacy near here?",
+            "translation": "Здесь рядом есть аптека?",
+            "picture": "💊"
+          },
+          {
+            "text": "Are there any shops?",
+            "translation": "Есть ли магазины?",
+            "picture": "🏪"
+          },
+          {
+            "text": "There aren't any seats.",
+            "translation": "Нет свободных мест.",
+            "picture": "💺"
+          }
+        ],
+        "reading": {
+          "title": "В маленьком городе",
+          "lines": [
+            {
+              "text": "Excuse me, is there a cinema here?",
+              "translation": "Извините, здесь есть кинотеатр?"
+            },
+            {
+              "text": "No, there isn't.",
+              "translation": "Нет."
+            },
+            {
+              "text": "Are there any cafés?",
+              "translation": "А кафе?"
+            },
+            {
+              "text": "No, there aren't. But there are nine hundred cows!",
+              "translation": "Нет. Зато есть девятьсот коров!"
             }
           ]
         }
@@ -1731,6 +2936,183 @@
       }
     },
     {
+      "title": "Описываем людей",
+      "content": "# Описываем людей\n\n## Два похожих вопроса\n\n| Вопрос | О чём | Ответ |\n| --- | --- | --- |\n| What does she **look like**? | внешность | She is tall. |\n| What **is** she **like**? | характер | She is kind. |\n| What **does** she **like**? | что она любит | She likes tea. |\n\nОдно слово *like*, а смысла три!\n\n## Внешность\n\n| is | has | wears |\n| --- | --- | --- |\n| tall, short | long hair | glasses |\n| young, old | blue eyes | a hat |\n| slim | a beard | a red coat |\n\n## Характер\n\n*kind* добрый, *clever* умный, *funny* весёлый, *shy* застенчивый, *lazy* ленивый, *brave* смелый, *quiet* тихий\n\n## Вежливость\n\nНе говорите о человеке *fat* или *ugly*. Если нужно, смягчите: *He isn't very tall. She is a bit shy.*",
+      "words": [
+        {
+          "word": "young",
+          "translation": "молодой",
+          "picture": "🧒"
+        },
+        {
+          "word": "hair",
+          "translation": "волосы",
+          "picture": "💇"
+        },
+        {
+          "word": "beard",
+          "translation": "борода",
+          "picture": "🧔"
+        },
+        {
+          "word": "kind",
+          "translation": "добрый",
+          "picture": "💛"
+        },
+        {
+          "word": "shy",
+          "translation": "застенчивый",
+          "picture": "🙈"
+        },
+        {
+          "word": "clever",
+          "translation": "умный",
+          "picture": "🧠"
+        },
+        {
+          "word": "look like",
+          "translation": "выглядеть",
+          "picture": "👀"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Вопрос о внешности:",
+            "options": [
+              "What does he look like?",
+              "What is he like?",
+              "What does he like?"
+            ],
+            "correct": 0,
+            "explanation": "Look like: выглядеть."
+          },
+          {
+            "text": "What is she like? Подходит ответ:",
+            "options": [
+              "She likes pizza.",
+              "She is very kind.",
+              "She is like."
+            ],
+            "correct": 1,
+            "explanation": "Вопрос о характере."
+          },
+          {
+            "text": "He ___ brown eyes.",
+            "options": [
+              "is",
+              "wears",
+              "has"
+            ],
+            "correct": 2,
+            "explanation": "Глаза: has."
+          },
+          {
+            "text": "She ___ very tall.",
+            "options": [
+              "has",
+              "is",
+              "does"
+            ],
+            "correct": 1,
+            "explanation": "Рост: is."
+          },
+          {
+            "text": "Какой порядок верный?",
+            "options": [
+              "long black hair",
+              "black long hair",
+              "hair long black"
+            ],
+            "correct": 0,
+            "explanation": "Длина, потом цвет."
+          },
+          {
+            "text": "Shy значит:",
+            "options": [
+              "ленивый",
+              "смелый",
+              "застенчивый"
+            ],
+            "correct": 2,
+            "explanation": "Shy: стесняется."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Описание героя",
+          "description": "Опишите двух людей или героев, по шесть предложений о каждом: три о внешности и три о характере. Не называйте имён, пусть читатель угадает.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "paint",
+        "bubble": "*What does she look like*? Purple!",
+        "lead": "Внешность и характер: два разных вопроса.",
+        "rule": [
+          {
+            "left": "What does he look like?",
+            "right": "Как он выглядит?"
+          },
+          {
+            "left": "What is he like?",
+            "right": "Какой он по характеру?"
+          },
+          {
+            "left": "is + tall, young",
+            "right": "рост, возраст"
+          },
+          {
+            "left": "has + hair, eyes",
+            "right": "волосы, глаза"
+          }
+        ],
+        "note": "Порядок для волос: длина, вид, цвет: long curly black hair.",
+        "examples": [
+          {
+            "text": "She is tall and slim.",
+            "translation": "Она высокая и стройная.",
+            "picture": "👩"
+          },
+          {
+            "text": "He has short dark hair.",
+            "translation": "У него короткие тёмные волосы.",
+            "picture": "👨"
+          },
+          {
+            "text": "She is kind and funny.",
+            "translation": "Она добрая и весёлая.",
+            "picture": "😊"
+          }
+        ],
+        "reading": {
+          "title": "Кто это?",
+          "lines": [
+            {
+              "text": "What does he look like?",
+              "translation": "Как он выглядит?"
+            },
+            {
+              "text": "He is short and has a big white beard.",
+              "translation": "Он невысокий, с большой белой бородой."
+            },
+            {
+              "text": "What is he like?",
+              "translation": "А какой он?"
+            },
+            {
+              "text": "Kind, quiet… and he lives in my garden. He is a gnome!",
+              "translation": "Добрый, тихий… и живёт у меня в саду. Это гном!"
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Профессии",
       "content": "# Профессии\n\n## Спросить о работе\n\n**What do you do?** дословно «Что вы делаете?», но это вопрос о профессии. Можно спросить и так: *What is your job?*\n\n## Где работают\n\n| Профессия | Место |\n| --- | --- |\n| doctor, nurse | in a hospital |\n| teacher | at a school |\n| cook | in a restaurant |\n| manager | in an office |\n| farmer | on a farm |\n\n## Откуда слова\n\nМногие профессии получаются из глагола: teach → teach**er**, drive → driv**er**, sing → sing**er**.\n\nОсторожно: **cook** это и «готовить», и «повар». А *cooker* это плита.\n\nО будущей профессии говорят: *I want to be a doctor.*",
       "words": [
@@ -2072,6 +3454,350 @@
       }
     },
     {
+      "title": "Can: просьбы и разрешения",
+      "content": "# Can: просьбы и разрешения\n\n## Три работы одного слова\n\n| Смысл | Пример |\n| --- | --- |\n| умение | I **can** swim. |\n| просьба | **Can you** open the window? |\n| разрешение | **Can I** go home? You **can** go. |\n\n## Что ответить\n\n| Да | Нет |\n| --- | --- |\n| Sure. | Sorry, I can't. |\n| Of course. | I'm afraid not. |\n| No problem. | Sorry, not now. |\n\nОтказ без объяснения звучит резко. Добавьте причину: *Sorry, I can't. I'm busy.*\n\n## Can и could\n\n- другу: *Can you help me?*\n- незнакомому: *Could you help me, please?*\n\n## Где можно и нельзя\n\n*You **can** take photos here. You **can't** smoke here.*\n\nПосле can глагол всегда простой, без to: *can go*, а не *can to go*.",
+      "words": [
+        {
+          "word": "borrow",
+          "translation": "взять на время",
+          "picture": "🤲"
+        },
+        {
+          "word": "open",
+          "translation": "открыть",
+          "picture": "🪟"
+        },
+        {
+          "word": "turn off",
+          "translation": "выключить",
+          "picture": "📴"
+        },
+        {
+          "word": "wait",
+          "translation": "подождать",
+          "picture": "⏳"
+        },
+        {
+          "word": "sure",
+          "translation": "конечно",
+          "picture": "👍"
+        },
+        {
+          "word": "noise",
+          "translation": "шум",
+          "picture": "🔊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ I open the window?",
+            "options": [
+              "Do",
+              "Can",
+              "Am"
+            ],
+            "correct": 1,
+            "explanation": "Спрашиваем разрешения."
+          },
+          {
+            "text": "Can you ___ me?",
+            "options": [
+              "help",
+              "to help",
+              "helps"
+            ],
+            "correct": 0,
+            "explanation": "После can простая форма."
+          },
+          {
+            "text": "Как согласиться помочь?",
+            "options": [
+              "I'm sure not.",
+              "Sure.",
+              "You can."
+            ],
+            "correct": 1,
+            "explanation": "Sure: конечно."
+          },
+          {
+            "text": "Самая вежливая просьба:",
+            "options": [
+              "You can wait.",
+              "Could you wait, please?",
+              "Wait!"
+            ],
+            "correct": 1,
+            "explanation": "Could и please."
+          },
+          {
+            "text": "You can't smoke here значит:",
+            "options": [
+              "Вы не умеете курить",
+              "Здесь можно курить",
+              "Здесь нельзя курить"
+            ],
+            "correct": 2,
+            "explanation": "Запрет."
+          },
+          {
+            "text": "Borrow значит:",
+            "options": [
+              "купить",
+              "подарить",
+              "взять на время"
+            ],
+            "correct": 2,
+            "explanation": "Потом нужно вернуть."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Что здесь можно?",
+          "description": "Выберите три места (самолёт, музей, дом). Для каждого напишите, что там можно и нельзя, и одну вежливую просьбу.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "robot",
+        "bubble": "*Can I* borrow this book, please?",
+        "lead": "Второй урок о can: просим и спрашиваем разрешения.",
+        "rule": [
+          {
+            "left": "Can I…?",
+            "right": "Можно мне…?"
+          },
+          {
+            "left": "Can you…?",
+            "right": "Можешь…? Можете…?"
+          },
+          {
+            "left": "Sure. Of course.",
+            "right": "Конечно."
+          },
+          {
+            "left": "Sorry, you can't.",
+            "right": "Извините, нельзя."
+          }
+        ],
+        "note": "Вежливее, чем can, звучит could: Could you help me?",
+        "examples": [
+          {
+            "text": "Can I sit here?",
+            "translation": "Можно здесь сесть?",
+            "picture": "💺"
+          },
+          {
+            "text": "Can you help me, please?",
+            "translation": "Можете мне помочь?",
+            "picture": "🤝"
+          },
+          {
+            "text": "You can't park here.",
+            "translation": "Здесь нельзя парковаться.",
+            "picture": "🚫"
+          }
+        ],
+        "reading": {
+          "title": "В библиотеке",
+          "lines": [
+            {
+              "text": "Can I eat here?",
+              "translation": "Можно здесь есть?"
+            },
+            {
+              "text": "No, you can't.",
+              "translation": "Нет, нельзя."
+            },
+            {
+              "text": "Can I sing?",
+              "translation": "А петь?"
+            },
+            {
+              "text": "No! But you can read. It's a library.",
+              "translation": "Нет! Зато можно читать. Это библиотека."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Хобби: like + -ing",
+      "content": "# Хобби: like + -ing\n\n## Глагол + -ing\n\n| Глагол | Пример |\n| --- | --- |\n| love | I love **dancing**. |\n| like | He likes **drawing**. |\n| enjoy | We enjoy **walking**. |\n| don't mind | I don't mind **waiting**. Не против |\n| hate | She hates **getting up** early. |\n\n## Play, go, do\n\n| play | go | do |\n| --- | --- | --- |\n| игры с мячом и настольные | занятия на -ing | остальной спорт |\n| play football | go swimming | do yoga |\n| play chess | go running | do karate |\n\n## Пишем -ing правильно\n\n- dance → danc**ing**: буква e исчезает\n- swim → swi**mm**ing: в коротком слове буква удваивается\n- read → reading: обычно просто -ing\n\n## Спросить\n\n**What do you do in your free time?** и **What are your hobbies?** Вопрос **Why?** помогает продолжить беседу: *Because it's fun.*",
+      "words": [
+        {
+          "word": "hobby",
+          "translation": "хобби",
+          "picture": "🎨"
+        },
+        {
+          "word": "free time",
+          "translation": "свободное время",
+          "picture": "🛋️"
+        },
+        {
+          "word": "draw",
+          "translation": "рисовать",
+          "picture": "✏️"
+        },
+        {
+          "word": "guitar",
+          "translation": "гитара",
+          "picture": "🎸"
+        },
+        {
+          "word": "collect",
+          "translation": "собирать, коллекционировать",
+          "picture": "🪙"
+        },
+        {
+          "word": "enjoy",
+          "translation": "получать удовольствие",
+          "picture": "😊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I like ___.",
+            "options": [
+              "reads",
+              "to reading",
+              "reading"
+            ],
+            "correct": 2,
+            "explanation": "Like + -ing."
+          },
+          {
+            "text": "We ___ swimming on Sundays.",
+            "options": [
+              "play",
+              "go",
+              "do"
+            ],
+            "correct": 1,
+            "explanation": "Go + -ing."
+          },
+          {
+            "text": "She plays ___ guitar.",
+            "options": [
+              "on",
+              "a the",
+              "the"
+            ],
+            "correct": 2,
+            "explanation": "С инструментами the."
+          },
+          {
+            "text": "Как правильно swim + ing?",
+            "options": [
+              "swimming",
+              "swiming",
+              "swimeing"
+            ],
+            "correct": 0,
+            "explanation": "Буква m удваивается."
+          },
+          {
+            "text": "They ___ chess.",
+            "options": [
+              "go",
+              "do",
+              "play"
+            ],
+            "correct": 2,
+            "explanation": "В игры play."
+          },
+          {
+            "text": "I don't mind waiting значит:",
+            "options": [
+              "Я не против подождать",
+              "Я ненавижу ждать",
+              "Я не умею ждать"
+            ],
+            "correct": 0,
+            "explanation": "Don't mind: не возражать."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мои увлечения",
+          "description": "Напишите о пяти занятиях: что любите, что нет, как часто делаете и почему. Спросите друга и напишите три предложения о нём.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "queen",
+        "bubble": "I *love painting*! And you?",
+        "lead": "Рассказываем, что любим делать в свободное время.",
+        "rule": [
+          {
+            "left": "like + -ing",
+            "right": "I like reading"
+          },
+          {
+            "left": "love, enjoy, hate + -ing",
+            "right": "то же правило"
+          },
+          {
+            "left": "play + игра",
+            "right": "play chess"
+          },
+          {
+            "left": "go + -ing",
+            "right": "go swimming"
+          }
+        ],
+        "note": "Играем на инструменте со словом the: play the guitar.",
+        "examples": [
+          {
+            "text": "I like reading.",
+            "translation": "Я люблю читать.",
+            "picture": "📖"
+          },
+          {
+            "text": "She hates cooking.",
+            "translation": "Она терпеть не может готовить.",
+            "picture": "🍳"
+          },
+          {
+            "text": "We go swimming on Sundays.",
+            "translation": "По воскресеньям мы ходим плавать.",
+            "picture": "🏊"
+          }
+        ],
+        "reading": {
+          "title": "Хобби Гамбита",
+          "lines": [
+            {
+              "text": "What do you do in your free time?",
+              "translation": "Что ты делаешь в свободное время?"
+            },
+            {
+              "text": "I like playing chess.",
+              "translation": "Я люблю играть в шахматы."
+            },
+            {
+              "text": "Do you enjoy winning?",
+              "translation": "Тебе нравится выигрывать?"
+            },
+            {
+              "text": "Yes! And I hate losing my head. I have only one!",
+              "translation": "Да! И ненавижу терять голову. Она у меня одна!"
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Еда и напитки",
       "content": "# Еда и напитки\n\n**I'd like** это сокращение от *I would like*. Оно мягче, чем *I want*.\n\n## Что считаем, а что нет\n\n| Можно посчитать | Нельзя посчитать |\n| --- | --- |\n| an apple, two eggs | water, bread, rice, tea |\n\nНельзя сказать *a bread* или *two waters* в учебной речи. Говорите:\n\n- a **piece** of bread, кусок хлеба\n- a **cup** of tea, чашка чая\n- a **glass** of water, стакан воды\n- **some** rice, немного риса\n\n## Полезные фразы\n\n- **What would you like?** Что желаете?\n- **Can I have the menu, please?** Можно меню?\n- **Enjoy your meal!** Приятного аппетита!\n- **How much is it?** Сколько стоит?",
       "words": [
@@ -2239,6 +3965,881 @@
             {
               "text": "A glass of water, please.",
               "translation": "Стакан воды, пожалуйста."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Some и any: еда",
+      "content": "# Some и any: еда\n\n## Можно посчитать или нет\n\n| Считаем | Не считаем |\n| --- | --- |\n| an egg, two eggs | milk, water, juice |\n| an apple, three apples | bread, cheese, butter |\n| a potato, potatoes | rice, sugar, salt |\n\nХотите посчитать несчётное? Посчитайте упаковку: *a **glass of** water, a **bottle of** milk, a **piece of** bread*.\n\n## A, some, any\n\n| | Считаем, один | Считаем, много | Не считаем |\n| --- | --- | --- | --- |\n| Да | **an** egg | **some** eggs | **some** milk |\n| Нет | not **an** egg | not **any** eggs | not **any** milk |\n| Вопрос | **an** egg? | **any** eggs? | **any** milk? |\n\n## Исключение: предлагаем и просим\n\nЗдесь и в вопросе **some**:\n\n- Would you like **some** cake?\n- Can I have **some** water?",
+      "words": [
+        {
+          "word": "cheese",
+          "translation": "сыр",
+          "picture": "🧀"
+        },
+        {
+          "word": "butter",
+          "translation": "масло",
+          "picture": "🧈"
+        },
+        {
+          "word": "sugar",
+          "translation": "сахар",
+          "picture": "🍬"
+        },
+        {
+          "word": "salt",
+          "translation": "соль",
+          "picture": "🧂"
+        },
+        {
+          "word": "vegetable",
+          "translation": "овощ",
+          "picture": "🥦"
+        },
+        {
+          "word": "fruit",
+          "translation": "фрукты",
+          "picture": "🍇"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "There is ___ milk in the fridge.",
+            "options": [
+              "a",
+              "any",
+              "some"
+            ],
+            "correct": 2,
+            "explanation": "Не считаем, утверждение."
+          },
+          {
+            "text": "We don't have ___ eggs.",
+            "options": [
+              "an",
+              "some",
+              "any"
+            ],
+            "correct": 2,
+            "explanation": "Отрицание."
+          },
+          {
+            "text": "Would you like ___ tea?",
+            "options": [
+              "any",
+              "a any",
+              "some"
+            ],
+            "correct": 2,
+            "explanation": "Предлагаем: some."
+          },
+          {
+            "text": "Что нельзя посчитать поштучно?",
+            "options": [
+              "egg",
+              "apple",
+              "bread"
+            ],
+            "correct": 2,
+            "explanation": "Bread несчётное."
+          },
+          {
+            "text": "Как сказать «кусок хлеба»?",
+            "options": [
+              "one breads",
+              "a bread",
+              "a piece of bread"
+            ],
+            "correct": 2,
+            "explanation": "Считаем куски."
+          },
+          {
+            "text": "I'd like ___ apple.",
+            "options": [
+              "an",
+              "any",
+              "some"
+            ],
+            "correct": 0,
+            "explanation": "Одно яблоко."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Что в холодильнике?",
+          "description": "Откройте холодильник и напишите десять предложений: что там есть (a, some) и чего нет (any). Добавьте два вопроса гостю с Would you like.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "There is *some* cheese. Is there *any* milk?",
+        "lead": "Что можно посчитать, а что нельзя, и какое слово поставить.",
+        "rule": [
+          {
+            "left": "a, an",
+            "right": "один: an egg"
+          },
+          {
+            "left": "some",
+            "right": "немного, несколько: some milk"
+          },
+          {
+            "left": "any",
+            "right": "в вопросах и отрицаниях"
+          },
+          {
+            "left": "Would you like some…?",
+            "right": "Хотите…?"
+          }
+        ],
+        "note": "Хлеб, сыр, вода, деньги в английском не считаются поштучно.",
+        "examples": [
+          {
+            "text": "There is some cheese.",
+            "translation": "Есть немного сыра.",
+            "picture": "🧀"
+          },
+          {
+            "text": "We don't have any eggs.",
+            "translation": "У нас нет яиц.",
+            "picture": "🥚"
+          },
+          {
+            "text": "Would you like some tea?",
+            "translation": "Хотите чаю?",
+            "picture": "🍵"
+          }
+        ],
+        "reading": {
+          "title": "Холодильник",
+          "lines": [
+            {
+              "text": "Is there any milk?",
+              "translation": "Есть молоко?"
+            },
+            {
+              "text": "No, but there is some juice.",
+              "translation": "Нет, но есть сок."
+            },
+            {
+              "text": "Are there any eggs?",
+              "translation": "А яйца?"
+            },
+            {
+              "text": "There is one egg. It says: Don't touch, I'm Kopi's.",
+              "translation": "Одно. На нём написано: «Не трогать, я Копи»."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "В кафе: делаем заказ",
+      "content": "# В кафе: делаем заказ\n\n## Разговор по шагам\n\n| Официант | Гость |\n| --- | --- |\n| Hello. A table for two? | Yes, please. |\n| Here's the menu. | Thank you. |\n| Are you ready to order? | Yes. I'd like… |\n| Anything to drink? | Some water, please. |\n| Is everything OK? | Yes, it's delicious! |\n| Anything else? | No, thanks. The bill, please. |\n\n## I'd like\n\nЭто сокращение от **I would like**. После него предмет или **to** + глагол:\n\n- I'd like **a coffee**.\n- I'd like **to pay**.\n\nНе путайте: *I **like** coffee* люблю вообще, *I**'d like** a coffee* хочу сейчас.\n\n## Если что-то не так\n\n- **Excuse me, this is cold.** Извините, это холодное.\n- **This isn't my order.** Это не мой заказ.\n\n## Чаевые\n\nВ Британии часто оставляют около 10%, в США заметно больше. Посмотрите в счёте, не включены ли они: *service included*.",
+      "words": [
+        {
+          "word": "menu",
+          "translation": "меню",
+          "picture": "📋"
+        },
+        {
+          "word": "order",
+          "translation": "заказ, заказывать",
+          "picture": "🛎️"
+        },
+        {
+          "word": "salad",
+          "translation": "салат",
+          "picture": "🥗"
+        },
+        {
+          "word": "dessert",
+          "translation": "десерт",
+          "picture": "🍰"
+        },
+        {
+          "word": "bill",
+          "translation": "счёт",
+          "picture": "🧾"
+        },
+        {
+          "word": "waiter",
+          "translation": "официант",
+          "picture": "🤵"
+        },
+        {
+          "word": "delicious",
+          "translation": "очень вкусный",
+          "picture": "😋"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Самый вежливый заказ:",
+            "options": [
+              "Tea!",
+              "I want tea.",
+              "I'd like a tea, please."
+            ],
+            "correct": 2,
+            "explanation": "I'd like и please."
+          },
+          {
+            "text": "I'd like ___.",
+            "options": [
+              "pay",
+              "to pay",
+              "paying"
+            ],
+            "correct": 1,
+            "explanation": "I'd like + to."
+          },
+          {
+            "text": "Anything else? Вам больше ничего не нужно:",
+            "options": [
+              "The menu.",
+              "No, thanks.",
+              "Yes, I am."
+            ],
+            "correct": 1,
+            "explanation": "Вежливый отказ."
+          },
+          {
+            "text": "Что попросить в конце?",
+            "options": [
+              "the waiter",
+              "the bill",
+              "the menu"
+            ],
+            "correct": 1,
+            "explanation": "Bill: счёт."
+          },
+          {
+            "text": "I like coffee и I'd like a coffee:",
+            "options": [
+              "«люблю» и «хочу сейчас»",
+              "«хочу» и «не хочу»",
+              "одно и то же"
+            ],
+            "correct": 0,
+            "explanation": "'d это would."
+          },
+          {
+            "text": "Delicious значит:",
+            "options": [
+              "очень холодный",
+              "очень вкусный",
+              "очень дорогой"
+            ],
+            "correct": 1,
+            "explanation": "Комплимент повару."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моё кафе",
+          "description": "Составьте меню из восьми блюд с ценами и диалог из десяти реплик. Пусть гость один раз на что-нибудь пожалуется.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "bulb",
+        "bubble": "*I'd like* a pizza. And the bill… later!",
+        "lead": "Целый разговор от меню до счёта.",
+        "rule": [
+          {
+            "left": "I'd like…",
+            "right": "я бы хотел…"
+          },
+          {
+            "left": "Can I have…?",
+            "right": "можно мне…?"
+          },
+          {
+            "left": "Anything else?",
+            "right": "Что-нибудь ещё?"
+          },
+          {
+            "left": "the bill",
+            "right": "счёт"
+          }
+        ],
+        "note": "I want звучит резко. В кафе говорите I'd like.",
+        "examples": [
+          {
+            "text": "I'd like a salad, please.",
+            "translation": "Я бы хотел салат, пожалуйста.",
+            "picture": "🥗"
+          },
+          {
+            "text": "Anything to drink?",
+            "translation": "Что будете пить?",
+            "picture": "🥤"
+          },
+          {
+            "text": "Can I have the bill, please?",
+            "translation": "Можно счёт, пожалуйста?",
+            "picture": "🧾"
+          }
+        ],
+        "reading": {
+          "title": "Заказ",
+          "lines": [
+            {
+              "text": "Are you ready to order?",
+              "translation": "Готовы заказать?"
+            },
+            {
+              "text": "Yes. I'd like soup and a salad, please.",
+              "translation": "Да. Я бы хотел суп и салат, пожалуйста."
+            },
+            {
+              "text": "Anything else?",
+              "translation": "Что-нибудь ещё?"
+            },
+            {
+              "text": "Yes, a spoon. There is a fish in my soup and it is hungry!",
+              "translation": "Да, ложку. У меня в супе рыба, и она голодная!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Как пройти?",
+      "content": "# Как пройти?\n\n## Направления\n\n| Фраза | Перевод |\n| --- | --- |\n| Go straight on. | Идите прямо. |\n| Turn left. | Поверните налево. |\n| Take the second right. | Второй поворот направо. |\n| Go past the school. | Пройдите мимо школы. |\n| Cross the road. | Перейдите дорогу. |\n\n## Где это\n\n**next to** рядом с, **opposite** напротив, **between** между, **behind** за, **in front of** перед, **on the corner** на углу\n\nОсторожно: **opposite** напротив через улицу, а **in front of** прямо перед.\n\n## Далеко ли\n\n- **Is it far?** *No, it's five minutes on foot.*\n- пешком: **on foot**, на автобусе: **by bus**\n\n## Right это ещё и «правильно»\n\n*Turn **right**.* Направо. *That's **right**!* Верно! Поэтому вместо *right* как «верно» на дороге лучше говорить *correct*.",
+      "words": [
+        {
+          "word": "left",
+          "translation": "налево, левый",
+          "picture": "⬅️"
+        },
+        {
+          "word": "right",
+          "translation": "направо, правый",
+          "picture": "➡️"
+        },
+        {
+          "word": "straight on",
+          "translation": "прямо",
+          "picture": "⬆️"
+        },
+        {
+          "word": "corner",
+          "translation": "угол",
+          "picture": "📐"
+        },
+        {
+          "word": "station",
+          "translation": "вокзал, станция",
+          "picture": "🚉"
+        },
+        {
+          "word": "opposite",
+          "translation": "напротив",
+          "picture": "↔️"
+        },
+        {
+          "word": "map",
+          "translation": "карта",
+          "picture": "🗺️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как спросить дорогу?",
+            "options": [
+              "How are you to the bank?",
+              "How do I get to the bank?",
+              "Where do bank?"
+            ],
+            "correct": 1,
+            "explanation": "How do I get to…?"
+          },
+          {
+            "text": "Go ___ on.",
+            "options": [
+              "turn",
+              "left",
+              "straight"
+            ],
+            "correct": 2,
+            "explanation": "Straight on: прямо."
+          },
+          {
+            "text": "Музей через улицу от парка:",
+            "options": [
+              "It's opposite the park.",
+              "It's in the park.",
+              "It's under the park."
+            ],
+            "correct": 0,
+            "explanation": "Opposite: напротив."
+          },
+          {
+            "text": "Turn ___ значит «направо».",
+            "options": [
+              "right",
+              "straight",
+              "left"
+            ],
+            "correct": 0,
+            "explanation": "Right: направо."
+          },
+          {
+            "text": "Пешком:",
+            "options": [
+              "on foot",
+              "with foot",
+              "by foot"
+            ],
+            "correct": 0,
+            "explanation": "Исключение: on foot."
+          },
+          {
+            "text": "Take the second left. Какой поворот?",
+            "options": [
+              "Второй налево",
+              "Второй направо",
+              "Первый налево"
+            ],
+            "correct": 0,
+            "explanation": "Second: второй."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Карта",
+          "description": "Нарисуйте карту района с шестью местами. Опишите два маршрута от дома: до магазина и до парка, не меньше пяти предложений в каждом.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "robot",
+        "bubble": "Go *straight*, turn *left*… oops!",
+        "lead": "Спрашиваем дорогу и объясняем её.",
+        "rule": [
+          {
+            "left": "Go straight on.",
+            "right": "Идите прямо."
+          },
+          {
+            "left": "Turn left, right.",
+            "right": "Поверните налево, направо."
+          },
+          {
+            "left": "next to, opposite",
+            "right": "рядом с, напротив"
+          },
+          {
+            "left": "How do I get to…?",
+            "right": "Как пройти к…?"
+          }
+        ],
+        "note": "Чтобы проверить, повторите: So, first left, then straight on?",
+        "examples": [
+          {
+            "text": "Turn left at the bank.",
+            "translation": "У банка поверните налево.",
+            "picture": "⬅️"
+          },
+          {
+            "text": "It's opposite the park.",
+            "translation": "Это напротив парка.",
+            "picture": "🌳"
+          },
+          {
+            "text": "How do I get to the station?",
+            "translation": "Как пройти к вокзалу?",
+            "picture": "🚉"
+          }
+        ],
+        "reading": {
+          "title": "Турист",
+          "lines": [
+            {
+              "text": "Excuse me, how do I get to the museum?",
+              "translation": "Извините, как пройти к музею?"
+            },
+            {
+              "text": "Go straight on and turn right at the corner.",
+              "translation": "Идите прямо и на углу поверните направо."
+            },
+            {
+              "text": "Is it far?",
+              "translation": "Это далеко?"
+            },
+            {
+              "text": "No, it's behind you!",
+              "translation": "Нет, он за вами!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Транспорт",
+      "content": "# Транспорт\n\n## Три способа сказать одно\n\n| Способ | Пример |\n| --- | --- |\n| go by | I go to work **by bus**. |\n| take | I **take the bus** to work. |\n| особые глаголы | I **drive**, I **walk**, I **cycle**. |\n\n## Сесть и выйти\n\n| Транспорт | Сесть | Выйти |\n| --- | --- | --- |\n| bus, train, plane | get **on** | get **off** |\n| car, taxi | get **in** | get **out of** |\n\n## Сколько времени\n\n**How long does it take?** *It takes half an hour.*\n\nС человеком: *It takes **me** ten minutes to get ready.*\n\n## Метро\n\nВ Лондоне **the underground** или **the Tube**, в США **the subway**. Британское слово *subway* значит подземный переход!",
+      "words": [
+        {
+          "word": "by",
+          "translation": "на (транспорте)",
+          "picture": "🚍"
+        },
+        {
+          "word": "train",
+          "translation": "поезд",
+          "picture": "🚆"
+        },
+        {
+          "word": "plane",
+          "translation": "самолёт",
+          "picture": "✈️"
+        },
+        {
+          "word": "underground",
+          "translation": "метро",
+          "picture": "🚇"
+        },
+        {
+          "word": "ticket",
+          "translation": "билет",
+          "picture": "🎫"
+        },
+        {
+          "word": "traffic jam",
+          "translation": "пробка",
+          "picture": "🚗"
+        },
+        {
+          "word": "take",
+          "translation": "брать, занимать (о времени)",
+          "picture": "⏱️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I go to work ___ train.",
+            "options": [
+              "on a",
+              "by",
+              "with"
+            ],
+            "correct": 1,
+            "explanation": "By без артикля."
+          },
+          {
+            "text": "How long ___ it take?",
+            "options": [
+              "is",
+              "does",
+              "do"
+            ],
+            "correct": 1,
+            "explanation": "It takes, значит does."
+          },
+          {
+            "text": "Get ___ the bus! (Садись)",
+            "options": [
+              "off",
+              "in",
+              "on"
+            ],
+            "correct": 2,
+            "explanation": "В автобус get on."
+          },
+          {
+            "text": "Let's ___ a taxi.",
+            "options": [
+              "by",
+              "take",
+              "go"
+            ],
+            "correct": 1,
+            "explanation": "Take a taxi."
+          },
+          {
+            "text": "It takes ___ ten minutes to get ready.",
+            "options": [
+              "me",
+              "my",
+              "I"
+            ],
+            "correct": 0,
+            "explanation": "Мне: me."
+          },
+          {
+            "text": "Traffic jam это:",
+            "options": [
+              "светофор",
+              "пробка",
+              "билет"
+            ],
+            "correct": 1,
+            "explanation": "Машины стоят."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Маршрут",
+          "description": "Опишите дорогу от дома до школы или работы: на чём, сколько времени, что видите. Сравните два способа добраться.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "calc",
+        "bubble": "*By* bus, *by* train… or *on* a cloud?",
+        "lead": "На чём едем и сколько это занимает.",
+        "rule": [
+          {
+            "left": "by + транспорт",
+            "right": "by bus, by car"
+          },
+          {
+            "left": "take + транспорт",
+            "right": "take a taxi"
+          },
+          {
+            "left": "It takes…",
+            "right": "это занимает…"
+          },
+          {
+            "left": "How long…?",
+            "right": "сколько времени?"
+          }
+        ],
+        "note": "После by нет артикля: by train, а не by a train.",
+        "examples": [
+          {
+            "text": "I go to school by bus.",
+            "translation": "Я езжу в школу на автобусе.",
+            "picture": "🚌"
+          },
+          {
+            "text": "Let's take a taxi.",
+            "translation": "Давай возьмём такси.",
+            "picture": "🚕"
+          },
+          {
+            "text": "It takes ten minutes.",
+            "translation": "Это занимает десять минут.",
+            "picture": "⏱️"
+          }
+        ],
+        "reading": {
+          "title": "Дорога на работу",
+          "lines": [
+            {
+              "text": "How do you get to work?",
+              "translation": "Как ты добираешься на работу?"
+            },
+            {
+              "text": "I take the underground.",
+              "translation": "На метро."
+            },
+            {
+              "text": "How long does it take?",
+              "translation": "Сколько это занимает?"
+            },
+            {
+              "text": "Twenty minutes. And two hours to find my shoes!",
+              "translation": "Двадцать минут. И два часа, чтобы найти ботинки!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Телефонный разговор",
+      "content": "# Телефонный разговор\n\n## Разговор\n\n| Шаг | Фраза |\n| --- | --- |\n| ответить | Hello? |\n| представиться | Hello, this is Ali. |\n| позвать | Can I speak to Anna, please? |\n| подождать | Hold on, please. / Just a minute. |\n| нет на месте | Sorry, she isn't here. |\n| передать | Can I take a message? |\n| закончить | Thanks for calling. Bye! |\n\n## Плохо слышно\n\n- **Sorry, I can't hear you.** Я вас не слышу.\n- **Can you speak up, please?** Говорите громче.\n- **Can you say that again?** Повторите, пожалуйста.\n\n## Номер телефона\n\nКаждую цифру отдельно. Ноль **oh** или **zero**, две одинаковые подряд **double**: 5533 *double five, double three*.\n\n## Сообщения друзьям\n\n| Сокращение | Полностью |\n| --- | --- |\n| thx | thanks |\n| pls | please |\n| u | you |\n| btw | by the way, кстати |\n| brb | be right back, скоро вернусь |\n\nТолько друзьям, никогда в письме учителю!",
+      "words": [
+        {
+          "word": "call",
+          "translation": "звонить, звонок",
+          "picture": "📞"
+        },
+        {
+          "word": "message",
+          "translation": "сообщение",
+          "picture": "💬"
+        },
+        {
+          "word": "speak",
+          "translation": "говорить",
+          "picture": "🗣️"
+        },
+        {
+          "word": "hold on",
+          "translation": "подождать на линии",
+          "picture": "⏳"
+        },
+        {
+          "word": "number",
+          "translation": "номер",
+          "picture": "🔢"
+        },
+        {
+          "word": "later",
+          "translation": "позже",
+          "picture": "⏰"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как представиться по телефону?",
+            "options": [
+              "This is Ali.",
+              "Me Ali.",
+              "I am here Ali."
+            ],
+            "correct": 0,
+            "explanation": "This is…."
+          },
+          {
+            "text": "Can I speak ___ Anna, please?",
+            "options": [
+              "to",
+              "at",
+              "on"
+            ],
+            "correct": 0,
+            "explanation": "Speak to."
+          },
+          {
+            "text": "Hold on, please значит:",
+            "options": [
+              "До свидания",
+              "Говорите громче",
+              "Подождите"
+            ],
+            "correct": 2,
+            "explanation": "Оставайтесь на линии."
+          },
+          {
+            "text": "Номер 7744:",
+            "options": [
+              "double seven, double four",
+              "two seven four",
+              "seventy-four two"
+            ],
+            "correct": 0,
+            "explanation": "Double: две одинаковые."
+          },
+          {
+            "text": "Вас плохо слышно. Что попросить?",
+            "options": [
+              "Can you sit down?",
+              "Can you speak up, please?",
+              "Can I have the bill?"
+            ],
+            "correct": 1,
+            "explanation": "Speak up: громче."
+          },
+          {
+            "text": "Btw это:",
+            "options": [
+              "by the way",
+              "bye to work",
+              "be there when"
+            ],
+            "correct": 0,
+            "explanation": "Кстати."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Два звонка",
+          "description": "Напишите два телефонных разговора по восемь реплик: вы зовёте друга к телефону и вы ошиблись номером.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "robot",
+        "friend": "queen",
+        "bubble": "Hello, *this is* Pixel. Beep!",
+        "lead": "Говорим по телефону и пишем сообщения.",
+        "rule": [
+          {
+            "left": "This is Anna.",
+            "right": "Это Анна."
+          },
+          {
+            "left": "Can I speak to…?",
+            "right": "Можно поговорить с…?"
+          },
+          {
+            "left": "Hold on, please.",
+            "right": "Подождите минуту."
+          },
+          {
+            "left": "Can I take a message?",
+            "right": "Что передать?"
+          }
+        ],
+        "note": "По телефону о себе говорят This is…, а не I am….",
+        "examples": [
+          {
+            "text": "Hello, this is Ali.",
+            "translation": "Алло, это Али.",
+            "picture": "📞"
+          },
+          {
+            "text": "Can I speak to Anna, please?",
+            "translation": "Можно Анну, пожалуйста?",
+            "picture": "🙋"
+          },
+          {
+            "text": "I'll call back later.",
+            "translation": "Я перезвоню позже.",
+            "picture": "🔁"
+          }
+        ],
+        "reading": {
+          "title": "Ошиблись номером",
+          "lines": [
+            {
+              "text": "Hello, can I speak to Mr King, please?",
+              "translation": "Алло, можно мистера Кинга?"
+            },
+            {
+              "text": "Sorry, you have the wrong number.",
+              "translation": "Извините, вы ошиблись номером."
+            },
+            {
+              "text": "Is this the pizza shop?",
+              "translation": "Это пиццерия?"
+            },
+            {
+              "text": "No, this is a chess club. But the King is here!",
+              "translation": "Нет, это шахматный клуб. Но король здесь!"
             }
           ]
         }
@@ -2413,8 +5014,8 @@
       }
     },
     {
-      "title": "Итоговый тест A1",
-      "content": "# Итоговый тест A1\n\nПоследний урок уровня. После трёх ошибок тест начнётся заново, поэтому читайте все варианты.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–3 | Present Simple: works, doesn't work, does she work? |\n| 4–5 | always, never, время |\n| 6–7 | children, have и has, his и her |\n| 8–10 | there is, предлоги, прилагательные |\n| 11–13 | профессии, can, заказ в кафе |\n| 14 | me, him, them |\n\nПосле теста вы сможете рассказать о своём дне, доме и семье.",
+      "title": "Итоговый тест",
+      "content": "# Итоговый тест\n\nПоследний урок уровня. После трёх ошибок тест начнётся заново, поэтому читайте все варианты.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–6 | Present Simple: works, doesn't work, does she work? |\n| 7–10 | always, never, время |\n| 11–13 | children, have и has, his и her |\n| 14–18 | there is, предлоги, прилагательные |\n| 19–28 | профессии, can, заказ в кафе |\n| 29 | me, him, them |\n\nПосле теста вы сможете рассказать о своём дне, доме и семье.",
       "words": [
         {
           "word": "test",
@@ -2649,7 +5250,7 @@
       },
       "assignments": [
         {
-          "title": "Рассказ о себе, уровень A1",
+          "title": "Рассказ о себе",
           "description": "Напишите рассказ из двенадцати предложений: семья, дом, обычный день, что вы умеете и что любите. Прочитайте его вслух.",
           "maxScore": 10
         }
@@ -2671,7 +5272,7 @@
           },
           {
             "left": "дальше",
-            "right": "уровень A2"
+            "right": "следующий уровень"
           }
         ],
         "note": "Если сомневаетесь, найдите he, she, it: часто дело в -s.",
