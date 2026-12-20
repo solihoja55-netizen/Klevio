@@ -1,0 +1,5442 @@
+{
+  "course": {
+    "track": "de",
+    "level": "B2",
+    "description": "Вы научитесь спорить на равных, пересказывать чужие слова, читать статьи и писать развёрнутые тексты."
+  },
+  "lessons": [
+    {
+      "title": "Все времена на одной карте",
+      "content": "# Все времена на одной карте\n\n| Время | Пример | Когда |\n| --- | --- | --- |\n| Präsens | Ich **lese**. Morgen **lese** ich. | сейчас, план |\n| Perfekt | Ich **habe gelesen**. | разговор; готовый результат |\n| Präteritum | Ich **las**. | рассказ, статья |\n| Plusquamperfekt | Ich **hatte gelesen**. | раньше другого прошлого |\n| Futur I | Ich **werde lesen**. | обещание, прогноз |\n| Futur II | Ich **werde gelesen haben**. | догадка о прошлом |\n\n## Perfekt о будущем\n\n*Bis Freitag **habe** ich den Bericht **geschrieben**.* К пятнице напишу. Будущий результат немец спокойно ставит в Perfekt.\n\n## Настоящее о прошлом\n\n- *1989 **fällt** die Mauer.* Историческое настоящее: картинка оживает.\n- *Ich **wohne seit** drei Jahren hier.* Началось раньше, длится сейчас.\n\n## Точность словами\n\nНемецкое время говорит мало, поэтому помогают слова: *gerade* как раз, *schon* уже, *noch* ещё, *inzwischen* тем временем, *bisher* до сих пор.\n\n| seit, seither | bisher | inzwischen |\n| --- | --- | --- |\n| с момента до сейчас | до сих пор, может измениться | за это время что-то стало другим |",
+      "words": [
+        {
+          "word": "der Zeitpunkt",
+          "translation": "момент",
+          "picture": "📍"
+        },
+        {
+          "word": "die Dauer",
+          "translation": "длительность",
+          "picture": "⏳"
+        },
+        {
+          "word": "inzwischen",
+          "translation": "тем временем",
+          "picture": "🔄"
+        },
+        {
+          "word": "bisher",
+          "translation": "до сих пор",
+          "picture": "➡️"
+        },
+        {
+          "word": "seither",
+          "translation": "с тех пор",
+          "picture": "⏩"
+        },
+        {
+          "word": "kürzlich",
+          "translation": "недавно",
+          "picture": "🕐"
+        },
+        {
+          "word": "demnächst",
+          "translation": "вскоре",
+          "picture": "🔜"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Er wird es vergessen haben значит:",
+            "options": [
+              "Наверное, он забыл.",
+              "Он забудет.",
+              "Он хочет забыть."
+            ],
+            "correct": 0,
+            "explanation": "Догадка."
+          },
+          {
+            "text": "Bis morgen ___ ich das gelesen.",
+            "options": [
+              "bin",
+              "habe",
+              "hatte"
+            ],
+            "correct": 1,
+            "explanation": "Будущий результат."
+          },
+          {
+            "text": "Als ich kam, ___ sie schon gegessen.",
+            "options": [
+              "hat",
+              "habe",
+              "hatte"
+            ],
+            "correct": 2,
+            "explanation": "Раньше прошлого."
+          },
+          {
+            "text": "bisher:",
+            "options": [
+              "недавно",
+              "вскоре",
+              "до сих пор"
+            ],
+            "correct": 2,
+            "explanation": "До этого момента."
+          },
+          {
+            "text": "Прошедшее для газетной статьи:",
+            "options": [
+              "Perfekt всегда",
+              "Präteritum",
+              "Futur II"
+            ],
+            "correct": 1,
+            "explanation": "Письменный стиль."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Одна жизнь, шесть времён",
+          "description": "Напишите биографию вымышленного человека в двенадцати предложениях, использовав все времена.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "Ich *las*, ich *habe gelesen*, ich *hatte gelesen*… Wo war ich?",
+        "lead": "Собираем шесть времён и учимся переключаться между ними.",
+        "rule": [
+          {
+            "left": "Präsens",
+            "right": "сейчас, всегда, завтра"
+          },
+          {
+            "left": "Perfekt",
+            "right": "прошлое в разговоре"
+          },
+          {
+            "left": "Präteritum",
+            "right": "прошлое в тексте"
+          },
+          {
+            "left": "Plusquamperfekt",
+            "right": "ещё раньше"
+          },
+          {
+            "left": "Futur I",
+            "right": "прогноз, догадка"
+          },
+          {
+            "left": "Futur II",
+            "right": "к тому времени уже"
+          }
+        ],
+        "note": "Futur II чаще говорит о догадке: Er wird es vergessen haben. Наверное, он забыл.",
+        "examples": [
+          {
+            "text": "Bis morgen habe ich das gelesen.",
+            "translation": "К завтрашнему дню я это прочту.",
+            "picture": "📖"
+          },
+          {
+            "text": "Sie wird schon gegangen sein.",
+            "translation": "Она, наверное, уже ушла.",
+            "picture": "🚪"
+          },
+          {
+            "text": "Ich kannte ihn, bevor er berühmt war.",
+            "translation": "Я знал его до того, как он стал знаменит.",
+            "picture": "⭐"
+          }
+        ],
+        "reading": {
+          "title": "Путешественник во времени",
+          "lines": [
+            {
+              "text": "Ich werde gestern angekommen sein.",
+              "translation": "Я, наверное, прибыл вчера."
+            },
+            {
+              "text": "Sie meinen wohl: Sie sind gestern angekommen.",
+              "translation": "Вы, видимо, хотите сказать: вы прибыли вчера."
+            },
+            {
+              "text": "Nein, ich reise erst morgen ab.",
+              "translation": "Нет, я отправляюсь только завтра."
+            },
+            {
+              "text": "Dann haben Sie das beste Hotelzimmer schon gebucht haben werden… Ach, setzen Sie sich einfach!",
+              "translation": "Тогда вы лучший номер уже будете забронировавши… Ах, да просто садитесь!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Er sagte, er sei…: чужие слова 1",
+      "content": "# Er sagte, er sei…: чужие слова 1\n\n| | sein | haben | kommen | können |\n| --- | --- | --- | --- | --- |\n| ich | sei | (hätte) | (käme) | könne |\n| er, sie | **sei** | **habe** | **komme** | **könne** |\n| wir, sie | **seien** | (hätten) | (kämen) | (könnten) |\n\nВ скобках: форма совпала бы с обычной, поэтому берут сослагательное II.\n\n## Как переделать\n\n*„**Ich** bin müde und **mein** Auto ist kaputt.“* → *Er sagt, **er sei** müde und **sein** Auto **sei** kaputt.*\n\n1. Меняем лица: я → он, мой → его.\n2. Меняем форму глагола.\n3. Можно без *dass*, и тогда порядок обычный.\n\n## Что это даёт\n\n| Фраза | Журналист… |\n| --- | --- |\n| Er **ist** unschuldig. | сам так считает |\n| Er sagt, er **sei** unschuldig. | только передаёт |\n| Er sagt, er **wäre** unschuldig. | в разговоре то же; в тексте может сквозить сомнение |\n\nПометка *sei* может тянуться через весь абзац: каждое предложение остаётся чужими словами без повтора «он сказал».\n\n## В разговоре\n\nОбычно говорят просто: *Er sagt, er **ist** krank* или *…, dass er krank ist.*",
+      "words": [
+        {
+          "word": "behaupten",
+          "translation": "утверждать",
+          "picture": "🗣️"
+        },
+        {
+          "word": "erwähnen",
+          "translation": "упоминать",
+          "picture": "💬"
+        },
+        {
+          "word": "betonen",
+          "translation": "подчёркивать",
+          "picture": "❗"
+        },
+        {
+          "word": "das Interview",
+          "translation": "интервью",
+          "picture": "🎙️"
+        },
+        {
+          "word": "der Sprecher",
+          "translation": "представитель, диктор",
+          "picture": "📢"
+        },
+        {
+          "word": "angeblich",
+          "translation": "якобы",
+          "picture": "🤨"
+        },
+        {
+          "word": "zitieren",
+          "translation": "цитировать",
+          "picture": "❝"
+        },
+        {
+          "word": "abstreiten",
+          "translation": "отрицать",
+          "picture": "🙅"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Er sagt, er ___ krank. (статья)",
+            "options": [
+              "seid",
+              "war gewesen",
+              "sei"
+            ],
+            "correct": 2,
+            "explanation": "Чужие слова."
+          },
+          {
+            "text": "Sie sagt, sie ___ keine Zeit.",
+            "options": [
+              "habe",
+              "hast",
+              "haben"
+            ],
+            "correct": 0,
+            "explanation": "Она: -e."
+          },
+          {
+            "text": "„Ich komme.“ → Er sagt, er ___.",
+            "options": [
+              "kommet",
+              "kommst",
+              "komme"
+            ],
+            "correct": 2,
+            "explanation": "Корень + e."
+          },
+          {
+            "text": "Die Leute sagen, sie ___ nichts gewusst.",
+            "options": [
+              "hätten",
+              "haben sei",
+              "habe"
+            ],
+            "correct": 0,
+            "explanation": "Совпало бы с haben."
+          },
+          {
+            "text": "angeblich:",
+            "options": [
+              "наконец",
+              "точно",
+              "якобы"
+            ],
+            "correct": 2,
+            "explanation": "Не проверено."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Интервью с героем",
+          "description": "Придумайте интервью на восемь реплик и перескажите его как журналист.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "robot",
+        "friend": "queen",
+        "bubble": "Die Dame sagte, *sie sei* unschlagbar. *Sie habe* nie verloren!",
+        "lead": "Передаём чужие слова и не ручаемся за них.",
+        "rule": [
+          {
+            "left": "sein",
+            "right": "er sei, sie seien"
+          },
+          {
+            "left": "haben",
+            "right": "er habe"
+          },
+          {
+            "left": "другие",
+            "right": "er komme, er wisse"
+          },
+          {
+            "left": "können",
+            "right": "er könne"
+          },
+          {
+            "left": "werden",
+            "right": "er werde"
+          },
+          {
+            "left": "если как в настоящем",
+            "right": "hätten, würden"
+          }
+        ],
+        "note": "Корень инфинитива плюс -e: kommen, er komme. У er нет -t, и этим форма выдаёт себя.",
+        "examples": [
+          {
+            "text": "Er sagt, er sei krank.",
+            "translation": "Он говорит, что болен.",
+            "picture": "🤒"
+          },
+          {
+            "text": "Sie meint, sie habe keine Zeit.",
+            "translation": "Она говорит, что у неё нет времени.",
+            "picture": "⏰"
+          },
+          {
+            "text": "Man sagt, er könne fliegen.",
+            "translation": "Говорят, он умеет летать.",
+            "picture": "🕊️"
+          }
+        ],
+        "reading": {
+          "title": "Интервью",
+          "lines": [
+            {
+              "text": "Der Zauberer sagte, er könne Dinge verschwinden lassen.",
+              "translation": "Фокусник сказал, что умеет заставлять вещи исчезать."
+            },
+            {
+              "text": "Und stimmt das?",
+              "translation": "И это правда?"
+            },
+            {
+              "text": "Er sagte auch, er komme gleich zurück.",
+              "translation": "Ещё он сказал, что сейчас вернётся."
+            },
+            {
+              "text": "Seitdem fehlt mein Portemonnaie. Er hat nicht gelogen!",
+              "translation": "С тех пор нет моего кошелька. Он не соврал!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Чужие слова 2: прошлое, вопросы, приказы",
+      "content": "# Чужие слова 2: прошлое, вопросы, приказы\n\n| Прямая речь | Пересказ |\n| --- | --- |\n| „Ich **habe** / **hatte** gearbeitet.“ | er **habe** gearbeitet |\n| „Ich **arbeitete**.“ | er **habe** gearbeitet |\n| „Ich **ging** nach Hause.“ | er **sei** nach Hause **gegangen** |\n| „Ich **werde** kommen.“ | er **werde** kommen |\n| „**Kommst** du?“ | er fragte, **ob** ich **käme** |\n| „**Wo** bist du?“ | er fragte, **wo** ich **sei** |\n| „**Komm**!“ | er sagte, ich **solle** kommen |\n| „**Bitte** warten Sie!“ | er bat, man **möge** warten |\n\n## Слова времени и места тоже едут\n\n| Было | Стало |\n| --- | --- |\n| heute | an diesem Tag |\n| morgen | am nächsten Tag |\n| gestern | am Tag zuvor |\n| hier | dort |\n\nЕсли пересказываете сразу, в тот же день, менять не нужно.\n\n## Глаголы вместо sagen\n\n*behaupten* утверждать, *betonen* подчёркивать, *zugeben* признавать, *bestreiten* отрицать, *erklären* объяснять, *hinzufügen* добавлять, *einwenden* возражать\n\nГлагол уже несёт оценку: *er **behauptet*** звучит недоверчиво, *er **erklärt*** нейтрально.\n\n## Короткие пути\n\n- ***Laut** dem Arzt soll ich mehr schlafen.*\n- *Er **will** nichts gesehen haben.* Утверждает, что ничего не видел.",
+      "words": [
+        {
+          "word": "auffordern",
+          "translation": "призывать, требовать",
+          "picture": "👉"
+        },
+        {
+          "word": "gestehen",
+          "translation": "признаваться",
+          "picture": "😔"
+        },
+        {
+          "word": "versichern",
+          "translation": "заверять",
+          "picture": "🤝"
+        },
+        {
+          "word": "hinzufügen",
+          "translation": "добавлять",
+          "picture": "➕"
+        },
+        {
+          "word": "entgegnen",
+          "translation": "возразить",
+          "picture": "↩️"
+        },
+        {
+          "word": "die Aussage",
+          "translation": "высказывание, показание",
+          "picture": "📝"
+        },
+        {
+          "word": "damals",
+          "translation": "тогда",
+          "picture": "🕰️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "„Ich ging.“ → Er sagte, er ___.",
+            "options": [
+              "ginge gewesen",
+              "habe gegangen",
+              "sei gegangen"
+            ],
+            "correct": 2,
+            "explanation": "Движение."
+          },
+          {
+            "text": "„Komm!“ → Er sagte, ich ___ kommen.",
+            "options": [
+              "wolle",
+              "solle",
+              "werde"
+            ],
+            "correct": 1,
+            "explanation": "Приказ."
+          },
+          {
+            "text": "„Kommst du?“ → Sie fragte, ___ ich komme.",
+            "options": [
+              "ob",
+              "dass",
+              "wenn"
+            ],
+            "correct": 0,
+            "explanation": "Ли."
+          },
+          {
+            "text": "morgen в пересказе:",
+            "options": [
+              "am nächsten Tag",
+              "gestern",
+              "heute"
+            ],
+            "correct": 0,
+            "explanation": "На следующий день."
+          },
+          {
+            "text": "Какой глагол звучит недоверчиво?",
+            "options": [
+              "sagen",
+              "behaupten",
+              "erklären"
+            ],
+            "correct": 1,
+            "explanation": "Утверждать."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Протокол",
+          "description": "Запишите разговор двух людей на двенадцать реплик, а потом сделайте из него протокол.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "globe",
+        "friend": "book",
+        "bubble": "Er fragte, *ob* es weit *sei*. Ich sagte, er *solle* laufen!",
+        "lead": "Пересказываем то, что было, о чём спросили и что велели.",
+        "rule": [
+          {
+            "left": "прошлое",
+            "right": "er habe gesagt, er sei gegangen"
+          },
+          {
+            "left": "будущее",
+            "right": "er werde kommen"
+          },
+          {
+            "left": "вопрос",
+            "right": "ob, wann, wo …"
+          },
+          {
+            "left": "приказ",
+            "right": "er solle"
+          },
+          {
+            "left": "просьба",
+            "right": "er möge"
+          }
+        ],
+        "note": "Сколько бы прошедших ни было в прямой речи, в пересказе одно: habe или sei + причастие.",
+        "examples": [
+          {
+            "text": "Er sagte, er habe alles gesehen.",
+            "translation": "Он сказал, что всё видел.",
+            "picture": "👀"
+          },
+          {
+            "text": "Sie fragte, ob ich Zeit hätte.",
+            "translation": "Она спросила, есть ли у меня время.",
+            "picture": "⏰"
+          },
+          {
+            "text": "Der Arzt sagte, ich solle mehr schlafen.",
+            "translation": "Врач велел мне больше спать.",
+            "picture": "👨‍⚕️"
+          }
+        ],
+        "reading": {
+          "title": "Показания кота",
+          "lines": [
+            {
+              "text": "Der Kater sagte, er habe die ganze Nacht geschlafen.",
+              "translation": "Кот сказал, что спал всю ночь."
+            },
+            {
+              "text": "Ich fragte ihn, woher die Milch an seinem Bart komme.",
+              "translation": "Я спросил, откуда у него молоко на усах."
+            },
+            {
+              "text": "Er entgegnete, das sei Schnee.",
+              "translation": "Он возразил, что это снег."
+            },
+            {
+              "text": "Ich solle ihn nicht weiter stören. Es war Juli.",
+              "translation": "Мол, мне не следует ему больше мешать. Был июль."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Als ob, wenn doch: нереальное тонко",
+      "content": "# Als ob, wenn doch: нереальное тонко\n\n## Как будто\n\n| Форма | Порядок |\n| --- | --- |\n| als **ob** er krank **wäre** | глагол в конец |\n| als **wäre** er krank | глагол сразу после als |\n| als **hätte** er geschlafen | о прошлом |\n\nПосле: *es sieht so aus, es scheint mir, er tut so, er benimmt sich, ich habe das Gefühl*\n\n## Короткие формы\n\n| | | |\n| --- | --- | --- |\n| kommen: **käme** | gehen: **ginge** | geben: **gäbe** |\n| wissen: **wüsste** | lassen: **ließe** | brauchen: **bräuchte** |\n| finden: **fände** | stehen: **stünde** | halten: **hielte** |\n\n*Ich **fände** es schön, wenn du **kämst**.* Мне было бы приятно, если бы ты пришёл.\n\n## Слишком, чтобы\n\n*Er ist **zu** müde, **als dass** er arbeiten **könnte**.* Проще: *Er ist zu müde, **um zu** arbeiten.*\n\n## Желания\n\n- ***Wäre** ich **doch** zu Hause **geblieben**!*\n- *Wenn du **bloß** auf mich **gehört hättest**!*\n\nСлова *doch, nur, bloß* обязательны: без них восклицание хромает.\n\n## Осторожный вывод\n\n*Das **wäre** geschafft!* Ну вот, готово! Хотя всё уже сделано, сослагательное добавляет вздох облегчения.",
+      "words": [
+        {
+          "word": "vortäuschen",
+          "translation": "притворяться, симулировать",
+          "picture": "🎭"
+        },
+        {
+          "word": "der Eindruck",
+          "translation": "впечатление",
+          "picture": "👁️"
+        },
+        {
+          "word": "sich benehmen",
+          "translation": "вести себя",
+          "picture": "🎩"
+        },
+        {
+          "word": "scheinbar",
+          "translation": "мнимо, с виду",
+          "picture": "🪞"
+        },
+        {
+          "word": "die Sehnsucht",
+          "translation": "тоска, стремление",
+          "picture": "🌅"
+        },
+        {
+          "word": "vergeblich",
+          "translation": "напрасно",
+          "picture": "🕳️"
+        },
+        {
+          "word": "ahnen",
+          "translation": "предчувствовать",
+          "picture": "🔮"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Er tut so, als ___ er krank.",
+            "options": [
+              "ist",
+              "ob wäre",
+              "wäre"
+            ],
+            "correct": 2,
+            "explanation": "Глагол сразу."
+          },
+          {
+            "text": "Wenn ich das nur ___! (знать)",
+            "options": [
+              "wüsste",
+              "wusste",
+              "wisse ich"
+            ],
+            "correct": 0,
+            "explanation": "Желание."
+          },
+          {
+            "text": "Es ___ noch eine Lösung. (была бы)",
+            "options": [
+              "gäbe",
+              "gibt",
+              "gab"
+            ],
+            "correct": 0,
+            "explanation": "Короткая форма."
+          },
+          {
+            "text": "Beinahe ___ ich es vergessen.",
+            "options": [
+              "hätte",
+              "wäre",
+              "habe"
+            ],
+            "correct": 0,
+            "explanation": "Чуть не."
+          },
+          {
+            "text": "Он слишком устал, чтобы идти:",
+            "options": [
+              "Er ist so müde, zu gehen.",
+              "Er ist zu müde, dass gehen.",
+              "Er ist zu müde, um zu gehen."
+            ],
+            "correct": 2,
+            "explanation": "Zu … um zu."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Как будто",
+          "description": "Опишите десять людей или животных фразами с als ob и als и добавьте пять желаний с doch и nur.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "sea",
+        "hero": "queen",
+        "friend": "flask",
+        "bubble": "Ich fühle mich, *als ob* ich fliegen *könnte*. Beinahe *wäre* ich!",
+        "lead": "Сравнения, желания и почти случившееся.",
+        "rule": [
+          {
+            "left": "als ob … wäre",
+            "right": "как будто"
+          },
+          {
+            "left": "als wäre …",
+            "right": "то же, короче"
+          },
+          {
+            "left": "Wenn doch …!",
+            "right": "вот бы …!"
+          },
+          {
+            "left": "beinahe, fast",
+            "right": "чуть не"
+          },
+          {
+            "left": "zu …, als dass",
+            "right": "слишком …, чтобы"
+          },
+          {
+            "left": "короткие формы",
+            "right": "käme, ginge, wüsste"
+          }
+        ],
+        "note": "У частых глаголов живы короткие формы: käme, ginge, gäbe, wüsste, ließe. Остальные берут würde.",
+        "examples": [
+          {
+            "text": "Er sieht aus, als hätte er nicht geschlafen.",
+            "translation": "Он выглядит так, будто не спал.",
+            "picture": "😵"
+          },
+          {
+            "text": "Wenn ich das nur wüsste!",
+            "translation": "Знать бы мне это!",
+            "picture": "🤷"
+          },
+          {
+            "text": "Es gäbe noch eine Möglichkeit.",
+            "translation": "Была бы ещё одна возможность.",
+            "picture": "🚪"
+          }
+        ],
+        "reading": {
+          "title": "Притворщик",
+          "lines": [
+            {
+              "text": "Der Hund tut so, als hätte er seit Tagen nichts gefressen.",
+              "translation": "Собака делает вид, будто не ела несколько дней."
+            },
+            {
+              "text": "Und hat er?",
+              "translation": "А ела?"
+            },
+            {
+              "text": "Vor fünf Minuten. Bei mir.",
+              "translation": "Пять минут назад. У меня."
+            },
+            {
+              "text": "Und vor zehn bei mir! Beinahe hätte ich ihm geglaubt.",
+              "translation": "А десять минут назад у меня! Я чуть было не поверил."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Пассив без пассива",
+      "content": "# Пассив без пассива\n\n| Способ | Пример | Смысл |\n| --- | --- | --- |\n| **werden können** | Das **kann gelöst werden**. | можно |\n| **sich lassen** | Das **lässt sich lösen**. | можно |\n| **sein + zu** | Das **ist** leicht **zu lösen**. | можно |\n| **sein + zu** | Der Antrag **ist** bis Montag **abzugeben**. | надо |\n| **-bar, -lich** | Das ist **lösbar**, **verständlich**. | можно |\n| **man** | **Man** kann das lösen. | можно |\n\n## -bar\n\n*essbar* съедобный, *trinkbar* пригодный для питья, *hörbar* слышимый, *bezahlbar* по карману, *erreichbar* доступный для связи, *unvorstellbar* невообразимый\n\nИсключения по смыслу: *furchtbar* ужасный, *wunderbar* чудесный, *dankbar* благодарный, *kostbar* драгоценный.\n\n## Процесс, состояние\n\n| | |\n| --- | --- |\n| Das Fenster **wird** geöffnet. | открывают |\n| Das Fenster **ist** geöffnet worden. | открыли |\n| Das Fenster **ist** geöffnet. | открыто |\n\n## Когда что\n\n- Разговор: **man**, **sich lassen**.\n- Инструкция, закон: **sein + zu**.\n- Реклама: **-bar**: *sofort lieferbar, kostenlos testbar*.\n- Наука, отчёт: **werden**.\n\n## Не злоупотребляйте\n\nТри пассива подряд усыпляют читателя. Если знаете, кто сделал, назовите его.",
+      "words": [
+        {
+          "word": "lösen",
+          "translation": "решать; растворять",
+          "picture": "🧩"
+        },
+        {
+          "word": "lösbar",
+          "translation": "решаемый",
+          "picture": "✅"
+        },
+        {
+          "word": "haltbar",
+          "translation": "хранящийся, прочный",
+          "picture": "🥫"
+        },
+        {
+          "word": "vermeiden",
+          "translation": "избегать",
+          "picture": "↪️"
+        },
+        {
+          "word": "beachten",
+          "translation": "соблюдать, учитывать",
+          "picture": "⚠️"
+        },
+        {
+          "word": "der Antrag",
+          "translation": "заявление",
+          "picture": "📝"
+        },
+        {
+          "word": "verfügbar",
+          "translation": "доступный",
+          "picture": "🟢"
+        },
+        {
+          "word": "unvermeidlich",
+          "translation": "неизбежный",
+          "picture": "🌊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Das ___ sich machen.",
+            "options": [
+              "wird",
+              "lässt",
+              "ist"
+            ],
+            "correct": 1,
+            "explanation": "Sich lassen."
+          },
+          {
+            "text": "Der Antrag ist bis Freitag ___.",
+            "options": [
+              "abgegeben zu",
+              "zu abgeben",
+              "abzugeben"
+            ],
+            "correct": 2,
+            "explanation": "Zu внутри."
+          },
+          {
+            "text": "bezahlbar:",
+            "options": [
+              "оплаченный",
+              "по карману",
+              "платный"
+            ],
+            "correct": 1,
+            "explanation": "Можно заплатить."
+          },
+          {
+            "text": "dankbar:",
+            "options": [
+              "спасибо",
+              "можно благодарить",
+              "благодарный"
+            ],
+            "correct": 2,
+            "explanation": "Исключение."
+          },
+          {
+            "text": "Das Fenster ist geöffnet:",
+            "options": [
+              "процесс",
+              "приказ",
+              "состояние"
+            ],
+            "correct": 2,
+            "explanation": "Открыто."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Четыре версии",
+          "description": "Возьмите восемь предложений с können и werden и перепишите каждое тремя способами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "robot",
+        "bubble": "Das *lässt sich* berechnen! Das *ist* leicht *zu* lösen!",
+        "lead": "Четыре способа сказать «можно сделать» и «надо сделать».",
+        "rule": [
+          {
+            "left": "lässt sich machen",
+            "right": "можно сделать"
+          },
+          {
+            "left": "ist zu machen",
+            "right": "можно или надо"
+          },
+          {
+            "left": "-bar",
+            "right": "можно: machbar"
+          },
+          {
+            "left": "man",
+            "right": "люди вообще"
+          },
+          {
+            "left": "ist gemacht",
+            "right": "уже сделано"
+          }
+        ],
+        "note": "Das ist zu lösen имеет два смысла: «решаемо» и «следует решить». Подскажет контекст.",
+        "examples": [
+          {
+            "text": "Das lässt sich leicht erklären.",
+            "translation": "Это легко объяснить.",
+            "picture": "💡"
+          },
+          {
+            "text": "Der Text ist gut lesbar.",
+            "translation": "Текст хорошо читается.",
+            "picture": "📄"
+          },
+          {
+            "text": "Die Regeln sind zu beachten.",
+            "translation": "Правила следует соблюдать.",
+            "picture": "📏"
+          }
+        ],
+        "reading": {
+          "title": "Инструкция",
+          "lines": [
+            {
+              "text": "Das Gerät ist trocken zu lagern.",
+              "translation": "Прибор следует хранить сухим."
+            },
+            {
+              "text": "Es ist nicht waschbar.",
+              "translation": "Он не подлежит стирке."
+            },
+            {
+              "text": "Lässt es sich reparieren?",
+              "translation": "Его можно починить?"
+            },
+            {
+              "text": "Es ließ sich reparieren, bevor Sie es gewaschen haben!",
+              "translation": "Можно было, пока вы его не постирали!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Das Lesen, die Lösung: глагол становится словом",
+      "content": "# Das Lesen, die Lösung: глагол становится словом\n\n| Глагол | Предмет |\n| --- | --- |\n| lesen, essen, schwimmen | **das** Lesen, Essen, Schwimmen |\n| lösen, entwickeln, erklären | **die** Lös**ung**, Entwickl**ung** |\n| beginnen, vorschlagen, besuchen | **der** Beginn, Vorschlag, Besuch |\n| reagieren, diskutieren | **die** Reak**tion**, Diskuss**ion** |\n| fahren, ankommen | **die** Fahr**t**, Ankunf**t** |\n| helfen, reisen, suchen | **die** Hilf**e**, Reis**e**, Such**e** |\n\n## Куда девается «кто» и «что»\n\n- *Man löst **das Problem**.* → *die Lösung **des Problems***\n- *Der Zug kommt an.* → *die Ankunft **des Zuges***\n- *Er hilft **den Kindern**.* → *seine Hilfe **für die Kinder***\n\n## Предлоги вместо союзов\n\n| С предложением | С предметом |\n| --- | --- |\n| als / wenn ich esse | **beim** Essen |\n| um zu lernen | **zum** Lernen |\n| bevor er abfährt | **vor** der Abfahrt |\n| nachdem er ankam | **nach** der Ankunft |\n| weil es regnet | **wegen** des Regens |\n| obwohl es kalt ist | **trotz** der Kälte |\n\n## Не перестарайтесь\n\nЖивой текст любит глаголы. *Nach Beendigung der Reinigung* и *Nachdem wir geputzt hatten* говорят одно и то же, но второе слышно по-человечески.",
+      "words": [
+        {
+          "word": "der Vorschlag",
+          "translation": "предложение",
+          "picture": "💡"
+        },
+        {
+          "word": "die Entwicklung",
+          "translation": "развитие",
+          "picture": "📈"
+        },
+        {
+          "word": "der Verlust",
+          "translation": "потеря",
+          "picture": "📉"
+        },
+        {
+          "word": "die Teilnahme",
+          "translation": "участие",
+          "picture": "🙋"
+        },
+        {
+          "word": "der Versuch",
+          "translation": "попытка",
+          "picture": "🧪"
+        },
+        {
+          "word": "die Wirkung",
+          "translation": "действие, эффект",
+          "picture": "💊"
+        },
+        {
+          "word": "die Forschung",
+          "translation": "исследования",
+          "picture": "🔬"
+        },
+        {
+          "word": "der Wunsch",
+          "translation": "желание",
+          "picture": "🌠"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Beim ___ höre ich Musik.",
+            "options": [
+              "Kochung",
+              "Kochen",
+              "kochen"
+            ],
+            "correct": 1,
+            "explanation": "С большой буквы."
+          },
+          {
+            "text": "lösen →",
+            "options": [
+              "das Löser",
+              "die Lösung",
+              "der Löse"
+            ],
+            "correct": 1,
+            "explanation": "-ung."
+          },
+          {
+            "text": "um zu lernen →",
+            "options": [
+              "nach dem Lernen",
+              "zum Lernen",
+              "beim Lernen"
+            ],
+            "correct": 1,
+            "explanation": "Цель."
+          },
+          {
+            "text": "nachdem der Zug ankam →",
+            "options": [
+              "vor der Ankunft",
+              "nach der Ankunft des Zuges",
+              "die Ankunft des Zug"
+            ],
+            "correct": 1,
+            "explanation": "Nach + чего."
+          },
+          {
+            "text": "ankommen →",
+            "options": [
+              "die Ankunft",
+              "der Ankomm",
+              "die Ankommung"
+            ],
+            "correct": 0,
+            "explanation": "Особая форма."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Заголовки",
+          "description": "Превратите десять событий недели в заголовки из одних предметов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "calc",
+        "bubble": "*Das Lesen* macht klug. *Das Vorlesen* macht müde!",
+        "lead": "Превращаем действия в предметы: так пишут статьи и отчёты.",
+        "rule": [
+          {
+            "left": "инфинитив",
+            "right": "das Lesen"
+          },
+          {
+            "left": "-ung",
+            "right": "die Lösung"
+          },
+          {
+            "left": "без окончания",
+            "right": "der Beginn"
+          },
+          {
+            "left": "-tion, -t, -e",
+            "right": "die Reaktion"
+          },
+          {
+            "left": "beim Essen",
+            "right": "во время еды"
+          },
+          {
+            "left": "zum Lernen",
+            "right": "для учёбы"
+          }
+        ],
+        "note": "Любой инфинитив с большой буквы становится das-словом. Никакие списки не нужны.",
+        "examples": [
+          {
+            "text": "Beim Kochen höre ich Musik.",
+            "translation": "Когда готовлю, я слушаю музыку.",
+            "picture": "🎧"
+          },
+          {
+            "text": "Das Rauchen ist hier verboten.",
+            "translation": "Курение здесь запрещено.",
+            "picture": "🚭"
+          },
+          {
+            "text": "Vor Beginn des Kurses",
+            "translation": "До начала курса",
+            "picture": "🏁"
+          }
+        ],
+        "reading": {
+          "title": "Мой день в газете",
+          "lines": [
+            {
+              "text": "Am Morgen: plötzliches Klingeln des Weckers.",
+              "translation": "Утро: внезапный звонок будильника."
+            },
+            {
+              "text": "Danach: Verlust einer Socke. Beginn der Suche.",
+              "translation": "Затем: потеря носка. Начало поиска."
+            },
+            {
+              "text": "Am Abend: Entdeckung der Socke am Fuß.",
+              "translation": "Вечер: обнаружение носка на ноге."
+            },
+            {
+              "text": "Fazit: deutliche Verbesserung der Stimmung.",
+              "translation": "Итог: заметное улучшение настроения."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Aufgrund, infolge, mithilfe",
+      "content": "# Aufgrund, infolge, mithilfe\n\n| Предлог | Смысл | Пример |\n| --- | --- | --- |\n| **aufgrund** | причина | aufgrund **des** Wetters |\n| **infolge** | следствие события | infolge **des** Unfalls |\n| **mithilfe** | средство | mithilfe **eines** Seils |\n| **anstelle** | замена | anstelle **des** Chefs |\n| **hinsichtlich, bezüglich** | тема | bezüglich **Ihrer** Anfrage |\n| **innerhalb, außerhalb** | границы | innerhalb **einer** Woche |\n| **zwecks** | цель (канцелярия) | zwecks Prüfung |\n| **mangels** | отсутствие | mangels Beweisen |\n\n## С «кому»\n\n*gemäß **den** Regeln* согласно, *entsprechend **dem** Plan* в соответствии, *zufolge* (после слова!): ***dem Bericht** zufolge* согласно отчёту, *dank **deiner** Hilfe* благодаря\n\n## Стоят после\n\n- *meiner Meinung **nach***\n- *dem Bericht **zufolge***\n- *der Einfachheit **halber*** для простоты\n\n## Если рода не видно\n\nНет ни артикля, ни прилагательного во множественном числе? Тогда «кому»: *mangels Beweis**en**, wegen Geschäft**en***.\n\n## Один шаг вниз\n\nВ письме другу *bezüglich deiner Party* прозвучит как шутка. Скажите *wegen deiner Party*.",
+      "words": [
+        {
+          "word": "die Voraussetzung",
+          "translation": "условие, предпосылка",
+          "picture": "🔑"
+        },
+        {
+          "word": "die Maßnahme",
+          "translation": "мера",
+          "picture": "🛠️"
+        },
+        {
+          "word": "der Vertrag",
+          "translation": "договор",
+          "picture": "📄"
+        },
+        {
+          "word": "das Ereignis",
+          "translation": "событие",
+          "picture": "📌"
+        },
+        {
+          "word": "die Bedingung",
+          "translation": "условие",
+          "picture": "⚖️"
+        },
+        {
+          "word": "mangels",
+          "translation": "за неимением",
+          "picture": "🕳️"
+        },
+        {
+          "word": "zugunsten",
+          "translation": "в пользу",
+          "picture": "🎁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ des Nebels fiel der Flug aus.",
+            "options": [
+              "Aufgrund",
+              "Weil",
+              "Gemäß"
+            ],
+            "correct": 0,
+            "explanation": "Причина."
+          },
+          {
+            "text": "___ einer Leiter kam er hoch.",
+            "options": [
+              "Mithilfe",
+              "Infolge",
+              "Mangels"
+            ],
+            "correct": 0,
+            "explanation": "Средство."
+          },
+          {
+            "text": "dem Bericht ___",
+            "options": [
+              "gemäßig",
+              "wegen dem",
+              "zufolge"
+            ],
+            "correct": 2,
+            "explanation": "После слова."
+          },
+          {
+            "text": "gemäß ___ Vertrag",
+            "options": [
+              "den",
+              "dem",
+              "des"
+            ],
+            "correct": 1,
+            "explanation": "С «кому»."
+          },
+          {
+            "text": "mangels Beweisen:",
+            "options": [
+              "благодаря доказательствам",
+              "за неимением доказательств",
+              "вопреки доказательствам"
+            ],
+            "correct": 1,
+            "explanation": "Отсутствие."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Официально о смешном",
+          "description": "Напишите официальное объявление на 100 слов о пустяке с восемью новыми предлогами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "flask",
+        "bubble": "*Aufgrund* der Hitze und *infolge* der Dummheit: Bumm!",
+        "lead": "Предлоги из отчётов и новостей. Почти все требуют «чего».",
+        "rule": [
+          {
+            "left": "aufgrund",
+            "right": "на основании, из-за"
+          },
+          {
+            "left": "infolge",
+            "right": "вследствие"
+          },
+          {
+            "left": "mithilfe",
+            "right": "с помощью"
+          },
+          {
+            "left": "anstelle",
+            "right": "вместо"
+          },
+          {
+            "left": "bezüglich",
+            "right": "относительно"
+          },
+          {
+            "left": "gemäß + кому",
+            "right": "согласно"
+          }
+        ],
+        "note": "В речи скажут wegen, в тексте aufgrund. Смысл один, костюм разный.",
+        "examples": [
+          {
+            "text": "Aufgrund des Nebels fällt der Flug aus.",
+            "translation": "Из-за тумана рейс отменён.",
+            "picture": "🌫️"
+          },
+          {
+            "text": "Mithilfe einer App lernte er Deutsch.",
+            "translation": "С помощью приложения он выучил немецкий.",
+            "picture": "📱"
+          },
+          {
+            "text": "Gemäß den Regeln ist das erlaubt.",
+            "translation": "Согласно правилам, это разрешено.",
+            "picture": "📜"
+          }
+        ],
+        "reading": {
+          "title": "Объявление в подъезде",
+          "lines": [
+            {
+              "text": "Aufgrund des Lärms bitten wir um Ruhe.",
+              "translation": "Из-за шума просим соблюдать тишину."
+            },
+            {
+              "text": "Infolge der Ruhe hört man jetzt den Nachbarn schnarchen.",
+              "translation": "Вследствие тишины теперь слышно, как храпит сосед."
+            },
+            {
+              "text": "Mangels Alternativen bitten wir wieder um Lärm.",
+              "translation": "За неимением альтернатив снова просим шуметь."
+            },
+            {
+              "text": "Mit freundlichen Grüßen, Ihre Hausverwaltung.",
+              "translation": "С уважением, ваше домоуправление."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Das von mir geschriebene Buch",
+      "content": "# Das von mir geschriebene Buch\n\n## Как читать\n\n*die **in den letzten Jahren stark gestiegenen** Preise*\n\n1. Артикль: **die** …\n2. Прыгаем к предмету: … **Preise**.\n3. Идём назад: *gestiegenen* выросшие, *stark* сильно, *in den letzten Jahren* за последние годы.\n\nИтог: цены, сильно выросшие за последние годы.\n\n## Как строить\n\n| Который | Перед предметом |\n| --- | --- |\n| der Mann, **der dort steht** | der **dort stehende** Mann |\n| das Buch, **das er geschrieben hat** | das **von ihm geschriebene** Buch |\n| der Zug, **der gerade angekommen ist** | der **gerade angekommene** Zug |\n\n## Чего нельзя\n\nПричастие с *ge-* в активном смысле только от глаголов с **sein**:\n\n- *der **angekommene** Zug* верно (ist angekommen)\n- *der **gearbeitete** Mann* неверно (hat gearbeitet)\n\n## По-русски похоже\n\n*Купленный вчера хлеб*, *стоящий у двери мужчина*: русский умеет так же. Англичане здесь страдают, а вам легко!\n\n## Когда уместно\n\nСтатьи, договоры, наука. В разговоре выбирайте «который».",
+      "words": [
+        {
+          "word": "enthalten",
+          "translation": "содержать",
+          "picture": "📦"
+        },
+        {
+          "word": "veröffentlichen",
+          "translation": "публиковать",
+          "picture": "📰"
+        },
+        {
+          "word": "steigend",
+          "translation": "растущий",
+          "picture": "📈"
+        },
+        {
+          "word": "sogenannt",
+          "translation": "так называемый",
+          "picture": "🏷️"
+        },
+        {
+          "word": "zunehmend",
+          "translation": "всё больше",
+          "picture": "➕"
+        },
+        {
+          "word": "folgend",
+          "translation": "следующий",
+          "picture": "⏭️"
+        },
+        {
+          "word": "entscheidend",
+          "translation": "решающий",
+          "picture": "🎯"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "das Buch, das er schrieb →",
+            "options": [
+              "das er geschriebene Buch",
+              "das von ihm geschriebene Buch",
+              "das ihn schreibende Buch"
+            ],
+            "correct": 1,
+            "explanation": "Von + кому."
+          },
+          {
+            "text": "der Zug, der gerade ankommt →",
+            "options": [
+              "der gerade ankommt Zug",
+              "der gerade angekommene Zug",
+              "der gerade ankommende Zug"
+            ],
+            "correct": 2,
+            "explanation": "Сейчас: -end."
+          },
+          {
+            "text": "Что читать сразу после артикля?",
+            "options": [
+              "предмет",
+              "предлог",
+              "наречие"
+            ],
+            "correct": 0,
+            "explanation": "Прыгаем к концу."
+          },
+          {
+            "text": "Какое неверно?",
+            "options": [
+              "der angekommene Gast",
+              "der gearbeitete Mann",
+              "das gekaufte Brot"
+            ],
+            "correct": 1,
+            "explanation": "Hat gearbeitet."
+          },
+          {
+            "text": "die steigenden Preise:",
+            "options": [
+              "лестничные цены",
+              "выросшие цены",
+              "растущие цены"
+            ],
+            "correct": 2,
+            "explanation": "-end."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Матрёшка",
+          "description": "Превратите десять предложений с «который» в определения перед предметом, а потом три из них удлините вдвое.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "paint",
+        "bubble": "Das *von dir gerade gelesene* Buch grüßt dich!",
+        "lead": "Раскручиваем длинные определения, которые немцы прячут перед предметом.",
+        "rule": [
+          {
+            "left": "-end",
+            "right": "сам делает: der lesende Mann"
+          },
+          {
+            "left": "ge…",
+            "right": "сделано: das gelesene Buch"
+          },
+          {
+            "left": "детали",
+            "right": "между артиклем и причастием"
+          },
+          {
+            "left": "читаем",
+            "right": "артикль, предмет, назад"
+          },
+          {
+            "left": "замена",
+            "right": "который"
+          }
+        ],
+        "note": "Увидели артикль, а за ним не предмет, а предлог? Значит, внутри спрятано целое предложение.",
+        "examples": [
+          {
+            "text": "der vor der Tür stehende Mann",
+            "translation": "стоящий у двери мужчина",
+            "picture": "🚪"
+          },
+          {
+            "text": "das gestern gekaufte Brot",
+            "translation": "купленный вчера хлеб",
+            "picture": "🍞"
+          },
+          {
+            "text": "die von allen geliebte Lehrerin",
+            "translation": "любимая всеми учительница",
+            "picture": "👩‍🏫"
+          }
+        ],
+        "reading": {
+          "title": "Загадка предложения",
+          "lines": [
+            {
+              "text": "Der auf dem Sofa schlafende, von allen gesuchte Kater…",
+              "translation": "Спящий на диване, разыскиваемый всеми кот…"
+            },
+            {
+              "text": "Moment! Wer schläft?",
+              "translation": "Стойте! Кто спит?"
+            },
+            {
+              "text": "Der Kater. Wort Nummer neun!",
+              "translation": "Кот. Слово номер девять!"
+            },
+            {
+              "text": "Dann sag doch gleich „Kater“! — Dann wäre es kein Deutsch.",
+              "translation": "Так и скажи сразу «кот»! — Тогда это был бы не немецкий."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Wer wagt, der gewinnt: обобщения",
+      "content": "# Wer wagt, der gewinnt: обобщения\n\n| Первая часть | Вторая часть |\n| --- | --- |\n| **Wer** viel fragt, | (**der**) bekommt viele Antworten. |\n| **Wen** ich mag, | (**den**) lade ich ein. |\n| **Wem** das nicht passt, | **der** kann gehen. |\n| **Was** du sagst, | (**das**) stimmt. |\n\nСовпал падеж? *der* можно убрать. Не совпал (*wem … der*)? Оставляем.\n\n## Точнее: derjenige\n\n***Derjenige**, **der** das getan hat, soll sich melden.* Тот, кто это сделал. Обе части склоняются: *de**m**jenigen, **der**…*\n\n## После целой мысли\n\n- *Er hat gewonnen, **was** mich freut.* что меня радует\n- *Er kam zu spät, **worüber** sich alle ärgerten.* из-за чего\n- *Es regnete, **weshalb** wir zu Hause blieben.* поэтому\n\n## Wo(r)- после alles, etwas, nichts, das\n\n*Das ist alles, **woran** ich mich erinnere. Es gibt nichts, **wovor** ich Angst habe.* Но о конкретном предмете: *der Film, **an den** ich mich erinnere*.\n\n## Пословицы на этом стоят\n\n- *Wer zuletzt lacht, lacht am besten.*\n- *Wer A sagt, muss auch B sagen.*\n- *Was du heute kannst besorgen, das verschiebe nicht auf morgen.*",
+      "words": [
+        {
+          "word": "der Verlierer",
+          "translation": "проигравший",
+          "picture": "🏳️"
+        },
+        {
+          "word": "der Gewinner",
+          "translation": "победитель",
+          "picture": "🏆"
+        },
+        {
+          "word": "ärgern",
+          "translation": "злить",
+          "picture": "😠"
+        },
+        {
+          "word": "jederzeit",
+          "translation": "в любое время",
+          "picture": "🕐"
+        },
+        {
+          "word": "das Schicksal",
+          "translation": "судьба",
+          "picture": "🎲"
+        },
+        {
+          "word": "gelten",
+          "translation": "считаться, действовать",
+          "picture": "⚖️"
+        },
+        {
+          "word": "derjenige",
+          "translation": "тот (именно)",
+          "picture": "👉"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ wagt, der gewinnt.",
+            "options": [
+              "Was",
+              "Wer",
+              "Wen"
+            ],
+            "correct": 1,
+            "explanation": "Кто."
+          },
+          {
+            "text": "Wem das nicht gefällt, ___ kann gehen.",
+            "options": [
+              "wer",
+              "der",
+              "dem"
+            ],
+            "correct": 1,
+            "explanation": "Он может."
+          },
+          {
+            "text": "Er kam nicht, ___ mich ärgerte.",
+            "options": [
+              "das",
+              "welches",
+              "was"
+            ],
+            "correct": 2,
+            "explanation": "Целая мысль."
+          },
+          {
+            "text": "Das ist etwas, ___ ich mich freue.",
+            "options": [
+              "worauf",
+              "darauf",
+              "auf was das"
+            ],
+            "correct": 0,
+            "explanation": "Sich freuen auf."
+          },
+          {
+            "text": "Wer A sagt, muss auch ___ sagen.",
+            "options": [
+              "nein",
+              "B",
+              "C"
+            ],
+            "correct": 1,
+            "explanation": "Пословица."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Кодекс",
+          "description": "Придумайте двенадцать правил для клуба, школы или семьи по образцу Wer…, der…",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "globe",
+        "bubble": "*Wer* zuerst zieht, *der* hat Weiß. *Was* steht, *das* steht!",
+        "lead": "«Кто…, тот…», «то, что…» и «где», «почему» внутри фразы.",
+        "rule": [
+          {
+            "left": "wer …, der …",
+            "right": "кто …, тот …"
+          },
+          {
+            "left": "wen …, den …",
+            "right": "кого …, того …"
+          },
+          {
+            "left": "das, was",
+            "right": "то, что"
+          },
+          {
+            "left": "worauf, womit",
+            "right": "на что, с чем"
+          },
+          {
+            "left": "…, weshalb",
+            "right": "из-за чего"
+          }
+        ],
+        "note": "Падежи в двух частях совпали? Второе слово можно выбросить: Wer wagt, gewinnt.",
+        "examples": [
+          {
+            "text": "Wer zu spät kommt, wartet draußen.",
+            "translation": "Кто опоздает, ждёт снаружи.",
+            "picture": "🚪"
+          },
+          {
+            "text": "Das ist etwas, worüber ich nachdenke.",
+            "translation": "Это то, над чем я размышляю.",
+            "picture": "💭"
+          },
+          {
+            "text": "Er kam nicht, was mich ärgerte.",
+            "translation": "Он не пришёл, что меня разозлило.",
+            "picture": "😠"
+          }
+        ],
+        "reading": {
+          "title": "Правила дома",
+          "lines": [
+            {
+              "text": "Wer kocht, der muss nicht abwaschen.",
+              "translation": "Кто готовит, тот не моет посуду."
+            },
+            {
+              "text": "Wer isst, der wäscht ab.",
+              "translation": "Кто ест, тот моет."
+            },
+            {
+              "text": "Und wer weder kocht noch isst?",
+              "translation": "А кто не готовит и не ест?"
+            },
+            {
+              "text": "Der bezahlt die Pizza!",
+              "translation": "Тот платит за пиццу!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Порядок слов: что вперёд, что в конец",
+      "content": "# Порядок слов: что вперёд, что в конец\n\n## Середина предложения\n\n| Ich bin | когда | почему | как | где, куда | |\n| --- | --- | --- | --- | --- | --- |\n| | gestern | wegen des Staus | sehr langsam | nach Köln | gefahren |\n\nЭто обычный порядок, а не закон: важное можно сдвинуть ближе к концу.\n\n## Дополнения\n\n1. Местоимения сразу после глагола: *Ich gebe **es ihm** morgen.*\n2. Существительные: *кому*, потом *что*: *Ich gebe morgen **dem Chef den Bericht**.*\n3. Определённое раньше неопределённого: *Ich gebe **den Bericht einem** Kollegen.*\n\n## Первое место: прожектор\n\n| Фраза | Что выделено |\n| --- | --- |\n| Ich habe das nicht gesagt. | нейтрально |\n| **Das** habe ich nicht gesagt. | именно этого не говорил |\n| **Gesagt** habe ich das nicht. | говорить не говорил (но думал) |\n\nЧаще всего первое место связывает с предыдущим: *Ich kaufte ein Rad. **Damit** fahre ich jeden Tag.*\n\n## После рамки\n\nЗа глагол в конце можно вынести:\n\n- сравнение: *Er hat schneller gearbeitet **als ich**.*\n- придаточное: *Ich habe gehört, **dass** du kommst.*\n- длинный список в разговоре\n\n## Nicht\n\nЦеликом отрицаем: *nicht* ближе к концу, перед местом и способом. Отрицаем одно слово: прямо перед ним: ***Nicht ich** habe das gesagt!*",
+      "words": [
+        {
+          "word": "die Reihenfolge",
+          "translation": "порядок",
+          "picture": "🔢"
+        },
+        {
+          "word": "der Schwerpunkt",
+          "translation": "главный акцент",
+          "picture": "🎯"
+        },
+        {
+          "word": "hervorheben",
+          "translation": "выделять",
+          "picture": "🖍️"
+        },
+        {
+          "word": "üblich",
+          "translation": "обычный",
+          "picture": "📏"
+        },
+        {
+          "word": "ungewöhnlich",
+          "translation": "необычный",
+          "picture": "🦄"
+        },
+        {
+          "word": "die Wortstellung",
+          "translation": "порядок слов",
+          "picture": "🧩"
+        },
+        {
+          "word": "umstellen",
+          "translation": "переставлять",
+          "picture": "🔀"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Порядок te-ka-mo-lo:",
+            "options": [
+              "где, как, когда, почему",
+              "когда, почему, как, где",
+              "как, где, когда, почему"
+            ],
+            "correct": 1,
+            "explanation": "Temporal, kausal, modal, lokal."
+          },
+          {
+            "text": "Ich gebe ___.",
+            "options": [
+              "es ihn",
+              "es ihm",
+              "ihm es"
+            ],
+            "correct": 1,
+            "explanation": "Что, кому."
+          },
+          {
+            "text": "Ich fahre ___ nach Wien.",
+            "options": [
+              "mit dem Zug morgen",
+              "morgen mit dem Zug",
+              "nach morgen dem Zug"
+            ],
+            "correct": 1,
+            "explanation": "Время, способ, место."
+          },
+          {
+            "text": "Das habe ich nicht gesagt выделяет:",
+            "options": [
+              "«я»",
+              "«сказал»",
+              "«этого»"
+            ],
+            "correct": 2,
+            "explanation": "Первое место."
+          },
+          {
+            "text": "Er ist älter geworden ___ du.",
+            "options": [
+              "als",
+              "denn so",
+              "wie"
+            ],
+            "correct": 0,
+            "explanation": "После рамки."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Прожектор",
+          "description": "Возьмите пять предложений и поставьте на первое место по очереди четыре разных куска, объясняя, что меняется.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "queen",
+        "bubble": "*Heute* ziehe *ich* den Turm *schnell* nach *d5*. Ordnung!",
+        "lead": "Расставляем детали и управляем вниманием.",
+        "rule": [
+          {
+            "left": "середина",
+            "right": "когда, почему, как, где"
+          },
+          {
+            "left": "местоимения",
+            "right": "сразу после глагола"
+          },
+          {
+            "left": "известное",
+            "right": "раньше"
+          },
+          {
+            "left": "новое, важное",
+            "right": "ближе к концу"
+          },
+          {
+            "left": "первое место",
+            "right": "связь или акцент"
+          }
+        ],
+        "note": "Формула te-ka-mo-lo: temporal, kausal, modal, lokal. Когда, почему, как, где.",
+        "examples": [
+          {
+            "text": "Ich habe ihm gestern das Buch gegeben.",
+            "translation": "Я вчера дал ему книгу.",
+            "picture": "📕"
+          },
+          {
+            "text": "Das Buch habe ich ihm schon gegeben.",
+            "translation": "Книгу я ему уже дал.",
+            "picture": "✅"
+          },
+          {
+            "text": "Er ist wegen des Regens zu Hause geblieben.",
+            "translation": "Он из-за дождя остался дома.",
+            "picture": "🌧️"
+          }
+        ],
+        "reading": {
+          "title": "Телеграмма",
+          "lines": [
+            {
+              "text": "Bin gestern wegen Sturm sehr langsam nach Hause gekommen.",
+              "translation": "Вчера из-за бури очень медленно добрался домой."
+            },
+            {
+              "text": "Perfekte Wortstellung! Zeit, Grund, Art, Ort.",
+              "translation": "Идеальный порядок! Время, причина, способ, место."
+            },
+            {
+              "text": "Und wie geht es dir?",
+              "translation": "А как ты сам?"
+            },
+            {
+              "text": "Nass.",
+              "translation": "Мокрый."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Indem, dadurch dass: каким образом",
+      "content": "# Indem, dadurch dass: каким образом\n\n| Средство | Пример |\n| --- | --- |\n| **indem** | Er spart, **indem** er zu Fuß **geht**. |\n| **dadurch, dass** | Er spart **dadurch, dass** er zu Fuß **geht**. |\n| **durch** + кого | **Durch das Laufen** spart er Geld. |\n| **mit**, **mithilfe** | Er öffnet die Dose **mit** einem Löffel. |\n\n## Без и вместо: один или двое\n\n| Один человек | Разные люди |\n| --- | --- |\n| **ohne** zu fragen | **ohne dass** ich fragte |\n| **anstatt** zu helfen | **anstatt dass** er hilft |\n\n## Русские деепричастия\n\n| По-русски | По-немецки |\n| --- | --- |\n| Читая, он учится. | Er lernt, **indem** er liest. (способ) |\n| Читая, он уснул. | **Während** er las, schlief er ein. (время) |\n| Прочитав, он ушёл. | **Nachdem** er gelesen hatte, ging er. |\n| Не прощаясь | **ohne** sich **zu** verabschieden |\n| Будучи больным | **Da** er krank war |\n| Смеясь | **lachend** |\n\nОдна русская форма, шесть немецких. Спросите себя: когда, как или почему?\n\n## Не путайте\n\n*Indem* это способ, а *in dem* «в котором»: *das Haus, **in dem** ich wohne*.",
+      "words": [
+        {
+          "word": "die Methode",
+          "translation": "метод",
+          "picture": "🧪"
+        },
+        {
+          "word": "verbessern",
+          "translation": "улучшать",
+          "picture": "📈"
+        },
+        {
+          "word": "auswendig",
+          "translation": "наизусть",
+          "picture": "🧠"
+        },
+        {
+          "word": "üben",
+          "translation": "упражняться",
+          "picture": "🎹"
+        },
+        {
+          "word": "die Gewohnheit",
+          "translation": "привычка",
+          "picture": "🔁"
+        },
+        {
+          "word": "wirken",
+          "translation": "действовать",
+          "picture": "💊"
+        },
+        {
+          "word": "das Mittel",
+          "translation": "средство",
+          "picture": "🧴"
+        },
+        {
+          "word": "regelmäßig",
+          "translation": "регулярно",
+          "picture": "🗓️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Man lernt, ___ man übt.",
+            "options": [
+              "indem",
+              "in dem",
+              "ohne"
+            ],
+            "correct": 0,
+            "explanation": "Способ."
+          },
+          {
+            "text": "Er ging, ohne ___ zu verabschieden.",
+            "options": [
+              "dass",
+              "ihn",
+              "sich"
+            ],
+            "correct": 2,
+            "explanation": "Один человек."
+          },
+          {
+            "text": "Sie kam herein, ___ ich es hörte.",
+            "options": [
+              "ohne zu",
+              "indem dass",
+              "ohne dass"
+            ],
+            "correct": 2,
+            "explanation": "Разные люди."
+          },
+          {
+            "text": "«Прочитав письмо, он заплакал»:",
+            "options": [
+              "Nachdem er den Brief gelesen hatte, weinte er.",
+              "Indem er den Brief las, weint er.",
+              "Ohne den Brief zu lesen, weinte er."
+            ],
+            "correct": 0,
+            "explanation": "Сначала прочёл."
+          },
+          {
+            "text": "___ das Training wurde sie stärker.",
+            "options": [
+              "Ohne dass",
+              "Durch",
+              "Indem"
+            ],
+            "correct": 1,
+            "explanation": "Предмет."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Секреты мастерства",
+          "description": "Объясните десять умений фразами с indem, dadurch dass и durch.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "robot",
+        "friend": "flask",
+        "bubble": "Ich lerne, *indem* ich explodiere. Und du?",
+        "lead": "Отвечаем на вопрос «как, каким способом».",
+        "rule": [
+          {
+            "left": "indem",
+            "right": "тем, что; делая что-то"
+          },
+          {
+            "left": "dadurch, dass",
+            "right": "благодаря тому, что"
+          },
+          {
+            "left": "wodurch",
+            "right": "чем, из-за чего"
+          },
+          {
+            "left": "ohne dass",
+            "right": "без того, чтобы"
+          },
+          {
+            "left": "anstatt dass",
+            "right": "вместо того, чтобы"
+          }
+        ],
+        "note": "Русское деепричастие «читая» чаще всего переводят словом indem: Er lernt, indem er liest.",
+        "examples": [
+          {
+            "text": "Man lernt, indem man Fehler macht.",
+            "translation": "Учатся, делая ошибки.",
+            "picture": "✏️"
+          },
+          {
+            "text": "Er half mir, indem er zuhörte.",
+            "translation": "Он помог мне тем, что выслушал.",
+            "picture": "👂"
+          },
+          {
+            "text": "Sie ging, ohne dass ich es merkte.",
+            "translation": "Она ушла так, что я не заметил.",
+            "picture": "🚪"
+          }
+        ],
+        "reading": {
+          "title": "Метод",
+          "lines": [
+            {
+              "text": "Wie hast du so schnell Deutsch gelernt?",
+              "translation": "Как ты так быстро выучил немецкий?"
+            },
+            {
+              "text": "Indem ich überall kleine Zettel hingeklebt habe.",
+              "translation": "Развешивая повсюду маленькие записки."
+            },
+            {
+              "text": "Auch am Kühlschrank?",
+              "translation": "И на холодильник?"
+            },
+            {
+              "text": "Besonders dort. Ich kenne jetzt hundert Wörter und wiege fünf Kilo mehr!",
+              "translation": "Особенно туда. Теперь я знаю сто слов и вешу на пять кило больше!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Hingegen, während: противопоставляем",
+      "content": "# Hingegen, während: противопоставляем\n\n| Средство | Порядок | Пример |\n| --- | --- | --- |\n| **während** | глагол в конец | Er redet, **während** sie **schweigt**. |\n| **dagegen, hingegen** | обычный | Sie **hingegen** schweigt. |\n| **im Gegensatz zu** + кому | предлог | **Im Gegensatz zu** ihm schweigt sie. |\n| **im Vergleich zu / mit** | предлог | **Im Vergleich zu** gestern… |\n| **anders als** | | **Anders als** sein Bruder… |\n\n## Но: пять оттенков\n\n| | |\n| --- | --- |\n| **aber** | обычное «но» |\n| **sondern** | не это, **а** то |\n| **jedoch, doch** | однако (тексты) |\n| **allerdings** | правда, с оговоркой |\n| **dennoch** | и всё же |\n\n*Das Hotel ist schön, **allerdings** etwas laut.* Отель красивый, правда, шумноват.\n\n## Сходство\n\n*beide* оба, *ebenso wie* так же как, *genauso* точно так же, *gemeinsam haben* иметь общее, *sich ähneln* быть похожими\n\n## Абзац-сравнение\n\n> *Die Stadt bietet viele Arbeitsplätze, **während** das Dorf Ruhe verspricht. In der Stadt ist man schnell überall, auf dem Land **hingegen** braucht man ein Auto. **Beide** haben **jedoch** eins **gemeinsam**: Man träumt immer vom anderen.*",
+      "words": [
+        {
+          "word": "der Unterschied",
+          "translation": "различие",
+          "picture": "↔️"
+        },
+        {
+          "word": "ähnlich",
+          "translation": "похожий",
+          "picture": "👯"
+        },
+        {
+          "word": "der Gegensatz",
+          "translation": "противоположность",
+          "picture": "☯️"
+        },
+        {
+          "word": "gemeinsam",
+          "translation": "общий, вместе",
+          "picture": "🤝"
+        },
+        {
+          "word": "unterscheiden",
+          "translation": "различать",
+          "picture": "🔍"
+        },
+        {
+          "word": "entsprechen",
+          "translation": "соответствовать",
+          "picture": "🟰"
+        },
+        {
+          "word": "jedoch",
+          "translation": "однако",
+          "picture": "✋"
+        },
+        {
+          "word": "allerdings",
+          "translation": "правда, впрочем",
+          "picture": "☝️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Er arbeitet, ___ sie schläft.",
+            "options": [
+              "jedoch",
+              "während",
+              "hingegen"
+            ],
+            "correct": 1,
+            "explanation": "Глагол в конце."
+          },
+          {
+            "text": "___ zu dir mag ich Fisch.",
+            "options": [
+              "Gegenteil",
+              "Im Gegensatz",
+              "Dagegen"
+            ],
+            "correct": 1,
+            "explanation": "В отличие."
+          },
+          {
+            "text": "Das ist kein Hund, ___ ein Wolf.",
+            "options": [
+              "sondern",
+              "jedoch",
+              "aber"
+            ],
+            "correct": 0,
+            "explanation": "Не это, а то."
+          },
+          {
+            "text": "Das Auto ist gut, ___ teuer. (правда)",
+            "options": [
+              "allerdings",
+              "sondern",
+              "beide"
+            ],
+            "correct": 0,
+            "explanation": "Оговорка."
+          },
+          {
+            "text": "Anders ___ sein Bruder ist er ruhig.",
+            "options": [
+              "als",
+              "von",
+              "wie"
+            ],
+            "correct": 0,
+            "explanation": "Anders als."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Два мира",
+          "description": "Сравните два города, поколения или фильма в тексте на 120 слов с семью средствами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "paint",
+        "friend": "queen",
+        "bubble": "Weiß zieht. Schwarz *hingegen*… denkt. Und denkt.",
+        "lead": "Сравниваем людей, города и мнения тонко и ясно.",
+        "rule": [
+          {
+            "left": "während",
+            "right": "тогда как"
+          },
+          {
+            "left": "hingegen, dagegen",
+            "right": "напротив, же"
+          },
+          {
+            "left": "im Gegensatz zu",
+            "right": "в отличие от"
+          },
+          {
+            "left": "wohingegen",
+            "right": "тогда как (книжно)"
+          },
+          {
+            "left": "im Vergleich zu",
+            "right": "по сравнению с"
+          }
+        ],
+        "note": "Hingegen любит второе или третье место: Er hingegen schwieg. Он же молчал.",
+        "examples": [
+          {
+            "text": "Sie liebt die Berge, er dagegen das Meer.",
+            "translation": "Она любит горы, он же море.",
+            "picture": "⛰️"
+          },
+          {
+            "text": "Im Gegensatz zu dir koche ich gern.",
+            "translation": "В отличие от тебя, я люблю готовить.",
+            "picture": "🍳"
+          },
+          {
+            "text": "Verglichen mit gestern ist es warm.",
+            "translation": "По сравнению со вчера тепло.",
+            "picture": "🌡️"
+          }
+        ],
+        "reading": {
+          "title": "Близнецы",
+          "lines": [
+            {
+              "text": "Tim steht um sechs auf, während Tom bis zehn schläft.",
+              "translation": "Тим встаёт в шесть, тогда как Том спит до десяти."
+            },
+            {
+              "text": "Tim ist ordentlich, Tom hingegen kreativ.",
+              "translation": "Тим аккуратный, Том же творческий."
+            },
+            {
+              "text": "Haben sie denn etwas gemeinsam?",
+              "translation": "А общее у них есть?"
+            },
+            {
+              "text": "Ja: Beide sagen, der andere sei adoptiert!",
+              "translation": "Да: оба говорят, что приёмный другой!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Falls, sofern, es sei denn: условия",
+      "content": "# Falls, sofern, es sei denn: условия\n\n| Союз | Оттенок | Порядок |\n| --- | --- | --- |\n| **wenn** | обычное | глагол в конец |\n| **falls** | вдруг, менее вероятно | глагол в конец |\n| **sofern** | только если | глагол в конец |\n| **vorausgesetzt, (dass)** | при условии | с *dass* в конец |\n| **es sei denn,** | кроме случая, когда | обычный |\n| **außer wenn** | кроме случаев, когда | глагол в конец |\n\n## Без союза\n\n- ***Kommst** du mit, freue ich mich.* Пойдёшь: буду рад.\n- ***Sollte** es regnen, bleiben wir hier.* Случись дождь…\n- ***Hätte** ich Zeit, käme ich.* Было бы время…\n\n## Иначе\n\n*Beeil dich, **sonst / andernfalls** kommen wir zu spät.* Глагол сразу.\n\n## С предметом\n\n| | |\n| --- | --- |\n| **bei** Regen | в дождь, если дождь |\n| **im Falle** eines Unfalls | в случае аварии |\n| **ohne** deine Hilfe | если бы не твоя помощь |\n| **unter der Bedingung, dass** | при условии, что |\n\n## Зависит\n\n*Das **hängt davon ab**, **ob** er zustimmt. Je **nachdem**, **ob** es regnet.* Смотря по тому, будет ли дождь.\n\nРазговорно: *Kommst du? — **Je nachdem**.* Смотря как.",
+      "words": [
+        {
+          "word": "der Fall",
+          "translation": "случай",
+          "picture": "📁"
+        },
+        {
+          "word": "notfalls",
+          "translation": "в крайнем случае",
+          "picture": "🆘"
+        },
+        {
+          "word": "die Ausnahme",
+          "translation": "исключение",
+          "picture": "🦄"
+        },
+        {
+          "word": "zustimmen",
+          "translation": "соглашаться",
+          "picture": "👍"
+        },
+        {
+          "word": "abhängig",
+          "translation": "зависимый",
+          "picture": "🔗"
+        },
+        {
+          "word": "unabhängig",
+          "translation": "независимый",
+          "picture": "🕊️"
+        },
+        {
+          "word": "die Versicherung",
+          "translation": "страховка",
+          "picture": "🛡️"
+        },
+        {
+          "word": "gültig",
+          "translation": "действительный",
+          "picture": "✅"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ Sie Fragen haben, rufen Sie an.",
+            "options": [
+              "Würden",
+              "Sollten",
+              "Hätten"
+            ],
+            "correct": 1,
+            "explanation": "Вежливое «если»."
+          },
+          {
+            "text": "Ich komme, es sei denn, ich ___ krank.",
+            "options": [
+              "bin",
+              "nicht bin",
+              "sei nicht"
+            ],
+            "correct": 0,
+            "explanation": "Обычный порядок."
+          },
+          {
+            "text": "Beeil dich, ___ kommen wir zu spät!",
+            "options": [
+              "sonst",
+              "sofern",
+              "falls"
+            ],
+            "correct": 0,
+            "explanation": "Иначе."
+          },
+          {
+            "text": "___ Regen bleiben wir hier.",
+            "options": [
+              "Falls",
+              "Bei",
+              "Wenn"
+            ],
+            "correct": 1,
+            "explanation": "Предмет."
+          },
+          {
+            "text": "Je nachdem! значит:",
+            "options": [
+              "Потом!",
+              "Смотря как!",
+              "Никогда!"
+            ],
+            "correct": 1,
+            "explanation": "Зависит."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой договор",
+          "description": "Составьте шуточный договор из двенадцати пунктов с другом или питомцем, используя все условия урока.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "atom",
+        "friend": "calc",
+        "bubble": "Ich komme, *es sei denn*, ich zerfalle vorher.",
+        "lead": "Не только wenn: условия с оттенками.",
+        "rule": [
+          {
+            "left": "falls",
+            "right": "в случае, если"
+          },
+          {
+            "left": "sofern",
+            "right": "при условии, что"
+          },
+          {
+            "left": "vorausgesetzt, dass",
+            "right": "если только"
+          },
+          {
+            "left": "es sei denn",
+            "right": "разве что, если не"
+          },
+          {
+            "left": "sonst, andernfalls",
+            "right": "иначе"
+          },
+          {
+            "left": "Sollte …",
+            "right": "случись так, что"
+          }
+        ],
+        "note": "Sollten Sie Fragen haben, rufen Sie an. Начало с Sollten заменяет «если» и звучит вежливо.",
+        "examples": [
+          {
+            "text": "Falls es regnet, bleiben wir hier.",
+            "translation": "Если вдруг дождь, остаёмся.",
+            "picture": "☔"
+          },
+          {
+            "text": "Sollten Sie Hilfe brauchen, rufen Sie an.",
+            "translation": "Если понадобится помощь, звоните.",
+            "picture": "📞"
+          },
+          {
+            "text": "Beeil dich, sonst ist der Zug weg!",
+            "translation": "Поторопись, иначе поезд уйдёт!",
+            "picture": "🚆"
+          }
+        ],
+        "reading": {
+          "title": "Договор",
+          "lines": [
+            {
+              "text": "Du darfst ein Haustier haben, vorausgesetzt, du kümmerst dich darum.",
+              "translation": "Можешь завести питомца при условии, что будешь о нём заботиться."
+            },
+            {
+              "text": "Und falls ich es vergesse?",
+              "translation": "А если забуду?"
+            },
+            {
+              "text": "Andernfalls kümmert sich Oma, es sei denn, es ist eine Schlange.",
+              "translation": "Иначе позаботится бабушка, разве что это змея."
+            },
+            {
+              "text": "Sie heißt Lisa und ist nur zwei Meter lang!",
+              "translation": "Её зовут Лиза, и она всего два метра!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Er will es nicht gewesen sein",
+      "content": "# Er will es nicht gewesen sein\n\n## Сейчас и тогда\n\n| О настоящем | О прошлом |\n| --- | --- |\n| Er **muss** krank **sein**. | Er **muss** krank **gewesen sein**. |\n| Sie **dürfte** es **wissen**. | Sie **dürfte** es **gewusst haben**. |\n| Er **kann** das nicht **tun**. | Er **kann** das nicht **getan haben**. |\n\nИнфинитив прошлого: причастие + *haben* или *sein*.\n\n## Кто говорит\n\n| | |\n| --- | --- |\n| Er **soll** Arzt sein. | так говорят другие |\n| Er **will** Arzt sein. | так говорит он сам |\n| Er **sei** Arzt. | журналист пересказывает |\n| Er **ist** **angeblich** Arzt. | якобы |\n\n## Лестница\n\n*zweifellos* > *muss* > *müsste* > *dürfte* > *könnte* > *vielleicht* > *kaum* едва ли > *kann nicht*\n\n## Порядок: два смысла по форме\n\n- *Er hat arbeiten **müssen**.* Ему пришлось работать.\n- *Er **muss gearbeitet haben**.* Он, наверное, работал.\n\n## Контекст решает\n\n*Er **soll** kommen.* Либо «ему велено прийти», либо «говорят, он придёт». А вот с прошлым инфинитивом это почти всегда слух.",
+      "words": [
+        {
+          "word": "der Täter",
+          "translation": "виновник",
+          "picture": "🕵️"
+        },
+        {
+          "word": "das Alibi",
+          "translation": "алиби",
+          "picture": "🕰️"
+        },
+        {
+          "word": "verdächtig",
+          "translation": "подозрительный",
+          "picture": "🤨"
+        },
+        {
+          "word": "unschuldig",
+          "translation": "невиновный",
+          "picture": "😇"
+        },
+        {
+          "word": "vermutlich",
+          "translation": "предположительно",
+          "picture": "🔍"
+        },
+        {
+          "word": "zweifellos",
+          "translation": "несомненно",
+          "picture": "💯"
+        },
+        {
+          "word": "der Zeuge",
+          "translation": "свидетель",
+          "picture": "👁️"
+        },
+        {
+          "word": "die Wahrheit",
+          "translation": "правда",
+          "picture": "💎"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Er ___ sehr reich gewesen sein. (говорят)",
+            "options": [
+              "soll",
+              "will",
+              "muss"
+            ],
+            "correct": 0,
+            "explanation": "Слух."
+          },
+          {
+            "text": "Er ___ nichts gesehen haben. (утверждает сам)",
+            "options": [
+              "darf",
+              "will",
+              "soll"
+            ],
+            "correct": 1,
+            "explanation": "Сам говорит."
+          },
+          {
+            "text": "Die Straße ist nass. Es muss ___.",
+            "options": [
+              "regnen haben",
+              "geregnet haben",
+              "geregnet sein"
+            ],
+            "correct": 1,
+            "explanation": "Прошлое."
+          },
+          {
+            "text": "Ему пришлось работать:",
+            "options": [
+              "Er muss gearbeitet haben.",
+              "Er soll gearbeitet haben.",
+              "Er hat arbeiten müssen."
+            ],
+            "correct": 2,
+            "explanation": "Обязанность."
+          },
+          {
+            "text": "Das dürfte stimmen значит:",
+            "options": [
+              "Это разрешено.",
+              "Точно неверно.",
+              "Пожалуй, верно."
+            ],
+            "correct": 2,
+            "explanation": "Вероятно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Досье",
+          "description": "Напишите досье на загадочного персонажа: что говорят люди, что говорит он сам и что думаете вы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "bulb",
+        "friend": "robot",
+        "bubble": "Er *will* geschlafen *haben*. Er *soll* getanzt *haben*!",
+        "lead": "Слухи, утверждения и степени уверенности в прошлом.",
+        "rule": [
+          {
+            "left": "soll + haben",
+            "right": "говорят, что"
+          },
+          {
+            "left": "will + haben",
+            "right": "утверждает, что"
+          },
+          {
+            "left": "muss + haben",
+            "right": "наверняка"
+          },
+          {
+            "left": "dürfte + haben",
+            "right": "вероятно"
+          },
+          {
+            "left": "kann nicht + haben",
+            "right": "не мог"
+          },
+          {
+            "left": "hätte … können",
+            "right": "мог бы, но нет"
+          }
+        ],
+        "note": "Er soll hier gewesen sein: так говорят люди. Er will hier gewesen sein: так говорит он сам.",
+        "examples": [
+          {
+            "text": "Er soll sehr reich gewesen sein.",
+            "translation": "Говорят, он был очень богат.",
+            "picture": "💰"
+          },
+          {
+            "text": "Sie will nichts gehört haben.",
+            "translation": "Она утверждает, что ничего не слышала.",
+            "picture": "🙉"
+          },
+          {
+            "text": "Das dürfte stimmen.",
+            "translation": "Пожалуй, это верно.",
+            "picture": "👍"
+          }
+        ],
+        "reading": {
+          "title": "Допрос печенья",
+          "lines": [
+            {
+              "text": "Der Hund will die ganze Zeit im Garten gewesen sein.",
+              "translation": "Собака утверждает, что всё время была в саду."
+            },
+            {
+              "text": "Ein Zeuge soll ihn in der Küche gesehen haben.",
+              "translation": "Говорят, свидетель видел её на кухне."
+            },
+            {
+              "text": "Wer ist der Zeuge?",
+              "translation": "Кто свидетель?"
+            },
+            {
+              "text": "Die Katze. Sie dürfte auch ein paar Kekse gegessen haben.",
+              "translation": "Кошка. Пожалуй, она и сама съела пару печений."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Глаголы с предлогами: вторая дюжина",
+      "content": "# Глаголы с предлогами: вторая дюжина\n\n| С «кому» | Смысл |\n| --- | --- |\n| bestehen **aus** | состоять из |\n| bestehen **auf** | настаивать на |\n| bestehen **in** | заключаться в |\n| beruhen **auf** | основываться на |\n| führen **zu**, neigen **zu** | приводить к, быть склонным к |\n| zweifeln **an** | сомневаться в |\n| leiden **an / unter** | болеть чем / страдать от |\n| warnen **vor** | предупреждать о |\n| sich befassen **mit** | заниматься |\n| es fehlt **an** | не хватает |\n\n| С «кого» | Смысл |\n| --- | --- |\n| hinweisen **auf** | указывать на |\n| sich handeln **um** | идти речь о |\n| verfügen **über** | располагать |\n| sich beziehen **auf** | относиться к, ссылаться на |\n| reagieren **auf** | реагировать на |\n| sich konzentrieren **auf** | сосредоточиться на |\n\n## Auf: кого или кому\n\nПочти всегда **кого**: *warten auf, achten auf, verzichten auf*. Запомните исключения с **кому**: *bestehen auf, beruhen auf, basieren auf*.\n\n## Es handelt sich um\n\nФорма одна и только с *es*: *Bei dem Fund **handelt es sich um** eine Münze.* Находка представляет собой монету. Так нельзя: *Das Buch handelt sich um…* Книга о чём-то: *Das Buch **handelt von** Liebe*.\n\n## С целым предложением\n\n*Es beruht **darauf**, **dass**… Ich bestehe **darauf**, bezahlt **zu** werden. Das liegt **daran**, **dass**…* Дело в том, что…",
+      "words": [
+        {
+          "word": "bestehen",
+          "translation": "состоять; настаивать; сдать",
+          "picture": "🧱"
+        },
+        {
+          "word": "hinweisen",
+          "translation": "указывать",
+          "picture": "👉"
+        },
+        {
+          "word": "zweifeln",
+          "translation": "сомневаться",
+          "picture": "🤨"
+        },
+        {
+          "word": "leiden",
+          "translation": "страдать",
+          "picture": "😣"
+        },
+        {
+          "word": "sich befassen",
+          "translation": "заниматься (темой)",
+          "picture": "📚"
+        },
+        {
+          "word": "verfügen",
+          "translation": "располагать",
+          "picture": "🎒"
+        },
+        {
+          "word": "streben",
+          "translation": "стремиться",
+          "picture": "🚀"
+        },
+        {
+          "word": "warnen",
+          "translation": "предупреждать",
+          "picture": "⚠️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Das führt ___ Problemen.",
+            "options": [
+              "auf",
+              "an",
+              "zu"
+            ],
+            "correct": 2,
+            "explanation": "Führen zu."
+          },
+          {
+            "text": "Ich bestehe ___ einer Antwort.",
+            "options": [
+              "in",
+              "auf",
+              "aus"
+            ],
+            "correct": 1,
+            "explanation": "Настаиваю."
+          },
+          {
+            "text": "Das Buch handelt ___ der Liebe.",
+            "options": [
+              "sich über",
+              "um",
+              "von"
+            ],
+            "correct": 2,
+            "explanation": "Книга о."
+          },
+          {
+            "text": "Das liegt ___, dass es regnet.",
+            "options": [
+              "daran",
+              "davon",
+              "darauf"
+            ],
+            "correct": 0,
+            "explanation": "Liegen an."
+          },
+          {
+            "text": "Er zweifelt ___ seiner Idee.",
+            "options": [
+              "an",
+              "über",
+              "auf"
+            ],
+            "correct": 0,
+            "explanation": "Zweifeln an."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Статья на полстраницы",
+          "description": "Напишите статью на 120 слов на любую тему с десятью глаголами урока.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "globe",
+        "friend": "flask",
+        "bubble": "Ich *neige zu* Explosionen. Ich *platze vor* Freude!",
+        "lead": "Новые пары, без которых не прочитать статью.",
+        "rule": [
+          {
+            "left": "bestehen aus",
+            "right": "состоять из"
+          },
+          {
+            "left": "bestehen auf + кому",
+            "right": "настаивать на"
+          },
+          {
+            "left": "sich handeln um",
+            "right": "речь идёт о"
+          },
+          {
+            "left": "beruhen auf + кому",
+            "right": "основываться на"
+          },
+          {
+            "left": "führen zu",
+            "right": "приводить к"
+          },
+          {
+            "left": "neigen zu",
+            "right": "быть склонным к"
+          }
+        ],
+        "note": "Один глагол, разные предлоги, разный смысл: bestehen aus состоять, bestehen auf настаивать, bestehen сдать.",
+        "examples": [
+          {
+            "text": "Das führt zu Problemen.",
+            "translation": "Это приводит к проблемам.",
+            "picture": "⚠️"
+          },
+          {
+            "text": "Wasser besteht aus zwei Elementen.",
+            "translation": "Вода состоит из двух элементов.",
+            "picture": "💧"
+          },
+          {
+            "text": "Worum handelt es sich?",
+            "translation": "О чём идёт речь?",
+            "picture": "🤔"
+          }
+        ],
+        "reading": {
+          "title": "Заседание",
+          "lines": [
+            {
+              "text": "Es handelt sich um ein ernstes Problem.",
+              "translation": "Речь идёт о серьёзной проблеме."
+            },
+            {
+              "text": "Worin besteht es?",
+              "translation": "В чём оно состоит?"
+            },
+            {
+              "text": "Es fehlt an Keksen.",
+              "translation": "Не хватает печенья."
+            },
+            {
+              "text": "Ich bestehe auf einer sofortigen Lösung!",
+              "translation": "Я настаиваю на немедленном решении!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Eine Entscheidung treffen: устойчивые пары",
+      "content": "# Eine Entscheidung treffen: устойчивые пары\n\n| Глагол | Сочетания |\n| --- | --- |\n| **treffen** | eine Entscheidung, Maßnahmen, eine Wahl |\n| **stellen** | eine Frage, einen Antrag, eine Forderung |\n| **nehmen** | Abschied, Platz, Rücksicht, Einfluss, in Kauf |\n| **machen** | einen Vorschlag, Spaß, Sorgen, sich Gedanken |\n| **geben** | einen Rat, Auskunft, sich Mühe, Bescheid |\n| **führen** | ein Gespräch, ein Tagebuch, Regie |\n| **leisten** | Hilfe, einen Beitrag, Widerstand |\n| **kommen** | in Frage, zum Schluss, zu spät, ums Leben |\n| **bringen** | zum Lachen, in Ordnung, zum Ausdruck |\n| **stehen** | zur Verfügung, unter Druck, im Mittelpunkt |\n\n## Рядом простой глагол\n\n| Официально | Просто |\n| --- | --- |\n| eine Entscheidung treffen | (sich) entscheiden |\n| Hilfe leisten | helfen |\n| zum Ausdruck bringen | ausdrücken |\n| in Anspruch nehmen | nutzen |\n\nРазница не только в стиле: *eine **schnelle** Entscheidung treffen* удобно уточнять прилагательным.\n\n## Ловушки перевода\n\n| По-русски | По-немецки |\n| --- | --- |\n| принять душ | duschen |\n| принять участие | teil**nehmen** |\n| обратить внимание | achten **auf** |\n| сделать фото | ein Foto **machen** |\n| сдать экзамен | eine Prüfung **bestehen** |\n| сдавать экзамен | eine Prüfung **ablegen** |",
+      "words": [
+        {
+          "word": "die Verfügung",
+          "translation": "распоряжение",
+          "picture": "🗂️"
+        },
+        {
+          "word": "der Einfluss",
+          "translation": "влияние",
+          "picture": "🌊"
+        },
+        {
+          "word": "die Rücksicht",
+          "translation": "внимание к другим",
+          "picture": "🤗"
+        },
+        {
+          "word": "der Abschied",
+          "translation": "прощание",
+          "picture": "👋"
+        },
+        {
+          "word": "der Beitrag",
+          "translation": "вклад",
+          "picture": "🎁"
+        },
+        {
+          "word": "die Verantwortung",
+          "translation": "ответственность",
+          "picture": "⚖️"
+        },
+        {
+          "word": "der Anspruch",
+          "translation": "право, притязание",
+          "picture": "✋"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "eine Entscheidung ___",
+            "options": [
+              "stellen",
+              "treffen",
+              "nehmen"
+            ],
+            "correct": 1,
+            "explanation": "Принять решение."
+          },
+          {
+            "text": "eine Frage ___",
+            "options": [
+              "stellen",
+              "fragen",
+              "machen"
+            ],
+            "correct": 0,
+            "explanation": "Задать."
+          },
+          {
+            "text": "Das kommt nicht in ___!",
+            "options": [
+              "Betracht nehmen",
+              "Frage",
+              "Antwort"
+            ],
+            "correct": 1,
+            "explanation": "Нет и речи."
+          },
+          {
+            "text": "___ mir bitte Bescheid!",
+            "options": [
+              "Gib",
+              "Nimm",
+              "Mach"
+            ],
+            "correct": 0,
+            "explanation": "Дай знать."
+          },
+          {
+            "text": "сдать экзамен (успешно):",
+            "options": [
+              "eine Prüfung geben",
+              "eine Prüfung bestehen",
+              "eine Prüfung stellen"
+            ],
+            "correct": 1,
+            "explanation": "Bestehen."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Совещание",
+          "description": "Напишите протокол совещания на 120 слов с десятью сочетаниями, а потом перескажите его другу просто.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "Ich *treffe* eine Entscheidung. Sie *trifft* mich!",
+        "lead": "Существительное с «пустым» глаголом: язык офиса и газет.",
+        "rule": [
+          {
+            "left": "eine Entscheidung treffen",
+            "right": "принять решение"
+          },
+          {
+            "left": "eine Frage stellen",
+            "right": "задать вопрос"
+          },
+          {
+            "left": "Kritik üben",
+            "right": "критиковать"
+          },
+          {
+            "left": "in Frage kommen",
+            "right": "подходить, годиться"
+          },
+          {
+            "left": "zur Verfügung stehen",
+            "right": "быть в распоряжении"
+          },
+          {
+            "left": "Bescheid sagen",
+            "right": "сообщить"
+          }
+        ],
+        "note": "По-русски решение «принимают», по-немецки «встречают»: treffen. Учите целиком, не переводите.",
+        "examples": [
+          {
+            "text": "Darf ich eine Frage stellen?",
+            "translation": "Можно задать вопрос?",
+            "picture": "🙋"
+          },
+          {
+            "text": "Sag mir bitte Bescheid!",
+            "translation": "Дай мне знать, пожалуйста!",
+            "picture": "📣"
+          },
+          {
+            "text": "Das kommt nicht in Frage!",
+            "translation": "Об этом не может быть и речи!",
+            "picture": "🚫"
+          }
+        ],
+        "reading": {
+          "title": "Начальник",
+          "lines": [
+            {
+              "text": "Wir müssen heute eine Entscheidung treffen.",
+              "translation": "Сегодня мы должны принять решение."
+            },
+            {
+              "text": "Ich stehe Ihnen gern zur Verfügung.",
+              "translation": "Я к вашим услугам."
+            },
+            {
+              "text": "Wer übernimmt die Verantwortung?",
+              "translation": "Кто возьмёт на себя ответственность?"
+            },
+            {
+              "text": "Oh, da muss ich leider Abschied nehmen!",
+              "translation": "Ой, тут мне, к сожалению, пора прощаться!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Stolz auf, zufrieden mit: прилагательные",
+      "content": "# Stolz auf, zufrieden mit: прилагательные\n\n| Предлог | Прилагательные |\n| --- | --- |\n| **auf** + кого | stolz, neidisch, gespannt, böse, eifersüchtig, angewiesen (зависящий) |\n| **mit** | zufrieden, verheiratet, befreundet, verwandt, einverstanden |\n| **von** | abhängig, begeistert, enttäuscht, überzeugt, müde |\n| **für** + кого | verantwortlich, dankbar, bekannt, geeignet, wichtig |\n| **an** + кому | interessiert, reich, arm, schuld, beteiligt |\n| **über** + кого | froh, traurig, wütend, erstaunt |\n| **zu** | bereit, fähig, nett, freundlich |\n| **in** | verliebt (+ кого), gut (+ кому: gut **in** Mathe) |\n| **bei** | beliebt |\n| **gegen** | allergisch, immun |\n\n## Вопрос и мостик\n\n***Worauf** bist du stolz? — **Darauf**, **dass** ich nie aufgebe.*\n\n## Порядок\n\nПредлог может стоять и до, и после: *Ich bin **stolz auf dich*** = *Ich bin **auf dich stolz***.\n\n## С «кому» без предлога\n\n*Das ist **mir** wichtig* мне важно, ***mir** egal* мне всё равно, ***ihr** peinlich* ей неловко, ***uns** bekannt* нам известно\n\n## С «чего» (книжно)\n\n*sich **einer Sache** sicher, bewusst sein*: *Ich bin mir **des Risikos bewusst**.* Осознаю риск.",
+      "words": [
+        {
+          "word": "stolz",
+          "translation": "гордый",
+          "picture": "🏅"
+        },
+        {
+          "word": "zufrieden",
+          "translation": "довольный",
+          "picture": "😌"
+        },
+        {
+          "word": "neidisch",
+          "translation": "завистливый",
+          "picture": "😒"
+        },
+        {
+          "word": "begeistert",
+          "translation": "в восторге",
+          "picture": "🤩"
+        },
+        {
+          "word": "enttäuscht",
+          "translation": "разочарованный",
+          "picture": "😞"
+        },
+        {
+          "word": "verantwortlich",
+          "translation": "ответственный",
+          "picture": "🧑‍✈️"
+        },
+        {
+          "word": "fähig",
+          "translation": "способный",
+          "picture": "💡"
+        },
+        {
+          "word": "überzeugt",
+          "translation": "убеждённый",
+          "picture": "💪"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ich bin stolz ___ dich.",
+            "options": [
+              "mit",
+              "auf",
+              "über von"
+            ],
+            "correct": 1,
+            "explanation": "Auf."
+          },
+          {
+            "text": "Sie ist zufrieden ___ der Arbeit.",
+            "options": [
+              "auf",
+              "von",
+              "mit"
+            ],
+            "correct": 2,
+            "explanation": "Mit."
+          },
+          {
+            "text": "Er ist verantwortlich ___ das Projekt.",
+            "options": [
+              "von",
+              "an",
+              "für"
+            ],
+            "correct": 2,
+            "explanation": "Für."
+          },
+          {
+            "text": "Das ist ___ egal. (мне)",
+            "options": [
+              "für ich",
+              "mir",
+              "mich"
+            ],
+            "correct": 1,
+            "explanation": "Кому."
+          },
+          {
+            "text": "Ich bin gespannt ___, wie es endet.",
+            "options": [
+              "darauf",
+              "davon",
+              "damit"
+            ],
+            "correct": 0,
+            "explanation": "Gespannt auf."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мои чувства",
+          "description": "Закончите пятнадцать фраз о себе прилагательными с предлогами и объясните пять из них с dass.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "queen",
+        "friend": "pig",
+        "bubble": "Ich bin *stolz auf* mich und *verrückt nach* Kuchen!",
+        "lead": "У прилагательных тоже есть любимые предлоги.",
+        "rule": [
+          {
+            "left": "stolz auf + кого",
+            "right": "гордый чем"
+          },
+          {
+            "left": "zufrieden mit",
+            "right": "довольный чем"
+          },
+          {
+            "left": "abhängig von",
+            "right": "зависимый от"
+          },
+          {
+            "left": "verliebt in + кого",
+            "right": "влюблённый в"
+          },
+          {
+            "left": "interessiert an + кому",
+            "right": "с интересом к"
+          },
+          {
+            "left": "reich an, arm an",
+            "right": "богатый, бедный чем"
+          }
+        ],
+        "note": "Похожие слова любят один предлог: abhängig von, frei von, weit von. Но stolz auf, neidisch auf, böse auf.",
+        "examples": [
+          {
+            "text": "Ich bin stolz auf dich!",
+            "translation": "Я тобой горжусь!",
+            "picture": "🏅"
+          },
+          {
+            "text": "Bist du mit dem Hotel zufrieden?",
+            "translation": "Ты доволен отелем?",
+            "picture": "🏨"
+          },
+          {
+            "text": "Er ist in sie verliebt.",
+            "translation": "Он в неё влюблён.",
+            "picture": "😍"
+          }
+        ],
+        "reading": {
+          "title": "Характеристика",
+          "lines": [
+            {
+              "text": "Er ist sehr beliebt bei den Kollegen.",
+              "translation": "Его очень любят коллеги."
+            },
+            {
+              "text": "Und er ist immer zu allem bereit.",
+              "translation": "И он всегда на всё готов."
+            },
+            {
+              "text": "Ist er auch zufrieden mit seinem Gehalt?",
+              "translation": "А зарплатой он доволен?"
+            },
+            {
+              "text": "Er ist dankbar für Kekse. Es ist unser Bürohund.",
+              "translation": "Он благодарен за печенье. Это наша офисная собака."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ver-, be-, ent-, zer-: приставки 1",
+      "content": "# Ver-, be-, ent-, zer-: приставки 1\n\n| Приставка | Смысл | Примеры |\n| --- | --- | --- |\n| **ver-** | ошибка (с sich) | sich ver**fahren**, sich ver**schreiben** |\n| | исчезнуть, до конца | ver**blühen**, ver**brauchen** |\n| | стать каким-то | ver**bessern**, ver**kleinern** |\n| **be-** | на что-то | **auf** die Frage antworten → die Frage **be**antworten |\n| **ent-** | прочь | ent**fernen**, ent**kommen**, ent**spannen** |\n| **zer-** | на куски | zer**stören**, zer**schneiden** |\n| **er-** | получить результат | er**reichen**, er**finden**, er**kennen** |\n| **miss-** | неудачно | miss**verstehen**, miss**trauen** |\n\n## Be- делает дополнение прямым\n\n| Без be- | С be- |\n| --- | --- |\n| **über** das Thema sprechen | das Thema **be**sprechen |\n| **in** einem Haus wohnen | ein Haus **be**wohnen |\n| **auf** den Berg steigen | den Berg **be**steigen |\n\n## Одна семья: sprechen\n\n*versprechen* обещать, *sich versprechen* оговориться, *besprechen* обсудить, *entsprechen* соответствовать, *widersprechen* возражать\n\n## Предлагаем угадать\n\n*verkleinern* ← klein: уменьшить. *entkoffeiniert*: без кофеина. *zerkochen*: разварить в кашу.",
+      "words": [
+        {
+          "word": "sich verlaufen",
+          "translation": "заблудиться",
+          "picture": "🗺️"
+        },
+        {
+          "word": "sich versprechen",
+          "translation": "оговориться",
+          "picture": "😅"
+        },
+        {
+          "word": "entdecken",
+          "translation": "открывать, обнаруживать",
+          "picture": "🔭"
+        },
+        {
+          "word": "zerreißen",
+          "translation": "разрывать",
+          "picture": "📄"
+        },
+        {
+          "word": "beantworten",
+          "translation": "отвечать на",
+          "picture": "💬"
+        },
+        {
+          "word": "erfinden",
+          "translation": "изобретать",
+          "picture": "💡"
+        },
+        {
+          "word": "verschlafen",
+          "translation": "проспать",
+          "picture": "⏰"
+        },
+        {
+          "word": "misslingen",
+          "translation": "не удаваться",
+          "picture": "📉"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "заблудиться:",
+            "options": [
+              "sich verlaufen",
+              "entlaufen sich",
+              "zerlaufen"
+            ],
+            "correct": 0,
+            "explanation": "Ver-: ошибка."
+          },
+          {
+            "text": "zerschneiden:",
+            "options": [
+              "разрезать на куски",
+              "отрезать",
+              "порезаться"
+            ],
+            "correct": 0,
+            "explanation": "Zer-."
+          },
+          {
+            "text": "auf die Frage antworten = die Frage ___",
+            "options": [
+              "beantworten",
+              "entantworten",
+              "verantworten"
+            ],
+            "correct": 0,
+            "explanation": "Be-."
+          },
+          {
+            "text": "vergrößern:",
+            "options": [
+              "разбить",
+              "преувеличить рост",
+              "увеличить"
+            ],
+            "correct": 2,
+            "explanation": "Стать больше."
+          },
+          {
+            "text": "versprechen без sich:",
+            "options": [
+              "оговориться",
+              "обещать",
+              "обсудить"
+            ],
+            "correct": 1,
+            "explanation": "Обещание."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Семья глагола",
+          "description": "Возьмите глагол schreiben, hören или stehen, найдите восемь родственников с приставками и составьте предложения.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "flask",
+        "friend": "robot",
+        "bubble": "Ich habe mich *vermischt*, *verkocht* und jetzt bin ich *verdampft*!",
+        "lead": "Неотделяемые приставки подсказывают смысл незнакомых глаголов.",
+        "rule": [
+          {
+            "left": "ver-",
+            "right": "неправильно; до конца; стать"
+          },
+          {
+            "left": "be-",
+            "right": "направить на предмет"
+          },
+          {
+            "left": "ent-",
+            "right": "прочь, убрать"
+          },
+          {
+            "left": "zer-",
+            "right": "на куски"
+          },
+          {
+            "left": "er-",
+            "right": "достичь результата"
+          },
+          {
+            "left": "miss-",
+            "right": "неудачно"
+          }
+        ],
+        "note": "Ударение на корне, ge- не появляется: verlaufen, ich habe mich verlaufen.",
+        "examples": [
+          {
+            "text": "Ich habe mich verlaufen.",
+            "translation": "Я заблудился.",
+            "picture": "🗺️"
+          },
+          {
+            "text": "Die Vase ist zerbrochen.",
+            "translation": "Ваза разбилась.",
+            "picture": "🏺"
+          },
+          {
+            "text": "Da hast du mich missverstanden.",
+            "translation": "Тут ты меня неправильно понял.",
+            "picture": "🤷"
+          }
+        ],
+        "reading": {
+          "title": "День с приставкой ver-",
+          "lines": [
+            {
+              "text": "Ich habe verschlafen, mich verlaufen und mich verspätet.",
+              "translation": "Я проспал, заблудился и опоздал."
+            },
+            {
+              "text": "Und dann?",
+              "translation": "А потом?"
+            },
+            {
+              "text": "Dann habe ich mich versprochen: „Guten Nacht, Chef!“",
+              "translation": "Потом оговорился: «Доброй ночи, шеф!»"
+            },
+            {
+              "text": "Und ich habe mich verliebt. In die Frau, die mir den Weg erklärt hat!",
+              "translation": "И влюбился. В женщину, которая объяснила мне дорогу!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Umfahren или umfahren: приставки 2",
+      "content": "# Umfahren или umfahren: приставки 2\n\n| Отделяемый (ударение на приставке) | Неотделяемый (ударение на корне) |\n| --- | --- |\n| **um**fahren: er **fährt** das Schild **um** | um**fahren**: er **umfährt** das Schild |\n| сбить | объехать |\n| **über**setzen: die Fähre **setzt über** | über**setzen**: sie **übersetzt** den Text |\n| переправить | перевести |\n| **wieder**holen: hol es **wieder** | wieder**holen**: **wiederhole** es! |\n| забрать обратно | повторить |\n| **durch**schauen: er **schaut** **durch** | durch**schauen**: er **durchschaut** ihn |\n| смотреть сквозь | видеть насквозь |\n\n## Причастие\n\n| | |\n| --- | --- |\n| **um**gefahren | сбил |\n| um**fahren** | объехал |\n| **unter**gegangen | зашло (солнце) |\n| unter**schrieben** | подписал |\n\n## Обычно неотделяемые\n\n*überraschen, überlegen, überzeugen, überqueren, unterschreiben, unterrichten, unterstützen, sich unterhalten, umarmen, umgeben, wiederholen*\n\n## Обычно отделяемые\n\n*umziehen, umsteigen, umtauschen, unterkommen, überkochen, durchhalten, durchfallen*\n\n## С zu\n\n***um**ziehen → um**zu**ziehen*, но *um**armen** → **zu** umarmen*\n\n## Проверьте вслух\n\nПоставьте ударение на приставку: получилось буквальное движение? Тогда отделяется.",
+      "words": [
+        {
+          "word": "übersetzen",
+          "translation": "переводить",
+          "picture": "🌐"
+        },
+        {
+          "word": "überraschen",
+          "translation": "удивлять",
+          "picture": "🎉"
+        },
+        {
+          "word": "unterschreiben",
+          "translation": "подписывать",
+          "picture": "✍️"
+        },
+        {
+          "word": "unterhalten",
+          "translation": "развлекать, беседовать",
+          "picture": "💬"
+        },
+        {
+          "word": "überlegen",
+          "translation": "обдумывать",
+          "picture": "🤔"
+        },
+        {
+          "word": "umziehen",
+          "translation": "переезжать",
+          "picture": "📦"
+        },
+        {
+          "word": "durchsuchen",
+          "translation": "обыскивать",
+          "picture": "🔦"
+        },
+        {
+          "word": "überqueren",
+          "translation": "пересекать",
+          "picture": "🚶"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ich ___ den Text. (перевожу)",
+            "options": [
+              "überzusetze",
+              "übersetze",
+              "setze … über"
+            ],
+            "correct": 1,
+            "explanation": "Неотделяемый."
+          },
+          {
+            "text": "Er hat den Vertrag ___.",
+            "options": [
+              "unterschrieben",
+              "untergeschrieben",
+              "geunterschrieben"
+            ],
+            "correct": 0,
+            "explanation": "Без ge."
+          },
+          {
+            "text": "Wir sind nach Köln ___. (переехали)",
+            "options": [
+              "umzogen",
+              "umgezogen",
+              "geumzogen"
+            ],
+            "correct": 1,
+            "explanation": "Отделяемый."
+          },
+          {
+            "text": "um|fahren с ударением на um:",
+            "options": [
+              "объехать",
+              "сбить",
+              "переехать жить"
+            ],
+            "correct": 1,
+            "explanation": "Буквально."
+          },
+          {
+            "text": "umarmen с zu:",
+            "options": [
+              "zu umarmen",
+              "um zu armen",
+              "umzuarmen"
+            ],
+            "correct": 0,
+            "explanation": "Неотделяемый."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Близнецы",
+          "description": "Составьте восемь пар предложений, где один и тот же глагол отделяется и не отделяется.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "calc",
+        "bubble": "*Umfahren* oder *umfahren*? Frag lieber das Schild!",
+        "lead": "Um-, über-, unter-, durch- бывают отделяемыми и нет. Смысл меняется.",
+        "rule": [
+          {
+            "left": "um|fahren",
+            "right": "сбить: er fährt ihn um"
+          },
+          {
+            "left": "umfahren",
+            "right": "объехать: er umfährt ihn"
+          },
+          {
+            "left": "über|setzen",
+            "right": "переправить"
+          },
+          {
+            "left": "übersetzen",
+            "right": "перевести (текст)"
+          },
+          {
+            "left": "wieder|holen",
+            "right": "принести обратно"
+          },
+          {
+            "left": "wiederholen",
+            "right": "повторить"
+          }
+        ],
+        "note": "Ударная приставка отделяется и даёт буквальный смысл. Безударная не отделяется, смысл переносный.",
+        "examples": [
+          {
+            "text": "Wiederholen Sie bitte!",
+            "translation": "Повторите, пожалуйста!",
+            "picture": "🔁"
+          },
+          {
+            "text": "Ich übersetze den Text.",
+            "translation": "Я перевожу текст.",
+            "picture": "🌐"
+          },
+          {
+            "text": "Er hat den Baum umfahren.",
+            "translation": "Он объехал дерево.",
+            "picture": "🌳"
+          }
+        ],
+        "reading": {
+          "title": "Инструктор по вождению",
+          "lines": [
+            {
+              "text": "Da steht ein Schild! Umfahren Sie es!",
+              "translation": "Там знак! Объезжайте его!"
+            },
+            {
+              "text": "Gern!",
+              "translation": "С удовольствием!"
+            },
+            {
+              "text": "Nein! Nicht umfahren, umfahren!",
+              "translation": "Нет! Не сбивайте, объезжайте!"
+            },
+            {
+              "text": "Zu spät. Das Wort müsste man dringend erneuern. Und das Schild auch.",
+              "translation": "Поздно. Это слово срочно пора обновить. И знак тоже."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Слова-конструктор: -heit, -los, -voll",
+      "content": "# Слова-конструктор: -heit, -los, -voll\n\n## Предметы\n\n| Суффикс | Род | Примеры |\n| --- | --- | --- |\n| **-heit, -keit** | die | Freiheit, Freundlichkeit |\n| **-schaft** | die | Freundschaft, Gesellschaft |\n| **-ung, -tion, -tät** | die | Lösung, Nation, Universität |\n| **-er, -ling** | der | Lehrer, Lehrling |\n| **-chen, -lein, -um, -ment** | das | Mädchen, Zentrum, Dokument |\n\n## Прилагательные\n\n| Суффикс | Смысл | Примеры |\n| --- | --- | --- |\n| **-los** | без | hilflos, grenzenlos |\n| **-voll, -reich** | полный | wertvoll, hilfreich |\n| **-arm, -frei** | мало, нет | fettarm, zuckerfrei |\n| **-bar** | можно | machbar |\n| **-isch, -lich, -ig** | свойство | kindisch, kindlich, sonnig |\n| **-freundlich, -fähig** | удобный, способный | umweltfreundlich, lernfähig |\n\n## Осторожно: пары\n\n| | |\n| --- | --- |\n| **kindlich** детский, непосредственный | **kindisch** инфантильный |\n| **wunderbar** чудесный | **wunderlich** чудаковатый |\n| **sparsam** экономный | **spärlich** скудный |\n\n## Клей внутри\n\nМежду частями бывает **-s-, -n-, -es-, -er-**: *Arbeit**s**zimmer, Woche**n**ende, Kind**er**garten*. Правил мало, привыкает ухо. После *-ung, -heit, -keit, -schaft, -tion* всегда **-s-**: *Wohnung**s**tür*.\n\n## Порядок решает\n\n*der **Haus**schlüssel* ключ от дома, *das **Schlüssel**haus* дом ключей. *die **Glas**flasche* стеклянная бутылка, *das **Flaschen**glas* бутылочное стекло.",
+      "words": [
+        {
+          "word": "die Freiheit",
+          "translation": "свобода",
+          "picture": "🕊️"
+        },
+        {
+          "word": "die Möglichkeit",
+          "translation": "возможность",
+          "picture": "🚪"
+        },
+        {
+          "word": "sinnvoll",
+          "translation": "осмысленный",
+          "picture": "🧠"
+        },
+        {
+          "word": "sinnlos",
+          "translation": "бессмысленный",
+          "picture": "🕳️"
+        },
+        {
+          "word": "kinderfreundlich",
+          "translation": "удобный для детей",
+          "picture": "👶"
+        },
+        {
+          "word": "preiswert",
+          "translation": "недорогой",
+          "picture": "🏷️"
+        },
+        {
+          "word": "die Gesellschaft",
+          "translation": "общество",
+          "picture": "👥"
+        },
+        {
+          "word": "die Eigenschaft",
+          "translation": "свойство",
+          "picture": "🔖"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Род слова Krankenversicherungskarte:",
+            "options": [
+              "das",
+              "der",
+              "die"
+            ],
+            "correct": 2,
+            "explanation": "Последнее: die Karte."
+          },
+          {
+            "text": "без сахара:",
+            "options": [
+              "zuckerbar",
+              "zuckerfrei",
+              "zuckervoll"
+            ],
+            "correct": 1,
+            "explanation": "-frei."
+          },
+          {
+            "text": "Er benimmt sich ___. (инфантильно)",
+            "options": [
+              "kinderlos",
+              "kindlich",
+              "kindisch"
+            ],
+            "correct": 2,
+            "explanation": "С упрёком."
+          },
+          {
+            "text": "___ Freiheit",
+            "options": [
+              "der",
+              "das",
+              "die"
+            ],
+            "correct": 2,
+            "explanation": "-heit."
+          },
+          {
+            "text": "der Hausschlüssel:",
+            "options": [
+              "домашний замок",
+              "дом ключей",
+              "ключ от дома"
+            ],
+            "correct": 2,
+            "explanation": "Читаем с конца."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Фабрика слов",
+          "description": "Придумайте десять собственных длинных слов с объяснением и найдите пять настоящих в тексте.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "robot",
+        "bubble": "Ich bin *lampenlos* glücklich! Äh, *grenzenlos*.",
+        "lead": "Собираем и разбираем слова, чтобы реже открывать словарь.",
+        "rule": [
+          {
+            "left": "-heit, -keit, -ung",
+            "right": "die, понятие"
+          },
+          {
+            "left": "-los",
+            "right": "без: arbeitslos"
+          },
+          {
+            "left": "-voll, -reich",
+            "right": "полный: wertvoll"
+          },
+          {
+            "left": "un-, miss-",
+            "right": "не"
+          },
+          {
+            "left": "-chen, -lein",
+            "right": "das, маленький"
+          },
+          {
+            "left": "последнее слово",
+            "right": "род и смысл"
+          }
+        ],
+        "note": "Длинное слово читайте с хвоста: Krankenversicherungskarte это карта страхования больных.",
+        "examples": [
+          {
+            "text": "Das war ein hilfreicher Tipp.",
+            "translation": "Это был полезный совет.",
+            "picture": "💡"
+          },
+          {
+            "text": "Er ist seit Mai arbeitslos.",
+            "translation": "Он с мая без работы.",
+            "picture": "🔎"
+          },
+          {
+            "text": "Was für eine Überraschung!",
+            "translation": "Какой сюрприз!",
+            "picture": "🎉"
+          }
+        ],
+        "reading": {
+          "title": "Самое длинное слово",
+          "lines": [
+            {
+              "text": "Was ist eine Donau-Dampfschifffahrts-Gesellschaft?",
+              "translation": "Что это за слово?"
+            },
+            {
+              "text": "Eine Gesellschaft für Fahrten mit dem Dampfschiff auf der Donau.",
+              "translation": "Общество поездок на пароходе по Дунаю."
+            },
+            {
+              "text": "Und wer dort Chef ist?",
+              "translation": "А кто там начальник?"
+            },
+            {
+              "text": "Der muss eine sehr breite Visitenkarte haben!",
+              "translation": "У него, должно быть, очень широкая визитка!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ja, doch, eben, wohl: маленькие слова",
+      "content": "# Ja, doch, eben, wohl: маленькие слова\n\n| Частица | В утверждении | В просьбе | В вопросе |\n| --- | --- | --- | --- |\n| **ja** | Du weißt **ja**… ты ведь знаешь; Das ist **ja** toll! ого | | |\n| **doch** | Das habe ich **doch** gesagt! я же говорил | Setz dich **doch**! | Du kommst **doch**? |\n| **denn** | | | Was ist **denn** los? |\n| **mal** | | Schau **mal**! | Kannst du **mal** kommen? |\n| **eben, halt** | Das ist **eben** so. | Dann geh **halt**! | |\n| **wohl** | Er ist **wohl** krank. | | Wer ist das **wohl**? |\n| **schon** | Das klappt **schon**. | Komm **schon**! | Wer weiß das **schon**? |\n| **bloß, nur** | | Lass das **bloß**! | Wo ist er **nur**? |\n| **eigentlich** | | | Wie heißt du **eigentlich**? |\n| **ruhig** | | Frag **ruhig**! не стесняйся | |\n\n## Как меняется одна фраза\n\n- *Komm!* команда\n- *Komm **mal**!* подойди-ка\n- *Komm **doch**!* ну приходи\n- *Komm **schon**!* да давай уже\n- *Komm **bloß nicht** zu spät!* смотри не опоздай\n- *Komm **ruhig** rein!* входи, не стесняйся\n\n## Связки частиц\n\n*Das ist **doch wohl** ein Witz!* Это же, надеюсь, шутка! *Komm **doch mal** vorbei!* Заглядывай как-нибудь!\n\n## Где уместны\n\nВ живой речи без них сухо, в деловых и научных текстах их почти нет.",
+      "words": [
+        {
+          "word": "die Stimmung",
+          "translation": "настроение",
+          "picture": "🎭"
+        },
+        {
+          "word": "der Vorwurf",
+          "translation": "упрёк",
+          "picture": "☝️"
+        },
+        {
+          "word": "beruhigen",
+          "translation": "успокаивать",
+          "picture": "🧘"
+        },
+        {
+          "word": "ermutigen",
+          "translation": "подбадривать",
+          "picture": "💪"
+        },
+        {
+          "word": "offensichtlich",
+          "translation": "очевидно",
+          "picture": "👀"
+        },
+        {
+          "word": "überrascht",
+          "translation": "удивлённый",
+          "picture": "😲"
+        },
+        {
+          "word": "der Ton",
+          "translation": "тон",
+          "picture": "🎵"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Was machst du ___ da?",
+            "options": [
+              "denn",
+              "halt",
+              "eben"
+            ],
+            "correct": 0,
+            "explanation": "Вопрос."
+          },
+          {
+            "text": "Das habe ich dir ___ gesagt! (я же)",
+            "options": [
+              "denn",
+              "mal",
+              "doch"
+            ],
+            "correct": 2,
+            "explanation": "Упрёк."
+          },
+          {
+            "text": "Frag ___! (не стесняйся)",
+            "options": [
+              "wohl",
+              "ruhig",
+              "leise"
+            ],
+            "correct": 1,
+            "explanation": "Разрешаю."
+          },
+          {
+            "text": "Er ist ___ krank. (видимо)",
+            "options": [
+              "wohl",
+              "mal",
+              "gut"
+            ],
+            "correct": 0,
+            "explanation": "Догадка."
+          },
+          {
+            "text": "Mach das bloß nicht! Это:",
+            "options": [
+              "просьба сделать",
+              "предостережение",
+              "похвала"
+            ],
+            "correct": 1,
+            "explanation": "Только попробуй."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Десять тонов",
+          "description": "Возьмите сухой диалог из десяти реплик и оживите его частицами, подписав чувство каждой фразы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "bulb",
+        "friend": "pig",
+        "bubble": "Das ist *ja* toll! Komm *doch*! Das ist *halt* so.",
+        "lead": "Частицы передают тон: удивление, упрёк, уговоры.",
+        "rule": [
+          {
+            "left": "ja",
+            "right": "ведь; ого"
+          },
+          {
+            "left": "doch",
+            "right": "ну же; ведь, а ты забыл"
+          },
+          {
+            "left": "eben, halt",
+            "right": "ну вот так уж"
+          },
+          {
+            "left": "wohl",
+            "right": "видимо"
+          },
+          {
+            "left": "bloß, nur",
+            "right": "только попробуй; вот бы"
+          },
+          {
+            "left": "schon",
+            "right": "да ладно, уж"
+          }
+        ],
+        "note": "Частицы не бывают под ударением, а doch с ударением это уже «всё-таки»: Er kommt DOCH.",
+        "examples": [
+          {
+            "text": "Das weißt du doch!",
+            "translation": "Ты же это знаешь!",
+            "picture": "😏"
+          },
+          {
+            "text": "Das wird schon klappen.",
+            "translation": "Да всё получится.",
+            "picture": "👌"
+          },
+          {
+            "text": "Mach das bloß nicht!",
+            "translation": "Только не вздумай!",
+            "picture": "⚠️"
+          }
+        ],
+        "reading": {
+          "title": "Один вопрос, три тона",
+          "lines": [
+            {
+              "text": "Was machst du denn da?",
+              "translation": "И что это ты там делаешь?"
+            },
+            {
+              "text": "Ich backe. Das siehst du doch!",
+              "translation": "Пеку. Ты же видишь!"
+            },
+            {
+              "text": "Das ist ja schwarz!",
+              "translation": "Ого, да он чёрный!"
+            },
+            {
+              "text": "Das ist halt Schokolade. Iss bloß nicht die Ecken!",
+              "translation": "Ну это шоколад такой. Только углы не ешь!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Es: маленькое слово, пять работ",
+      "content": "# Es: маленькое слово, пять работ\n\n| Работа | Пример | Убрать можно? |\n| --- | --- | --- |\n| заменяет das-слово | Das Buch? **Es** ist neu. | нет |\n| погода, время, звуки | **Es** regnet. Heute regnet **es**. | нет |\n| постоянные выражения | **Es** gibt, **es** geht um, **es** handelt sich um | нет |\n| ждёт придаточное | **Es** ist schön, **dass** du da bist. | да, если придаточное впереди |\n| держит первое место | **Es** kamen viele. → Viele kamen. | да, исчезает |\n\n## Придаточное впереди: es уходит\n\n- ***Es** freut mich, **dass** du da bist.*\n- ***Dass** du da bist, freut mich.*\n\n## Внутри: es как «это»\n\n*Ich finde **es** wichtig, **dass**… Ich halte **es** für möglich, **dass**… Ich habe **es** eilig. Er meint **es** gut.*\n\n## Это я!\n\n*Ich bin **es**. Du bist **es**. Wir sind **es**.* Не *es ist ich*! А на вопрос «кто?»: ***Ich** war **es** nicht!* Это не я!\n\n## Пассив без лица\n\n***Es** wird getanzt.* → *Hier wird getanzt.* Исчезает.\n\n## Es geht\n\n*Es geht um Geld* речь о деньгах, *Es geht mir gut* у меня всё хорошо, *Es geht nicht* не получается, *Es geht los!* Начинается!",
+      "words": [
+        {
+          "word": "es klopft",
+          "translation": "стучат",
+          "picture": "✊"
+        },
+        {
+          "word": "es zieht",
+          "translation": "дует, сквозняк",
+          "picture": "💨"
+        },
+        {
+          "word": "es eilt",
+          "translation": "срочно",
+          "picture": "⏩"
+        },
+        {
+          "word": "es lohnt sich",
+          "translation": "стоит того",
+          "picture": "💎"
+        },
+        {
+          "word": "es kommt vor",
+          "translation": "бывает",
+          "picture": "🔁"
+        },
+        {
+          "word": "es gelingt",
+          "translation": "удаётся",
+          "picture": "🎯"
+        },
+        {
+          "word": "es stellt sich heraus",
+          "translation": "выясняется",
+          "picture": "🔍"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Heute regnet ___.",
+            "options": [
+              "es",
+              "—",
+              "das"
+            ],
+            "correct": 0,
+            "explanation": "Погода: всегда."
+          },
+          {
+            "text": "Это я!",
+            "options": [
+              "Ich bin es!",
+              "Es ist ich!",
+              "Das bin es!"
+            ],
+            "correct": 0,
+            "explanation": "Глагол с ich."
+          },
+          {
+            "text": "Dass du kommst, ___ mich.",
+            "options": [
+              "freut",
+              "es freut",
+              "freut es"
+            ],
+            "correct": 0,
+            "explanation": "Es уходит."
+          },
+          {
+            "text": "Es geht ___ Geld. (речь о)",
+            "options": [
+              "um",
+              "über",
+              "von"
+            ],
+            "correct": 0,
+            "explanation": "Es geht um."
+          },
+          {
+            "text": "Es kamen viele Gäste → Viele Gäste ___.",
+            "options": [
+              "es kamen",
+              "kamen es",
+              "kamen"
+            ],
+            "correct": 2,
+            "explanation": "Исчезает."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Охота на es",
+          "description": "Найдите в статье десять es, подпишите работу каждого и перестройте пять предложений так, чтобы es исчезло.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "globe",
+        "friend": "flask",
+        "bubble": "*Es* regnet. *Es* klopft. *Es* bin ich!",
+        "lead": "Когда es нужно, когда его можно убрать, а когда нельзя.",
+        "rule": [
+          {
+            "left": "погода, время",
+            "right": "es всегда"
+          },
+          {
+            "left": "es gibt, es geht um",
+            "right": "es всегда"
+          },
+          {
+            "left": "предмет das",
+            "right": "es"
+          },
+          {
+            "left": "вместо придаточного",
+            "right": "es … , dass"
+          },
+          {
+            "left": "занять место",
+            "right": "только в начале"
+          }
+        ],
+        "note": "Es kamen viele Leute. Переставьте: Viele Leute kamen. Es исчезло, оно лишь держало место.",
+        "examples": [
+          {
+            "text": "Es freut mich, dass du da bist.",
+            "translation": "Меня радует, что ты здесь.",
+            "picture": "😊"
+          },
+          {
+            "text": "Es klingelt!",
+            "translation": "Звонят в дверь!",
+            "picture": "🛎️"
+          },
+          {
+            "text": "Ich finde es schön, dass du fragst.",
+            "translation": "Мне приятно, что ты спрашиваешь.",
+            "picture": "🤗"
+          }
+        ],
+        "reading": {
+          "title": "Кто там?",
+          "lines": [
+            {
+              "text": "Es klopft! Wer ist es?",
+              "translation": "Стучат! Кто это?"
+            },
+            {
+              "text": "Ich bin es!",
+              "translation": "Это я!"
+            },
+            {
+              "text": "Wer ist „ich“?",
+              "translation": "Кто «я»?"
+            },
+            {
+              "text": "Es ist kalt, es regnet und es eilt. Mach bitte auf!",
+              "translation": "Холодно, идёт дождь, и это срочно. Открой, пожалуйста!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Дискуссия: спор на равных",
+      "content": "# Дискуссия: спор на равных\n\n| Ход | Фразы |\n| --- | --- |\n| открыть | Es stellt sich die Frage, ob… |\n| позиция | Ich vertrete den Standpunkt, dass… |\n| довод | Dafür spricht, dass… / Dagegen spricht, dass… |\n| пример | Nehmen wir zum Beispiel… |\n| проверить | Wenn ich Sie richtig verstehe, … |\n| уступить | Zugegeben, … / Da gebe ich Ihnen recht, aber… |\n| возразить | Das mag zutreffen, allerdings… |\n| вернуть тему | Um auf die Ausgangsfrage zurückzukommen… |\n| итог | Wir können festhalten, dass… |\n\n## Мягко и твёрдо\n\n| Мягко | Твёрдо |\n| --- | --- |\n| Das sehe ich etwas anders. | Das stimmt einfach nicht. |\n| Könnte es nicht sein, dass…? | Das ist widerlegt. |\n| Da bin ich mir nicht sicher. | Auf keinen Fall! |\n\n## Строим довод\n\n**Тезис → причина → пример → возражение → ответ → вывод**\n\n> *Ich bin für kürzere Schultage (тезис), weil müde Kinder schlechter lernen (причина). In manchen Schulen beginnt der Unterricht später, und die Schüler sind wacher (пример). Natürlich müssen Eltern früh zur Arbeit (возражение). Dafür könnte man jedoch eine Betreuung anbieten (ответ).*\n\n## Уловки, которых лучше избегать\n\n*Das war schon immer so. Alle wissen doch, dass… Sie haben ja keine Ahnung.* Это не доводы.\n\n## Перебили?\n\n*Darf ich den Gedanken noch zu Ende führen?*",
+      "words": [
+        {
+          "word": "die Debatte",
+          "translation": "дебаты",
+          "picture": "🎤"
+        },
+        {
+          "word": "einwenden",
+          "translation": "возражать",
+          "picture": "☝️"
+        },
+        {
+          "word": "zugeben",
+          "translation": "признавать",
+          "picture": "🙋"
+        },
+        {
+          "word": "der Standpunkt",
+          "translation": "точка зрения",
+          "picture": "📍"
+        },
+        {
+          "word": "überzeugen",
+          "translation": "убеждать",
+          "picture": "🤝"
+        },
+        {
+          "word": "das Vorurteil",
+          "translation": "предубеждение",
+          "picture": "🕶️"
+        },
+        {
+          "word": "sachlich",
+          "translation": "по делу",
+          "picture": "📋"
+        },
+        {
+          "word": "einigen",
+          "translation": "договориться (sich)",
+          "picture": "🤝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Признаю, что:",
+            "options": [
+              "Ich gebe zu, dass",
+              "Ich gebe ab, dass",
+              "Ich gebe auf, dass"
+            ],
+            "correct": 0,
+            "explanation": "Zugeben."
+          },
+          {
+            "text": "Das leuchtet mir ein значит:",
+            "options": [
+              "Это убедительно.",
+              "Мне светло.",
+              "Не понимаю."
+            ],
+            "correct": 0,
+            "explanation": "Довод принят."
+          },
+          {
+            "text": "Dafür ___, dass es billig ist.",
+            "options": [
+              "redet",
+              "spricht",
+              "sagt"
+            ],
+            "correct": 1,
+            "explanation": "Довод за."
+          },
+          {
+            "text": "Дайте договорить:",
+            "options": [
+              "Reden Sie aus!",
+              "Lassen Sie mich ausreden!",
+              "Lassen Sie mich ausgehen!"
+            ],
+            "correct": 1,
+            "explanation": "Ausreden."
+          },
+          {
+            "text": "Что это: Zugegeben, aber…?",
+            "options": [
+              "вопрос",
+              "уступка и возражение",
+              "полное согласие"
+            ],
+            "correct": 1,
+            "explanation": "Два хода."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Дебаты с собой",
+          "description": "Выберите тему и напишите дебаты на двадцать реплик, где стороны дважды уступают и приходят к итогу.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "robot",
+        "bubble": "*Mit Verlaub*: Roboter *können* träumen. Von Steckdosen!",
+        "lead": "Ведём спор: уступаем, уточняем, держим линию.",
+        "rule": [
+          {
+            "left": "Ich gebe zu, dass",
+            "right": "признаю, что"
+          },
+          {
+            "left": "Das leuchtet mir ein",
+            "right": "это убедительно"
+          },
+          {
+            "left": "Davon bin ich nicht überzeugt",
+            "right": "не убеждён"
+          },
+          {
+            "left": "Worauf ich hinauswill",
+            "right": "к чему я веду"
+          },
+          {
+            "left": "Um darauf zurückzukommen",
+            "right": "возвращаясь к"
+          }
+        ],
+        "note": "Сначала повторите мысль собеседника своими словами: Wenn ich Sie richtig verstehe… Спор сразу станет спокойнее.",
+        "examples": [
+          {
+            "text": "Das ist ein gutes Argument.",
+            "translation": "Это хороший довод.",
+            "picture": "👍"
+          },
+          {
+            "text": "Da muss ich Ihnen widersprechen.",
+            "translation": "Тут я вынужден возразить.",
+            "picture": "✋"
+          },
+          {
+            "text": "Lassen Sie mich bitte ausreden!",
+            "translation": "Дайте мне, пожалуйста, договорить!",
+            "picture": "🗣️"
+          }
+        ],
+        "reading": {
+          "title": "Дебаты",
+          "lines": [
+            {
+              "text": "Die Frage ist: Braucht man zum Glück Geld?",
+              "translation": "Вопрос: нужны ли для счастья деньги?"
+            },
+            {
+              "text": "Wenn ich Sie richtig verstehe, sind Sie dagegen.",
+              "translation": "Если я вас верно понял, вы против."
+            },
+            {
+              "text": "Nein. Ich bin dafür, es auszuprobieren.",
+              "translation": "Нет. Я за то, чтобы это проверить."
+            },
+            {
+              "text": "Das leuchtet mir ein! Wo sollen wir das Geld abholen?",
+              "translation": "Убедительно! Где нам забрать деньги?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Цифры и графики",
+      "content": "# Цифры и графики\n\n## План описания\n\n1. **Тема:** *Die Grafik zeigt / gibt Auskunft über…*\n2. **Источник и время:** *Die Daten stammen aus dem Jahr…*\n3. **Главное:** *Auffällig ist, dass…*\n4. **Сравнение:** *Im Vergleich zu… doppelt so viele wie…*\n5. **Вывод:** *Daraus lässt sich schließen, dass…*\n\n## Движение\n\n| Вверх | Вниз | Ровно |\n| --- | --- | --- |\n| steigen, stieg | sinken, sank | gleich bleiben |\n| zunehmen | abnehmen | stagnieren |\n| sich verdoppeln | sich halbieren | schwanken (колебаться) |\n| der Anstieg | der Rückgang | die Schwankung |\n\n**Насколько сильно:** *leicht* слегка, *deutlich* заметно, *stark* сильно, *rasant* стремительно, *allmählich* постепенно\n\n## Три предлога\n\n*Der Preis stieg **von** 10 **auf** 15 Euro, also **um** 5 Euro.*\n\n## Доли\n\n| | |\n| --- | --- |\n| 50 % | die Hälfte |\n| 33 % | ein Drittel |\n| 25 % | ein Viertel |\n| 75 % | drei Viertel |\n| 51 % | die Mehrheit, etwas mehr als die Hälfte |\n| 2 из 10 | jeder Fünfte |\n\n## Один или много\n\n*Zehn Prozent **sind** dafür. Die Hälfte der Schüler **ist** (реже sind) dafür. Die meisten **sind** dafür.*\n\n## Осторожный вывод\n\nСовпадение не доказывает причину. Пишите *möglicherweise hängt das damit zusammen, dass…*",
+      "words": [
+        {
+          "word": "der Anstieg",
+          "translation": "рост",
+          "picture": "📈"
+        },
+        {
+          "word": "der Rückgang",
+          "translation": "снижение",
+          "picture": "📉"
+        },
+        {
+          "word": "der Anteil",
+          "translation": "доля",
+          "picture": "🍰"
+        },
+        {
+          "word": "die Umfrage",
+          "translation": "опрос",
+          "picture": "📋"
+        },
+        {
+          "word": "der Durchschnitt",
+          "translation": "среднее",
+          "picture": "➗"
+        },
+        {
+          "word": "verdoppeln",
+          "translation": "удваивать",
+          "picture": "✌️"
+        },
+        {
+          "word": "die Mehrheit",
+          "translation": "большинство",
+          "picture": "👥"
+        },
+        {
+          "word": "insgesamt",
+          "translation": "всего",
+          "picture": "🧮"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Die Zahl stieg ___ 5 auf 10.",
+            "options": [
+              "ab",
+              "von",
+              "um"
+            ],
+            "correct": 1,
+            "explanation": "Von … auf."
+          },
+          {
+            "text": "С 10 до 15: выросло ___ fünf.",
+            "options": [
+              "um",
+              "auf",
+              "an"
+            ],
+            "correct": 0,
+            "explanation": "Прирост."
+          },
+          {
+            "text": "25 %:",
+            "options": [
+              "ein Viertel",
+              "vier Teile",
+              "ein Vierter"
+            ],
+            "correct": 0,
+            "explanation": "Четверть."
+          },
+          {
+            "text": "der Rückgang:",
+            "options": [
+              "снижение",
+              "возвращение",
+              "рост"
+            ],
+            "correct": 0,
+            "explanation": "Вниз."
+          },
+          {
+            "text": "jeder Fünfte это:",
+            "options": [
+              "50 %",
+              "20 %",
+              "5 %"
+            ],
+            "correct": 1,
+            "explanation": "Один из пяти."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой график",
+          "description": "Посчитайте что-нибудь за неделю, нарисуйте график и опишите его по плану в 120 словах.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "atom",
+        "bubble": "Die Kurve *steigt*, *sinkt*, *steigt*… Das ist mein Puls!",
+        "lead": "Описываем таблицы и диаграммы без лишних слов.",
+        "rule": [
+          {
+            "left": "steigen, zunehmen",
+            "right": "расти"
+          },
+          {
+            "left": "sinken, abnehmen",
+            "right": "снижаться"
+          },
+          {
+            "left": "um 5 %",
+            "right": "на 5 %"
+          },
+          {
+            "left": "auf 5 %",
+            "right": "до 5 %"
+          },
+          {
+            "left": "von … auf",
+            "right": "с … до"
+          },
+          {
+            "left": "die Hälfte, ein Drittel",
+            "right": "половина, треть"
+          }
+        ],
+        "note": "Um и auf легко спутать: um 10 % это прирост, auf 10 % это итоговое значение.",
+        "examples": [
+          {
+            "text": "Die Zahl stieg um zehn Prozent.",
+            "translation": "Число выросло на десять процентов.",
+            "picture": "📈"
+          },
+          {
+            "text": "Fast die Hälfte war dafür.",
+            "translation": "Почти половина была за.",
+            "picture": "🥧"
+          },
+          {
+            "text": "Die Grafik zeigt die Entwicklung.",
+            "translation": "График показывает развитие.",
+            "picture": "📊"
+          }
+        ],
+        "reading": {
+          "title": "Доклад о холодильнике",
+          "lines": [
+            {
+              "text": "Die Grafik zeigt die Zahl der Joghurts pro Woche.",
+              "translation": "График показывает количество йогуртов за неделю."
+            },
+            {
+              "text": "Am Montag waren es zehn, am Dienstag nur noch zwei.",
+              "translation": "В понедельник их было десять, во вторник всего два."
+            },
+            {
+              "text": "Das ist ein Rückgang um achtzig Prozent!",
+              "translation": "Это снижение на восемьдесят процентов!"
+            },
+            {
+              "text": "Im gleichen Zeitraum nahm Kopi um ein Kilo zu. Zufall?",
+              "translation": "За то же время Копи прибавил килограмм. Совпадение?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Учёба в Германии",
+      "content": "# Учёба в Германии\n\n## Как устроено\n\n| Ступень | Сколько обычно |\n| --- | --- |\n| der Bachelor | 6–8 семестров |\n| der Master | 2–4 семестра |\n| die Promotion | аспирантура, диссертация |\n\nРядом с университетами есть *Fachhochschulen*, где больше практики, и *die Ausbildung*: профессия с учёбой и работой на предприятии.\n\n## Поступаем\n\n- *das Abitur* немецкий школьный аттестат или признанный иностранный\n- *der Sprachnachweis* подтверждение языка, например экзамены TestDaF или DSH\n- *die beglaubigte Kopie* заверенная копия\n- *die Frist* срок: проверяйте на сайте вуза, он бывает разным\n\nУсловия меняются, поэтому верьте сайту университета, а не чужим рассказам.\n\n## Занятия\n\n*die Vorlesung* лекция, *das Seminar* семинар с обсуждением, *die Übung* практика, *das Referat* доклад, *die Klausur* письменный экзамен, *die Sprechstunde* часы приёма\n\n**c. t.** (cum tempore): на 15 минут позже. **s. t.** (sine tempore): точно.\n\n## Оценки наоборот\n\n1,0 лучшая, 4,0 ещё сдано, 5,0 провал. *Ich habe eine **Eins**!* Это повод праздновать.\n\n## Письмо преподавателю\n\n> *Sehr geehrter Herr Professor Klein,*\n> *ich besuche Ihr Seminar „Literatur und Film“ und hätte eine Frage zur Hausarbeit. Dürfte ich in Ihre Sprechstunde kommen?*\n> *Mit freundlichen Grüßen*\n\n## Жизнь\n\n*die WG, der Nebenjob, die Mensa, das Semesterticket*",
+      "words": [
+        {
+          "word": "der Studiengang",
+          "translation": "учебная программа",
+          "picture": "🎓"
+        },
+        {
+          "word": "die Frist",
+          "translation": "срок",
+          "picture": "⏰"
+        },
+        {
+          "word": "der Abschluss",
+          "translation": "диплом, окончание",
+          "picture": "📜"
+        },
+        {
+          "word": "die Mensa",
+          "translation": "студенческая столовая",
+          "picture": "🍽️"
+        },
+        {
+          "word": "die Hausarbeit",
+          "translation": "письменная работа",
+          "picture": "📝"
+        },
+        {
+          "word": "das Fach",
+          "translation": "предмет",
+          "picture": "📚"
+        },
+        {
+          "word": "die Zulassung",
+          "translation": "допуск",
+          "picture": "✅"
+        },
+        {
+          "word": "der Dozent",
+          "translation": "преподаватель",
+          "picture": "👨‍🏫"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ich ___ Medizin an der Uni.",
+            "options": [
+              "studiere",
+              "lerne",
+              "unterrichte mich"
+            ],
+            "correct": 0,
+            "explanation": "Вуз."
+          },
+          {
+            "text": "10 Uhr c. t.:",
+            "options": [
+              "9:45",
+              "10:00",
+              "10:15"
+            ],
+            "correct": 2,
+            "explanation": "Четверть часа."
+          },
+          {
+            "text": "Лучшая оценка:",
+            "options": [
+              "1",
+              "6",
+              "5"
+            ],
+            "correct": 0,
+            "explanation": "Наоборот."
+          },
+          {
+            "text": "eine Prüfung bestehen:",
+            "options": [
+              "провалить",
+              "сдать",
+              "сдавать"
+            ],
+            "correct": 1,
+            "explanation": "Успешно."
+          },
+          {
+            "text": "die Klausur:",
+            "options": [
+              "столовая",
+              "каникулы",
+              "письменный экзамен"
+            ],
+            "correct": 2,
+            "explanation": "Экзамен."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой план учёбы",
+          "description": "Найдите настоящую программу, выпишите условия и напишите письмо с тремя вопросами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "*Vorlesung* heißt: Jemand liest vor. Endlich mein Beruf!",
+        "lead": "Университет, поступление и студенческая жизнь.",
+        "rule": [
+          {
+            "left": "sich einschreiben",
+            "right": "записаться, зачислиться"
+          },
+          {
+            "left": "die Vorlesung",
+            "right": "лекция"
+          },
+          {
+            "left": "das Semester",
+            "right": "семестр"
+          },
+          {
+            "left": "eine Prüfung ablegen",
+            "right": "сдавать экзамен"
+          },
+          {
+            "left": "durchfallen",
+            "right": "провалиться"
+          },
+          {
+            "left": "das Stipendium",
+            "right": "стипендия"
+          }
+        ],
+        "note": "Studieren говорят только о вузе. В школе и на курсах lernen: Ich lerne für die Prüfung.",
+        "examples": [
+          {
+            "text": "Ich studiere Medizin.",
+            "translation": "Я учусь на врача.",
+            "picture": "🩺"
+          },
+          {
+            "text": "Wann endet die Bewerbungsfrist?",
+            "translation": "Когда заканчивается приём заявок?",
+            "picture": "⏰"
+          },
+          {
+            "text": "Sie hat die Prüfung bestanden.",
+            "translation": "Она сдала экзамен.",
+            "picture": "✅"
+          }
+        ],
+        "reading": {
+          "title": "Первый день",
+          "lines": [
+            {
+              "text": "Wann beginnt die Vorlesung?",
+              "translation": "Когда начинается лекция?"
+            },
+            {
+              "text": "Um zehn Uhr c. t.",
+              "translation": "В десять c. t."
+            },
+            {
+              "text": "Was heißt c. t.?",
+              "translation": "Что значит c. t.?"
+            },
+            {
+              "text": "Eine Viertelstunde später. Die Wissenschaft braucht erst Kaffee!",
+              "translation": "На четверть часа позже. Науке сначала нужен кофе!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Деньги, банк и договоры",
+      "content": "# Деньги, банк и договоры\n\n| Действие | Фраза |\n| --- | --- |\n| снять | Geld **ab**heben |\n| положить | Geld **ein**zahlen |\n| перевести | Geld **überweisen** (er überweist) |\n| платить частями | in **Raten** zahlen |\n| одолжить (взять) | sich Geld **leihen von** + кому |\n| одолжить (дать) | **jemandem** Geld leihen |\n| вернуть | Geld zurückzahlen |\n\n## Договор\n\n| Слово | Перевод |\n| --- | --- |\n| die Laufzeit | срок действия |\n| die Kündigungsfrist | срок уведомления о расторжении |\n| verlängern | продлевать |\n| widerrufen | отозвать, отказаться |\n| die Unterschrift | подпись |\n| das Kleingedruckte | мелкий шрифт |\n\n## Письмо о расторжении\n\n> *Betreff: Kündigung, Kundennummer 12345*\n>\n> *Sehr geehrte Damen und Herren,*\n> *hiermit kündige ich meinen Vertrag fristgerecht zum nächstmöglichen Termin. Bitte bestätigen Sie mir die Kündigung schriftlich.*\n> *Mit freundlichen Grüßen*\n\n## Осторожно\n\nБанк никогда не просит PIN и коды по телефону или почте. Фраза *Ihr Konto wird gesperrt, klicken Sie hier!* почти всегда обман.\n\n## Разговорно\n\n*die Kohle* (дословно уголь), *die Kröten* (жабы), *die Mäuse* (мыши): так шутливо называют деньги. *Ich bin **pleite**!* Я на мели!",
+      "words": [
+        {
+          "word": "das Konto",
+          "translation": "счёт",
+          "picture": "🏦"
+        },
+        {
+          "word": "die Überweisung",
+          "translation": "перевод",
+          "picture": "💸"
+        },
+        {
+          "word": "die Schulden",
+          "translation": "долги",
+          "picture": "📉"
+        },
+        {
+          "word": "die Zinsen",
+          "translation": "проценты",
+          "picture": "➗"
+        },
+        {
+          "word": "der Kredit",
+          "translation": "кредит",
+          "picture": "💳"
+        },
+        {
+          "word": "die Ausgabe",
+          "translation": "расход; издание",
+          "picture": "🧾"
+        },
+        {
+          "word": "die Einnahme",
+          "translation": "доход",
+          "picture": "💰"
+        },
+        {
+          "word": "sparsam",
+          "translation": "экономный",
+          "picture": "🐷"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "перевести деньги:",
+            "options": [
+              "übersetzen",
+              "überweisen",
+              "umziehen"
+            ],
+            "correct": 1,
+            "explanation": "Банк."
+          },
+          {
+            "text": "einen Vertrag ___ (заключить)",
+            "options": [
+              "machen zu",
+              "schließen auf",
+              "abschließen"
+            ],
+            "correct": 2,
+            "explanation": "Abschließen."
+          },
+          {
+            "text": "Geld abheben:",
+            "options": [
+              "снять",
+              "потерять",
+              "положить"
+            ],
+            "correct": 0,
+            "explanation": "Ab-."
+          },
+          {
+            "text": "Ich bin pleite! значит:",
+            "options": [
+              "Я сыт!",
+              "Я богат!",
+              "Я на мели!"
+            ],
+            "correct": 2,
+            "explanation": "Разговорно."
+          },
+          {
+            "text": "Письмо просит PIN. Это:",
+            "options": [
+              "почти наверняка обман",
+              "обычная просьба банка",
+              "акция"
+            ],
+            "correct": 0,
+            "explanation": "Не отвечайте."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой бюджет",
+          "description": "Составьте бюджет на месяц по-немецки и напишите письмо о расторжении любого договора.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "calc",
+        "bubble": "Ich bin ein *Sparschwein*. Ich *hebe* nie etwas *ab*!",
+        "lead": "Счёт, перевод, договор: слова, которые берегут кошелёк.",
+        "rule": [
+          {
+            "left": "ein Konto eröffnen",
+            "right": "открыть счёт"
+          },
+          {
+            "left": "überweisen",
+            "right": "перевести деньги"
+          },
+          {
+            "left": "Geld abheben",
+            "right": "снять деньги"
+          },
+          {
+            "left": "einen Vertrag abschließen",
+            "right": "заключить договор"
+          },
+          {
+            "left": "kündigen",
+            "right": "расторгнуть"
+          },
+          {
+            "left": "die Gebühr",
+            "right": "сбор, комиссия"
+          }
+        ],
+        "note": "Многие договоры продлеваются сами, если не расторгнуть их вовремя. Ищите слово Kündigungsfrist.",
+        "examples": [
+          {
+            "text": "Ich möchte Geld überweisen.",
+            "translation": "Я хочу перевести деньги.",
+            "picture": "💸"
+          },
+          {
+            "text": "Der Vertrag läuft zwei Jahre.",
+            "translation": "Договор действует два года.",
+            "picture": "📄"
+          },
+          {
+            "text": "Lies das Kleingedruckte!",
+            "translation": "Читай мелкий шрифт!",
+            "picture": "🔍"
+          }
+        ],
+        "reading": {
+          "title": "В банке",
+          "lines": [
+            {
+              "text": "Ich möchte ein Konto eröffnen.",
+              "translation": "Я хочу открыть счёт."
+            },
+            {
+              "text": "Gern. Was für eins?",
+              "translation": "Охотно. Какой?"
+            },
+            {
+              "text": "Eins, auf dem schon Geld ist!",
+              "translation": "Такой, на котором уже есть деньги!"
+            },
+            {
+              "text": "Die sind leider alle vergeben.",
+              "translation": "Такие, увы, все заняты."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Отзыв о фильме и книге",
+      "content": "# Отзыв о фильме и книге\n\n## План отзыва\n\n| Часть | Фразы |\n| --- | --- |\n| данные | Der Roman „…“ von … erschien 2020. |\n| тема | Es geht um… / Das Buch handelt von… |\n| сюжет | Die Geschichte spielt in… / Die Hauptfigur… |\n| плюсы | Besonders gelungen finde ich… |\n| минусы | Weniger überzeugend ist… |\n| вывод | Wer …mag, wird diesen Film lieben. |\n\nКонец не выдаём: *Wie es ausgeht, wird nicht verraten!*\n\n## Хвалим\n\n*fesselnd* захватывающий, *vielschichtig* многослойный, *berührend* трогательный, *humorvoll, glaubwürdig* достоверный, *ein Meisterwerk*\n\n## Ругаем\n\n*langatmig* затянутый, *vorhersehbar* предсказуемый, *oberflächlich* поверхностный, *übertrieben, kitschig*\n\n## Мягкая критика\n\n- *Der Film **hätte** kürzer **sein können**.*\n- *Die Idee ist gut, die Umsetzung **weniger**.*\n- *Das ist **nicht jedermanns Sache**.* На любителя.\n\n## Образец\n\n> *In dem Film geht es um einen alten Uhrmacher, der eines Tages eine rückwärts laufende Uhr findet. Die Handlung beginnt langsam, entwickelt dann jedoch einen starken Sog. Besonders überzeugt hat mich die Hauptfigur, deren Schweigen mehr sagt als viele Dialoge. Schade nur, dass das Ende so plötzlich kommt. Wer stille Filme mag, sollte ihn unbedingt sehen.*\n\n## Дубляж\n\nВ Германии большинство иностранных фильмов идёт с немецким голосом. Хотите оригинал? Ищите в кино пометку **OmU**: *Original mit Untertiteln*.",
+      "words": [
+        {
+          "word": "die Handlung",
+          "translation": "сюжет",
+          "picture": "🧵"
+        },
+        {
+          "word": "die Hauptfigur",
+          "translation": "главный герой",
+          "picture": "🦸"
+        },
+        {
+          "word": "der Schauspieler",
+          "translation": "актёр",
+          "picture": "🎭"
+        },
+        {
+          "word": "die Regie",
+          "translation": "режиссура",
+          "picture": "🎥"
+        },
+        {
+          "word": "spannend",
+          "translation": "захватывающий",
+          "picture": "🤩"
+        },
+        {
+          "word": "vorhersehbar",
+          "translation": "предсказуемый",
+          "picture": "🥱"
+        },
+        {
+          "word": "der Autor",
+          "translation": "автор",
+          "picture": "✍️"
+        },
+        {
+          "word": "gelungen",
+          "translation": "удачный",
+          "picture": "👌"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Der Film handelt ___ einer Reise.",
+            "options": [
+              "über auf",
+              "um",
+              "von"
+            ],
+            "correct": 2,
+            "explanation": "Handeln von."
+          },
+          {
+            "text": "Сюжет пересказывают:",
+            "options": [
+              "в настоящем",
+              "в будущем",
+              "в сослагательном"
+            ],
+            "correct": 0,
+            "explanation": "Der Held flieht."
+          },
+          {
+            "text": "vorhersehbar:",
+            "options": [
+              "удачный",
+              "видимый",
+              "предсказуемый"
+            ],
+            "correct": 2,
+            "explanation": "Минус."
+          },
+          {
+            "text": "Das ist nicht jedermanns Sache значит:",
+            "options": [
+              "Это на любителя.",
+              "Это для всех.",
+              "Это ничьё."
+            ],
+            "correct": 0,
+            "explanation": "Мягкая критика."
+          },
+          {
+            "text": "OmU в кино:",
+            "options": [
+              "дубляж",
+              "оригинал с субтитрами",
+              "фильм для детей"
+            ],
+            "correct": 1,
+            "explanation": "Субтитры."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Два отзыва",
+          "description": "Напишите отзыв на 120 слов о любимом фильме, а потом вежливый отрицательный о другом.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "paint",
+        "friend": "book",
+        "bubble": "Das Buch ist *besser* als der Film. Sagt *das Buch*.",
+        "lead": "Рассказываем, о чём, хвалим и ругаем со вкусом.",
+        "rule": [
+          {
+            "left": "Der Film handelt von …",
+            "right": "фильм о"
+          },
+          {
+            "left": "Die Handlung spielt in",
+            "right": "действие в"
+          },
+          {
+            "left": "im Mittelpunkt steht",
+            "right": "в центре"
+          },
+          {
+            "left": "Mich hat … beeindruckt",
+            "right": "меня впечатлило"
+          },
+          {
+            "left": "empfehlenswert",
+            "right": "стоит посмотреть"
+          }
+        ],
+        "note": "Содержание пересказывают в настоящем времени, а впечатление в прошедшем: Der Held flieht. Das hat mich berührt.",
+        "examples": [
+          {
+            "text": "Wovon handelt der Film?",
+            "translation": "О чём этот фильм?",
+            "picture": "🎬"
+          },
+          {
+            "text": "Das Ende hat mich überrascht.",
+            "translation": "Конец меня удивил.",
+            "picture": "😲"
+          },
+          {
+            "text": "Sehr empfehlenswert!",
+            "translation": "Очень рекомендую!",
+            "picture": "⭐"
+          }
+        ],
+        "reading": {
+          "title": "После кино",
+          "lines": [
+            {
+              "text": "Wie fandest du den Film?",
+              "translation": "Как тебе фильм?"
+            },
+            {
+              "text": "Die Bilder waren toll, aber die Handlung war vorhersehbar.",
+              "translation": "Картинка отличная, но сюжет предсказуемый."
+            },
+            {
+              "text": "Wirklich? Ich war überrascht!",
+              "translation": "Правда? А я удивился!"
+            },
+            {
+              "text": "Du hast geschlafen und bist beim falschen Film aufgewacht.",
+              "translation": "Ты уснул и проснулся на другом фильме."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Hals- und Beinbruch! Выражения с телом",
+      "content": "# Hals- und Beinbruch! Выражения с телом\n\n| Выражение | Значит |\n| --- | --- |\n| **den Kopf** verlieren | потерять голову |\n| sich etwas **durch den Kopf** gehen lassen | обдумать |\n| **Hals über Kopf** | сломя голову |\n| jdn. **auf den Arm** nehmen | разыгрывать кого-то |\n| **die Daumen** drücken | держать кулачки |\n| **zwei linke Hände** haben | руки-крюки |\n| **kalte Füße** bekommen | струсить |\n| **auf eigenen Beinen** stehen | твёрдо стоять на ногах, быть самостоятельным |\n| **ein Dorn im Auge** sein | быть бельмом на глазу |\n| **unter vier Augen** | с глазу на глаз |\n| jdm. fällt **ein Stein vom Herzen** | камень с души |\n| **Haare auf den Zähnen** haben | быть острым на язык |\n| **aus der Haut** fahren | выйти из себя |\n\n**jdm.** = *jemandem* (кому-то), **jdn.** = *jemanden* (кого-то). Так пишут словари.\n\n## Дословный перевод подводит\n\n| По-русски | По-немецки |\n| --- | --- |\n| У него золотые руки. | Er ist sehr **geschickt**. |\n| вешать лапшу на уши | jdm. **einen Bären aufbinden** (привязать медведя) |\n| заруби себе на носу | **schreib dir das hinter die Ohren** (запиши за ушами) |\n| водить за нос | an der **Nase herumführen** |\n\n## Как вплетать\n\nОдного образа на абзац достаточно. И не меняйте слова: *eine linke Hand haben* уже не звучит.",
+      "words": [
+        {
+          "word": "der Finger",
+          "translation": "палец",
+          "picture": "☝️"
+        },
+        {
+          "word": "die Zunge",
+          "translation": "язык (орган)",
+          "picture": "👅"
+        },
+        {
+          "word": "die Schulter",
+          "translation": "плечо",
+          "picture": "💪"
+        },
+        {
+          "word": "der Zahn",
+          "translation": "зуб",
+          "picture": "🦷"
+        },
+        {
+          "word": "das Knie",
+          "translation": "колено",
+          "picture": "🦵"
+        },
+        {
+          "word": "das Gehirn",
+          "translation": "мозг",
+          "picture": "🧠"
+        },
+        {
+          "word": "die Haut",
+          "translation": "кожа",
+          "picture": "✋"
+        },
+        {
+          "word": "der Nerv",
+          "translation": "нерв",
+          "picture": "⚡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ich habe die Nase voll значит:",
+            "options": [
+              "У меня насморк.",
+              "Мне надоело.",
+              "Я наелся."
+            ],
+            "correct": 1,
+            "explanation": "Выражение."
+          },
+          {
+            "text": "jdn. auf den Arm nehmen:",
+            "options": [
+              "разыгрывать",
+              "бить",
+              "нести на руках"
+            ],
+            "correct": 0,
+            "explanation": "Шутка."
+          },
+          {
+            "text": "kalte Füße bekommen:",
+            "options": [
+              "струсить",
+              "заболеть",
+              "замёрзнуть"
+            ],
+            "correct": 0,
+            "explanation": "Страх."
+          },
+          {
+            "text": "с глазу на глаз:",
+            "options": [
+              "Auge aus",
+              "mit zwei Augen",
+              "unter vier Augen"
+            ],
+            "correct": 2,
+            "explanation": "Вдвоём."
+          },
+          {
+            "text": "Hals- und Beinbruch! говорят:",
+            "options": [
+              "перед экзаменом",
+              "после падения",
+              "врачу"
+            ],
+            "correct": 0,
+            "explanation": "Удачи."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "История одного тела",
+          "description": "Напишите смешной рассказ на 120 слов с восемью выражениями о частях тела.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "Ich habe *die Nase voll*. Vom Kuchen. *Wörtlich*!",
+        "lead": "Голова, рука, нос и сердце говорят образами.",
+        "rule": [
+          {
+            "left": "die Nase voll haben",
+            "right": "надоело"
+          },
+          {
+            "left": "auf großem Fuß leben",
+            "right": "жить на широкую ногу"
+          },
+          {
+            "left": "ein Auge zudrücken",
+            "right": "закрыть глаза на"
+          },
+          {
+            "left": "jdm. auf die Nerven gehen",
+            "right": "действовать на нервы"
+          },
+          {
+            "left": "sich den Kopf zerbrechen",
+            "right": "ломать голову"
+          },
+          {
+            "left": "Hand in Hand",
+            "right": "рука об руку"
+          }
+        ],
+        "note": "Часть выражений совпадает с русскими почти дословно, но проверяйте: den Kopf verlieren да, а «нос к носу» уже Auge in Auge.",
+        "examples": [
+          {
+            "text": "Hals- und Beinbruch!",
+            "translation": "Ни пуха ни пера!",
+            "picture": "🍀"
+          },
+          {
+            "text": "Er hat ein Herz aus Gold.",
+            "translation": "У него золотое сердце.",
+            "picture": "💛"
+          },
+          {
+            "text": "Das liegt mir auf der Zunge.",
+            "translation": "Вертится на языке.",
+            "picture": "👅"
+          }
+        ],
+        "reading": {
+          "title": "У доктора слов",
+          "lines": [
+            {
+              "text": "Ich habe die Nase voll und mir raucht der Kopf.",
+              "translation": "Мне всё надоело, и голова дымится."
+            },
+            {
+              "text": "Seit wann?",
+              "translation": "С каких пор?"
+            },
+            {
+              "text": "Seit mein Nachbar mir auf die Nerven geht.",
+              "translation": "С тех пор, как сосед действует мне на нервы."
+            },
+            {
+              "text": "Da drücke ich ein Auge zu. Das andere sucht schon Ihre Krankenkarte.",
+              "translation": "Тут я закрою один глаз. Другой уже ищет вашу карту."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Повторение: от мысли к тексту",
+      "content": "# Повторение: от мысли к тексту\n\n## Образец\n\n> *Immer mehr Menschen arbeiten von zu Hause aus. Befürworter sagen, man **sei** dort konzentrierter und **spare** Zeit, **indem** man nicht pendle. Kritiker **hingegen** warnen vor Einsamkeit. Laut einer Umfrage vermisst fast die Hälfte der Befragten das Gespräch mit Kollegen. Meines Erachtens lassen sich beide Seiten verbinden, **vorausgesetzt**, der Arbeitgeber spielt mit. Zwei Tage im Büro **dürften** genügen, um den Kontakt zu halten. **Es sei denn**, der Kaffee dort ist wirklich schlecht.*\n\nНайдите: чужие слова, *indem*, контраст, условие, предположение.\n\n## Проверьте себя\n\n| Тема | Пример |\n| --- | --- |\n| он сам утверждает | Er **will** nichts gewusst **haben**. |\n| можно сделать | Das **lässt sich** machen. |\n| перед предметом | das **von ihm geschriebene** Buch |\n| кто …, тот | **Wer** fragt, (**der**) lernt. |\n| приставка | er **umfährt** / er **fährt** … **um** |\n| пара | eine Entscheidung **treffen** |\n\n## Частые ошибки\n\n- *der gearbeitete Mann* → der Mann, **der gearbeitet hat**.\n- *Das Buch handelt sich um Liebe* → Das Buch **handelt von** Liebe.\n- *Es ist ich* → **Ich bin es**.\n- *eine Entscheidung machen* → eine Entscheidung **treffen**.\n- *Die Zahl stieg auf 5 %* вместо «на» → **um** 5 %.\n\n## Три прохода\n\n1. Смысл: есть ли в каждом абзаце одна мысль?\n2. Связи: ясно ли, почему второй абзац после первого?\n3. Мелочи: окончания, запятые, большие буквы.",
+      "words": [
+        {
+          "word": "der Absatz",
+          "translation": "абзац",
+          "picture": "📄"
+        },
+        {
+          "word": "die Gliederung",
+          "translation": "план текста",
+          "picture": "🗂️"
+        },
+        {
+          "word": "überarbeiten",
+          "translation": "перерабатывать",
+          "picture": "✏️"
+        },
+        {
+          "word": "streichen",
+          "translation": "вычёркивать",
+          "picture": "❌"
+        },
+        {
+          "word": "der Aufsatz",
+          "translation": "сочинение",
+          "picture": "📝"
+        },
+        {
+          "word": "zusammenfassen",
+          "translation": "обобщать",
+          "picture": "📦"
+        },
+        {
+          "word": "folgern",
+          "translation": "делать вывод",
+          "picture": "🎯"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Er sagt, er ___ unschuldig. (пересказ)",
+            "options": [
+              "sei",
+              "seien",
+              "ist gewesen war"
+            ],
+            "correct": 0,
+            "explanation": "Чужие слова."
+          },
+          {
+            "text": "Er spart, ___ er selbst kocht.",
+            "options": [
+              "ohne",
+              "falls",
+              "indem"
+            ],
+            "correct": 2,
+            "explanation": "Способ."
+          },
+          {
+            "text": "Ich komme, ___, es regnet.",
+            "options": [
+              "es sei denn",
+              "indem",
+              "sofern nicht dass"
+            ],
+            "correct": 0,
+            "explanation": "Разве что."
+          },
+          {
+            "text": "das von ihm ___ Buch",
+            "options": [
+              "geschrieben",
+              "schreibende",
+              "geschriebene"
+            ],
+            "correct": 2,
+            "explanation": "Сделано."
+          },
+          {
+            "text": "Das ___ stimmen. (пожалуй)",
+            "options": [
+              "durfte",
+              "dürfte",
+              "darf"
+            ],
+            "correct": 1,
+            "explanation": "Предположение."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой текст",
+          "description": "Напишите рассуждение на 200 слов с десятью средствами уровня, отложите на день и сократите на четверть.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "*Erst denken*, dann *schreiben*, dann *streichen*!",
+        "lead": "Собираем уровень в один хороший текст.",
+        "rule": [
+          {
+            "left": "чужие слова",
+            "right": "er sei, er habe"
+          },
+          {
+            "left": "слух",
+            "right": "soll … haben"
+          },
+          {
+            "left": "способ",
+            "right": "indem, dadurch dass"
+          },
+          {
+            "left": "условие",
+            "right": "falls, es sei denn"
+          },
+          {
+            "left": "контраст",
+            "right": "während, hingegen"
+          },
+          {
+            "left": "текст",
+            "right": "одна мысль, один абзац"
+          }
+        ],
+        "note": "Хороший текст узнают по тому, что из него уже нечего выбросить.",
+        "examples": [
+          {
+            "text": "Kurz gesagt: Es lohnt sich.",
+            "translation": "Короче говоря, оно того стоит.",
+            "picture": "💎"
+          },
+          {
+            "text": "Darauf komme ich später zurück.",
+            "translation": "К этому я вернусь позже.",
+            "picture": "🔄"
+          },
+          {
+            "text": "Daraus folgt, dass wir recht haben.",
+            "translation": "Из этого следует, что мы правы.",
+            "picture": "➡️"
+          }
+        ],
+        "reading": {
+          "title": "Редактор",
+          "lines": [
+            {
+              "text": "Ihr Text hat zehn Seiten.",
+              "translation": "В вашем тексте десять страниц."
+            },
+            {
+              "text": "Ja, er behandelt das Thema „Kürze“.",
+              "translation": "Да, он посвящён теме «Краткость»."
+            },
+            {
+              "text": "Könnten Sie ihn zusammenfassen?",
+              "translation": "Не могли бы вы его сократить?"
+            },
+            {
+              "text": "„Fasse dich kurz.“ So, jetzt fehlen mir neun Seiten!",
+              "translation": "«Будь краток». Ну вот, теперь мне не хватает девяти страниц!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест",
+      "content": "# Итоговый тест\n\nПосле трёх ошибок тест начнётся заново. Можно вернуться к урокам и повторить.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–4 | времена, чужие слова, als ob |\n| 5–8 | пассив, das Lesen, aufgrund, длинные определения |\n| 9–13 | wer … der, порядок слов, indem, hingegen, falls |\n| 14–17 | soll и will, предлоги, пары, stolz auf |\n| 18–22 | приставки, суффиксы, частицы, es |\n| 23–28 | дискуссия, графики, учёба, банк, отзыв, выражения |\n\nПосле теста вы сможете спорить на равных, читать статьи и писать развёрнутые тексты.",
+      "words": [
+        {
+          "word": "zuversichtlich",
+          "translation": "уверенный в успехе",
+          "picture": "🌤️"
+        },
+        {
+          "word": "die Herausforderung",
+          "translation": "вызов, трудная задача",
+          "picture": "🧗"
+        },
+        {
+          "word": "bewältigen",
+          "translation": "справляться",
+          "picture": "💪"
+        },
+        {
+          "word": "die Anstrengung",
+          "translation": "усилие",
+          "picture": "💦"
+        },
+        {
+          "word": "die Belohnung",
+          "translation": "награда",
+          "picture": "🎁"
+        },
+        {
+          "word": "gründlich",
+          "translation": "основательно",
+          "picture": "🔍"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "Sie wird es vergessen ___. (догадка)",
+            "options": [
+              "sein",
+              "hat",
+              "haben"
+            ],
+            "correct": 2,
+            "explanation": "Прошлое."
+          },
+          {
+            "text": "Er sagte, er ___ keine Zeit. (пересказ)",
+            "options": [
+              "haben",
+              "habe",
+              "hast"
+            ],
+            "correct": 1,
+            "explanation": "Чужие слова."
+          },
+          {
+            "text": "„Warte!“ → Sie sagte, ich ___ warten.",
+            "options": [
+              "dürfe",
+              "solle",
+              "wolle"
+            ],
+            "correct": 1,
+            "explanation": "Приказ."
+          },
+          {
+            "text": "Er tut so, als ___ er alles.",
+            "options": [
+              "wüsste",
+              "ob wüsste",
+              "weiß"
+            ],
+            "correct": 0,
+            "explanation": "Глагол сразу."
+          },
+          {
+            "text": "Das ___ sich leicht erklären.",
+            "options": [
+              "lässt",
+              "ist",
+              "kann"
+            ],
+            "correct": 0,
+            "explanation": "Можно."
+          },
+          {
+            "text": "___ Essen spricht man nicht.",
+            "options": [
+              "Zum",
+              "Im",
+              "Beim"
+            ],
+            "correct": 2,
+            "explanation": "Во время."
+          },
+          {
+            "text": "___ des Sturms fiel der Flug aus.",
+            "options": [
+              "Aufgrund",
+              "Weil",
+              "Gemäß"
+            ],
+            "correct": 0,
+            "explanation": "Причина."
+          },
+          {
+            "text": "der gerade ___ Zug (прибывающий)",
+            "options": [
+              "ankommen",
+              "angekommene",
+              "ankommende"
+            ],
+            "correct": 2,
+            "explanation": "-end."
+          },
+          {
+            "text": "___ zuletzt lacht, lacht am besten.",
+            "options": [
+              "Was",
+              "Wer",
+              "Wen"
+            ],
+            "correct": 1,
+            "explanation": "Кто."
+          },
+          {
+            "text": "Man lernt, ___ man Fehler macht.",
+            "options": [
+              "ohne",
+              "in dem",
+              "indem"
+            ],
+            "correct": 2,
+            "explanation": "Способ."
+          },
+          {
+            "text": "Er redet, ___ sie schweigt.",
+            "options": [
+              "während",
+              "jedoch",
+              "hingegen"
+            ],
+            "correct": 0,
+            "explanation": "Глагол в конце."
+          },
+          {
+            "text": "___ Sie Fragen haben, rufen Sie an.",
+            "options": [
+              "Müssen",
+              "Würden",
+              "Sollten"
+            ],
+            "correct": 2,
+            "explanation": "Если."
+          },
+          {
+            "text": "Er ___ reich gewesen sein. (говорят)",
+            "options": [
+              "soll",
+              "kann nicht",
+              "will"
+            ],
+            "correct": 0,
+            "explanation": "Слух."
+          },
+          {
+            "text": "Das führt ___ Problemen.",
+            "options": [
+              "an",
+              "auf",
+              "zu"
+            ],
+            "correct": 2,
+            "explanation": "Führen zu."
+          },
+          {
+            "text": "eine Entscheidung ___",
+            "options": [
+              "legen",
+              "treffen",
+              "nehmen"
+            ],
+            "correct": 1,
+            "explanation": "Пара."
+          },
+          {
+            "text": "Ich bin stolz ___ euch.",
+            "options": [
+              "für",
+              "mit",
+              "auf"
+            ],
+            "correct": 2,
+            "explanation": "Auf."
+          },
+          {
+            "text": "Er hat den Vertrag ___.",
+            "options": [
+              "unterzuschrieben",
+              "untergeschrieben",
+              "unterschrieben"
+            ],
+            "correct": 2,
+            "explanation": "Без ge."
+          },
+          {
+            "text": "Ich war ___ nicht! (это не я)",
+            "options": [
+              "das es",
+              "es",
+              "er"
+            ],
+            "correct": 1,
+            "explanation": "Ich war es."
+          },
+          {
+            "text": "Der Preis stieg ___ 5 auf 8 Euro.",
+            "options": [
+              "von",
+              "aus",
+              "um"
+            ],
+            "correct": 0,
+            "explanation": "С … до."
+          },
+          {
+            "text": "Ich habe die Nase ___.",
+            "options": [
+              "voll",
+              "satt",
+              "leer"
+            ],
+            "correct": 0,
+            "explanation": "Надоело."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Письмо себе",
+          "description": "Напишите письмо себе через пять лет на 200 слов: что вы умеете, чего боитесь, о чём мечтаете и что советуете.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "*Ende gut*, alles *gut*! Aber erst kommt der Test.",
+        "lead": "20 вопросов обо всём, что вы узнали на этом уровне.",
+        "rule": [
+          {
+            "left": "20 вопросов",
+            "right": "20 минут"
+          },
+          {
+            "left": "3 жизни",
+            "right": "не спешите"
+          },
+          {
+            "left": "дальше",
+            "right": "последний уровень"
+          }
+        ],
+        "note": "Читайте предложение целиком: подсказка часто спрятана в последнем слове.",
+        "examples": [
+          {
+            "text": "Ich bin zuversichtlich.",
+            "translation": "Я настроен оптимистично.",
+            "picture": "🌤️"
+          },
+          {
+            "text": "Das kriegen wir hin!",
+            "translation": "Мы с этим справимся!",
+            "picture": "💪"
+          },
+          {
+            "text": "Alle Achtung!",
+            "translation": "Снимаю шляпу!",
+            "picture": "🎩"
+          }
+        ],
+        "reading": {
+          "title": "Экзаменатор",
+          "lines": [
+            {
+              "text": "Sie haben genau zwanzig Minuten.",
+              "translation": "У вас ровно двадцать минут."
+            },
+            {
+              "text": "Und falls ich früher fertig bin?",
+              "translation": "А если я закончу раньше?"
+            },
+            {
+              "text": "Dann dürften Sie etwas übersehen haben.",
+              "translation": "Тогда вы, пожалуй, что-то упустили."
+            },
+            {
+              "text": "Und wer das übersieht, der sieht mich wieder!",
+              "translation": "А кто упустил, тот увидит меня снова!"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
