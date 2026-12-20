@@ -1,0 +1,226 @@
+.figure {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  margin: 0;
+  padding: 20px 16px;
+  border-radius: 22px;
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+.filled {
+  background: var(--primary);
+}
+
+.empty {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.fraction {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  max-width: 460px;
+}
+
+.number {
+  display: grid;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.number span:first-child {
+  border-bottom: 3px solid currentColor;
+}
+
+.bars {
+  display: grid;
+  gap: 8px;
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 46px;
+}
+
+.bar span {
+  flex: 1;
+  border-radius: 8px;
+}
+
+.grid {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+.grid span {
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
+
+.small {
+  gap: 3px;
+  width: min(100%, 300px);
+}
+
+.small span {
+  border-radius: 4px;
+}
+
+.column {
+  display: grid;
+  justify-items: end;
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.column b {
+  margin-inline-end: 14px;
+  color: var(--accent);
+}
+
+.result {
+  width: 100%;
+  border-top: 4px solid currentColor;
+  color: var(--accent);
+  text-align: right;
+}
+
+.places,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.places span {
+  display: grid;
+  justify-items: center;
+  min-width: 62px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.places b {
+  color: var(--accent);
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.places small {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.chip {
+  min-width: 48px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 22px;
+  text-align: center;
+}
+
+.sign {
+  color: var(--accent);
+  font-size: 26px;
+}
+
+.axis {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.net {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.jump,
+.curve,
+.curve2 {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.curve2 {
+  stroke: var(--bad);
+}
+
+.dot {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.shape {
+  fill: color-mix(in srgb, var(--primary) 16%, transparent);
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.side,
+.dashed {
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.dashed {
+  stroke-dasharray: 10 10;
+}
+
+.angle {
+  fill: none;
+  stroke: var(--bad);
+  stroke-width: 4;
+}
+
+.text,
+.label,
+.tick,
+.mark {
+  fill: var(--ink);
+  font-size: 22px;
+  text-anchor: middle;
+}
+
+.label {
+  fill: var(--accent);
+}
+
+.tick {
+  fill: var(--soft);
+  font-size: 14px;
+}
+
+.mark {
+  font-size: 18px;
+  text-anchor: start;
+}

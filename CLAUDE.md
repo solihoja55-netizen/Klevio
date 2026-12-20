@@ -31,7 +31,7 @@ klevio/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
-│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json … spanish-c1.json, french-a0.json … french-c1.json. german-… va russian-… hali yo'q. translations/ — tarjimalar: english-a0.uz.json
+│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json … spanish-c1.json, french-a0.json … french-c1.json. german-… va russian-… ham shu yerda. courses/ — oddiy kurslar: arithmetic.json. translations/ — tarjimalar: english-a0.uz.json
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
@@ -152,6 +152,9 @@ Kurs qoidalari:
 - Shaxmat kursi tanlanganda menyuda «Учёба» o'rnida «Шахматы» turadi: Уроки, С компьютером, Вдвоём, Задачи. Partiya `sessionStorage` da saqlanadi (`hooks/useChessGame.js`), shuning uchun vkladka almashganda yo'qolmaydi. Kompyuter yurishini Web Worker hisoblaydi (`lib/chess/botWorker.js`). Partiya uchun olmos berilmaydi.
 - `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi. `spanish-all`, `french-all`, `german-all` va `russian-all` ham bor: guruh faqat hozir bor fayllarni yuklaydi, fayl bo'lmasa, skript buni yozadi va bazaga ulanmaydi.
 - `npm run update-lessons -- english-a0` darslari bor kursni faylga moslaydi (`lessonUpdateService.js`). `--yes` bo'lmasa, faqat reja chiqadi. `--yes` bilan har bir kurs bitta tranzaksiyada yoziladi. Dars nomi bo'yicha topiladi, `_id` o'zgarmaydi. Faylda yo'q dars: hech kim ishlatmagan bo'lsa o'chadi, aks holda `isArchived: true`. Admin o'zgartirgan dars (`importHash` mos emas) `--force` siz qayta yozilmaydi.
+- Oddiy kurs fayli: `content/courses/<nom>.json`, `course: { category, title, description }`. Kurs bo'lim `slug` i va nomi bo'yicha topiladi (`findFileCourse`), yangisi yaratilmaydi. Import va update buyruqlari: `arithmetic`, `math-all` (bo'lim `slug` i + `-all`), `courses-all`. Yangi faylni ro'yxatga yozish shart emas.
+- `visual.figure` — matematika darsining rasmi, majburiy emas: `type` va shu turning maydonlari (`lessonFigureValidator.js`, uni `LessonFigure.js` chizadi).
+- `track` yo'q kurs darsi (`GeneralBlocks.js`, namuna: `design/lesson-math.html`): qoida, rasm va ochiq tushuntirish, misollar, «Термины», o'qish. Ovoz yo'q.
 - Arxivdagi darsni o'quvchi ko'rmaydi va u foizda sanalmaydi, lekin olmos, urinish va eslatmalar bazada qoladi. O'quvchi uchun dars so'ralganda doim `notArchived()` qo'shiladi (`models/Lesson.js`).
 - `visual.letters` — darsdagi harflar ro'yxati, majburiy emas. Qoidadan keyin «Буквы урока» bloki chiqadi, harf 20 tadan ko'p bo'lsa — «Весь алфавит».
 - A0–C1 kodlari faqat bazada va admin panelida. O'quvchiga «Испанский · Я новичок» ko'rinadi: kurs nomini `getName` (`lib/locale.js`), dars nomini `getStudentTitle` (`utils/translations.js`) almashtiradi. Daraja nomlari lug'atda: `category.languageLevels`.

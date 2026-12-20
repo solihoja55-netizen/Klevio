@@ -39,12 +39,28 @@
     gap: 20px;
   }
 
+  .wide {
+    grid-column: 1 / -1;
+  }
+
   /* Алфавит стоит сразу после правила, во всю ширину. Чтобы рядом не было пустых мест,
      правило и пятый блок «Читаем» тоже широкие */
   .withAlphabet > :nth-child(-n + 2),
   .withAlphabet > :nth-child(5) {
     grid-column: 1 / -1;
   }
+}
+
+/* Ячейки обычного курса: блок тянется на всю высоту строки */
+.wide,
+.half {
+  display: grid;
+  min-width: 0;
+}
+
+.openText {
+  max-width: 72ch;
+  margin: 22px auto 0;
 }
 
 .details {

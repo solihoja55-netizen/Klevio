@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
 import { Assignment } from '../models/Assignment.js';
-import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
@@ -10,7 +9,7 @@ import { TestAttempt } from '../models/TestAttempt.js';
 import { User } from '../models/User.js';
 import { getLessonHash } from '../utils/lessonTexts.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
-import { insertLessons } from './lessonImportService.js';
+import { findFileCourse, insertLessons } from './lessonImportService.js';
 import { keepReady } from './readinessService.js';
 
 // Импорт создаёт урок, тест и задания сразу. Если тест менялся позже, это сделал админ
@@ -197,13 +196,10 @@ async function applyPlan(course, steps) {
 // Приводит курс к файлу. isDryRun — только показать план. force — заменить и правки админа.
 // План и запись в одной транзакции: между ними никто ничего не изменит
 export async function updateLessons(file, { isDryRun, force }) {
-  const { track, level, description } = file.course;
+  const { description } = file.course;
 
   return runInTransaction(async () => {
-    const course = await Course.findOne({ track, level });
-    if (!course) {
-      throw new Error(`Нет курса ${track} ${level}. Сначала выполните npm run seed`);
-    }
+    const course = await findFileCourse(file.course);
     const steps = await makePlan(course, file, force);
     // Своё описание курса без --force не заменяем
     const isNewDescription = course.description !== description;

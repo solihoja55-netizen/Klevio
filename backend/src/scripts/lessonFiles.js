@@ -1,8 +1,8 @@
 // Файлы уроков в backend/content. Нужны скриптам importLessons, updateLessons и importTranslations
-import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { courseFileSchema, lessonFileSchema } from '../validators/lessonFileValidator.js';
 
-// Имя файла → курс, для которого он написан. Других файлов скрипты не откроют
+// Языки: имя файла → курс, для которого он написан
 const FILES = {
   'english-a0': { track: 'en', level: 'A0' },
   'english-a1': { track: 'en', level: 'A1' },
@@ -48,21 +48,59 @@ function getFileUrl(path) {
   return new URL(`../../content/${path}.json`, import.meta.url);
 }
 
+// Обычные курсы лежат в content/courses. Список не нужен: имя файла и есть имя для команды
+function listCourseNames() {
+  const folder = new URL('../../content/courses/', import.meta.url);
+  return existsSync(folder)
+    ? readdirSync(folder)
+        .filter((file) => file.endsWith('.json'))
+        .map((file) => file.slice(0, -'.json'.length))
+        .sort()
+    : [];
+}
+
+function isLanguageFile(name) {
+  return Object.hasOwn(FILES, name);
+}
+
+function getLessonPath(name) {
+  return isLanguageFile(name) ? name : `courses/${name}`;
+}
+
+function readJson(path) {
+  try {
+    return JSON.parse(readFileSync(getFileUrl(path), 'utf8'));
+  } catch (error) {
+    throw makeFileError(path, [error.message]);
+  }
+}
+
+// english-all → все файлы языка, math-all → все курсы раздела, courses-all → все обычные курсы
+function listGroup(group) {
+  if (Object.hasOwn(GROUPS, group)) {
+    return Object.keys(FILES).filter((file) => FILES[file].track === GROUPS[group]);
+  }
+  const names = listCourseNames();
+  return group === 'courses-all'
+    ? names
+    : names.filter((file) => `${readJson(getLessonPath(file)).course?.category}-all` === group);
+}
+
 // english-a1 → ['english-a1'], english-all → все английские файлы, которые уже есть.
 // getPath превращает имя в путь: у перевода он другой
-export function chooseFiles(name, getPath = (file) => file) {
-  const names = Object.keys(FILES);
-  if (name && Object.hasOwn(GROUPS, name)) {
-    const ready = names.filter(
-      (file) => FILES[file].track === GROUPS[name] && existsSync(getFileUrl(getPath(file))),
-    );
+export function chooseFiles(name = '', getPath = getLessonPath) {
+  if (name.endsWith('-all')) {
+    const ready = listGroup(name).filter((file) => existsSync(getFileUrl(getPath(file))));
     if (ready.length === 0) {
       throw new Error(`для ${name} в папке backend/content ещё нет файлов`);
     }
     return ready;
   }
-  if (!name || !Object.hasOwn(FILES, name)) {
-    throw new Error(`Укажите файл: ${[...names, ...Object.keys(GROUPS)].join(', ')}`);
+
+  const names = [...Object.keys(FILES), ...listCourseNames()];
+  if (!names.includes(name)) {
+    const groups = [...Object.keys(GROUPS), 'courses-all', 'math-all (раздел)'];
+    throw new Error(`Укажите файл: ${[...names, ...groups].join(', ')}`);
   }
   if (!existsSync(getFileUrl(getPath(name)))) {
     throw new Error(`файла ${getPath(name)}.json ещё нет в папке backend/content`);
@@ -70,21 +108,27 @@ export function chooseFiles(name, getPath = (file) => file) {
   return [name];
 }
 
-// Читает файл и проверяет его по схеме. name — имя из списка FILES
-export async function readLessonFile(name, schema, path = name) {
-  const text = await readFile(getFileUrl(path), 'utf8');
-  const result = schema.safeParse(JSON.parse(text));
+// Читает файл и проверяет его по схеме. name — имя, которое вернула chooseFiles
+export function readLessonFile(name, schema, path = getLessonPath(name)) {
+  const result = schema.safeParse(readJson(path));
   if (!result.success) {
     const problems = result.error.issues.map(({ path: field, message }) => `${field.join('.')}: ${message}`);
     throw makeFileError(path, problems);
   }
 
-  const { track, level } = FILES[name];
-  const { course } = result.data;
-  if (course.track !== track || course.level !== level) {
-    throw new Error(`файл ${path}.json написан для другого курса: ${course.track} ${course.level}`);
+  if (isLanguageFile(name)) {
+    const { track, level } = FILES[name];
+    const { course } = result.data;
+    if (course.track !== track || course.level !== level) {
+      throw new Error(`файл ${path}.json написан для другого курса: ${course.track} ${course.level}`);
+    }
   }
   return result.data;
+}
+
+// Файл с уроками: у языка и у обычного курса поле course разное
+export function readCourseFile(name) {
+  return readLessonFile(name, isLanguageFile(name) ? lessonFileSchema : courseFileSchema);
 }
 
 export function makeFileError(path, problems) {

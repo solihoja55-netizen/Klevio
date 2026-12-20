@@ -3,6 +3,7 @@ import { HEROES } from '../models/User.js';
 import { SCENES } from '../utils/visualOptions.js';
 import { createAssignmentSchema } from './assignmentValidator.js';
 import { httpsUrl, makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
+import { lessonFigureSchema } from './lessonFigureValidator.js';
 import { createTestSchema } from './testValidator.js';
 
 // Пример: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
@@ -57,6 +58,7 @@ const visual = z.object(
     note: line('Подсказка', 200),
     // Буквы, которые учат в уроке: ['A', 'B']. Есть только в уроках алфавита
     letters: list(line('Буква', 4), 'Буквы', 60).optional(),
+    figure: lessonFigureSchema.optional(), // рисунок к уроку математики
     examples: list(
       z.object(
         { text: line('Пример', 200), translation: visualTranslation, picture },

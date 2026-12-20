@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createAssignmentSchema } from './assignmentValidator.js';
-import { NOT_JSON } from './commonValidator.js';
+import { NOT_JSON, slug } from './commonValidator.js';
 import { createCourseSchema } from './courseValidator.js';
 import { createLessonSchema } from './lessonValidator.js';
 import { createTestSchema } from './testValidator.js';
@@ -30,3 +30,12 @@ export const lessonFileSchema = z.object(
   },
   NOT_JSON,
 );
+
+// Файл обычного курса: backend/content/courses/arithmetic.json. Уроки такие же,
+// а курс вместо языка и уровня назван разделом и названием
+export const courseFileSchema = lessonFileSchema.extend({
+  course: createCourseSchema
+    .pick({ title: true, description: true })
+    .required()
+    .extend({ category: slug }),
+});

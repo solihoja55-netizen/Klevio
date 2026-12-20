@@ -23,6 +23,16 @@
   list-style: none;
 }
 
+/* Термины длиннее слов: карточки шире, буквы чуть меньше */
+.terms {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.terms .word > strong {
+  font-size: 17px;
+  hyphens: auto;
+}
+
 .word {
   display: flex;
   flex-direction: column;
@@ -38,10 +48,13 @@
   font: inherit;
   line-height: 1.2;
   text-align: center;
+}
+
+button.word {
   cursor: pointer;
 }
 
-.word:hover {
+button.word:hover {
   border-color: var(--accent);
 }
 
@@ -49,7 +62,7 @@
   border-color: #37c77f;
 }
 
-.word strong {
+.word > strong {
   max-width: 100%;
   margin-bottom: 2px;
   font-size: 19px;
