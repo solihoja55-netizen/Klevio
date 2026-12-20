@@ -1,0 +1,5391 @@
+{
+  "course": {
+    "track": "ru",
+    "level": "B2",
+    "description": "Teng bahslashishni, maqola o'qishni, grafikni tasvirlashni va batafsil matn yozishni o'rganasiz."
+  },
+  "lessons": [
+    {
+      "title": "По-, за-, до-: prefiks rang beradi",
+      "content": "# По-, за-, до-: prefiks rang beradi\n\nBu bosqichdan boshlab urg'u belgisini faqat zarur joyda qo'yamiz: kitoblarda ham shunday.\n\n| Prefiks | Ma'nosi | Misollar |\n| --- | --- | --- |\n| **за-** | birdan boshlanish | **за**кричать, **за**петь, **за**болеть |\n| **по-** | biroz, ozgina | **по**спать, **по**гулять, **по**говорить |\n| **про-** | butun muddat | **про**жить год, **про**работать всю ночь |\n| **до-** | oxirigacha | **до**писать, **до**есть |\n| **от-** | butunlay tugadi | **от**работать смену, **от**шуметь |\n| **с-** | borib kelmoq | **с**ходить, **с**ъездить |\n\n## Solishtiring\n\n- *Он **говорил** час.* Bir soat gapirdi.\n- *Он **поговорил** с другом.* Gaplashib oldi.\n- *Он **заговорил** по-русски.* Ruscha gapira boshladi.\n- *Он **договорил** и сел.* Gapini tugatib o'tirdi.\n- *Он **проговорил** весь вечер.* Kechqurun bo'yi gapirdi.\n\nO'zbekchada buni ko'makchi fe'llar bajaradi: *yig'lab **yubordi**, gaplashib **oldi**, o'qib **chiqdi**, uxlab **qoldi***.\n\n## Muddat bilan\n\n**Про-** muddat so'raydi: *прожил там **пять лет***. **По-** ham muddat olishi mumkin: *погулял **часок***, kayfiyati yengil.\n\n## Ikki ma'noli\n\n*Я **проспал** десять часов* (shuncha uxladim), *Я **проспал** урок* (uxlab qolib, darsni o'tkazib yubordim).",
+      "words": [
+        {
+          "word": "заплакать",
+          "translation": "yig'lab yubormoq",
+          "picture": "😢"
+        },
+        {
+          "word": "засмеяться",
+          "translation": "kulib yubormoq",
+          "picture": "😂"
+        },
+        {
+          "word": "поболтать",
+          "translation": "gaplashib olmoq",
+          "picture": "💬"
+        },
+        {
+          "word": "доделать",
+          "translation": "oxiriga yetkazmoq",
+          "picture": "✅"
+        },
+        {
+          "word": "проспать",
+          "translation": "uxlab qolmoq",
+          "picture": "⏰"
+        },
+        {
+          "word": "помолчать",
+          "translation": "biroz jim turmoq",
+          "picture": "🤫"
+        },
+        {
+          "word": "замолчать",
+          "translation": "jim bo'lib qolmoq",
+          "picture": "🤐"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Он вдруг ___. (kulib yubordi)",
+            "options": [
+              "засмеялся",
+              "посмеялся",
+              "досмеялся"
+            ],
+            "correct": 0,
+            "explanation": "За-: boshlanish."
+          },
+          {
+            "text": "Я ___ книгу до конца.",
+            "options": [
+              "почитал",
+              "дочитал",
+              "зачитал"
+            ],
+            "correct": 1,
+            "explanation": "До-."
+          },
+          {
+            "text": "Давай ___ здесь немного.",
+            "options": [
+              "засидим",
+              "досидим",
+              "посидим"
+            ],
+            "correct": 2,
+            "explanation": "По-: biroz."
+          },
+          {
+            "text": "Он ___ там пять лет.",
+            "options": [
+              "зажил",
+              "пожил до",
+              "прожил"
+            ],
+            "correct": 2,
+            "explanation": "Про-: muddat."
+          },
+          {
+            "text": "Я проспал урок:",
+            "options": [
+              "biroz uxladim",
+              "uxlab qolib kelmadim",
+              "darsda uxlamadim"
+            ],
+            "correct": 1,
+            "explanation": "Ikki ma'noli."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Bitta fe'l, besh rang",
+          "description": "Говорить, петь yoki читать ni oling va besh prefiks bilan kichik hikoya yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "paint",
+        "friend": "book",
+        "bubble": "Я *запел*! *Попел* немного… и *допел* до конца!",
+        "lead": "Bitta fe'l, bir necha prefiks: harakatning boshi, bo'lagi va oxiri.",
+        "rule": [
+          {
+            "left": "за-",
+            "right": "birdan boshlamoq: заплакать"
+          },
+          {
+            "left": "по-",
+            "right": "biroz: посидеть"
+          },
+          {
+            "left": "до-",
+            "right": "oxirigacha: дочитать"
+          },
+          {
+            "left": "про-",
+            "right": "butun vaqt davomida: проспать"
+          },
+          {
+            "left": "с-",
+            "right": "bir marta borib kelmoq: сходить"
+          }
+        ],
+        "note": "Bu fe'llar СВ, lekin natijadan ko'ra harakatning bir bo'lagini ko'rsatadi: поспал: biroz uxlab oldi.",
+        "examples": [
+          {
+            "text": "Ребёнок вдруг заплакал.",
+            "translation": "Bola birdan yig'lab yubordi.",
+            "picture": "😢"
+          },
+          {
+            "text": "Давай посидим в парке.",
+            "translation": "Kel, parkda biroz o'tiramiz.",
+            "picture": "🌳"
+          },
+          {
+            "text": "Я наконец дочитал роман.",
+            "translation": "Nihoyat romanni o'qib tugatdim.",
+            "picture": "📖"
+          }
+        ],
+        "reading": {
+          "title": "Kechki qo'shiq",
+          "lines": [
+            {
+              "text": "Сосед запел в десять вечера.",
+              "translation": "Qo'shni kechqurun o'nda ashula boshladi."
+            },
+            {
+              "text": "Попел полчаса и замолчал.",
+              "translation": "Yarim soat aytib, jim bo'ldi."
+            },
+            {
+              "text": "Я обрадовался, но рано.",
+              "translation": "Xursand bo'ldim, lekin erta."
+            },
+            {
+              "text": "Он просто пошёл за гитарой!",
+              "translation": "U shunchaki gitara olgani ketgan ekan!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Пере-, недо-, на-…-ся",
+      "content": "# Пере-, недо-, на-…-ся\n\n| Prefiks | Ma'nosi | Misollar |\n| --- | --- | --- |\n| **пере-** | qayta | **пере**писать, **пере**читать |\n| **пере-** | ortiqcha | **пере**есть, **пере**солить, **пере**платить |\n| **пере-** | hammasini birma-bir | **пере**мыть посуду, **пере**пробовать всё |\n| **недо-** | yetarli emas | **недо**есть, **недо**спать, **недо**платить |\n| **на-** … **-ся** | to'yguncha | **на**есть**ся**, **на**гулять**ся**, **на**говорить**ся** |\n| **за-** … **-ся** | berilib, vaqtni unutib | **за**читать**ся**, **за**говорить**ся** |\n| **вы-** … **-ся** | to'la tiklanib | **вы**спать**ся** |\n| **раз-** … **-ся** | kuchayib ketib | **рас**плакать**ся**, **рас**смеять**ся** |\n| **под-** | ozgina yoki yashirin | **под**сказать, **под**слушать |\n\n## Kontekst hal qiladi\n\n*Он **переписал** письмо*: qayta yozdi (xatosi bor edi) yoki ko'chirib oldi. *Она **пересмотрела** все фильмы Чаплина*: hammasini birma-bir ko'rib chiqdi.\n\n## Pul bilan\n\n*Я **переплатил** сто рублей*: ortiqcha to'ladim. *Мне **недоплатили***: menga kam to'lashdi.\n\n## Baholash\n\n*Не **недооценивай** себя!* O'zingni past baholama!\n\n## Ikki marta недо-\n\n*недо**сып*** uyqu yetishmasligi, *недо**смотр*** e'tiborsizlik, *недо**статок*** kamchilik: ot ham yasaydi.",
+      "words": [
+        {
+          "word": "переделать",
+          "translation": "qayta qilmoq",
+          "picture": "🔁"
+        },
+        {
+          "word": "недооценить",
+          "translation": "yetarli baholamaslik",
+          "picture": "📉"
+        },
+        {
+          "word": "переоценить",
+          "translation": "ortiqcha baholamoq",
+          "picture": "📈"
+        },
+        {
+          "word": "наесться",
+          "translation": "to'yib yemoq",
+          "picture": "😋"
+        },
+        {
+          "word": "выспаться",
+          "translation": "to'yib uxlamoq",
+          "picture": "😴"
+        },
+        {
+          "word": "перепутать",
+          "translation": "adashtirib yubormoq",
+          "picture": "🌀"
+        },
+        {
+          "word": "недоразумение",
+          "translation": "tushunmovchilik",
+          "picture": "🤷"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Суп слишком солёный: я его ___.",
+            "options": [
+              "недосолил",
+              "посолил",
+              "пересолил"
+            ],
+            "correct": 2,
+            "explanation": "Ortiqcha."
+          },
+          {
+            "text": "Наконец-то я ___! (to'yib uxladim)",
+            "options": [
+              "выспался",
+              "проспал",
+              "недоспал"
+            ],
+            "correct": 0,
+            "explanation": "Вы- … -ся."
+          },
+          {
+            "text": "Мне ___ сто рублей. (kam berishdi)",
+            "options": [
+              "заплатили",
+              "переплатили",
+              "недоплатили"
+            ],
+            "correct": 2,
+            "explanation": "Недо-."
+          },
+          {
+            "text": "Я так ___, что забыл о времени.",
+            "options": [
+              "зачитался",
+              "начитал",
+              "перечитал"
+            ],
+            "correct": 0,
+            "explanation": "Berilib."
+          },
+          {
+            "text": "перемыть посуду:",
+            "options": [
+              "yarmini yuvmoq",
+              "yuvishni boshlamoq",
+              "hamma idishni birma-bir yuvmoq"
+            ],
+            "correct": 2,
+            "explanation": "Пере-."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Oltin o'rtalik",
+          "description": "Ortiqcha (пере-), kam (недо-) va to'yib (на-…-ся) qilingan o'n ikki ish haqida kulgili hikoya yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "Я не *переел*! Я *недоел*! …Ладно, я *наелся*.",
+        "lead": "Ortiqcha, yetarli emas va to'yguncha: miqdor prefikslari.",
+        "rule": [
+          {
+            "left": "пере-",
+            "right": "qayta yoki ortiqcha"
+          },
+          {
+            "left": "недо-",
+            "right": "yetarli emas: недосолить"
+          },
+          {
+            "left": "на-…-ся",
+            "right": "to'yguncha: наесться"
+          },
+          {
+            "left": "за-…-ся",
+            "right": "berilib ketib: зачитаться"
+          },
+          {
+            "left": "вы-",
+            "right": "butunlay, natijaga: выучить"
+          }
+        ],
+        "note": "Пересолил: tuzini oshirib yubordi. Недосолил: tuzi kam. Досолил: yetmaganini qo'shdi.",
+        "examples": [
+          {
+            "text": "Я пересолил суп.",
+            "translation": "Sho'rvaning tuzini oshirib yubordim.",
+            "picture": "🧂"
+          },
+          {
+            "text": "Мы наелись!",
+            "translation": "To'yib yedik!",
+            "picture": "😌"
+          },
+          {
+            "text": "Я зачитался и забыл о времени.",
+            "translation": "O'qishga berilib, vaqtni unutdim.",
+            "picture": "📚"
+          }
+        ],
+        "reading": {
+          "title": "Oshpazlar musobaqasi",
+          "lines": [
+            {
+              "text": "Я пересолил суп!",
+              "translation": "Sho'rvani sho'r qilib yubordim!"
+            },
+            {
+              "text": "А я недосолил.",
+              "translation": "Men esa tuzini kam solibman."
+            },
+            {
+              "text": "Давай смешаем!",
+              "translation": "Kel, aralashtiramiz!"
+            },
+            {
+              "text": "Получилось идеально. Но теперь супа на сорок человек…",
+              "translation": "Ajoyib chiqdi. Lekin endi qirq kishilik sho'rva bor…"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Bir ildiz: писать oilasi",
+      "content": "# Bir ildiz: писать oilasi\n\n## Писать\n\n| Fe'l | Ma'nosi | Ot |\n| --- | --- | --- |\n| **за**писать | yozib olmoq | запись |\n| **под**писать | imzolamoq | подпись |\n| **о**писать | tasvirlamoq | описание |\n| **с**писать | ko'chirmoq | |\n| **пере**писать | qayta yozmoq | перепись (aholi ro'yxati) |\n| **вы**писать | tanlab ko'chirmoq; kasalxonadan chiqarmoq | выписка |\n| **при**писать | qo'shib yozmoq; birovga to'nkamoq | |\n| **рас**писаться | imzo qo'ymoq; nikohdan o'tmoq | роспись |\n\n## Tarqalgan yana uchta oila\n\n| **дать** | **ставить** | **говорить** |\n| --- | --- | --- |\n| **от**дать qaytarmoq | **до**ставить yetkazmoq | **до**говориться kelishmoq |\n| **пере**дать uzatmoq | **пред**ставить tanishtirmoq | **у**говорить ko'ndirmoq |\n| **про**дать sotmoq | **за**ставить majburlamoq | **от**говорить fikridan qaytarmoq |\n| **с**дать topshirmoq | **вы**ставить ko'rgazmaga qo'ymoq | **ого**вориться og'zidan chiqib ketmoq |\n| **из**дать nashr etmoq | **о**ставить qoldirmoq | **раз**говориться gapga tushmoq |\n\n## НСВ: -ыва-, -ива-, -ва-\n\n*записать / запис**ыва**ть, уговорить / уговар**ива**ть* (о → а!), *отдать / отда**ва**ть, представить / представ**ля**ть*\n\n## Ehtiyot: -ся ma'noni o'zgartiradi\n\n| | |\n| --- | --- |\n| договорить gapni tugatmoq | договорить**ся** kelishmoq |\n| записать yozmoq | записать**ся** ro'yxatga yozilmoq |\n| расписать bezatmoq | расписать**ся** imzo qo'ymoq |",
+      "words": [
+        {
+          "word": "записать",
+          "translation": "yozib olmoq",
+          "picture": "📝"
+        },
+        {
+          "word": "подписать",
+          "translation": "imzolamoq",
+          "picture": "✍️"
+        },
+        {
+          "word": "описать",
+          "translation": "tasvirlamoq",
+          "picture": "🖼️"
+        },
+        {
+          "word": "списать",
+          "translation": "ko'chirmoq",
+          "picture": "👀"
+        },
+        {
+          "word": "переписка",
+          "translation": "yozishma",
+          "picture": "💌"
+        },
+        {
+          "word": "расписание",
+          "translation": "jadval",
+          "picture": "🗓️"
+        },
+        {
+          "word": "рукопись",
+          "translation": "qo'lyozma",
+          "picture": "📜"
+        },
+        {
+          "word": "надпись",
+          "translation": "yozuv",
+          "picture": "🪧"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "imzolamoq:",
+            "options": [
+              "списать",
+              "записать",
+              "подписать"
+            ],
+            "correct": 2,
+            "explanation": "Под-."
+          },
+          {
+            "text": "Мы ___ о встрече. (kelishdik)",
+            "options": [
+              "договорили",
+              "договорились",
+              "уговорили"
+            ],
+            "correct": 1,
+            "explanation": "-ся bilan."
+          },
+          {
+            "text": "уговорить → НСВ:",
+            "options": [
+              "уговаривать",
+              "уговорять",
+              "уговорывать"
+            ],
+            "correct": 0,
+            "explanation": "О → А."
+          },
+          {
+            "text": "издать книгу:",
+            "options": [
+              "nashr etmoq",
+              "sotmoq",
+              "qaytarmoq"
+            ],
+            "correct": 0,
+            "explanation": "Из-."
+          },
+          {
+            "text": "заставить:",
+            "options": [
+              "yetkazmoq",
+              "majburlamoq",
+              "qoldirmoq"
+            ],
+            "correct": 1,
+            "explanation": "За-."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Oila daraxti",
+          "description": "Дать yoki ставить oilasidan o'nta fe'l oling va bog'langan hikoya yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "book",
+        "friend": "calc",
+        "bubble": "*Подпишите*, *распишитесь*, *запишите*! Я — *писатель*!",
+        "lead": "Bitta ildizdan o'nlab fe'l: prefiks ma'noni qanday aylantiradi.",
+        "rule": [
+          {
+            "left": "записать",
+            "right": "yozib olmoq"
+          },
+          {
+            "left": "подписать",
+            "right": "imzolamoq"
+          },
+          {
+            "left": "описать",
+            "right": "tasvirlamoq"
+          },
+          {
+            "left": "списать",
+            "right": "ko'chirib olmoq"
+          },
+          {
+            "left": "прописать",
+            "right": "yozib bermoq (dori)"
+          },
+          {
+            "left": "выписать",
+            "right": "yozib olmoq; chiqarmoq"
+          }
+        ],
+        "note": "НСВ hammasida bir xil yasaladi: записать, записывать; описать, описывать. Bitta qolipni bilish kifoya.",
+        "examples": [
+          {
+            "text": "Запиши мой номер!",
+            "translation": "Raqamimni yozib ol!",
+            "picture": "📱"
+          },
+          {
+            "text": "Распишитесь здесь.",
+            "translation": "Bu yerga imzo qo'ying.",
+            "picture": "✍️"
+          },
+          {
+            "text": "Опиши свою комнату.",
+            "translation": "Xonangni tasvirlab ber.",
+            "picture": "🖼️"
+          }
+        ],
+        "reading": {
+          "title": "Shifokor yozuvi",
+          "lines": [
+            {
+              "text": "Доктор выписал мне лекарство.",
+              "translation": "Doktor menga dori yozib berdi."
+            },
+            {
+              "text": "И что там написано?",
+              "translation": "Nima yozilgan?"
+            },
+            {
+              "text": "Не знаю. Аптекарь тоже не знает.",
+              "translation": "Bilmayman. Dorixonachi ham bilmaydi."
+            },
+            {
+              "text": "Мы переписали его ноты, и получился вальс!",
+              "translation": "Biz uni notaga ko'chirdik, vals chiqdi!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Fe'l turi: nozik vaziyatlar",
+      "content": "# Fe'l turi: nozik vaziyatlar\n\n## Uchta «oddiy» НСВ\n\n| Vaziyat | Misol | Nega |\n| --- | --- | --- |\n| umumiy fakt | Я **читал** эту книгу. | tajribam bor |\n| natija bekor | К вам **приходил** врач. | keldi va ketdi |\n| jarayonga e'tibor | Кто **строил** этот дом? | qanday bo'lgani |\n\n## Kutish va НСВ, СВ\n\n- *Ты **купил** хлеб?* Kelishgan edik, natijani so'rayapman.\n- *Ты **покупал** хлеб?* Bu ish bo'ldimi, yo'qmi, shunchaki qiziqyapman.\n\nNoto'g'ri tanlov ginadek eshitilishi mumkin!\n\n## Inkor\n\n| | |\n| --- | --- |\n| Он не **позвонил**. | kutdim, lekin qilmadi |\n| Он не **звонил**. | umuman bo'lmagan |\n\n## СВ hozir va doim haqida\n\n- Qobiliyat: *Он **решит** любую задачу.* Istalganini yechadi.\n- Maqol: *Что **посеешь**, то и **пожнёшь**.* Nima eksang, shuni o'rasan.\n- Imkonsizlik: *Его не **поймёшь**!* Uni tushunib bo'lmaydi!\n- Odatiy ketma-ketlik: *Бывает, **придёт**, **сядет** и молчит.*\n\n## Ikki turli fe'llar\n\n*использовать, исследовать, обещать, женить(ся), велеть*: bitta shakl ikkala turga ham xizmat qiladi.\n\n## Buyruqda ohang\n\n| | |\n| --- | --- |\n| **Скажите**, пожалуйста… | iltimos |\n| **Говорите**! | boshlang, eshityapman |\n| Ну **говори** же! | sabrsizlik |",
+      "words": [
+        {
+          "word": "намерение",
+          "translation": "niyat",
+          "picture": "🎯"
+        },
+        {
+          "word": "ожидать",
+          "translation": "kutmoq",
+          "picture": "⏳"
+        },
+        {
+          "word": "повторяться",
+          "translation": "takrorlanmoq",
+          "picture": "🔁"
+        },
+        {
+          "word": "единственный",
+          "translation": "yagona",
+          "picture": "1️⃣"
+        },
+        {
+          "word": "выполнить",
+          "translation": "bajarmoq",
+          "picture": "✅"
+        },
+        {
+          "word": "попытка",
+          "translation": "urinish",
+          "picture": "🧗"
+        },
+        {
+          "word": "упрёк",
+          "translation": "gina",
+          "picture": "☝️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ты ___ «Чайку» Чехова? (tajriba)",
+            "options": [
+              "прочитал бы",
+              "прочитаешь",
+              "читал"
+            ],
+            "correct": 2,
+            "explanation": "Umumiy fakt."
+          },
+          {
+            "text": "Окно закрыто. Кто его ___? (ochib-yopgan)",
+            "options": [
+              "открывал",
+              "открыл",
+              "откроет"
+            ],
+            "correct": 0,
+            "explanation": "Natija bekor."
+          },
+          {
+            "text": "Kutgan edim, lekin: Он не ___.",
+            "options": [
+              "позвонил",
+              "позвонит",
+              "звонит"
+            ],
+            "correct": 0,
+            "explanation": "СВ."
+          },
+          {
+            "text": "Его не ___! (tushunib bo'lmaydi)",
+            "options": [
+              "поймёшь",
+              "поймёшься",
+              "понимал"
+            ],
+            "correct": 0,
+            "explanation": "Imkonsizlik."
+          },
+          {
+            "text": "Qaysi fe'l ikki turli?",
+            "options": [
+              "делать",
+              "купить",
+              "использовать"
+            ],
+            "correct": 2,
+            "explanation": "Bitta shakl."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Ikki ohang",
+          "description": "Sakkizta savolni НСВ va СВ da yozing va har birining ma'nosini o'zbekcha tushuntiring.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "globe",
+        "bubble": "Вы меня *приглашали*? Да, я вас *пригласила*!",
+        "lead": "Bir marta bo'lgan ish uchun ham nega НСВ ishlatiladi?",
+        "rule": [
+          {
+            "left": "fakt muhim",
+            "right": "НСВ: ты звонил?"
+          },
+          {
+            "left": "kutilgan natija",
+            "right": "СВ: ты позвонил?"
+          },
+          {
+            "left": "takror yo'q, lekin umumiy",
+            "right": "НСВ"
+          },
+          {
+            "left": "bekor qilingan natija",
+            "right": "НСВ: открывал"
+          },
+          {
+            "left": "potensial",
+            "right": "СВ: он решит любую задачу"
+          }
+        ],
+        "note": "Кто писал эту книгу? (muallif kim, jarayon). Кто написал? (kimning ishi, natija). Ikkalasi ham to'g'ri.",
+        "examples": [
+          {
+            "text": "Ты уже обедал?",
+            "translation": "Tushlik qildingmi?",
+            "picture": "🍲"
+          },
+          {
+            "text": "Кто открывал окно?",
+            "translation": "Derazani kim ochgan edi?",
+            "picture": "🪟"
+          },
+          {
+            "text": "Он всегда поможет.",
+            "translation": "U doim yordam beradi.",
+            "picture": "🤝"
+          }
+        ],
+        "reading": {
+          "title": "Ikki savol",
+          "lines": [
+            {
+              "text": "Ты звонил маме?",
+              "translation": "Oyingga qo'ng'iroq qilganmisan?"
+            },
+            {
+              "text": "Звонил.",
+              "translation": "Qilganman."
+            },
+            {
+              "text": "И дозвонился?",
+              "translation": "Gaplasha oldingmi?"
+            },
+            {
+              "text": "Нет. Но ты спросила, звонил ли я!",
+              "translation": "Yo'q. Lekin sen qilganmisan deb so'rading-ku!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Человек, читающий газету: sifatdosh iborasi",
+      "content": "# Человек, читающий газету: sifatdosh iborasi\n\n## To'rt xil sifatdosh\n\n| | Hozirgi | O'tgan |\n| --- | --- | --- |\n| **qiladigan** | чита**ющ**ий, леж**ащ**ий | чита**вш**ий, принёс**ш**ий |\n| **qilinadigan** | чита**ем**ый, вид**им**ый | прочита**нн**ый, откры**т**ый |\n\n*-емый, -имый*: kitobiy, «…ladigan»: *издава**ем**ая газета* nashr etiladigan gazeta, *люб**им**ый*.\n\n## Kelishik bilan\n\n| Ot | Ibora |\n| --- | --- |\n| дом, | **стоящий** на горе |\n| в доме, | **стоящем** на горе |\n| о людях, | **живущих** на горе |\n| с девочкой, | **улыбающейся** мне |\n\n## Vergul\n\n| Joyi | Misol |\n| --- | --- |\n| keyin | Книга**,** лежащая на столе**,** моя. |\n| oldin | Лежащая на столе книга моя. |\n| kishilik so'zi oldida | **Уставший после работы,** он уснул. (doim vergul) |\n\nO'zbekcha tartib («stolda yotgan kitob») ruscha **oldingi** joyga mos: *лежащая на столе книга*.\n\n## Qachon который yaxshiroq\n\n- kelasi zamon: *человек, который **придёт***: sifatdoshi yo'q\n- shart: *человек, который **помог бы***\n- ikkita sifatdosh yonma-yon: birini который bilan almashtiring\n\n## Xato\n\nOt ibora **ichiga** kirmaydi: *лежащая **книга** на столе* xato. To'g'risi: *лежащая на столе **книга***.",
+      "words": [
+        {
+          "word": "видимый",
+          "translation": "ko'rinadigan",
+          "picture": "👁️"
+        },
+        {
+          "word": "независимый",
+          "translation": "mustaqil",
+          "picture": "🕊️"
+        },
+        {
+          "word": "необходимый",
+          "translation": "zarur",
+          "picture": "❗"
+        },
+        {
+          "word": "следующий",
+          "translation": "keyingi",
+          "picture": "⏭️"
+        },
+        {
+          "word": "уважаемый",
+          "translation": "hurmatli",
+          "picture": "🎩"
+        },
+        {
+          "word": "растущий",
+          "translation": "o'sayotgan",
+          "picture": "🌱"
+        },
+        {
+          "word": "существующий",
+          "translation": "mavjud",
+          "picture": "🌍"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "в доме, ___ на горе",
+            "options": [
+              "стоящего",
+              "стоящем",
+              "стоящий"
+            ],
+            "correct": 1,
+            "explanation": "Ot: -да."
+          },
+          {
+            "text": "Qaysi gapda vergul xato?",
+            "options": [
+              "Лежащая на столе книга моя.",
+              "Книга, лежащая на столе, моя.",
+              "Лежащая на столе, книга моя."
+            ],
+            "correct": 2,
+            "explanation": "Oldinda vergulsiz."
+          },
+          {
+            "text": "любимый bu:",
+            "options": [
+              "sevgan",
+              "sevib qolingan, sevimli",
+              "sevadigan"
+            ],
+            "correct": 1,
+            "explanation": "-мый."
+          },
+          {
+            "text": "улыбаться →",
+            "options": [
+              "улыбавший",
+              "улыбающий",
+              "улыбающийся"
+            ],
+            "correct": 2,
+            "explanation": "-ся qoladi."
+          },
+          {
+            "text": "Человек, ___ завтра придёт…",
+            "options": [
+              "приходящий был",
+              "пришедший",
+              "который"
+            ],
+            "correct": 2,
+            "explanation": "Kelasi zamon."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "E'lonlar",
+          "description": "Sakkizta kulgili e'lon yozing, har birida sifatdosh iborasi bo'lsin, ikkitasi qilinadigan ma'noda.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "flask",
+        "friend": "queen",
+        "bubble": "Колба, *стоящая* на столе, *мечтающая* о море, — это я!",
+        "lead": "Uzun izohni bitta iboraga yig'amiz va vergulni to'g'ri qo'yamiz.",
+        "rule": [
+          {
+            "left": "otdan keyin",
+            "right": "ikki vergul"
+          },
+          {
+            "left": "otdan oldin",
+            "right": "vergulsiz"
+          },
+          {
+            "left": "kelishik",
+            "right": "ot bilan bir xil"
+          },
+          {
+            "left": "-мый",
+            "right": "…ladigan: любимый, видимый"
+          },
+          {
+            "left": "-ся",
+            "right": "saqlanadi: улыбающийся"
+          }
+        ],
+        "note": "Kelishikni tekshirish uchun savol bering: в доме (каком?) стоящем на горе. Ot qanday, sifatdosh ham shunday.",
+        "examples": [
+          {
+            "text": "Я люблю людей, умеющих слушать.",
+            "translation": "Tinglashni biladigan odamlarni yoqtiraman.",
+            "picture": "👂"
+          },
+          {
+            "text": "В комнате, залитой солнцем, тихо.",
+            "translation": "Quyosh to'lgan xona jimjit.",
+            "picture": "☀️"
+          },
+          {
+            "text": "улыбающаяся девочка",
+            "translation": "jilmayayotgan qizcha",
+            "picture": "😊"
+          }
+        ],
+        "reading": {
+          "title": "E'lon taxtasi",
+          "lines": [
+            {
+              "text": "«Потерян кот, отзывающийся на имя Барсик».",
+              "translation": "«Bars degan nomga javob beradigan mushuk yo'qoldi»."
+            },
+            {
+              "text": "«Найден кот, не отзывающийся ни на какое имя».",
+              "translation": "«Hech qanday nomga javob bermaydigan mushuk topildi»."
+            },
+            {
+              "text": "Это он!",
+              "translation": "Bu o'sha!"
+            },
+            {
+              "text": "Почему? — Мой тоже никогда не отзывался. Я приукрасил!",
+              "translation": "Nega? — Meniki ham hech qachon javob bermagan. Oshirib yozgan edim!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ravishdosh iborasi: mahorat",
+      "content": "# Ravishdosh iborasi: mahorat\n\n| Ma'no | Ravishdosh | Yoyilgan |\n| --- | --- | --- |\n| vaqt | **Вернувшись** домой, он лёг. | Когда он вернулся… |\n| sabab | **Не зная** адреса, мы заблудились. | Так как не знали… |\n| shart | **Занимаясь** каждый день, ты выучишь язык. | Если будешь… |\n| to'siq | **Даже устав**, она улыбалась. | Хотя устала… |\n| usul | Он шёл, **напевая**. | Как шёл? |\n\n## Ega qoidasi: qo'shimcha hollar\n\n- Egasiz gap + infinitiv: mumkin: ***Переходя** улицу, **надо смотреть** по сторонам.*\n- Egasiz his: xato: *Читая книгу, мне стало грустно* → *Когда я читал книгу, мне стало грустно.*\n- Majhul nisbat: xato: *Прочитав, книга была возвращена*\n\n## Predlogga aylanganlar\n\n*благодаря, несмотря на, спустя, исходя из, начиная с, судя по, учитывая*. Bularda ega qoidasi ishlamaydi: ***Судя по** небу, будет дождь.*\n\n## Kirish iboralari\n\n*честно говоря* rostini aytsam, *коротко говоря* qisqasi, *откровенно говоря* ochig'i, *вообще говоря* umuman olganda, *мягко говоря* yumshoq qilib aytganda\n\n## Ravishga aylanganlar: vergulsiz\n\n*сидеть **молча**, идти **не спеша**, читать **лёжа**, работать **стоя**, ответить **не задумываясь***\n\n## Qotgan iboralar: vergulsiz\n\n*работать **засучив рукава*** yeng shimarib, *бежать **сломя голову*** o'pkasini qo'ltiqlab, *слушать **затаив дыхание*** nafasini yutib",
+      "words": [
+        {
+          "word": "учитывая",
+          "translation": "hisobga olib",
+          "picture": "🧮"
+        },
+        {
+          "word": "несмотря",
+          "translation": "qaramay",
+          "picture": "🙈"
+        },
+        {
+          "word": "исходя из",
+          "translation": "…dan kelib chiqib",
+          "picture": "➡️"
+        },
+        {
+          "word": "начиная с",
+          "translation": "…dan boshlab",
+          "picture": "▶️"
+        },
+        {
+          "word": "честно говоря",
+          "translation": "rostini aytsam",
+          "picture": "🙊"
+        },
+        {
+          "word": "мягко говоря",
+          "translation": "yumshoq qilib aytganda",
+          "picture": "🪶"
+        },
+        {
+          "word": "спустя",
+          "translation": "o'tgach",
+          "picture": "⏳"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Qaysi gap to'g'ri?",
+            "options": [
+              "Придя домой, дверь была открыта.",
+              "Переходя улицу, смотри по сторонам.",
+              "Читая книгу, мне стало грустно."
+            ],
+            "correct": 1,
+            "explanation": "Bitta ega."
+          },
+          {
+            "text": "___ по небу, будет дождь.",
+            "options": [
+              "Судив",
+              "Судя",
+              "Судящий"
+            ],
+            "correct": 1,
+            "explanation": "Predlogga aylangan."
+          },
+          {
+            "text": "Он читает лёжа. Vergul kerakmi?",
+            "options": [
+              "ha, keyin",
+              "yo'q",
+              "ha, oldidan"
+            ],
+            "correct": 1,
+            "explanation": "Ravish."
+          },
+          {
+            "text": "работать засучив рукава:",
+            "options": [
+              "yalqovlik qilmoq",
+              "qattiq ishlamoq",
+              "kir yuvmoq"
+            ],
+            "correct": 1,
+            "explanation": "Ibora."
+          },
+          {
+            "text": "мягко говоря:",
+            "options": [
+              "yumshoq qilib aytganda",
+              "yumshoq gapirib",
+              "past ovozda"
+            ],
+            "correct": 0,
+            "explanation": "Kirish."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Yo'riqnoma",
+          "description": "Kundalik ish (choy damlash) uchun o'n qadamli yo'riqnoma yozing, yettita ravishdosh bilan.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "robot",
+        "friend": "pig",
+        "bubble": "*Не подумав*, я нажал кнопку. *Подумав*, нажал ещё раз!",
+        "lead": "Sabab, shart, vaqt, usul: ravishdosh hammasini aytadi.",
+        "rule": [
+          {
+            "left": "vaqt",
+            "right": "вернувшись домой, …"
+          },
+          {
+            "left": "sabab",
+            "right": "не зная адреса, …"
+          },
+          {
+            "left": "shart",
+            "right": "подумав, ты поймёшь"
+          },
+          {
+            "left": "usul",
+            "right": "шёл, напевая"
+          },
+          {
+            "left": "to'siq",
+            "right": "даже устав, работает"
+          }
+        ],
+        "note": "Ba'zilari ravishga aylangan va vergul olmaydi: читать лёжа, говорить не спеша, слушать молча.",
+        "examples": [
+          {
+            "text": "Зная его, я не удивился.",
+            "translation": "Uni bilganim uchun hayron bo'lmadim.",
+            "picture": "😏"
+          },
+          {
+            "text": "Подумав, он согласился.",
+            "translation": "O'ylab ko'rib, rozi bo'ldi.",
+            "picture": "🤔"
+          },
+          {
+            "text": "Он читает лёжа.",
+            "translation": "U yotib o'qiydi.",
+            "picture": "🛋️"
+          }
+        ],
+        "reading": {
+          "title": "Yo'riqnoma",
+          "lines": [
+            {
+              "text": "Прочитав инструкцию, нажмите кнопку.",
+              "translation": "Yo'riqnomani o'qib chiqib, tugmani bosing."
+            },
+            {
+              "text": "Не прочитав, тоже нажали.",
+              "translation": "O'qimasdan ham bosishibdi."
+            },
+            {
+              "text": "И что?",
+              "translation": "Keyin-chi?"
+            },
+            {
+              "text": "Теперь, читая инструкцию, они ищут страницу «Пожар».",
+              "translation": "Endi yo'riqnomani o'qib, «Yong'in» betini qidirishyapti."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Рад, готов, прав: qisqa sifatlar",
+      "content": "# Рад, готов, прав: qisqa sifatlar\n\n## Yasash\n\n| To'liq | он | она | оно | они |\n| --- | --- | --- | --- | --- |\n| готовый | готов | готов**а** | готов**о** | готов**ы** |\n| свободный | свобод**е**н | свободн**а** | свободн**о** | свободн**ы** |\n| близкий | близ**о**к | близк**а** | близк**о** | близк**и** |\n\nIkki undosh orasida **е** yoki **о** chiqadi.\n\n## Holat yoki xususiyat\n\n| Qisqa (hozir, kimgadir) | To'liq (doim) |\n| --- | --- |\n| Он **болен**. Hozir kasal. | Он **больной** человек. Kasalmand. |\n| Юбка **мала**. Menga kichik. | **Маленькая** юбка. |\n| Вода **горяча**. (kitobiy) | Вода **горячая**. |\n| Он **жив**. Tirik. | Он **живой**. Serharakat. |\n\n## Qo'shimchasi bilan\n\n| Sifat | Nima talab qiladi |\n| --- | --- |\n| **рад** | + jo'nalish yoki infinitiv: рад встрече, рад помочь |\n| **готов** | к чему: готов к экзамену |\n| **доволен** | чем: доволен работой |\n| **похож** | на кого: похож на отца |\n| **согласен** | с кем: согласен с вами |\n| **знаком** | с кем: знаком с Анной |\n| **уверен** | в чём: уверен в себе |\n| **способен** | на что: способен на всё |\n| **богат** | чем: богат нефтью |\n\n## Zamon: быть\n\n*Я **был** рад, она **была** готова, мы **будем** свободны.*\n\n## Maqol va yuqori uslub\n\n*Мир **тесен**!* Dunyo tor! *Век живи, век учись.* *Жизнь **прекрасна**!*\n\n## Вы bilan\n\n*Вы **правы**, вы **свободны**?* Bitta odamga ham ko'plik. Lekin to'liq shakl: *Вы такой добр**ый**!*",
+      "words": [
+        {
+          "word": "рад",
+          "translation": "xursand",
+          "picture": "😊"
+        },
+        {
+          "word": "прав",
+          "translation": "haq",
+          "picture": "👍"
+        },
+        {
+          "word": "свободен",
+          "translation": "bo'sh",
+          "picture": "🕊️"
+        },
+        {
+          "word": "похож",
+          "translation": "o'xshash",
+          "picture": "👯"
+        },
+        {
+          "word": "нужен",
+          "translation": "kerak",
+          "picture": "❗"
+        },
+        {
+          "word": "уверен",
+          "translation": "ishonadi",
+          "picture": "💯"
+        },
+        {
+          "word": "знаком",
+          "translation": "tanish",
+          "picture": "🤝"
+        },
+        {
+          "word": "согласен",
+          "translation": "rozi",
+          "picture": "✅"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Лола: Я ___ вам помочь!",
+            "options": [
+              "рада",
+              "рад",
+              "радая"
+            ],
+            "correct": 0,
+            "explanation": "Ayol."
+          },
+          {
+            "text": "Она похожа ___ мать.",
+            "options": [
+              "на",
+              "с",
+              "к"
+            ],
+            "correct": 0,
+            "explanation": "Похож на."
+          },
+          {
+            "text": "Он сейчас ___. (kasal)",
+            "options": [
+              "больной человек был",
+              "болит",
+              "болен"
+            ],
+            "correct": 2,
+            "explanation": "Holat."
+          },
+          {
+            "text": "Я доволен ___.",
+            "options": [
+              "работе",
+              "работой",
+              "работу"
+            ],
+            "correct": 1,
+            "explanation": "Чем."
+          },
+          {
+            "text": "Мир тесен!",
+            "options": [
+              "Tinchlik kerak!",
+              "Dunyo tor!",
+              "Xona kichik!"
+            ],
+            "correct": 1,
+            "explanation": "Ibora."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Holatlar",
+          "description": "O'n ikkita qisqa sifat bilan o'zingiz va do'stingiz haqida yozing. To'rttasini to'liq shakl bilan solishtiring.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "queen",
+        "friend": "bulb",
+        "bubble": "Я *рад*! Я *готов*! Я *прав*! Я… *один*.",
+        "lead": "Qisqa shakl holat, to'liq shakl xususiyat.",
+        "rule": [
+          {
+            "left": "он, она",
+            "right": "готов, готова"
+          },
+          {
+            "left": "оно, они",
+            "right": "готово, готовы"
+          },
+          {
+            "left": "holat, hozir",
+            "right": "он болен"
+          },
+          {
+            "left": "doimiy",
+            "right": "он больной (kasalmand)"
+          },
+          {
+            "left": "faqat qisqa",
+            "right": "рад, должен"
+          }
+        ],
+        "note": "Он хороший (yaxshi odam), он хорош (kelishgan, zo'r). Она жива: tirik. Она живая: serharakat.",
+        "examples": [
+          {
+            "text": "Вы свободны вечером?",
+            "translation": "Kechqurun bo'shmisiz?",
+            "picture": "🕊️"
+          },
+          {
+            "text": "Она права.",
+            "translation": "U haq.",
+            "picture": "👍"
+          },
+          {
+            "text": "Эти туфли мне малы.",
+            "translation": "Bu tufli menga kichik.",
+            "picture": "👠"
+          }
+        ],
+        "reading": {
+          "title": "Do'stlar",
+          "lines": [
+            {
+              "text": "Ты готова?",
+              "translation": "Tayyormisan?"
+            },
+            {
+              "text": "Я почти готова!",
+              "translation": "Deyarli tayyorman!"
+            },
+            {
+              "text": "Ты была почти готова час назад.",
+              "translation": "Bir soat oldin ham deyarli tayyor eding."
+            },
+            {
+              "text": "Видишь, какая я постоянная!",
+              "translation": "Ko'rdingmi, qanchalik barqarorman!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Чтение, решение: fe'l otga aylanadi",
+      "content": "# Чтение, решение: fe'l otga aylanadi\n\n| Fe'l | Ot | O'zbekcha |\n| --- | --- | --- |\n| читать | чт**ение** | o'qish |\n| решать | реш**ение** | hal qilish, qaror |\n| развиваться | разви**тие** | rivojlanish |\n| проверять | провер**ка** | tekshirish |\n| расти | рост | o'sish |\n| выходить | выход | chiqish |\n| организовать | организа**ция** | tashkil qilish |\n| бороться | борь**ба** | kurash |\n\n## Kim va nima\n\n| Fe'l bilan | Ot bilan |\n| --- | --- |\n| решить **задачу** | решение **задачи** (-ning) |\n| **Гости** приехали. | приезд **гостей** (-ning) |\n| Учёный открыл **закон**. | открытие **закона учёным** (kim: vosita) |\n\n## Predlog saqlanadi\n\n*надеяться **на** успех → надежда **на** успех; любить **музыку** → любовь **к музыке*** (o'zgaradi!); *интересоваться **спортом** → интерес **к спорту***\n\n## Gapni qisqartiramiz\n\n| Gap | Ibora |\n| --- | --- |\n| когда он приехал | **после** его **приезда** |\n| чтобы улучшить | **для улучшения** |\n| потому что нет времени | **из-за отсутствия** времени |\n| если вы опоздаете | **в случае опоздания** |\n\n## Me'yor\n\nUchta ot ketma-ket qaratqichda charchatadi: *решение проблемы улучшения качества обучения*. Fe'lga qayting: *как лучше учить*.",
+      "words": [
+        {
+          "word": "решение",
+          "translation": "qaror",
+          "picture": "🧩"
+        },
+        {
+          "word": "влияние",
+          "translation": "ta'sir",
+          "picture": "🌊"
+        },
+        {
+          "word": "развитие",
+          "translation": "rivojlanish",
+          "picture": "📈"
+        },
+        {
+          "word": "изменение",
+          "translation": "o'zgarish",
+          "picture": "🔄"
+        },
+        {
+          "word": "участие",
+          "translation": "ishtirok",
+          "picture": "🙋"
+        },
+        {
+          "word": "проверка",
+          "translation": "tekshiruv",
+          "picture": "🔍"
+        },
+        {
+          "word": "отсутствие",
+          "translation": "yo'qlik",
+          "picture": "🕳️"
+        },
+        {
+          "word": "требование",
+          "translation": "talab",
+          "picture": "☝️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "решать задачу → решение ___",
+            "options": [
+              "задаче",
+              "задачи",
+              "задачу"
+            ],
+            "correct": 1,
+            "explanation": "-ning."
+          },
+          {
+            "text": "любить музыку → любовь ___",
+            "options": [
+              "на музыку",
+              "музыки",
+              "к музыке"
+            ],
+            "correct": 2,
+            "explanation": "Predlog o'zgaradi."
+          },
+          {
+            "text": "когда гости приехали → после ___ гостей",
+            "options": [
+              "приезда",
+              "приезжания",
+              "приехания"
+            ],
+            "correct": 0,
+            "explanation": "Ot."
+          },
+          {
+            "text": "расти →",
+            "options": [
+              "растение",
+              "рост",
+              "роща"
+            ],
+            "correct": 1,
+            "explanation": "O'sish."
+          },
+          {
+            "text": "в случае ___ (опоздать)",
+            "options": [
+              "опоздав",
+              "опоздать",
+              "опоздания"
+            ],
+            "correct": 2,
+            "explanation": "Ot."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Sarlavhalar",
+          "description": "Haftangizdagi o'nta voqeani faqat otlardan iborat sarlavhaga aylantiring.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "book",
+        "bubble": "*Чтение* полезно. *Чтение вслух* — *наказание* для соседей!",
+        "lead": "Harakatni otga aylantiramiz: maqola va ariza tili.",
+        "rule": [
+          {
+            "left": "-ние",
+            "right": "чтение, решение"
+          },
+          {
+            "left": "-ка",
+            "right": "проверка, поездка"
+          },
+          {
+            "left": "qo'shimchasiz",
+            "right": "выход, рост"
+          },
+          {
+            "left": "-ция",
+            "right": "организация"
+          },
+          {
+            "left": "nimani",
+            "right": "-ning shakli: решение задачи"
+          }
+        ],
+        "note": "Predlogiga qarang: влиять на, влияние на; помогать кому, помощь кому. Ko'pincha fe'lniki qoladi.",
+        "examples": [
+          {
+            "text": "Курение запрещено.",
+            "translation": "Chekish taqiqlangan.",
+            "picture": "🚭"
+          },
+          {
+            "text": "После окончания школы он уехал.",
+            "translation": "Maktabni tugatgach, u ketdi.",
+            "picture": "🎓"
+          },
+          {
+            "text": "рост цен",
+            "translation": "narxlarning o'sishi",
+            "picture": "📈"
+          }
+        ],
+        "reading": {
+          "title": "Nonushta bayonnomasi",
+          "lines": [
+            {
+              "text": "После открытия холодильника было обнаружено отсутствие сыра.",
+              "translation": "Sovitkich ochilgach, pishloqning yo'qligi aniqlandi."
+            },
+            {
+              "text": "Что это значит?",
+              "translation": "Bu nima degani?"
+            },
+            {
+              "text": "Сыра нет.",
+              "translation": "Pishloq yo'q."
+            },
+            {
+              "text": "Почему так сложно? — Для усиления драмы!",
+              "translation": "Nega buncha murakkab? — Dramani kuchaytirish uchun!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Согласно, вследствие, в связи с",
+      "content": "# Согласно, вследствие, в связи с\n\n| Rasmiy | Kelishik | Oddiy |\n| --- | --- | --- |\n| **в связи с** | чем | из-за, потому что |\n| **вследствие, в результате** | чего | из-за |\n| **ввиду** | чего | из-за (kelajakdagi ham) |\n| **согласно** | **чему** | по |\n| **в соответствии с** | чем | по |\n| **в течение, в продолжение** | чего | за, во время |\n| **с целью, в целях** | чего / infinitiv | чтобы |\n| **относительно, касательно** | чего | о |\n| **посредством** | чего | с помощью |\n| **при условии** | чего | если |\n| **за исключением** | чего | кроме |\n| **вопреки** | **чему** | несмотря на |\n| **наряду с** | чем | вместе с |\n\n## Xato qilishadi\n\n- *согласно приказ**а*** xato, *согласно приказ**у*** to'g'ri.\n- *благодаря, вопреки, согласно* uchalasi ham **jo'nalish** kelishigi.\n\n## Birga yoki alohida\n\n| Predlog | Ot bilan |\n| --- | --- |\n| **вследствие** дождя | **в следствии** по делу (tergovda) |\n| **ввиду** отъезда | иметь **в виду** (nazarda tutmoq) |\n| **насчёт** отпуска | **на счёт** в банке |\n| **в течение** часа | **в течении** реки |\n\n## Uslub\n\nDo'stga «в связи с днём рождения» deb yozsangiz, hazil bo'ladi. Oddiy xatda **из-за, по, чтобы** yetarli.",
+      "words": [
+        {
+          "word": "согласно",
+          "translation": "muvofiq",
+          "picture": "📜"
+        },
+        {
+          "word": "вследствие",
+          "translation": "oqibatida",
+          "picture": "➡️"
+        },
+        {
+          "word": "мера",
+          "translation": "chora",
+          "picture": "🛠️"
+        },
+        {
+          "word": "договор",
+          "translation": "shartnoma",
+          "picture": "📄"
+        },
+        {
+          "word": "обстоятельство",
+          "translation": "vaziyat",
+          "picture": "🧩"
+        },
+        {
+          "word": "относительно",
+          "translation": "…ga nisbatan",
+          "picture": "↔️"
+        },
+        {
+          "word": "посредством",
+          "translation": "vositasida",
+          "picture": "🔧"
+        },
+        {
+          "word": "ввиду",
+          "translation": "sababli",
+          "picture": "👁️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "согласно ___",
+            "options": [
+              "закона",
+              "закону",
+              "законом"
+            ],
+            "correct": 1,
+            "explanation": "Jo'nalish."
+          },
+          {
+            "text": "в течени___ часа",
+            "options": [
+              "ю",
+              "е",
+              "и"
+            ],
+            "correct": 1,
+            "explanation": "Davomida: Е."
+          },
+          {
+            "text": "___ с болезнью он не придёт.",
+            "options": [
+              "Вследствие",
+              "Согласно",
+              "В связи"
+            ],
+            "correct": 2,
+            "explanation": "С чем."
+          },
+          {
+            "text": "вопреки ___",
+            "options": [
+              "ожиданиям",
+              "ожидания",
+              "ожиданий"
+            ],
+            "correct": 0,
+            "explanation": "Jo'nalish."
+          },
+          {
+            "text": "иметь ___ (nazarda tutmoq)",
+            "options": [
+              "вид",
+              "в виду",
+              "ввиду"
+            ],
+            "correct": 1,
+            "explanation": "Alohida."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Rasmiy va kulgili",
+          "description": "Kichik uy muammosi haqida 100 so'zli rasmiy e'lon yozing, sakkizta rasmiy predlog bilan.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "flask",
+        "bubble": "*В связи с* дождём и *вследствие* лени урок отменяется!",
+        "lead": "Rasmiy matn predloglari: ma'nosi oddiy, kiyimi bashang.",
+        "rule": [
+          {
+            "left": "в связи с + чем",
+            "right": "munosabati bilan"
+          },
+          {
+            "left": "вследствие + чего",
+            "right": "oqibatida"
+          },
+          {
+            "left": "согласно + чему",
+            "right": "…ga muvofiq"
+          },
+          {
+            "left": "в соответствии с + чем",
+            "right": "…ga muvofiq"
+          },
+          {
+            "left": "в течение + чего",
+            "right": "davomida"
+          },
+          {
+            "left": "с целью + infinitiv",
+            "right": "maqsadida"
+          }
+        ],
+        "note": "В течение (davomida) oxirida Е, вследствие oxirida Е, lekin в течении реки (daryo oqimida) И!",
+        "examples": [
+          {
+            "text": "Согласно правилам, это запрещено.",
+            "translation": "Qoidalarga muvofiq, bu taqiqlangan.",
+            "picture": "📏"
+          },
+          {
+            "text": "Рейс отменён в связи с туманом.",
+            "translation": "Reys tuman munosabati bilan bekor qilindi.",
+            "picture": "🌫️"
+          },
+          {
+            "text": "в течение недели",
+            "translation": "hafta davomida",
+            "picture": "🗓️"
+          }
+        ],
+        "reading": {
+          "title": "Pod'ezddagi e'lon",
+          "lines": [
+            {
+              "text": "«В связи с шумом просим соблюдать тишину».",
+              "translation": "«Shovqin munosabati bilan tinchlikka rioya qilishingizni so'raymiz»."
+            },
+            {
+              "text": "«Вследствие тишины стало слышно, как храпит сосед».",
+              "translation": "«Tinchlik oqibatida qo'shnining xurragi eshitila boshladi»."
+            },
+            {
+              "text": "«Ввиду храпа просим снова шуметь».",
+              "translation": "«Xurrak sababli yana shovqin qilishingizni so'raymiz»."
+            },
+            {
+              "text": "«С уважением, управляющая компания».",
+              "translation": "«Hurmat bilan, boshqaruv kompaniyasi»."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "От радости, из вежливости, с голоду",
+      "content": "# От радости, из вежливости, с голоду\n\n| Predlog | Sabab turi | Misollar |\n| --- | --- | --- |\n| **от** | his va tana holati, beixtiyor | плакать **от** радости, дрожать **от** холода, устать **от** шума |\n| **из** | ongli niyat, xususiyat | помочь **из** жалости, спросить **из** вежливости |\n| **из-за** | tashqi to'siq, ayb | опоздать **из-за** пробки |\n| **благодаря** (+ чему) | yaxshi sabab | сдать **благодаря** другу |\n| **с** (so'zlashuv) | = от | **с** голоду, **со** скуки, **со** страху |\n| **по** (+ чему) | xato, odat, tavsif | **по** ошибке, **по** привычке, **по** глупости |\n| **за** (+ что) | rahmat, jazo, narx | благодарить **за** помощь |\n\n## Solishtiring\n\n- *Он молчал **от** страха.* Qo'rqib tili aylanmadi.\n- *Он молчал **из** страха.* Qo'rqib, gapirmaslikni tanladi.\n- *Он молчал **из-за** отца.* Otasi tufayli.\n\nO'zbekchada hammasi **-dan**: *quvonchdan, qiziqishdan, tirbandlikdan*.\n\n## Holatning sababchisi\n\n*лекарство **от** кашля, устал **от** работы, умер **от** болезни, мокрый **от** дождя*\n\n## -у shakli\n\n*с голод**у**, со страх**у**, от смех**у***: eski qaratqich, so'zlashuvda jonli.\n\n## По: diqqat\n\n*по болезни* kasallik sababli (rasmiy), *по семейным обстоятельствам* oilaviy sabablarga ko'ra, *по вине* aybi bilan: ariza tilida doim kerak.",
+      "words": [
+        {
+          "word": "радость",
+          "translation": "quvonch",
+          "picture": "😊"
+        },
+        {
+          "word": "злость",
+          "translation": "jahl",
+          "picture": "😠"
+        },
+        {
+          "word": "вежливость",
+          "translation": "muloyimlik",
+          "picture": "🎩"
+        },
+        {
+          "word": "любопытство",
+          "translation": "qiziquvchanlik",
+          "picture": "🐱"
+        },
+        {
+          "word": "скука",
+          "translation": "zerikish",
+          "picture": "🥱"
+        },
+        {
+          "word": "ошибка",
+          "translation": "xato",
+          "picture": "❌"
+        },
+        {
+          "word": "зависть",
+          "translation": "hasad",
+          "picture": "😒"
+        },
+        {
+          "word": "усталость",
+          "translation": "charchoq",
+          "picture": "😩"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Он покраснел ___ стыда.",
+            "options": [
+              "из",
+              "от",
+              "по"
+            ],
+            "correct": 1,
+            "explanation": "Beixtiyor."
+          },
+          {
+            "text": "Я спросил ___ вежливости.",
+            "options": [
+              "из-за",
+              "из",
+              "от"
+            ],
+            "correct": 1,
+            "explanation": "Ongli."
+          },
+          {
+            "text": "Я взял чужую куртку ___ ошибке.",
+            "options": [
+              "из",
+              "по",
+              "от"
+            ],
+            "correct": 1,
+            "explanation": "Xato."
+          },
+          {
+            "text": "Мы опоздали ___ пробки.",
+            "options": [
+              "из",
+              "от",
+              "из-за"
+            ],
+            "correct": 2,
+            "explanation": "To'siq."
+          },
+          {
+            "text": "со скуки:",
+            "options": [
+              "zerikkanidan",
+              "zerikmasdan",
+              "zerikish bilan birga"
+            ],
+            "correct": 0,
+            "explanation": "So'zlashuv."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Mushuk bayonoti",
+          "description": "O'nta g'alati ishni turli sabab predloglari bilan tushuntiring.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "flask",
+        "friend": "robot",
+        "bubble": "Я кипела *от* злости, молчала *из* вежливости!",
+        "lead": "Sababning besh predlogi: his, niyat, tashqi sabab.",
+        "rule": [
+          {
+            "left": "от + чего",
+            "right": "his yoki holat: от страха"
+          },
+          {
+            "left": "из + чего",
+            "right": "ongli niyat: из любви"
+          },
+          {
+            "left": "из-за + чего",
+            "right": "to'siq, ayb"
+          },
+          {
+            "left": "с + чего",
+            "right": "so'zlashuv: со скуки"
+          },
+          {
+            "left": "по + чему",
+            "right": "xato, sabab: по ошибке"
+          }
+        ],
+        "note": "Дрожать от страха (beixtiyor), молчать из страха (ongli qaror). Bitta «qo'rquv», ikki sabab!",
+        "examples": [
+          {
+            "text": "Она заплакала от радости.",
+            "translation": "U quvonchdan yig'lab yubordi.",
+            "picture": "😭"
+          },
+          {
+            "text": "Он сделал это из любви.",
+            "translation": "U buni sevgidan qildi.",
+            "picture": "❤️"
+          },
+          {
+            "text": "Я взял твой зонт по ошибке.",
+            "translation": "Soyaboningni adashib olibman.",
+            "picture": "☂️"
+          }
+        ],
+        "reading": {
+          "title": "Mushukning sabablari",
+          "lines": [
+            {
+              "text": "Почему кот разбил вазу?",
+              "translation": "Mushuk nega vazani sindirdi?"
+            },
+            {
+              "text": "Из любопытства.",
+              "translation": "Qiziquvchanlikdan."
+            },
+            {
+              "text": "А вторую?",
+              "translation": "Ikkinchisini-chi?"
+            },
+            {
+              "text": "Со скуки. А третью — по привычке!",
+              "translation": "Zerikkanidan. Uchinchisini esa odat bo'yicha!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "So'z tartibi: ma'no oxirida",
+      "content": "# So'z tartibi: ma'no oxirida\n\n## Savol tartibni belgilaydi\n\n| Savol | Javob (muhimi oxirida) |\n| --- | --- |\n| **Кто** приехал вчера? | Вчера приехал **брат**. |\n| **Когда** приехал брат? | Брат приехал **вчера**. |\n| **Что сделал** брат вчера? | Брат вчера **приехал**. |\n\n## Bor yoki qayerda\n\n| | |\n| --- | --- |\n| На столе **книга**. | Stolda kitob bor. (yangi: kitob) |\n| **Книга** на столе. | Kitob stolda. (ma'lum kitob qayerda) |\n\nO'zbekcha *-ni* va artiklsiz farq kabi: tartib «qaysidir» yoki «o'sha» ma'nosini beradi.\n\n## Odatiy qoliplar\n\n- sifat otdan oldin: *интересная книга*. Keyin qo'yilsa, baho yoki she'riyat: *книга интересная*; *море **синее***\n- ravish fe'ldan oldin: ***хорошо** говорит*\n- kishilik olmoshi fe'lga yaqin: *Я **тебя** люблю*\n- muallif so'zi: *«Да», **сказал он**.* Teskari!\n\n## Ohang bilan\n\nOg'zaki nutqda tartibni buzmasdan ham urg'u berish mumkin: ***АЛИ** взял книгу!*\n\n## Taxminiy son\n\n*пять минут* besh daqiqa, *минут **пять*** besh daqiqacha\n\n## Именно, как раз, только\n\n***Именно** Али взял книгу. Это **как раз** то, что нужно.* Aynan kerakli narsa.\n\n## Matnda zanjir\n\n> *В комнате стоял **стол**. **На столе** лежало **письмо**. **Письмо** было без подписи.*\n\nHar gap oldingisining oxiridan boshlanadi.",
+      "words": [
+        {
+          "word": "порядок",
+          "translation": "tartib",
+          "picture": "🔢"
+        },
+        {
+          "word": "ударение",
+          "translation": "urg'u",
+          "picture": "🔨"
+        },
+        {
+          "word": "выделить",
+          "translation": "ajratib ko'rsatmoq",
+          "picture": "🖍️"
+        },
+        {
+          "word": "известный",
+          "translation": "ma'lum",
+          "picture": "💡"
+        },
+        {
+          "word": "новый",
+          "translation": "yangi",
+          "picture": "✨"
+        },
+        {
+          "word": "смысл",
+          "translation": "ma'no",
+          "picture": "🧠"
+        },
+        {
+          "word": "именно",
+          "translation": "aynan",
+          "picture": "🎯"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Кто взял книгу? —",
+            "options": [
+              "Книгу взял Али.",
+              "Али взял книгу.",
+              "Взял Али книгу."
+            ],
+            "correct": 0,
+            "explanation": "Muhimi oxirida."
+          },
+          {
+            "text": "На столе книга. Bu:",
+            "options": [
+              "Stol kitobda",
+              "Kitob stolda",
+              "Stolda kitob bor"
+            ],
+            "correct": 2,
+            "explanation": "Yangi: kitob."
+          },
+          {
+            "text": "минут десять:",
+            "options": [
+              "roppa-rosa o'n",
+              "o'ninchi daqiqa",
+              "o'n daqiqacha"
+            ],
+            "correct": 2,
+            "explanation": "Taxmin."
+          },
+          {
+            "text": "Neytral tartib:",
+            "options": [
+              "ma'lum, keyin yangi",
+              "yangi, keyin ma'lum",
+              "doim alifbo bo'yicha"
+            ],
+            "correct": 0,
+            "explanation": "Zanjir."
+          },
+          {
+            "text": "«Привет», ___.",
+            "options": [
+              "он сказал был",
+              "сказал он",
+              "он сказал"
+            ],
+            "correct": 1,
+            "explanation": "Muallif so'zi."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Bitta gap, to'rt savol",
+          "description": "Beshta gap oling, har birini to'rt xil savolga mos tartibda yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "queen",
+        "bubble": "*Я* съел торт? *Торт* съел я? Торт *съел*! Вот что важно.",
+        "lead": "Rus tilida tartib erkin, lekin har tartib boshqa savolga javob.",
+        "rule": [
+          {
+            "left": "oxirgi so'z",
+            "right": "yangi, muhim"
+          },
+          {
+            "left": "birinchi",
+            "right": "ma'lum narsa"
+          },
+          {
+            "left": "kim?",
+            "right": "Книгу взял Али"
+          },
+          {
+            "left": "nima?",
+            "right": "Али взял книгу"
+          },
+          {
+            "left": "ohang",
+            "right": "tartibni almashtirishi mumkin"
+          }
+        ],
+        "note": "Neytral tartib: ma'lum, keyin yangi. O'zbekchada muhim so'z fe'l oldida, ruschada ko'pincha oxirida turadi.",
+        "examples": [
+          {
+            "text": "Книгу взял Али.",
+            "translation": "Kitobni Ali olgan.",
+            "picture": "📕"
+          },
+          {
+            "text": "На столе стоит ваза.",
+            "translation": "Stolda vaza turibdi.",
+            "picture": "🏺"
+          },
+          {
+            "text": "Ваза стоит на столе.",
+            "translation": "Vaza stolda turibdi.",
+            "picture": "🪵"
+          }
+        ],
+        "reading": {
+          "title": "Kim nima yedi?",
+          "lines": [
+            {
+              "text": "Кто съел торт? — Торт съел Копи.",
+              "translation": "Tortni kim yedi? — Tortni Kopi yedi."
+            },
+            {
+              "text": "А что съел Копи? — Копи съел торт.",
+              "translation": "Kopi nima yedi? — Kopi tort yedi."
+            },
+            {
+              "text": "А что Копи сделал с тортом? — Съел!",
+              "translation": "Kopi tort bilan nima qildi? — Yedi!"
+            },
+            {
+              "text": "Три вопроса, одна крошка и ни одной улики.",
+              "translation": "Uch savol, bitta ushoq va birorta dalil yo'q."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Как будто, словно, вроде",
+      "content": "# Как будто, словно, вроде\n\n| Vosita | Misol |\n| --- | --- |\n| **как** + ot | голодный **как волк** |\n| **-ом, -ой** (vosita) | выть **волком**, лететь **стрелой** |\n| **похож на** + -ni | похож **на отца** |\n| **напоминать** + -ni | Облако **напоминает** слона. |\n| **как будто, будто, словно, точно** + gap | Он говорит, **как будто** всё знает. |\n| **так, будто** | Он смотрит **так, будто** видит меня впервые. |\n| **как если бы** (noreal) | Он вёл себя, **как если бы** был хозяином. |\n\n## Ishonch darajasi\n\n| So'z | Ma'nosi |\n| --- | --- |\n| **по-видимому, видимо** | aftidan, dalil bor |\n| **кажется, вроде** | shekilli |\n| **якобы** | go'yoki, men ishonmayman |\n| **как бы** | go'yo, unchalik emas (parazit so'z ham!) |\n\n*Я **как бы** устал*: yoshlar nutqidagi ortiqcha so'z, yozmang.\n\n## Tayyor o'xshatishlar\n\n*упрямый как осёл* eshakdek qaysar, *хитрый как лиса* tulkidek ayyor, *холодный как лёд, лёгкий как перо, красный как рак* (qisqichbaqa), *свежий как огурчик* (bodringdek tetik!)\n\n## Vergul\n\n*Он бежал**,** как ветер.* O'xshatishda vergul. Qotgan iborada vergulsiz: *белый как снег, льёт как из ведра*. **Как** «sifatida» ma'nosida ham vergulsiz: *Говорю **как врач**.*\n\n## Притворяться\n\n*Он **притворяется** спящим* yoki *делает вид, **что** спит.* O'zini uxlaganga soladi.",
+      "words": [
+        {
+          "word": "словно",
+          "translation": "go'yo",
+          "picture": "🌫️"
+        },
+        {
+          "word": "притворяться",
+          "translation": "o'zini …ga solmoq",
+          "picture": "🎭"
+        },
+        {
+          "word": "напоминать",
+          "translation": "eslatmoq; o'xshamoq",
+          "picture": "💭"
+        },
+        {
+          "word": "сравнить",
+          "translation": "solishtirmoq",
+          "picture": "⚖️"
+        },
+        {
+          "word": "впечатление",
+          "translation": "taassurot",
+          "picture": "✨"
+        },
+        {
+          "word": "выглядеть",
+          "translation": "ko'rinmoq",
+          "picture": "👀"
+        },
+        {
+          "word": "казаться",
+          "translation": "tuyulmoq",
+          "picture": "🤔"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Он молчит, ___ рыба.",
+            "options": [
+              "чем",
+              "как",
+              "что"
+            ],
+            "correct": 1,
+            "explanation": "Kabi."
+          },
+          {
+            "text": "Он похож ___ отца.",
+            "options": [
+              "как",
+              "на",
+              "с"
+            ],
+            "correct": 1,
+            "explanation": "На + -ni."
+          },
+          {
+            "text": "Он якобы болен. Men:",
+            "options": [
+              "ishonmayman",
+              "xafaman",
+              "aniq bilaman"
+            ],
+            "correct": 0,
+            "explanation": "Shubha."
+          },
+          {
+            "text": "свежий как ___",
+            "options": [
+              "огурчик",
+              "волк",
+              "осёл"
+            ],
+            "correct": 0,
+            "explanation": "Tetik."
+          },
+          {
+            "text": "Ты говоришь так, ___ всё знаешь.",
+            "options": [
+              "будто",
+              "если",
+              "чтобы"
+            ],
+            "correct": 0,
+            "explanation": "Go'yo."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "O'n o'xshatish",
+          "description": "Tayyor o'xshatishlardan beshtasini va o'zingiz o'ylab topgan beshtasini ishlatib portret yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "sea",
+        "hero": "paint",
+        "friend": "flask",
+        "bubble": "Небо *словно* море, а я *будто* рыба в стакане!",
+        "lead": "O'xshatamiz, taxmin qilamiz va ishonchsizlikni bildiramiz.",
+        "rule": [
+          {
+            "left": "как",
+            "right": "kabi: поёт как птица"
+          },
+          {
+            "left": "как будто, словно",
+            "right": "xuddi, go'yo"
+          },
+          {
+            "left": "похож на",
+            "right": "o'xshaydi"
+          },
+          {
+            "left": "вроде",
+            "right": "shekilli, go'yoki"
+          },
+          {
+            "left": "якобы",
+            "right": "go'yo (ishonmayman)"
+          }
+        ],
+        "note": "Вроде so'zlashuvda juda ko'p: Он вроде дома (uyda shekilli). Yozma matnda: кажется, по-видимому.",
+        "examples": [
+          {
+            "text": "Он молчит, как рыба.",
+            "translation": "U baliqdek jim.",
+            "picture": "🐟"
+          },
+          {
+            "text": "Ты выглядишь так, будто не спал.",
+            "translation": "Uxlamagandek ko'rinyapsan.",
+            "picture": "😵"
+          },
+          {
+            "text": "Он вроде согласен.",
+            "translation": "U rozi shekilli.",
+            "picture": "🤔"
+          }
+        ],
+        "reading": {
+          "title": "Och it",
+          "lines": [
+            {
+              "text": "Собака смотрит так, будто не ела неделю.",
+              "translation": "It bir hafta yemagandek qarayapti."
+            },
+            {
+              "text": "А она ела?",
+              "translation": "Yeganmi?"
+            },
+            {
+              "text": "Пять минут назад. У меня.",
+              "translation": "Besh daqiqa oldin. Menda."
+            },
+            {
+              "text": "А десять минут назад — у меня! Словно актриса…",
+              "translation": "O'n daqiqa oldin menda ham! Xuddi aktrisa…"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Shart tuslari: при условии, в случае",
+      "content": "# Shart tuslari: при условии, в случае\n\n| Vosita | Ohang | Misol |\n| --- | --- | --- |\n| **если** | oddiy | Если придёшь, поговорим. |\n| **раз** | fakt ma'lum | **Раз** пришёл, садись. |\n| **при условии, что** | talab | Дам книгу **при условии, что** вернёшь. |\n| **в случае, если** | ehtimol, rasmiy | **В случае, если** рейс отменят… |\n| **если только не** | istisno | Приду, **если только не** заболею. |\n| **разве что** | yagona istisno | Никто не знает, **разве что** Анна. |\n| **стоит … как** | darrov | **Стоит** мне лечь, **как** звонит телефон. |\n\n## Ot bilan qisqa\n\n| | |\n| --- | --- |\n| **в случае** пожара | yong'in chiqsa |\n| **при** желании | xohish bo'lsa |\n| **без** помощи | yordamsiz |\n| **с** твоей помощью | yordaming bilan |\n\n***При** + -da* juda foydali: *при хорошей погоде, при температуре 20°, при входе, при мне* (mening oldimda).\n\n## Aks holda\n\n*Поторопись, **иначе** опоздаем. Оплатите до пятницы, **в противном случае** заказ отменят.* (rasmiy)\n\n## Buyruq + natija\n\n***Приди** ты раньше, мы бы успели.* Ertaroq kelganingda, ulgurardik. Shakl buyruq, ma'no shart!\n\n## Смотря\n\n***Смотря** где, **смотря** кто.* Joyiga, odamiga qarab. *Ты любишь чай? — **Смотря какой**.* Qanaqasiga qarab.\n\n## Будь то\n\n***Будь то** дождь или снег, он бегает каждое утро.*",
+      "words": [
+        {
+          "word": "условие",
+          "translation": "shart",
+          "picture": "📜"
+        },
+        {
+          "word": "исключение",
+          "translation": "istisno",
+          "picture": "🦄"
+        },
+        {
+          "word": "необходимость",
+          "translation": "zarurat",
+          "picture": "❗"
+        },
+        {
+          "word": "при",
+          "translation": "…da, qoshida",
+          "picture": "📍"
+        },
+        {
+          "word": "обстоятельства",
+          "translation": "sharoit",
+          "picture": "🧩"
+        },
+        {
+          "word": "заранее",
+          "translation": "oldindan",
+          "picture": "📅"
+        },
+        {
+          "word": "запасной",
+          "translation": "zaxira",
+          "picture": "🎒"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ ты уже здесь, помоги!",
+            "options": [
+              "Если бы",
+              "Раз",
+              "Разве"
+            ],
+            "correct": 1,
+            "explanation": "Fakt ma'lum."
+          },
+          {
+            "text": "___ пожара звоните 101.",
+            "options": [
+              "В случае",
+              "Раз",
+              "При условии"
+            ],
+            "correct": 0,
+            "explanation": "Ehtimol."
+          },
+          {
+            "text": "Никто не поможет, ___ Анна.",
+            "options": [
+              "разве что",
+              "раз",
+              "если бы"
+            ],
+            "correct": 0,
+            "explanation": "Istisno."
+          },
+          {
+            "text": "Ты любишь кофе? — Смотря ___.",
+            "options": [
+              "как будто",
+              "какой",
+              "что ли"
+            ],
+            "correct": 1,
+            "explanation": "Qanaqasiga qarab."
+          },
+          {
+            "text": "Стоит мне лечь, ___ звонит телефон.",
+            "options": [
+              "что",
+              "как",
+              "если"
+            ],
+            "correct": 1,
+            "explanation": "Darrov."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Hazil shartnoma",
+          "description": "Do'st yoki uy hayvoni bilan o'n ikki banddan iborat shartnoma tuzing, hamma ohanglar bilan.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "atom",
+        "friend": "calc",
+        "bubble": "Я приду, *если только* не распадусь по дороге!",
+        "lead": "«Agar» ning turli ohanglari: shart, ehtimol, istisno.",
+        "rule": [
+          {
+            "left": "при условии, что",
+            "right": "… sharti bilan"
+          },
+          {
+            "left": "в случае, если",
+            "right": "… taqdirda"
+          },
+          {
+            "left": "если только не",
+            "right": "agar … bo'lmasa"
+          },
+          {
+            "left": "разве что",
+            "right": "faqat … bo'lsa"
+          },
+          {
+            "left": "иначе, в противном случае",
+            "right": "aks holda"
+          },
+          {
+            "left": "раз",
+            "right": "modomiki"
+          }
+        ],
+        "note": "Раз: modomiki fakt ma'lum: Раз ты пришёл, садись (kelgan ekansan, o'tir). Если: noma'lum.",
+        "examples": [
+          {
+            "text": "Раз обещал, сделай!",
+            "translation": "Va'da berdingmi, bajar!",
+            "picture": "🤝"
+          },
+          {
+            "text": "Приду, если не будет дождя.",
+            "translation": "Yomg'ir bo'lmasa, kelaman.",
+            "picture": "☔"
+          },
+          {
+            "text": "Звоните в случае необходимости.",
+            "translation": "Zarur bo'lsa, qo'ng'iroq qiling.",
+            "picture": "📞"
+          }
+        ],
+        "reading": {
+          "title": "Shartnoma",
+          "lines": [
+            {
+              "text": "Можешь завести питомца при условии, что будешь о нём заботиться.",
+              "translation": "G'amxo'rlik qilish sharti bilan hayvon boqishing mumkin."
+            },
+            {
+              "text": "А если забуду?",
+              "translation": "Unutsam-chi?"
+            },
+            {
+              "text": "В противном случае о нём позаботится бабушка.",
+              "translation": "Aks holda buving qaraydi."
+            },
+            {
+              "text": "Разве что это змея? — Её зовут Лиза!",
+              "translation": "Ilon bo'lmasa kerak? — Uning ismi Liza!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Как бы ни, что ни: nima bo'lsa ham",
+      "content": "# Как бы ни, что ни: nima bo'lsa ham\n\n| Qolip | Misol | O'zbekcha |\n| --- | --- | --- |\n| **кто бы ни** | **Кто бы ни** позвонил, меня нет. | kim bo'lsa ham |\n| **что бы ни** | **Что бы** ты **ни** делал… | nima qilsang ham |\n| **где, куда бы ни** | **Где бы** он **ни** был… | qayerda bo'lmasin |\n| **как бы ни** | **Как бы** трудно **ни** было… | qancha qiyin bo'lmasin |\n| **какой бы ни** | **Какая бы ни** была погода… | qanday bo'lmasin |\n| **сколько ни** | **Сколько ни** думай… | qancha o'ylama |\n\nFe'l **-л** shaklida (бы bilan) yoki hozirgi, buyruq shaklida (бы siz): *Что **ни** делай, всё плохо.*\n\n## Ni yoki ne\n\n| НИ | НЕ |\n| --- | --- |\n| Куда он **ни** ходил! Hamma yoqqa bordi, foydasi yo'q. | Куда он только **не** ходил! Qayerlarga bormagan! (undov) |\n| Кто бы **ни** пришёл… Kim kelsa ham… | Кто бы **не** пришёл на праздник? Kim kelmasdi? |\n\n## Пусть\n\n1. Ruxsat: ***Пусть** войдёт!* Kirsin!\n2. Yon berish: ***Пусть** он не прав, но он мой друг.* Nohaq bo'lsa ham, do'stim.\n3. Tilak: ***Пусть** всё будет хорошо!*\n\n## Хоть\n\n- hech bo'lmasa: *Позвони **хоть** раз!*\n- garchi: ***Хоть** он и маленький, но сильный.*\n- tanlov: ***Хоть** чай, **хоть** кофе: мне всё равно.*\n- xohlagancha: ***Хоть** весь день спи!*\n\n## Во что бы то ни стало\n\nQotgan ibora: *nima qilib bo'lsa ham*. *Я найду его **во что бы то ни стало**!*\n\nYana: *как бы то **ни** было* nima bo'lganda ham, *кто бы мог подумать!* kim o'ylabdi deysiz!",
+      "words": [
+        {
+          "word": "упрямый",
+          "translation": "qaysar",
+          "picture": "🐂"
+        },
+        {
+          "word": "настойчивый",
+          "translation": "qat'iyatli",
+          "picture": "💪"
+        },
+        {
+          "word": "препятствие",
+          "translation": "to'siq",
+          "picture": "🚧"
+        },
+        {
+          "word": "уступить",
+          "translation": "yon bermoq",
+          "picture": "🏳️"
+        },
+        {
+          "word": "вопреки",
+          "translation": "…ga qarshi",
+          "picture": "↔️"
+        },
+        {
+          "word": "усилие",
+          "translation": "harakat",
+          "picture": "💦"
+        },
+        {
+          "word": "убедить",
+          "translation": "ishontirmoq",
+          "picture": "🗣️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Что бы ты ___ сказал, я верю.",
+            "options": [
+              "ни",
+              "не",
+              "бы"
+            ],
+            "correct": 0,
+            "explanation": "НИ."
+          },
+          {
+            "text": "Как ___ трудно ни было, он шёл.",
+            "options": [
+              "же",
+              "бы",
+              "не"
+            ],
+            "correct": 1,
+            "explanation": "Qolip."
+          },
+          {
+            "text": "Кто только ___ приходил! (undov)",
+            "options": [
+              "ни",
+              "не",
+              "бы"
+            ],
+            "correct": 1,
+            "explanation": "Hamma keldi."
+          },
+          {
+            "text": "Позвони ___ раз! (hech bo'lmasa)",
+            "options": [
+              "пусть",
+              "даже если",
+              "хоть"
+            ],
+            "correct": 2,
+            "explanation": "Хоть."
+          },
+          {
+            "text": "во что бы то ни стало:",
+            "options": [
+              "qancha tursa ham",
+              "nima bo'ldi",
+              "nima qilib bo'lsa ham"
+            ],
+            "correct": 2,
+            "explanation": "Ibora."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Qasam",
+          "description": "Do'stingizga yoki velosipedingizga tantanali qasam yozing: o'n gap, hamma qoliplar bilan.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "globe",
+        "friend": "queen",
+        "bubble": "*Куда бы* я *ни* ехал, везде я — *круглый*!",
+        "lead": "«Qancha … bo'lmasin» qolipi va boshqa yon berishlar.",
+        "rule": [
+          {
+            "left": "как бы ни + -л",
+            "right": "qancha … bo'lmasin"
+          },
+          {
+            "left": "что бы ни, кто бы ни",
+            "right": "nima, kim … ham"
+          },
+          {
+            "left": "пусть, пускай",
+            "right": "mayli"
+          },
+          {
+            "left": "даже если",
+            "right": "hatto … bo'lsa ham"
+          },
+          {
+            "left": "хоть",
+            "right": "hech bo'lmasa; garchi"
+          }
+        ],
+        "note": "Bu yerda doim НИ, hech qachon НЕ: Что бы ты ни сказал. НЕ qo'ysangiz, ma'no teskari bo'ladi.",
+        "examples": [
+          {
+            "text": "Что бы ни случилось, я рядом.",
+            "translation": "Nima bo'lsa ham, yoningdaman.",
+            "picture": "🤝"
+          },
+          {
+            "text": "Как ни старался, не смог.",
+            "translation": "Qancha urinmay, uddalay olmadi.",
+            "picture": "😔"
+          },
+          {
+            "text": "Пусть говорят!",
+            "translation": "Gapirishsa gapirishaversin!",
+            "picture": "🗣️"
+          }
+        ],
+        "reading": {
+          "title": "Qaysar echki",
+          "lines": [
+            {
+              "text": "Какой бы крутой ни была гора, я поднимусь!",
+              "translation": "Tog' qancha tik bo'lmasin, chiqaman!"
+            },
+            {
+              "text": "А если снег?",
+              "translation": "Qor yog'sa-chi?"
+            },
+            {
+              "text": "Хоть снег, хоть буря!",
+              "translation": "Qor bo'ladimi, bo'ron bo'ladimi!"
+            },
+            {
+              "text": "А если наверху нет травы? — Хм… внизу тоже красиво.",
+              "translation": "Tepada o't bo'lmasa-chi? — Hm… pastda ham chiroyli."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Зато, причём, а то: nozik bog'lovchilar",
+      "content": "# Зато, причём, а то: nozik bog'lovchilar\n\n| Vazifa | Bog'lovchi | Misol |\n| --- | --- | --- |\n| tovon | **зато** | Устал, **зато** успел. |\n| qo'shimcha | **причём, притом, к тому же** | Он пришёл, **причём** с тортом. |\n| izoh | **то есть, а именно** | через сутки, **то есть** завтра |\n| kuchaytirish | **тем более (что)** | Останусь, **тем более** идёт дождь. |\n| ogohlantirish | **а то, а не то** | Надень шапку, **а то** замёрзнешь! |\n| sabab | **поскольку, ибо** (kitobiy) | **Поскольку** все здесь, начнём. |\n| cheklash | **впрочем, правда** | Он умный, **правда**, ленивый. |\n| natija | **так что** | Дождь, **так что** сидим дома. |\n| maqsad | **лишь бы** | Всё отдам, **лишь бы** он приехал. |\n\n## А: kichik, lekin kuchli\n\n- solishtirish: *Я врач, **а** он учитель.*\n- mavzu o'zgarishi: ***А** где Анна?*\n- *не … **а***: *не чай, **а** кофе*\n- kutilmagan: *Обещал, **а** не пришёл!*\n\n## И\n\n- va: *он **и** она*\n- shuning uchun: *Было темно, **и** мы зажгли свет.*\n- ham: ***И** я хочу!*\n- aynan: *Вот об этом я **и** говорю.*\n\n## Тоже va также\n\n| **тоже** | **также** |\n| --- | --- |\n| xuddi shu ish, boshqa odam | o'sha odam, yana bitta ish |\n| Я **тоже** пою. | Он поёт, а **также** танцует. |\n\nAlohida yozilsa, boshqa ma'no: ***то же** самое* o'sha, ***так же**, как* xuddi … kabi.\n\n## Чтобы va что бы\n\n***Чтобы*** (maqsad) birga, ***что бы*** (nima … edi) alohida: ***Что бы** мне почитать?* бы ni ko'chirib ko'ring: *Что мне почитать **бы**?*",
+      "words": [
+        {
+          "word": "зато",
+          "translation": "lekin (evaziga)",
+          "picture": "⚖️"
+        },
+        {
+          "word": "причём",
+          "translation": "shu bilan birga",
+          "picture": "➕"
+        },
+        {
+          "word": "впрочем",
+          "translation": "darvoqe",
+          "picture": "↪️"
+        },
+        {
+          "word": "то есть",
+          "translation": "ya'ni",
+          "picture": "🟰"
+        },
+        {
+          "word": "тем более",
+          "translation": "ayniqsa",
+          "picture": "❗"
+        },
+        {
+          "word": "поскольку",
+          "translation": "modomiki",
+          "picture": "🔗"
+        },
+        {
+          "word": "притом",
+          "translation": "buning ustiga",
+          "picture": "📎"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Далеко, ___ красиво! (evaziga)",
+            "options": [
+              "причём",
+              "то есть",
+              "зато"
+            ],
+            "correct": 2,
+            "explanation": "Tovon."
+          },
+          {
+            "text": "Надень шапку, ___ замёрзнешь!",
+            "options": [
+              "причём",
+              "а то",
+              "зато"
+            ],
+            "correct": 1,
+            "explanation": "Ogohlantirish."
+          },
+          {
+            "text": "Я ___ хочу!",
+            "options": [
+              "то же",
+              "также",
+              "тоже"
+            ],
+            "correct": 2,
+            "explanation": "Men ham."
+          },
+          {
+            "text": "___ самое платье! (o'sha)",
+            "options": [
+              "То же",
+              "Также",
+              "Тоже"
+            ],
+            "correct": 0,
+            "explanation": "Alohida."
+          },
+          {
+            "text": "___ мне почитать?",
+            "options": [
+              "Что бы",
+              "Чтоб",
+              "Чтобы"
+            ],
+            "correct": 0,
+            "explanation": "Бы ko'chadi."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Reklama",
+          "description": "Yomon narsani (siniq velosiped) yaxshi qilib ko'rsating: 100 so'z, o'nta bog'lovchi.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "calc",
+        "friend": "pig",
+        "bubble": "Торт маленький, *зато* мой! *Причём* целый!",
+        "lead": "Bitta so'z gapga sabab, tovon yoki qo'shimcha ma'no beradi.",
+        "rule": [
+          {
+            "left": "зато",
+            "right": "lekin (tovoniga)"
+          },
+          {
+            "left": "причём",
+            "right": "shu bilan birga"
+          },
+          {
+            "left": "а именно, то есть",
+            "right": "ya'ni"
+          },
+          {
+            "left": "а то",
+            "right": "bo'lmasa"
+          },
+          {
+            "left": "впрочем",
+            "right": "aytganday, darvoqe"
+          },
+          {
+            "left": "лишь бы",
+            "right": "ishqilib"
+          }
+        ],
+        "note": "Но yomonni aytadi, зато yaxshi bilan tinchlantiradi: Квартира маленькая, зато в центре.",
+        "examples": [
+          {
+            "text": "Дорого, зато красиво.",
+            "translation": "Qimmat, lekin chiroyli.",
+            "picture": "💎"
+          },
+          {
+            "text": "Он поёт, причём хорошо.",
+            "translation": "U kuylaydi, yana yaxshi kuylaydi.",
+            "picture": "🎤"
+          },
+          {
+            "text": "Лишь бы не было дождя!",
+            "translation": "Ishqilib, yomg'ir yog'masin!",
+            "picture": "☔"
+          }
+        ],
+        "reading": {
+          "title": "Kvartira reklamasi",
+          "lines": [
+            {
+              "text": "Квартира маленькая, зато дешёвая.",
+              "translation": "Kvartira kichkina, lekin arzon."
+            },
+            {
+              "text": "Окно одно, причём на кухне.",
+              "translation": "Derazasi bitta, u ham oshxonada."
+            },
+            {
+              "text": "Кухни, впрочем, нет.",
+              "translation": "Aytganday, oshxona yo'q."
+            },
+            {
+              "text": "То есть окна тоже нет? — Зато какие соседи!",
+              "translation": "Ya'ni deraza ham yo'qmi? — Lekin qanday qo'shnilar!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Не вижу смысла: inkor va qaratqich",
+      "content": "# Не вижу смысла: inkor va qaratqich\n\n| Qaratqich (чего) | Tushum (что) |\n| --- | --- |\n| mavhum: не вижу **смысла** | aniq: не вижу **Анну** |\n| noaniq: не купил **хлеба** | ma'lum: не купил **этот хлеб** |\n| tayyor ibora: не имею **права** | ikkilansangiz, so'zlashuvda: не читал **книгу** |\n| **ни** bilan: ни **слова** | |\n\n## Doim qaratqich\n\n- *нет, не было, не будет*: *Завтра меня **не будет**.*\n- *не хватает*: *Не хватает **времени**.*\n- *не обращать **внимания**, не иметь **значения**, не терять **времени**, не производить **впечатления***\n\n## Men bormagan edim\n\n| | |\n| --- | --- |\n| Я не **был** в Москве. | hech qachon bormaganman |\n| **Меня** не **было** в Москве. | o'sha paytda u yerda emas edim |\n\n## Xohlamoq va kutmoq\n\n*Хочу **чаю**, жду **ответа**, прошу **помощи*** (noaniq), lekin *жду **Анну**, прошу **книгу*** (aniq).\n\n## Bir qismi\n\n*выпить **воды*** suv ichmoq (bir qismi), *выпить **воду*** suvni ichib qo'ymoq (hammasini). *купить **хлеба**, налить **чаю**, отрезать **сыра***\n\n## Ikki inkor = tasdiq\n\n***Не могу не** согласиться.* Rozi bo'lmay ilojim yo'q. ***Нельзя не** заметить*, ko'rmaslikning iloji yo'q. ***Не без** помощи друзей*, do'stlar yordamisiz emas.\n\n## Ни … ни\n\n*Я не видел **ни** вора, **ни** сумки.* Fe'l oldida **не** shart.",
+      "words": [
+        {
+          "word": "смысл",
+          "translation": "ma'no",
+          "picture": "🧠"
+        },
+        {
+          "word": "право",
+          "translation": "huquq",
+          "picture": "⚖️"
+        },
+        {
+          "word": "внимание",
+          "translation": "e'tibor",
+          "picture": "👀"
+        },
+        {
+          "word": "понятие",
+          "translation": "tushuncha",
+          "picture": "💡"
+        },
+        {
+          "word": "обращать",
+          "translation": "qaratmoq",
+          "picture": "👉"
+        },
+        {
+          "word": "сомнение",
+          "translation": "shubha",
+          "picture": "🤨"
+        },
+        {
+          "word": "выход",
+          "translation": "chiqish yo'li",
+          "picture": "🚪"
+        },
+        {
+          "word": "значение",
+          "translation": "ahamiyat",
+          "picture": "❗"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Я не имею ___ это делать.",
+            "options": [
+              "правом",
+              "права",
+              "право"
+            ],
+            "correct": 1,
+            "explanation": "Tayyor ibora."
+          },
+          {
+            "text": "___ не было дома.",
+            "options": [
+              "Меня",
+              "Мне",
+              "Я"
+            ],
+            "correct": 0,
+            "explanation": "Qaratqich."
+          },
+          {
+            "text": "Не могу не согласиться:",
+            "options": [
+              "bilmayman",
+              "roziman",
+              "rozi emasman"
+            ],
+            "correct": 1,
+            "explanation": "Ikki inkor."
+          },
+          {
+            "text": "Налей мне ___.",
+            "options": [
+              "чаю",
+              "чаем",
+              "чай весь"
+            ],
+            "correct": 0,
+            "explanation": "Bir qismi."
+          },
+          {
+            "text": "Он не сказал ни ___.",
+            "options": [
+              "слово",
+              "слова",
+              "слову"
+            ],
+            "correct": 1,
+            "explanation": "Ни bilan."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Hech narsa ko'rmagan guvoh",
+          "description": "So'roq sahnasini yozing: guvoh hamma narsani inkor qiladi, o'n ikki inkor qolipi bilan.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "calc",
+        "friend": "queen",
+        "bubble": "Я не вижу *короля*. Не вижу *выхода*. Вижу *мат*!",
+        "lead": "Inkorda «-ni» ba'zan «-ning» shakliga o'tadi.",
+        "rule": [
+          {
+            "left": "не иметь + чего",
+            "right": "не имею права"
+          },
+          {
+            "left": "mavhum narsa",
+            "right": "не вижу смысла"
+          },
+          {
+            "left": "aniq narsa",
+            "right": "не читал эту книгу"
+          },
+          {
+            "left": "ни +",
+            "right": "ни слова, ни разу"
+          },
+          {
+            "left": "не было, нет, не будет",
+            "right": "чего"
+          }
+        ],
+        "note": "Umumiy qoida: mavhum yoki noaniq narsa bilan qaratqich, aniq, ma'lum narsa bilan tushum.",
+        "examples": [
+          {
+            "text": "Я не вижу проблемы.",
+            "translation": "Muammo ko'rmayapman.",
+            "picture": "👌"
+          },
+          {
+            "text": "Он не сказал ни слова.",
+            "translation": "U bir so'z demadi.",
+            "picture": "🤐"
+          },
+          {
+            "text": "Меня там не было.",
+            "translation": "Men u yerda emas edim.",
+            "picture": "🙅"
+          }
+        ],
+        "reading": {
+          "title": "Guvoh",
+          "lines": [
+            {
+              "text": "Вы видели вора?",
+              "translation": "O'g'rini ko'rdingizmi?"
+            },
+            {
+              "text": "Не видел ни вора, ни сумки.",
+              "translation": "O'g'rini ham, sumkani ham ko'rmadim."
+            },
+            {
+              "text": "Может, слышали что-нибудь?",
+              "translation": "Balki biror narsa eshitgandirsiz?"
+            },
+            {
+              "text": "Ни звука. Я вообще там не был!",
+              "translation": "Biror tovush ham yo'q. Umuman u yerda bo'lmaganman!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Тот же, такой же, сам, самый",
+      "content": "# Тот же, такой же, сам, самый\n\n## Тот же va такой же\n\n| | Aynan o'sha | O'xshash |\n| --- | --- | --- |\n| он | **тот же** дом | **такой же** дом |\n| она | **та же** книга | **такая же** книга |\n| оно | **то же** платье | **такое же** платье |\n\n*в **том же** доме, с **тем же** другом, в **таком же** платье*\n\n*Один и **тот же** человек* kuchaytirilgan: bitta odamning o'zi.\n\n## Сам va самый\n\n| **сам** (o'zi) | **самый** (eng, aynan) |\n| --- | --- |\n| **Сам** директор сказал. | **самый** умный |\n| Я **сама** сделаю. | в **самом** центре, qoq markazda |\n| **Самого** директора не было. | **тот самый** человек, o'sha mashhur odam |\n\nUrg'u: *сам**о**го* (o'zini), *с**а**мого* (eng).\n\n## Ba'zi, muayyan, qandaydir\n\n| | |\n| --- | --- |\n| **некоторые** люди | ba'zi odamlar |\n| **определённые** условия | muayyan shartlar |\n| **какой-то** человек | qandaydir odam |\n| **некий** Иванов | Ivanov degan bir kishi (kitobiy) |\n| **многие** | ko'pchilik |\n| **многое** | ko'p narsa |\n\n## Другой, иной, остальной\n\n***другой*** boshqa, ***остальные*** qolganlar, ***прочие*** boshqa har xil, ***иной*** o'zga (kitobiy)\n\n## Такой va так\n\n***такой** красивый дом* (sifat oldida), *дом **так** красив* (qisqa shakl oldida), ***так** красиво* (ravish)",
+      "words": [
+        {
+          "word": "одинаковый",
+          "translation": "bir xil",
+          "picture": "👯"
+        },
+        {
+          "word": "разный",
+          "translation": "har xil",
+          "picture": "🎨"
+        },
+        {
+          "word": "подобный",
+          "translation": "shunga o'xshash",
+          "picture": "🪞"
+        },
+        {
+          "word": "прочий",
+          "translation": "boshqa, qolgan",
+          "picture": "📦"
+        },
+        {
+          "word": "иной",
+          "translation": "boshqa, o'zga",
+          "picture": "🔀"
+        },
+        {
+          "word": "некоторый",
+          "translation": "ba'zi",
+          "picture": "🔢"
+        },
+        {
+          "word": "определённый",
+          "translation": "muayyan",
+          "picture": "📍"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Мы учимся в одной и ___ школе.",
+            "options": [
+              "такой же",
+              "той же",
+              "самой"
+            ],
+            "correct": 1,
+            "explanation": "Aynan o'sha."
+          },
+          {
+            "text": "У меня ___ телефон! (xuddi shunday)",
+            "options": [
+              "сам",
+              "тот же самый один",
+              "такой же"
+            ],
+            "correct": 2,
+            "explanation": "O'xshash."
+          },
+          {
+            "text": "___ директор позвонил! (o'zi)",
+            "options": [
+              "Самый",
+              "Такой",
+              "Сам"
+            ],
+            "correct": 2,
+            "explanation": "O'zi."
+          },
+          {
+            "text": "в ___ центре города",
+            "options": [
+              "самим",
+              "самом",
+              "сам"
+            ],
+            "correct": 1,
+            "explanation": "Qoq markazda."
+          },
+          {
+            "text": "остальные:",
+            "options": [
+              "qolganlar",
+              "birinchilar",
+              "o'xshashlar"
+            ],
+            "correct": 0,
+            "explanation": "Hammadan tashqari."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Egizaklar",
+          "description": "Ikki egizak haqida 120 so'zli hikoya yozing: тот же, такой же, сам, самый va boshqalar.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "calc",
+        "friend": "queen",
+        "bubble": "*Та же* доска, *такой же* враг, *сам* я — *самый* лучший!",
+        "lead": "O'xshash to'rt juftni bir umrga ajratib olamiz.",
+        "rule": [
+          {
+            "left": "тот же (самый)",
+            "right": "aynan o'sha"
+          },
+          {
+            "left": "такой же",
+            "right": "xuddi shunday"
+          },
+          {
+            "left": "сам",
+            "right": "o'zi"
+          },
+          {
+            "left": "самый",
+            "right": "eng; aynan"
+          },
+          {
+            "left": "один и тот же",
+            "right": "bitta va o'sha"
+          }
+        ],
+        "note": "Тот же автобус: o'sha avtobusning o'zi. Такой же автобус: boshqa, lekin o'xshash.",
+        "examples": [
+          {
+            "text": "Мы живём в одном и том же доме.",
+            "translation": "Biz bir uyda yashaymiz.",
+            "picture": "🏢"
+          },
+          {
+            "text": "У меня такая же сумка!",
+            "translation": "Menda ham shunday sumka bor!",
+            "picture": "👜"
+          },
+          {
+            "text": "Сам директор пришёл!",
+            "translation": "Direktorning o'zi keldi!",
+            "picture": "👔"
+          }
+        ],
+        "reading": {
+          "title": "Bir xil ko'ylak",
+          "lines": [
+            {
+              "text": "У нас одинаковые платья!",
+              "translation": "Ko'ylaklarimiz bir xil!"
+            },
+            {
+              "text": "Нет, такие же, но разные.",
+              "translation": "Yo'q, o'xshash, lekin boshqa-boshqa."
+            },
+            {
+              "text": "В чём разница?",
+              "translation": "Farqi nimada?"
+            },
+            {
+              "text": "Моё я купила сама, а твоё — тоже моё. Верни!",
+              "translation": "Menikini o'zim olganman, seniki ham meniki. Qaytar!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Принято, говорят, приходится",
+      "content": "# Принято, говорят, приходится\n\n| Qolip | Ma'nosi | Misol |\n| --- | --- | --- |\n| **принято** + НСВ | odat | Здесь **принято** дарить цветы. |\n| **приходится / пришлось** | noilojlik | **Мне пришлось** ждать. |\n| **следует** | lozim (rasmiy) | **Следует** помнить… |\n| **стоит** | arziydi | **Стоит** попробовать. |\n| **вынужден** | majbur (shaxsli) | Я **вынужден** отказаться. |\n| **полагается** | qoidaga ko'ra | Так **полагается**. |\n\n## «Ular» siz\n\n***Говорят**, зима будет тёплой. В кафе **готовят** вкусно. Вас **просят** к телефону.*\n\n## Umumiy «sen»\n\n***Смотришь** на неё и **улыбаешься**. Его не **переспоришь**!* Uni yengib bo'lmaydi!\n\nO'zbekchada ham: *Qarab to'ymay**san***.\n\n## Infinitiv gaplar\n\n| | |\n| --- | --- |\n| **Быть** дождю! | Yomg'ir yog'adi-da! |\n| Вам не **понять**. | Siz tushunolmaysiz. |\n| **Молчать!** | Jim! (buyruq) |\n| Где бы **отдохнуть**? | Qayerda dam olsam ekan? |\n\n## Rus irimlari\n\n| Irim | Nima qilishadi |\n| --- | --- |\n| qaytib kelish yomon | oynaga qarab olishadi |\n| tuz to'kilsa, janjal | chap yelka osha otishadi |\n| maqtovdan keyin | *Тьфу-тьфу-тьфу!* va yog'ochni taqillatish |\n| yo'l oldidan | *Присядем на дорожку!* bir daqiqa o'tirish |\n\nKo'plari hazil aralash bajariladi, lekin bajariladi!",
+      "words": [
+        {
+          "word": "принято",
+          "translation": "odat",
+          "picture": "🎎"
+        },
+        {
+          "word": "обычай",
+          "translation": "urf-odat",
+          "picture": "🪔"
+        },
+        {
+          "word": "вынужден",
+          "translation": "majbur",
+          "picture": "⚖️"
+        },
+        {
+          "word": "следует",
+          "translation": "lozim",
+          "picture": "👉"
+        },
+        {
+          "word": "стоит",
+          "translation": "arziydi",
+          "picture": "💎"
+        },
+        {
+          "word": "полагаться",
+          "translation": "ishonmoq; lozim bo'lmoq",
+          "picture": "🤝"
+        },
+        {
+          "word": "суеверие",
+          "translation": "irim",
+          "picture": "🐈‍⬛"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Здесь не ___ опаздывать.",
+            "options": [
+              "принято",
+              "принять",
+              "приняли"
+            ],
+            "correct": 0,
+            "explanation": "Odat."
+          },
+          {
+            "text": "___ пришлось ждать час.",
+            "options": [
+              "Мне",
+              "Я",
+              "Меня"
+            ],
+            "correct": 0,
+            "explanation": "Noilojlik."
+          },
+          {
+            "text": "Его не переспоришь!",
+            "options": [
+              "Uni yengib bo'lmaydi!",
+              "U bilan bahslash!",
+              "U bahslashmaydi!"
+            ],
+            "correct": 0,
+            "explanation": "Umumiy «sen»."
+          },
+          {
+            "text": "Где бы отдохнуть?",
+            "options": [
+              "Dam olish qani?",
+              "Qayerda dam oldi?",
+              "Qayerda dam olsam ekan?"
+            ],
+            "correct": 2,
+            "explanation": "Infinitiv."
+          },
+          {
+            "text": "Присядем на дорожку! qachon?",
+            "options": [
+              "ovqatda",
+              "safar oldidan",
+              "yo'lda"
+            ],
+            "correct": 1,
+            "explanation": "Irim."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Sayohatchiga maslahat",
+          "description": "O'zbek odatlarini ruslarga tushuntiring: o'n ikki gap, принято, следует, не стоит bilan.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "robot",
+        "friend": "globe",
+        "bubble": "*Здесь не принято* спорить с роботом. *Говорят*, опасно!",
+        "lead": "Aniq ega yo'q: odat, mish-mish, zarurat.",
+        "rule": [
+          {
+            "left": "принято",
+            "right": "odat tusida"
+          },
+          {
+            "left": "не принято",
+            "right": "odat emas"
+          },
+          {
+            "left": "приходится",
+            "right": "majbur"
+          },
+          {
+            "left": "следует",
+            "right": "kerak, lozim"
+          },
+          {
+            "left": "ты-shakl",
+            "right": "har kim: не поймёшь"
+          }
+        ],
+        "note": "Umumiy «sen»: Тише едешь, дальше будешь. Bu senga emas, hammaga aytilgan.",
+        "examples": [
+          {
+            "text": "В России принято снимать обувь.",
+            "translation": "Rossiyada oyoq kiyimni yechish odat.",
+            "picture": "👞"
+          },
+          {
+            "text": "Мне приходится рано вставать.",
+            "translation": "Erta turishimga to'g'ri keladi.",
+            "picture": "⏰"
+          },
+          {
+            "text": "Следует проверить факты.",
+            "translation": "Faktlarni tekshirish lozim.",
+            "picture": "🔍"
+          }
+        ],
+        "reading": {
+          "title": "Begona odatlar",
+          "lines": [
+            {
+              "text": "Здесь не принято здороваться через порог.",
+              "translation": "Bu yerda ostona ustida salomlashish odat emas."
+            },
+            {
+              "text": "А свистеть дома?",
+              "translation": "Uyda hushtak chalish-chi?"
+            },
+            {
+              "text": "Нельзя: денег не будет.",
+              "translation": "Mumkin emas: pul bo'lmaydi."
+            },
+            {
+              "text": "Теперь понятно, почему молчит мой чайник!",
+              "translation": "Endi tushunarli, choynagim nega jim!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Принять решение: turg'un birikmalar",
+      "content": "# Принять решение: turg'un birikmalar\n\n| Fe'l | Birikmalar |\n| --- | --- |\n| **принять** | решение, участие **в**, меры, душ, лекарство |\n| **оказать** | помощь, влияние **на**, поддержку, давление **на** |\n| **произвести** | впечатление **на**, расчёт |\n| **сделать** | вывод, выбор, вид, замечание |\n| **вести** | переговоры, разговор, дневник, себя |\n| **обратить** | внимание **на** |\n| **взять** | на себя ответственность, себя в руки, пример **с** |\n| **играть** | роль |\n| **иметь** | значение, право **на**, смысл, в виду |\n| **внести** | вклад **в**, предложение |\n| **дать** | совет, обещание, согласие |\n| **прийти** | к выводу, в голову, на помощь |\n\n## Oddiy fe'l yonida\n\n| Rasmiy | Oddiy |\n| --- | --- |\n| принять решение | решить |\n| оказать помощь | помочь |\n| принять участие | участвовать |\n| дать совет | посоветовать |\n\n## Mashhur xatolar\n\n| Xato | To'g'ri |\n| --- | --- |\n| играть значение | **иметь** значение |\n| иметь роль | **играть** роль |\n| предпринять меры | **принять** меры |\n| одержать успех | **добиться** успеха / **одержать** победу |\n\n## O'zbekcha bilan\n\n*qaror qabul qilmoq, e'tibor bermoq, yordam ko'rsatmoq, rol o'ynamoq*: tuzilishi deyarli bir xil! Faqat *savol **bermoq*** ruschada **задать** вопрос.",
+      "words": [
+        {
+          "word": "решение",
+          "translation": "qaror",
+          "picture": "🧩"
+        },
+        {
+          "word": "внимание",
+          "translation": "e'tibor",
+          "picture": "👀"
+        },
+        {
+          "word": "роль",
+          "translation": "rol",
+          "picture": "🎭"
+        },
+        {
+          "word": "значение",
+          "translation": "ahamiyat",
+          "picture": "❗"
+        },
+        {
+          "word": "впечатление",
+          "translation": "taassurot",
+          "picture": "✨"
+        },
+        {
+          "word": "ответственность",
+          "translation": "mas'uliyat",
+          "picture": "⚖️"
+        },
+        {
+          "word": "вклад",
+          "translation": "hissa",
+          "picture": "🎁"
+        },
+        {
+          "word": "меры",
+          "translation": "choralar",
+          "picture": "🛠️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Это ___ большое значение.",
+            "options": [
+              "даёт",
+              "имеет",
+              "играет"
+            ],
+            "correct": 1,
+            "explanation": "Значение."
+          },
+          {
+            "text": "___ вопрос",
+            "options": [
+              "задать",
+              "дать",
+              "сделать"
+            ],
+            "correct": 0,
+            "explanation": "Savol."
+          },
+          {
+            "text": "___ решение",
+            "options": [
+              "взять",
+              "принять",
+              "дать"
+            ],
+            "correct": 1,
+            "explanation": "Qaror."
+          },
+          {
+            "text": "Обратите внимание ___ цену!",
+            "options": [
+              "к",
+              "на",
+              "в"
+            ],
+            "correct": 1,
+            "explanation": "На + -ni."
+          },
+          {
+            "text": "оказать помощь =",
+            "options": [
+              "помочь",
+              "отказать",
+              "просить помощи"
+            ],
+            "correct": 0,
+            "explanation": "Oddiy."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Bayonnoma",
+          "description": "Hazil majlis bayonnomasini 120 so'zda yozing: o'nta birikma. Keyin do'stingizga oddiy tilda aytib bering.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "queen",
+        "friend": "calc",
+        "bubble": "Я *приняла решение*! Теперь *решение* ищет меня.",
+        "lead": "Ot va «bo'sh» fe'l: rasmiy nutqning tayyor bo'laklari.",
+        "rule": [
+          {
+            "left": "принять решение",
+            "right": "qaror qabul qilmoq"
+          },
+          {
+            "left": "задать вопрос",
+            "right": "savol bermoq"
+          },
+          {
+            "left": "обратить внимание на",
+            "right": "e'tibor bermoq"
+          },
+          {
+            "left": "оказать помощь",
+            "right": "yordam ko'rsatmoq"
+          },
+          {
+            "left": "играть роль",
+            "right": "rol o'ynamoq"
+          },
+          {
+            "left": "иметь значение",
+            "right": "ahamiyatga ega bo'lmoq"
+          }
+        ],
+        "note": "Играть роль, lekin иметь значение! «Играть значение» mashhur xato, ruslar ham adashadi.",
+        "examples": [
+          {
+            "text": "Можно задать вопрос?",
+            "translation": "Savol bersam bo'ladimi?",
+            "picture": "🙋"
+          },
+          {
+            "text": "Обратите внимание на дату!",
+            "translation": "Sanaga e'tibor bering!",
+            "picture": "📅"
+          },
+          {
+            "text": "Это не имеет значения.",
+            "translation": "Buning ahamiyati yo'q.",
+            "picture": "🤷"
+          }
+        ],
+        "reading": {
+          "title": "Majlis",
+          "lines": [
+            {
+              "text": "Сегодня мы должны принять решение.",
+              "translation": "Bugun qaror qabul qilishimiz kerak."
+            },
+            {
+              "text": "Кто возьмёт на себя ответственность?",
+              "translation": "Mas'uliyatni kim zimmasiga oladi?"
+            },
+            {
+              "text": "…",
+              "translation": "…"
+            },
+            {
+              "text": "Отлично. Принимаем решение решить это завтра!",
+              "translation": "Ajoyib. Buni ertaga hal qilishga qaror qilamiz!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Влиять на, отличаться от: boshqaruv 2",
+      "content": "# Влиять на, отличаться от: boshqaruv 2\n\n| Predlog | Fe'llar |\n| --- | --- |\n| **на** + что | влиять, рассчитывать, опираться, указывать, реагировать, делить |\n| **на** + чём | настаивать, основываться, сосредоточиться |\n| **от** + чего | отличаться, зависеть, отказаться, страдать |\n| **к** + чему | привести, стремиться, относиться, прийти, склоняться |\n| **из** + чего | состоять, исходить, следовать |\n| **в** + чём | заключаться, нуждаться, сомневаться, убедиться, обвинять |\n| **о** + чём | предупреждать, свидетельствовать |\n| **с** + чем | сталкиваться, справиться, сравнить, бороться |\n| **за** + что | отвечать, бороться, голосовать |\n| predlogsiz, **чем** | обладать, располагать, являться, страдать |\n\n## Ikki ma'no, ikki boshqaruv\n\n| | |\n| --- | --- |\n| отвечать **на** вопрос | savolga javob bermoq |\n| отвечать **за** работу | ish uchun javobgar bo'lmoq |\n| относиться **к** людям хорошо | munosabatda bo'lmoq |\n| Кит относится **к** млекопитающим. | turkumiga kirmoq |\n| бороться **с** болезнью | kasallikka qarshi |\n| бороться **за** мир | tinchlik uchun |\n\n## Являться\n\n*Ташкент **является столицей** Узбекистана.* Rasmiy «bo'lmoq». Oddiy nutqda chiziqcha yetarli: *Ташкент — столица Узбекистана.*\n\n## Butun gap bilan\n\n*Проблема заключается **в том, что**… Это свидетельствует **о том, что**… Он настаивает **на том, чтобы**…*\n\n## Mashhur xato\n\n*уверенность **о** победе* xato, *уверенность **в** победе* to'g'ri. *Отмечать **о** том* xato, *отмечать **то**, что* to'g'ri.",
+      "words": [
+        {
+          "word": "влиять",
+          "translation": "ta'sir qilmoq",
+          "picture": "🌊"
+        },
+        {
+          "word": "отличаться",
+          "translation": "farq qilmoq",
+          "picture": "↔️"
+        },
+        {
+          "word": "состоять",
+          "translation": "iborat bo'lmoq",
+          "picture": "🧱"
+        },
+        {
+          "word": "стремиться",
+          "translation": "intilmoq",
+          "picture": "🚀"
+        },
+        {
+          "word": "настаивать",
+          "translation": "turib olmoq",
+          "picture": "☝️"
+        },
+        {
+          "word": "опираться",
+          "translation": "tayanmoq",
+          "picture": "🦯"
+        },
+        {
+          "word": "предупреждать",
+          "translation": "ogohlantirmoq",
+          "picture": "⚠️"
+        },
+        {
+          "word": "располагать",
+          "translation": "ega bo'lmoq",
+          "picture": "🎒"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Это привело ___ ошибке.",
+            "options": [
+              "в",
+              "на",
+              "к"
+            ],
+            "correct": 2,
+            "explanation": "Olib keldi."
+          },
+          {
+            "text": "Проблема заключается ___ том, что…",
+            "options": [
+              "на",
+              "в",
+              "о"
+            ],
+            "correct": 1,
+            "explanation": "Mohiyat."
+          },
+          {
+            "text": "Вода состоит ___ двух элементов.",
+            "options": [
+              "от",
+              "в",
+              "из"
+            ],
+            "correct": 2,
+            "explanation": "Qismlar."
+          },
+          {
+            "text": "Он отвечает ___ этот проект. (javobgar)",
+            "options": [
+              "о",
+              "на",
+              "за"
+            ],
+            "correct": 2,
+            "explanation": "Mas'uliyat."
+          },
+          {
+            "text": "Ташкент является ___ Узбекистана.",
+            "options": [
+              "столицу",
+              "столица",
+              "столицей"
+            ],
+            "correct": 2,
+            "explanation": "Чем."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Kichik maqola",
+          "description": "Istalgan mavzuda 120 so'zli maqola yozing, o'n ikkita fe'lni boshqaruvi bilan ishlating.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "globe",
+        "friend": "flask",
+        "bubble": "Я *завишу от* моря, *влияю на* погоду и *состою из* воды!",
+        "lead": "Maqola o'qish uchun kerakli fe'llar va ularning predloglari.",
+        "rule": [
+          {
+            "left": "влиять на",
+            "right": "…ga ta'sir qilmoq"
+          },
+          {
+            "left": "отличаться от",
+            "right": "…dan farq qilmoq"
+          },
+          {
+            "left": "состоять из",
+            "right": "…dan iborat bo'lmoq"
+          },
+          {
+            "left": "заключаться в",
+            "right": "…dan iborat (mohiyat)"
+          },
+          {
+            "left": "привести к",
+            "right": "…ga olib kelmoq"
+          },
+          {
+            "left": "относиться к",
+            "right": "…ga munosabatda bo'lmoq"
+          }
+        ],
+        "note": "Состоять из (qismlar): Вода состоит из… Состоять в (a'zolik): Он состоит в клубе.",
+        "examples": [
+          {
+            "text": "Это приводит к ошибкам.",
+            "translation": "Bu xatolarga olib keladi.",
+            "picture": "⚠️"
+          },
+          {
+            "text": "Чем отличается кот от тигра?",
+            "translation": "Mushuk yo'lbarsdan nimasi bilan farq qiladi?",
+            "picture": "🐅"
+          },
+          {
+            "text": "В чём заключается проблема?",
+            "translation": "Muammo nimadan iborat?",
+            "picture": "🤔"
+          }
+        ],
+        "reading": {
+          "title": "Majlis",
+          "lines": [
+            {
+              "text": "Речь идёт о серьёзной проблеме.",
+              "translation": "Gap jiddiy muammo haqida."
+            },
+            {
+              "text": "В чём она заключается?",
+              "translation": "U nimadan iborat?"
+            },
+            {
+              "text": "Нам не хватает печенья.",
+              "translation": "Bizga pechenye yetishmayapti."
+            },
+            {
+              "text": "Я настаиваю на немедленном решении!",
+              "translation": "Darhol hal qilishni talab qilaman!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Разве, неужели, ведь: yuklamalar",
+      "content": "# Разве, неужели, ведь: yuklamalar\n\n| Yuklama | Ohang | Misol |\n| --- | --- | --- |\n| **разве** | shubha: boshqacha bilardim | **Разве** сегодня среда? |\n| **неужели** | kuchli hayrat | **Неужели** ты купил машину?! |\n| **ведь** | eslatma, yumshoq | Ты **ведь** знаешь его. |\n| **же** | eslatma, qat'iy | Я **же** говорил! |\n| **вот** | ko'rsatish, baho | **Вот** это да! |\n| **-то** | ta'kid, so'zlashuv | Я**-то** знаю! |\n| **-ка** | yumshoq undov | Дай**-ка** посмотреть. |\n| **уж** | ishonch | **Уж** он-то поможет! |\n| **даже** | hatto | **Даже** ребёнок знает. |\n| **лишь, только** | faqat | **лишь** один раз |\n| **так и** | kutilganidek, baribir | Он **так и** не пришёл. |\n| **чуть ли не** | deyarli | **чуть ли не** каждый день |\n\n## Bitta gap, olti ohang\n\n- *Он пришёл.* fakt\n- *Он **ведь** пришёл.* axir keldi\n- *Он **же** пришёл!* keldi-ku!\n- ***Неужели** он пришёл?!* nahotki\n- *Он **всё-таки** пришёл!* baribir keldi\n- *Он **так и не** пришёл.* shu ko'yi kelmadi\n\n## Же ning boshqa vazifasi\n\n- aynanlik: *тот **же**, там **же**, сегодня **же*** bugunoq\n- savolda sabrsizlik: *Где **же** он?* Qayerda o'zi?\n\n## O'rni\n\n**Же, ведь, бы** birinchi muhim so'zdan keyin: *Я **же** сказал.* **Только, даже, именно** tegishli so'zdan oldin: *Придёт **только** Анна* (boshqa hech kim), ***Только** придёт, сразу уйдёт.*\n\n## Yozma matnda\n\nRasmiy va ilmiy matnda yuklama deyarli yo'q, hikoya va suhbatda ularsiz nutq quruq.",
+      "words": [
+        {
+          "word": "разве",
+          "translation": "nahotki",
+          "picture": "🤨"
+        },
+        {
+          "word": "неужели",
+          "translation": "nahot",
+          "picture": "😲"
+        },
+        {
+          "word": "ведь",
+          "translation": "axir",
+          "picture": "💬"
+        },
+        {
+          "word": "даже",
+          "translation": "hatto",
+          "picture": "❗"
+        },
+        {
+          "word": "только",
+          "translation": "faqat",
+          "picture": "1️⃣"
+        },
+        {
+          "word": "хотя бы",
+          "translation": "loaqal",
+          "picture": "🙏"
+        },
+        {
+          "word": "чуть ли не",
+          "translation": "deyarli",
+          "picture": "📏"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ сегодня среда? Я думал, вторник.",
+            "options": [
+              "Разве",
+              "Вряд ли",
+              "Даже"
+            ],
+            "correct": 0,
+            "explanation": "Shubha."
+          },
+          {
+            "text": "Я ___ говорил!",
+            "options": [
+              "разве",
+              "ли",
+              "же"
+            ],
+            "correct": 2,
+            "explanation": "-ku."
+          },
+          {
+            "text": "Он так и не пришёл:",
+            "options": [
+              "balki kelar",
+              "shu ko'yi kelmadi",
+              "darrov keldi"
+            ],
+            "correct": 1,
+            "explanation": "Так и не."
+          },
+          {
+            "text": "Сегодня же!",
+            "options": [
+              "Bugunoq!",
+              "Bugun ham!",
+              "Bugun emas!"
+            ],
+            "correct": 0,
+            "explanation": "Aynanlik."
+          },
+          {
+            "text": "___ ребёнок это знает!",
+            "options": [
+              "Лишь бы",
+              "Даже",
+              "Разве"
+            ],
+            "correct": 1,
+            "explanation": "Hatto."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Olti ohang",
+          "description": "Beshta oddiy gap oling va har birini to'rt xil yuklama bilan, o'zbekcha izohi bilan yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "bulb",
+        "friend": "pig",
+        "bubble": "*Неужели* это торт? *Разве* он не мой? *Ведь* я его видел!",
+        "lead": "Kichik so'zlar hayrat, shubha va ginani bildiradi.",
+        "rule": [
+          {
+            "left": "разве",
+            "right": "nahotki (shubha)"
+          },
+          {
+            "left": "неужели",
+            "right": "nahotki (hayrat)"
+          },
+          {
+            "left": "ведь, же",
+            "right": "axir, -ku"
+          },
+          {
+            "left": "именно, как раз",
+            "right": "aynan"
+          },
+          {
+            "left": "едва ли, вряд ли",
+            "right": "dargumon"
+          },
+          {
+            "left": "так и",
+            "right": "baribir, shundoq ham"
+          }
+        ],
+        "note": "Разве ты не знал? Bilmasmiding (bilishing kerak edi). Неужели ты не знал?! Rostdan bilmasmiding, hayronman!",
+        "examples": [
+          {
+            "text": "Неужели это правда?!",
+            "translation": "Nahotki rost bo'lsa?!",
+            "picture": "😲"
+          },
+          {
+            "text": "Ты же обещал!",
+            "translation": "Va'da bergan eding-ku!",
+            "picture": "☝️"
+          },
+          {
+            "text": "Вряд ли он придёт.",
+            "translation": "Kelishi dargumon.",
+            "picture": "🤨"
+          }
+        ],
+        "reading": {
+          "title": "Uch ohang",
+          "lines": [
+            {
+              "text": "Что это ты делаешь?",
+              "translation": "Nima qilyapsan o'zi?"
+            },
+            {
+              "text": "Пеку. Ты же видишь!",
+              "translation": "Pishiryapman. Ko'ryapsan-ku!"
+            },
+            {
+              "text": "Неужели он должен быть чёрным?",
+              "translation": "Nahotki qora bo'lishi kerak bo'lsa?"
+            },
+            {
+              "text": "Это ведь шоколад! Только угол не ешь…",
+              "translation": "Bu axir shokolad! Faqat burchagini yema…"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Munozara: teng bahs",
+      "content": "# Munozara: teng bahs\n\n| Qadam | Iboralar |\n| --- | --- |\n| ochish | Предлагаю обсудить… / Встаёт вопрос: … |\n| o'rnim | Я придерживаюсь мнения, что… |\n| dalil | Во-первых…, во-вторых… / Об этом говорит тот факт, что… |\n| tekshirish | Если я правильно вас понял(а), … |\n| yon berish | Допустим, вы правы, но… / Отчасти соглашусь. |\n| e'tiroz | Позвольте возразить. / С этим трудно согласиться. |\n| mohiyat | Дело не в цене, **а в** качестве. |\n| qaytish | Вернёмся к теме. |\n| xulosa | Подведём итог: … |\n\n## Yumshoq va qat'iy\n\n| Yumshoq | Qat'iy |\n| --- | --- |\n| Я вижу это немного иначе. | Это не так. |\n| Не уверен, что это верно. | Это ошибка. |\n| Может быть, стоит учесть… | Вы не учли… |\n\n## Dalil zanjiri\n\n**тезис → причина → пример → возражение → ответ → вывод**\n\n> *Я за поздние уроки: утром дети сонные. Например, после каникул первые уроки проходят впустую. Конечно, родителям рано на работу. Но школа могла бы открываться раньше для тех, кому это нужно. Поэтому…*\n\n## Nayranglardan saqlaning\n\n- *Все так думают!* Hamma shunday deydi.\n- *Вы слишком молоды!* Fikrga emas, odamga hujum.\n- *Или так, или никак!* Go'yo uchinchi yo'l yo'q.\n\nJavob: *Давайте вернёмся к сути вопроса.*\n\n## Bo'lishsa\n\n*Прошу прощения, я ещё не закончил(а).*",
+      "words": [
+        {
+          "word": "дискуссия",
+          "translation": "munozara",
+          "picture": "🗣️"
+        },
+        {
+          "word": "аргумент",
+          "translation": "dalil",
+          "picture": "📌"
+        },
+        {
+          "word": "возражение",
+          "translation": "e'tiroz",
+          "picture": "☝️"
+        },
+        {
+          "word": "убедительный",
+          "translation": "ishonarli",
+          "picture": "💪"
+        },
+        {
+          "word": "предубеждение",
+          "translation": "oldindan salbiy fikr",
+          "picture": "🕶️"
+        },
+        {
+          "word": "компромисс",
+          "translation": "murosa",
+          "picture": "🤝"
+        },
+        {
+          "word": "суть",
+          "translation": "mohiyat",
+          "picture": "🥜"
+        },
+        {
+          "word": "спорный",
+          "translation": "bahsli",
+          "picture": "⚖️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Допустим, вы правы, но… Bu:",
+            "options": [
+              "yon berish va e'tiroz",
+              "to'liq rozilik",
+              "savol"
+            ],
+            "correct": 0,
+            "explanation": "Ikki qadam."
+          },
+          {
+            "text": "Дело не ___ деньгах, а в людях.",
+            "options": [
+              "в",
+              "о",
+              "на"
+            ],
+            "correct": 0,
+            "explanation": "Gap …da."
+          },
+          {
+            "text": "Я придерживаюсь ___, что…",
+            "options": [
+              "мнения",
+              "мнение",
+              "мнением"
+            ],
+            "correct": 0,
+            "explanation": "Qaratqich."
+          },
+          {
+            "text": "«Вы слишком молоды!» bu:",
+            "options": [
+              "odamga hujum",
+              "kuchli dalil",
+              "misol"
+            ],
+            "correct": 0,
+            "explanation": "Nayrang."
+          },
+          {
+            "text": "Подведём ___!",
+            "options": [
+              "конец",
+              "счёт до",
+              "итог"
+            ],
+            "correct": 2,
+            "explanation": "Xulosa."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "O'zim bilan bahs",
+          "description": "Mavzu tanlang va yigirma gapli bahs yozing: ikki tomon ikki martadan yon bersin.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "robot",
+        "bubble": "*Позвольте возразить*: роботы мечтают! О *розетках*!",
+        "lead": "Yon beramiz, aniqlashtiramiz va fikrni himoya qilamiz.",
+        "rule": [
+          {
+            "left": "Позвольте не согласиться",
+            "right": "qo'shilmaslikka ruxsat bering"
+          },
+          {
+            "left": "Допустим, … но",
+            "right": "aytaylik, … lekin"
+          },
+          {
+            "left": "Если я правильно понял",
+            "right": "to'g'ri tushungan bo'lsam"
+          },
+          {
+            "left": "Вернёмся к",
+            "right": "…ga qaytaylik"
+          },
+          {
+            "left": "Дело не в …, а в",
+            "right": "gap …da emas, …da"
+          }
+        ],
+        "note": "Avval suhbatdosh fikrini o'z so'zingiz bilan qaytaring. Bahs darrov xotirjamlashadi.",
+        "examples": [
+          {
+            "text": "Это спорный вопрос.",
+            "translation": "Bu bahsli masala.",
+            "picture": "⚖️"
+          },
+          {
+            "text": "Дайте мне закончить мысль.",
+            "translation": "Fikrimni tugatishga ruxsat bering.",
+            "picture": "✋"
+          },
+          {
+            "text": "Здесь вы правы.",
+            "translation": "Bu yerda haqsiz.",
+            "picture": "👍"
+          }
+        ],
+        "reading": {
+          "title": "Bahs",
+          "lines": [
+            {
+              "text": "Вопрос: нужны ли деньги для счастья?",
+              "translation": "Savol: baxt uchun pul kerakmi?"
+            },
+            {
+              "text": "Если я правильно понял, вы против?",
+              "translation": "To'g'ri tushungan bo'lsam, siz qarshimisiz?"
+            },
+            {
+              "text": "Нет, я за то, чтобы это проверить.",
+              "translation": "Yo'q, men buni tekshirib ko'rish tarafdoriman."
+            },
+            {
+              "text": "Убедительно! Где можно получить деньги?",
+              "translation": "Ishonarli! Pulni qayerdan olsa bo'ladi?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Raqamlar va grafiklar",
+      "content": "# Raqamlar va grafiklar\n\n## Reja\n\n1. **Mavzu:** *На графике показано… / Таблица отражает…*\n2. **Manba, vaqt:** *по данным за 2025 год*\n3. **Asosiysi:** *Обращает на себя внимание…*\n4. **Taqqos:** *по сравнению с… / вдвое больше, чем…*\n5. **Xulosa:** *Можно сделать вывод, что…*\n\n## Harakat\n\n| O'sish | Pasayish | Barqaror |\n| --- | --- | --- |\n| расти / вырасти | падать / упасть | не изменяться |\n| увеличиваться | уменьшаться, снижаться | оставаться на уровне |\n| удвоиться, утроиться | сократиться вдвое | колебаться (tebranmoq) |\n\n**Qanchalik:** *незначительно* ozgina, *заметно* sezilarli, *резко* keskin, *постепенно* asta-sekin\n\n## Qaysi predlog\n\n*Цена выросла **с** 10 **до** 15 рублей, то есть **на** 5 рублей, или **в** полтора **раза**.*\n\n## Ulushlar\n\n| | |\n| --- | --- |\n| 50 % | половина |\n| 33 % | треть |\n| 25 % | четверть |\n| 75 % | три четверти |\n| har beshinchi | каждый пятый (20 %) |\n| ko'pchilik | большинство |\n\n## Kelishik va fe'l\n\n*Большинство людей **считает** (считают)… Половина **ответила** «да». Десять процентов **не знают**.*\n\n## Ehtiyotkor xulosa\n\nIkki narsa birga o'ssa, biri ikkinchisiga sabab degani emas. *Возможно, это **связано с**…* deb yozing.",
+      "words": [
+        {
+          "word": "рост",
+          "translation": "o'sish",
+          "picture": "📈"
+        },
+        {
+          "word": "снижение",
+          "translation": "pasayish",
+          "picture": "📉"
+        },
+        {
+          "word": "доля",
+          "translation": "ulush",
+          "picture": "🍰"
+        },
+        {
+          "word": "опрос",
+          "translation": "so'rov",
+          "picture": "📋"
+        },
+        {
+          "word": "среднее",
+          "translation": "o'rtacha",
+          "picture": "➗"
+        },
+        {
+          "word": "удвоиться",
+          "translation": "ikki barobar oshmoq",
+          "picture": "✌️"
+        },
+        {
+          "word": "большинство",
+          "translation": "ko'pchilik",
+          "picture": "👥"
+        },
+        {
+          "word": "показатель",
+          "translation": "ko'rsatkich",
+          "picture": "🧭"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Цена выросла ___ 5 рублей: 10 → 15.",
+            "options": [
+              "на",
+              "в",
+              "до"
+            ],
+            "correct": 0,
+            "explanation": "Farq."
+          },
+          {
+            "text": "Цена выросла ___ 15 рублей: 10 → 15.",
+            "options": [
+              "до",
+              "на",
+              "с"
+            ],
+            "correct": 0,
+            "explanation": "Natija."
+          },
+          {
+            "text": "каждый четвёртый:",
+            "options": [
+              "40 %",
+              "25 %",
+              "4 %"
+            ],
+            "correct": 1,
+            "explanation": "Choragi."
+          },
+          {
+            "text": "снизиться вдвое:",
+            "options": [
+              "2 % ga tushmoq",
+              "ikki barobar kamaymoq",
+              "ikkiga oshmoq"
+            ],
+            "correct": 1,
+            "explanation": "Yarmi."
+          },
+          {
+            "text": "Можно сделать ___, что…",
+            "options": [
+              "итог о",
+              "вывод",
+              "выход"
+            ],
+            "correct": 1,
+            "explanation": "Xulosa."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Mening grafigim",
+          "description": "Bir hafta biror narsani sanang, grafik chizing va uni 120 so'zda reja bo'yicha tasvirlang.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "atom",
+        "bubble": "Кривая *растёт*, *падает*, *растёт*… Это мой пульс!",
+        "lead": "Jadval va diagrammani ortiqcha so'zsiz tasvirlaymiz.",
+        "rule": [
+          {
+            "left": "расти, увеличиваться",
+            "right": "o'smoq"
+          },
+          {
+            "left": "снижаться, падать",
+            "right": "pasaymoq"
+          },
+          {
+            "left": "на 5 %",
+            "right": "5 % ga (farq)"
+          },
+          {
+            "left": "до 5 %",
+            "right": "5 % gacha"
+          },
+          {
+            "left": "вдвое, в два раза",
+            "right": "ikki barobar"
+          },
+          {
+            "left": "половина, треть, четверть",
+            "right": "1/2, 1/3, 1/4"
+          }
+        ],
+        "note": "На va до ni adashtirmang: вырос на 10 (farq), вырос до 10 (natija). O'zbekcha «-ga» va «-gacha».",
+        "examples": [
+          {
+            "text": "Число выросло на десять процентов.",
+            "translation": "Soni o'n foizga o'sdi.",
+            "picture": "📈"
+          },
+          {
+            "text": "Почти половина была за.",
+            "translation": "Deyarli yarmi rozi edi.",
+            "picture": "🥧"
+          },
+          {
+            "text": "Цены упали вдвое.",
+            "translation": "Narxlar ikki barobar tushdi.",
+            "picture": "📉"
+          }
+        ],
+        "reading": {
+          "title": "Sovitkich hisoboti",
+          "lines": [
+            {
+              "text": "График показывает число йогуртов за неделю.",
+              "translation": "Grafik haftalik yogurtlar sonini ko'rsatadi."
+            },
+            {
+              "text": "В понедельник их было десять, во вторник — два.",
+              "translation": "Dushanba kuni o'nta, seshanba kuni ikkita edi."
+            },
+            {
+              "text": "Падение на восемьдесят процентов!",
+              "translation": "Sakson foizga tushish!"
+            },
+            {
+              "text": "За то же время Копи поправился на килограмм. Совпадение?",
+              "translation": "Shu vaqt ichida Kopi bir kilo semirdi. Tasodifmi?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Universitetda",
+      "content": "# Universitetda\n\n## Bosqichlar\n\n| Daraja | Odatda |\n| --- | --- |\n| бакалавриат | 4 yil |\n| специалитет | 5–6 yil (masalan, tibbiyot) |\n| магистратура | 2 yil |\n| аспирантура | ilmiy daraja uchun |\n\n## Kirish\n\n*подать документы* hujjat topshirmoq, *проходной балл* o'tish bali, *бюджетное место* davlat hisobidan, *платное место* to'lov asosida. Chet ellik talabalar uchun *подготовительный факультет*: rus tili va fanlarga tayyorlov. Shartlar o'zgarib turadi, shuning uchun universitet saytidan tekshiring.\n\n## Baholar\n\n| Baho | Nomi |\n| --- | --- |\n| 5 | отлично |\n| 4 | хорошо |\n| 3 | удовлетворительно |\n| 2 | неудовлетворительно |\n\n«Двойка» yomon, «пятёрка» a'lo.\n\n## Учить, учиться, изучать, заниматься\n\n| Fe'l | Misol |\n| --- | --- |\n| **учиться** где, как | учусь в университете, учусь хорошо |\n| **учить** что | учу слова (yodlayman) |\n| **изучать** что | изучаю историю (chuqur) |\n| **заниматься** (чем) | занимаюсь в библиотеке |\n| **учить** кого | учу детей (o'rgataman) |\n\n## O'qituvchiga xat\n\n> *Уважаемая Ольга Викторовна!*\n> *Меня зовут Тимур Каримов, я студент группы 204. Не могли бы вы подсказать, когда можно сдать курсовую работу?*\n> *С уважением, Тимур Каримов*\n\n## Talabalar tili\n\n*препод* (преподаватель), *универ, общага, стипа, шпора* (шпаргалка), *хвост* (topshirilmagan imtihon: «dum»!)\n\n*Ни пуха ни пера! — К чёрту!*",
+      "words": [
+        {
+          "word": "факультет",
+          "translation": "fakultet",
+          "picture": "🏛️"
+        },
+        {
+          "word": "лекция",
+          "translation": "ma'ruza",
+          "picture": "🎤"
+        },
+        {
+          "word": "зачёт",
+          "translation": "zachyot",
+          "picture": "✔️"
+        },
+        {
+          "word": "сессия",
+          "translation": "sessiya",
+          "picture": "📅"
+        },
+        {
+          "word": "преподаватель",
+          "translation": "o'qituvchi (OTM)",
+          "picture": "👨‍🏫"
+        },
+        {
+          "word": "общежитие",
+          "translation": "yotoqxona",
+          "picture": "🏢"
+        },
+        {
+          "word": "диплом",
+          "translation": "diplom",
+          "picture": "📜"
+        },
+        {
+          "word": "прогулять",
+          "translation": "darsni qoldirmoq",
+          "picture": "🏃"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Я ___ в университете.",
+            "options": [
+              "изучаю",
+              "учусь",
+              "учу"
+            ],
+            "correct": 1,
+            "explanation": "Qayerda."
+          },
+          {
+            "text": "Он сдавал, но не ___.",
+            "options": [
+              "сдал",
+              "сдавал",
+              "сдаёт"
+            ],
+            "correct": 0,
+            "explanation": "Natija."
+          },
+          {
+            "text": "Я ___ историю России.",
+            "options": [
+              "изучаю",
+              "занимаюсь",
+              "учусь"
+            ],
+            "correct": 0,
+            "explanation": "Chuqur."
+          },
+          {
+            "text": "поступить ___ университет",
+            "options": [
+              "в",
+              "на",
+              "к"
+            ],
+            "correct": 0,
+            "explanation": "Kirmoq."
+          },
+          {
+            "text": "У него «хвост»:",
+            "options": [
+              "navbatda",
+              "topshirilmagan imtihoni bor",
+              "dumi bor"
+            ],
+            "correct": 1,
+            "explanation": "Sleng."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "O'qish rejasi",
+          "description": "Haqiqiy dastur toping, shartlarini yozing va o'qituvchiga uch savolli muloyim xat tuzing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "*Лекция* — это когда кто-то читает вслух. *Моя мечта*!",
+        "lead": "O'qishga kirish, sessiya va talabalik hayoti.",
+        "rule": [
+          {
+            "left": "поступить в",
+            "right": "o'qishga kirmoq"
+          },
+          {
+            "left": "сдавать экзамен",
+            "right": "imtihon topshirmoq"
+          },
+          {
+            "left": "сдать экзамен",
+            "right": "imtihondan o'tmoq"
+          },
+          {
+            "left": "провалиться",
+            "right": "yiqilmoq"
+          },
+          {
+            "left": "стипендия",
+            "right": "stipendiya"
+          },
+          {
+            "left": "специальность",
+            "right": "mutaxassislik"
+          }
+        ],
+        "note": "Сдавал, но не сдал: topshirdi, lekin o'tolmadi. Fe'l turi butun dramani aytadi!",
+        "examples": [
+          {
+            "text": "Я поступил в университет!",
+            "translation": "Universitetga kirdim!",
+            "picture": "🎓"
+          },
+          {
+            "text": "На каком ты курсе?",
+            "translation": "Nechanchi kursdasan?",
+            "picture": "📚"
+          },
+          {
+            "text": "Завтра у меня зачёт.",
+            "translation": "Ertaga zachyotim bor.",
+            "picture": "📝"
+          }
+        ],
+        "reading": {
+          "title": "Sessiya",
+          "lines": [
+            {
+              "text": "Ты сдавал экзамен?",
+              "translation": "Imtihon topshirdingmi?"
+            },
+            {
+              "text": "Сдавал. Три раза.",
+              "translation": "Topshirdim. Uch marta."
+            },
+            {
+              "text": "И сдал?",
+              "translation": "O'tdingmi?"
+            },
+            {
+              "text": "Профессор сказал: «Вы мне уже как родной. Идите!»",
+              "translation": "Professor: «Menga qarindoshdek bo'lib qoldingiz. Boring!» dedi."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Pul, bank va shartnoma",
+      "content": "# Pul, bank va shartnoma\n\n| Ish | Ibora |\n| --- | --- |\n| yechmoq | **снять** деньги **с** карты |\n| qo'ymoq | **положить** деньги **на** счёт |\n| o'tkazmoq | **перевести** деньги **другу** |\n| to'lamoq | **оплатить** счёт / **заплатить за** что |\n| qarzga olmoq | **занять** денег **у** друга |\n| qarzga bermoq | **одолжить** другу денег |\n| qaytarmoq | **вернуть** долг |\n\n**Оплатить** + -ni (*оплатить проезд*), **заплатить за** + -ni (*заплатить **за** проезд*). *«Оплатить за проезд»* mashhur xato!\n\n## Shartnoma\n\n| So'z | Ma'nosi |\n| --- | --- |\n| срок действия | amal muddati |\n| стороны | tomonlar |\n| штраф | jarima |\n| продлить | uzaytirmoq |\n| расторгнуть | bekor qilmoq |\n| мелкий шрифт | mayda yozuv |\n\n## Firibgardan himoya\n\n- *Никому не сообщайте код из СМС!*\n- *Ваш счёт заблокирован, срочно…* deyarli doim yolg'on.\n- Go'shakni qo'ying va bankka **o'zingiz**, kartadagi raqamga qo'ng'iroq qiling.\n\n## So'zlashuv\n\n*бабки, деньжата* pul, *я **на мели*** pulim tugadi (sayozda qolgan qayiq), *влететь в копеечку* qimmatga tushmoq, *копейка рубль бережёт* tiyin rublni asraydi\n\n## Byudjet\n\n*Я **трачу** половину **на** еду, четверть **на** жильё, остальное **откладываю**.* Тратить **на** + -ni, откладывать: yig'ib qo'ymoq.",
+      "words": [
+        {
+          "word": "счёт",
+          "translation": "hisob",
+          "picture": "🏦"
+        },
+        {
+          "word": "перевод",
+          "translation": "o'tkazma; tarjima",
+          "picture": "💸"
+        },
+        {
+          "word": "долг",
+          "translation": "qarz",
+          "picture": "📉"
+        },
+        {
+          "word": "процент",
+          "translation": "foiz",
+          "picture": "➗"
+        },
+        {
+          "word": "расход",
+          "translation": "chiqim",
+          "picture": "🧾"
+        },
+        {
+          "word": "доход",
+          "translation": "daromad",
+          "picture": "💰"
+        },
+        {
+          "word": "бюджет",
+          "translation": "byudjet",
+          "picture": "📊"
+        },
+        {
+          "word": "мошенник",
+          "translation": "firibgar",
+          "picture": "🎭"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "To'g'ri:",
+            "options": [
+              "заплатить за проезд",
+              "оплатить за проезд",
+              "заплатить проезду"
+            ],
+            "correct": 0,
+            "explanation": "За bilan."
+          },
+          {
+            "text": "снять деньги ___ карты",
+            "options": [
+              "от",
+              "из",
+              "с"
+            ],
+            "correct": 2,
+            "explanation": "Kartadan."
+          },
+          {
+            "text": "Bank SMS kodni so'rayapti. Bu:",
+            "options": [
+              "firibgar",
+              "aksiya",
+              "odatiy ish"
+            ],
+            "correct": 0,
+            "explanation": "Bermang."
+          },
+          {
+            "text": "Я на мели:",
+            "options": [
+              "kasalman",
+              "pulim yo'q",
+              "dengizdaman"
+            ],
+            "correct": 1,
+            "explanation": "Ibora."
+          },
+          {
+            "text": "тратить деньги ___ еду",
+            "options": [
+              "для",
+              "за",
+              "на"
+            ],
+            "correct": 2,
+            "explanation": "На + -ni."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Mening byudjetim",
+          "description": "Bir oylik byudjetni ruscha tuzing va shartnomani bekor qilish haqida rasmiy xat yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "calc",
+        "bubble": "Я *копилка*! Я ничего не *трачу*! Разве что на *торт*…",
+        "lead": "Hisob, o'tkazma, shartnoma: hamyonni asraydigan so'zlar.",
+        "rule": [
+          {
+            "left": "открыть счёт",
+            "right": "hisob ochmoq"
+          },
+          {
+            "left": "перевести деньги",
+            "right": "pul o'tkazmoq"
+          },
+          {
+            "left": "снять деньги",
+            "right": "pul yechmoq"
+          },
+          {
+            "left": "взять кредит",
+            "right": "kredit olmoq"
+          },
+          {
+            "left": "заключить договор",
+            "right": "shartnoma tuzmoq"
+          },
+          {
+            "left": "расторгнуть",
+            "right": "bekor qilmoq"
+          }
+        ],
+        "note": "Bank hech qachon telefonda PIN yoki SMS kodni so'ramaydi. So'rasa, bu firibgar. Трубку кладём!",
+        "examples": [
+          {
+            "text": "Я хочу открыть счёт.",
+            "translation": "Hisob ochmoqchiman.",
+            "picture": "🏦"
+          },
+          {
+            "text": "Прочитайте мелкий шрифт!",
+            "translation": "Mayda yozuvni o'qing!",
+            "picture": "🔍"
+          },
+          {
+            "text": "Деньги ещё не пришли.",
+            "translation": "Pul hali kelmadi.",
+            "picture": "⏳"
+          }
+        ],
+        "reading": {
+          "title": "Bankda",
+          "lines": [
+            {
+              "text": "Я хочу открыть счёт.",
+              "translation": "Hisob ochmoqchiman."
+            },
+            {
+              "text": "Какой?",
+              "translation": "Qanaqa?"
+            },
+            {
+              "text": "Такой, на котором уже есть деньги!",
+              "translation": "Ichida allaqachon pul bori!"
+            },
+            {
+              "text": "К сожалению, все такие уже заняты.",
+              "translation": "Afsuski, bunaqalarining hammasi band."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Tana iboralari: с головы до ног",
+      "content": "# Tana iboralari: с головы до ног\n\n| Ibora | So'zma-so'z | Ma'nosi |\n| --- | --- | --- |\n| **золотые руки** | oltin qo'llar | qo'li gul |\n| **руки опускаются** | qo'llar tushyapti | hafsala pir bo'lmoq |\n| **руки чешутся** | qo'llar qichiyapti | qo'l qichimoq |\n| **рукой подать** | qo'l uzatsa yetadi | juda yaqin |\n| **сломя голову** | boshni sindirib | o'pkasini qo'ltiqlab |\n| **голова на плечах** | yelkada bosh bor | aqlli, mulohazali |\n| **глаза разбегаются** | ko'zlar qochyapti | nimani tanlashni bilmaslik |\n| **закрыть глаза на** | ko'z yummoq | ko'rmaganga olmoq |\n| **с глазу на глаз** | ko'zma-ko'z | yuzma-yuz, xoli |\n| **водить за нос** | burnidan yetaklamoq | laqillatmoq |\n| **язык хорошо подвешен** | tili yaxshi osilgan | gapga usta |\n| **держать ухо востро** | quloqni o'tkir tutmoq | hushyor bo'lmoq |\n| **сердце не на месте** | yurak joyida emas | ko'ngil g'ash |\n| **душа нараспашку** | jon ochiq | ko'ngli ochiq odam |\n| **стоять на своих ногах** | o'z oyog'ida turmoq | mustaqil bo'lmoq |\n\n## Bir xil obraz\n\n*o'z oyog'ida turmoq, ko'z yummoq, qo'li qichimoq*: bu yerda tarjima ham ishlaydi.\n\n## Aldamchi obraz\n\n| O'zbekcha | Ruscha |\n| --- | --- |\n| boshi osmonda | **на седьмом небе** (yettinchi osmonda) |\n| og'zi qulog'ida | **рот до ушей** (og'zi quloqqacha) |\n| tili uzun | **язык без костей** (suyaksiz til) |\n| yuragi tushib ketdi | **душа ушла в пятки** (jon tovonga ketdi) |\n\n## So'zni almashtirmang\n\n*водить за **ухо*** kulgili, *золотые **пальцы*** tushunarsiz. Ibora qotgan: faqat zamon va shaxs o'zgaradi.\n\n## Me'yor\n\nBir xatboshiga bitta ibora yetarli.",
+      "words": [
+        {
+          "word": "палец",
+          "translation": "barmoq",
+          "picture": "☝️"
+        },
+        {
+          "word": "плечо",
+          "translation": "yelka",
+          "picture": "💪"
+        },
+        {
+          "word": "зуб",
+          "translation": "tish",
+          "picture": "🦷"
+        },
+        {
+          "word": "сердце",
+          "translation": "yurak",
+          "picture": "❤️"
+        },
+        {
+          "word": "кожа",
+          "translation": "teri",
+          "picture": "✋"
+        },
+        {
+          "word": "нерв",
+          "translation": "asab",
+          "picture": "⚡"
+        },
+        {
+          "word": "затылок",
+          "translation": "ensa",
+          "picture": "🙃"
+        },
+        {
+          "word": "ладонь",
+          "translation": "kaft",
+          "picture": "🖐️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "золотые руки:",
+            "options": [
+              "boy odam",
+              "qo'li gul",
+              "uzuk taqqan"
+            ],
+            "correct": 1,
+            "explanation": "Maqtov."
+          },
+          {
+            "text": "душа ушла в пятки:",
+            "options": [
+              "charchadi",
+              "yugurib ketdi",
+              "qo'rqib ketdi"
+            ],
+            "correct": 2,
+            "explanation": "Qo'rquv."
+          },
+          {
+            "text": "водить за ___",
+            "options": [
+              "нос",
+              "руку вокруг",
+              "ухо"
+            ],
+            "correct": 0,
+            "explanation": "Laqillatmoq."
+          },
+          {
+            "text": "рукой подать:",
+            "options": [
+              "yordam bermoq",
+              "qo'l bermoq",
+              "juda yaqin"
+            ],
+            "correct": 2,
+            "explanation": "Masofa."
+          },
+          {
+            "text": "руки опускаются:",
+            "options": [
+              "hafsala pir bo'ldi",
+              "dam olmoq",
+              "qo'l yuvmoq"
+            ],
+            "correct": 0,
+            "explanation": "Umidsizlik."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Bitta tana hikoyasi",
+          "description": "Sakkizta tana iborasi bilan 120 so'zli kulgili hikoya yozing.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "*Глаза разбегаются*! *Руки чешутся*! *Живот* говорит: «Да»!",
+        "lead": "Bosh, qo'l, ko'z va yurak obrazlarda gapiradi.",
+        "rule": [
+          {
+            "left": "золотые руки",
+            "right": "qo'li gul"
+          },
+          {
+            "left": "глаза разбегаются",
+            "right": "ko'z o'ynaydi"
+          },
+          {
+            "left": "голова идёт кругом",
+            "right": "bosh aylanadi"
+          },
+          {
+            "left": "сердце не на месте",
+            "right": "ko'ngil notinch"
+          },
+          {
+            "left": "сломя голову",
+            "right": "o'pkani qo'ltiqlab"
+          }
+        ],
+        "note": "Ko'p iboralar o'zbekchada ham bor, lekin «a'zosi» boshqa: золотые руки: qo'li gul; рукой подать: shundoq yonida.",
+        "examples": [
+          {
+            "text": "У неё золотые руки!",
+            "translation": "Uning qo'li gul!",
+            "picture": "🌟"
+          },
+          {
+            "text": "До школы рукой подать.",
+            "translation": "Maktab shundoq yonida.",
+            "picture": "🏫"
+          },
+          {
+            "text": "Язык заплетается.",
+            "translation": "Til aylanmayapti.",
+            "picture": "👅"
+          }
+        ],
+        "reading": {
+          "title": "So'zlar shifokori",
+          "lines": [
+            {
+              "text": "Доктор, у меня голова идёт кругом, а сердце не на месте.",
+              "translation": "Doktor, boshim aylanyapti, yuragim joyida emas."
+            },
+            {
+              "text": "А руки?",
+              "translation": "Qo'llar-chi?"
+            },
+            {
+              "text": "Опускаются.",
+              "translation": "Bo'shashib ketyapti."
+            },
+            {
+              "text": "Вам нужен не врач, а сантехник и отпуск!",
+              "translation": "Sizga shifokor emas, usta va ta'til kerak!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Rossiya bo'ylab: joy va odatlar",
+      "content": "# Rossiya bo'ylab: joy va odatlar\n\n## Русский yoki российский\n\n| **русский** (til, madaniyat, millat) | **российский** (davlat) |\n| --- | --- |\n| русский язык, русская кухня | российский флаг, паспорт |\n| русский человек | россиянин, россиянка |\n\nRossiyada ko'p xalqlar yashaydi: tatarlar, boshqirdlar, chuvashlar, chechenlar, yoqutlar va boshqalar. Ularning hammasi *россияне*.\n\n## Qayerda: в yoki на\n\n| **на** | **в** |\n| --- | --- |\n| на Урале, на Кавказе, на Алтае | в Сибири, в Поволжье |\n| на Дальнем Востоке | в Татарстане |\n| на севере, на юге | в центре |\n| на Волге (daryo bo'yida) | в Казани |\n\n## Raqamlarda\n\n- 11 ta soat mintaqasi\n- Poytaxt: *Москва*\n- *Транссибирская магистраль*: Moskvadan Vladivostokkacha 9 ming kilometrdan ortiq, poyezdda taxminan bir hafta\n- *Байкал*: eng chuqur ko'l\n\n## Shahar aholisi\n\n*москвич, петербуржец, казанец, самарец; ташкентец, самаркандец*\n\n## Shahar obrazlari\n\nPeterburg: *Северная Венеция* (kanallari uchun). *Белые ночи*: iyunda deyarli qorong'i tushmaydi.\n\n## Tabiat so'zlari\n\n*тайга* ignabargli o'rmon, *тундра* sovuq o'rmonsiz yer, *степь* dasht, *вечная мерзлота* abadiy muzlik\n\n## Safar hikoyasi\n\n*Мы объехали… / Нас поразило… / Больше всего запомнилось… / Туда стоит поехать ради…*\n\n## Viloyatlar talaffuzi\n\nMarkaz va janubda urg'usiz О «a» bo'ladi (*акание*), shimolda ba'zi joylarda «o» saqlanadi (*оканье*). Adabiy me'yor: *акание*.",
+      "words": [
+        {
+          "word": "озеро",
+          "translation": "ko'l",
+          "picture": "🏞️"
+        },
+        {
+          "word": "область",
+          "translation": "viloyat",
+          "picture": "🗺️"
+        },
+        {
+          "word": "столица",
+          "translation": "poytaxt",
+          "picture": "🏛️"
+        },
+        {
+          "word": "население",
+          "translation": "aholi",
+          "picture": "👥"
+        },
+        {
+          "word": "побережье",
+          "translation": "sohil",
+          "picture": "🏖️"
+        },
+        {
+          "word": "достопримечательность",
+          "translation": "diqqatga sazovor joy",
+          "picture": "📸"
+        },
+        {
+          "word": "равнина",
+          "translation": "tekislik",
+          "picture": "🌾"
+        },
+        {
+          "word": "часовой пояс",
+          "translation": "soat mintaqasi",
+          "picture": "🕐"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ паспорт (davlat)",
+            "options": [
+              "россиянин",
+              "русский",
+              "российский"
+            ],
+            "correct": 2,
+            "explanation": "Davlat haqida."
+          },
+          {
+            "text": "Он живёт ___ Урале.",
+            "options": [
+              "на",
+              "в",
+              "у"
+            ],
+            "correct": 0,
+            "explanation": "An'ana."
+          },
+          {
+            "text": "Он живёт ___ Сибири.",
+            "options": [
+              "на",
+              "из",
+              "в"
+            ],
+            "correct": 2,
+            "explanation": "An'ana."
+          },
+          {
+            "text": "белые ночи qayerda mashhur?",
+            "options": [
+              "в Петербурге",
+              "на Кавказе",
+              "в Ташкенте"
+            ],
+            "correct": 0,
+            "explanation": "Shimol."
+          },
+          {
+            "text": "москвич:",
+            "options": [
+              "mashina egasi emas",
+              "moskvalik",
+              "Moskva viloyati"
+            ],
+            "correct": 1,
+            "explanation": "Aholi."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Sayohat yo'nalishi",
+          "description": "Uchta joyni tanlab, 150 so'zli sayohat rejasini yozing: qayerda, nimasi bilan mashhur, nega borish kerak.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "globe",
+        "friend": "book",
+        "bubble": "*Одиннадцать часовых поясов*! У меня *закружилась* голова!",
+        "lead": "Katta mamlakat haqida gapiramiz va uni to'g'ri ataymiz.",
+        "rule": [
+          {
+            "left": "на севере, на юге",
+            "right": "shimolda, janubda"
+          },
+          {
+            "left": "на Урале, на Кавказе",
+            "right": "Uralda, Kavkazda"
+          },
+          {
+            "left": "в Сибири, в Карелии",
+            "right": "Sibirda, Kareliyada"
+          },
+          {
+            "left": "россиянин",
+            "right": "Rossiya fuqarosi"
+          },
+          {
+            "left": "русский",
+            "right": "rus (millat, til)"
+          }
+        ],
+        "note": "Русский millat va til, российский davlat haqida: русский язык, lekin российский паспорт.",
+        "examples": [
+          {
+            "text": "Байкал — самое глубокое озеро в мире.",
+            "translation": "Baykal — dunyodagi eng chuqur ko'l.",
+            "picture": "🌊"
+          },
+          {
+            "text": "Летом в Петербурге белые ночи.",
+            "translation": "Yozda Peterburgda oq tunlar bo'ladi.",
+            "picture": "🌃"
+          },
+          {
+            "text": "Он родом из Сибири.",
+            "translation": "U asli Sibirdan.",
+            "picture": "🌲"
+          }
+        ],
+        "reading": {
+          "title": "Poyezd oynasidan",
+          "lines": [
+            {
+              "text": "Мы едем уже третий день!",
+              "translation": "Uchinchi kundirki ketyapmiz!"
+            },
+            {
+              "text": "И что в окне?",
+              "translation": "Derazada nima?"
+            },
+            {
+              "text": "Берёзы.",
+              "translation": "Qayinlar."
+            },
+            {
+              "text": "А вчера? — Берёзы. Но, кажется, другие!",
+              "translation": "Kecha-chi? — Qayinlar. Lekin, shekilli, boshqalari!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "His-tuyg'ularni aytish",
+      "content": "# His-tuyg'ularni aytish\n\n## Uch xil qolip\n\n| Qolip | Misol |\n| --- | --- |\n| holat: **я + qisqa sifat** | Я рад, счастлив, расстроен, удивлён |\n| his: **мне + ravish** | Мне грустно, стыдно, неловко, обидно, тревожно |\n| sabab: **меня + fe'l** | Меня радует, пугает, раздражает, удивляет |\n| jarayon: **-ся** | Я радуюсь, сержусь, волнуюсь, обижаюсь |\n\n## Kimga, nimaga\n\n| Fe'l | Boshqaruv |\n| --- | --- |\n| радоваться, удивляться | **чему**: радуюсь встрече |\n| сердиться, злиться, обижаться | **на кого**: сержусь на брата |\n| волноваться, переживать | **за кого, из-за чего** |\n| бояться, стесняться | **кого, чего** |\n| скучать | **по кому**: скучаю по маме |\n| гордиться, восхищаться | **кем, чем** |\n\n## Daraja\n\n| Kuchsiz | O'rta | Kuchli |\n| --- | --- | --- |\n| доволен | рад | в восторге |\n| недоволен | сердит | в ярости |\n| немного грустно | грустно | тоска |\n| беспокоюсь | боюсь | в ужасе |\n\n## Тоска\n\nTarjimasi qiyin so'z: sog'inch, g'am va zerikish birga. *Тоска **по** родине* vatan sog'inchi.\n\n## Qo'llab-quvvatlash\n\n*Я тебя понимаю. Мне очень жаль. Хочешь поговорить? Чем я могу помочь? Я рядом.*\n\n«Не расстраивайся!» o'rniga ba'zan shunchaki tinglash yaxshiroq.\n\n## Muloyim gina\n\n*Мне **было** неприятно, **когда** ты…* Ayblash o'rniga o'z hisingizni ayting.",
+      "words": [
+        {
+          "word": "счастье",
+          "translation": "baxt",
+          "picture": "😊"
+        },
+        {
+          "word": "грусть",
+          "translation": "g'am",
+          "picture": "😢"
+        },
+        {
+          "word": "гнев",
+          "translation": "g'azab",
+          "picture": "😠"
+        },
+        {
+          "word": "обида",
+          "translation": "gina",
+          "picture": "💔"
+        },
+        {
+          "word": "тревога",
+          "translation": "xavotir",
+          "picture": "😟"
+        },
+        {
+          "word": "удивление",
+          "translation": "hayrat",
+          "picture": "😲"
+        },
+        {
+          "word": "спокойствие",
+          "translation": "xotirjamlik",
+          "picture": "🧘"
+        },
+        {
+          "word": "благодарность",
+          "translation": "minnatdorlik",
+          "picture": "🙏"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Не сердись ___ меня!",
+            "options": [
+              "с",
+              "на",
+              "к"
+            ],
+            "correct": 1,
+            "explanation": "На кого."
+          },
+          {
+            "text": "Я скучаю ___ дому.",
+            "options": [
+              "по",
+              "на",
+              "о"
+            ],
+            "correct": 0,
+            "explanation": "По чему."
+          },
+          {
+            "text": "___ стыдно.",
+            "options": [
+              "Мне",
+              "Меня",
+              "Я"
+            ],
+            "correct": 0,
+            "explanation": "His."
+          },
+          {
+            "text": "Eng kuchlisi:",
+            "options": [
+              "рад",
+              "доволен",
+              "в восторге"
+            ],
+            "correct": 2,
+            "explanation": "Daraja."
+          },
+          {
+            "text": "Меня ___ этот шум. (g'ashga tegyapti)",
+            "options": [
+              "раздражает",
+              "раздражён",
+              "раздражаюсь"
+            ],
+            "correct": 0,
+            "explanation": "Sabab."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Hislar kundaligi",
+          "description": "Bir haftalik kundalik yozing: har kuni ikki-uch gap, o'n xil his va ularning sababi.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "bulb",
+        "friend": "paint",
+        "bubble": "Я *сияю*! Я *погас*. Я снова *сияю*! Вот мой *характер*.",
+        "lead": "«Yaxshi» va «yomon»dan nariga: hislarni aniq aytamiz.",
+        "rule": [
+          {
+            "left": "рад, счастлив",
+            "right": "xursand, baxtli"
+          },
+          {
+            "left": "расстроен, огорчён",
+            "right": "xafa"
+          },
+          {
+            "left": "раздражать",
+            "right": "g'ashga tegmoq"
+          },
+          {
+            "left": "обижаться на",
+            "right": "…dan xafa bo'lmoq"
+          },
+          {
+            "left": "мне неловко",
+            "right": "noqulayman"
+          }
+        ],
+        "note": "Обиделся (dili og'ridi), рассердился (jahli chiqdi), расстроился (kayfiyati tushdi): uch xil «xafa».",
+        "examples": [
+          {
+            "text": "Не обижайся на меня!",
+            "translation": "Mendan xafa bo'lma!",
+            "picture": "🙏"
+          },
+          {
+            "text": "Меня это раздражает.",
+            "translation": "Bu g'ashimga tegyapti.",
+            "picture": "😤"
+          },
+          {
+            "text": "Я за тебя переживаю.",
+            "translation": "Sendan xavotirdaman.",
+            "picture": "💛"
+          }
+        ],
+        "reading": {
+          "title": "Yarashish",
+          "lines": [
+            {
+              "text": "Ты на меня обиделась?",
+              "translation": "Mendan xafa bo'ldingmi?"
+            },
+            {
+              "text": "Нет. Я расстроилась.",
+              "translation": "Yo'q. Kayfiyatim tushdi."
+            },
+            {
+              "text": "А в чём разница?",
+              "translation": "Farqi nimada?"
+            },
+            {
+              "text": "Если обиделась — нужны цветы. Если расстроилась — торт!",
+              "translation": "Xafa bo'lsam, gul kerak. Kayfiyatim tushsa, tort!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Takrorlash: fikrdan matngacha",
+      "content": "# Takrorlash: fikrdan matngacha\n\n## Namuna\n\n> *Всё больше людей работает из дома. **Одни** говорят, что дома легче сосредоточиться, **причём** не нужно тратить время на дорогу. **Другие** предупреждают об одиночестве: **по данным** опросов, многим не хватает живого общения. **Как бы ни** были удобны видеозвонки, чашку кофе с коллегой они **не** заменят. На мой взгляд, обе стороны можно примирить **при условии, что** работодатель согласен: два дня в офисе, три дома. **Разве что** кофе в офисе **совсем уж** плохой.*\n\nToping: qo'shimcha, manba, yon berish, shart, istisno, yuklama.\n\n## O'zingizni tekshiring\n\n| Mavzu | Misol |\n| --- | --- |\n| boshladi, biroz, oxirigacha | **за**пел, **по**пел, **до**пел |\n| ortiqcha, kam | **пере**солил, **недо**солил |\n| his yoki niyat | **от** страха, **из** страха |\n| rasmiy | согласно закон**у** |\n| o'sha yoki o'xshash | **тот же**, **такой же** |\n| birikma | **иметь** значение, **играть** роль |\n\n## Tez-tez uchraydigan xatolar\n\n- *оплатить за проезд* → **заплатить за** проезд.\n- *согласно приказа* → приказ**у**.\n- *Читая, мне стало грустно* → **Когда я читал**, …\n- *играет значение* → **имеет** значение.\n- *Что бы ты не сказал* → **ни** сказал.\n\n## Uch bosqichli tahrir\n\n1. Ma'no: har xatboshida bitta fikr bormi?\n2. Bog'lanish: keyingisi nega keyin turibdi?\n3. Mayda narsalar: kelishik, vergul, takror so'zlar.",
+      "words": [
+        {
+          "word": "абзац",
+          "translation": "xatboshi",
+          "picture": "📄"
+        },
+        {
+          "word": "черновик",
+          "translation": "qoralama",
+          "picture": "📝"
+        },
+        {
+          "word": "редактировать",
+          "translation": "tahrirlamoq",
+          "picture": "✏️"
+        },
+        {
+          "word": "вычеркнуть",
+          "translation": "o'chirib tashlamoq",
+          "picture": "❌"
+        },
+        {
+          "word": "обобщить",
+          "translation": "umumlashtirmoq",
+          "picture": "📦"
+        },
+        {
+          "word": "краткость",
+          "translation": "qisqalik",
+          "picture": "🤏"
+        },
+        {
+          "word": "вдохновение",
+          "translation": "ilhom",
+          "picture": "✨"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Что бы ты ___ сказал, я согласен.",
+            "options": [
+              "ни",
+              "нет",
+              "не"
+            ],
+            "correct": 0,
+            "explanation": "НИ."
+          },
+          {
+            "text": "To'g'ri:",
+            "options": [
+              "согласно приказа",
+              "согласно приказом",
+              "согласно приказу"
+            ],
+            "correct": 2,
+            "explanation": "Jo'nalish."
+          },
+          {
+            "text": "___ пришёл, помогай!",
+            "options": [
+              "Раз",
+              "Как бы",
+              "Разве"
+            ],
+            "correct": 0,
+            "explanation": "Modomiki."
+          },
+          {
+            "text": "Он заплакал ___ радости.",
+            "options": [
+              "по",
+              "из",
+              "от"
+            ],
+            "correct": 2,
+            "explanation": "His."
+          },
+          {
+            "text": "Отсюда ___, что…",
+            "options": [
+              "выходит из",
+              "следует",
+              "идёт до"
+            ],
+            "correct": 1,
+            "explanation": "Xulosa."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Mening matnim",
+          "description": "200 so'zli mulohaza yozing, bir kun qo'yib turing va chorak qismini qisqartiring.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "*Сначала* думаем, *потом* пишем, *потом* сокращаем!",
+        "lead": "Bosqichni bitta yaxshi matnga yig'amiz.",
+        "rule": [
+          {
+            "left": "sabab",
+            "right": "от, из, из-за, по"
+          },
+          {
+            "left": "shart",
+            "right": "раз, при условии, если только не"
+          },
+          {
+            "left": "yon berish",
+            "right": "как бы ни, пусть"
+          },
+          {
+            "left": "qisqalik",
+            "right": "решение, приезд"
+          },
+          {
+            "left": "matn",
+            "right": "bitta fikr, bitta xatboshi"
+          }
+        ],
+        "note": "Yaxshi matn shunday: undan endi hech narsani olib tashlab bo'lmaydi.",
+        "examples": [
+          {
+            "text": "Короче говоря, это того стоит.",
+            "translation": "Qisqasi, bunga arziydi.",
+            "picture": "💎"
+          },
+          {
+            "text": "К этому я вернусь позже.",
+            "translation": "Bunga keyinroq qaytaman.",
+            "picture": "🔄"
+          },
+          {
+            "text": "Отсюда следует, что мы правы.",
+            "translation": "Bundan biz haq ekanimiz kelib chiqadi.",
+            "picture": "➡️"
+          }
+        ],
+        "reading": {
+          "title": "Muharrir",
+          "lines": [
+            {
+              "text": "В вашем тексте десять страниц.",
+              "translation": "Matningizda o'n bet bor."
+            },
+            {
+              "text": "Да, он о краткости.",
+              "translation": "Ha, u qisqalik haqida."
+            },
+            {
+              "text": "Можете сократить?",
+              "translation": "Qisqartira olasizmi?"
+            },
+            {
+              "text": "«Пиши коротко». Всё. Теперь мне не хватает девяти страниц!",
+              "translation": "«Qisqa yoz». Bo'ldi. Endi menga to'qqiz bet yetishmayapti!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Yakuniy test",
+      "content": "# Yakuniy test\n\nUchta xatodan keyin test boshidan boshlanadi. Darslarga qaytib takrorlash mumkin.\n\n## Nimani takrorlash kerak\n\n| Darslar | Mavzu |\n| --- | --- |\n| 1–4 | prefikslar va fe'l turi nozikliklari |\n| 5–8 | sifatdosh, ravishdosh, qisqa sifat, otlashtirish |\n| 9–11 | rasmiy predloglar, sabab, so'z tartibi |\n| 12–15 | словно, shart, как бы ни, зато |\n| 16–21 | inkor, тот же, принято, birikmalar, boshqaruv, yuklamalar |\n| 22–28 | munozara, grafik, universitet, bank, iboralar, Rossiya, hislar |\n\nTestdan keyin siz maqola o'qiy olasiz, teng bahslasha olasiz va batafsil matn yoza olasiz.",
+      "words": [
+        {
+          "word": "вызов",
+          "translation": "chaqiriq, sinov",
+          "picture": "🧗"
+        },
+        {
+          "word": "преодолеть",
+          "translation": "yengib o'tmoq",
+          "picture": "💪"
+        },
+        {
+          "word": "награда",
+          "translation": "mukofot",
+          "picture": "🎁"
+        },
+        {
+          "word": "тщательно",
+          "translation": "puxta",
+          "picture": "🔍"
+        },
+        {
+          "word": "сосредоточиться",
+          "translation": "diqqatni jamlamoq",
+          "picture": "🎯"
+        },
+        {
+          "word": "уверенность",
+          "translation": "ishonch",
+          "picture": "🌟"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "Ребёнок вдруг ___.",
+            "options": [
+              "поплакал",
+              "доплакал",
+              "заплакал"
+            ],
+            "correct": 2,
+            "explanation": "Boshlandi."
+          },
+          {
+            "text": "Чай слишком сладкий: ты его ___.",
+            "options": [
+              "посластил до",
+              "пересластил",
+              "недосластил"
+            ],
+            "correct": 1,
+            "explanation": "Ortiqcha."
+          },
+          {
+            "text": "Мы ___ о встрече. (kelishdik)",
+            "options": [
+              "отговорили",
+              "договорились",
+              "договорили"
+            ],
+            "correct": 1,
+            "explanation": "-ся."
+          },
+          {
+            "text": "в доме, ___ у реки",
+            "options": [
+              "стоящем",
+              "стоящий",
+              "стоящего"
+            ],
+            "correct": 0,
+            "explanation": "Kelishik."
+          },
+          {
+            "text": "Qaysi gap to'g'ri?",
+            "options": [
+              "Зная адрес, мы быстро нашли дом.",
+              "Зная адрес, дом быстро нашёлся.",
+              "Зная адрес, нам было легко."
+            ],
+            "correct": 0,
+            "explanation": "Bitta ega."
+          },
+          {
+            "text": "Она похожа ___ бабушку.",
+            "options": [
+              "к",
+              "с",
+              "на"
+            ],
+            "correct": 2,
+            "explanation": "На."
+          },
+          {
+            "text": "решить проблему → решение ___",
+            "options": [
+              "проблемы",
+              "проблему",
+              "проблеме"
+            ],
+            "correct": 0,
+            "explanation": "-ning."
+          },
+          {
+            "text": "вопреки ___",
+            "options": [
+              "советом",
+              "совета",
+              "совету"
+            ],
+            "correct": 2,
+            "explanation": "Jo'nalish."
+          },
+          {
+            "text": "Он молчал ___ вежливости.",
+            "options": [
+              "от",
+              "из",
+              "из-за"
+            ],
+            "correct": 1,
+            "explanation": "Ongli."
+          },
+          {
+            "text": "Кто приехал? —",
+            "options": [
+              "Брат уже приехал дом.",
+              "Брат приехал.",
+              "Приехал брат."
+            ],
+            "correct": 2,
+            "explanation": "Yangi oxirida."
+          },
+          {
+            "text": "Ты говоришь, ___ всё знаешь.",
+            "options": [
+              "будто",
+              "если",
+              "чтобы"
+            ],
+            "correct": 0,
+            "explanation": "Go'yo."
+          },
+          {
+            "text": "___ обещал, сделай!",
+            "options": [
+              "Чтобы",
+              "Разве",
+              "Раз"
+            ],
+            "correct": 2,
+            "explanation": "Modomiki."
+          },
+          {
+            "text": "Где бы он ___ был, он звонит.",
+            "options": [
+              "ни",
+              "же",
+              "не"
+            ],
+            "correct": 0,
+            "explanation": "НИ."
+          },
+          {
+            "text": "Дорого, ___ вкусно!",
+            "options": [
+              "то есть",
+              "причём",
+              "зато"
+            ],
+            "correct": 2,
+            "explanation": "Evaziga."
+          },
+          {
+            "text": "___ не было дома.",
+            "options": [
+              "Мне",
+              "Меня",
+              "Я"
+            ],
+            "correct": 1,
+            "explanation": "Yo'q edi."
+          },
+          {
+            "text": "Мы живём в ___ же доме, что и вы.",
+            "options": [
+              "самом",
+              "таком",
+              "том"
+            ],
+            "correct": 2,
+            "explanation": "O'sha."
+          },
+          {
+            "text": "Здесь не ___ шуметь.",
+            "options": [
+              "приняло",
+              "принять",
+              "принято"
+            ],
+            "correct": 2,
+            "explanation": "Odat."
+          },
+          {
+            "text": "Это не ___ значения.",
+            "options": [
+              "играет",
+              "имеет",
+              "даёт"
+            ],
+            "correct": 1,
+            "explanation": "Значение."
+          },
+          {
+            "text": "___ это правда?! (hayrat)",
+            "options": [
+              "Неужели",
+              "Лишь бы",
+              "Вряд ли"
+            ],
+            "correct": 0,
+            "explanation": "Nahotki."
+          },
+          {
+            "text": "Число выросло ___ 10 до 20.",
+            "options": [
+              "с",
+              "из",
+              "на"
+            ],
+            "correct": 0,
+            "explanation": "Dan … gacha."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "O'zimga xat",
+          "description": "Besh yildan keyingi o'zingizga 200 so'zli xat yozing: nima qila olasiz, nimadan qo'rqasiz, nimani orzu qilasiz.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "*Хорошо то*, что *хорошо* кончается! Но сначала тест.",
+        "lead": "Bu bosqichda o'rganganlaringiz bo'yicha 20 ta savol.",
+        "rule": [
+          {
+            "left": "20 ta savol",
+            "right": "20 daqiqa"
+          },
+          {
+            "left": "3 ta jon",
+            "right": "shoshilmang"
+          },
+          {
+            "left": "keyin",
+            "right": "oxirgi bosqich"
+          }
+        ],
+        "note": "Gapni oxirigacha o'qing: ishora ko'pincha oxirgi so'zda yashiringan.",
+        "examples": [
+          {
+            "text": "Я уверен в успехе.",
+            "translation": "Muvaffaqiyatga ishonaman.",
+            "picture": "🌤️"
+          },
+          {
+            "text": "Мы с этим справимся!",
+            "translation": "Buni uddalaymiz!",
+            "picture": "💪"
+          },
+          {
+            "text": "Снимаю шляпу!",
+            "translation": "Qoyilman!",
+            "picture": "🎩"
+          }
+        ],
+        "reading": {
+          "title": "Imtihon oluvchi",
+          "lines": [
+            {
+              "text": "У вас ровно двадцать минут.",
+              "translation": "Roppa-rosa yigirma daqiqangiz bor."
+            },
+            {
+              "text": "А если я закончу раньше?",
+              "translation": "Oldinroq tugatsam-chi?"
+            },
+            {
+              "text": "Значит, вы что-то пропустили.",
+              "translation": "Demak, biror narsani o'tkazib yuborgansiz."
+            },
+            {
+              "text": "А кто пропустил, тот увидит меня снова!",
+              "translation": "Kim o'tkazib yuborsa, meni yana ko'radi!"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
