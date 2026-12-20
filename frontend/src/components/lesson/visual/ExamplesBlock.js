@@ -6,10 +6,10 @@ import styles from './ExamplesBlock.module.css';
 const BACKGROUNDS = ['#bfe6ff', '#ffdcb5', '#cdf2cf'];
 
 // В курсе языка пример — кнопка: нажали и услышали
-export function ExamplesBlock({ visual, lang, speech }) {
+export function ExamplesBlock({ number = 2, visual, lang, speech }) {
   const { ui } = useLocale();
   return (
-    <Block number={2} title={ui.lesson.visual.examples}>
+    <Block number={number} title={ui.lesson.visual.examples}>
       <ul className={styles.list}>
         {visual.examples.map(({ text, translation, picture }, i) => {
           const isActive = speech.isActive('examples', i);
@@ -31,7 +31,7 @@ export function ExamplesBlock({ visual, lang, speech }) {
                 <strong lang={lang} dir="auto">
                   {text}
                 </strong>{' '}
-                <span dir="auto">{translation}</span>
+                {translation && <span dir="auto">{translation}</span>}
               </span>
             </>
           );

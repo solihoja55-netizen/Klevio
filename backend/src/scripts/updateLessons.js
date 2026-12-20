@@ -2,12 +2,12 @@
 // Приводит уроки курса к файлу из backend/content и сохраняет прогресс учеников.
 // Без --yes только показывает план. --force заменяет и уроки, изменённые в админ-панели.
 // Группы english-all, spanish-all, french-all, german-all и russian-all обновляют все файлы языка,
-// каждый курс в своей транзакции
+// каждый курс в своей транзакции.
+// Обычные курсы: arithmetic, math-all (весь раздел) и courses-all (все)
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { updateLessons } from '../services/lessonUpdateService.js';
-import { lessonFileSchema } from '../validators/lessonFileValidator.js';
-import { chooseFiles, readLessonFile } from './lessonFiles.js';
+import { chooseFiles, readCourseFile } from './lessonFiles.js';
 
 const GROUPS = [
   { action: 'add', text: '+ добавить' },
@@ -51,7 +51,7 @@ try {
   // Сначала проверяем все файлы и только потом подключаемся к базе
   const files = [];
   for (const file of chooseFiles(name)) {
-    files.push(await readLessonFile(file, lessonFileSchema));
+    files.push(await readCourseFile(file));
   }
 
   await connectDB();

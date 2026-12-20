@@ -5,13 +5,13 @@ import { ForeignText } from './ForeignText';
 import styles from './ReadingBlock.module.css';
 
 // Строка, которую сейчас читает голос, подсвечена и в тексте, и в переводе
-export function ReadingBlock({ reading, friend, lang, contentLang, speech }) {
+export function ReadingBlock({ number = 4, reading, friend, lang, contentLang, speech }) {
   const { ui } = useLocale();
   const hasTranslation = reading.lines.some(({ translation }) => translation);
   const getClass = (i) => (speech.isActive('reading', i) ? styles.active : undefined);
 
   return (
-    <Block number={4} title={ui.lesson.visual.reading}>
+    <Block number={number} title={ui.lesson.visual.reading}>
       <div className={styles.reading}>
         <div className={styles.text}>
           <h3 dir="auto">

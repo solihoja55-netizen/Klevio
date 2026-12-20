@@ -3,12 +3,12 @@ import { HERO_THEMES } from '@/components/character/heroThemes';
 import { useLocale } from '@/context/LocaleContext';
 import { useSpeech } from '@/hooks/useSpeech';
 import { getCourseLang } from '@/lib/language';
-import { ChessBoard } from '../ChessBoard';
 import { ContentLanguage, getContentLang } from '../ContentLanguage';
 import { FavoriteButton } from '../FavoriteButton';
-import { Figure, LessonText } from '../LessonText';
 import { AlphabetBlock, getLetters } from './AlphabetBlock';
 import { ExamplesBlock } from './ExamplesBlock';
+import { Explanation, hasExplanation } from './Explanation';
+import { GeneralBlocks } from './GeneralBlocks';
 import { LessonHero } from './LessonHero';
 import { ListeningBlock } from './ListeningBlock';
 import { ReadingBlock } from './ReadingBlock';
@@ -16,8 +16,9 @@ import { RuleBlock } from './RuleBlock';
 import styles from './VisualLesson.module.css';
 import { WordsBlock } from './WordsBlock';
 
-// Урок с оформлением: сцена и пять блоков. Тест, заметка и домашняя работа одинаковы
-// у всех уроков, они остаются в LessonContent
+// Урок с оформлением: сцена и пять блоков. У курсов без track (арифметика) порядок другой,
+// он в GeneralBlocks. Тест, заметка и домашняя работа одинаковы у всех уроков,
+// они остаются в LessonContent
 export function VisualLesson({ lesson, position }) {
   const { ui } = useLocale();
   const t = ui.lesson;
@@ -51,52 +52,46 @@ export function VisualLesson({ lesson, position }) {
         <FavoriteButton lessonId={lesson._id} initialIsFavorite={lesson.isFavorite} />
       </div>
       <div className={styles.blocks} style={{ '--lesson-bg': background, '--lesson-ink': color }}>
-        <div className={`${styles.grid} ${hasLetters ? styles.withAlphabet : ''}`}>
-          <RuleBlock
-            rule={visual.rule}
-            note={visual.note}
-            lang={lang}
-            contentLang={contentLang}
-          />
-          {hasLetters && <AlphabetBlock letters={letters} lang={lang} speech={speech} />}
-          <ExamplesBlock visual={visual} lang={lang} speech={speech} />
-          {words.length > 0 && <WordsBlock words={words} lang={lang} speech={speech} />}
-          <ReadingBlock
-            reading={visual.reading}
-            friend={visual.friend}
-            lang={lang}
-            contentLang={contentLang}
-            speech={speech}
-          />
-          {lang && <ListeningBlock lines={visual.reading.lines} speech={speech} />}
-        </div>
+        {course.track ? (
+          <div className={`${styles.grid} ${hasLetters ? styles.withAlphabet : ''}`}>
+            <RuleBlock
+              rule={visual.rule}
+              note={visual.note}
+              lang={lang}
+              contentLang={contentLang}
+            />
+            {hasLetters && <AlphabetBlock letters={letters} lang={lang} speech={speech} />}
+            <ExamplesBlock visual={visual} lang={lang} speech={speech} />
+            {words.length > 0 && <WordsBlock words={words} lang={lang} speech={speech} />}
+            <ReadingBlock
+              reading={visual.reading}
+              friend={visual.friend}
+              lang={lang}
+              contentLang={contentLang}
+              speech={speech}
+            />
+            {lang && <ListeningBlock lines={visual.reading.lines} speech={speech} />}
+          </div>
+        ) : (
+          <GeneralBlocks lesson={lesson} contentLang={contentLang} speech={speech} />
+        )}
       </div>
-      <Details lesson={lesson} lang={lang} contentLang={contentLang} />
+      {course.track && <Details lesson={lesson} lang={lang} contentLang={contentLang} />}
     </>
   );
 }
 
-// Подробное объяснение. Заголовок в начале текста повторяет название урока, здесь он не нужен
-function Details({ lesson: { content, images, chessPosition }, lang, contentLang }) {
+// Подробное объяснение. Сначала закрыто: главное уже есть в блоках
+function Details({ lesson, lang, contentLang }) {
   const { ui } = useLocale();
-  const t = ui.lesson;
-  const text = content.replace(/^\s*# .*(\n|$)/, '').trim();
-  if (!text && images.length === 0 && !chessPosition) {
+  if (!hasExplanation(lesson)) {
     return null;
   }
   return (
     <details className={styles.details}>
-      <summary>{t.visual.details}</summary>
+      <summary>{ui.lesson.visual.details}</summary>
       <div className={styles.explanation}>
-        {text && (
-          <div lang={contentLang} dir="ltr">
-            <LessonText text={text} lang={lang} contentLang={contentLang} />
-          </div>
-        )}
-        {images.map((image, i) => (
-          <Figure key={i} src={image.url} caption={image.alt} />
-        ))}
-        {chessPosition && <ChessBoard fen={chessPosition} />}
+        <Explanation lesson={lesson} lang={lang} contentLang={contentLang} />
       </div>
     </details>
   );

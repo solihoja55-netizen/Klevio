@@ -5,6 +5,19 @@ import styles from './WordsBlock.module.css';
 
 const SHORT_TEXT = /^[\dA-Za-z✕<>=+]{1,4}$/; // «12» или «we» вместо эмодзи
 
+export function WordPicture({ picture }) {
+  return (
+    picture && (
+      <span
+        className={SHORT_TEXT.test(picture) ? styles.label : styles.emoji}
+        aria-hidden="true"
+      >
+        {picture}
+      </span>
+    )
+  );
+}
+
 // Слова с картинками. Перевод можно скрыть и проверить себя: нажатие открывает его у одного слова
 export function WordsBlock({ words, lang, speech }) {
   const { ui } = useLocale();
@@ -44,14 +57,7 @@ export function WordsBlock({ words, lang, speech }) {
                 className={`${styles.word} ${speech.isActive('words', i) ? styles.active : ''}`}
                 onClick={() => handleClick(i)}
               >
-                {picture && (
-                  <span
-                    className={SHORT_TEXT.test(picture) ? styles.label : styles.emoji}
-                    aria-hidden="true"
-                  >
-                    {picture}
-                  </span>
-                )}
+                <WordPicture picture={picture} />
                 <strong lang={lang}>{word}</strong>{' '}
                 <span
                   className={isCovered ? styles.covered : styles.translation}
