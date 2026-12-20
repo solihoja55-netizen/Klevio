@@ -269,7 +269,7 @@
         },
         {
           "question": "Haýsy derejeden başlamaly?",
-          "answer": "Diller A0-dan, ýagny noldan başlanýar. Derejäni özüňiz saýlap bilersiňiz. Beýleki kurslarda dereje ýok: birinji sapakdan başlaň."
+          "answer": "Diller noldan başlanýar. Derejäni özüňiz saýlap bilersiňiz. Beýleki kurslarda dereje ýok: birinji sapakdan başlaň."
         },
         {
           "question": "Ähli janlary ýitirsem näme bolar?",
@@ -314,9 +314,7 @@
     "other": "Beýleki kurslar",
     "languages": "Dil",
     "levels": "Derejeler",
-    "chooseLevel": "Basgançakda açyk derejäni saýlaň.",
     "allSoon": "Sapaklar entek taýýarlanýar, şonuň üçin derejeler häzirlikçe ýapyk.",
-    "levelSoon": "{level} derejesi entek taýýarlanýar, ony heniz açyp bolmaýar.",
     "tracks": {
       "en": {
         "name": "Iňlis dili",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Noldan başlaýaryn",
-      "A1": "Käbir sözleri bilýärin",
-      "A2": "Ýönekeý sözlemler bilen gepleýärin",
-      "B1": "Özüm we meýilnamalarym barada aýdýaryn",
-      "B2": "Köp temada erkin gepleşýärin",
-      "C1": "Takyk we owadan geplemek isleýärin"
+      "A0": {
+        "name": "Men täze başlaýaryn",
+        "about": "Harplardan we ilkinji sözlerden başlaryn"
+      },
+      "A1": {
+        "name": "Birnäçe ýönekeý söz bilýärin",
+        "about": "Salamlaşýaryn, sanaýaryn, zatlaryň adyny aýdýaryn"
+      },
+      "A2": {
+        "name": "Ýönekeý gürrüňi dowam etdirip bilýärin",
+        "about": "Özüm, maşgalam we meýilnamalarym barada aýdýaryn"
+      },
+      "B1": {
+        "name": "Dürli temalarda gürleşip bilýärin",
+        "about": "Wakalary we öz pikirimi aýdýaryn"
+      },
+      "B2": {
+        "name": "Köp temany giňişleýin ara alyp maslahatlaşyp bilýärin",
+        "about": "Jedelleşýärin, hat we düzme ýazýaryn"
+      },
+      "C1": {
+        "name": "Erkin diýen ýaly gepleýärin",
+        "about": "Takyk we owadan geplemek isleýärin"
+      }
+    },
+    "replies": {
+      "start": "Örän gowy! Iň başyndan başlarys.",
+      "good": "Gowy saýlaw!",
+      "soon": "Bu sapaklar entek taýýarlanýar. Başga dereje saýlaň."
     }
   },
   "course": {

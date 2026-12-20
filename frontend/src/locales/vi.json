@@ -269,7 +269,7 @@
         },
         {
           "question": "Nên bắt đầu từ trình độ nào?",
-          "answer": "Ngoại ngữ bắt đầu từ A0, tức là từ con số không. Bạn có thể tự chọn trình độ. Các khóa học khác không chia trình độ: hãy bắt đầu từ bài học đầu tiên."
+          "answer": "Ngoại ngữ bắt đầu từ con số không. Bạn có thể tự chọn trình độ. Các khóa học khác không chia trình độ: hãy bắt đầu từ bài học đầu tiên."
         },
         {
           "question": "Nếu mất hết mạng thì sao?",
@@ -313,9 +313,7 @@
     "other": "Khóa học khác",
     "languages": "Ngôn ngữ",
     "levels": "Trình độ",
-    "chooseLevel": "Chọn trình độ đang mở trên bậc thang.",
     "allSoon": "Bài học đang được chuẩn bị nên các trình độ tạm thời chưa mở.",
-    "levelSoon": "Trình độ {level} đang được chuẩn bị, chưa mở được.",
     "tracks": {
       "en": {
         "name": "Tiếng Anh",
@@ -339,12 +337,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Bắt đầu từ con số không",
-      "A1": "Biết một vài từ",
-      "A2": "Nói được câu đơn giản",
-      "B1": "Kể được về bản thân và kế hoạch",
-      "B2": "Trò chuyện thoải mái về nhiều chủ đề",
-      "C1": "Muốn nói chính xác và hay"
+      "A0": {
+        "name": "Tôi mới bắt đầu",
+        "about": "Bắt đầu từ chữ cái và những từ đầu tiên"
+      },
+      "A1": {
+        "name": "Tôi biết vài từ đơn giản",
+        "about": "Chào hỏi, đếm, gọi tên đồ vật"
+      },
+      "A2": {
+        "name": "Tôi có thể trò chuyện đơn giản",
+        "about": "Nói về bản thân, gia đình và kế hoạch"
+      },
+      "B1": {
+        "name": "Tôi có thể nói về nhiều chủ đề",
+        "about": "Kể chuyện và nêu ý kiến của mình"
+      },
+      "B2": {
+        "name": "Tôi có thể bàn chi tiết về hầu hết các chủ đề",
+        "about": "Tranh luận, viết thư và bài luận"
+      },
+      "C1": {
+        "name": "Tôi nói gần như trôi chảy",
+        "about": "Muốn nói chính xác và hay"
+      }
+    },
+    "replies": {
+      "start": "Tuyệt! Ta bắt đầu từ đầu nhé.",
+      "good": "Lựa chọn tốt!",
+      "soon": "Các bài học này đang được chuẩn bị. Hãy chọn trình độ khác."
     }
   },
   "course": {

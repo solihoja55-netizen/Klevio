@@ -269,7 +269,7 @@
         },
         {
           "question": "Qaysi darajadan boshlash kerak?",
-          "answer": "Tillar A0 dan, ya’ni noldan boshlanadi. Darajani o‘zingiz tanlashingiz mumkin. Boshqa kurslarda daraja yo‘q: birinchi darsdan boshlang."
+          "answer": "Tillar noldan boshlanadi. Darajani o‘zingiz tanlashingiz mumkin. Boshqa kurslarda daraja yo‘q: birinchi darsdan boshlang."
         },
         {
           "question": "Hamma jonlar tugasa nima bo‘ladi?",
@@ -314,9 +314,7 @@
     "other": "Boshqa kurslar",
     "languages": "Til",
     "levels": "Darajalar",
-    "chooseLevel": "Zinadan ochiq darajani tanlang.",
     "allSoon": "Darslar hali tayyorlanmoqda, shuning uchun darajalar yopiq.",
-    "levelSoon": "{level} darajasi hali tayyorlanmoqda, uni hozircha ochib bo‘lmaydi.",
     "tracks": {
       "en": {
         "name": "Ingliz tili",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Noldan boshlayman",
-      "A1": "Ayrim so‘zlarni bilaman",
-      "A2": "Oddiy iboralar bilan gapiraman",
-      "B1": "O‘zim va rejalarim haqida gapira olaman",
-      "B2": "Ko‘p mavzularda erkin suhbatlashaman",
-      "C1": "Aniq va chiroyli gapirmoqchiman"
+      "A0": {
+        "name": "Men yangi boshlovchiman",
+        "about": "Harflar va ilk so‘zlardan boshlayman"
+      },
+      "A1": {
+        "name": "Bir nechta oddiy so‘zni bilaman",
+        "about": "Salomlashaman, sanayman, narsalarni aytaman"
+      },
+      "A2": {
+        "name": "Oddiy suhbatni davom ettira olaman",
+        "about": "O‘zim, oilam va rejalarim haqida gapiraman"
+      },
+      "B1": {
+        "name": "Turli mavzularda gaplasha olaman",
+        "about": "Voqealar va fikrimni aytib beraman"
+      },
+      "B2": {
+        "name": "Ko‘p mavzularni batafsil muhokama qila olaman",
+        "about": "Bahslashaman, xat va insho yozaman"
+      },
+      "C1": {
+        "name": "Deyarli erkin gapiraman",
+        "about": "Aniq va chiroyli gapirmoqchiman"
+      }
+    },
+    "replies": {
+      "start": "Ajoyib! Eng boshidan boshlaymiz.",
+      "good": "Yaxshi tanlov!",
+      "soon": "Bu darslar hali tayyorlanmoqda. Boshqa darajani tanlang."
     }
   },
   "course": {

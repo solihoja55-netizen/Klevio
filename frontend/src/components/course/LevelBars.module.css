@@ -1,0 +1,33 @@
+.bars {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.bars i {
+  width: 5px;
+  height: 9px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.bars i:nth-child(2) {
+  height: 15px;
+}
+
+.bars i:nth-child(3) {
+  height: 21px;
+}
+
+.bars i:nth-child(4) {
+  height: 27px;
+}
+
+.bars i:nth-child(5) {
+  height: 33px;
+}
+
+.bars .on {
+  background: var(--accent);
+}

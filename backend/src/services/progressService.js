@@ -5,7 +5,7 @@ import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
-import { getTitle, getTranslation, titleFields } from '../utils/translations.js';
+import { getStudentTitle, getTranslation, titleFields } from '../utils/translations.js';
 import {
   findVisibleCourse,
   onlyStudentCourses,
@@ -150,7 +150,7 @@ export async function listOpenLessons(userId, { locale = 'ru', withWords = false
     return findOpenLessons(progress, own).open.map((lesson) => ({
       lesson: {
         _id: lesson._id,
-        title: getTitle(lesson, locale),
+        title: getStudentTitle(lesson, locale),
         ...(withWords && { words: getTranslation(lesson, locale)?.words ?? lesson.words }),
       },
       course: { _id, title, track, category },

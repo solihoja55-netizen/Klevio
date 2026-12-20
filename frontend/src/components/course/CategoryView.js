@@ -58,7 +58,7 @@ export function CategoryView({ slug }) {
   return <CategoryCourses category={category} courses={courses.data} total={courses.meta.total} />;
 }
 
-// Языки стоят на лестнице уровней, остальные курсы — на карточках
+// У языков выбирают уровень, остальные курсы стоят на карточках
 function CategoryCourses({ category, courses, total }) {
   const { ui, fill, plural, getName } = useLocale();
   const t = ui.category;
@@ -66,11 +66,11 @@ function CategoryCourses({ category, courses, total }) {
   const hero = getCategoryHero(category.slug);
   const trackCourses = courses.filter(({ track }) => hasFlag(track));
   const otherCourses = courses.filter(({ track }) => !hasFlag(track));
-  const hasLadder = trackCourses.length > 0;
+  const hasLevels = trackCourses.length > 0;
 
   return (
     <>
-      {hasLadder ? (
+      {hasLevels ? (
         <LevelPicker courses={trackCourses} back={BACK} />
       ) : (
         <Banner hero={hero} back={BACK} title={getName(category.name)}>
@@ -81,7 +81,7 @@ function CategoryCourses({ category, courses, total }) {
       )}
       {otherCourses.length > 0 && (
         <Section>
-          {hasLadder && <h2>{t.other}</h2>}
+          {hasLevels && <h2>{t.other}</h2>}
           <CourseGrid
             courses={otherCourses}
             total={total - trackCourses.length}

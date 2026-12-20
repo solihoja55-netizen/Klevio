@@ -269,7 +269,7 @@
         },
         {
           "question": "Por qual nível começar?",
-          "answer": "Os idiomas começam no A0, ou seja, do zero. Você pode escolher o nível. Os outros cursos não têm níveis: comece pela primeira lição."
+          "answer": "Os idiomas começam do zero. Você pode escolher o nível. Os outros cursos não têm níveis: comece pela primeira lição."
         },
         {
           "question": "O que acontece se eu perder todas as vidas?",
@@ -314,9 +314,7 @@
     "other": "Outros cursos",
     "languages": "Idioma",
     "levels": "Níveis",
-    "chooseLevel": "Escolha um nível aberto na escada.",
     "allSoon": "As lições estão sendo preparadas, por isso os níveis ainda estão fechados.",
-    "levelSoon": "O nível {level} está sendo preparado e ainda não pode ser aberto.",
     "tracks": {
       "en": {
         "name": "Inglês",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Começo do zero",
-      "A1": "Conheço algumas palavras",
-      "A2": "Falo com frases simples",
-      "B1": "Falo de mim e dos meus planos",
-      "B2": "Converso bem sobre muitos assuntos",
-      "C1": "Quero falar com precisão e elegância"
+      "A0": {
+        "name": "Sou iniciante",
+        "about": "Vou começar pelas letras e primeiras palavras"
+      },
+      "A1": {
+        "name": "Conheço algumas palavras simples",
+        "about": "Cumprimento, conto e digo o nome das coisas"
+      },
+      "A2": {
+        "name": "Consigo manter uma conversa simples",
+        "about": "Falo de mim, da família e dos meus planos"
+      },
+      "B1": {
+        "name": "Consigo conversar sobre vários assuntos",
+        "about": "Conto histórias e dou minha opinião"
+      },
+      "B2": {
+        "name": "Consigo discutir a maioria dos assuntos em detalhe",
+        "about": "Debato, escrevo cartas e redações"
+      },
+      "C1": {
+        "name": "Falo quase fluentemente",
+        "about": "Quero falar com precisão e elegância"
+      }
+    },
+    "replies": {
+      "start": "Ótimo! Vamos começar do início.",
+      "good": "Boa escolha!",
+      "soon": "Estas lições estão sendo preparadas. Escolha outro nível."
     }
   },
   "course": {

@@ -5,7 +5,7 @@ import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { shuffle } from '../utils/shuffle.js';
-import { getTitle, getTranslation } from '../utils/translations.js';
+import { getStudentTitle, getTranslation } from '../utils/translations.js';
 import { changeDiamonds } from './diamondService.js';
 import { getPublicCourse } from './courseService.js';
 import { getLessonForStudent } from './progressService.js';
@@ -190,7 +190,7 @@ export async function getTestInfo(userId, testId, locale) {
     _id: test._id,
     timeLimit: test.timeLimit,
     questionCount: test.questions.length,
-    lesson: { _id: lesson._id, title: getTitle(lesson, locale) },
+    lesson: { _id: lesson._id, title: getStudentTitle(lesson, locale) },
     course: { _id, title, category },
     activeAttemptId: attempt?.status === 'active' ? attempt._id : null,
   };

@@ -269,7 +269,7 @@
         },
         {
           "question": "Mulai dari tingkat mana?",
-          "answer": "Bahasa dimulai dari A0, yaitu dari nol. Kamu bisa memilih tingkat sendiri. Kursus lain tidak punya tingkat: mulailah dari pelajaran pertama."
+          "answer": "Bahasa dimulai dari nol. Kamu bisa memilih tingkat sendiri. Kursus lain tidak punya tingkat: mulailah dari pelajaran pertama."
         },
         {
           "question": "Bagaimana jika semua nyawa habis?",
@@ -313,9 +313,7 @@
     "other": "Kursus lain",
     "languages": "Bahasa",
     "levels": "Tingkat",
-    "chooseLevel": "Pilih tingkat yang terbuka di tangga.",
     "allSoon": "Pelajaran masih disiapkan, jadi tingkatnya masih tertutup.",
-    "levelSoon": "Tingkat {level} masih disiapkan dan belum bisa dibuka.",
     "tracks": {
       "en": {
         "name": "Bahasa Inggris",
@@ -339,12 +337,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Mulai dari nol",
-      "A1": "Tahu beberapa kata",
-      "A2": "Bicara dengan kalimat sederhana",
-      "B1": "Bercerita tentang diri dan rencana",
-      "B2": "Lancar membahas banyak topik",
-      "C1": "Ingin berbicara tepat dan indah"
+      "A0": {
+        "name": "Saya pemula",
+        "about": "Mulai dari huruf dan kata-kata pertama"
+      },
+      "A1": {
+        "name": "Saya tahu beberapa kata sederhana",
+        "about": "Menyapa, berhitung, menyebut nama benda"
+      },
+      "A2": {
+        "name": "Saya bisa mengobrol sederhana",
+        "about": "Bercerita tentang diri, keluarga, dan rencana"
+      },
+      "B1": {
+        "name": "Saya bisa membahas berbagai topik",
+        "about": "Bercerita dan menyampaikan pendapat"
+      },
+      "B2": {
+        "name": "Saya bisa membahas sebagian besar topik secara rinci",
+        "about": "Berdebat, menulis surat dan esai"
+      },
+      "C1": {
+        "name": "Saya berbicara hampir lancar",
+        "about": "Ingin berbicara tepat dan indah"
+      }
+    },
+    "replies": {
+      "start": "Bagus! Kita mulai dari paling awal.",
+      "good": "Pilihan bagus!",
+      "soon": "Pelajaran ini masih disiapkan. Pilih tingkat lain."
     }
   },
   "course": {

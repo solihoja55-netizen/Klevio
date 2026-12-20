@@ -1,14 +1,17 @@
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { Character } from '@/components/character/Character';
+import { Button } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
 import { useLocale } from '@/context/LocaleContext';
+import { LEVELS } from '@/lib/levels';
 import { BackLink } from './BackLink';
 import { Flag, LANGUAGES } from './Flag';
+import { LevelBars } from './LevelBars';
 import styles from './LevelPicker.module.css';
 import { StatusTag } from './StatusTag';
 
-// Выбор языка и лестница уровней
+// Выбор языка и уровня
 export function LevelPicker({ courses, back }) {
   const { ui } = useLocale();
   const t = ui.category;
@@ -17,12 +20,9 @@ export function LevelPicker({ courses, back }) {
   // Язык хранится в адресе: ?track=es. Он не сбросится, если вернуться сюда со страницы курса
   const wanted = useSearchParams().get('track');
   const track = tracks.includes(wanted) ? wanted : tracks[0];
-  const levels = courses
-    .filter((course) => course.track === track)
-    .sort((a, b) => a.level.localeCompare(b.level)); // A0, A1, A2, B1, B2, C1
 
   return (
-    <Section tone="primary">
+    <Section>
       <BackLink {...back} />
       {tracks.length > 1 && (
         <div className={styles.tracks} role="group" aria-label={t.languages}>
@@ -40,64 +40,95 @@ export function LevelPicker({ courses, back }) {
           ))}
         </div>
       )}
-      <div className={styles.title}>
-        <Flag track={track} size="big" />
-        <h1>{t.tracks[track].title}</h1>
-      </div>
-      {/* key: у другого языка подсказка под лестницей начинается заново */}
-      <Ladder key={track} levels={levels} />
+      {/* key: у другого языка выбор начинается заново */}
+      <Levels
+        key={track}
+        title={t.tracks[track].title}
+        courses={courses.filter((course) => course.track === track)}
+      />
     </Section>
   );
 }
 
-function Ladder({ levels }) {
-  const { ui, fill } = useLocale();
+// Вопрос задаёт Лампик, он же отвечает на выбор. Курс открывает кнопка «Продолжить»
+function Levels({ title, courses }) {
+  const { ui } = useLocale();
   const t = ui.category;
-  const [closedLevel, setClosedLevel] = useState(null);
-  const hasOpen = levels.some(({ status }) => status === 'published');
-  const hint = hasOpen ? t.chooseLevel : t.allSoon;
+  const router = useRouter();
+  const [chosen, setChosen] = useState(null);
+  const [reply, setReply] = useState('');
+  const hasOpen = courses.some(({ status }) => status === 'published');
+
+  // Уровень «Скоро» выбрать нельзя: герой только объясняет почему
+  function choose(course) {
+    const isOpen = course.status === 'published';
+    setChosen(isOpen ? course : null);
+    if (isOpen) {
+      setReply(course.level === LEVELS[0].code ? t.replies.start : t.replies.good);
+    } else {
+      setReply(t.replies.soon);
+    }
+  }
 
   return (
-    <>
-      <ol className={styles.ladder} aria-label={t.levels}>
-        {levels.map((course, i) => (
-          // --step: номер ступени, от него зависят её высота и ширина
-          <li key={course._id} style={{ '--step': i }}>
-            <Step course={course} onClosedClick={() => setClosedLevel(course.level)} />
-          </li>
-        ))}
-      </ol>
-      <p className={styles.hint} aria-live="polite">
-        {closedLevel ? fill(t.levelSoon, { level: closedLevel }) : hint}
-      </p>
-    </>
+    <div className={styles.levels}>
+      <div className={styles.ask}>
+        <Character hero="bulb" state="talking" className={styles.helper} decorative />
+        <div className={styles.bubble}>
+          <h1 className={reply ? styles.small : undefined}>{title}</h1>
+          <p role="status">{reply}</p>
+        </div>
+      </div>
+      {!hasOpen && <p className={styles.hint}>{t.allSoon}</p>}
+      <ul className={styles.list} aria-label={t.levels}>
+        {LEVELS.map(({ code, hero }) => {
+          const course = courses.find(({ level }) => level === code);
+          return (
+            course && (
+              <li key={code}>
+                <Level
+                  course={course}
+                  hero={hero}
+                  isChosen={course === chosen}
+                  onClick={() => choose(course)}
+                />
+              </li>
+            )
+          );
+        })}
+      </ul>
+      <div className={styles.next}>
+        <Button disabled={!chosen} onClick={() => router.push(`/courses/${chosen._id}`)}>
+          {ui.course.continue}
+        </Button>
+      </div>
+    </div>
   );
 }
 
-// Открытый уровень — ссылка. Уровень «Скоро» — кнопка: страницу не открывает, а показывает пояснение
-function Step({ course, onClosedClick }) {
+function Level({ course, hero, isChosen, onClick }) {
   const { ui } = useLocale();
-  const t = ui.category;
+  const { name, about } = ui.category.languageLevels[course.level];
   const isOpen = course.status === 'published';
 
-  const content = (
-    <>
-      <strong className={styles.level}>{course.level}</strong>
-      <span className={styles.about}>{t.languageLevels[course.level]}</span>
-      <StatusTag isOpen={isOpen} />
-    </>
-  );
-
-  if (isOpen) {
-    return (
-      <Link href={`/courses/${course._id}`} className={`${styles.step} ${styles.open}`}>
-        {content}
-      </Link>
-    );
-  }
   return (
-    <button type="button" className={styles.step} onClick={onClosedClick}>
-      {content}
+    <button
+      type="button"
+      className={`${styles.level} ${isOpen ? '' : styles.soon}`}
+      aria-pressed={isChosen}
+      onClick={onClick}
+    >
+      <LevelBars level={course.level} />
+      <span className={styles.text}>
+        <strong>{name}</strong>
+        <small>{about}</small>
+      </span>
+      {!isOpen && (
+        <span className={styles.tag}>
+          <StatusTag isOpen={false} />
+        </span>
+      )}
+      <Character hero={hero} className={styles.hero} decorative />
     </button>
   );
 }

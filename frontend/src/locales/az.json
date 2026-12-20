@@ -269,7 +269,7 @@
         },
         {
           "question": "Hansı səviyyədən başlamalı?",
-          "answer": "Dillər A0-dan, yəni sıfırdan başlayır. Səviyyəni özünüz seçə bilərsiniz. Başqa kurslarda səviyyə yoxdur: birinci dərsdən başlayın."
+          "answer": "Dillər sıfırdan başlayır. Səviyyəni özünüz seçə bilərsiniz. Başqa kurslarda səviyyə yoxdur: birinci dərsdən başlayın."
         },
         {
           "question": "Bütün canları itirsəm, nə olar?",
@@ -314,9 +314,7 @@
     "other": "Başqa kurslar",
     "languages": "Dil",
     "levels": "Səviyyələr",
-    "chooseLevel": "Pilləkəndə açıq səviyyəni seçin.",
     "allSoon": "Dərslər hələ hazırlanır, ona görə səviyyələr hələlik bağlıdır.",
-    "levelSoon": "{level} səviyyəsi hələ hazırlanır, onu açmaq olmur.",
     "tracks": {
       "en": {
         "name": "İngilis dili",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Sıfırdan başlayıram",
-      "A1": "Ayrı-ayrı sözləri bilirəm",
-      "A2": "Sadə cümlələrlə danışıram",
-      "B1": "Özüm və planlarım haqqında danışıram",
-      "B2": "Bir çox mövzuda sərbəst danışıram",
-      "C1": "Dəqiq və gözəl danışmaq istəyirəm"
+      "A0": {
+        "name": "Mən yeni başlayıram",
+        "about": "Hərflərdən və ilk sözlərdən başlayacağam"
+      },
+      "A1": {
+        "name": "Bir neçə sadə söz bilirəm",
+        "about": "Salamlaşıram, sayıram, əşyaların adını deyirəm"
+      },
+      "A2": {
+        "name": "Sadə söhbəti davam etdirə bilirəm",
+        "about": "Özüm, ailəm və planlarım haqqında danışıram"
+      },
+      "B1": {
+        "name": "Müxtəlif mövzularda danışa bilirəm",
+        "about": "Hekayələr və öz fikrimi danışıram"
+      },
+      "B2": {
+        "name": "Əksər mövzuları ətraflı müzakirə edə bilirəm",
+        "about": "Mübahisə edirəm, məktub və esse yazıram"
+      },
+      "C1": {
+        "name": "Demək olar ki, sərbəst danışıram",
+        "about": "Dəqiq və gözəl danışmaq istəyirəm"
+      }
+    },
+    "replies": {
+      "start": "Əla! Ən əvvəldən başlayaq.",
+      "good": "Yaxşı seçim!",
+      "soon": "Bu dərslər hələ hazırlanır. Başqa səviyyə seçin."
     }
   },
   "course": {

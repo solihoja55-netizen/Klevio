@@ -11,6 +11,7 @@ import { GENERAL_LEVELS, TRACK_LEVELS, TRACKS } from '../utils/courseOptions.js'
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import {
+  getStudentTitle,
   getTitle,
   getTranslationStates,
   titleFields,
@@ -200,7 +201,7 @@ export async function getPublicCourse(id, locale) {
     category,
     lessons: lessons.map((lesson) => ({
       _id: lesson._id,
-      title: getTitle(lesson, locale),
+      title: getStudentTitle(lesson, locale),
       order: lesson.order,
     })),
   };

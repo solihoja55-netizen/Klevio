@@ -2,7 +2,7 @@ import { listForStudent } from '../services/assignmentService.js';
 import { getPublicCourse } from '../services/courseService.js';
 import * as progressService from '../services/progressService.js';
 import { getTestSummary } from '../services/testService.js';
-import { getTranslation, translate } from '../utils/translations.js';
+import { getStudentTitle, getTranslation, translate } from '../utils/translations.js';
 
 export async function enroll(req, res) {
   const { progress, created } = await progressService.enroll(req.user._id, req.params.id);
@@ -24,6 +24,7 @@ export async function getLesson(req, res) {
   res.json({
     data: {
       ...translate(req.lesson, req.locale),
+      title: getStudentTitle(req.lesson, req.locale),
       // null: перевода нет, урок на языке оригинала
       contentLocale: getTranslation(req.lesson, req.locale) ? req.locale : null,
       isCompleted,

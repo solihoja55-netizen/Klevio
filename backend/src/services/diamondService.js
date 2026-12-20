@@ -4,7 +4,7 @@ import { ShopItem } from '../models/ShopItem.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
-import { getTitle, titleFields } from '../utils/translations.js';
+import { getStudentTitle, titleFields } from '../utils/translations.js';
 
 // Единственное место, где меняются алмазы. Вызывать только внутри runInTransaction:
 // тогда баланс и запись в истории сохранятся вместе.
@@ -49,7 +49,7 @@ async function findTitles(transactions, locale) {
   return new Map([
     ...attempts.map((attempt) => [
       attempt.id,
-      attempt.lessonId && getTitle(attempt.lessonId, locale),
+      attempt.lessonId && getStudentTitle(attempt.lessonId, locale),
     ]),
     ...items.map((item) => [item.id, item.name]),
   ]);
