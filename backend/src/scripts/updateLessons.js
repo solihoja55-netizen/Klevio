@@ -1,7 +1,8 @@
 // Запуск: npm run update-lessons -- english-a0
 // Приводит уроки курса к файлу из backend/content и сохраняет прогресс учеников.
 // Без --yes только показывает план. --force заменяет и уроки, изменённые в админ-панели.
-// english-all, spanish-all и french-all обновляют все файлы языка, каждый курс в своей транзакции
+// Группы english-all, spanish-all, french-all, german-all и russian-all обновляют все файлы языка,
+// каждый курс в своей транзакции
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { updateLessons } from '../services/lessonUpdateService.js';

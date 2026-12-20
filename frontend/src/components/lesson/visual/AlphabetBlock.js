@@ -20,6 +20,12 @@ export function getLetters({ _id, course, visual }) {
   return letters.map((letter) => alphabet.find((item) => item.letter === letter) ?? { letter });
 }
 
+// «Aa». У немецкой ß нет заглавной пары, её пишем один раз
+function getPair(letter) {
+  const small = letter.toLowerCase();
+  return small === letter ? letter : letter + small;
+}
+
 // Карточка — кнопка: нажали и услышали букву. Название буквы есть только на языках,
 // которые записаны в alphabets.json
 export function AlphabetBlock({ letters, lang, speech }) {
@@ -36,10 +42,7 @@ export function AlphabetBlock({ letters, lang, speech }) {
               className={`${styles.letter} ${speech.isActive('alphabet', i) ? styles.active : ''}`}
               onClick={() => speech.play('alphabet', [letter.toLowerCase()], i)}
             >
-              <strong lang={lang}>
-                {letter}
-                {letter.toLowerCase()}
-              </strong>
+              <strong lang={lang}>{getPair(letter)}</strong>
               {name && <span>{name}</span>}
             </button>
           </li>

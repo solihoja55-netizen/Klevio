@@ -22,8 +22,26 @@ const FILES = {
   'french-b1': { track: 'fr', level: 'B1' },
   'french-b2': { track: 'fr', level: 'B2' },
   'french-c1': { track: 'fr', level: 'C1' },
+  'german-a0': { track: 'de', level: 'A0' },
+  'german-a1': { track: 'de', level: 'A1' },
+  'german-a2': { track: 'de', level: 'A2' },
+  'german-b1': { track: 'de', level: 'B1' },
+  'german-b2': { track: 'de', level: 'B2' },
+  'german-c1': { track: 'de', level: 'C1' },
+  'russian-a0': { track: 'ru', level: 'A0' },
+  'russian-a1': { track: 'ru', level: 'A1' },
+  'russian-a2': { track: 'ru', level: 'A2' },
+  'russian-b1': { track: 'ru', level: 'B1' },
+  'russian-b2': { track: 'ru', level: 'B2' },
+  'russian-c1': { track: 'ru', level: 'C1' },
 };
-const GROUPS = { 'english-all': 'en', 'spanish-all': 'es', 'french-all': 'fr' };
+const GROUPS = {
+  'english-all': 'en',
+  'spanish-all': 'es',
+  'french-all': 'fr',
+  'german-all': 'de',
+  'russian-all': 'ru',
+};
 
 // path — путь внутри backend/content, например translations/english-a0.uz
 function getFileUrl(path) {

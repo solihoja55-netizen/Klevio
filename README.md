@@ -153,14 +153,16 @@ npm run seed
 
 ### Готовые уроки языков
 
-В папке `backend/content` лежат уроки с тестами и заданиями. Английский: `english-a0`, `english-a1`, `english-a2` (по 30 уроков), `english-b1`, `english-b2`, `english-c1` (по 15). Испанский: `spanish-a0` (30). Французский: `french-a0` (15). Сначала выполните `npm run seed`, чтобы появились курсы, затем:
+В папке `backend/content` лежат уроки с тестами и заданиями. Английский (`english-a0` … `english-c1`), испанский (`spanish-a0` … `spanish-c1`) и французский (`french-a0` … `french-c1`): шесть уровней, по 30 уроков в каждом. Для немецкого (`german-a0` … `german-c1`) и русского (`russian-a0` … `russian-c1`) команды готовы, но файлов ещё нет: команда так и напишет и ничего не изменит. Сначала выполните `npm run seed`, чтобы появились курсы, затем:
 
 ```bash
 npm run import-lessons -- english-a1   # один курс
 npm run import-lessons -- english-all  # все шесть
 npm run import-lessons -- spanish-a0   # один испанский курс
 npm run import-lessons -- spanish-all  # все испанские файлы, которые уже есть
-npm run import-lessons -- french-a0    # французский, есть и french-all
+npm run import-lessons -- french-all   # французский
+npm run import-lessons -- german-all   # немецкий
+npm run import-lessons -- russian-all  # русский
 ```
 
 Скрипт сначала проверяет весь файл, потом записывает курс целиком или не записывает совсем. Если в курсе уже есть хотя бы один урок, курс не меняется. Описание заполняется, только если оно пустое. Статус остаётся прежним: откройте курс кнопкой «Опубликовать» в админ-панели.
@@ -186,7 +188,7 @@ npm run update-lessons -- english-a0 --force  # план, где правки а
 ```bash
 npm run import-translations -- english-a0 uz   # один курс
 npm run import-translations -- english-all uz  # все английские переводы, которые уже есть
-npm run import-translations -- spanish-all uz  # то же для испанского
+npm run import-translations -- spanish-all uz  # то же для испанского, есть и french-all, german-all, russian-all
 ```
 
 Сначала загрузите сами уроки (`import-lessons`). Скрипт проверяет весь файл, потом записывает перевод курса одной транзакцией. Русские уроки, прогресс и попытки не меняются. Повторный запуск обновляет перевод.
