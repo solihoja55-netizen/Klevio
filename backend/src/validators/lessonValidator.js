@@ -58,7 +58,7 @@ const visual = z.object(
     note: line('Подсказка', 200),
     // Буквы, которые учат в уроке: ['A', 'B']. Есть только в уроках алфавита
     letters: list(line('Буква', 4), 'Буквы', 60).optional(),
-    figure: lessonFigureSchema.optional(), // рисунок к уроку математики
+    figure: lessonFigureSchema.optional(), // рисунок или окно с кодом
     examples: list(
       z.object(
         { text: line('Пример', 200), translation: visualTranslation, picture },

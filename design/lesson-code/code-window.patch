@@ -1,0 +1,840 @@
+diff --git a/backend/src/models/Lesson.js b/backend/src/models/Lesson.js
+index 24beabf..0dab417 100644
+--- a/backend/src/models/Lesson.js
++++ b/backend/src/models/Lesson.js
+@@ -22,7 +22,7 @@ const visualSchema = new Schema(
+     note: String, // что важно запомнить
+     // Буквы урока. default: undefined — в остальных уроках пустой список не появится
+     letters: { type: [String], default: undefined },
+-    // Рисунок: { type: "grid", rows, … }. У каждого вида свои поля, их проверяет lessonFigureValidator
++    // Рисунок или код: { type: "grid", rows, … }. У каждого вида свои поля, их проверяет lessonFigureValidator
+     figure: Schema.Types.Mixed,
+     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
+     reading: {
+diff --git a/backend/src/validators/lessonFigureValidator.js b/backend/src/validators/lessonFigureValidator.js
+index 2ddfa6b..bc03f62 100644
+--- a/backend/src/validators/lessonFigureValidator.js
++++ b/backend/src/validators/lessonFigureValidator.js
+@@ -1,6 +1,7 @@
+ import { z } from 'zod';
+ 
+-// Рисунок к уроку математики: visual.figure. Рисует его LessonFigure на фронтенде
++// Рисунок к уроку математики или код к уроку IT: visual.figure.
++// На фронтенде рисунок показывает LessonFigure, код показывает CodeWindow
+ const whole = (min, max) => z.number().int().min(min).max(max);
+ const coordinate = z.number().min(-1000).max(1000);
+ const text = z.string().trim().min(1).max(30);
+@@ -91,6 +92,14 @@ export const lessonFigureSchema = z.discriminatedUnion(
+         .max(10)
+         .optional(),
+     }),
++    // html и js ученик меняет и запускает прямо в уроке. Остальное показываем с готовым output
++    z.strictObject({
++      type: z.literal('code'),
++      language: z.enum(['html', 'js', 'jsx', 'python', 'sql', 'shell', 'json', 'text']),
++      file: z.string().trim().min(1).max(40),
++      code: z.string().min(1).max(4000),
++      output: z.string().min(1).max(2000).optional(),
++    }),
+   ],
+   'Неизвестный вид рисунка',
+ );
+diff --git a/backend/src/validators/lessonValidator.js b/backend/src/validators/lessonValidator.js
+index 2153481..8abc5b6 100644
+--- a/backend/src/validators/lessonValidator.js
++++ b/backend/src/validators/lessonValidator.js
+@@ -58,7 +58,7 @@ const visual = z.object(
+     note: line('Подсказка', 200),
+     // Буквы, которые учат в уроке: ['A', 'B']. Есть только в уроках алфавита
+     letters: list(line('Буква', 4), 'Буквы', 60).optional(),
+-    figure: lessonFigureSchema.optional(), // рисунок к уроку математики
++    figure: lessonFigureSchema.optional(), // рисунок или окно с кодом
+     examples: list(
+       z.object(
+         { text: line('Пример', 200), translation: visualTranslation, picture },
+diff --git a/frontend/src/components/lesson/visual/CodeWindow.js b/frontend/src/components/lesson/visual/CodeWindow.js
+new file mode 100644
+index 0000000..4883167
+--- /dev/null
++++ b/frontend/src/components/lesson/visual/CodeWindow.js
+@@ -0,0 +1,86 @@
++import { useEffect, useId, useState } from 'react';
++import { useLocale } from '@/context/LocaleContext';
++import { Block } from './Block';
++import { makeConsolePage, makeHtmlPage } from './codePage';
++import styles from './CodeWindow.module.css';
++
++const PAGES = { html: makeHtmlPage, js: makeConsolePage };
++const TYPING_PAUSE = 350; // мс: иначе страница мигала бы на каждой букве
++
++// Окно с кодом: слева код, который можно менять, справа результат.
++// Python, SQL и другие языки браузер не запускает: у них рядом готовый результат из урока (output)
++export function CodeWindow({ number, figure: { language, file, code, output } }) {
++  const { ui } = useLocale();
++  const t = ui.lesson.code;
++  const id = useId();
++  const makePage = PAGES[language];
++  const hasResult = Boolean(makePage || output);
++  const [draft, setDraft] = useState(code);
++  const [run, setRun] = useState({ code, count: 0 });
++  // Разметка обновляется сама. Скрипт ждёт кнопку: недописанный цикл мог бы подвесить страницу
++  const isAutomatic = language === 'html' && !/<script/i.test(draft);
++
++  useEffect(() => {
++    if (!isAutomatic) {
++      return undefined;
++    }
++    const timer = setTimeout(() => setRun((last) => ({ ...last, code: draft })), TYPING_PAUSE);
++    return () => clearTimeout(timer);
++  }, [draft, isAutomatic]);
++
++  function start(next) {
++    setDraft(next);
++    setRun((last) => ({ code: next, count: last.count + 1 }));
++  }
++
++  return (
++    <Block number={number} title={t.title}>
++      <div className={`${styles.window} ${hasResult ? '' : styles.alone}`} dir="ltr">
++        <div className={styles.editor}>
++          <div className={styles.head}>
++            {makePage ? <label htmlFor={id}>{file}</label> : <span>{file}</span>}
++            {makePage && (
++              <>
++                <button type="button" onClick={() => start(code)}>
++                  {t.reset}
++                </button>
++                <button type="button" className={styles.run} onClick={() => start(draft)}>
++                  {t.run}
++                </button>
++              </>
++            )}
++          </div>
++          {makePage ? (
++            <textarea
++              id={id}
++              value={draft}
++              onChange={(event) => setDraft(event.target.value)}
++              spellCheck={false}
++              autoCapitalize="off"
++              autoComplete="off"
++            />
++          ) : (
++            <pre tabIndex={0}>{code}</pre>
++          )}
++        </div>
++        {hasResult && (
++          <div className={styles.result}>
++            <div className={styles.head}>{t.result}</div>
++            {makePage ? (
++              // key: кнопка запускает заново и тот же самый код.
++              // sandbox без allow-same-origin: код не видит нашу страницу, куки и localStorage
++              <iframe
++                key={run.count}
++                title={t.result}
++                sandbox="allow-scripts allow-forms"
++                srcDoc={makePage(run.code)}
++              />
++            ) : (
++              <pre tabIndex={0}>{output}</pre>
++            )}
++          </div>
++        )}
++      </div>
++    </Block>
++  );
++}
+diff --git a/frontend/src/components/lesson/visual/CodeWindow.module.css b/frontend/src/components/lesson/visual/CodeWindow.module.css
+new file mode 100644
+index 0000000..30e46f9
+--- /dev/null
++++ b/frontend/src/components/lesson/visual/CodeWindow.module.css
+@@ -0,0 +1,136 @@
++.window {
++  display: grid;
++  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
++  gap: 16px;
++}
++
++.alone {
++  grid-template-columns: minmax(0, 1fr);
++}
++
++.editor,
++.result {
++  display: grid;
++  grid-template-rows: auto minmax(0, 1fr);
++  min-height: 400px;
++  border-radius: 20px;
++  overflow: hidden;
++}
++
++.alone .editor {
++  min-height: 0;
++}
++
++/* Код всегда на тёмном, результат на белом: так же, как в редакторе и в браузере */
++.editor {
++  background: #101d36;
++  color: #eef4ff;
++}
++
++.result {
++  border: 2px solid var(--line);
++  background: #fff;
++  color: #16294d;
++}
++
++.head {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 8px;
++  align-items: center;
++  min-height: 62px;
++  padding: 10px 16px;
++  font-weight: 900;
++}
++
++.head > :first-child:not(button) {
++  margin-right: auto;
++}
++
++.result .head {
++  background: #edf4ff;
++}
++
++.head button {
++  min-height: 44px;
++  padding: 0 14px;
++  border: 0;
++  border-radius: 12px;
++  background: rgb(255 255 255 / 14%);
++  color: inherit;
++  font-weight: 700;
++  cursor: pointer;
++}
++
++.head .run {
++  background: #ffc83d;
++  color: #16294d;
++  font-weight: 900;
++}
++
++.head button:focus-visible {
++  outline: 3px solid #fff;
++  outline-offset: 2px;
++}
++
++.editor textarea,
++.window pre {
++  width: 100%;
++  min-height: 330px;
++  margin: 0;
++  padding: 6px 18px 18px;
++  border: 0;
++  background: none;
++  color: inherit;
++  font: 500 17px/1.6 Consolas, ui-monospace, monospace;
++  white-space: pre;
++  overflow: auto;
++  tab-size: 2;
++}
++
++.alone pre {
++  min-height: 0;
++}
++
++.editor textarea {
++  height: 100%;
++  resize: vertical;
++}
++
++.result pre {
++  padding-top: 14px;
++}
++
++.editor textarea:focus-visible,
++.window pre:focus-visible {
++  outline: 3px solid #ffc83d;
++  outline-offset: -3px;
++}
++
++.result iframe {
++  display: block;
++  width: 100%;
++  height: 100%;
++  min-height: 330px;
++  border: 0;
++}
++
++@media (max-width: 800px) {
++  .window {
++    grid-template-columns: minmax(0, 1fr);
++  }
++
++  .editor,
++  .result {
++    min-height: 0;
++  }
++
++  .editor textarea {
++    min-height: 290px;
++  }
++
++  .result iframe {
++    height: 240px;
++    min-height: 240px;
++  }
++}
+diff --git a/frontend/src/components/lesson/visual/GeneralBlocks.js b/frontend/src/components/lesson/visual/GeneralBlocks.js
+index caee889..362227e 100644
+--- a/frontend/src/components/lesson/visual/GeneralBlocks.js
++++ b/frontend/src/components/lesson/visual/GeneralBlocks.js
+@@ -1,5 +1,6 @@
+ import { useLocale } from '@/context/LocaleContext';
+ import { Block } from './Block';
++import { CodeWindow } from './CodeWindow';
+ import { ExamplesBlock } from './ExamplesBlock';
+ import { Explanation, hasExplanation } from './Explanation';
+ import { LessonFigure } from './LessonFigure';
+@@ -9,24 +10,33 @@ import { TermsBlock } from './TermsBlock';
+ import styles from './VisualLesson.module.css';
+ 
+ // Блоки урока обычного курса, например арифметики. Объяснение здесь главное, поэтому оно
+-// открыто и стоит сразу после правила. Озвучки нет
++// открыто и стоит сразу после правила. В уроках IT перед ним окно с кодом. Озвучки нет
+ export function GeneralBlocks({ lesson, contentLang, speech }) {
+   const { ui, fill } = useLocale();
+   const t = ui.lesson.visual;
+   const { title, visual, words } = lesson;
+-  const hasText = Boolean(visual.figure) || hasExplanation(lesson);
++  const hasCode = visual.figure?.type === 'code';
++  const picture = hasCode ? undefined : visual.figure;
++  const hasText = Boolean(picture) || hasExplanation(lesson);
+   const hasTerms = words.length > 0;
+-  const examplesNumber = hasText ? 3 : 2; // пустого блока нет, и номера идут подряд
++  // Пустого блока нет, и номера идут подряд
++  const textNumber = hasCode ? 3 : 2;
++  const examplesNumber = hasText ? textNumber + 1 : textNumber;
+ 
+   return (
+     <div className={styles.grid}>
+       <div className={styles.wide}>
+         <RuleBlock rule={visual.rule} note={visual.note} contentLang={contentLang} />
+       </div>
++      {hasCode && (
++        <div className={styles.wide}>
++          <CodeWindow key={lesson._id} number={2} figure={visual.figure} />
++        </div>
++      )}
+       {hasText && (
+         <div className={styles.wide}>
+-          <Block number={2} title={t.explanation}>
+-            <LessonFigure figure={visual.figure} label={fill(t.figure, { title })} />
++          <Block number={textNumber} title={t.explanation}>
++            <LessonFigure figure={picture} label={fill(t.figure, { title })} />
+             <div className={styles.openText}>
+               <Explanation lesson={lesson} contentLang={contentLang} />
+             </div>
+diff --git a/frontend/src/components/lesson/visual/codePage.js b/frontend/src/components/lesson/visual/codePage.js
+new file mode 100644
+index 0000000..9632efd
+--- /dev/null
++++ b/frontend/src/components/lesson/visual/codePage.js
+@@ -0,0 +1,88 @@
++// Страница для рамки, в которой работает код ученика. CSP закрывает коду сеть:
++// он не может ничего загрузить или отправить
++
++const CSP = [
++  "default-src 'none'",
++  "style-src 'unsafe-inline'",
++  "script-src 'unsafe-inline' blob:",
++  'worker-src blob:',
++  'img-src data:',
++  "form-action 'none'",
++].join('; ');
++const HEAD = `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}">`;
++const COLORS = 'margin:0;padding:16px;background:#fff;color:#16294d;';
++const TIME_LIMIT = 3000; // мс: столько может работать код, потом останавливаем бесконечный цикл
++
++// Функции ниже попадают в рамку текстом, поэтому снаружи они ничего не берут
++const toScript = (action, ...values) =>
++  `<script>(${action})(${values.map((value) => JSON.stringify(value).replace(/</g, '\\u003c')).join(',')})</script>`;
++
++// Ссылка увела бы рамку с урока. Переход по # делаем сами: адрес рамки для него не подходит
++function keepLinksInside() {
++  addEventListener('click', (event) => {
++    const href = event.target.closest('a[href]')?.getAttribute('href');
++    if (href === undefined) {
++      return;
++    }
++    event.preventDefault();
++    if (href.length > 1 && href.startsWith('#')) {
++      document.getElementById(href.slice(1))?.scrollIntoView();
++    }
++  });
++}
++
++// Консоль: печатает строки, ошибки красным
++function showConsole(code, timeLimit) {
++  function put({ text, isError }) {
++    const line = document.createElement('div');
++    line.textContent = text;
++    line.className = isError ? 'error' : '';
++    document.body.append(line);
++  }
++
++  function prepare() {
++    const show = (value) => {
++      if (typeof value === 'string' || typeof value === 'function' || value instanceof Error) {
++        return String(value);
++      }
++      if (value instanceof Map || value instanceof Set) {
++        return `${value.constructor.name} ${JSON.stringify([...value])}`;
++      }
++      try {
++        return JSON.stringify(value) ?? String(value);
++      } catch {
++        return String(value);
++      }
++    };
++    const print = (isError) => (...values) =>
++      postMessage({ text: values.map(show).join(' '), isError });
++    console.log = print(false);
++    console.info = print(false);
++    console.table = print(false);
++    console.warn = print(true);
++    console.error = print(true);
++    addEventListener('unhandledrejection', (event) => print(true)(event.reason));
++  }
++
++  // Worker работает отдельно от страницы: бесконечный цикл её не подвесит, и его можно остановить.
++  // Метка ready приходит, когда весь обычный код уже выполнен
++  const parts = [`(${prepare})();\n`, code, '\n;postMessage({ ready: true });'];
++  const worker = new Worker(URL.createObjectURL(new Blob(parts)));
++  const timer = setTimeout(() => {
++    worker.terminate();
++    put({ text: `Timeout: ${timeLimit / 1000} s`, isError: true });
++  }, timeLimit);
++  worker.onmessage = ({ data }) => (data.ready ? clearTimeout(timer) : put(data));
++  worker.onerror = (event) => {
++    clearTimeout(timer);
++    put({ text: event.message, isError: true });
++  };
++}
++
++export function makeHtmlPage(code) {
++  return `${HEAD}<style>body{${COLORS}font:17px/1.5 system-ui,sans-serif}</style>${toScript(keepLinksInside)}${code}`;
++}
++
++export function makeConsolePage(code) {
++  return `${HEAD}<style>body{${COLORS}font:700 17px/1.6 Consolas,ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.error{color:#c0301a}</style><body>${toScript(showConsole, code, TIME_LIMIT)}`;
++}
+diff --git a/frontend/src/locales/ar.json b/frontend/src/locales/ar.json
+index a7ad648..2f6ea22 100644
+--- a/frontend/src/locales/ar.json
++++ b/frontend/src/locales/ar.json
+@@ -518,6 +518,12 @@
+       "terms": "مصطلحات",
+       "figure": "رسم: {title}"
+     },
++    "code": {
++      "title": "جرّب بنفسك",
++      "run": "تشغيل",
++      "reset": "إعادة الأصل",
++      "result": "النتيجة"
++    },
+     "canGo": "يمكن الانتقال إلى هنا",
+     "explanations": {
+       "ru": "الشروح بالروسية",
+diff --git a/frontend/src/locales/az.json b/frontend/src/locales/az.json
+index dc9d20d..9997397 100644
+--- a/frontend/src/locales/az.json
++++ b/frontend/src/locales/az.json
+@@ -506,6 +506,12 @@
+       "terms": "Terminlər",
+       "figure": "Şəkil: {title}"
+     },
++    "code": {
++      "title": "Özün sına",
++      "run": "İşə sal",
++      "reset": "Əvvəlki hal",
++      "result": "Nəticə"
++    },
+     "canGo": "bura getmək olar",
+     "explanations": {
+       "ru": "İzahlar rus dilində",
+diff --git a/frontend/src/locales/de.json b/frontend/src/locales/de.json
+index 6d5baa3..fa850a0 100644
+--- a/frontend/src/locales/de.json
++++ b/frontend/src/locales/de.json
+@@ -506,6 +506,12 @@
+       "terms": "Begriffe",
+       "figure": "Zeichnung: {title}"
+     },
++    "code": {
++      "title": "Probier es selbst",
++      "run": "Ausführen",
++      "reset": "Zurücksetzen",
++      "result": "Ergebnis"
++    },
+     "canGo": "Zug hierher möglich",
+     "explanations": {
+       "ru": "Erklärungen auf Russisch",
+diff --git a/frontend/src/locales/en.json b/frontend/src/locales/en.json
+index 83c2e82..210f4bd 100644
+--- a/frontend/src/locales/en.json
++++ b/frontend/src/locales/en.json
+@@ -506,6 +506,12 @@
+       "terms": "Terms",
+       "figure": "Picture: {title}"
+     },
++    "code": {
++      "title": "Try it yourself",
++      "run": "Run",
++      "reset": "Reset",
++      "result": "Result"
++    },
+     "canGo": "you can move here",
+     "explanations": {
+       "ru": "Explanations are in Russian",
+diff --git a/frontend/src/locales/es.json b/frontend/src/locales/es.json
+index e081f1d..dce4f24 100644
+--- a/frontend/src/locales/es.json
++++ b/frontend/src/locales/es.json
+@@ -506,6 +506,12 @@
+       "terms": "Términos",
+       "figure": "Dibujo: {title}"
+     },
++    "code": {
++      "title": "Pruébalo tú",
++      "run": "Ejecutar",
++      "reset": "Restablecer",
++      "result": "Resultado"
++    },
+     "canGo": "puedes mover aquí",
+     "explanations": {
+       "ru": "Explicaciones en ruso",
+diff --git a/frontend/src/locales/fa.json b/frontend/src/locales/fa.json
+index cd88fd6..1a4f4c7 100644
+--- a/frontend/src/locales/fa.json
++++ b/frontend/src/locales/fa.json
+@@ -506,6 +506,12 @@
+       "terms": "اصطلاحات",
+       "figure": "شکل: {title}"
+     },
++    "code": {
++      "title": "خودت امتحان کن",
++      "run": "اجرا",
++      "reset": "بازنشانی",
++      "result": "نتیجه"
++    },
+     "canGo": "می‌توان به اینجا رفت",
+     "explanations": {
+       "ru": "توضیح‌ها به روسی",
+diff --git a/frontend/src/locales/fr.json b/frontend/src/locales/fr.json
+index 079c526..4e0c589 100644
+--- a/frontend/src/locales/fr.json
++++ b/frontend/src/locales/fr.json
+@@ -506,6 +506,12 @@
+       "terms": "Termes",
+       "figure": "Dessin: {title}"
+     },
++    "code": {
++      "title": "Essaie toi-même",
++      "run": "Exécuter",
++      "reset": "Réinitialiser",
++      "result": "Résultat"
++    },
+     "canGo": "coup possible ici",
+     "explanations": {
+       "ru": "Explications en russe",
+diff --git a/frontend/src/locales/hi.json b/frontend/src/locales/hi.json
+index 2aba7a4..ce59063 100644
+--- a/frontend/src/locales/hi.json
++++ b/frontend/src/locales/hi.json
+@@ -506,6 +506,12 @@
+       "terms": "शब्दावली",
+       "figure": "चित्र: {title}"
+     },
++    "code": {
++      "title": "खुद आज़माओ",
++      "run": "चलाएँ",
++      "reset": "पहले जैसा करें",
++      "result": "परिणाम"
++    },
+     "canGo": "यहाँ चल सकते हैं",
+     "explanations": {
+       "ru": "व्याख्या रूसी में",
+diff --git a/frontend/src/locales/id.json b/frontend/src/locales/id.json
+index 033c663..21da763 100644
+--- a/frontend/src/locales/id.json
++++ b/frontend/src/locales/id.json
+@@ -503,6 +503,12 @@
+       "terms": "Istilah",
+       "figure": "Gambar: {title}"
+     },
++    "code": {
++      "title": "Coba sendiri",
++      "run": "Jalankan",
++      "reset": "Atur ulang",
++      "result": "Hasil"
++    },
+     "canGo": "bisa melangkah ke sini",
+     "explanations": {
+       "ru": "Penjelasan dalam bahasa Rusia",
+diff --git a/frontend/src/locales/it.json b/frontend/src/locales/it.json
+index bf40d14..680a044 100644
+--- a/frontend/src/locales/it.json
++++ b/frontend/src/locales/it.json
+@@ -506,6 +506,12 @@
+       "terms": "Termini",
+       "figure": "Disegno: {title}"
+     },
++    "code": {
++      "title": "Prova tu",
++      "run": "Esegui",
++      "reset": "Ripristina",
++      "result": "Risultato"
++    },
+     "canGo": "puoi muovere qui",
+     "explanations": {
+       "ru": "Spiegazioni in russo",
+diff --git a/frontend/src/locales/ja.json b/frontend/src/locales/ja.json
+index 20572bd..55d794d 100644
+--- a/frontend/src/locales/ja.json
++++ b/frontend/src/locales/ja.json
+@@ -503,6 +503,12 @@
+       "terms": "用語",
+       "figure": "図: {title}"
+     },
++    "code": {
++      "title": "やってみよう",
++      "run": "実行",
++      "reset": "元に戻す",
++      "result": "結果"
++    },
+     "canGo": "ここに動かせます",
+     "explanations": {
+       "ru": "説明はロシア語です",
+diff --git a/frontend/src/locales/kk.json b/frontend/src/locales/kk.json
+index 290f157..d96f679 100644
+--- a/frontend/src/locales/kk.json
++++ b/frontend/src/locales/kk.json
+@@ -506,6 +506,12 @@
+       "terms": "Терминдер",
+       "figure": "Сурет: {title}"
+     },
++    "code": {
++      "title": "Өзің көр",
++      "run": "Іске қосу",
++      "reset": "Бастапқы күйі",
++      "result": "Нәтиже"
++    },
+     "canGo": "осында жүруге болады",
+     "explanations": {
+       "ru": "Түсіндірмелер орыс тілінде",
+diff --git a/frontend/src/locales/ko.json b/frontend/src/locales/ko.json
+index 900f956..cfff395 100644
+--- a/frontend/src/locales/ko.json
++++ b/frontend/src/locales/ko.json
+@@ -503,6 +503,12 @@
+       "terms": "용어",
+       "figure": "그림: {title}"
+     },
++    "code": {
++      "title": "직접 해보기",
++      "run": "실행",
++      "reset": "되돌리기",
++      "result": "결과"
++    },
+     "canGo": "여기로 갈 수 있음",
+     "explanations": {
+       "ru": "설명은 러시아어입니다",
+diff --git a/frontend/src/locales/ky.json b/frontend/src/locales/ky.json
+index 9f3f31c..2df9ed0 100644
+--- a/frontend/src/locales/ky.json
++++ b/frontend/src/locales/ky.json
+@@ -506,6 +506,12 @@
+       "terms": "Терминдер",
+       "figure": "Сүрөт: {title}"
+     },
++    "code": {
++      "title": "Өзүң байка",
++      "run": "Иштетүү",
++      "reset": "Баштапкы абал",
++      "result": "Жыйынтык"
++    },
+     "canGo": "бул жерге жүрсө болот",
+     "explanations": {
+       "ru": "Түшүндүрмөлөр орус тилинде",
+diff --git a/frontend/src/locales/pl.json b/frontend/src/locales/pl.json
+index a8af63a..9480f29 100644
+--- a/frontend/src/locales/pl.json
++++ b/frontend/src/locales/pl.json
+@@ -509,6 +509,12 @@
+       "terms": "Pojęcia",
+       "figure": "Rysunek: {title}"
+     },
++    "code": {
++      "title": "Spróbuj sam",
++      "run": "Uruchom",
++      "reset": "Przywróć",
++      "result": "Wynik"
++    },
+     "canGo": "tu można pójść",
+     "explanations": {
+       "ru": "Wyjaśnienia po rosyjsku",
+diff --git a/frontend/src/locales/pt.json b/frontend/src/locales/pt.json
+index 65810fc..ae333a3 100644
+--- a/frontend/src/locales/pt.json
++++ b/frontend/src/locales/pt.json
+@@ -506,6 +506,12 @@
+       "terms": "Termos",
+       "figure": "Desenho: {title}"
+     },
++    "code": {
++      "title": "Experimente você",
++      "run": "Executar",
++      "reset": "Restaurar",
++      "result": "Resultado"
++    },
+     "canGo": "pode jogar aqui",
+     "explanations": {
+       "ru": "Explicações em russo",
+diff --git a/frontend/src/locales/ru.json b/frontend/src/locales/ru.json
+index 99aed02..4f27fe0 100644
+--- a/frontend/src/locales/ru.json
++++ b/frontend/src/locales/ru.json
+@@ -509,6 +509,12 @@
+       "terms": "Термины",
+       "figure": "Рисунок: {title}"
+     },
++    "code": {
++      "title": "Попробуй сам",
++      "run": "Запустить",
++      "reset": "Вернуть как было",
++      "result": "Результат"
++    },
+     "canGo": "сюда можно пойти",
+     "explanations": {
+       "ru": "Объяснения на русском",
+diff --git a/frontend/src/locales/tg.json b/frontend/src/locales/tg.json
+index be93298..84a6dd4 100644
+--- a/frontend/src/locales/tg.json
++++ b/frontend/src/locales/tg.json
+@@ -506,6 +506,12 @@
+       "terms": "Истилоҳот",
+       "figure": "Расм: {title}"
+     },
++    "code": {
++      "title": "Худат санҷ",
++      "run": "Иҷро кардан",
++      "reset": "Ҳолати аввала",
++      "result": "Натиҷа"
++    },
+     "canGo": "ба ин ҷо гаштан мумкин",
+     "explanations": {
+       "ru": "Шарҳҳо ба забони русӣ",
+diff --git a/frontend/src/locales/tk.json b/frontend/src/locales/tk.json
+index b813dab..f0d681b 100644
+--- a/frontend/src/locales/tk.json
++++ b/frontend/src/locales/tk.json
+@@ -506,6 +506,12 @@
+       "terms": "Adalgalar",
+       "figure": "Surat: {title}"
+     },
++    "code": {
++      "title": "Özüň synap gör",
++      "run": "Işlet",
++      "reset": "Öňki ýagdaýy",
++      "result": "Netije"
++    },
+     "canGo": "şu ýere göçüp bolýar",
+     "explanations": {
+       "ru": "Düşündirişler rus dilinde",
+diff --git a/frontend/src/locales/tr.json b/frontend/src/locales/tr.json
+index 9ee4413..d5e699a 100644
+--- a/frontend/src/locales/tr.json
++++ b/frontend/src/locales/tr.json
+@@ -506,6 +506,12 @@
+       "terms": "Terimler",
+       "figure": "Çizim: {title}"
+     },
++    "code": {
++      "title": "Kendin dene",
++      "run": "Çalıştır",
++      "reset": "Sıfırla",
++      "result": "Sonuç"
++    },
+     "canGo": "buraya gidilebilir",
+     "explanations": {
+       "ru": "Açıklamalar Rusça",
+diff --git a/frontend/src/locales/uk.json b/frontend/src/locales/uk.json
+index fd1084e..d3efd0d 100644
+--- a/frontend/src/locales/uk.json
++++ b/frontend/src/locales/uk.json
+@@ -509,6 +509,12 @@
+       "terms": "Терміни",
+       "figure": "Малюнок: {title}"
+     },
++    "code": {
++      "title": "Спробуй сам",
++      "run": "Запустити",
++      "reset": "Повернути як було",
++      "result": "Результат"
++    },
+     "canGo": "сюди можна піти",
+     "explanations": {
+       "ru": "Пояснення російською",
+diff --git a/frontend/src/locales/uz.json b/frontend/src/locales/uz.json
+index 5943517..ceb138b 100644
+--- a/frontend/src/locales/uz.json
++++ b/frontend/src/locales/uz.json
+@@ -506,6 +506,12 @@
+       "terms": "Atamalar",
+       "figure": "Rasm: {title}"
+     },
++    "code": {
++      "title": "O‘zing sinab ko‘r",
++      "run": "Ishga tushirish",
++      "reset": "Avvalgi holat",
++      "result": "Natija"
++    },
+     "canGo": "bu yerga yurish mumkin",
+     "explanations": {
+       "ru": "Tushuntirishlar rus tilida",
+diff --git a/frontend/src/locales/vi.json b/frontend/src/locales/vi.json
+index 17ac385..40c562b 100644
+--- a/frontend/src/locales/vi.json
++++ b/frontend/src/locales/vi.json
+@@ -503,6 +503,12 @@
+       "terms": "Thuật ngữ",
+       "figure": "Hình vẽ: {title}"
+     },
++    "code": {
++      "title": "Tự thử nhé",
++      "run": "Chạy",
++      "reset": "Đặt lại",
++      "result": "Kết quả"
++    },
+     "canGo": "có thể đi vào đây",
+     "explanations": {
+       "ru": "Giải thích bằng tiếng Nga",
+diff --git a/frontend/src/locales/zh.json b/frontend/src/locales/zh.json
+index ba6c1a2..72d8b97 100644
+--- a/frontend/src/locales/zh.json
++++ b/frontend/src/locales/zh.json
+@@ -503,6 +503,12 @@
+       "terms": "术语",
+       "figure": "图: {title}"
+     },
++    "code": {
++      "title": "自己试一试",
++      "run": "运行",
++      "reset": "重置",
++      "result": "结果"
++    },
+     "canGo": "可以走到这里",
+     "explanations": {
+       "ru": "解释为俄语",

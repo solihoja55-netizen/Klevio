@@ -1,5 +1,6 @@
 import { useLocale } from '@/context/LocaleContext';
 import { Block } from './Block';
+import { CodeWindow } from './CodeWindow';
 import { ExamplesBlock } from './ExamplesBlock';
 import { Explanation, hasExplanation } from './Explanation';
 import { LessonFigure } from './LessonFigure';
@@ -9,24 +10,33 @@ import { TermsBlock } from './TermsBlock';
 import styles from './VisualLesson.module.css';
 
 // Блоки урока обычного курса, например арифметики. Объяснение здесь главное, поэтому оно
-// открыто и стоит сразу после правила. Озвучки нет
+// открыто и стоит сразу после правила. В уроках IT перед ним окно с кодом. Озвучки нет
 export function GeneralBlocks({ lesson, contentLang, speech }) {
   const { ui, fill } = useLocale();
   const t = ui.lesson.visual;
   const { title, visual, words } = lesson;
-  const hasText = Boolean(visual.figure) || hasExplanation(lesson);
+  const hasCode = visual.figure?.type === 'code';
+  const picture = hasCode ? undefined : visual.figure;
+  const hasText = Boolean(picture) || hasExplanation(lesson);
   const hasTerms = words.length > 0;
-  const examplesNumber = hasText ? 3 : 2; // пустого блока нет, и номера идут подряд
+  // Пустого блока нет, и номера идут подряд
+  const textNumber = hasCode ? 3 : 2;
+  const examplesNumber = hasText ? textNumber + 1 : textNumber;
 
   return (
     <div className={styles.grid}>
       <div className={styles.wide}>
         <RuleBlock rule={visual.rule} note={visual.note} contentLang={contentLang} />
       </div>
+      {hasCode && (
+        <div className={styles.wide}>
+          <CodeWindow key={lesson._id} number={2} figure={visual.figure} />
+        </div>
+      )}
       {hasText && (
         <div className={styles.wide}>
-          <Block number={2} title={t.explanation}>
-            <LessonFigure figure={visual.figure} label={fill(t.figure, { title })} />
+          <Block number={textNumber} title={t.explanation}>
+            <LessonFigure figure={picture} label={fill(t.figure, { title })} />
             <div className={styles.openText}>
               <Explanation lesson={lesson} contentLang={contentLang} />
             </div>
