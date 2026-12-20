@@ -1,6 +1,6 @@
 // Запуск: npm run import-translations -- english-a0 uz
-// Загружает перевод уроков из backend/content/translations. english-all, spanish-all и french-all загружают
-// все переводы на этот язык, которые уже есть. Повторный запуск обновляет перевод.
+// Загружает перевод уроков из backend/content/translations. Группы english-all, spanish-all, french-all,
+// german-all и russian-all загружают все переводы на этот язык, которые уже есть. Повторный запуск обновляет перевод.
 // Урок без перевода остаётся на русском. Русские уроки, прогресс и попытки не меняются
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';

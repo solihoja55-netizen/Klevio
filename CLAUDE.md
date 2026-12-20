@@ -31,7 +31,7 @@ klevio/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
-│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json, french-a0.json. translations/ — tarjimalar: english-a0.uz.json
+│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json … spanish-c1.json, french-a0.json … french-c1.json. german-… va russian-… hali yo'q. translations/ — tarjimalar: english-a0.uz.json
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
@@ -96,7 +96,7 @@ klevio/
         │   └── profile/
         ├── hooks/
         ├── context/           # AuthContext, ThemeContext, LocaleContext (matnlar, sonlar, sanalar), LocaleChoiceContext (tilni almashtirish), CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
-        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. locales.js: tillar ro'yxati, locale.js: tilga bog'liq hamma narsa, dictionary.js: lug'atni serverda yig'ish. alphabets.json: ingliz, ispan va fransuz alifbosi. levels.js: til darajalari va qahramonlari. chess/ — o'yin qoidalari va kompyuter raqib
+        ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. locales.js: tillar ro'yxati, locale.js: tilga bog'liq hamma narsa, dictionary.js: lug'atni serverda yig'ish. alphabets.json: 5 ta tilning alifbosi. levels.js: til darajalari va qahramonlari. chess/ — o'yin qoidalari va kompyuter raqib
         ├── locales/           # har bir til uchun bitta fayl: ru.json, uz.json, en.json, es.json…; admin/ — admin paneli matnlari
         └── styles/
 ```
@@ -150,7 +150,7 @@ Kurs qoidalari:
 - Til kursining o'z fonlari bo'lishi mumkin: sahna nomi o'sha, rasm esa kurs `track` i bo'yicha tanlanadi (`TRACK_SCENES`, `scenes/index.js`). Hozir `es` va `fr` bor (15 tadan, namuna: `design/lesson-spain.html`, `design/lesson-france.html`). Til papkasida yo'q sahna umumiy ro'yxatdan olinadi. Yangi til uchun `scenes/de/` kabi papka va `TRACK_SCENES` ga bitta qator kifoya, baza va server o'zgarmaydi.
 - O'quvchi uchun shaxmat — darajasiz bitta kurs: `track: chess`, `level: A0` (`onlyStudentCourses`, `courseService.js`). Boshqa shaxmat darajalari bazada qoladi, ularni faqat admin ko'radi.
 - Shaxmat kursi tanlanganda menyuda «Учёба» o'rnida «Шахматы» turadi: Уроки, С компьютером, Вдвоём, Задачи. Partiya `sessionStorage` da saqlanadi (`hooks/useChessGame.js`), shuning uchun vkladka almashganda yo'qolmaydi. Kompyuter yurishini Web Worker hisoblaydi (`lib/chess/botWorker.js`). Partiya uchun olmos berilmaydi.
-- `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi. `spanish-all` va `french-all` faqat hozir bor fayllarni yuklaydi.
+- `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi. `spanish-all`, `french-all`, `german-all` va `russian-all` ham bor: guruh faqat hozir bor fayllarni yuklaydi, fayl bo'lmasa, skript buni yozadi va bazaga ulanmaydi.
 - `npm run update-lessons -- english-a0` darslari bor kursni faylga moslaydi (`lessonUpdateService.js`). `--yes` bo'lmasa, faqat reja chiqadi. `--yes` bilan har bir kurs bitta tranzaksiyada yoziladi. Dars nomi bo'yicha topiladi, `_id` o'zgarmaydi. Faylda yo'q dars: hech kim ishlatmagan bo'lsa o'chadi, aks holda `isArchived: true`. Admin o'zgartirgan dars (`importHash` mos emas) `--force` siz qayta yozilmaydi.
 - Arxivdagi darsni o'quvchi ko'rmaydi va u foizda sanalmaydi, lekin olmos, urinish va eslatmalar bazada qoladi. O'quvchi uchun dars so'ralganda doim `notArchived()` qo'shiladi (`models/Lesson.js`).
 - `visual.letters` — darsdagi harflar ro'yxati, majburiy emas. Qoidadan keyin «Буквы урока» bloki chiqadi, harf 20 tadan ko'p bo'lsa — «Весь алфавит».
@@ -340,7 +340,7 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Asl matn o'zgarsa, shu qism tarjimasi `isOutdated: true` bo'ladi: o'quvchi uni asl tilda ko'radi, admin esa ogohlantirishni. Bu `save()` da ishlaydi, shuning uchun bu modellarda matnni `updateOne` bilan o'zgartirma.
 - Test javobi variant raqami bo'yicha tekshiriladi. Variantlar hamma tilda bir xil aralashtiriladi, til test o'rtasida almashsa ham hech narsa buzilmaydi.
 - Interfeys tili almashganda `useApi` ma'lumotni o'zi qayta so'raydi.
-- `letters` yo'q A0 kursida «Весь алфавит» bloki birinchi darsda turadi (`AlphabetBlock`). Hozir bu faqat fransuz kursi.
+- `letters` yo'q A0 kursida «Весь алфавит» bloki birinchi darsda turadi (`AlphabetBlock`).
 - Yangi interfeys tili qo'shilganda faqat lug'at tarjima qilinadi. Harf nomlari (`alphabets.json`, faqat ru va uz) va darslar tarjima qilinmaydi: harf nomi ko'rinmaydi, dars ruscha chiqadi.
 - O'ngdan chapga tillarda `fill` qo'yilgan matnni ko'rinmas belgilar bilan o'raydi (`lib/locale.js`). Bazadan kelgan matnga `dir="auto"` yoki `<bdi>`, ishorali songa `<bdi dir="ltr">` qo'yiladi.
 - CSS'da `left/right` o'rniga `inline-start/inline-end`, strelkalarga `.arrow` klassi. Doska va grafiklar doim `dir="ltr"`.
@@ -380,11 +380,11 @@ Interfeys tillari tayyor: 24 ta. Admin paneli faqat ru, uz, en da, qolgan tillar
 
 Darslar tarjimasi va alifbo tayyor. Hozir faqat `english-a0.uz.json` bor, uni ishchi bazaga foydalanuvchi o'zi yuklaydi.
 
-Sarlavhadagi til tanlash, shaxmat kursi (o'yin va masalalar) va ispancha darslarni yuklash tayyor. Hozir `spanish-a0.json` va `french-a0.json` bor.
+Sarlavhadagi til tanlash, shaxmat kursi (o'yin va masalalar) va ispancha darslarni yuklash tayyor. Ispan va fransuz tilining 6 ta darajasi ham bor. Nemis va rus tili uchun nomlar va alifbo tayyor, dars fayllarini foydalanuvchi beradi.
 
 11-qadam tayyor, `main` ga qo'shilgan. Keyingisi — 12-qadam: Telegram bot.
 
-Bezakli dars sahifasi va ingliz tili darslari (A0–A2 da 30 tadan, B1–C1 da 15 tadan) tayyor. Saytda bor kurslarni foydalanuvchi `npm run update-lessons` bilan yangilaydi. Darslarni ishchi bazaga foydalanuvchi o'zi yuklaydi: `npm run import-lessons -- english-all`, keyin kurslarni admin panelida ochadi.
+Bezakli dars sahifasi va ingliz tili darslari (A0–C1, har birida 30 ta) tayyor. Saytda bor kurslarni foydalanuvchi `npm run update-lessons` bilan yangilaydi. Darslarni ishchi bazaga foydalanuvchi o'zi yuklaydi: `npm run import-lessons -- english-all`, keyin kurslarni admin panelida ochadi.
 
 Foydalanuvchi bergan tartib: har bir qism alohida branch'da, tekshirilgach commit, `main` ga merge va push. `main` ga push darhol saytga chiqadi. Tekshiruv `klevio_test` da, keyin faqat u o'chiriladi.
 
