@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { Course } from '../models/Course.js';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
-import { Lesson } from '../models/Lesson.js';
+import { Lesson, notArchived } from '../models/Lesson.js';
 import { Progress } from '../models/Progress.js';
 import { Purchase } from '../models/Purchase.js';
 import { Submission } from '../models/Submission.js';
@@ -73,7 +73,11 @@ async function countCourses() {
 
 async function countLessons() {
   // У урока не больше одного теста, поэтому тестов столько же, сколько уроков с тестом
-  const [total, withTest] = await Promise.all([Lesson.countDocuments(), Test.countDocuments()]);
+  const archived = await Lesson.distinct('_id', { isArchived: true });
+  const [total, withTest] = await Promise.all([
+    Lesson.countDocuments(notArchived()),
+    Test.countDocuments({ lessonId: mongoose.trusted({ $nin: archived }) }),
+  ]);
   return { total, withTest };
 }
 

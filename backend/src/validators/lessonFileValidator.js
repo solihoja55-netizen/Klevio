@@ -21,7 +21,12 @@ export const lessonFileSchema = z.object(
     lessons: z
       .array(fileLesson, 'Укажите список уроков')
       .min(1, 'В файле нет уроков')
-      .max(100, 'Не больше 100 уроков'),
+      .max(100, 'Не больше 100 уроков')
+      // По названию update-lessons и import-translations узнают урок
+      .refine(
+        (lessons) => new Set(lessons.map(({ title }) => title)).size === lessons.length,
+        'Названия уроков не должны повторяться',
+      ),
   },
   NOT_JSON,
 );

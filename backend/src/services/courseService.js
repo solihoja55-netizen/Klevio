@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { Assignment } from '../models/Assignment.js';
 import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
-import { Lesson } from '../models/Lesson.js';
+import { Lesson, notArchived } from '../models/Lesson.js';
 import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { User } from '../models/User.js';
@@ -110,7 +110,8 @@ export async function listAllCourses({ status, page, limit, ...query }) {
           from: 'lessons',
           localField: '_id',
           foreignField: 'courseId',
-          pipeline: [{ $project: { _id: 1 } }], // тексты уроков для счёта не нужны
+          // Архивные не считаем, а тексты уроков для счёта не нужны
+          pipeline: [{ $match: { isArchived: { $ne: true } } }, { $project: { _id: 1 } }],
           as: 'lessons',
         },
       },
@@ -129,7 +130,10 @@ export async function listAllCourses({ status, page, limit, ...query }) {
 // Названия уроков на языке админа, а описание — оригинал: его здесь редактируют
 export async function getAdminCourse(id, locale) {
   const course = await getCourse(id);
-  const lessons = await Lesson.find({ courseId: id }).sort({ order: 1, _id: 1 });
+  const lessons = await Lesson.find({ courseId: id, ...notArchived() }).sort({
+    order: 1,
+    _id: 1,
+  });
   const ofLessons = { lessonId: mongoose.trusted({ $in: lessons.map((lesson) => lesson._id) }) };
   const [category, tests, assignments, students, readiness] = await Promise.all([
     Category.findById(course.categoryId).select('name slug'),
@@ -187,7 +191,9 @@ export async function getPublicCourse(id, locale) {
   const course = await findVisibleCourse(id);
   const [category, lessons] = await Promise.all([
     Category.findById(course.categoryId).select('name slug'),
-    Lesson.find({ courseId: id }).select(`order ${titleFields(locale)}`).sort({ order: 1, _id: 1 }),
+    Lesson.find({ courseId: id, ...notArchived() })
+      .select(`order ${titleFields(locale)}`)
+      .sort({ order: 1, _id: 1 }),
   ]);
   return {
     ...translate(course, locale),

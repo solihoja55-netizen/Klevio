@@ -7,7 +7,7 @@ import styles from './LessonStairs.module.css';
 // Насколько ступень сдвинута вправо: лестница идёт вверх, потом обратно
 const SHIFTS = [0, 1, 2, 3, 2, 1];
 
-// Какой урок открыт, решает сервер (progress.nextLessonId). Закрытый урок он не отдаст и по прямой ссылке
+// Какой урок открыт, решает сервер (progress.openLessonIds). Закрытый урок он не отдаст и по прямой ссылке
 export function LessonStairs({ lessons, progress, hero }) {
   const { ui } = useLocale();
   const t = ui.cabinet.learn;
@@ -18,19 +18,21 @@ export function LessonStairs({ lessons, progress, hero }) {
       {lessons.map(({ _id, title }, i) => {
         const isDone = progress.completedLessons.includes(_id);
         const isNow = _id === progress.nextLessonId;
-        const state = (isDone && 'done') || (isNow && 'now') || 'locked';
+        // open — пропущенный урок: он появился в курсе, когда ученик уже ушёл дальше
+        const isOpen = progress.openLessonIds.includes(_id);
+        const state = (isDone && 'done') || (isNow && 'now') || (isOpen && 'open') || 'locked';
         const content = (
           <>
             <b className={styles.number}>{i + 1}</b>
             <span className={styles.title}>
               <bdi>{title}</bdi>
-              <small>{t[state]}</small>
+              <small>{state === 'open' ? t.now : t[state]}</small>
             </span>
             {isDone && <DoneIcon />}
             {state === 'locked' && <LockIcon />}
           </>
         );
-        const className = `${styles.step} ${styles[state]}`;
+        const className = `${styles.step} ${styles[state] ?? ''}`;
 
         return (
           <li key={_id} className={styles.row} style={{ '--shift': SHIFTS[i % SHIFTS.length] }}>

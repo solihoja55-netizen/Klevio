@@ -11,6 +11,7 @@
     "check-puzzles": "node src/scripts/checkPuzzles.js",
     "import-lessons": "node --env-file-if-exists=.env src/scripts/importLessons.js",
     "import-translations": "node --env-file-if-exists=.env src/scripts/importTranslations.js",
+    "update-lessons": "node --env-file-if-exists=.env src/scripts/updateLessons.js",
     "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
     "seed:test-lesson": "node --env-file-if-exists=.env src/scripts/seedTestLesson.js"
   },
