@@ -2,7 +2,7 @@
   "course": {
     "track": "en",
     "level": "C1",
-    "description": "Вы научитесь писать и говорить точно, чувствовать оттенки, выступать и вести переговоры."
+    "description": "Вы научитесь писать и говорить точно, чувствовать стиль и юмор, выступать, писать отчёты и вести переговоры."
   },
   "lessons": [
     {
@@ -522,6 +522,492 @@
       }
     },
     {
+      "title": "Сослагательное: it is vital that he be",
+      "content": "# Сослагательное: it is vital that he be\n\n## После каких слов\n\n| Глаголы | Прилагательные |\n| --- | --- |\n| suggest, recommend, propose | essential, vital, crucial |\n| insist, demand, require | important, necessary |\n| request, ask, urge | desirable, advisable |\n\n## Форма\n\n*He goes* → *I suggest that he **go**.* *She is* → *It is vital that she **be** there.*\n\nВремя главного глагола не важно: *They **insisted** that he **go**.*\n\n## Британская альтернатива\n\n*I suggest that he **should go**.* В британской речи встречается чаще, в американской почти всегда сослагательное.\n\n## Insist: два смысла\n\n- *He insists that she **leave**.* Требует, чтобы ушла.\n- *He insists that she **left**.* Утверждает, что ушла.\n\n## Застывшие фразы\n\n*God **save** the King. **Come** what may* (будь что будет). ***Be** that as it may* (как бы то ни было). *if need **be*** (если понадобится).",
+      "words": [
+        {
+          "word": "insist",
+          "translation": "настаивать",
+          "picture": "💢"
+        },
+        {
+          "word": "demand",
+          "translation": "требовать",
+          "picture": "📣"
+        },
+        {
+          "word": "essential",
+          "translation": "крайне важный",
+          "picture": "❗"
+        },
+        {
+          "word": "vital",
+          "translation": "жизненно важный",
+          "picture": "💓"
+        },
+        {
+          "word": "propose",
+          "translation": "предлагать",
+          "picture": "💡"
+        },
+        {
+          "word": "urge",
+          "translation": "настоятельно призывать",
+          "picture": "📢"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I recommend that he ___ more.",
+            "options": [
+              "rests",
+              "rest",
+              "to rest"
+            ],
+            "correct": 1,
+            "explanation": "Без -s."
+          },
+          {
+            "text": "It is vital that the door ___ locked.",
+            "options": [
+              "is being",
+              "to be",
+              "be"
+            ],
+            "correct": 2,
+            "explanation": "Сослагательное be."
+          },
+          {
+            "text": "She insisted that he ___ a thief. (утверждала)",
+            "options": [
+              "to be",
+              "was",
+              "be"
+            ],
+            "correct": 1,
+            "explanation": "Утверждение факта: обычное время."
+          },
+          {
+            "text": "Отрицание: They asked that he ___.",
+            "options": [
+              "not to come",
+              "not come",
+              "doesn't come"
+            ],
+            "correct": 1,
+            "explanation": "Not + глагол."
+          },
+          {
+            "text": "If need be значит:",
+            "options": [
+              "если понадобится",
+              "если нужно быть",
+              "нужда бывает"
+            ],
+            "correct": 0,
+            "explanation": "Застывшая фраза."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Указ",
+          "description": "Напишите королевский указ или правила клуба из десяти пунктов. Используйте разные глаголы и прилагательные и одну застывшую фразу.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "I *insist* that the king *be* protected!",
+        "lead": "Особая форма глагола для требований, советов и важности.",
+        "rule": [
+          {
+            "left": "insist, demand, suggest that",
+            "right": "he go"
+          },
+          {
+            "left": "It is vital that",
+            "right": "she be"
+          },
+          {
+            "left": "отрицание",
+            "right": "that he not go"
+          },
+          {
+            "left": "британский вариант",
+            "right": "should go"
+          }
+        ],
+        "note": "Форма одна для всех лиц: без -s и без to. Даже be остаётся be.",
+        "examples": [
+          {
+            "text": "I suggest that he see a doctor.",
+            "translation": "Я предлагаю, чтобы он обратился к врачу.",
+            "picture": "👩‍⚕️"
+          },
+          {
+            "text": "It is essential that you be on time.",
+            "translation": "Крайне важно, чтобы вы пришли вовремя.",
+            "picture": "⏰"
+          },
+          {
+            "text": "They demanded that she leave.",
+            "translation": "Они потребовали, чтобы она ушла.",
+            "picture": "🚪"
+          }
+        ],
+        "reading": {
+          "title": "Приказ королевы",
+          "lines": [
+            {
+              "text": "The queen demanded that every guest wear a crown.",
+              "translation": "Королева потребовала, чтобы каждый гость был в короне."
+            },
+            {
+              "text": "The cook insisted that the soup be served hot.",
+              "translation": "Повар настоял, чтобы суп подали горячим."
+            },
+            {
+              "text": "It was essential that nobody laugh.",
+              "translation": "Было крайне важно, чтобы никто не смеялся."
+            },
+            {
+              "text": "Then the crown fell into the soup, as had long been feared.",
+              "translation": "И тут корона упала в суп, чего давно опасались."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Модальные оттенки: be bound to, may as well",
+      "content": "# Модальные оттенки: be bound to, may as well\n\n## Шкала вероятности\n\n| Фраза | Уверенность |\n| --- | --- |\n| is bound to, is certain to | почти 100% |\n| may well, could well | больше половины |\n| might, could | меньше половины |\n| is unlikely to | мало |\n| there's no way | почти 0 |\n\n## Полагается\n\n**be supposed to**: правило или ожидание, которое часто нарушают. *You **were supposed to** call!* Ты же должен был позвонить!\n\n## Раз уж так\n\n*There's no bus. We **may as well** wait inside.* Ничего лучше всё равно не придумаем.\n\n## Dare и need\n\n- *How **dare** you!* Как ты смеешь!\n- *I **daren't** ask.* Не решаюсь спросить.\n- *You **needn't** worry.* Не стоит беспокоиться.\n\n## Will и would о привычках\n\n*He **will** leave the door open!* Вечно он оставляет дверь открытой! С ударением на *will* это жалоба. ***Would**: Typical! She **would** say that.* Кто бы сомневался, что она так скажет.",
+      "words": [
+        {
+          "word": "bound",
+          "translation": "обречённый, связанный",
+          "picture": "🔗"
+        },
+        {
+          "word": "supposed",
+          "translation": "предполагаемый",
+          "picture": "📋"
+        },
+        {
+          "word": "inevitable",
+          "translation": "неизбежный",
+          "picture": "🌊"
+        },
+        {
+          "word": "dare",
+          "translation": "сметь",
+          "picture": "😼"
+        },
+        {
+          "word": "obliged",
+          "translation": "обязанный",
+          "picture": "⚖️"
+        },
+        {
+          "word": "reluctant",
+          "translation": "неохотный",
+          "picture": "😒"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "He never studies. He's ___ to fail.",
+            "options": [
+              "supposed",
+              "bound",
+              "well"
+            ],
+            "correct": 1,
+            "explanation": "Неизбежно."
+          },
+          {
+            "text": "You ___ to be at work now!",
+            "options": [
+              "are supposed",
+              "are bound by",
+              "may well"
+            ],
+            "correct": 0,
+            "explanation": "Полагается."
+          },
+          {
+            "text": "The last bus has gone. We ___ walk.",
+            "options": [
+              "may well to",
+              "are bound",
+              "might as well"
+            ],
+            "correct": 2,
+            "explanation": "Раз уж так."
+          },
+          {
+            "text": "It may well rain. Насколько вероятно?",
+            "options": [
+              "Почти невозможно",
+              "Вполне вероятно",
+              "Точно пойдёт"
+            ],
+            "correct": 1,
+            "explanation": "May well: больше половины."
+          },
+          {
+            "text": "He WILL play the drums at night! Что это?",
+            "options": [
+              "План на будущее",
+              "Обещание",
+              "Жалоба"
+            ],
+            "correct": 2,
+            "explanation": "Ударное will."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Прогнозы и правила",
+          "description": "Напишите десять предложений о ближайшем годе и о негласных правилах вашей школы или работы. Используйте все оттенки урока.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "atom",
+        "friend": "globe",
+        "bubble": "It's *bound to* work. It *may well* explode, though.",
+        "lead": "Между «точно» и «может быть» лежит целый мир.",
+        "rule": [
+          {
+            "left": "be bound to",
+            "right": "наверняка, неизбежно"
+          },
+          {
+            "left": "may well",
+            "right": "вполне вероятно"
+          },
+          {
+            "left": "may, might as well",
+            "right": "почему бы и нет"
+          },
+          {
+            "left": "be supposed to",
+            "right": "полагается"
+          }
+        ],
+        "note": "Might as well выбирают, когда лучшего варианта нет.",
+        "examples": [
+          {
+            "text": "She's bound to be late.",
+            "translation": "Она наверняка опоздает.",
+            "picture": "⏰"
+          },
+          {
+            "text": "We might as well walk.",
+            "translation": "Можно и пешком пройтись.",
+            "picture": "🚶"
+          },
+          {
+            "text": "You're supposed to knock.",
+            "translation": "Вообще-то полагается стучать.",
+            "picture": "🚪"
+          }
+        ],
+        "reading": {
+          "title": "Опыт Атомика",
+          "lines": [
+            {
+              "text": "Is it supposed to be blue?",
+              "translation": "Оно должно быть синим?"
+            },
+            {
+              "text": "No, but it may well turn green.",
+              "translation": "Нет, но вполне может позеленеть."
+            },
+            {
+              "text": "And if it doesn't?",
+              "translation": "А если нет?"
+            },
+            {
+              "text": "Then it's bound to go bang. We might as well put on our helmets.",
+              "translation": "Тогда непременно бабахнет. Можно и шлемы надеть."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Будущее в прошлом",
+      "content": "# Будущее в прошлом\n\n| Из «тогда» в «потом» | Смысл | Пример |\n| --- | --- | --- |\n| would | что случится | She said she **would** come. |\n| was going to | намерение | I **was going to** help. |\n| was doing | договорённость | We **were leaving** the next day. |\n| was about to | через миг | He **was about to** speak. |\n| was to | судьба, план свыше | She **was to** win three medals. |\n| was to have done | план сорвался | The show **was to have started** at six. |\n\n## Вежливый отказ\n\n*I **was going to** call you, but…* Готовая формула извинения. Носители слышат в ней «забыл».\n\n## Приём рассказчика\n\n*Years later, this boy **would** change the world.* Писатель заглядывает вперёд и держит читателя в напряжении.\n\n## Другие способы\n\n*on the point of leaving, on the verge of tears* (на грани слёз), *be due to arrive* (должен прибыть по расписанию).",
+      "words": [
+        {
+          "word": "fate",
+          "translation": "судьба",
+          "picture": "🧵"
+        },
+        {
+          "word": "intend",
+          "translation": "намереваться",
+          "picture": "🎯"
+        },
+        {
+          "word": "eventually",
+          "translation": "в итоге",
+          "picture": "🏁"
+        },
+        {
+          "word": "on the verge of",
+          "translation": "на грани",
+          "picture": "🧗"
+        },
+        {
+          "word": "destined",
+          "translation": "предназначенный",
+          "picture": "⭐"
+        },
+        {
+          "word": "unforeseen",
+          "translation": "непредвиденный",
+          "picture": "⚡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "I ___ call you, but I forgot.",
+            "options": [
+              "was going to",
+              "am going to",
+              "will"
+            ],
+            "correct": 0,
+            "explanation": "Несбывшийся план."
+          },
+          {
+            "text": "She was ___ to leave when the bell rang.",
+            "options": [
+              "on",
+              "going about",
+              "about"
+            ],
+            "correct": 2,
+            "explanation": "Вот-вот."
+          },
+          {
+            "text": "The train is ___ to arrive at six.",
+            "options": [
+              "about of",
+              "due",
+              "verge"
+            ],
+            "correct": 1,
+            "explanation": "По расписанию."
+          },
+          {
+            "text": "This child ___ become a famous poet. (судьба)",
+            "options": [
+              "was being",
+              "is about",
+              "was to"
+            ],
+            "correct": 2,
+            "explanation": "Было суждено."
+          },
+          {
+            "text": "He was on the verge of tears значит:",
+            "options": [
+              "чуть не плакал",
+              "смеялся до слёз",
+              "громко плакал"
+            ],
+            "correct": 0,
+            "explanation": "На грани."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Если бы они знали",
+          "description": "Напишите рассказ о начале большого приключения, 180 слов. Не меньше шести раз загляните из прошлого в будущее разными способами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "flask",
+        "bubble": "I *was going to* call… but then came pizza.",
+        "lead": "Говорим о том, что тогда ещё только предстояло.",
+        "rule": [
+          {
+            "left": "was going to",
+            "right": "собирался (и не сделал)"
+          },
+          {
+            "left": "would",
+            "right": "должен был, предстояло"
+          },
+          {
+            "left": "was to",
+            "right": "было суждено"
+          },
+          {
+            "left": "was about to",
+            "right": "вот-вот собирался"
+          }
+        ],
+        "note": "Was going to часто намекает: план сорвался.",
+        "examples": [
+          {
+            "text": "I was about to leave when he called.",
+            "translation": "Я уже собирался уходить, когда он позвонил.",
+            "picture": "📞"
+          },
+          {
+            "text": "He was to become a king.",
+            "translation": "Ему было суждено стать королём.",
+            "picture": "👑"
+          },
+          {
+            "text": "I knew it would happen.",
+            "translation": "Я знал, что это случится.",
+            "picture": "🔮"
+          }
+        ],
+        "reading": {
+          "title": "Великое путешествие",
+          "lines": [
+            {
+              "text": "They were going to sail to India.",
+              "translation": "Они собирались плыть в Индию."
+            },
+            {
+              "text": "Little did they know that the map was upside down.",
+              "translation": "Они и не подозревали, что карта перевёрнута."
+            },
+            {
+              "text": "They were about to turn back when they saw land.",
+              "translation": "Уже собирались повернуть, когда увидели землю."
+            },
+            {
+              "text": "It was to become the most famous mistake in our family: Grandpa's garden.",
+              "translation": "Ей суждено было стать самой знаменитой ошибкой нашей семьи: это был дедушкин огород."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Инверсия для усиления",
       "content": "# Инверсия для усиления\n\n## So и Such\n\n| Обычно | С усилением |\n| --- | --- |\n| The noise was **so loud** that… | **So loud was** the noise that… |\n| Her fear was **such** that… | **Such was** her fear that… |\n| He spoke **so quietly** that… | **So quietly did** he speak that… |\n\n## Место впереди\n\nВ описаниях глагол движения или положения встаёт перед подлежащим:\n\n- *On the hill **stood an old castle**.*\n- *Into the room **walked a stranger**.*\n\nПомощник **did** здесь не нужен. Если подлежащее местоимение, порядок обычный: *Into the room **he walked**.*\n\n## As и than\n\n*She was tired, **as was** her sister.* Как и сестра.\n\n## Neither, nor, so\n\n- I don't smoke. **Neither do I.**\n- I love tea. **So do I.**\n- He didn't call, **nor did he write**.\n\n## Чувство меры\n\nОдин такой приём на абзац украшает. В каждом предложении он утомляет.",
       "words": [
@@ -860,6 +1346,654 @@
             {
               "text": "The reason why nobody was angry was that he had baked it himself.",
               "translation": "Никто не сердился потому, что испёк его он сам."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Усиление: do, very, indeed",
+      "content": "# Усиление: do, very, indeed\n\n## Помощник, который не молчит\n\nОбычно *do* в утверждении не нужен. Появился, значит, возражаем или убеждаем:\n\n- You never listen! — I **do** listen!\n- She **does** look tired.\n- I **did** call you.\n\n## Very не про «очень»\n\n*the **very** same day* в тот же самый день, *at the **very** beginning* в самом начале, *the **very** idea!* да как такое в голову пришло!\n\n## Усиливаем отрицание\n\n*no doubt **whatsoever***, никаких сомнений; *not in the **least***, ничуть; *not **remotely** funny*, даже близко не смешно; *I **couldn't care less***, мне совершенно всё равно\n\n## Усиливаем вопрос\n\n*Who **on earth**…? What **in the world**…? Why **ever**…?*\n\n## Какое «совершенно» выбрать\n\n| Наречие | С чем |\n| --- | --- |\n| utterly | exhausted, ridiculous |\n| absolutely | certain, delicious |\n| deeply | sorry, moved |\n| highly | unlikely, recommended |\n| bitterly | cold, disappointed |\n\n## Самой, сам\n\n*The president **himself** answered.* Ответил сам президент.",
+      "words": [
+        {
+          "word": "emphasis",
+          "translation": "акцент",
+          "picture": "❗"
+        },
+        {
+          "word": "utterly",
+          "translation": "совершенно",
+          "picture": "💯"
+        },
+        {
+          "word": "whatsoever",
+          "translation": "вовсе, никакой",
+          "picture": "🚫"
+        },
+        {
+          "word": "genuine",
+          "translation": "подлинный",
+          "picture": "💎"
+        },
+        {
+          "word": "stubborn",
+          "translation": "упрямый",
+          "picture": "🐂"
+        },
+        {
+          "word": "indeed",
+          "translation": "в самом деле",
+          "picture": "✅"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "You didn't call! — I ___ call!",
+            "options": [
+              "did",
+              "do",
+              "was"
+            ],
+            "correct": 0,
+            "explanation": "Возражаем о прошлом."
+          },
+          {
+            "text": "I have no idea ___.",
+            "options": [
+              "very",
+              "on earth",
+              "whatsoever"
+            ],
+            "correct": 2,
+            "explanation": "Усиливает «нет»."
+          },
+          {
+            "text": "In the very beginning значит:",
+            "options": [
+              "очень начало",
+              "почти в начале",
+              "в самом начале"
+            ],
+            "correct": 2,
+            "explanation": "The very: самый."
+          },
+          {
+            "text": "It is ___ unlikely.",
+            "options": [
+              "bitterly",
+              "deeply",
+              "highly"
+            ],
+            "correct": 2,
+            "explanation": "Highly unlikely."
+          },
+          {
+            "text": "Who ___ told you that?",
+            "options": [
+              "indeed",
+              "on earth",
+              "at all"
+            ],
+            "correct": 1,
+            "explanation": "Удивление в вопросе."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Горячий спор",
+          "description": "Напишите спор двух друзей о пустяке, четырнадцать реплик. Используйте усиление не меньше восьми раз, разными способами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "paint",
+        "friend": "queen",
+        "bubble": "I *do* like it! It's the *very* thing!",
+        "lead": "Подчёркиваем слово так, чтобы его услышали.",
+        "rule": [
+          {
+            "left": "do, does, did + глагол",
+            "right": "действительно"
+          },
+          {
+            "left": "the very",
+            "right": "тот самый"
+          },
+          {
+            "left": "whatsoever, at all",
+            "right": "совсем"
+          },
+          {
+            "left": "on earth",
+            "right": "чёрт возьми (в вопросе)"
+          }
+        ],
+        "note": "Усиление как соль: щепотка на страницу.",
+        "examples": [
+          {
+            "text": "I do understand.",
+            "translation": "Я правда понимаю.",
+            "picture": "💛"
+          },
+          {
+            "text": "This is the very book I wanted.",
+            "translation": "Это та самая книга, которую я хотел.",
+            "picture": "📕"
+          },
+          {
+            "text": "What on earth is that?",
+            "translation": "Что это вообще такое?",
+            "picture": "😳"
+          }
+        ],
+        "reading": {
+          "title": "Подарок",
+          "lines": [
+            {
+              "text": "You don't like my painting.",
+              "translation": "Тебе не нравится моя картина."
+            },
+            {
+              "text": "I do like it! I really do.",
+              "translation": "Нравится! Честное слово."
+            },
+            {
+              "text": "Then where on earth is it?",
+              "translation": "Тогда где же она, скажи на милость?"
+            },
+            {
+              "text": "In the very best place: the cellar. No damage from the sun whatsoever!",
+              "translation": "В самом лучшем месте: в подвале. Никакого вреда от солнца!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Сложные определения: all of which, whereby",
+      "content": "# Сложные определения: all of which, whereby\n\n## Количество + of\n\n| Слово | Люди | Вещи |\n| --- | --- | --- |\n| all, both, most | most of **whom** | most of **which** |\n| some, many, few | some of **whom** | some of **which** |\n| none, neither | none of **whom** | none of **which** |\n\n## Предлог впереди или сзади\n\n- Официально: *the person **to whom** I spoke*\n- В речи: *the person I spoke **to***\n\n## Which обо всей мысли\n\n*He apologized, **which** was unexpected. …**in which case** we'll leave. …**at which point** everyone laughed.*\n\n## Слова на -ever\n\n| Слово | Пример |\n| --- | --- |\n| whoever | **Whoever** calls, say I'm out. |\n| whatever | Do **whatever** you like. |\n| however | **However** hard I try, I fail. |\n| wherever | Sit **wherever** you want. |\n\n## What как «то, что»\n\n***What** he says is true.* Не *That what he says*.",
+      "words": [
+        {
+          "word": "whereby",
+          "translation": "посредством которого",
+          "picture": "⚙️"
+        },
+        {
+          "word": "whom",
+          "translation": "кого, которых",
+          "picture": "👤"
+        },
+        {
+          "word": "whoever",
+          "translation": "кто бы ни",
+          "picture": "🎭"
+        },
+        {
+          "word": "whatever",
+          "translation": "что бы ни",
+          "picture": "🎁"
+        },
+        {
+          "word": "clause",
+          "translation": "часть предложения",
+          "picture": "🧱"
+        },
+        {
+          "word": "respectively",
+          "translation": "соответственно",
+          "picture": "🔀"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She has three cats, all of ___ are black.",
+            "options": [
+              "them who",
+              "which",
+              "whom"
+            ],
+            "correct": 1,
+            "explanation": "О животных и вещах which."
+          },
+          {
+            "text": "I met ten people, none of ___ spoke English.",
+            "options": [
+              "whom",
+              "which",
+              "who"
+            ],
+            "correct": 0,
+            "explanation": "О людях whom."
+          },
+          {
+            "text": "The chair ___ he sat was broken.",
+            "options": [
+              "on that",
+              "which",
+              "on which"
+            ],
+            "correct": 2,
+            "explanation": "Предлог + which."
+          },
+          {
+            "text": "___ hard I try, I can't sleep.",
+            "options": [
+              "Whoever",
+              "However",
+              "Whatever"
+            ],
+            "correct": 1,
+            "explanation": "Как бы ни."
+          },
+          {
+            "text": "___ you need is rest.",
+            "options": [
+              "Which",
+              "What",
+              "That what"
+            ],
+            "correct": 1,
+            "explanation": "То, что."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Длинное дыхание",
+          "description": "Возьмите двадцать коротких фактов о городе или человеке и соедините их в семь ясных сложных предложений.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "book",
+        "friend": "calc",
+        "bubble": "I have ten friends, *most of whom* are books.",
+        "lead": "Соединяем мысли длинными, но ясными предложениями.",
+        "rule": [
+          {
+            "left": "some of whom",
+            "right": "некоторые из которых (люди)"
+          },
+          {
+            "left": "all of which",
+            "right": "все которые (вещи)"
+          },
+          {
+            "left": "предлог + which",
+            "right": "the house in which"
+          },
+          {
+            "left": "whereby",
+            "right": "посредством чего"
+          }
+        ],
+        "note": "После of нельзя who и that: только whom и which.",
+        "examples": [
+          {
+            "text": "He has two sons, both of whom are doctors.",
+            "translation": "У него два сына, оба врачи.",
+            "picture": "👨‍⚕️"
+          },
+          {
+            "text": "The room in which we met is gone.",
+            "translation": "Комнаты, где мы встретились, больше нет.",
+            "picture": "🚪"
+          },
+          {
+            "text": "She won, which surprised us.",
+            "translation": "Она победила, что нас удивило.",
+            "picture": "🏆"
+          }
+        ],
+        "reading": {
+          "title": "Клуб",
+          "lines": [
+            {
+              "text": "The club has forty members, none of whom has ever met.",
+              "translation": "В клубе сорок членов, и никто из них никогда не встречался."
+            },
+            {
+              "text": "There is a system whereby each writes one letter a year.",
+              "translation": "Есть система, по которой каждый пишет одно письмо в год."
+            },
+            {
+              "text": "Whoever writes the longest one gets a prize.",
+              "translation": "Кто напишет самое длинное, получает приз."
+            },
+            {
+              "text": "It is a pen, which, frankly, seems unfair to the others.",
+              "translation": "Это ручка, что, честно говоря, несправедливо к остальным."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Эллипсис и замена: не повторяемся",
+      "content": "# Эллипсис и замена: не повторяемся\n\n## So и not\n\n| Глагол | Да | Нет |\n| --- | --- | --- |\n| think | I think so. | I don't think so. |\n| hope | I hope so. | I hope **not**. |\n| afraid | I'm afraid so. | I'm afraid **not**. |\n| suppose | I suppose so. | I suppose not. |\n\n## Обрываем после помощника\n\n- She can swim, but I **can't**.\n- He said he would come, and he **did**.\n- I haven't read it, but Ali **has**.\n\n## Обрываем после to\n\n*You don't have to go if you don't want **to**.*\n\n## Опускаем начало\n\nВ разговоре: *(Are you) Coming? (I) Don't know. (It) Serves you right.* В письме так не делают.\n\n## Do so и the former, the latter\n\n*If you wish to complain, please **do so** in writing.* Официально.\n\n*We have tea and coffee. **The former** is hot, **the latter** is cold.* Первое и второе из двух.\n\n## One и that\n\n*My bag is like **the one** you have. The climate here is milder than **that** of Moscow.*",
+      "words": [
+        {
+          "word": "avoid",
+          "translation": "избегать",
+          "picture": "🚷"
+        },
+        {
+          "word": "repetition",
+          "translation": "повтор",
+          "picture": "🔁"
+        },
+        {
+          "word": "omit",
+          "translation": "опускать",
+          "picture": "✂️"
+        },
+        {
+          "word": "imply",
+          "translation": "подразумевать",
+          "picture": "😏"
+        },
+        {
+          "word": "concise",
+          "translation": "сжатый",
+          "picture": "📏"
+        },
+        {
+          "word": "substitute",
+          "translation": "замена",
+          "picture": "🔄"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Will we win? — I hope ___. (да)",
+            "options": [
+              "so",
+              "that yes",
+              "it"
+            ],
+            "correct": 0,
+            "explanation": "I hope so."
+          },
+          {
+            "text": "Will it rain? — I hope ___. (нет)",
+            "options": [
+              "no so",
+              "don't",
+              "not"
+            ],
+            "correct": 2,
+            "explanation": "I hope not."
+          },
+          {
+            "text": "Would you like to come? — I'd love ___.",
+            "options": [
+              "it",
+              "so",
+              "to"
+            ],
+            "correct": 2,
+            "explanation": "Оставляем to."
+          },
+          {
+            "text": "The population of Rome is smaller than ___ of London.",
+            "options": [
+              "that",
+              "the one it",
+              "this"
+            ],
+            "correct": 0,
+            "explanation": "That заменяет population."
+          },
+          {
+            "text": "We can drive or fly. The former is cheaper. Что дешевле?",
+            "options": [
+              "Ехать",
+              "Лететь",
+              "Одинаково"
+            ],
+            "correct": 0,
+            "explanation": "The former: первое."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Сократи на треть",
+          "description": "Напишите диалог из двенадцати полных, тяжёлых реплик. Затем перепишите его, убрав всё лишнее. Сравните количество слов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "calc",
+        "friend": "paint",
+        "bubble": "Will it rain? I *hope not*. I think *so*.",
+        "lead": "Опытный рассказчик убирает всё, что и так понятно.",
+        "rule": [
+          {
+            "left": "so, not",
+            "right": "I think so, I hope not"
+          },
+          {
+            "left": "do so",
+            "right": "сделать это (официально)"
+          },
+          {
+            "left": "one, ones",
+            "right": "вместо предмета"
+          },
+          {
+            "left": "to без глагола",
+            "right": "I'd love to"
+          }
+        ],
+        "note": "Не убирайте to: I'd love to, а не I'd love.",
+        "examples": [
+          {
+            "text": "I hope so.",
+            "translation": "Надеюсь, что да.",
+            "picture": "🤞"
+          },
+          {
+            "text": "I'd love to, but I can't.",
+            "translation": "С удовольствием бы, но не могу.",
+            "picture": "💌"
+          },
+          {
+            "text": "Some left; others didn't.",
+            "translation": "Одни ушли, другие нет.",
+            "picture": "🚶"
+          }
+        ],
+        "reading": {
+          "title": "Краткость",
+          "lines": [
+            {
+              "text": "Are you coming to the concert?",
+              "translation": "Ты идёшь на концерт?"
+            },
+            {
+              "text": "I'd like to, but I may not be able to.",
+              "translation": "Хотел бы, но, возможно, не смогу."
+            },
+            {
+              "text": "Will Gambit play?",
+              "translation": "Гамбит будет играть?"
+            },
+            {
+              "text": "I'm afraid so. He promised not to, but then he bought a trumpet.",
+              "translation": "Боюсь, что да. Обещал не играть, но потом купил трубу."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Номинализация: действие становится вещью",
+      "content": "# Номинализация: действие становится вещью\n\n## Превращаем\n\n| Глагол или качество | Понятие |\n| --- | --- |\n| we **decided** | our **decision** |\n| he **refused** | his **refusal** |\n| prices **grew** | the **growth** of prices |\n| it is **possible** | the **possibility** |\n| she is **able** | her **ability** |\n\n## Зачем\n\n1. Понятие можно сделать темой: *This **decision** had serious consequences.*\n2. Можно описать точно: *a **sudden, unexplained** refusal*.\n3. Предложения связываются: *Prices rose. This **rise**…*\n\n## Глаголы-пустышки\n\n*make a decision, carry out an analysis, take into consideration, give permission, conduct research*\n\n## Когда остановиться\n\n> *The implementation of the improvement of the organisation of…*\n\nЧетыре понятия подряд убивают смысл. Лекарство: верните один-два глагола.\n\n## Обратный перевод\n\nЧитая трудную статью, делайте наоборот: *the withdrawal of funding* → *they stopped paying*. Сразу станет понятно.",
+      "words": [
+        {
+          "word": "decision",
+          "translation": "решение",
+          "picture": "⚖️"
+        },
+        {
+          "word": "failure",
+          "translation": "неудача, неспособность",
+          "picture": "💥"
+        },
+        {
+          "word": "assumption",
+          "translation": "допущение",
+          "picture": "🧩"
+        },
+        {
+          "word": "consequence",
+          "translation": "последствие",
+          "picture": "🎯"
+        },
+        {
+          "word": "growth",
+          "translation": "рост",
+          "picture": "🌱"
+        },
+        {
+          "word": "withdrawal",
+          "translation": "отзыв, вывод",
+          "picture": "↩️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Существительное от refuse:",
+            "options": [
+              "refusal",
+              "refusement",
+              "refusion"
+            ],
+            "correct": 0,
+            "explanation": "Отказ."
+          },
+          {
+            "text": "We ___ an analysis of the data.",
+            "options": [
+              "carried out",
+              "made up",
+              "did out"
+            ],
+            "correct": 0,
+            "explanation": "Carry out an analysis."
+          },
+          {
+            "text": "Что проще и живее?",
+            "options": [
+              "They decided to leave.",
+              "The taking of the decision",
+              "The decision to leave was taken."
+            ],
+            "correct": 0,
+            "explanation": "Глагол."
+          },
+          {
+            "text": "The growth ___ prices.",
+            "options": [
+              "from",
+              "in",
+              "on"
+            ],
+            "correct": 1,
+            "explanation": "Growth in или of."
+          },
+          {
+            "text": "Зачем в статье номинализация?",
+            "options": [
+              "Связать мысли и назвать понятия",
+              "Удлинить текст",
+              "Запутать читателя"
+            ],
+            "correct": 0,
+            "explanation": "Понятие становится темой."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Два стиля",
+          "description": "Опишите одно бытовое происшествие дважды: живо, с глаголами, и официально, с номинализацией. По 80 слов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "flask",
+        "friend": "atom",
+        "bubble": "The *arrival* of the *cake* caused *excitement*.",
+        "lead": "Секрет научного и официального стиля: меньше глаголов, больше понятий.",
+        "rule": [
+          {
+            "left": "decide → decision",
+            "right": "решать, решение"
+          },
+          {
+            "left": "fail → failure",
+            "right": "неудача"
+          },
+          {
+            "left": "analyse → analysis",
+            "right": "анализ"
+          },
+          {
+            "left": "глагол-пустышка",
+            "right": "make, take, give, carry out"
+          }
+        ],
+        "note": "В разговоре наоборот: глагол живее. Выбирайте по ситуации.",
+        "examples": [
+          {
+            "text": "The decision was a surprise.",
+            "translation": "Решение стало неожиданностью.",
+            "picture": "⚖️"
+          },
+          {
+            "text": "There has been a sharp increase in prices.",
+            "translation": "Произошёл резкий рост цен.",
+            "picture": "📈"
+          },
+          {
+            "text": "His failure to reply annoyed her.",
+            "translation": "То, что он не ответил, её разозлило.",
+            "picture": "😠"
+          }
+        ],
+        "reading": {
+          "title": "Как пишут отчёты",
+          "lines": [
+            {
+              "text": "Simple version: the cat knocked over the vase and everyone got angry.",
+              "translation": "Простая версия: кот опрокинул вазу, и все рассердились."
+            },
+            {
+              "text": "Official version: the destruction of the vase led to general dissatisfaction.",
+              "translation": "Официальная: разрушение вазы привело к общему недовольству."
+            },
+            {
+              "text": "An investigation into the incident has been launched.",
+              "translation": "Начато расследование инцидента."
+            },
+            {
+              "text": "The suspect's refusal to comment, followed by purring, has delayed our conclusions.",
+              "translation": "Отказ подозреваемого от комментариев, сопровождаемый мурлыканьем, задержал наши выводы."
             }
           ]
         }
@@ -1215,6 +2349,492 @@
       }
     },
     {
+      "title": "Сильные сочетания: deeply concerned",
+      "content": "# Сильные сочетания: deeply concerned\n\n## Наречие + прилагательное\n\n| Наречие | Прилагательные |\n| --- | --- |\n| deeply | concerned, divided, offended |\n| highly | skilled, competitive, controversial |\n| widely | used, available, recognised |\n| painfully | obvious, slow, aware |\n| blissfully | happy, unaware |\n| strictly | forbidden, confidential |\n\n## Наречие + глагол\n\n*flatly refuse* наотрез отказаться, *vaguely remember* смутно помнить, *strongly recommend* настоятельно советовать, *freely admit* охотно признать, *firmly believe* твёрдо верить, *narrowly avoid* едва избежать\n\n## Оттенок настроения\n\n*blissfully unaware* «в счастливом неведении» мягко посмеивается. *painfully aware* «слишком хорошо знаю» жалуется.\n\n## Как собирать\n\n1. Подчёркивайте при чтении всю пару, а не слово.\n2. Записывайте с предложением.\n3. Проверяйте в словаре сочетаний (collocations dictionary).\n4. Используйте за неделю трижды.",
+      "words": [
+        {
+          "word": "concerned",
+          "translation": "обеспокоенный",
+          "picture": "😟"
+        },
+        {
+          "word": "aware",
+          "translation": "осознающий",
+          "picture": "👁️"
+        },
+        {
+          "word": "reluctantly",
+          "translation": "неохотно",
+          "picture": "😒"
+        },
+        {
+          "word": "keenly",
+          "translation": "остро, живо",
+          "picture": "🎯"
+        },
+        {
+          "word": "vaguely",
+          "translation": "смутно",
+          "picture": "🌫️"
+        },
+        {
+          "word": "flatly",
+          "translation": "наотрез",
+          "picture": "✋"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She ___ refused to leave.",
+            "options": [
+              "deeply",
+              "widely",
+              "flatly"
+            ],
+            "correct": 2,
+            "explanation": "Наотрез."
+          },
+          {
+            "text": "The product is ___ available.",
+            "options": [
+              "widely",
+              "flatly",
+              "painfully"
+            ],
+            "correct": 0,
+            "explanation": "Повсюду доступен."
+          },
+          {
+            "text": "Smoking is ___ forbidden.",
+            "options": [
+              "keenly",
+              "strictly",
+              "vaguely"
+            ],
+            "correct": 1,
+            "explanation": "Строго."
+          },
+          {
+            "text": "Blissfully unaware значит:",
+            "options": [
+              "мучительно застенчив",
+              "полностью осведомлён",
+              "в счастливом неведении"
+            ],
+            "correct": 2,
+            "explanation": "Не знает и доволен."
+          },
+          {
+            "text": "I ___ remember his face.",
+            "options": [
+              "highly",
+              "vaguely",
+              "strictly"
+            ],
+            "correct": 1,
+            "explanation": "Смутно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Охота за парами",
+          "description": "Прочитайте статью или главу и найдите пятнадцать таких сочетаний. С десятью напишите связный рассказ на 180 слов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "globe",
+        "friend": "pig",
+        "bubble": "I'm *painfully aware* of my *hopelessly empty* purse.",
+        "lead": "Наречие и прилагательное, которые живут вместе.",
+        "rule": [
+          {
+            "left": "deeply",
+            "right": "concerned, religious, moved"
+          },
+          {
+            "left": "painfully",
+            "right": "aware, slow, shy"
+          },
+          {
+            "left": "widely",
+            "right": "known, believed, available"
+          },
+          {
+            "left": "hopelessly",
+            "right": "lost, in love"
+          }
+        ],
+        "note": "Сочетание нельзя собрать по словарю. Его замечают при чтении.",
+        "examples": [
+          {
+            "text": "It is widely believed that…",
+            "translation": "Принято считать, что…",
+            "picture": "📢"
+          },
+          {
+            "text": "He was painfully shy.",
+            "translation": "Он был мучительно застенчив.",
+            "picture": "🙈"
+          },
+          {
+            "text": "We were hopelessly lost.",
+            "translation": "Мы безнадёжно заблудились.",
+            "picture": "🗺️"
+          }
+        ],
+        "reading": {
+          "title": "Экспедиция",
+          "lines": [
+            {
+              "text": "We were hopelessly lost and bitterly cold.",
+              "translation": "Мы безнадёжно заблудились, и было зверски холодно."
+            },
+            {
+              "text": "The guide flatly refused to admit it.",
+              "translation": "Проводник наотрез отказывался это признать."
+            },
+            {
+              "text": "I vaguely remembered a café near the hill.",
+              "translation": "Я смутно помнил кафе у холма."
+            },
+            {
+              "text": "We reluctantly followed a highly intelligent goat. It had a reservation.",
+              "translation": "Мы неохотно пошли за весьма умной козой. У неё была бронь."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Парные выражения: by and large",
+      "content": "# Парные выражения: by and large\n\n| Выражение | Перевод | Где уместно |\n| --- | --- | --- |\n| by and large | в целом | везде |\n| first and foremost | прежде всего | речь, эссе |\n| the pros and cons | за и против | везде |\n| trial and error | метод проб и ошибок | везде |\n| wear and tear | износ | договор, техника |\n| law and order | закон и порядок | новости |\n| on and off | с перерывами | разговор |\n| sick and tired of | сыт по горло | разговор |\n| back and forth | туда-сюда | разговор |\n| far and wide | повсюду | рассказ |\n\n## Почему они запоминаются\n\nРифма и ритм: *wine and dine, wear and tear*. Одинаковое начало: *safe and sound, rough and ready*.\n\n## Другие союзы\n\n- **or**: *sooner or later, more or less, make or break*\n- **but**: *slowly but surely* медленно, но верно; *last but not least* последнее, но не менее важное\n\n## Тройки\n\n*lock, stock and barrel* целиком и полностью; *hook, line and sinker* попасться на удочку целиком",
+      "words": [
+        {
+          "word": "foremost",
+          "translation": "первейший",
+          "picture": "🥇"
+        },
+        {
+          "word": "give and take",
+          "translation": "взаимные уступки",
+          "picture": "🤝"
+        },
+        {
+          "word": "peace and quiet",
+          "translation": "тишина и покой",
+          "picture": "🌙"
+        },
+        {
+          "word": "ups and downs",
+          "translation": "взлёты и падения",
+          "picture": "🎢"
+        },
+        {
+          "word": "odds and ends",
+          "translation": "всякая мелочь",
+          "picture": "🧷"
+        },
+        {
+          "word": "touch and go",
+          "translation": "на волоске",
+          "picture": "🧵"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "They arrived safe and ___.",
+            "options": [
+              "sound",
+              "well",
+              "round"
+            ],
+            "correct": 0,
+            "explanation": "Safe and sound."
+          },
+          {
+            "text": "Sooner or ___ he will understand.",
+            "options": [
+              "later",
+              "never",
+              "longer"
+            ],
+            "correct": 0,
+            "explanation": "Рано или поздно."
+          },
+          {
+            "text": "I'm sick and ___ of this noise!",
+            "options": [
+              "tired",
+              "bored",
+              "ill"
+            ],
+            "correct": 0,
+            "explanation": "Сыт по горло."
+          },
+          {
+            "text": "Touch and go говорят, когда:",
+            "options": [
+              "нужно быстро уйти",
+              "всё просто",
+              "исход неясен до конца"
+            ],
+            "correct": 2,
+            "explanation": "На волоске."
+          },
+          {
+            "text": "Last but not ___: спасибо моей маме!",
+            "options": [
+              "less",
+              "last",
+              "least"
+            ],
+            "correct": 2,
+            "explanation": "Не менее важное."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Речь на свадьбе",
+          "description": "Напишите тост или поздравление на 150 слов и вплетите в него восемь парных выражений так, чтобы звучало естественно.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "calc",
+        "friend": "bulb",
+        "bubble": "*First and foremost*, let's keep it *short and sweet*.",
+        "lead": "Два слова через and, порядок которых менять нельзя.",
+        "rule": [
+          {
+            "left": "by and large",
+            "right": "в целом"
+          },
+          {
+            "left": "pros and cons",
+            "right": "за и против"
+          },
+          {
+            "left": "sooner or later",
+            "right": "рано или поздно"
+          },
+          {
+            "left": "safe and sound",
+            "right": "цел и невредим"
+          }
+        ],
+        "note": "Порядок застыл: black and white, а не white and black.",
+        "examples": [
+          {
+            "text": "We weighed the pros and cons.",
+            "translation": "Мы взвесили все за и против.",
+            "picture": "⚖️"
+          },
+          {
+            "text": "They came home safe and sound.",
+            "translation": "Они вернулись целы и невредимы.",
+            "picture": "🏠"
+          },
+          {
+            "text": "By and large, it was a success.",
+            "translation": "В целом это был успех.",
+            "picture": "✅"
+          }
+        ],
+        "reading": {
+          "title": "Бабушкин магазин",
+          "lines": [
+            {
+              "text": "My grandma sells odds and ends.",
+              "translation": "Моя бабушка торгует всякой мелочью."
+            },
+            {
+              "text": "Business has had its ups and downs.",
+              "translation": "У дела были взлёты и падения."
+            },
+            {
+              "text": "Last winter it was touch and go.",
+              "translation": "Прошлой зимой всё висело на волоске."
+            },
+            {
+              "text": "But by and large people come for peace and quiet. And for her pies.",
+              "translation": "Но в целом люди приходят за тишиной и покоем. И за её пирогами."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Метафоры: время это деньги",
+      "content": "# Метафоры: время это деньги\n\n## Большие метафоры\n\n| Идея | Картинка | Выражения |\n| --- | --- | --- |\n| время | деньги | spend, save, invest, run out of |\n| жизнь | дорога | at a crossroads, go separate ways |\n| спор | война | win an argument, shoot down an idea |\n| понимание | зрение | I see, it's clear, look into it |\n| идеи | еда | food for thought, half-baked, hard to swallow |\n| чувства | температура | warm, cold, heated debate |\n| вверх и вниз | хорошо и плохо | cheer up, feel down, high spirits |\n\n## Зачем это знать\n\n1. Новые выражения становятся понятны без словаря.\n2. Метафора управляет мыслью: «**волна** мигрантов» и «**поток** талантов» говорят об одном, а чувствуем мы разное.\n3. Свежая метафора украшает текст.\n\n## Не смешивайте\n\n> *We must put out this fire before it sinks the ship.*\n\nСмешались огонь и вода: читатель улыбнётся не там, где вы хотели. Держите одну картинку до конца.\n\n## Мёртвые метафоры\n\n*at the end of the day, think outside the box* повторяли так часто, что картинка исчезла. В хорошем тексте их избегают.",
+      "words": [
+        {
+          "word": "waste",
+          "translation": "тратить впустую",
+          "picture": "🗑️"
+        },
+        {
+          "word": "invest",
+          "translation": "вкладывать",
+          "picture": "🪙"
+        },
+        {
+          "word": "bright",
+          "translation": "яркий, умный",
+          "picture": "💡"
+        },
+        {
+          "word": "bitter",
+          "translation": "горький",
+          "picture": "🍋"
+        },
+        {
+          "word": "crossroads",
+          "translation": "перепутье",
+          "picture": "🔀"
+        },
+        {
+          "word": "digest",
+          "translation": "переваривать, усваивать",
+          "picture": "🍽️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "За фразой half-baked idea стоит картинка:",
+            "options": [
+              "война",
+              "еда",
+              "дорога"
+            ],
+            "correct": 1,
+            "explanation": "Недопечённая идея."
+          },
+          {
+            "text": "They ___ my argument. (спор как война)",
+            "options": [
+              "spent",
+              "attacked",
+              "ate"
+            ],
+            "correct": 1,
+            "explanation": "Атаковали."
+          },
+          {
+            "text": "We're at a crossroads. О чём это?",
+            "options": [
+              "О поездке",
+              "О пробке",
+              "О трудном выборе"
+            ],
+            "correct": 2,
+            "explanation": "Жизнь как дорога."
+          },
+          {
+            "text": "Что не так: «Let's put out this fire before it sinks»?",
+            "options": [
+              "Смешаны две картинки",
+              "Всё верно",
+              "Слишком коротко"
+            ],
+            "correct": 0,
+            "explanation": "Огонь не тонет."
+          },
+          {
+            "text": "Heated debate это:",
+            "options": [
+              "спор о погоде",
+              "тёплый приём",
+              "горячий спор"
+            ],
+            "correct": 2,
+            "explanation": "Чувства как температура."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Новая картинка",
+          "description": "Придумайте свежую метафору для учёбы, дружбы или времени и разверните её в тексте на 120 слов, не смешивая образы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "flask",
+        "bubble": "You're *wasting my time*! And I *spent* it on you!",
+        "lead": "Мы думаем картинками. Увидите картинку, и поймёте десятки выражений.",
+        "rule": [
+          {
+            "left": "время как деньги",
+            "right": "spend, save, waste time"
+          },
+          {
+            "left": "спор как война",
+            "right": "defend, attack an argument"
+          },
+          {
+            "left": "чувства как погода",
+            "right": "a warm smile, a cold look"
+          },
+          {
+            "left": "идеи как еда",
+            "right": "food for thought"
+          }
+        ],
+        "note": "Встретили странную фразу? Спросите: какая картинка за ней стоит?",
+        "examples": [
+          {
+            "text": "You're wasting my time.",
+            "translation": "Ты тратишь моё время.",
+            "picture": "⏳"
+          },
+          {
+            "text": "She attacked every point.",
+            "translation": "Она атаковала каждый довод.",
+            "picture": "⚔️"
+          },
+          {
+            "text": "He gave me a warm welcome.",
+            "translation": "Он тепло меня принял.",
+            "picture": "🤗"
+          }
+        ],
+        "reading": {
+          "title": "Художник и время",
+          "lines": [
+            {
+              "text": "I invested three years in this painting.",
+              "translation": "Я вложил в эту картину три года."
+            },
+            {
+              "text": "The critics attacked it, but I defended every colour.",
+              "translation": "Критики атаковали её, а я защищал каждый цвет."
+            },
+            {
+              "text": "Now I'm at a crossroads.",
+              "translation": "Теперь я на перепутье."
+            },
+            {
+              "text": "Sell it, or give it time? It's hungry work, and that's a lot to digest.",
+              "translation": "Продать или дать ей время? Труд голодный, а переварить надо многое."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Идиомы и оттенки",
       "content": "# Идиомы и оттенки\n\n## Три взгляда\n\n| Хвалим | Нейтрально | Ругаем |\n| --- | --- | --- |\n| thrifty | economical | stingy |\n| slim | thin | skinny |\n| determined | persistent | stubborn |\n| curious | interested | nosy |\n| confident | self-assured | arrogant |\n| cosy | small | cramped |\n| youthful | young | childish |\n\n## Сила слова\n\n| Обычно | Сильно |\n| --- | --- |\n| tired | exhausted |\n| angry | furious |\n| funny | hilarious |\n| cold | freezing |\n| surprised | astonished |\n\nС сильными словами не говорят *very*: *absolutely furious*, а не *very furious*.\n\n## Деньги в идиомах\n\n- **tighten your belt**: затянуть пояс, экономить\n- **make ends meet**: сводить концы с концами\n- **money for old rope**: лёгкие деньги (британское)\n- **break the bank**: стоить слишком дорого\n\n## Смягчаем\n\nВместо *He is lazy* говорят *He isn't the hardest worker*. Вместо *It's expensive*: *It's a bit on the pricey side*.",
       "words": [
@@ -1382,6 +3002,664 @@
             {
               "text": "He brought one balloon and asked who had paid for the cake.",
               "translation": "Он принёс один шарик и спросил, кто платил за торт."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Сто способов сказать walk, look и say",
+      "content": "# Сто способов сказать walk, look и say\n\n## Ходить\n\n| Глагол | Как |\n| --- | --- |\n| stroll | не спеша, с удовольствием |\n| march | твёрдо, строем |\n| tiptoe | на цыпочках |\n| limp | хромая |\n| stagger | шатаясь |\n| wander | без цели |\n\n## Смотреть\n\n| Глагол | Как |\n| --- | --- |\n| glance | мельком |\n| stare | долго, не мигая |\n| gaze | долго, с восхищением |\n| peer | с трудом вглядываясь |\n| glare | сердито |\n\n## Говорить\n\n*whisper* шептать, *mutter* бормотать, *mumble* мямлить, *yell* орать, *snap* огрызаться, *sigh* вздохнуть, *boast* хвастаться\n\n## Показывай, а не рассказывай\n\n> *He walked slowly because he was tired.*\n>\n> *He **dragged** himself home.*\n\nВторое короче, а видно больше.\n\n## Мера\n\nЕсли в каждой строке герои *hiss, roar* и *exclaim*, читатель устаёт. Простое **said** работает в большинстве реплик.",
+      "words": [
+        {
+          "word": "stroll",
+          "translation": "прогуливаться",
+          "picture": "🌳"
+        },
+        {
+          "word": "stumble",
+          "translation": "споткнуться",
+          "picture": "🪨"
+        },
+        {
+          "word": "stare",
+          "translation": "уставиться",
+          "picture": "👀"
+        },
+        {
+          "word": "whisper",
+          "translation": "шептать",
+          "picture": "🤫"
+        },
+        {
+          "word": "mutter",
+          "translation": "бормотать",
+          "picture": "😒"
+        },
+        {
+          "word": "giggle",
+          "translation": "хихикать",
+          "picture": "🤭"
+        },
+        {
+          "word": "grab",
+          "translation": "схватить",
+          "picture": "✊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Посмотреть мельком:",
+            "options": [
+              "glare",
+              "stare",
+              "glance"
+            ],
+            "correct": 2,
+            "explanation": "Быстрый взгляд."
+          },
+          {
+            "text": "Смотреть сердито:",
+            "options": [
+              "peer",
+              "gaze",
+              "glare"
+            ],
+            "correct": 2,
+            "explanation": "Со злостью."
+          },
+          {
+            "text": "Идти на цыпочках:",
+            "options": [
+              "stagger",
+              "march",
+              "tiptoe"
+            ],
+            "correct": 2,
+            "explanation": "Tiptoe."
+          },
+          {
+            "text": "Чем заменить «walk without a goal»?",
+            "options": [
+              "wander",
+              "limp",
+              "march"
+            ],
+            "correct": 0,
+            "explanation": "Бродить."
+          },
+          {
+            "text": "Какое слово лучше для большинства реплик?",
+            "options": [
+              "roared",
+              "said",
+              "hissed"
+            ],
+            "correct": 1,
+            "explanation": "Незаметно и не утомляет."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Одна сцена, два фильма",
+          "description": "Опишите, как человек входит в комнату и говорит одну фразу: сначала в комедии, потом в триллере. По 100 слов, меняйте только глаголы и детали.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "flask",
+        "friend": "paint",
+        "bubble": "She didn't *walk*. She *strolled*. I *waddle*.",
+        "lead": "Точный глагол рисует картину без наречий.",
+        "rule": [
+          {
+            "left": "walk → stroll, march, limp",
+            "right": "прогуливаться, маршировать, хромать"
+          },
+          {
+            "left": "look → glance, stare, peer",
+            "right": "взглянуть, уставиться, вглядываться"
+          },
+          {
+            "left": "say → whisper, mutter, snap",
+            "right": "шептать, бормотать, огрызнуться"
+          },
+          {
+            "left": "laugh → giggle, chuckle",
+            "right": "хихикать, посмеиваться"
+          }
+        ],
+        "note": "После диалога said почти невидимо. Яркие глаголы берегите для важных мест.",
+        "examples": [
+          {
+            "text": "He glanced at his watch.",
+            "translation": "Он бросил взгляд на часы.",
+            "picture": "⌚"
+          },
+          {
+            "text": "They strolled through the park.",
+            "translation": "Они прогуливались по парку.",
+            "picture": "🌳"
+          },
+          {
+            "text": "\"Go away,\" she muttered.",
+            "translation": "«Уходи», пробормотала она.",
+            "picture": "😒"
+          }
+        ],
+        "reading": {
+          "title": "Ночной гость",
+          "lines": [
+            {
+              "text": "Someone was tiptoeing through the hall.",
+              "translation": "Кто-то шёл на цыпочках по коридору."
+            },
+            {
+              "text": "I peered into the dark and gasped.",
+              "translation": "Я вгляделся в темноту и ахнул."
+            },
+            {
+              "text": "\"It's only me,\" whispered a familiar voice.",
+              "translation": "«Это всего лишь я», прошептал знакомый голос."
+            },
+            {
+              "text": "Kopi stumbled in, grabbed a biscuit and waddled away, giggling.",
+              "translation": "Копи ввалился, схватил печенье и ушёл вразвалочку, хихикая."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Стиль: официальный и разговорный",
+      "content": "# Стиль: официальный и разговорный\n\n## Три уровня\n\n| Разговорный | Нейтральный | Официальный |\n| --- | --- | --- |\n| kids | children | offspring (юмор, наука) |\n| get | receive | obtain |\n| put off | delay | postpone |\n| loads of | a lot of | numerous |\n| Can you…? | Could you…? | I would be grateful if you could… |\n| Sorry! | I'm sorry. | Please accept our apologies. |\n| but | but | however |\n\n## Признаки официального\n\n- нет сокращений: *do not*, а не *don't*\n- пассив: *It has been decided…*\n- латинские слова: *commence, terminate, require*\n- полные предложения\n\n## Признаки разговорного\n\n- *kind of, stuff, guys, yeah*\n- пропуск слов: *Fancy a coffee?*\n- фразовые глаголы и идиомы\n\n## Нейтральный спасает\n\nНе знаете, какой выбрать? Берите средний столбик. Лишняя торжественность с друзьями звучит холодно: *I require assistance with the pizza.*",
+      "words": [
+        {
+          "word": "register",
+          "translation": "стиль речи",
+          "picture": "🎩"
+        },
+        {
+          "word": "inquire",
+          "translation": "осведомляться",
+          "picture": "❓"
+        },
+        {
+          "word": "purchase",
+          "translation": "приобрести",
+          "picture": "🛒"
+        },
+        {
+          "word": "assist",
+          "translation": "содействовать",
+          "picture": "🤝"
+        },
+        {
+          "word": "sufficient",
+          "translation": "достаточный",
+          "picture": "👌"
+        },
+        {
+          "word": "slang",
+          "translation": "сленг",
+          "picture": "🧢"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Официальная замена put off:",
+            "options": [
+              "get",
+              "put away",
+              "postpone"
+            ],
+            "correct": 2,
+            "explanation": "Отложить."
+          },
+          {
+            "text": "Что не подходит в официальное письмо?",
+            "options": [
+              "Further details",
+              "Loads of stuff",
+              "Numerous documents"
+            ],
+            "correct": 1,
+            "explanation": "Разговорное."
+          },
+          {
+            "text": "Самый официальный вариант:",
+            "options": [
+              "Can you reply?",
+              "Get back to me.",
+              "I would be grateful if you could reply."
+            ],
+            "correct": 2,
+            "explanation": "Длиннее и мягче."
+          },
+          {
+            "text": "Purchase это официальное слово для:",
+            "options": [
+              "buy",
+              "sell",
+              "pay back"
+            ],
+            "correct": 0,
+            "explanation": "Купить."
+          },
+          {
+            "text": "I require assistance with the pizza говорят другу. Что не так?",
+            "options": [
+              "Слишком официально",
+              "Слишком грубо",
+              "Всё отлично"
+            ],
+            "correct": 0,
+            "explanation": "Стиль не по ситуации."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Три костюма",
+          "description": "Напишите одну и ту же просьбу (вернуть вещь, перенести встречу) другу, коллеге и незнакомому начальнику. Отметьте, что изменилось.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "queen",
+        "friend": "robot",
+        "bubble": "*Hey*! Er… *To whom it may concern*…",
+        "lead": "Одна мысль, три костюма: для друга, коллеги и министра.",
+        "rule": [
+          {
+            "left": "get → obtain, receive",
+            "right": "получить"
+          },
+          {
+            "left": "kids → children",
+            "right": "дети"
+          },
+          {
+            "left": "ask → inquire",
+            "right": "спросить"
+          },
+          {
+            "left": "фразовый глагол → одно слово",
+            "right": "put off, postpone"
+          }
+        ],
+        "note": "Смешивать стили хуже, чем выбрать не тот: звучит как пародия.",
+        "examples": [
+          {
+            "text": "Could you get back to me?",
+            "translation": "Ответишь мне? (просто)",
+            "picture": "💬"
+          },
+          {
+            "text": "I look forward to your response.",
+            "translation": "Жду вашего ответа (официально).",
+            "picture": "📧"
+          },
+          {
+            "text": "We regret to inform you…",
+            "translation": "С сожалением сообщаем…",
+            "picture": "📜"
+          }
+        ],
+        "reading": {
+          "title": "Три письма об одном",
+          "lines": [
+            {
+              "text": "To a friend: Sorry, mate, can't make it. Something's come up.",
+              "translation": "Другу: Прости, дружище, не смогу. Кое-что случилось."
+            },
+            {
+              "text": "To a colleague: I'm afraid I won't be able to attend.",
+              "translation": "Коллеге: Боюсь, я не смогу прийти."
+            },
+            {
+              "text": "To a minister: I regret that I am unable to accept your kind invitation.",
+              "translation": "Министру: Сожалею, что не могу принять ваше любезное приглашение."
+            },
+            {
+              "text": "To the cat: no letter is needed. He wasn't coming either.",
+              "translation": "Коту: письмо не нужно. Он и сам не собирался."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Юмор, ирония и недосказанность",
+      "content": "# Юмор, ирония и недосказанность\n\n## Преуменьшение\n\n| Говорят | Часто имеют в виду |\n| --- | --- |\n| It's a bit of a problem. | Катастрофа. |\n| Not bad. | Очень хорошо. |\n| I'm not entirely convinced. | Я против. |\n| That's a brave decision. | Это безумие. |\n| Quite good (Британия) | так себе или хорошо, слушайте тон |\n\nЭто не правило, а привычка: всё решают тон и человек.\n\n## Ирония и сарказм\n\nИрония мягко переворачивает смысл. **Сарказм** делает это, чтобы уколоть. В письме тон не слышен, поэтому в рабочей переписке иронии лучше избегать.\n\n## Каламбур\n\n*Why did the bicycle fall over? Because it was **two-tired**.* Звучит и как «двухколёсный», и как «слишком устал» (*too tired*).\n\n*I used to be a banker, but I lost **interest**.* Interest это и «интерес», и «проценты».\n\n## Как шутить на чужом языке\n\n1. Шутите над собой, это безопасно всегда.\n2. Избегайте внешности, религии и акцентов.\n3. Если не поняли, честно скажите: *I don't get it.* Никто не обидится.",
+      "words": [
+        {
+          "word": "irony",
+          "translation": "ирония",
+          "picture": "🎭"
+        },
+        {
+          "word": "understatement",
+          "translation": "преуменьшение",
+          "picture": "🤏"
+        },
+        {
+          "word": "pun",
+          "translation": "каламбур",
+          "picture": "🃏"
+        },
+        {
+          "word": "sarcasm",
+          "translation": "сарказм",
+          "picture": "😏"
+        },
+        {
+          "word": "witty",
+          "translation": "остроумный",
+          "picture": "✨"
+        },
+        {
+          "word": "punchline",
+          "translation": "развязка шутки",
+          "picture": "🥁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Not bad! от британца чаще всего:",
+            "options": [
+              "равнодушие",
+              "критика",
+              "похвала"
+            ],
+            "correct": 2,
+            "explanation": "Преуменьшение."
+          },
+          {
+            "text": "Lovely weather! в ливень это:",
+            "options": [
+              "ошибка",
+              "прогноз",
+              "ирония"
+            ],
+            "correct": 2,
+            "explanation": "Сказано обратное."
+          },
+          {
+            "text": "Two-tired смешно, потому что:",
+            "options": [
+              "звучит как too tired",
+              "это название марки",
+              "велосипед старый"
+            ],
+            "correct": 0,
+            "explanation": "Каламбур."
+          },
+          {
+            "text": "That's a brave decision может значить:",
+            "options": [
+              "Решайте быстрее",
+              "Это рискованно и глупо",
+              "Я восхищён и согласен"
+            ],
+            "correct": 1,
+            "explanation": "Вежливое предупреждение."
+          },
+          {
+            "text": "Где лучше не иронизировать?",
+            "options": [
+              "В рабочей переписке",
+              "С близким другом",
+              "О себе самом"
+            ],
+            "correct": 0,
+            "explanation": "Тон не слышен."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Дворецкий",
+          "description": "Опишите катастрофу (потоп, сбежавший слон) в 150 словах спокойным голосом дворецкого, используя только преуменьшения.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "pig",
+        "friend": "globe",
+        "bubble": "It's *a bit* chilly. Said the penguin in the freezer.",
+        "lead": "Британец сказал «неплохо». Что он имел в виду?",
+        "rule": [
+          {
+            "left": "understatement",
+            "right": "сказать меньше, чем есть"
+          },
+          {
+            "left": "irony",
+            "right": "говорят обратное"
+          },
+          {
+            "left": "pun",
+            "right": "игра слов"
+          },
+          {
+            "left": "deadpan",
+            "right": "шутка с серьёзным лицом"
+          }
+        ],
+        "note": "Не уверены, шутка ли это? Посмотрите, совпадают ли слова и ситуация.",
+        "examples": [
+          {
+            "text": "Not bad at all!",
+            "translation": "Очень даже неплохо!",
+            "picture": "👌"
+          },
+          {
+            "text": "Lovely weather! (in a storm)",
+            "translation": "Прекрасная погода! (в бурю)",
+            "picture": "⛈️"
+          },
+          {
+            "text": "I'm a bit busy.",
+            "translation": "Я немного занят (то есть очень).",
+            "picture": "🤹"
+          }
+        ],
+        "reading": {
+          "title": "Пожар",
+          "lines": [
+            {
+              "text": "The kitchen is on fire. There seems to be a slight problem, says the butler.",
+              "translation": "Кухня горит. «Кажется, возникла небольшая проблема», говорит дворецкий."
+            },
+            {
+              "text": "How slight?",
+              "translation": "Насколько небольшая?"
+            },
+            {
+              "text": "Well, sir, dinner will be warmer than planned.",
+              "translation": "Видите ли, сэр, ужин будет теплее, чем планировалось."
+            },
+            {
+              "text": "Splendid. Then do open a window, if there is one left.",
+              "translation": "Чудесно. Тогда откройте окно, если хоть одно осталось."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Британский, американский и другие",
+      "content": "# Британский, американский и другие\n\n## Слова\n\n| Британия | США | Перевод |\n| --- | --- | --- |\n| flat | apartment | квартира |\n| lift | elevator | лифт |\n| chips | French fries | картошка фри |\n| crisps | chips | чипсы |\n| trousers | pants | брюки |\n| pants | underwear | бельё |\n| autumn | fall | осень |\n| queue | line | очередь |\n| boot | trunk | багажник |\n\n## Написание\n\n| Британия | США |\n| --- | --- |\n| colour, favourite | color, favorite |\n| centre, theatre | center, theater |\n| organise (и organize) | organize |\n| travelled | traveled |\n\n## Грамматика\n\n- Британия: *Have you eaten **yet**?* США: часто *Did you eat **yet**?*\n- Британия: *at the weekend*, США: *on the weekend*.\n- *gotten* (США) и *got* (Британия).\n\n## Мир говорит по-английски\n\nИндийский, нигерийский, австралийский, сингапурский: у каждого свои слова и мелодия. Большинство разговоров на английском сегодня идёт между людьми, для которых он не родной.\n\n## Нужен ли «идеальный» акцент\n\nНет. Нужна **понятность**: ударение на верном слоге, чёткие окончания, паузы. Акцент рассказывает, откуда вы, и стесняться его не нужно.",
+      "words": [
+        {
+          "word": "accent",
+          "translation": "акцент",
+          "picture": "🗣️"
+        },
+        {
+          "word": "dialect",
+          "translation": "диалект",
+          "picture": "🗺️"
+        },
+        {
+          "word": "pavement",
+          "translation": "тротуар (Британия)",
+          "picture": "🚶"
+        },
+        {
+          "word": "sidewalk",
+          "translation": "тротуар (США)",
+          "picture": "🇺🇸"
+        },
+        {
+          "word": "biscuit",
+          "translation": "печенье (Британия)",
+          "picture": "🍪"
+        },
+        {
+          "word": "spelling",
+          "translation": "написание",
+          "picture": "✍️"
+        },
+        {
+          "word": "native speaker",
+          "translation": "носитель языка",
+          "picture": "👤"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Elevator по-британски:",
+            "options": [
+              "boot",
+              "lift",
+              "flat"
+            ],
+            "correct": 1,
+            "explanation": "Лифт."
+          },
+          {
+            "text": "Британец просит chips. Он хочет:",
+            "options": [
+              "чипсы",
+              "картошку фри",
+              "печенье"
+            ],
+            "correct": 1,
+            "explanation": "Чипсы это crisps."
+          },
+          {
+            "text": "Американское написание:",
+            "options": [
+              "color",
+              "colur",
+              "colour"
+            ],
+            "correct": 0,
+            "explanation": "Без u."
+          },
+          {
+            "text": "First floor в Лондоне это:",
+            "options": [
+              "первый этаж",
+              "второй этаж",
+              "крыша"
+            ],
+            "correct": 1,
+            "explanation": "Внизу ground floor."
+          },
+          {
+            "text": "Что важнее для общения?",
+            "options": [
+              "Понятность",
+              "Идеальный акцент",
+              "Скорость"
+            ],
+            "correct": 0,
+            "explanation": "Вас должны понять."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Переводчик с английского на английский",
+          "description": "Напишите диалог британца и американца на 16 реплик с тремя недоразумениями. Затем объясните каждое в одном предложении.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "book",
+        "bubble": "*Flat* or *apartment*? *Both*, please!",
+        "lead": "Один язык, много голосов. Учимся узнавать и не путаться.",
+        "rule": [
+          {
+            "left": "flat",
+            "right": "apartment (квартира)"
+          },
+          {
+            "left": "lift",
+            "right": "elevator (лифт)"
+          },
+          {
+            "left": "colour",
+            "right": "color (цвет)"
+          },
+          {
+            "left": "I've just eaten",
+            "right": "I just ate (только что поел)"
+          }
+        ],
+        "note": "Правильного варианта два. Неправильно только смешивать их в одном тексте.",
+        "examples": [
+          {
+            "text": "Take the lift to the first floor.",
+            "translation": "Поднимитесь на лифте на второй этаж (Британия).",
+            "picture": "🛗"
+          },
+          {
+            "text": "I left it in the trunk.",
+            "translation": "Я оставил это в багажнике (США).",
+            "picture": "🚗"
+          },
+          {
+            "text": "We're on holiday.",
+            "translation": "Мы в отпуске (Британия).",
+            "picture": "🏖️"
+          }
+        ],
+        "reading": {
+          "title": "Недоразумение",
+          "lines": [
+            {
+              "text": "British guest: I need a pair of pants.",
+              "translation": "Британский гость: Мне нужны трусы."
+            },
+            {
+              "text": "American shop assistant: Sure! What colour trousers would you like?",
+              "translation": "Американский продавец: Конечно! Какого цвета брюки желаете?"
+            },
+            {
+              "text": "British guest: No, no, underwear! And chips.",
+              "translation": "Британец: Нет, нет, бельё! И картошку фри."
+            },
+            {
+              "text": "The assistant brought crisps. They sat down and ate them in complete confusion.",
+              "translation": "Продавец принёс чипсы. Они сели и съели их в полном недоумении."
             }
           ]
         }
@@ -1737,7 +4015,7 @@
     },
     {
       "title": "Сложное эссе",
-      "content": "# Сложное эссе\n\n## Чем отличается C1 от B2\n\n| B2 | C1 |\n| --- | --- |\n| Телефоны вредны | Телефоны вредны **в определённых условиях** |\n| список аргументов | аргументы **связаны** между собой |\n| возражение упомянуто | возражение **разобрано** |\n| In conclusion, I agree | вывод показывает, **почему это важно** |\n\n## Строение абзаца\n\n1. **Point:** мысль абзаца\n2. **Evidence:** факт или пример\n3. **Analysis:** что это значит и почему важно\n4. **Link:** мостик к тезису\n\nЧаще всего забывают третий шаг. Факт сам за себя не говорит.\n\n## Связность без «Firstly»\n\n- **This** trend, **such** methods, **the latter** argument отсылают назад.\n- Последнее слово фразы становится началом следующей: *…leads to **stress**. **Stress**, however, is not always harmful.*\n\n## Фразы уступки\n\n- *Admittedly, … Nevertheless, …*\n- *While it is true that …, it does not follow that …*\n- *Critics may argue that … However, this overlooks …*\n\n## Редактирование\n\nВычеркните: *very, really, in order to* (хватит **to**), *due to the fact that* (хватит **because**). Текст станет короче и сильнее.",
+      "content": "# Сложное эссе\n\n## Чем сильное эссе отличается от хорошего\n\n| Хорошее | Сильное |\n| --- | --- |\n| Телефоны вредны | Телефоны вредны **в определённых условиях** |\n| список аргументов | аргументы **связаны** между собой |\n| возражение упомянуто | возражение **разобрано** |\n| In conclusion, I agree | вывод показывает, **почему это важно** |\n\n## Строение абзаца\n\n1. **Point:** мысль абзаца\n2. **Evidence:** факт или пример\n3. **Analysis:** что это значит и почему важно\n4. **Link:** мостик к тезису\n\nЧаще всего забывают третий шаг. Факт сам за себя не говорит.\n\n## Связность без «Firstly»\n\n- **This** trend, **such** methods, **the latter** argument отсылают назад.\n- Последнее слово фразы становится началом следующей: *…leads to **stress**. **Stress**, however, is not always harmful.*\n\n## Фразы уступки\n\n- *Admittedly, … Nevertheless, …*\n- *While it is true that …, it does not follow that …*\n- *Critics may argue that … However, this overlooks …*\n\n## Редактирование\n\nВычеркните: *very, really, in order to* (хватит **to**), *due to the fact that* (хватит **because**). Текст станет короче и сильнее.",
       "words": [
         {
           "word": "extent",
@@ -1902,6 +4180,173 @@
             {
               "text": "On balance, exams are worth keeping, provided that they are not the only measure.",
               "translation": "Если взвесить всё, экзамены стоит сохранить, если они не станут единственной мерой."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Отчёт и предложение",
+      "content": "# Отчёт и предложение\n\n## Структура\n\n| Раздел | Отчёт | Предложение |\n| --- | --- | --- |\n| начало | Introduction: цель | Background: проблема |\n| середина | Findings: факты | Proposal: что сделать |\n| | | Benefits: польза |\n| | | Costs: цена и сроки |\n| конец | Conclusions, Recommendations | Conclusion: призыв |\n\nЗаголовки обязательны: их читают первыми, а иногда только их.\n\n## Фразы\n\n- **The aim of this report is to** assess…\n- **The majority of** respondents **stated** that…\n- **A number of issues were raised**, including…\n- **In the light of** the above, **I would suggest**…\n- **Should** the plan **be approved**, work **could begin** in May.\n\n## Убедительность\n\n1. Цифра сильнее прилагательного: *30% of users*, а не *many*.\n2. Польза для читателя, а не для вас.\n3. Назовите риск сами и скажите, что с ним делать.\n\n## Проверка\n\nПрочитайте только заголовки и первые предложения абзацев. Если смысл ясен, документ готов.",
+      "words": [
+        {
+          "word": "purpose",
+          "translation": "цель",
+          "picture": "🎯"
+        },
+        {
+          "word": "findings",
+          "translation": "результаты исследования",
+          "picture": "🔎"
+        },
+        {
+          "word": "recommendation",
+          "translation": "рекомендация",
+          "picture": "💡"
+        },
+        {
+          "word": "budget",
+          "translation": "бюджет",
+          "picture": "💰"
+        },
+        {
+          "word": "feasible",
+          "translation": "осуществимый",
+          "picture": "✅"
+        },
+        {
+          "word": "implement",
+          "translation": "внедрять",
+          "picture": "⚙️"
+        },
+        {
+          "word": "summary",
+          "translation": "краткое изложение",
+          "picture": "🧾"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "С чего начинают отчёт?",
+            "options": [
+              "С рекомендаций",
+              "С цели",
+              "С благодарностей"
+            ],
+            "correct": 1,
+            "explanation": "The purpose of this report."
+          },
+          {
+            "text": "Findings это:",
+            "options": [
+              "что предлагают",
+              "что выяснили",
+              "что потеряли"
+            ],
+            "correct": 1,
+            "explanation": "Результаты."
+          },
+          {
+            "text": "It is recommended that he ___ trained.",
+            "options": [
+              "be",
+              "was",
+              "is"
+            ],
+            "correct": 0,
+            "explanation": "Сослагательное."
+          },
+          {
+            "text": "Что убедительнее?",
+            "options": [
+              "Many users left",
+              "30% of users left",
+              "Users left a lot"
+            ],
+            "correct": 1,
+            "explanation": "Точная цифра."
+          },
+          {
+            "text": "Feasible plan это план:",
+            "options": [
+              "секретный",
+              "осуществимый",
+              "дорогой"
+            ],
+            "correct": 1,
+            "explanation": "Его можно выполнить."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Документ",
+          "description": "Напишите отчёт или предложение на 220–250 слов: как улучшить школу, офис или сайт. Используйте заголовки, три цифры и сослагательное наклонение.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "flask",
+        "bubble": "*Facts*, *figures*… and biscuits!",
+        "lead": "Документ, который начальник прочтёт за две минуты.",
+        "rule": [
+          {
+            "left": "The purpose of this report is…",
+            "right": "цель отчёта…"
+          },
+          {
+            "left": "findings",
+            "right": "что выяснили"
+          },
+          {
+            "left": "It is recommended that…",
+            "right": "стоит сделать…"
+          },
+          {
+            "left": "This would allow us to…",
+            "right": "это позволит нам…"
+          }
+        ],
+        "note": "Отчёт смотрит назад (что есть), предложение вперёд (что сделать).",
+        "examples": [
+          {
+            "text": "The aim of this report is to…",
+            "translation": "Цель этого отчёта…",
+            "picture": "🎯"
+          },
+          {
+            "text": "It was found that…",
+            "translation": "Было выяснено, что…",
+            "picture": "🔎"
+          },
+          {
+            "text": "I would recommend investing in…",
+            "translation": "Я бы рекомендовал вложиться в…",
+            "picture": "💡"
+          }
+        ],
+        "reading": {
+          "title": "Отчёт о кофе",
+          "lines": [
+            {
+              "text": "The purpose of this report is to explain the sudden lack of coffee.",
+              "translation": "Цель отчёта: объяснить внезапную нехватку кофе."
+            },
+            {
+              "text": "It was found that 40 per cent of the coffee is drunk by one employee.",
+              "translation": "Выяснено, что 40 процентов кофе выпивает один сотрудник."
+            },
+            {
+              "text": "It is recommended that he be given his own machine.",
+              "translation": "Рекомендуется выделить ему отдельную машину."
+            },
+            {
+              "text": "This would allow the others to wake up. The report was written by him, at 4 a.m.",
+              "translation": "Это позволит остальным проснуться. Отчёт написал он же, в четыре утра."
             }
           ]
         }
@@ -2434,8 +4879,8 @@
       }
     },
     {
-      "title": "Итоговый тест C1",
-      "content": "# Итоговый тест C1\n\nПосле третьей ошибки тест начнётся заново.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–2 | Having done…; have it done, make, let, get |\n| 3–5 | Should you…, Had I…, So… was, What I need is… |\n| 6–8 | осторожность, академические слова, оттенки |\n| 9–10 | imply и infer, сигналы лекции |\n| 11–14 | эссе, работа, речь, дискуссия |\n\n## Что дальше\n\nКурс закончен, а язык нет. Читайте то, что любите, слушайте подкасты, пишите и говорите каждый день. Теперь английский уже не предмет, а инструмент.",
+      "title": "Итоговый тест",
+      "content": "# Итоговый тест\n\nПосле третьей ошибки тест начнётся заново.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–2 | Having done…; have it done, make, let, get |\n| 3 и 7–8 | Should you…, Had I…, So… was, What I need is… |\n| 13–18 | осторожность, академические слова, оттенки |\n| 23–24 | imply и infer, сигналы лекции |\n| 25–29 | эссе, работа, речь, дискуссия |\n\n## Что дальше\n\nКурс закончен, а язык нет. Читайте то, что любите, слушайте подкасты, пишите и говорите каждый день. Теперь английский уже не предмет, а инструмент.",
       "words": [
         {
           "word": "mastery",
@@ -2692,10 +5137,10 @@
           },
           {
             "left": "после теста",
-            "right": "весь путь A0–C1 пройден"
+            "right": "весь путь пройден"
           }
         ],
-        "note": "На C1 неверный вариант часто почти верен. Ищите одну деталь.",
+        "note": "Теперь неверный вариант часто почти верен. Ищите одну деталь.",
         "examples": [
           {
             "text": "Having come this far, I won't stop.",
@@ -2725,8 +5170,8 @@
               "translation": "Сюда меня привёл не талант, а двадцать минут в день."
             },
             {
-              "text": "Had I given up at A1, I would never have met the goat, the tenor and the stingy brother.",
-              "translation": "Сдайся я на A1, я бы никогда не встретил козу, тенора и скупого брата."
+              "text": "Had I given up at the beginning, I would never have met the goat, the tenor and the stingy brother.",
+              "translation": "Сдайся я в самом начале, я бы никогда не встретил козу, тенора и скупого брата."
             },
             {
               "text": "So hard was the road that the view is now even better.",
