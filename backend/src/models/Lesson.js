@@ -20,6 +20,8 @@ const visualSchema = new Schema(
     lead: String, // о чём урок, одной фразой
     rule: [new Schema({ left: String, right: String }, { _id: false })],
     note: String, // что важно запомнить
+    // Буквы урока. default: undefined — в остальных уроках пустой список не появится
+    letters: { type: [String], default: undefined },
     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
     reading: {
       title: String,

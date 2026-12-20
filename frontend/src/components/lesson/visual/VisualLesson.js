@@ -7,7 +7,7 @@ import { ChessBoard } from '../ChessBoard';
 import { ContentLanguage, getContentLang } from '../ContentLanguage';
 import { FavoriteButton } from '../FavoriteButton';
 import { Figure, LessonText } from '../LessonText';
-import { AlphabetBlock, hasAlphabet } from './AlphabetBlock';
+import { AlphabetBlock, getLetters } from './AlphabetBlock';
 import { ExamplesBlock } from './ExamplesBlock';
 import { LessonHero } from './LessonHero';
 import { ListeningBlock } from './ListeningBlock';
@@ -24,7 +24,8 @@ export function VisualLesson({ lesson, position }) {
   const { course, visual, words } = lesson;
   const lang = getCourseLang(course.track);
   const contentLang = getContentLang({ ...course, contentLocale: lesson.contentLocale });
-  const isFirst = hasAlphabet(lesson);
+  const letters = getLetters(lesson);
+  const hasLetters = letters.length > 0;
   const speech = useSpeech(course.track);
   const { background, color } = HERO_THEMES[visual.hero];
 
@@ -50,14 +51,14 @@ export function VisualLesson({ lesson, position }) {
         <FavoriteButton lessonId={lesson._id} initialIsFavorite={lesson.isFavorite} />
       </div>
       <div className={styles.blocks} style={{ '--lesson-bg': background, '--lesson-ink': color }}>
-        <div className={`${styles.grid} ${isFirst ? styles.withAlphabet : ''}`}>
+        <div className={`${styles.grid} ${hasLetters ? styles.withAlphabet : ''}`}>
           <RuleBlock
             rule={visual.rule}
             note={visual.note}
             lang={lang}
             contentLang={contentLang}
           />
-          {isFirst && <AlphabetBlock lang={lang} speech={speech} />}
+          {hasLetters && <AlphabetBlock letters={letters} lang={lang} speech={speech} />}
           <ExamplesBlock visual={visual} lang={lang} speech={speech} />
           {words.length > 0 && <WordsBlock words={words} lang={lang} speech={speech} />}
           <ReadingBlock
