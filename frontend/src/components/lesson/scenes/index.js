@@ -1,4 +1,5 @@
 import { SPANISH_SCENES } from './es';
+import { FRENCH_SCENES } from './fr';
 import { Airport, City, Home, Morning, Mountains, Park, School, Sea } from './outdoors';
 import { Calendar, Kitchen, Library, MyRoom, Office, SchoolBoard, Shop } from './indoors';
 import { Chess, Code, Finish, Letters, Numbers, Rainbow, Stage } from './festive';
@@ -29,10 +30,11 @@ export const SCENES = {
   code: Code,
 };
 
-// Свои рисунки для курса языка, ключ — track курса. Чтобы добавить французские:
-// папка fr по образцу es и строка fr: FRENCH_SCENES здесь. Можно нарисовать не все сцены
+// Свои рисунки для курса языка, ключ — track курса. Чтобы добавить немецкие:
+// папка de по образцу fr и строка de: GERMAN_SCENES здесь. Можно нарисовать не все сцены
 const TRACK_SCENES = {
   es: SPANISH_SCENES,
+  fr: FRENCH_SCENES,
 };
 
 // Фон за героями: сначала рисунок языка, потом общий.

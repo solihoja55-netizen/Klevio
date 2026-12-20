@@ -1,12 +1,15 @@
 import { Course } from '../models/Course.js';
-import { Lesson } from '../models/Lesson.js';
+import { Lesson, notArchived } from '../models/Lesson.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 
 // Что должно быть у курса, чтобы его можно было открыть ученикам.
 // Смотрим на первый урок: уроки идут по порядку, с него начинает каждый
 export async function getReadiness(course) {
-  const first = await Lesson.findOne({ courseId: course._id }).sort({ order: 1, _id: 1 });
+  const first = await Lesson.findOne({ courseId: course._id, ...notArchived() }).sort({
+    order: 1,
+    _id: 1,
+  });
   const hasTest = Boolean(first && (await Test.exists({ lessonId: first._id })));
 
   return [

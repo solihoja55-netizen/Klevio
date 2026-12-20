@@ -269,7 +269,7 @@
         },
         {
           "question": "Par quel niveau commencer ?",
-          "answer": "Les langues commencent au niveau A0, c’est-à-dire de zéro. Tu peux choisir ton niveau. Les autres cours n’ont pas de niveaux : commence par la première leçon."
+          "answer": "Les langues commencent de zéro. Tu peux choisir ton niveau. Les autres cours n’ont pas de niveaux : commence par la première leçon."
         },
         {
           "question": "Que se passe-t-il si je perds toutes mes vies ?",
@@ -314,9 +314,7 @@
     "other": "Autres cours",
     "languages": "Langue",
     "levels": "Niveaux",
-    "chooseLevel": "Choisis un niveau ouvert sur l’escalier.",
     "allSoon": "Les leçons sont en préparation, les niveaux sont donc encore fermés.",
-    "levelSoon": "Le niveau {level} est en préparation, il n’est pas encore ouvert.",
     "tracks": {
       "en": {
         "name": "Anglais",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Je pars de zéro",
-      "A1": "Je connais quelques mots",
-      "A2": "Je parle avec des phrases simples",
-      "B1": "Je parle de moi et de mes projets",
-      "B2": "Je discute facilement de nombreux sujets",
-      "C1": "Je veux parler avec précision et élégance"
+      "A0": {
+        "name": "Je débute",
+        "about": "Je commence par les lettres et les premiers mots"
+      },
+      "A1": {
+        "name": "Je connais quelques mots simples",
+        "about": "Je salue, je compte, je nomme des objets"
+      },
+      "A2": {
+        "name": "Je peux tenir une conversation simple",
+        "about": "Je parle de moi, de ma famille et de mes projets"
+      },
+      "B1": {
+        "name": "Je peux parler de sujets variés",
+        "about": "Je raconte des histoires et je donne mon avis"
+      },
+      "B2": {
+        "name": "Je peux parler en détail de la plupart des sujets",
+        "about": "Je débats, j’écris des lettres et des essais"
+      },
+      "C1": {
+        "name": "Je parle presque couramment",
+        "about": "Je veux parler avec précision et élégance"
+      }
+    },
+    "replies": {
+      "start": "Super ! Commençons par le tout début.",
+      "good": "Bon choix !",
+      "soon": "Ces leçons sont en préparation. Choisis un autre niveau."
     }
   },
   "course": {
@@ -478,6 +499,7 @@
       "normal": "Normale",
       "slow": "Lente",
       "details": "Explication détaillée",
+      "letters": "Les lettres de la leçon",
       "alphabet": "Tout l’alphabet",
       "alphabetHint": "Clique sur une lettre pour l’écouter."
     },

@@ -269,7 +269,7 @@
         },
         {
           "question": "Od jakiego poziomu zacząć?",
-          "answer": "Języki zaczynają się od A0, czyli od zera. Poziom możesz wybrać samodzielnie. Inne kursy nie mają poziomów: zacznij od pierwszej lekcji."
+          "answer": "Języki zaczynają się od zera. Poziom możesz wybrać samodzielnie. Inne kursy nie mają poziomów: zacznij od pierwszej lekcji."
         },
         {
           "question": "Co się stanie, gdy stracę wszystkie życia?",
@@ -315,9 +315,7 @@
     "other": "Inne kursy",
     "languages": "Język",
     "levels": "Poziomy",
-    "chooseLevel": "Wybierz otwarty poziom na schodach.",
     "allSoon": "Lekcje są jeszcze w przygotowaniu, dlatego poziomy są na razie zamknięte.",
-    "levelSoon": "Poziom {level} jest jeszcze w przygotowaniu, nie można go otworzyć.",
     "tracks": {
       "en": {
         "name": "Angielski",
@@ -341,12 +339,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Zaczynam od zera",
-      "A1": "Znam pojedyncze słowa",
-      "A2": "Mówię prostymi zdaniami",
-      "B1": "Opowiadam o sobie i swoich planach",
-      "B2": "Swobodnie rozmawiam na wiele tematów",
-      "C1": "Chcę mówić precyzyjnie i pięknie"
+      "A0": {
+        "name": "Dopiero zaczynam",
+        "about": "Zacznę od liter i pierwszych słów"
+      },
+      "A1": {
+        "name": "Znam kilka prostych słów",
+        "about": "Witam się, liczę, nazywam przedmioty"
+      },
+      "A2": {
+        "name": "Potrafię prowadzić prostą rozmowę",
+        "about": "Mówię o sobie, rodzinie i planach"
+      },
+      "B1": {
+        "name": "Potrafię rozmawiać na różne tematy",
+        "about": "Opowiadam historie i wyrażam swoje zdanie"
+      },
+      "B2": {
+        "name": "Potrafię szczegółowo omówić większość tematów",
+        "about": "Dyskutuję, piszę listy i eseje"
+      },
+      "C1": {
+        "name": "Mówię prawie płynnie",
+        "about": "Chcę mówić precyzyjnie i pięknie"
+      }
+    },
+    "replies": {
+      "start": "Świetnie! Zaczniemy od samego początku.",
+      "good": "Dobry wybór!",
+      "soon": "Te lekcje są jeszcze w przygotowaniu. Wybierz inny poziom."
     }
   },
   "course": {
@@ -481,6 +502,7 @@
       "normal": "Zwykła",
       "slow": "Wolna",
       "details": "Dokładne wyjaśnienie",
+      "letters": "Litery lekcji",
       "alphabet": "Cały alfabet",
       "alphabetHint": "Naciśnij literę, aby ją usłyszeć."
     },

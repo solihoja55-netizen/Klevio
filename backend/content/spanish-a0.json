@@ -2,113 +2,98 @@
   "course": {
     "track": "es",
     "level": "A0",
-    "description": "Вы начнёте с нуля: научитесь читать по-испански, знакомиться, рассказывать о себе и семье и делать заказ в кафе."
+    "description": "Вы начнёте с нуля: выучите буквы, научитесь знакомиться, рассказывать о себе и семье, делать покупки и заказ в кафе."
   },
   "lessons": [
     {
-      "title": "Алфавит и звуки",
-      "content": "# Алфавит и звуки\n\nВ испанском алфавите 27 букв: 26 знакомых по английскому и ещё **ñ**.\n\n## Гласные\n\nИх пять, и каждая всегда звучит одинаково: **a, e, i, o, u** (а, э, и, о, у). Не сокращайте их, даже если они без ударения: *casa* это «кáса».\n\n## Особые буквы\n\n| Буквы | Звук | Пример |\n| --- | --- | --- |\n| h | не читается | hola (óла) |\n| ñ | нь | niño (ни́ньо) |\n| ll | близко к «й» | llave (йáвэ) |\n| j | х | jugo (ху́го) |\n| qu | к | queso (кэ́со) |\n| ch | ч | chico (чи́ко) |\n| v | как b | vaca (бáка) |\n| rr | долгое раскатистое «р» | perro (пэ́рро) |\n\n## C и G меняются\n\n- **ca, co, cu** читаем с «к»: *casa*.\n- **ce, ci** в Испании звучат как английское th, а в Латинской Америке как «с»: *cinco*.\n- **ga, go, gu** читаем с «г»: *gato*. **ge, gi** с «х»: *gente*.\n\n## Перевёрнутые знаки\n\nВопрос и восклицание отмечают с двух сторон: **¿Qué? ¡Hola!**",
+      "title": "Алфавит 1: гласные",
+      "content": "# Алфавит 1: гласные\n\nИспанский алфавит состоит из **27 букв**. Мы пройдём его за семь коротких уроков.\n\n## Пять гласных, пять звуков\n\n| Буква | Звук | Слово |\n| --- | --- | --- |\n| A a | а | agua (а́гуа) |\n| E e | э | mesa (мэ́са) |\n| I i | и | isla (и́сла) |\n| O o | о | oso (о́со) |\n| U u | у | uva (у́ба) |\n\nВ русском безударная «о» похожа на «а»: пишем «вода», говорим «вада». В испанском так нельзя: **oso** всегда «о́со».\n\n## Чёрточка над буквой\n\nЗнак **´** показывает ударение: *caf**é**, sof**á***. Звук буквы не меняется, просто этот слог сильнее.\n\nЕсли знака нет, ударение обычно на предпоследнем слоге: *me-sa, ba-na-na*.",
       "words": [
         {
-          "word": "hola",
-          "translation": "привет",
-          "picture": "👋"
+          "word": "la uva",
+          "translation": "виноград",
+          "picture": "🍇"
         },
         {
-          "word": "niño",
-          "translation": "мальчик, ребёнок",
-          "picture": "👦"
+          "word": "el oso",
+          "translation": "медведь",
+          "picture": "🐻"
         },
         {
-          "word": "llave",
-          "translation": "ключ",
-          "picture": "🔑"
+          "word": "la isla",
+          "translation": "остров",
+          "picture": "🏝️"
         },
         {
-          "word": "queso",
-          "translation": "сыр",
-          "picture": "🧀"
+          "word": "la mesa",
+          "translation": "стол",
+          "picture": "🍽️"
         },
         {
-          "word": "jugo",
-          "translation": "сок",
-          "picture": "🧃"
-        },
-        {
-          "word": "casa",
-          "translation": "дом",
-          "picture": "🏠"
+          "word": "el agua",
+          "translation": "вода",
+          "picture": "💧"
         }
       ],
       "test": {
         "timeLimit": 600,
         "questions": [
           {
-            "text": "Сколько букв в испанском алфавите?",
+            "text": "Сколько гласных букв в испанском?",
             "options": [
-              "26",
-              "27",
-              "33"
+              "6",
+              "5",
+              "10"
             ],
             "correct": 1,
-            "explanation": "Добавилась буква ñ."
+            "explanation": "A, E, I, O, U."
           },
           {
-            "text": "Какая буква в слове hola не читается?",
+            "text": "Как звучит буква e в слове mesa?",
             "options": [
-              "o",
-              "l",
-              "h"
+              "и",
+              "е с мягким «й»",
+              "э"
             ],
             "correct": 2,
-            "explanation": "Испанская h всегда немая."
+            "explanation": "Mesa: «мэ́са»."
           },
           {
-            "text": "Как звучит j в слове jugo?",
+            "text": "Как правильно прочитать oso?",
             "options": [
-              "Как «й»",
-              "Как «дж»",
-              "Как русское «х»"
+              "о́са",
+              "а́са",
+              "о́со"
             ],
             "correct": 2,
-            "explanation": "Jugo читается «ху́го»."
+            "explanation": "Буква o всегда звучит как «о»."
           },
           {
-            "text": "Как звучит qu в слове queso?",
+            "text": "Что показывает знак ´ в слове café?",
             "options": [
-              "к",
-              "х",
-              "кв"
+              "Ударение",
+              "Вопрос",
+              "Что буква не читается"
             ],
             "correct": 0,
-            "explanation": "Queso: «кэ́со», буква u молчит."
+            "explanation": "Этот слог сильнее."
           },
           {
-            "text": "Как правильно оформить вопрос?",
+            "text": "Что значит la uva?",
             "options": [
-              "Qué?",
-              "¿Qué?",
-              "?Qué?"
+              "остров",
+              "виноград",
+              "медведь"
             ],
             "correct": 1,
-            "explanation": "Знаки стоят с двух сторон, первый перевёрнут."
-          },
-          {
-            "text": "В каком слове есть звук «нь»?",
-            "options": [
-              "casa",
-              "hola",
-              "niño"
-            ],
-            "correct": 2,
-            "explanation": "Его даёт буква ñ."
+            "explanation": "Uva: виноград."
           }
         ]
       },
       "assignments": [
         {
-          "title": "Читаю вслух",
-          "description": "Прочитайте вслух слова hola, queso, jugo, llave, niño, perro. Выпишите из каждого букву или пару букв, которая читается по-особому, и объясните её звук.",
+          "title": "Пять гласных",
+          "description": "Найдите в уроке по одному слову на каждую гласную, перепишите их и подчеркните ударный слог. Прочитайте вслух три раза.",
           "maxScore": 10
         }
       ],
@@ -116,65 +101,1156 @@
         "scene": "letters",
         "hero": "book",
         "friend": "paint",
-        "bubble": "¡Hola! *A, be, ce*…",
-        "lead": "Испанский читается почти так, как пишется. Запомним несколько особых букв.",
+        "bubble": "*A, e, i, o, u*… ¡canta!",
+        "lead": "Начнём с пяти гласных. Каждая всегда звучит одинаково.",
+        "rule": [
+          {
+            "left": "a",
+            "right": "а: casa"
+          },
+          {
+            "left": "e",
+            "right": "э: mesa"
+          },
+          {
+            "left": "i",
+            "right": "и: isla"
+          },
+          {
+            "left": "o",
+            "right": "о: oso"
+          },
+          {
+            "left": "u",
+            "right": "у: uva"
+          }
+        ],
+        "note": "Не сокращайте гласные: в слове banana все три «а» одинаковые.",
+        "examples": [
+          {
+            "text": "La uva es dulce.",
+            "translation": "Виноград сладкий.",
+            "picture": "🍇"
+          },
+          {
+            "text": "El oso come.",
+            "translation": "Медведь ест.",
+            "picture": "🐻"
+          },
+          {
+            "text": "La isla es bonita.",
+            "translation": "Остров красивый.",
+            "picture": "🏝️"
+          }
+        ],
+        "reading": {
+          "title": "Медведь на острове",
+          "lines": [
+            {
+              "text": "¡Mira! Un oso.",
+              "translation": "Смотри! Медведь."
+            },
+            {
+              "text": "El oso está en la isla.",
+              "translation": "Медведь на острове."
+            },
+            {
+              "text": "El oso come uvas.",
+              "translation": "Медведь ест виноград."
+            },
+            {
+              "text": "¡Ay! El oso me mira.",
+              "translation": "Ой! Медведь смотрит на меня."
+            }
+          ]
+        },
+        "letters": [
+          "A",
+          "E",
+          "I",
+          "O",
+          "U"
+        ]
+      }
+    },
+    {
+      "title": "Алфавит 2: L, M, N, P, S, T",
+      "content": "# Алфавит 2: L, M, N, P, S, T\n\n| Буква | Название | Звук | Слово |\n| --- | --- | --- | --- |\n| L l | э́лэ | л | luna (лу́на) |\n| M m | э́мэ | м | mano (ма́но) |\n| N n | э́нэ | н | no (но) |\n| P p | пэ | п | pan (пан) |\n| S s | э́сэ | с | sol (сол) |\n| T t | тэ | т | té (тэ) |\n\n## Не смягчаем\n\nПеред **e** и **i** русские согласные становятся мягкими: «ми», «те». Испанские остаются твёрдыми: *té* звучит «тэ», а *mi* звучит легко, почти без смягчения.\n\n## Испанская L\n\nОна между твёрдой «л» в слове «лук» и мягкой «ль» в слове «люк». Кончик языка стоит за верхними зубами.\n\n## Té и te\n\nЗнак ударения иногда отличает слова: **té** чай, а **te** «тебя, тебе».",
+      "words": [
+        {
+          "word": "el sol",
+          "translation": "солнце",
+          "picture": "🌞"
+        },
+        {
+          "word": "el pan",
+          "translation": "хлеб",
+          "picture": "🍞"
+        },
+        {
+          "word": "el tomate",
+          "translation": "помидор",
+          "picture": "🍅"
+        },
+        {
+          "word": "la luna",
+          "translation": "луна",
+          "picture": "🌙"
+        },
+        {
+          "word": "la mano",
+          "translation": "рука",
+          "picture": "✋"
+        },
+        {
+          "word": "el té",
+          "translation": "чай",
+          "picture": "🍵"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Что значит el sol?",
+            "options": [
+              "луна",
+              "хлеб",
+              "солнце"
+            ],
+            "correct": 2,
+            "explanation": "Sol: солнце."
+          },
+          {
+            "text": "Как звучит слово té?",
+            "options": [
+              "тье",
+              "тэ",
+              "ти"
+            ],
+            "correct": 1,
+            "explanation": "Согласная остаётся твёрдой."
+          },
+          {
+            "text": "Как называется буква M?",
+            "options": [
+              "э́мэ",
+              "э́нэ",
+              "мэ"
+            ],
+            "correct": 0,
+            "explanation": "Э́нэ это N."
+          },
+          {
+            "text": "Какое слово значит «рука»?",
+            "options": [
+              "mano",
+              "luna",
+              "pan"
+            ],
+            "correct": 0,
+            "explanation": "Mano: рука."
+          },
+          {
+            "text": "Чем отличаются té и te?",
+            "options": [
+              "Ничем",
+              "Té вопрос, te ответ",
+              "Té это чай, te «тебя»"
+            ],
+            "correct": 2,
+            "explanation": "Знак ударения меняет смысл."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Читаю и пишу",
+          "description": "Составьте из букв A, E, I, O, U, L, M, N, P, S, T шесть испанских слов из двух первых уроков. Запишите перевод и прочитайте вслух.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "calc",
+        "friend": "globe",
+        "bubble": "¡*Mamá*, *papá* y Pepe!",
+        "lead": "Шесть согласных, которые звучат почти как в русском.",
+        "rule": [
+          {
+            "left": "l, m, n",
+            "right": "л, м, н"
+          },
+          {
+            "left": "p, t",
+            "right": "п, т: pan, tomate"
+          },
+          {
+            "left": "s",
+            "right": "с: sol"
+          }
+        ],
+        "note": "P и t произносите легко, без выдоха, как в русском.",
+        "examples": [
+          {
+            "text": "Mamá toma té.",
+            "translation": "Мама пьёт чай.",
+            "picture": "🍵"
+          },
+          {
+            "text": "El sol sale.",
+            "translation": "Солнце встаёт.",
+            "picture": "🌞"
+          },
+          {
+            "text": "Pepe pela un tomate.",
+            "translation": "Пепе чистит помидор.",
+            "picture": "🍅"
+          }
+        ],
+        "reading": {
+          "title": "Утро Пепе",
+          "lines": [
+            {
+              "text": "Pepe toma pan y tomate.",
+              "translation": "Пепе ест хлеб с помидором."
+            },
+            {
+              "text": "Mamá toma té.",
+              "translation": "Мама пьёт чай."
+            },
+            {
+              "text": "Papá mira el sol.",
+              "translation": "Папа смотрит на солнце."
+            },
+            {
+              "text": "¿Y el tomate? ¡No está!",
+              "translation": "А помидор? Его нет!"
+            }
+          ]
+        },
+        "letters": [
+          "L",
+          "M",
+          "N",
+          "P",
+          "S",
+          "T"
+        ]
+      }
+    },
+    {
+      "title": "Алфавит 3: B, V, D, F, K, W",
+      "content": "# Алфавит 3: B, V, D, F, K, W\n\n| Буква | Название | Звук | Слово |\n| --- | --- | --- | --- |\n| B b | бэ | б | barco (ба́рко) |\n| V v | у́вэ | тоже б | vaso (ба́со) |\n| D d | дэ | д | dedo (дэ́до) |\n| F f | э́фэ | ф | foto (фо́то) |\n| K k | ка | к | kiwi (ки́ви) |\n| W w | у́вэ до́блэ | у или б | web (уэб) |\n\n## B и V\n\nИспанцы сами иногда спрашивают: «Con be o con uve?», через B или через V? На слух разницы нет.\n\n- В начале слова: чёткое «б», *vaca* (ба́ка).\n- Между гласными: слабое «б», губы почти касаются, но не смыкаются: *beber*.\n\n## D\n\nВ начале обычное «д»: *dos*. Между гласными и на конце очень слабое, язык касается зубов: *nada*, *Madrid* (часто слышно «Мадри́»).\n\n## K и W\n\nЖивут только в заимствованных словах: *kilo, kiwi, web, wifi*. Слово *wifi* в Испании читают «уи́фи» или «гуи́фи».",
+      "words": [
+        {
+          "word": "la vaca",
+          "translation": "корова",
+          "picture": "🐄"
+        },
+        {
+          "word": "el barco",
+          "translation": "корабль",
+          "picture": "🚢"
+        },
+        {
+          "word": "el dedo",
+          "translation": "палец",
+          "picture": "☝️"
+        },
+        {
+          "word": "la foto",
+          "translation": "фотография",
+          "picture": "📷"
+        },
+        {
+          "word": "el kiwi",
+          "translation": "киви",
+          "picture": "🥝"
+        },
+        {
+          "word": "el vaso",
+          "translation": "стакан",
+          "picture": "🥛"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как звучит vino?",
+            "options": [
+              "фи́но",
+              "ви́но",
+              "би́но"
+            ],
+            "correct": 2,
+            "explanation": "V звучит как «б»."
+          },
+          {
+            "text": "Чем отличаются на слух B и V?",
+            "options": [
+              "B мягче",
+              "V звонче",
+              "Ничем"
+            ],
+            "correct": 2,
+            "explanation": "Это один звук."
+          },
+          {
+            "text": "Где встречаются K и W?",
+            "options": [
+              "Только в начале слова",
+              "В именах месяцев",
+              "В заимствованных словах"
+            ],
+            "correct": 2,
+            "explanation": "Kiwi, web."
+          },
+          {
+            "text": "Как звучит d в слове nada?",
+            "options": [
+              "Не читается никогда",
+              "Очень мягко",
+              "Как «т»"
+            ],
+            "correct": 1,
+            "explanation": "Между гласными звук слабый."
+          },
+          {
+            "text": "La vaca это:",
+            "options": [
+              "корабль",
+              "корова",
+              "стакан"
+            ],
+            "correct": 1,
+            "explanation": "Vaca: корова."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Через B или через V?",
+          "description": "Найдите в словаре или в уроках пять слов с B и пять с V. Запишите их с переводом и отметьте, где буква стоит между гласными.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "robot",
+        "friend": "pig",
+        "bubble": "*Vaca* o *baca*? ¡Suena igual!",
+        "lead": "Главная хитрость: B и V звучат одинаково.",
+        "rule": [
+          {
+            "left": "b и v",
+            "right": "один звук: «б»"
+          },
+          {
+            "left": "b, v между гласными",
+            "right": "мягче, губы не смыкаются"
+          },
+          {
+            "left": "d между гласными",
+            "right": "очень мягко: nada"
+          },
+          {
+            "left": "k, w",
+            "right": "только в чужих словах"
+          }
+        ],
+        "note": "Звука «в», как в русском, в испанском нет: vino звучит «би́но».",
+        "examples": [
+          {
+            "text": "La vaca bebe agua.",
+            "translation": "Корова пьёт воду.",
+            "picture": "🐄"
+          },
+          {
+            "text": "Dame la foto.",
+            "translation": "Дай мне фотографию.",
+            "picture": "📷"
+          },
+          {
+            "text": "El kiwi es verde.",
+            "translation": "Киви зелёный.",
+            "picture": "🥝"
+          }
+        ],
+        "reading": {
+          "title": "Корова и фото",
+          "lines": [
+            {
+              "text": "Una vaca bebe agua.",
+              "translation": "Корова пьёт воду."
+            },
+            {
+              "text": "David saca una foto.",
+              "translation": "Давид делает фото."
+            },
+            {
+              "text": "La vaca mira a David.",
+              "translation": "Корова смотрит на Давида."
+            },
+            {
+              "text": "¡Adiós, foto! La vaca come el móvil.",
+              "translation": "Прощай, фото! Корова ест телефон."
+            }
+          ]
+        },
+        "letters": [
+          "B",
+          "V",
+          "D",
+          "F",
+          "K",
+          "W"
+        ]
+      }
+    },
+    {
+      "title": "Алфавит 4: C, Q, Z",
+      "content": "# Алфавит 4: C, Q, Z\n\n## Буква C\n\n| Перед чем | Звук | Примеры |\n| --- | --- | --- |\n| a, o, u и согласной | к | casa, cosa, cuna, clase |\n| e, i | с или межзубный звук | cena, cine |\n\n## Как сказать «кэ» и «ки»\n\nЧерез **qu**: *queso* (кэ́со), *quien* (кьен). Буква **u** здесь молчит.\n\n## Буква Z\n\nЗвучит так же, как c в *ce, ci*. Пишется в основном перед a, o, u и на конце слова: *zapato, azul, luz*.\n\n## Испания и Латинская Америка\n\n- В Испании *ce, ci, z* произносят с языком между зубами, как английское th.\n- В Латинской Америке просто «с».\n\nОба варианта правильные. Выберите один и держитесь его.\n\n## Поэтому z меняется на c\n\nПеред e пишут c, а не z: *lápiz*, но *lápi**c**es*.",
+      "words": [
+        {
+          "word": "la casa",
+          "translation": "дом",
+          "picture": "🏠"
+        },
+        {
+          "word": "el queso",
+          "translation": "сыр",
+          "picture": "🧀"
+        },
+        {
+          "word": "el zapato",
+          "translation": "ботинок",
+          "picture": "👞"
+        },
+        {
+          "word": "la cena",
+          "translation": "ужин",
+          "picture": "🍽️"
+        },
+        {
+          "word": "el cine",
+          "translation": "кино",
+          "picture": "🎬"
+        },
+        {
+          "word": "azul",
+          "translation": "синий",
+          "picture": "🔵"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как читается c в слове casa?",
+            "options": [
+              "с",
+              "к",
+              "ч"
+            ],
+            "correct": 1,
+            "explanation": "Перед a это «к»."
+          },
+          {
+            "text": "Как читается c в слове cine в Латинской Америке?",
+            "options": [
+              "к",
+              "ц",
+              "с"
+            ],
+            "correct": 2,
+            "explanation": "Перед i звучит «с»."
+          },
+          {
+            "text": "Как записать звук «кэ»?",
+            "options": [
+              "ke с двумя e",
+              "ce",
+              "que"
+            ],
+            "correct": 2,
+            "explanation": "Queso, qué."
+          },
+          {
+            "text": "Что происходит с u в слове queso?",
+            "options": [
+              "Молчит",
+              "Читается как «у»",
+              "Читается как «в»"
+            ],
+            "correct": 0,
+            "explanation": "После q буква u не звучит."
+          },
+          {
+            "text": "Как произносят z в Испании?",
+            "options": [
+              "Как русское «з»",
+              "Язык между зубами",
+              "Как «ж»"
+            ],
+            "correct": 1,
+            "explanation": "Похоже на английское th."
+          },
+          {
+            "text": "El zapato это:",
+            "options": [
+              "сыр",
+              "ужин",
+              "ботинок"
+            ],
+            "correct": 2,
+            "explanation": "Zapato: ботинок."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "К или С?",
+          "description": "Разложите слова casa, cine, cosa, cena, queso, zapato, cinco, cuatro на две группы: где звучит «к» и где «с». Осторожно: в одном слове есть оба звука.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "*Cinco zapatos* y un *queso*.",
+        "lead": "Буква C читается двумя способами. Подсказывает следующая буква.",
+        "rule": [
+          {
+            "left": "ca, co, cu",
+            "right": "к: casa"
+          },
+          {
+            "left": "ce, ci",
+            "right": "с (в Испании межзубный)"
+          },
+          {
+            "left": "que, qui",
+            "right": "кэ, ки: queso"
+          },
+          {
+            "left": "za, zo, zu",
+            "right": "как ce, ci: zapato"
+          }
+        ],
+        "note": "После q буква u всегда молчит: queso звучит «кэ́со».",
+        "examples": [
+          {
+            "text": "Quiero queso.",
+            "translation": "Я хочу сыр.",
+            "picture": "🧀"
+          },
+          {
+            "text": "La casa es azul.",
+            "translation": "Дом синий.",
+            "picture": "🏠"
+          },
+          {
+            "text": "Cinco zapatos.",
+            "translation": "Пять ботинок.",
+            "picture": "👞"
+          }
+        ],
+        "reading": {
+          "title": "Ужин",
+          "lines": [
+            {
+              "text": "¿Qué hay para la cena?",
+              "translation": "Что на ужин?"
+            },
+            {
+              "text": "Hay queso y cinco tomates.",
+              "translation": "Сыр и пять помидоров."
+            },
+            {
+              "text": "¿Y el zapato? ¿Quién come zapatos?",
+              "translation": "А ботинок? Кто ест ботинки?"
+            },
+            {
+              "text": "El perro, claro.",
+              "translation": "Собака, конечно."
+            }
+          ]
+        },
+        "letters": [
+          "C",
+          "Q",
+          "Z"
+        ]
+      }
+    },
+    {
+      "title": "Алфавит 5: G, J, H",
+      "content": "# Алфавит 5: G, J, H\n\n## H: буква-невидимка\n\n*hola* (о́ла), *hora* (о́ра), *helado* (эла́до). Её пишут, но никогда не произносят. Единственная компания, где она слышна, это **ch**, о нём в следующем уроке.\n\n## J: всегда «х»\n\n*jamón* (хамо́н), *Jorge* (хо́рхэ), *jueves* (хуэ́бэс).\n\n## G: два характера\n\n| Сочетание | Звук | Пример |\n| --- | --- | --- |\n| ga, go, gu | г | gato, amigo, gusto |\n| ge, gi | х | gente (хэ́нтэ), gigante (хига́нтэ) |\n| gue, gui | гэ, ги (u молчит) | guerra, guitarra |\n| güe, güi | гуэ, гуи | pingüino (пингуи́но) |\n\nДве точки над **ü** просят: «Прочитайте меня!»\n\nИмя *Jorge* показывает оба «х»: первое через j, второе через ge.",
+      "words": [
+        {
+          "word": "el gato",
+          "translation": "кот",
+          "picture": "🐱"
+        },
+        {
+          "word": "el jamón",
+          "translation": "ветчина",
+          "picture": "🥓"
+        },
+        {
+          "word": "la gente",
+          "translation": "люди",
+          "picture": "👥"
+        },
+        {
+          "word": "la guitarra",
+          "translation": "гитара",
+          "picture": "🎸"
+        },
+        {
+          "word": "el helado",
+          "translation": "мороженое",
+          "picture": "🍨"
+        },
+        {
+          "word": "la hora",
+          "translation": "час",
+          "picture": "🕐"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как звучит hola?",
+            "options": [
+              "го́ла",
+              "хо́ла",
+              "о́ла"
+            ],
+            "correct": 2,
+            "explanation": "H не читается."
+          },
+          {
+            "text": "Как звучит j в слове jamón?",
+            "options": [
+              "дж",
+              "й",
+              "х"
+            ],
+            "correct": 2,
+            "explanation": "Jamón: «хамо́н»."
+          },
+          {
+            "text": "Как читается g в слове gente?",
+            "options": [
+              "г",
+              "ж",
+              "х"
+            ],
+            "correct": 2,
+            "explanation": "Перед e звучит «х»."
+          },
+          {
+            "text": "Как записать звук «ги»?",
+            "options": [
+              "gi",
+              "gui",
+              "ji"
+            ],
+            "correct": 1,
+            "explanation": "Guitarra: u молчит."
+          },
+          {
+            "text": "Зачем две точки в pingüino?",
+            "options": [
+              "Чтобы g молчала",
+              "Для красоты",
+              "Чтобы u читалась"
+            ],
+            "correct": 2,
+            "explanation": "Ü звучит."
+          },
+          {
+            "text": "La gente это:",
+            "options": [
+              "гитара",
+              "ветчина",
+              "люди"
+            ],
+            "correct": 2,
+            "explanation": "Gente: люди."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Г, Х или тишина",
+          "description": "Запишите по три слова, где звучит «г», где звучит «х» и где есть немая h. Прочитайте их вслух и запишите на телефон.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "queen",
+        "friend": "robot",
+        "bubble": "*Jajaja*! Así reímos.",
+        "lead": "H молчит, J звучит как «х», а G зависит от соседки.",
         "rule": [
           {
             "left": "h",
             "right": "не читается: hola"
           },
           {
-            "left": "ñ",
-            "right": "мягкое «нь»: niño"
-          },
-          {
-            "left": "ll",
-            "right": "похоже на «й»: llave"
-          },
-          {
             "left": "j",
-            "right": "как русское «х»: jugo"
+            "right": "х: jamón"
+          },
+          {
+            "left": "ga, go, gu",
+            "right": "г: gato"
+          },
+          {
+            "left": "ge, gi",
+            "right": "х: gente"
+          },
+          {
+            "left": "gue, gui",
+            "right": "гэ, ги: guitarra"
           }
         ],
-        "note": "Выучите эти буквы, и вы сможете прочитать почти любое слово.",
+        "note": "Смех по-испански пишут через j: jajaja.",
         "examples": [
           {
-            "text": "El niño lee.",
-            "translation": "Мальчик читает.",
-            "picture": "📖"
+            "text": "El gato come jamón.",
+            "translation": "Кот ест ветчину.",
+            "picture": "🐱"
           },
           {
-            "text": "La llave es nueva.",
-            "translation": "Ключ новый.",
-            "picture": "🔑"
+            "text": "Toco la guitarra.",
+            "translation": "Я играю на гитаре.",
+            "picture": "🎸"
           },
           {
-            "text": "Hola, Hugo.",
-            "translation": "Привет, Уго.",
-            "picture": "👋"
+            "text": "Hola, ¿hay helado?",
+            "translation": "Привет, есть мороженое?",
+            "picture": "🍨"
           }
         ],
         "reading": {
-          "title": "Кто там?",
+          "title": "Кот и гитара",
           "lines": [
             {
-              "text": "¡Hola!",
-              "translation": "Привет!"
+              "text": "Jorge toca la guitarra.",
+              "translation": "Хорхе играет на гитаре."
             },
             {
-              "text": "Hola, niño.",
-              "translation": "Привет, мальчик."
+              "text": "La gente canta.",
+              "translation": "Люди поют."
             },
             {
-              "text": "¿Tienes la llave?",
-              "translation": "У тебя есть ключ?"
+              "text": "El gato no canta. Tiene hambre.",
+              "translation": "Кот не поёт. Он голоден."
             },
             {
-              "text": "¡Sí! Y tengo queso.",
-              "translation": "Да! И у меня есть сыр."
+              "text": "¡Jorge! ¿Dónde está el jamón?",
+              "translation": "Хорхе! Где ветчина?"
             }
           ]
+        },
+        "letters": [
+          "G",
+          "J",
+          "H"
+        ]
+      }
+    },
+    {
+      "title": "Алфавит 6: Ñ, LL, CH, Y",
+      "content": "# Алфавит 6: Ñ, LL, CH, Y\n\n## Ñ\n\nОтдельная буква, она стоит в алфавите сразу после N. Называется **э́ньэ**. Волна сверху называется *tilde*.\n\n*España* (эспа́ньа), *mañana* (манья́на), *año* (а́ньо).\n\n## LL\n\n| Где | Как звучит |\n| --- | --- |\n| почти везде | как «й»: calle (ка́йе) |\n| в Аргентине и Уругвае | как «ш»: calle (ка́ше) |\n\n## CH\n\nВсегда «ч»: *chico, leche, noche*. Раньше **ch** и **ll** считались отдельными буквами алфавита, с 2010 года уже нет.\n\n## Y\n\n- В начале слога как «й»: *yo, mayo, ayer*.\n- Отдельно или на конце как «и»: *y* (и), *hoy* (ой).\n\nПеред словом на «и» союз **y** меняется на **e**: *padre **e** hijo*, отец и сын.",
+      "words": [
+        {
+          "word": "la niña",
+          "translation": "девочка",
+          "picture": "👧"
+        },
+        {
+          "word": "la lluvia",
+          "translation": "дождь",
+          "picture": "🌧️"
+        },
+        {
+          "word": "el chocolate",
+          "translation": "шоколад",
+          "picture": "🍫"
+        },
+        {
+          "word": "la leche",
+          "translation": "молоко",
+          "picture": "🥛"
+        },
+        {
+          "word": "la calle",
+          "translation": "улица",
+          "picture": "🛣️"
+        },
+        {
+          "word": "mañana",
+          "translation": "завтра, утро",
+          "picture": "🌅"
+        },
+        {
+          "word": "yo",
+          "translation": "я",
+          "picture": "🙋"
         }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как звучит ñ в слове niña?",
+            "options": [
+              "н",
+              "нь",
+              "ний с паузой"
+            ],
+            "correct": 1,
+            "explanation": "Niña: «ни́нья»."
+          },
+          {
+            "text": "Где стоит Ñ в алфавите?",
+            "options": [
+              "После N",
+              "После M",
+              "В самом конце"
+            ],
+            "correct": 0,
+            "explanation": "N, Ñ, O."
+          },
+          {
+            "text": "Как чаще всего звучит ll?",
+            "options": [
+              "Как «й»",
+              "Как двойное «л»",
+              "Не читается"
+            ],
+            "correct": 0,
+            "explanation": "Calle: «ка́йе»."
+          },
+          {
+            "text": "Как звучит ch?",
+            "options": [
+              "ш",
+              "ч",
+              "к"
+            ],
+            "correct": 1,
+            "explanation": "Chocolate, leche."
+          },
+          {
+            "text": "Что значит слово y?",
+            "options": [
+              "и",
+              "я",
+              "но"
+            ],
+            "correct": 0,
+            "explanation": "Yo это «я», y это «и»."
+          },
+          {
+            "text": "La lluvia это:",
+            "options": [
+              "молоко",
+              "дождь",
+              "улица"
+            ],
+            "correct": 1,
+            "explanation": "Lluvia: дождь."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Буквы с характером",
+          "description": "Запишите по два слова с ñ, ll, ch и y. С четырьмя из них составьте короткие предложения или придумайте подпись к рисунку.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "morning",
+        "hero": "bulb",
+        "friend": "book",
+        "bubble": "¡La *niña* llama a la *lluvia*!",
+        "lead": "Самая испанская буква Ñ и две пары букв.",
+        "rule": [
+          {
+            "left": "ñ",
+            "right": "нь: niña"
+          },
+          {
+            "left": "ll",
+            "right": "близко к «й»: lluvia"
+          },
+          {
+            "left": "ch",
+            "right": "ч: chocolate"
+          },
+          {
+            "left": "y в начале",
+            "right": "й: yo"
+          },
+          {
+            "left": "y отдельно",
+            "right": "и"
+          }
+        ],
+        "note": "Año (год) и ano очень разные слова. Не забывайте волну над ñ!",
+        "examples": [
+          {
+            "text": "La niña come chocolate.",
+            "translation": "Девочка ест шоколад.",
+            "picture": "🍫"
+          },
+          {
+            "text": "Llueve en España.",
+            "translation": "В Испании идёт дождь.",
+            "picture": "🌧️"
+          },
+          {
+            "text": "Yo leo y tú cantas.",
+            "translation": "Я читаю, а ты поёшь.",
+            "picture": "🎤"
+          }
+        ],
+        "reading": {
+          "title": "Дождь",
+          "lines": [
+            {
+              "text": "¡Mamá, llueve!",
+              "translation": "Мама, идёт дождь!"
+            },
+            {
+              "text": "La calle está llena de agua.",
+              "translation": "На улице полно воды."
+            },
+            {
+              "text": "La niña toma leche con chocolate.",
+              "translation": "Девочка пьёт молоко с шоколадом."
+            },
+            {
+              "text": "Mañana, ¡sol! Yo llevo las gafas.",
+              "translation": "Завтра солнце! Я возьму очки."
+            }
+          ]
+        },
+        "letters": [
+          "Ñ",
+          "Y"
+        ]
+      }
+    },
+    {
+      "title": "Алфавит 7: R, RR, X и все буквы",
+      "content": "# Алфавит 7: R, RR, X и все буквы\n\n## Две R\n\n| Где | Звук | Пример |\n| --- | --- | --- |\n| между гласными одна r | короткое «р», один удар языка | pero, caro |\n| rr | долгое, раскатистое | perro, carro |\n| в начале слова | тоже долгое | rojo, ratón |\n\nРусским легко: у нас такая «р» уже есть. Просто потяните её подольше.\n\n## X\n\n- обычно «кс»: *taxi, examen*\n- в словах *México, Texas* звучит «х»: мэ́хико\n\n## Весь алфавит\n\n| | | | | | | |\n| --- | --- | --- | --- | --- | --- | --- |\n| A | B | C | D | E | F | G |\n| H | I | J | K | L | M | N |\n| Ñ | O | P | Q | R | S | T |\n| U | V | W | X | Y | Z | |\n\n## Продиктовать имя\n\n**¿Cómo se escribe?** Как это пишется?\n\nЗнак ударения называют **con tilde** или **con acento**: *José*: хо́та, о, э́сэ, э con acento.",
+      "words": [
+        {
+          "word": "el perro",
+          "translation": "собака",
+          "picture": "🐶"
+        },
+        {
+          "word": "pero",
+          "translation": "но",
+          "picture": "↔️"
+        },
+        {
+          "word": "el ratón",
+          "translation": "мышь",
+          "picture": "🐭"
+        },
+        {
+          "word": "rojo",
+          "translation": "красный",
+          "picture": "🔴"
+        },
+        {
+          "word": "el taxi",
+          "translation": "такси",
+          "picture": "🚕"
+        },
+        {
+          "word": "la letra",
+          "translation": "буква",
+          "picture": "🔤"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Чем отличается perro от pero?",
+            "options": [
+              "Ничем",
+              "Долгой r и смыслом",
+              "Только написанием"
+            ],
+            "correct": 1,
+            "explanation": "Собака и «но»."
+          },
+          {
+            "text": "Где ещё звучит долгая r?",
+            "options": [
+              "В конце слова",
+              "Нигде",
+              "В начале слова"
+            ],
+            "correct": 2,
+            "explanation": "Rojo, ratón."
+          },
+          {
+            "text": "Как звучит x в слове taxi?",
+            "options": [
+              "х",
+              "кс",
+              "з"
+            ],
+            "correct": 1,
+            "explanation": "Taxi: «та́кси»."
+          },
+          {
+            "text": "Как звучит México?",
+            "options": [
+              "мэ́ксико",
+              "мэ́чико",
+              "мэ́хико"
+            ],
+            "correct": 2,
+            "explanation": "Здесь x звучит как «х»."
+          },
+          {
+            "text": "Сколько букв во всём алфавите?",
+            "options": [
+              "26",
+              "29",
+              "27"
+            ],
+            "correct": 2,
+            "explanation": "26 и Ñ."
+          },
+          {
+            "text": "Что спрашивают: ¿Cómo se escribe?",
+            "options": [
+              "Как дела?",
+              "Как тебя зовут?",
+              "Как это пишется?"
+            ],
+            "correct": 2,
+            "explanation": "Escribir: писать."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Диктую имя",
+          "description": "Запишите своё имя и фамилию испанскими буквами и назовите каждую букву по-испански. Сделайте то же для имени друга.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "paint",
+        "friend": "calc",
+        "bubble": "El *perro* de San *Roque*… ¡rrrr!",
+        "lead": "Учим раскатистую R, букву X и собираем весь алфавит.",
+        "rule": [
+          {
+            "left": "r внутри слова",
+            "right": "короткое «р»: pero"
+          },
+          {
+            "left": "rr и r в начале",
+            "right": "долгое «рррр»: perro, rojo"
+          },
+          {
+            "left": "x",
+            "right": "кс: taxi"
+          },
+          {
+            "left": "x в слове México",
+            "right": "х"
+          }
+        ],
+        "note": "Pero значит «но», а perro «собака». Одна лишняя r меняет всё.",
+        "examples": [
+          {
+            "text": "El perro es rojo.",
+            "translation": "Собака рыжая.",
+            "picture": "🐕"
+          },
+          {
+            "text": "Pero el ratón corre.",
+            "translation": "Но мышь бежит.",
+            "picture": "🐭"
+          },
+          {
+            "text": "Tomo un taxi.",
+            "translation": "Я беру такси.",
+            "picture": "🚕"
+          }
+        ],
+        "reading": {
+          "title": "По буквам",
+          "lines": [
+            {
+              "text": "¿Cómo se escribe tu nombre?",
+              "translation": "Как пишется твоё имя?"
+            },
+            {
+              "text": "Erre, o, be, i, ene.",
+              "translation": "Эр, о, бэ, и, эн."
+            },
+            {
+              "text": "¡Robin! ¿Con be o con uve?",
+              "translation": "Робин! Через B или через V?"
+            },
+            {
+              "text": "Con be. ¡Y con mucha erre!",
+              "translation": "Через B. И с долгой «р»!"
+            }
+          ]
+        },
+        "letters": [
+          "R",
+          "X",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "Ñ",
+          "O",
+          "P",
+          "Q",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "Y",
+          "Z"
+        ]
       }
     },
     {
@@ -218,29 +1294,29 @@
           {
             "text": "Что сказать в 9 утра?",
             "options": [
-              "Buenas noches",
               "Buenos días",
+              "Buenas noches",
               "Adiós"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Días связано с днём и утром."
           },
           {
             "text": "Как сказать «Меня зовут Луис»?",
             "options": [
-              "Me llamo Luis.",
+              "Te llamas Luis.",
               "Cómo Luis.",
-              "Te llamas Luis."
+              "Me llamo Luis."
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Me llamo: меня зовут."
           },
           {
             "text": "¿Qué tal? — что ответить?",
             "options": [
               "Muy bien, gracias.",
-              "Me llamo Ana.",
-              "De nada."
+              "De nada.",
+              "Me llamo Ana."
             ],
             "correct": 0,
             "explanation": "Спрашивают, как дела."
@@ -248,11 +1324,11 @@
           {
             "text": "Вам сказали gracias. Что ответить?",
             "options": [
-              "Por favor.",
+              "De nada.",
               "Hola.",
-              "De nada."
+              "Por favor."
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "De nada: не за что."
           },
           {
@@ -350,6 +1426,168 @@
       }
     },
     {
+      "title": "Знакомство: как тебя зовут",
+      "content": "# Знакомство: как тебя зовут\n\n## Вопрос и ответ\n\n| Кого спрашиваем | Вопрос |\n| --- | --- |\n| друга | ¿Cómo te llamas? |\n| взрослого | ¿Cómo se llama usted? |\n| о ком-то | ¿Cómo se llama él? |\n\nДословно *me llamo* значит «я себя называю». Поэтому меняются оба слова:\n\n| Кто | Фраза |\n| --- | --- |\n| yo | **me** llam**o** |\n| tú | **te** llam**as** |\n| él, ella, usted | **se** llam**a** |\n\n## Приятно познакомиться\n\n- **Encantado** говорит мужчина, **Encantada** женщина.\n- **Mucho gusto** подходит всем.\n- В ответ: **Igualmente**, взаимно.\n\n## Две фамилии\n\nУ испанцев обычно две фамилии: первая от отца, вторая от матери. *Elena **Ruiz Gómez***. В жизни чаще называют первую.",
+      "words": [
+        {
+          "word": "el nombre",
+          "translation": "имя",
+          "picture": "📛"
+        },
+        {
+          "word": "el apellido",
+          "translation": "фамилия",
+          "picture": "🪪"
+        },
+        {
+          "word": "el señor",
+          "translation": "господин",
+          "picture": "🤵"
+        },
+        {
+          "word": "la señora",
+          "translation": "госпожа",
+          "picture": "👩‍💼"
+        },
+        {
+          "word": "encantado",
+          "translation": "очень приятно",
+          "picture": "🤝"
+        },
+        {
+          "word": "usted",
+          "translation": "вы (вежливо)",
+          "picture": "🎩"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как спросить имя у взрослого?",
+            "options": [
+              "¿Cómo te llamas?",
+              "¿Cómo me llamo?",
+              "¿Cómo se llama usted?"
+            ],
+            "correct": 2,
+            "explanation": "Usted требует se llama."
+          },
+          {
+            "text": "Mi amigo ___ llama Pablo.",
+            "options": [
+              "me",
+              "te",
+              "se"
+            ],
+            "correct": 2,
+            "explanation": "Он: se llama."
+          },
+          {
+            "text": "Женщина говорит «очень приятно»:",
+            "options": [
+              "Encantada",
+              "Encantados",
+              "Encantado"
+            ],
+            "correct": 0,
+            "explanation": "Окончание женского рода."
+          },
+          {
+            "text": "Что ответить на Mucho gusto?",
+            "options": [
+              "Por favor",
+              "Igualmente",
+              "Adiós"
+            ],
+            "correct": 1,
+            "explanation": "Взаимно."
+          },
+          {
+            "text": "El apellido это:",
+            "options": [
+              "господин",
+              "фамилия",
+              "имя"
+            ],
+            "correct": 1,
+            "explanation": "Nombre это имя."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Визитки",
+          "description": "Придумайте трёх людей: имя, две фамилии. Напишите, как каждый представляется, и один вежливый диалог на usted.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "globe",
+        "friend": "paint",
+        "bubble": "*Me llamo* Globi. ¿Y tú?",
+        "lead": "Спрашиваем имя у друга и у взрослого.",
+        "rule": [
+          {
+            "left": "me llamo",
+            "right": "меня зовут"
+          },
+          {
+            "left": "te llamas",
+            "right": "тебя зовут"
+          },
+          {
+            "left": "se llama",
+            "right": "его, её, вас зовут"
+          },
+          {
+            "left": "¿Cómo…?",
+            "right": "Как…?"
+          }
+        ],
+        "note": "К взрослому незнакомцу обращайтесь на usted: ¿Cómo se llama usted?",
+        "examples": [
+          {
+            "text": "Me llamo Carlos.",
+            "translation": "Меня зовут Карлос.",
+            "picture": "🙋‍♂️"
+          },
+          {
+            "text": "Mi amiga se llama Lucía.",
+            "translation": "Мою подругу зовут Лусия.",
+            "picture": "👧"
+          },
+          {
+            "text": "Encantado.",
+            "translation": "Очень приятно (говорит мужчина).",
+            "picture": "🤝"
+          }
+        ],
+        "reading": {
+          "title": "Первый день",
+          "lines": [
+            {
+              "text": "Buenos días. ¿Cómo se llama usted?",
+              "translation": "Доброе утро. Как вас зовут?"
+            },
+            {
+              "text": "Me llamo Elena Ruiz. Soy la profesora.",
+              "translation": "Меня зовут Элена Руис. Я учительница."
+            },
+            {
+              "text": "Encantado, señora Ruiz. Yo me llamo Timur.",
+              "translation": "Очень приятно, госпожа Руис. Меня зовут Тимур."
+            },
+            {
+              "text": "¿Timur con te? ¡Muy bien!",
+              "translation": "Тимур через T? Отлично!"
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Числа от 0 до 10",
       "content": "# Числа от 0 до 10\n\n| Число | Слово | Как читать |\n| --- | --- | --- |\n| 0 | cero | сэ́ро |\n| 1 | uno | у́но |\n| 2 | dos | дос |\n| 3 | tres | трэс |\n| 4 | cuatro | куáтро |\n| 5 | cinco | си́нко |\n| 6 | seis | сэйс |\n| 7 | siete | сьéтэ |\n| 8 | ocho | óчо |\n| 9 | nueve | нуэ́вэ |\n| 10 | diez | дьес |\n\nВ Испании **c** перед e и i и буква **z** звучат как английское th.\n\n## Uno меняется\n\n- **un** libro: одна книга (слово мужского рода)\n- **una** casa: один дом (слово женского рода)\n- просто число: **uno**\n\nОстальные числа до десяти не меняются: *dos libros, dos casas*.\n\n## Полезные вопросы\n\n- **¿Cuánto es?** Сколько с меня?\n- **¿Cuántos?** Сколько (штук)?\n\nСложение: *dos y tres son cinco*, два и три будет пять.",
       "words": [
@@ -390,11 +1628,11 @@
           {
             "text": "Как сказать 7?",
             "options": [
-              "seis",
               "diez",
-              "siete"
+              "siete",
+              "seis"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Seis это 6, siete это 7."
           },
           {
@@ -410,11 +1648,11 @@
           {
             "text": "Как правильно «один кофе»?",
             "options": [
-              "una café",
               "un café",
-              "uno café"
+              "uno café",
+              "una café"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Café мужского рода, uno сокращается."
           },
           {
@@ -430,8 +1668,8 @@
           {
             "text": "Как спросить «Сколько с меня?»",
             "options": [
-              "¿Qué tal?",
               "¿Cómo te llamas?",
+              "¿Qué tal?",
               "¿Cuánto es?"
             ],
             "correct": 2,
@@ -440,11 +1678,11 @@
           {
             "text": "Что идёт после nueve?",
             "options": [
-              "cero",
               "ocho",
-              "diez"
+              "diez",
+              "cero"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "9, потом 10."
           }
         ]
@@ -582,8 +1820,8 @@
           {
             "text": "Nosotros ___ amigos.",
             "options": [
-              "eres",
               "son",
+              "eres",
               "somos"
             ],
             "correct": 2,
@@ -612,11 +1850,11 @@
           {
             "text": "Почему в Soy Marta нет слова yo?",
             "options": [
+              "Лицо видно по глаголу",
               "Это ошибка",
-              "Yo нельзя говорить",
-              "Лицо видно по глаголу"
+              "Yo нельзя говорить"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Soy бывает только с «я»."
           }
         ]
@@ -698,6 +1936,178 @@
       }
     },
     {
+      "title": "Ser: вопросы и «нет»",
+      "content": "# Ser: вопросы и «нет»\n\n## Отрицание\n\nСлово **no** ставим прямо перед глаголом. Больше ничего не нужно.\n\n| Да | Нет |\n| --- | --- |\n| Soy actor. | **No** soy actor. |\n| Ana es alta. | Ana **no** es alta. |\n| Somos amigos. | **No** somos amigos. |\n\n## Вопрос\n\nПорядок слов можно не менять, спрашивает интонация и знаки **¿ ?**:\n\n- *Eres estudiante.* Ты студент.\n- *¿Eres estudiante?* Ты студент?\n\nВопросительные слова всегда со знаком ударения: **qué** что, **quién** кто, **cómo** как, **dónde** где, **cuándo** когда.\n\nЕсли людей несколько: *¿**Quiénes** son?*\n\n## Профессии\n\n| Он | Она |\n| --- | --- |\n| profesor | profesora |\n| cocinero | cocinera |\n| actor | actriz |\n| estudiante | estudiante |",
+      "words": [
+        {
+          "word": "el médico",
+          "translation": "врач",
+          "picture": "👨‍⚕️"
+        },
+        {
+          "word": "el cocinero",
+          "translation": "повар",
+          "picture": "👨‍🍳"
+        },
+        {
+          "word": "la actriz",
+          "translation": "актриса",
+          "picture": "🎭"
+        },
+        {
+          "word": "quién",
+          "translation": "кто",
+          "picture": "❓"
+        },
+        {
+          "word": "verdad",
+          "translation": "правда",
+          "picture": "✅"
+        },
+        {
+          "word": "sí",
+          "translation": "да",
+          "picture": "👍"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как сказать «Я не врач»?",
+            "options": [
+              "No soy médico.",
+              "No médico soy yo no.",
+              "Soy no médico."
+            ],
+            "correct": 0,
+            "explanation": "No перед глаголом."
+          },
+          {
+            "text": "¿Eres actor? Ответ «нет»:",
+            "options": [
+              "No, no soy actor.",
+              "No, soy actor.",
+              "Sí, no actor."
+            ],
+            "correct": 0,
+            "explanation": "Два no: ответ и отрицание."
+          },
+          {
+            "text": "¿___ es? Es mi padre.",
+            "options": [
+              "Qué",
+              "Quién",
+              "Dónde"
+            ],
+            "correct": 1,
+            "explanation": "Спрашивают о человеке."
+          },
+          {
+            "text": "Как называют женщину-повара?",
+            "options": [
+              "cocinera",
+              "cocinero",
+              "cocinora"
+            ],
+            "correct": 0,
+            "explanation": "Окончание -a."
+          },
+          {
+            "text": "О нескольких людях: ¿___ son?",
+            "options": [
+              "Quiénes",
+              "Cómo es",
+              "Quién"
+            ],
+            "correct": 0,
+            "explanation": "Множественное число."
+          },
+          {
+            "text": "Что значит ¿verdad?",
+            "options": [
+              "Сколько?",
+              "Где это?",
+              "Правда ведь?"
+            ],
+            "correct": 2,
+            "explanation": "Просим подтвердить."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Угадай профессию",
+          "description": "Придумайте игру: восемь вопросов с ¿Eres…? и ответы. Семь раз «нет» полными предложениями и один раз «да».",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "queen",
+        "friend": "pig",
+        "bubble": "¿*Eres* mi amigo? ¡*No soy* un gato!",
+        "lead": "Учимся спрашивать и возражать.",
+        "rule": [
+          {
+            "left": "no + глагол",
+            "right": "no soy"
+          },
+          {
+            "left": "¿Eres…?",
+            "right": "Ты…?"
+          },
+          {
+            "left": "¿Quién es?",
+            "right": "Кто это?"
+          },
+          {
+            "left": "¿Verdad?",
+            "right": "Правда ведь?"
+          }
+        ],
+        "note": "«Нет, я не…» это два no подряд: No, no soy.",
+        "examples": [
+          {
+            "text": "No soy médico.",
+            "translation": "Я не врач.",
+            "picture": "🙅"
+          },
+          {
+            "text": "¿Quién es?",
+            "translation": "Кто это?",
+            "picture": "❓"
+          },
+          {
+            "text": "Es tu hermano, ¿verdad?",
+            "translation": "Это твой брат, да?",
+            "picture": "👦"
+          }
+        ],
+        "reading": {
+          "title": "Кто вы?",
+          "lines": [
+            {
+              "text": "¿Usted es el médico?",
+              "translation": "Вы врач?"
+            },
+            {
+              "text": "No, no soy el médico. Soy el cocinero.",
+              "translation": "Нет, я не врач. Я повар."
+            },
+            {
+              "text": "¿Y quién es el médico?",
+              "translation": "А кто врач?"
+            },
+            {
+              "text": "Es él. Está comiendo mi sopa.",
+              "translation": "Вот он. Ест мой суп."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Страны: ¿De dónde eres?",
       "content": "# Страны: ¿De dónde eres?\n\n## Вопрос и ответ\n\n- **¿De dónde eres?** дословно «Из откуда ты есть?»\n- **Soy de** Tashkent. *Soy de Uzbekistán.*\n\nПредлог **de** значит «из» и нужен и в вопросе, и в ответе.\n\n## Страны\n\n| Страна | Мужчина | Женщина |\n| --- | --- | --- |\n| España | español | española |\n| México | mexicano | mexicana |\n| Argentina | argentino | argentina |\n| Rusia | ruso | rusa |\n| Uzbekistán | uzbeko | uzbeka |\n\n## Языки\n\n| Кто | Говорю |\n| --- | --- |\n| yo | hablo |\n| tú | hablas |\n| él, ella | habla |\n\n*Hablo español **un poco**.* Я немного говорю по-испански.\n\n## Где говорят по-испански\n\nИспанский государственный язык примерно в двадцати странах: в Испании, Мексике, Колумбии, Аргентине, Перу, Чили, на Кубе и в других.\n\n**México** читается «мéхико»: буква x здесь звучит как j.",
       "words": [
@@ -738,9 +2148,9 @@
           {
             "text": "¿___ dónde eres?",
             "options": [
-              "En",
+              "A",
               "De",
-              "A"
+              "En"
             ],
             "correct": 1,
             "explanation": "Откуда: de dónde."
@@ -758,29 +2168,29 @@
           {
             "text": "Ana es ___.",
             "options": [
+              "mexicana",
               "mexicano",
-              "México",
-              "mexicana"
+              "México"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "О женщине слово на -a."
           },
           {
             "text": "Как сказать «Я говорю по-испански»?",
             "options": [
-              "Hablas español.",
               "Hablo español.",
-              "Soy español."
+              "Soy español.",
+              "Hablas español."
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Я: hablo."
           },
           {
             "text": "Что значит un poco?",
             "options": [
               "немного",
-              "город",
-              "быстро"
+              "быстро",
+              "город"
             ],
             "correct": 0,
             "explanation": "Un poco: немного."
@@ -788,11 +2198,11 @@
           {
             "text": "Как пишутся языки?",
             "options": [
+              "Только в кавычках",
               "С маленькой буквы",
-              "С большой буквы",
-              "Только в кавычках"
+              "С большой буквы"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Español, ruso."
           }
         ]
@@ -906,11 +2316,11 @@
           {
             "text": "___ casa",
             "options": [
-              "el",
               "la",
+              "el",
               "un"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Casa женского рода."
           },
           {
@@ -927,18 +2337,18 @@
             "text": "Какое слово исключение?",
             "options": [
               "el libro",
-              "la mano",
-              "la casa"
+              "la casa",
+              "la mano"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Кончается на -o, но женского рода."
           },
           {
             "text": "La casa es ___.",
             "options": [
-              "nuevos",
+              "nuevo",
               "nueva",
-              "nuevo"
+              "nuevos"
             ],
             "correct": 1,
             "explanation": "Casa женского рода."
@@ -946,21 +2356,21 @@
           {
             "text": "«Какая-то книга», впервые:",
             "options": [
+              "un libro",
               "el libro",
-              "una libro",
-              "un libro"
+              "una libro"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Un: один, какой-то."
           },
           {
             "text": "___ día",
             "options": [
-              "la",
               "el",
+              "la",
               "una"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "День мужского рода, хотя кончается на -a."
           }
         ]
@@ -1034,6 +2444,178 @@
       }
     },
     {
+      "title": "Un, una и прилагательные",
+      "content": "# Un, una и прилагательные\n\n## Два артикля\n\n| | Какой-то, один | Тот самый |\n| --- | --- | --- |\n| мужской | **un** libro | **el** libro |\n| женский | **una** mesa | **la** mesa |\n\n> Hay **un** gato en la calle. **El** gato es negro.\n\nСначала *un*: впервые говорим о коте. Потом *el*: уже знаем, о каком.\n\n## Три вида прилагательных\n\n| Вид | Мужской | Женский |\n| --- | --- | --- |\n| на -o | nuev**o** | nuev**a** |\n| на -e | grand**e** | grand**e** |\n| на согласную | azul, fácil | azul, fácil |\n\n## Bueno и malo\n\nПеред мужским словом они теряют -o: *un **buen** amigo, un **mal** día*. После слова остаются целыми: *un amigo bueno*.\n\n**Grande** перед словом становится **gran** и значит «великий»: *un **gran** actor*, великий актёр, а *un actor grande* просто крупный.",
+      "words": [
+        {
+          "word": "pequeño",
+          "translation": "маленький",
+          "picture": "🐜"
+        },
+        {
+          "word": "grande",
+          "translation": "большой",
+          "picture": "🐘"
+        },
+        {
+          "word": "viejo",
+          "translation": "старый",
+          "picture": "🏚️"
+        },
+        {
+          "word": "bueno",
+          "translation": "хороший",
+          "picture": "👍"
+        },
+        {
+          "word": "malo",
+          "translation": "плохой",
+          "picture": "👎"
+        },
+        {
+          "word": "la idea",
+          "translation": "идея",
+          "picture": "💡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ idea buena",
+            "options": [
+              "un",
+              "una",
+              "el"
+            ],
+            "correct": 1,
+            "explanation": "Idea женского рода."
+          },
+          {
+            "text": "La casa es ___.",
+            "options": [
+              "pequeña",
+              "pequeñe",
+              "pequeño"
+            ],
+            "correct": 0,
+            "explanation": "Casa женского рода."
+          },
+          {
+            "text": "Какое слово не меняется по роду?",
+            "options": [
+              "viejo",
+              "nuevo",
+              "grande"
+            ],
+            "correct": 2,
+            "explanation": "Оканчивается на -e."
+          },
+          {
+            "text": "Впервые говорим о коте:",
+            "options": [
+              "Hay un gato.",
+              "Hay la gato.",
+              "Hay el gato."
+            ],
+            "correct": 0,
+            "explanation": "Un: какой-то."
+          },
+          {
+            "text": "Как сказать «хороший друг»?",
+            "options": [
+              "un buen amigo",
+              "un bueno amigo",
+              "una buen amigo"
+            ],
+            "correct": 0,
+            "explanation": "Перед словом bueno теряет -o."
+          },
+          {
+            "text": "Un gran actor это:",
+            "options": [
+              "высокий актёр",
+              "старый актёр",
+              "великий актёр"
+            ],
+            "correct": 2,
+            "explanation": "Gran перед словом значит «великий»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Описываю вещи",
+          "description": "Опишите восемь предметов вокруг вас с un или una и прилагательным. В двух предложениях используйте сначала un, потом el.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "calc",
+        "friend": "globe",
+        "bubble": "*Un* coche pequeñ*o*, *una* casa pequeñ*a*.",
+        "lead": "Второй урок о роде: слова вокруг предмета подстраиваются.",
+        "rule": [
+          {
+            "left": "un + -o",
+            "right": "un libro nuevo"
+          },
+          {
+            "left": "una + -a",
+            "right": "una mesa nueva"
+          },
+          {
+            "left": "на -e",
+            "right": "не меняется: grande"
+          },
+          {
+            "left": "на согласную",
+            "right": "не меняется: azul, fácil"
+          }
+        ],
+        "note": "Описание обычно после предмета: una casa bonita.",
+        "examples": [
+          {
+            "text": "Es un coche viejo.",
+            "translation": "Это старая машина.",
+            "picture": "🚗"
+          },
+          {
+            "text": "Tengo una idea buena.",
+            "translation": "У меня хорошая идея.",
+            "picture": "💡"
+          },
+          {
+            "text": "La puerta es pequeña.",
+            "translation": "Дверь маленькая.",
+            "picture": "🚪"
+          }
+        ],
+        "reading": {
+          "title": "Новый дом",
+          "lines": [
+            {
+              "text": "Es una casa vieja, pero bonita.",
+              "translation": "Это старый дом, но красивый."
+            },
+            {
+              "text": "La cocina es pequeña y el baño es grande.",
+              "translation": "Кухня маленькая, а ванная большая."
+            },
+            {
+              "text": "¿Hay un jardín?",
+              "translation": "Есть сад?"
+            },
+            {
+              "text": "Sí, un jardín grande… ¡con una vaca pequeña!",
+              "translation": "Да, большой сад… с маленькой коровой!"
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Множественное число",
       "content": "# Множественное число\n\n## Образуем множественное число\n\n| Конец слова | Что добавить | Пример |\n| --- | --- | --- |\n| гласная | -s | casa, casas |\n| согласная | -es | flor, flores; ciudad, ciudades |\n| -z | меняется на -ces | lápiz, lápices |\n\n## Артикли\n\n| | Один | Много |\n| --- | --- | --- |\n| мужской | el gato | los gatos |\n| женский | la casa | las casas |\n| мужской, какой-то | un gato | unos gatos |\n| женский, какой-то | una casa | unas casas |\n\n## Всё согласуется\n\n*La cas**a** nuev**a*** → *Las cas**as** nuev**as***\n\nПо-русски так же: «новая», но «новые».\n\n## Мужчины и женщины вместе\n\nЕсли в группе есть хотя бы один мужчина, берут мужской род: *un amigo y dos amigas* вместе это *tres amig**os***.\n\n## Много\n\n**muchos** libros, **muchas** casas: слово «много» тоже имеет род.",
       "words": [
@@ -1074,18 +2656,18 @@
           {
             "text": "Множественное число от casa:",
             "options": [
-              "casaes",
+              "casas",
               "cases",
-              "casas"
+              "casaes"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Гласная, добавляем -s."
           },
           {
             "text": "Множественное число от flor:",
             "options": [
-              "flors",
               "floras",
+              "flors",
               "flores"
             ],
             "correct": 2,
@@ -1104,31 +2686,31 @@
           {
             "text": "Las casas son ___.",
             "options": [
-              "nuevas",
               "nuevos",
-              "nueva"
+              "nueva",
+              "nuevas"
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Женский род, много."
           },
           {
             "text": "Множественное число от lápiz:",
             "options": [
-              "lápizs",
+              "lápices",
               "lápizes",
-              "lápices"
+              "lápizs"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Z меняется на c."
           },
           {
             "text": "Muchas ___",
             "options": [
+              "libros",
               "flores",
-              "gatos",
-              "libros"
+              "gatos"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Muchas требует женского рода."
           }
         ]
@@ -1243,8 +2825,8 @@
             "text": "«Моя мама»:",
             "options": [
               "mi madre",
-              "me madre",
-              "mis madre"
+              "mis madre",
+              "me madre"
             ],
             "correct": 0,
             "explanation": "Одна мама: mi."
@@ -1252,11 +2834,11 @@
           {
             "text": "___ abuelos son simpáticos.",
             "options": [
+              "Mis",
               "Me",
-              "Mi",
-              "Mis"
+              "Mi"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Их много: mis."
           },
           {
@@ -1273,30 +2855,30 @@
             "text": "Как сказать «дом Аны»?",
             "options": [
               "Ana's casa",
-              "la Ana casa",
-              "la casa de Ana"
+              "la casa de Ana",
+              "la Ana casa"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Принадлежность через de."
           },
           {
             "text": "Сестра:",
             "options": [
+              "la hermana",
               "la hija",
-              "la tía",
-              "la hermana"
+              "la tía"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Hermana: сестра."
           },
           {
             "text": "Чем tú отличается от tu?",
             "options": [
-              "tú это «ты», tu это «твой»",
               "tú это «твой», tu это «ты»",
-              "Ничем"
+              "Ничем",
+              "tú это «ты», tu это «твой»"
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Знак меняет смысл."
           }
         ]
@@ -1414,9 +2996,9 @@
           {
             "text": "La puerta es ___.",
             "options": [
-              "rojos",
+              "rojo",
               "roja",
-              "rojo"
+              "rojos"
             ],
             "correct": 1,
             "explanation": "Puerta женского рода."
@@ -1424,29 +3006,29 @@
           {
             "text": "Как сказать «красная машина»?",
             "options": [
-              "una coche roja",
               "un coche rojo",
-              "un rojo coche"
+              "un rojo coche",
+              "una coche roja"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Цвет после предмета, coche мужского рода."
           },
           {
             "text": "Las hojas son ___.",
             "options": [
-              "verdas",
               "verdes",
-              "verde"
+              "verde",
+              "verdas"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Их много: verdes."
           },
           {
             "text": "¿De qué ___ es?",
             "options": [
-              "azul",
+              "colores el",
               "color",
-              "colores el"
+              "azul"
             ],
             "correct": 1,
             "explanation": "Какого цвета: de qué color."
@@ -1454,21 +3036,21 @@
           {
             "text": "La casa es ___ (синий).",
             "options": [
-              "azul",
               "azula",
+              "azul",
               "azules"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Azul не меняется по роду."
           },
           {
             "text": "Blanco это:",
             "options": [
+              "жёлтый",
               "чёрный",
-              "белый",
-              "жёлтый"
+              "белый"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Blanco: белый."
           }
         ]
@@ -1542,6 +3124,183 @@
       }
     },
     {
+      "title": "Описываем людей",
+      "content": "# Описываем людей\n\n## Три глагола для портрета\n\n| Глагол | О чём | Пример |\n| --- | --- | --- |\n| **ser** | рост, возраст, характер | Es joven y simpático. |\n| **tener** | волосы, глаза | Tiene el pelo corto. |\n| **llevar** | одежда, очки, борода | Lleva barba. |\n\n## Внешность\n\n| Слово | Перевод | Слово | Перевод |\n| --- | --- | --- | --- |\n| alto | высокий | bajo | невысокий |\n| joven | молодой | mayor | пожилой |\n| delgado | худой | fuerte | сильный |\n| pelo largo | длинные волосы | pelo corto | короткие |\n| rubio | светловолосый | moreno | темноволосый |\n\n## Характер\n\n*simpático* приятный, *divertido* весёлый, *tranquilo* спокойный, *tímido* застенчивый, *inteligente* умный.\n\n## Сила слова\n\n**muy** очень: *muy alto*. **un poco** немного: *un poco tímido*. **bastante** довольно: *bastante serio*.\n\nО пожилых вежливо говорят **mayor**, а не *viejo*.",
+      "words": [
+        {
+          "word": "alto",
+          "translation": "высокий",
+          "picture": "📏"
+        },
+        {
+          "word": "bajo",
+          "translation": "невысокий",
+          "picture": "🔽"
+        },
+        {
+          "word": "el pelo",
+          "translation": "волосы",
+          "picture": "💇"
+        },
+        {
+          "word": "los ojos",
+          "translation": "глаза",
+          "picture": "👀"
+        },
+        {
+          "word": "las gafas",
+          "translation": "очки",
+          "picture": "👓"
+        },
+        {
+          "word": "fuerte",
+          "translation": "сильный",
+          "picture": "💪"
+        },
+        {
+          "word": "divertido",
+          "translation": "весёлый",
+          "picture": "🎉"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Mi madre ___ los ojos azules.",
+            "options": [
+              "lleva",
+              "tiene",
+              "es"
+            ],
+            "correct": 1,
+            "explanation": "О глазах: tener."
+          },
+          {
+            "text": "Mi hermano ___ muy alto.",
+            "options": [
+              "es",
+              "lleva",
+              "tiene"
+            ],
+            "correct": 0,
+            "explanation": "Рост: ser."
+          },
+          {
+            "text": "Ella ___ gafas.",
+            "options": [
+              "es",
+              "lleva",
+              "está"
+            ],
+            "correct": 1,
+            "explanation": "Очки: llevar."
+          },
+          {
+            "text": "Какая фраза правильная?",
+            "options": [
+              "Es el pelo largo.",
+              "Tiene los pelos largo.",
+              "Tiene el pelo largo."
+            ],
+            "correct": 2,
+            "explanation": "Pelo в единственном числе."
+          },
+          {
+            "text": "Как вежливо сказать о пожилом человеке?",
+            "options": [
+              "Es viejo.",
+              "Es mayor.",
+              "Es grande."
+            ],
+            "correct": 1,
+            "explanation": "Mayor: вежливое слово."
+          },
+          {
+            "text": "Divertido значит:",
+            "options": [
+              "весёлый",
+              "высокий",
+              "сильный"
+            ],
+            "correct": 0,
+            "explanation": "Divertido: весёлый, с ним не скучно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Угадай, кто это",
+          "description": "Опишите известного героя мультфильма или книги в восьми предложениях, не называя имени. Используйте ser, tener и llevar.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "robot",
+        "friend": "queen",
+        "bubble": "Soy *bajo*, pero *fuerte*.",
+        "lead": "Рассказываем, как человек выглядит и какой у него характер.",
+        "rule": [
+          {
+            "left": "es + качество",
+            "right": "es alto"
+          },
+          {
+            "left": "tiene + часть",
+            "right": "tiene el pelo largo"
+          },
+          {
+            "left": "lleva + вещь",
+            "right": "lleva gafas"
+          },
+          {
+            "left": "muy",
+            "right": "очень"
+          }
+        ],
+        "note": "Волосы по-испански в единственном числе: el pelo.",
+        "examples": [
+          {
+            "text": "Mi padre es alto.",
+            "translation": "Мой папа высокий.",
+            "picture": "📏"
+          },
+          {
+            "text": "Tiene los ojos verdes.",
+            "translation": "У неё зелёные глаза.",
+            "picture": "👁️"
+          },
+          {
+            "text": "Lleva gafas.",
+            "translation": "Он носит очки.",
+            "picture": "👓"
+          }
+        ],
+        "reading": {
+          "title": "Кого вы ищете?",
+          "lines": [
+            {
+              "text": "¿Cómo es su hijo?",
+              "translation": "Как выглядит ваш сын?"
+            },
+            {
+              "text": "Es bajo, tiene el pelo rubio y lleva gafas.",
+              "translation": "Он невысокий, у него светлые волосы, он в очках."
+            },
+            {
+              "text": "¿Es tranquilo?",
+              "translation": "Он спокойный?"
+            },
+            {
+              "text": "No mucho. Está en el árbol, detrás de usted.",
+              "translation": "Не очень. Он на дереве за вами."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Tener: у меня есть",
       "content": "# Tener: у меня есть\n\n| Кто | tener |\n| --- | --- |\n| yo | tengo |\n| tú | tienes |\n| él, ella, usted | tiene |\n| nosotros | tenemos |\n| vosotros | tenéis |\n| ellos, ellas, ustedes | tienen |\n\n## Возраст\n\n- **¿Cuántos años tienes?** Сколько тебе лет?\n- **Tengo veinte años.** Мне двадцать лет.\n\nНельзя: *Soy veinte años*. Слово **años** пишется с **ñ**: без неё получится совсем другое слово.\n\n## Числа для возраста\n\n| Число | Слово | Число | Слово |\n| --- | --- | --- | --- |\n| 11 | once | 16 | dieciséis |\n| 12 | doce | 17 | diecisiete |\n| 13 | trece | 18 | dieciocho |\n| 14 | catorce | 19 | diecinueve |\n| 15 | quince | 20 | veinte |\n\n## Состояния\n\n| Испанский | Русский |\n| --- | --- |\n| Tengo hambre. | Я голоден. |\n| Tengo sed. | Я хочу пить. |\n| Tengo frío. | Мне холодно. |\n| Tengo calor. | Мне жарко. |\n| Tengo sueño. | Я хочу спать. |\n\n## Нет чего-то\n\nПеред глаголом **no**, а артикль часто исчезает: *No tengo coche.*",
       "words": [
@@ -1583,38 +3342,38 @@
             "text": "Yo ___ un gato.",
             "options": [
               "tiene",
-              "tienes",
-              "tengo"
+              "tengo",
+              "tienes"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Я: tengo."
           },
           {
             "text": "Как сказать «Мне двадцать лет»?",
             "options": [
               "Soy veinte años.",
-              "Tengo veinte años.",
-              "Tengo veinte. Soy años."
+              "Tengo veinte. Soy años.",
+              "Tengo veinte años."
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Возраст с tener."
           },
           {
             "text": "¿Cuántos años ___ tú?",
             "options": [
-              "tienes",
               "tengo",
+              "tienes",
               "eres"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Ты: tienes."
           },
           {
             "text": "Tengo sed. Что мне нужно?",
             "options": [
-              "Куртка",
+              "Велосипед",
               "Вода",
-              "Велосипед"
+              "Куртка"
             ],
             "correct": 1,
             "explanation": "Sed: жажда."
@@ -1622,8 +3381,8 @@
           {
             "text": "Ellos ___ una casa grande.",
             "options": [
-              "tiene",
               "tenemos",
+              "tiene",
               "tienen"
             ],
             "correct": 2,
@@ -1714,6 +3473,355 @@
       }
     },
     {
+      "title": "Числа 11–20 и возраст",
+      "content": "# Числа 11–20 и возраст\n\n| Число | Слово | Число | Слово |\n| --- | --- | --- | --- |\n| 11 | once | 16 | dieciséis |\n| 12 | doce | 17 | diecisiete |\n| 13 | trece | 18 | dieciocho |\n| 14 | catorce | 19 | diecinueve |\n| 15 | quince | 20 | veinte |\n\nПервые пять оканчиваются на **-ce**, их учим наизусть. Дальше работает схема **dieci** + число.\n\n## Возраст\n\n- **¿Cuántos años tienes?** Сколько тебе лет?\n- **Tengo** quince **años**. Мне пятнадцать лет.\n- **¿Cuándo es tu cumpleaños?** Когда твой день рождения?\n\nВозраст «имеют», поэтому нужен глагол *tener*, подробнее он в соседних уроках.\n\n## Cuántos или cuántas\n\n| Что считаем | Слово |\n| --- | --- |\n| libros, años (мужской) | ¿**Cuántos** libros? |\n| casas, mesas (женский) | ¿**Cuántas** casas? |\n\n## Который час\n\n*Es **la** una* (1:00), но *Son **las** dos, son las once*. Один час в единственном числе, остальные во множественном.",
+      "words": [
+        {
+          "word": "once",
+          "translation": "одиннадцать",
+          "picture": "1️⃣"
+        },
+        {
+          "word": "doce",
+          "translation": "двенадцать",
+          "picture": "🕛"
+        },
+        {
+          "word": "quince",
+          "translation": "пятнадцать",
+          "picture": "🎂"
+        },
+        {
+          "word": "veinte",
+          "translation": "двадцать",
+          "picture": "🔢"
+        },
+        {
+          "word": "el cumpleaños",
+          "translation": "день рождения",
+          "picture": "🎉"
+        },
+        {
+          "word": "el regalo",
+          "translation": "подарок",
+          "picture": "🎁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как сказать 13?",
+            "options": [
+              "treinta",
+              "trece",
+              "tres"
+            ],
+            "correct": 1,
+            "explanation": "Tres это 3."
+          },
+          {
+            "text": "Какое число dieciocho?",
+            "options": [
+              "16",
+              "18",
+              "8"
+            ],
+            "correct": 1,
+            "explanation": "Dieci и ocho."
+          },
+          {
+            "text": "¿Cuántos años tienes?",
+            "options": [
+              "Soy doce años.",
+              "Doce tengo soy.",
+              "Tengo doce años."
+            ],
+            "correct": 2,
+            "explanation": "Возраст с tener."
+          },
+          {
+            "text": "¿___ casas hay?",
+            "options": [
+              "Cuántas",
+              "Cuántos",
+              "Cuánto"
+            ],
+            "correct": 0,
+            "explanation": "Casas женского рода."
+          },
+          {
+            "text": "Son las once. Который час?",
+            "options": [
+              "12:00",
+              "11:00",
+              "1:00"
+            ],
+            "correct": 1,
+            "explanation": "Once: одиннадцать."
+          },
+          {
+            "text": "Quince + cinco = …",
+            "options": [
+              "veinte",
+              "doce",
+              "dieciséis"
+            ],
+            "correct": 0,
+            "explanation": "15 + 5 будет 20."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Числа вокруг меня",
+          "description": "Запишите словами возраст пяти людей, номер дома, число букв в вашем имени и время, когда вы ложитесь спать.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "numbers",
+        "hero": "calc",
+        "friend": "bulb",
+        "bubble": "¡Cumplo *quince* años!",
+        "lead": "Считаем до двадцати и спрашиваем, сколько лет.",
+        "rule": [
+          {
+            "left": "11–15",
+            "right": "once, doce, trece, catorce, quince"
+          },
+          {
+            "left": "16–19",
+            "right": "dieciséis … diecinueve"
+          },
+          {
+            "left": "20",
+            "right": "veinte"
+          },
+          {
+            "left": "¿Cuántos años tienes?",
+            "right": "Сколько тебе лет?"
+          }
+        ],
+        "note": "16–19 складываются сами: diez y seis превратилось в dieciséis.",
+        "examples": [
+          {
+            "text": "Tengo trece años.",
+            "translation": "Мне тринадцать лет.",
+            "picture": "🎂"
+          },
+          {
+            "text": "Hay veinte alumnos.",
+            "translation": "Там двадцать учеников.",
+            "picture": "🧑‍🎓"
+          },
+          {
+            "text": "Son las once.",
+            "translation": "Одиннадцать часов.",
+            "picture": "🕚"
+          }
+        ],
+        "reading": {
+          "title": "День рождения",
+          "lines": [
+            {
+              "text": "¡Feliz cumpleaños! ¿Cuántos años tienes?",
+              "translation": "С днём рождения! Сколько тебе лет?"
+            },
+            {
+              "text": "Tengo quince años.",
+              "translation": "Мне пятнадцать лет."
+            },
+            {
+              "text": "¿Y cuántos regalos hay?",
+              "translation": "А сколько подарков?"
+            },
+            {
+              "text": "Dieciséis. ¡Uno es para mi perro!",
+              "translation": "Шестнадцать. Один для моей собаки!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Tener: хочу есть, холодно",
+      "content": "# Tener: хочу есть, холодно\n\n## По-русски «мне», по-испански «имею»\n\n| Испанский | Дословно | По-русски |\n| --- | --- | --- |\n| tengo hambre | имею голод | я голоден |\n| tengo sed | имею жажду | хочу пить |\n| tengo frío | имею холод | мне холодно |\n| tengo calor | имею жару | мне жарко |\n| tengo sueño | имею сон | хочу спать |\n| tengo miedo | имею страх | мне страшно |\n| tengo prisa | имею спешку | я тороплюсь |\n| tengo razón | имею правоту | я прав |\n\n## Очень\n\nЗдесь «очень» это **mucho** или **mucha**, потому что после него предмет:\n\n- tengo **mucho** frío, **mucho** sueño\n- tengo **mucha** hambre, **mucha** sed, **mucha** prisa\n\nСлово *muy* здесь не подходит.\n\n## Надо\n\n**tener que** + глагол в начальной форме: *Tengo **que trabajar**. Tienes **que comer**.*\n\n## О погоде другой глагол\n\n*Hace frío* на улице холодно, *tengo frío* мне холодно.",
+      "words": [
+        {
+          "word": "el hambre",
+          "translation": "голод",
+          "picture": "🍽️"
+        },
+        {
+          "word": "la sed",
+          "translation": "жажда",
+          "picture": "🥤"
+        },
+        {
+          "word": "el frío",
+          "translation": "холод",
+          "picture": "🥶"
+        },
+        {
+          "word": "el calor",
+          "translation": "жара",
+          "picture": "🥵"
+        },
+        {
+          "word": "el sueño",
+          "translation": "сон, сонливость",
+          "picture": "🥱"
+        },
+        {
+          "word": "el miedo",
+          "translation": "страх",
+          "picture": "😨"
+        },
+        {
+          "word": "la prisa",
+          "translation": "спешка",
+          "picture": "🏃"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как сказать «Я хочу пить»?",
+            "options": [
+              "Estoy agua.",
+              "Soy sed.",
+              "Tengo sed."
+            ],
+            "correct": 2,
+            "explanation": "Жажду «имеют»."
+          },
+          {
+            "text": "Tengo ___ hambre.",
+            "options": [
+              "muy",
+              "mucha",
+              "mucho que"
+            ],
+            "correct": 1,
+            "explanation": "Hambre женского рода."
+          },
+          {
+            "text": "Tengo que ___.",
+            "options": [
+              "estudiar",
+              "estudio",
+              "estudias"
+            ],
+            "correct": 0,
+            "explanation": "После que начальная форма."
+          },
+          {
+            "text": "На улице холодно:",
+            "options": [
+              "Tengo frío.",
+              "Hace frío.",
+              "Es frío yo."
+            ],
+            "correct": 1,
+            "explanation": "О погоде hace."
+          },
+          {
+            "text": "Tengo sueño. Что делать?",
+            "options": [
+              "Спать",
+              "Есть",
+              "Бежать"
+            ],
+            "correct": 0,
+            "explanation": "Sueño: сонливость."
+          },
+          {
+            "text": "Ellos ___ prisa.",
+            "options": [
+              "tiene",
+              "tienen",
+              "son"
+            ],
+            "correct": 1,
+            "explanation": "Они: tienen."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Как вы себя чувствуете?",
+          "description": "Придумайте шесть ситуаций (ночь, пустыня, экзамен…) и напишите, что чувствует человек и что он должен сделать: tengo… y tengo que….",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "flask",
+        "friend": "globe",
+        "bubble": "¡*Tengo frío* y *tengo hambre*!",
+        "lead": "Второй урок о tener: чувства и «нужно».",
+        "rule": [
+          {
+            "left": "tengo hambre",
+            "right": "я голоден"
+          },
+          {
+            "left": "tengo sed",
+            "right": "хочу пить"
+          },
+          {
+            "left": "tengo frío, calor",
+            "right": "мне холодно, жарко"
+          },
+          {
+            "left": "tengo que + глагол",
+            "right": "я должен"
+          }
+        ],
+        "note": "Нельзя soy hambre или estoy frío: о себе говорим с tener.",
+        "examples": [
+          {
+            "text": "Tengo mucho sueño.",
+            "translation": "Я очень хочу спать.",
+            "picture": "🥱"
+          },
+          {
+            "text": "¿Tienes miedo?",
+            "translation": "Тебе страшно?",
+            "picture": "😨"
+          },
+          {
+            "text": "Tengo que estudiar.",
+            "translation": "Мне надо заниматься.",
+            "picture": "📚"
+          }
+        ],
+        "reading": {
+          "title": "В горах",
+          "lines": [
+            {
+              "text": "Tengo frío.",
+              "translation": "Мне холодно."
+            },
+            {
+              "text": "Tengo hambre. ¿Tienes pan?",
+              "translation": "Я голоден. У тебя есть хлеб?"
+            },
+            {
+              "text": "No. Tenemos que bajar.",
+              "translation": "Нет. Нам надо спускаться."
+            },
+            {
+              "text": "¿Tienes miedo del oso? Yo no. ¡Él tiene prisa!",
+              "translation": "Боишься медведя? Я нет. Он сам спешит!"
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Еда и кафе",
       "content": "# Еда и кафе\n\n## Заказ шаг за шагом\n\n| Официант | Вы |\n| --- | --- |\n| ¿Qué desea? | Quisiera una sopa, por favor. |\n| ¿Y para beber? А пить? | Agua, por favor. |\n| ¿Algo más? | No, gracias. Nada más. |\n| | La cuenta, por favor. |\n\n## Хотеть\n\n| Кто | querer |\n| --- | --- |\n| yo | quiero |\n| tú | quieres |\n| él, ella, usted | quiere |\n\n## С и без\n\n**con** с, **sin** без: *café **con** leche, café **sin** azúcar* (без сахара).\n\n## Почему el agua\n\n**Agua** женского рода, но с ней говорят **el**: так легче произнести, потому что слово начинается с ударного «а». Прилагательное остаётся женским: *el agua frí**a***, а во множественном числе *las aguas*.\n\n## Tortilla бывает разной\n\nВ Испании **tortilla** это омлет с картошкой, а в Мексике тонкая лепёшка.\n\n**¡Buen provecho!** Приятного аппетита!",
       "words": [
@@ -1765,8 +3873,8 @@
             "text": "Что попросить в конце обеда?",
             "options": [
               "La cuenta",
-              "La leche",
-              "La sopa"
+              "La sopa",
+              "La leche"
             ],
             "correct": 0,
             "explanation": "Cuenta: счёт."
@@ -1774,19 +3882,19 @@
           {
             "text": "Café ___ leche: кофе с молоком.",
             "options": [
-              "con",
               "y de",
+              "con",
               "sin"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Con: с."
           },
           {
             "text": "Yo ___ pan.",
             "options": [
               "quiero",
-              "quieres",
-              "quiere"
+              "quiere",
+              "quieres"
             ],
             "correct": 0,
             "explanation": "Я: quiero."
@@ -1794,11 +3902,11 @@
           {
             "text": "¿Algo más? Вам больше ничего не нужно:",
             "options": [
-              "Sí, por favor.",
               "No, gracias.",
-              "¿Qué desea?"
+              "¿Qué desea?",
+              "Sí, por favor."
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Вежливый отказ."
           },
           {
@@ -1886,6 +3994,178 @@
       }
     },
     {
+      "title": "В магазине: ¿cuánto cuesta?",
+      "content": "# В магазине: ¿cuánto cuesta?\n\n## Цена\n\n| Сколько предметов | Вопрос | Ответ |\n| --- | --- | --- |\n| один | ¿Cuánto **cuesta** la bolsa? | **Cuesta** tres euros. |\n| много | ¿Cuánto **cuestan** los libros? | **Cuestan** diez euros. |\n\nВ конце, когда платим: **¿Cuánto es?** Сколько с меня?\n\n## Этот, эта, эти\n\n| | один | много |\n| --- | --- | --- |\n| мужской | **este** libro | **estos** libros |\n| женский | **esta** mesa | **estas** mesas |\n\nЕсли не знаем, что это: ¿Qué es **esto**?\n\n## Полезные фразы\n\n- **Quiero una camiseta.** Я хочу футболку.\n- **¿Tiene otro color?** Есть другой цвет?\n- **¿Puedo pagar con tarjeta?** Можно картой?\n- **Solo estoy mirando.** Я просто смотрю.\n\n## Восклицания\n\n**¡Qué** + слово**!** «Какой…!»: *¡Qué caro! ¡Qué bonito! ¡Qué bien!*",
+      "words": [
+        {
+          "word": "la tienda",
+          "translation": "магазин",
+          "picture": "🏪"
+        },
+        {
+          "word": "la camiseta",
+          "translation": "футболка",
+          "picture": "👕"
+        },
+        {
+          "word": "caro",
+          "translation": "дорогой",
+          "picture": "💸"
+        },
+        {
+          "word": "barato",
+          "translation": "дешёвый",
+          "picture": "🪙"
+        },
+        {
+          "word": "pagar",
+          "translation": "платить",
+          "picture": "💳"
+        },
+        {
+          "word": "la bolsa",
+          "translation": "пакет, сумка",
+          "picture": "🛍️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¿Cuánto ___ los zapatos?",
+            "options": [
+              "cuestan",
+              "cuesto",
+              "cuesta"
+            ],
+            "correct": 0,
+            "explanation": "Их много."
+          },
+          {
+            "text": "___ camiseta es bonita.",
+            "options": [
+              "Este",
+              "Esta",
+              "Estos"
+            ],
+            "correct": 1,
+            "explanation": "Camiseta женского рода."
+          },
+          {
+            "text": "Как сказать «Как дорого!»?",
+            "options": [
+              "¡Cuánto caro!",
+              "¡Cómo es barato!",
+              "¡Qué caro!"
+            ],
+            "correct": 2,
+            "explanation": "Qué и прилагательное."
+          },
+          {
+            "text": "Barato противоположно слову:",
+            "options": [
+              "malo",
+              "bajo",
+              "caro"
+            ],
+            "correct": 2,
+            "explanation": "Дешёвый и дорогой."
+          },
+          {
+            "text": "Вы решили купить:",
+            "options": [
+              "Adiós.",
+              "Solo estoy mirando.",
+              "Me llevo este."
+            ],
+            "correct": 2,
+            "explanation": "Я возьму этот."
+          },
+          {
+            "text": "Как спросить о карте?",
+            "options": [
+              "¿Tiene una carta?",
+              "¿Puedo pagar con tarjeta?",
+              "¿Cuánto es la mesa?"
+            ],
+            "correct": 1,
+            "explanation": "Tarjeta: банковская карта."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой магазин",
+          "description": "Нарисуйте или опишите витрину: шесть вещей с ценами словами. Напишите диалог покупателя и продавца из восьми реплик.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "bulb",
+        "bubble": "¿*Cuánto cuesta*? ¡Qué caro!",
+        "lead": "Спрашиваем цену, выбираем и платим.",
+        "rule": [
+          {
+            "left": "¿Cuánto cuesta?",
+            "right": "Сколько стоит (одно)?"
+          },
+          {
+            "left": "¿Cuánto cuestan?",
+            "right": "Сколько стоят (много)?"
+          },
+          {
+            "left": "este, esta",
+            "right": "этот, эта"
+          },
+          {
+            "left": "Me llevo…",
+            "right": "я возьму…"
+          }
+        ],
+        "note": "Продавцу сначала говорят ¡Hola!, а потом уже просят.",
+        "examples": [
+          {
+            "text": "¿Cuánto cuesta esta camiseta?",
+            "translation": "Сколько стоит эта футболка?",
+            "picture": "👕"
+          },
+          {
+            "text": "Es muy caro.",
+            "translation": "Это очень дорого.",
+            "picture": "💸"
+          },
+          {
+            "text": "Me llevo este.",
+            "translation": "Я возьму этот.",
+            "picture": "🛍️"
+          }
+        ],
+        "reading": {
+          "title": "Покупка",
+          "lines": [
+            {
+              "text": "Hola, ¿cuánto cuestan estos zapatos?",
+              "translation": "Здравствуйте, сколько стоят эти ботинки?"
+            },
+            {
+              "text": "Veinte euros.",
+              "translation": "Двадцать евро."
+            },
+            {
+              "text": "¡Qué baratos! ¿Por qué?",
+              "translation": "Как дёшево! Почему?"
+            },
+            {
+              "text": "Porque los dos son para el pie derecho.",
+              "translation": "Потому что оба на правую ногу."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Дом: hay и está",
       "content": "# Дом: hay и está\n\n## Hay или está\n\n| hay | está, están |\n| --- | --- |\n| есть ли вообще | где именно |\n| **Hay un** parque. Есть парк | **El** parque **está** aquí. Парк здесь |\n| не меняется | está один, están много |\n\nHay одинаково для одного и многих: *Hay una silla. Hay tres sillas.*\n\n## Где?\n\n| Предлог | Перевод |\n| --- | --- |\n| en | в, на |\n| debajo de | под |\n| encima de | на, сверху |\n| al lado de | рядом с |\n| delante de | перед |\n| detrás de | за |\n\n**de + el = del**: *al lado **del** baño*. С la слияния нет: *al lado **de la** mesa*.\n\n## Второй глагол «быть»\n\nМесто и состояние выражает **estar**, а не ser:\n\n| Кто | estar |\n| --- | --- |\n| yo | estoy |\n| tú | estás |\n| él, ella | está |\n| nosotros | estamos |\n| ellos | están |\n\n- *Soy Ana.* Кто я: ser.\n- *Estoy en casa.* Где я: estar.\n- *Estoy bien.* Как я себя чувствую: estar.",
       "words": [
@@ -1927,8 +4207,8 @@
             "text": "¿Dónde ___ el baño?",
             "options": [
               "está",
-              "es",
-              "hay"
+              "hay",
+              "es"
             ],
             "correct": 0,
             "explanation": "Спрашиваем о месте."
@@ -2058,6 +4338,187 @@
       }
     },
     {
+      "title": "Estar: где я и как я",
+      "content": "# Estar: где я и как я\n\n| Кто | estar |\n| --- | --- |\n| yo | estoy |\n| tú | estás |\n| él, ella, usted | está |\n| nosotros | estamos |\n| vosotros | estáis |\n| ellos, ustedes | están |\n\n## Ser или estar\n\n| ser | estar |\n| --- | --- |\n| кто, откуда, какой вообще | где, как сейчас |\n| **Soy** Ana. | **Estoy** en casa. |\n| **Soy** de Perú. | **Estoy** cansada. |\n| El café **es** negro. | El café **está** frío. |\n\nСравните: *Ana **es** guapa*, Ана красивая. *Ana **está** guapa hoy*, Ана сегодня отлично выглядит.\n\n## Состояния\n\nПрилагательные меняются по роду: *cansad**o**, cansad**a***. *Triste* не меняется.\n\n## Где\n\n- **en** casa, **en** el parque\n- **cerca de** la estación, близко от станции\n- **lejos de** aquí, далеко отсюда\n\n## Осторожно\n\n*Soy aburrido* я скучный человек, *estoy aburrido* мне скучно. Одно слово, а какая разница!",
+      "words": [
+        {
+          "word": "cansado",
+          "translation": "усталый",
+          "picture": "😫"
+        },
+        {
+          "word": "contento",
+          "translation": "довольный",
+          "picture": "😊"
+        },
+        {
+          "word": "triste",
+          "translation": "грустный",
+          "picture": "😢"
+        },
+        {
+          "word": "enfermo",
+          "translation": "больной",
+          "picture": "🤒"
+        },
+        {
+          "word": "aquí",
+          "translation": "здесь",
+          "picture": "📍"
+        },
+        {
+          "word": "lejos",
+          "translation": "далеко",
+          "picture": "🔭"
+        },
+        {
+          "word": "cerca",
+          "translation": "близко",
+          "picture": "🤏"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¿Dónde ___ tú?",
+            "options": [
+              "eres",
+              "estás",
+              "está"
+            ],
+            "correct": 1,
+            "explanation": "Место, ты: estás."
+          },
+          {
+            "text": "Ana ___ de México.",
+            "options": [
+              "estás",
+              "está",
+              "es"
+            ],
+            "correct": 2,
+            "explanation": "Откуда: ser."
+          },
+          {
+            "text": "Nosotros ___ cansados.",
+            "options": [
+              "están",
+              "estamos",
+              "somos"
+            ],
+            "correct": 1,
+            "explanation": "Состояние сейчас: estar."
+          },
+          {
+            "text": "El café ___ frío, no lo quiero.",
+            "options": [
+              "hay",
+              "está",
+              "es"
+            ],
+            "correct": 1,
+            "explanation": "Он остыл сейчас."
+          },
+          {
+            "text": "«Мне скучно» говорит мужчина:",
+            "options": [
+              "Tengo aburrido.",
+              "Soy aburrido.",
+              "Estoy aburrido."
+            ],
+            "correct": 2,
+            "explanation": "Soy aburrido значит «я скучный»."
+          },
+          {
+            "text": "Lejos значит:",
+            "options": [
+              "здесь",
+              "близко",
+              "далеко"
+            ],
+            "correct": 2,
+            "explanation": "Cerca это близко."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Ser или estar?",
+          "description": "Напишите десять предложений о себе и друзьях: пять с ser и пять с estar. Рядом с каждым поясните, почему выбрали этот глагол.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "bulb",
+        "bubble": "*Estoy* en casa y *estoy* bien.",
+        "lead": "Второй глагол «быть»: место и состояние.",
+        "rule": [
+          {
+            "left": "yo",
+            "right": "estoy"
+          },
+          {
+            "left": "tú",
+            "right": "estás"
+          },
+          {
+            "left": "él, ella",
+            "right": "está"
+          },
+          {
+            "left": "nosotros",
+            "right": "estamos"
+          },
+          {
+            "left": "ellos",
+            "right": "están"
+          }
+        ],
+        "note": "Кто и какой вообще: ser. Где и как сейчас: estar.",
+        "examples": [
+          {
+            "text": "Estoy en el parque.",
+            "translation": "Я в парке.",
+            "picture": "🌳"
+          },
+          {
+            "text": "Ana está cansada.",
+            "translation": "Ана устала.",
+            "picture": "😫"
+          },
+          {
+            "text": "¿Dónde estás?",
+            "translation": "Где ты?",
+            "picture": "📍"
+          }
+        ],
+        "reading": {
+          "title": "Звонок",
+          "lines": [
+            {
+              "text": "¿Dónde estás?",
+              "translation": "Где ты?"
+            },
+            {
+              "text": "Estoy en el autobús. Estoy cerca.",
+              "translation": "Я в автобусе. Я близко."
+            },
+            {
+              "text": "¿Estás bien?",
+              "translation": "У тебя всё хорошо?"
+            },
+            {
+              "text": "Sí, pero estoy en el autobús equivocado.",
+              "translation": "Да, но автобус не тот."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Дни недели",
       "content": "# Дни недели\n\n| День | Испанский | Как читать |\n| --- | --- | --- |\n| понедельник | lunes | лу́нэс |\n| вторник | martes | мáртэс |\n| среда | miércoles | мьéрколес |\n| четверг | jueves | хуэ́вэс |\n| пятница | viernes | бьéрнэс |\n| суббота | sábado | сáбадо |\n| воскресенье | domingo | доми́нго |\n\n## El или los\n\n- ***El** lunes tengo clase.* В этот понедельник.\n- ***Los** lunes tengo clase.* Каждый понедельник.\n\nНельзя: *en lunes*. Предлог не нужен.\n\n## Mañana двойное\n\n**Mañana** это и «завтра», и «утро»: *mañana por la mañana* значит «завтра утром».\n\n## Прощаемся до…\n\n- **¡Hasta mañana!** До завтра!\n- **¡Hasta luego!** До встречи!\n- **¡Hasta el lunes!** До понедельника!\n\n## Который сегодня день\n\n**¿Qué día es hoy?** *Hoy es jueves.*",
       "words": [
@@ -2113,41 +4574,41 @@
           {
             "text": "«По понедельникам»:",
             "options": [
+              "el lunes",
               "en lunes",
-              "los lunes",
-              "el lunes"
+              "los lunes"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Los: каждый раз."
           },
           {
             "text": "Hasta mañana значит:",
             "options": [
-              "До завтра",
+              "До понедельника",
               "Доброе утро",
-              "До понедельника"
+              "До завтра"
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Mañana: завтра."
           },
           {
             "text": "Последний день недели в испанском календаре:",
             "options": [
-              "domingo",
+              "viernes",
               "sábado",
-              "viernes"
+              "domingo"
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Неделя начинается с понедельника."
           },
           {
             "text": "___ viernes tengo clase (в эту пятницу).",
             "options": [
               "Hoy el",
-              "En",
-              "El"
+              "El",
+              "En"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Без предлога en."
           },
           {
@@ -2271,61 +4732,61 @@
           {
             "text": "Me ___ los gatos.",
             "options": [
+              "gusto",
               "gustan",
-              "gusta",
-              "gusto"
+              "gusta"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Котов много."
           },
           {
             "text": "Me ___ leer.",
             "options": [
-              "gusta",
+              "gustar",
               "gustan",
-              "gustar"
+              "gusta"
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "С действием gusta."
           },
           {
             "text": "Как спросить друга?",
             "options": [
               "¿Me gusta el café?",
-              "¿Te gusta el café?",
-              "¿Tú gustas café?"
+              "¿Tú gustas café?",
+              "¿Te gusta el café?"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Тебе: te."
           },
           {
             "text": "Какое предложение правильное?",
             "options": [
-              "Me gusta el café.",
+              "Me gusta café.",
               "Yo gusto el café.",
-              "Me gusta café."
+              "Me gusta el café."
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Нужен артикль."
           },
           {
             "text": "Me gusta bailar. Вам тоже:",
             "options": [
-              "No mucho.",
               "A mí tampoco.",
-              "A mí también."
+              "A mí también.",
+              "No mucho."
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "También: тоже."
           },
           {
             "text": "Как сказать «не нравится»?",
             "options": [
+              "Me no gusta.",
               "No me gusta.",
-              "Me gusta no.",
-              "Me no gusta."
+              "Me gusta no."
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "No стоит впереди."
           }
         ]
@@ -2403,8 +4864,180 @@
       }
     },
     {
-      "title": "Итоговый тест A0",
-      "content": "# Итоговый тест A0\n\nПосле трёх ошибок тест начнётся заново. Можно вернуться к урокам и повторить.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–3 | звуки, приветствия, числа |\n| 4–5 | soy, eres, es; страны |\n| 6–7 | el, la, los, las |\n| 8–9 | семья и цвета |\n| 10–11 | tengo и заказ в кафе |\n| 12–14 | hay и está, дни, me gusta |\n\nПосле теста вы сможете представиться, рассказать о семье и заказать обед.",
+      "title": "Повторение: рассказ о себе",
+      "content": "# Повторение: рассказ о себе\n\n## План рассказа\n\n| Шаг | Фразы |\n| --- | --- |\n| 1. Привет | ¡Hola! Me llamo… |\n| 2. Откуда | Soy de… Vivo en… |\n| 3. Возраст | Tengo … años. |\n| 4. Какой я | Soy alto y divertido. |\n| 5. Семья | Mi madre se llama… |\n| 6. Что есть | Tengo un gato, pero no tengo… |\n| 7. Что люблю | Me gusta… Me gustan… |\n| 8. Прощание | ¡Gracias! ¡Adiós! |\n\n## Связки\n\n- **y** и: *Tengo un gato **y** un perro.*\n- **pero** но: *Soy bajo, **pero** fuerte.*\n- **también** тоже: *Me gusta leer. **También** me gusta bailar.*\n- **porque** потому что: *…**porque** es divertido.*\n\nВопрос **¿por qué?** пишется раздельно и с ударением, ответ **porque** слитно и без.\n\n## Проверьте себя\n\nПрочитали план и можете рассказать о себе минуту? Значит, вы готовы к итоговому тесту.",
+      "words": [
+        {
+          "word": "vivir",
+          "translation": "жить",
+          "picture": "🏠"
+        },
+        {
+          "word": "estudiar",
+          "translation": "учиться",
+          "picture": "📚"
+        },
+        {
+          "word": "porque",
+          "translation": "потому что",
+          "picture": "🔗"
+        },
+        {
+          "word": "también",
+          "translation": "тоже, ещё",
+          "picture": "➕"
+        },
+        {
+          "word": "la vida",
+          "translation": "жизнь",
+          "picture": "🌱"
+        },
+        {
+          "word": "el fin",
+          "translation": "конец",
+          "picture": "🏁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ en Madrid. (Я живу)",
+            "options": [
+              "Vives",
+              "Vivo",
+              "Vivir"
+            ],
+            "correct": 1,
+            "explanation": "Я: vivo."
+          },
+          {
+            "text": "Me gusta leer. ___ me gusta bailar.",
+            "options": [
+              "También",
+              "Pero no",
+              "Porque"
+            ],
+            "correct": 0,
+            "explanation": "Добавляем: тоже."
+          },
+          {
+            "text": "Estudio español ___ me gusta.",
+            "options": [
+              "porque",
+              "por qué",
+              "también"
+            ],
+            "correct": 0,
+            "explanation": "Ответ: слитно."
+          },
+          {
+            "text": "Soy bajo, ___ fuerte.",
+            "options": [
+              "y no",
+              "porque",
+              "pero"
+            ],
+            "correct": 2,
+            "explanation": "Противопоставление."
+          },
+          {
+            "text": "Какая фраза начнёт рассказ?",
+            "options": [
+              "¡Hola! Me llamo Ana.",
+              "Y también.",
+              "¡Adiós!"
+            ],
+            "correct": 0,
+            "explanation": "Сначала приветствие."
+          },
+          {
+            "text": "Где ошибка?",
+            "options": [
+              "Vivo en Lima.",
+              "Tengo un gato.",
+              "Soy veinte años."
+            ],
+            "correct": 2,
+            "explanation": "Возраст с tener."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Минута обо мне",
+          "description": "Напишите рассказ о себе по плану урока, 12–15 предложений. Используйте y, pero, también и porque. Прочитайте его вслух и запишите на телефон.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "pig",
+        "bubble": "Señoras y señores: ¡*yo*!",
+        "lead": "Собираем всё, чему научились, в один рассказ.",
+        "rule": [
+          {
+            "left": "кто я",
+            "right": "me llamo, soy, soy de"
+          },
+          {
+            "left": "что у меня есть",
+            "right": "tengo"
+          },
+          {
+            "left": "где я",
+            "right": "estoy en"
+          },
+          {
+            "left": "что люблю",
+            "right": "me gusta, me gustan"
+          }
+        ],
+        "note": "Свяжите фразы словами y, pero, también, porque.",
+        "examples": [
+          {
+            "text": "Vivo en Samarcanda.",
+            "translation": "Я живу в Самарканде.",
+            "picture": "🕌"
+          },
+          {
+            "text": "Estudio español porque me gusta.",
+            "translation": "Я учу испанский, потому что он мне нравится.",
+            "picture": "🇪🇸"
+          },
+          {
+            "text": "También tengo un perro.",
+            "translation": "Ещё у меня есть собака.",
+            "picture": "🐶"
+          }
+        ],
+        "reading": {
+          "title": "Выступление Гамбита",
+          "lines": [
+            {
+              "text": "Me llamo Gambito y soy una pieza de ajedrez.",
+              "translation": "Меня зовут Гамбит, и я шахматная фигура."
+            },
+            {
+              "text": "Vivo en un tablero, pero no tengo cama.",
+              "translation": "Я живу на доске, но у меня нет кровати."
+            },
+            {
+              "text": "Tengo un rey, dos torres y muchos peones.",
+              "translation": "У меня есть король, две ладьи и много пешек."
+            },
+            {
+              "text": "Me gusta el chocolate porque es blanco y negro, como mi casa.",
+              "translation": "Мне нравится шоколад, потому что он белый и чёрный, как мой дом."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест",
+      "content": "# Итоговый тест\n\nПосле трёх ошибок тест начнётся заново. Можно вернуться к урокам и повторить.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–10 | алфавит, приветствия, числа |\n| 11–13 | soy, eres, es; страны |\n| 14–16 | el, la, los, las |\n| 17–19 | семья, цвета, внешность |\n| 20–24 | tengo, кафе, магазин |\n| 25–29 | hay и está, дни, me gusta |\n\nПосле теста вы сможете представиться, рассказать о семье и заказать обед.",
       "words": [
         {
           "word": "vamos",
@@ -2444,8 +5077,8 @@
             "text": "Какая буква не читается?",
             "options": [
               "h",
-              "ñ",
-              "j"
+              "j",
+              "ñ"
             ],
             "correct": 0,
             "explanation": "Hola: «óла»."
@@ -2453,21 +5086,21 @@
           {
             "text": "Что сказать перед сном?",
             "options": [
+              "Buenas noches",
               "Buenos días",
-              "Mucho gusto",
-              "Buenas noches"
+              "Mucho gusto"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Спокойной ночи."
           },
           {
             "text": "¿Cómo te llamas?",
             "options": [
-              "Me llamo Ana.",
+              "Muy bien.",
               "De nada.",
-              "Muy bien."
+              "Me llamo Ana."
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Спросили имя."
           },
           {
@@ -2494,50 +5127,50 @@
             "text": "Ella ___ de España.",
             "options": [
               "está",
-              "tiene",
-              "es"
+              "es",
+              "tiene"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Откуда человек: ser."
           },
           {
             "text": "___ mesa es grande.",
             "options": [
-              "La",
+              "El",
               "Los",
-              "El"
+              "La"
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Mesa женского рода."
           },
           {
             "text": "Множественное число от ciudad:",
             "options": [
               "ciudads",
-              "ciudades",
-              "ciudadas"
+              "ciudadas",
+              "ciudades"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Согласная, добавляем -es."
           },
           {
             "text": "Los ___ son negros.",
             "options": [
+              "gato",
               "gatos",
-              "gatas",
-              "gato"
+              "gatas"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Мужской род, много."
           },
           {
             "text": "___ padres son altos.",
             "options": [
+              "Mi",
               "Mis",
-              "Tú",
-              "Mi"
+              "Tú"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Родителей двое."
           },
           {
@@ -2563,39 +5196,39 @@
           {
             "text": "¿Cuántos años ___?",
             "options": [
+              "estás",
               "tienes",
-              "eres",
-              "estás"
+              "eres"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Возраст с tener."
           },
           {
             "text": "Tengo hambre. Что предложить?",
             "options": [
               "Una silla",
-              "Agua",
-              "Pan"
+              "Pan",
+              "Agua"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Hambre: голод."
           },
           {
             "text": "Как попросить счёт?",
             "options": [
+              "¿Qué tal?",
               "La cama, por favor.",
-              "La cuenta, por favor.",
-              "¿Qué tal?"
+              "La cuenta, por favor."
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Cuenta: счёт."
           },
           {
             "text": "___ un gato en la cocina.",
             "options": [
               "Hay",
-              "Está",
-              "Son"
+              "Son",
+              "Está"
             ],
             "correct": 0,
             "explanation": "Есть, имеется."
@@ -2603,11 +5236,11 @@
           {
             "text": "¿Dónde ___ mi libro?",
             "options": [
+              "es",
               "está",
-              "hay",
-              "es"
+              "hay"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Место: estar."
           },
           {
@@ -2623,18 +5256,18 @@
           {
             "text": "Me ___ las flores.",
             "options": [
-              "gusta",
               "gustan",
+              "gusta",
               "gustas"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Цветов много."
           },
           {
             "text": "No ___ coche.",
             "options": [
-              "estoy",
               "soy",
+              "estoy",
               "tengo"
             ],
             "correct": 2,
@@ -2666,7 +5299,7 @@
           },
           {
             "left": "дальше",
-            "right": "уровень A1"
+            "right": "следующий уровень"
           }
         ],
         "note": "Ищите подсказку: кто это, какой род, один или много.",

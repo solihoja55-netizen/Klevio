@@ -2,7 +2,7 @@
   "course": {
     "track": "en",
     "level": "A2",
-    "description": "Вы научитесь рассказывать о прошлом и планах, сравнивать, вежливо просить и давать советы."
+    "description": "Вы научитесь рассказывать истории о прошлом, говорить о планах, сравнивать, путешествовать и давать советы."
   },
   "lessons": [
     {
@@ -168,6 +168,178 @@
             {
               "text": "I see you!",
               "translation": "Я тебя вижу!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Present Continuous: вопросы и «не»",
+      "content": "# Present Continuous: вопросы и «не»\n\n| | Пример |\n| --- | --- |\n| Да | She **is sleeping**. |\n| Нет | She **isn't sleeping**. |\n| Вопрос | **Is** she **sleeping**? |\n| Ответ | Yes, she **is**. / No, she **isn't**. |\n\n## Вопрос со словом\n\n| Слово | is, are | кто | -ing |\n| --- | --- | --- | --- |\n| What | are | you | doing? |\n| Where | is | he | going? |\n| Why | are | they | laughing? |\n\nЕсли спрашиваем «кто», подлежащее уже есть: ***Who is** singing?*\n\n## What do you do? и What are you doing?\n\n- *What **do** you **do**?* Кем ты работаешь?\n- *What **are** you **doing**?* Что ты сейчас делаешь?\n\nОтвет на первый вопрос «I'm a teacher», на второй «I'm eating».",
+      "words": [
+        {
+          "word": "do",
+          "translation": "делать",
+          "picture": "🛠️"
+        },
+        {
+          "word": "talk",
+          "translation": "разговаривать",
+          "picture": "💬"
+        },
+        {
+          "word": "smile",
+          "translation": "улыбаться",
+          "picture": "😊"
+        },
+        {
+          "word": "laugh",
+          "translation": "смеяться",
+          "picture": "😂"
+        },
+        {
+          "word": "jump",
+          "translation": "прыгать",
+          "picture": "🤸"
+        },
+        {
+          "word": "joke",
+          "translation": "шутить, шутка",
+          "picture": "🤡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ she sleeping?",
+            "options": [
+              "Is",
+              "Are",
+              "Does"
+            ],
+            "correct": 0,
+            "explanation": "С she ставим is."
+          },
+          {
+            "text": "They ___ working now.",
+            "options": [
+              "don't",
+              "isn't",
+              "aren't"
+            ],
+            "correct": 2,
+            "explanation": "Отрицание с to be."
+          },
+          {
+            "text": "Are you listening? Yes, I ___.",
+            "options": [
+              "am",
+              "listening",
+              "do"
+            ],
+            "correct": 0,
+            "explanation": "Короткий ответ."
+          },
+          {
+            "text": "What ___ he doing?",
+            "options": [
+              "is",
+              "are",
+              "does"
+            ],
+            "correct": 0,
+            "explanation": "What is he doing."
+          },
+          {
+            "text": "Who ___ singing?",
+            "options": [
+              "does",
+              "is",
+              "are they"
+            ],
+            "correct": 1,
+            "explanation": "Кто поёт."
+          },
+          {
+            "text": "What do you do? — подходит:",
+            "options": [
+              "I'm a nurse.",
+              "I'm doing.",
+              "I'm eating."
+            ],
+            "correct": 0,
+            "explanation": "Вопрос о профессии."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Немое кино",
+          "description": "Посмотрите две минуты видео без звука. Напишите десять предложений: что люди делают и чего не делают, и три вопроса о них.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "globe",
+        "friend": "pig",
+        "bubble": "*Are you listening*? I'm *not joking*!",
+        "lead": "Второй урок: спрашиваем и отрицаем.",
+        "rule": [
+          {
+            "left": "Am, Is, Are + кто + -ing?",
+            "right": "Is she sleeping?"
+          },
+          {
+            "left": "am not, isn't, aren't + -ing",
+            "right": "He isn't working."
+          },
+          {
+            "left": "What … doing?",
+            "right": "Что … делает?"
+          },
+          {
+            "left": "Yes, she is.",
+            "right": "короткий ответ без -ing"
+          }
+        ],
+        "note": "Помощник do здесь не нужен: не Do you listening, а Are you listening.",
+        "examples": [
+          {
+            "text": "What are you doing?",
+            "translation": "Что ты делаешь?",
+            "picture": "🤔"
+          },
+          {
+            "text": "He isn't working today.",
+            "translation": "Он сегодня не работает.",
+            "picture": "🛋️"
+          },
+          {
+            "text": "Is it raining?",
+            "translation": "Идёт дождь?",
+            "picture": "🌧️"
+          }
+        ],
+        "reading": {
+          "title": "Видеозвонок",
+          "lines": [
+            {
+              "text": "What are you doing?",
+              "translation": "Что ты делаешь?"
+            },
+            {
+              "text": "I'm studying.",
+              "translation": "Учусь."
+            },
+            {
+              "text": "Are you sure? Why is your bed moving?",
+              "translation": "Точно? А почему твоя кровать двигается?"
+            },
+            {
+              "text": "OK, I'm not studying. I'm jumping on it!",
+              "translation": "Ладно, не учусь. Прыгаю на ней!"
             }
           ]
         }
@@ -342,6 +514,174 @@
       }
     },
     {
+      "title": "Планы: I'm meeting Anna tomorrow",
+      "content": "# Планы: I'm meeting Anna tomorrow\n\n## Одна форма, два времени\n\n- *I**'m having** lunch.* Обедаю сейчас.\n- *I**'m having** lunch with Ali **tomorrow**.* Договорились.\n\nБез слова о времени собеседник решит, что вы говорите о «сейчас».\n\n## Чем отличается от going to\n\n| Фраза | Что за ней |\n| --- | --- |\n| I'm going to visit Rome. | решил, хочу |\n| I'm visiting Rome on Friday. | билет куплен |\n\nЧасто подходят оба варианта, и ошибки не будет.\n\n## Приглашаем\n\n| Приглашение | Согласие | Отказ |\n| --- | --- | --- |\n| Would you like to come? | I'd love to! | I'm sorry, I'm working. |\n| Are you free on Friday? | Yes, I am. | I'm afraid not. |\n| Let's meet at six. | Great idea! | Sorry, I can't. |\n\n## Расписание\n\nО поездах, уроках и фильмах говорят в Present Simple: *The train **leaves** at nine.*",
+      "words": [
+        {
+          "word": "meet",
+          "translation": "встречаться",
+          "picture": "🤝"
+        },
+        {
+          "word": "tonight",
+          "translation": "сегодня вечером",
+          "picture": "🌙"
+        },
+        {
+          "word": "appointment",
+          "translation": "запись, встреча",
+          "picture": "🗓️"
+        },
+        {
+          "word": "invite",
+          "translation": "приглашать",
+          "picture": "💌"
+        },
+        {
+          "word": "free",
+          "translation": "свободный",
+          "picture": "🆓"
+        },
+        {
+          "word": "party",
+          "translation": "вечеринка",
+          "picture": "🎉"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Билет куплен: We ___ on Monday.",
+            "options": [
+              "fly every",
+              "flew",
+              "are flying"
+            ],
+            "correct": 2,
+            "explanation": "Договорённость."
+          },
+          {
+            "text": "I'm meeting Ali. О каком времени речь без подсказки?",
+            "options": [
+              "О «сейчас»",
+              "О завтра",
+              "О вчера"
+            ],
+            "correct": 0,
+            "explanation": "Нет слова о будущем."
+          },
+          {
+            "text": "The train ___ at nine (расписание).",
+            "options": [
+              "leaves",
+              "is leave",
+              "leaving"
+            ],
+            "correct": 0,
+            "explanation": "Расписание: Present Simple."
+          },
+          {
+            "text": "Как принять приглашение?",
+            "options": [
+              "I'm afraid not.",
+              "I'm working.",
+              "I'd love to!"
+            ],
+            "correct": 2,
+            "explanation": "С удовольствием."
+          },
+          {
+            "text": "What ___ you doing tonight?",
+            "options": [
+              "are",
+              "do",
+              "will"
+            ],
+            "correct": 0,
+            "explanation": "Are you doing."
+          },
+          {
+            "text": "I'm afraid not значит:",
+            "options": [
+              "Мне страшно",
+              "К сожалению, нет",
+              "Я не боюсь"
+            ],
+            "correct": 1,
+            "explanation": "Вежливый отказ."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Неделя в календаре",
+          "description": "Заполните календарь на неделю семью встречами и опишите каждую. Затем напишите приглашение другу и его вежливый отказ.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "queen",
+        "bubble": "I'm *flying* to London on *Monday*!",
+        "lead": "Present Continuous говорит и о будущем, если всё договорено.",
+        "rule": [
+          {
+            "left": "сейчас",
+            "right": "I'm working now."
+          },
+          {
+            "left": "договорённость",
+            "right": "I'm working on Monday."
+          },
+          {
+            "left": "нужна подсказка",
+            "right": "tomorrow, on Monday, at six"
+          }
+        ],
+        "note": "Проверка: можно записать в календарь? Тогда говорите -ing.",
+        "examples": [
+          {
+            "text": "I'm meeting Anna at six.",
+            "translation": "Я встречаюсь с Анной в шесть.",
+            "picture": "🤝"
+          },
+          {
+            "text": "We're flying on Monday.",
+            "translation": "Мы летим в понедельник.",
+            "picture": "✈️"
+          },
+          {
+            "text": "What are you doing tonight?",
+            "translation": "Что ты делаешь сегодня вечером?",
+            "picture": "🌙"
+          }
+        ],
+        "reading": {
+          "title": "Приглашение",
+          "lines": [
+            {
+              "text": "Are you doing anything on Saturday?",
+              "translation": "Ты что-нибудь делаешь в субботу?"
+            },
+            {
+              "text": "Yes, I'm playing chess with Gambit.",
+              "translation": "Да, играю в шахматы с Гамбитом."
+            },
+            {
+              "text": "And on Sunday?",
+              "translation": "А в воскресенье?"
+            },
+            {
+              "text": "On Sunday I'm resting after Saturday. He never loses!",
+              "translation": "В воскресенье отдыхаю после субботы. Он никогда не проигрывает!"
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Was и were",
       "content": "# Was и were\n\n| Сейчас | Раньше |\n| --- | --- |\n| I am | I was |\n| he, she, it is | he, she, it was |\n| you, we, they are | you, we, they were |\n\n## Вопрос и отрицание\n\nВсё как с am, is, are, помощник не нужен:\n\n- **Were** you busy? Yes, I **was**. / No, I **wasn't**.\n- The shop **wasn't** open.\n\n## There was, there were\n\nThere **was** a park here. There **were** many trees.\n\n## Слова о прошлом\n\n| Фраза | Перевод |\n| --- | --- |\n| yesterday | вчера |\n| last week | на прошлой неделе |\n| two days ago | два дня назад |\n| in 2020 | в 2020 году |\n\n**Ago** стоит после времени: *three years ago*.\n\nЕщё полезно: **I was born in** 2010. Я родился в 2010 году.",
       "words": [
@@ -504,6 +844,178 @@
             {
               "text": "It was a great day!",
               "translation": "Это был отличный день!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "There was, there were",
+      "content": "# There was, there were\n\n| | Один | Много |\n| --- | --- | --- |\n| Да | There **was** a bridge. | There **were** two bridges. |\n| Нет | There **wasn't** a bridge. | There **weren't** any bridges. |\n| Вопрос | **Was there** a bridge? | **Were there** any bridges? |\n\nЕщё один способ сказать «нет»: **no** без any. *There were **no** cars.*\n\n## Несчётное\n\nС water, money, time всегда **was**: *There **was** no water.*\n\n## Перечисляем\n\n*There **was** a table and six chairs.* Первым идёт один стол, поэтому was.\n\n## Тогда и теперь\n\n| Тогда | Теперь |\n| --- | --- |\n| There was a factory. | There is a museum. |\n| There were horses. | There are buses. |\n\nСлова для рассказа: *a hundred years ago, in those days, at that time, now, today*.",
+      "words": [
+        {
+          "word": "river",
+          "translation": "река",
+          "picture": "🏞️"
+        },
+        {
+          "word": "bridge",
+          "translation": "мост",
+          "picture": "🌉"
+        },
+        {
+          "word": "factory",
+          "translation": "завод",
+          "picture": "🏭"
+        },
+        {
+          "word": "hundred years ago",
+          "translation": "сто лет назад",
+          "picture": "⏳"
+        },
+        {
+          "word": "horse",
+          "translation": "лошадь",
+          "picture": "🐴"
+        },
+        {
+          "word": "empty",
+          "translation": "пустой",
+          "picture": "🕳️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "There ___ two bridges.",
+            "options": [
+              "were",
+              "is",
+              "was"
+            ],
+            "correct": 0,
+            "explanation": "Мостов два."
+          },
+          {
+            "text": "There ___ no water.",
+            "options": [
+              "was",
+              "were",
+              "are"
+            ],
+            "correct": 0,
+            "explanation": "Вода несчётная."
+          },
+          {
+            "text": "___ there a cinema?",
+            "options": [
+              "Did",
+              "Was",
+              "Were"
+            ],
+            "correct": 1,
+            "explanation": "Один предмет."
+          },
+          {
+            "text": "There weren't ___ shops.",
+            "options": [
+              "some",
+              "no",
+              "any"
+            ],
+            "correct": 2,
+            "explanation": "Отрицание с any."
+          },
+          {
+            "text": "There was a table and two chairs. Почему was?",
+            "options": [
+              "Это ошибка",
+              "Предметов мало",
+              "Первым назван один предмет"
+            ],
+            "correct": 2,
+            "explanation": "Смотрим на ближайшее слово."
+          },
+          {
+            "text": "Were there any people? Нет:",
+            "options": [
+              "No, there wasn't.",
+              "No, they weren't there any.",
+              "No, there weren't."
+            ],
+            "correct": 2,
+            "explanation": "Людей много."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя улица сто лет назад",
+          "description": "Узнайте у старших или представьте, каким было ваше место раньше. Напишите восемь предложений с was и were и четыре «теперь».",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "pig",
+        "friend": "book",
+        "bubble": "*There was* a river here. Now… a car park.",
+        "lead": "Что было в этом месте раньше?",
+        "rule": [
+          {
+            "left": "There was a…",
+            "right": "был один"
+          },
+          {
+            "left": "There were…",
+            "right": "было много"
+          },
+          {
+            "left": "There wasn't, weren't",
+            "right": "не было"
+          },
+          {
+            "left": "Was there…?",
+            "right": "Был ли…?"
+          }
+        ],
+        "note": "Смотрите на первое слово после was и were: один предмет или много.",
+        "examples": [
+          {
+            "text": "There was a park here.",
+            "translation": "Здесь был парк.",
+            "picture": "🌳"
+          },
+          {
+            "text": "There were no cars.",
+            "translation": "Машин не было.",
+            "picture": "🚗"
+          },
+          {
+            "text": "Was there a school?",
+            "translation": "Была ли школа?",
+            "picture": "🏫"
+          }
+        ],
+        "reading": {
+          "title": "Старая фотография",
+          "lines": [
+            {
+              "text": "Look, this is our street in 1920.",
+              "translation": "Смотри, это наша улица в 1920 году."
+            },
+            {
+              "text": "There were horses and there was a small shop.",
+              "translation": "Были лошади и маленький магазин."
+            },
+            {
+              "text": "Was there any internet?",
+              "translation": "А интернет был?"
+            },
+            {
+              "text": "No, there wasn't. There was grandmother. She knew everything!",
+              "translation": "Нет. Была бабушка. Она знала всё!"
             }
           ]
         }
@@ -859,6 +1371,183 @@
       }
     },
     {
+      "title": "Ещё десять глаголов прошлого",
+      "content": "# Ещё десять глаголов прошлого\n\n## Группа «ought»\n\n| Глагол | Прошлое | Перевод |\n| --- | --- | --- |\n| think | thought | думать |\n| bring | brought | приносить |\n| buy | bought | покупать |\n| teach | taught | учить кого-то |\n| catch | caught | ловить |\n\nВсе читаются с «от»: «сот», «брот», «бот».\n\n## Группа «i → a»\n\nsing → **sang**, drink → **drank**, swim → **swam**, begin → **began**, sit → **sat**\n\n## Группа «-t и -d»\n\nsleep → **slept**, keep → **kept**, feel → **felt**, leave → **left**, lose → **lost**, tell → **told**, sell → **sold**\n\n## Группа «o»\n\nwrite → **wrote**, drive → **drove**, speak → **spoke**, break → **broke**, wake → **woke**\n\n## Не меняются\n\nput, cut, hit, let, cost: *Yesterday I **put** it here.*\n\n## Осторожно\n\n**bought** купил, а **brought** принёс. Одна буква r!",
+      "words": [
+        {
+          "word": "brought",
+          "translation": "принёс",
+          "picture": "🎁"
+        },
+        {
+          "word": "thought",
+          "translation": "подумал",
+          "picture": "💭"
+        },
+        {
+          "word": "slept",
+          "translation": "спал",
+          "picture": "😴"
+        },
+        {
+          "word": "drank",
+          "translation": "выпил",
+          "picture": "🥤"
+        },
+        {
+          "word": "wrote",
+          "translation": "написал",
+          "picture": "✍️"
+        },
+        {
+          "word": "gave",
+          "translation": "дал",
+          "picture": "🤲"
+        },
+        {
+          "word": "lost",
+          "translation": "потерял",
+          "picture": "😟"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Прошлое от think:",
+            "options": [
+              "thought",
+              "thinked",
+              "thank"
+            ],
+            "correct": 0,
+            "explanation": "Группа ought."
+          },
+          {
+            "text": "He ___ me a present yesterday.",
+            "options": [
+              "bringed",
+              "bought me",
+              "brought"
+            ],
+            "correct": 2,
+            "explanation": "Принёс: brought."
+          },
+          {
+            "text": "Прошлое от sleep:",
+            "options": [
+              "slept",
+              "sleeped",
+              "slope"
+            ],
+            "correct": 0,
+            "explanation": "Группа -t."
+          },
+          {
+            "text": "I ___ the keys on the table yesterday.",
+            "options": [
+              "putted",
+              "put",
+              "puts"
+            ],
+            "correct": 1,
+            "explanation": "Put не меняется."
+          },
+          {
+            "text": "Прошлое от drink:",
+            "options": [
+              "drinked",
+              "drunk",
+              "drank"
+            ],
+            "correct": 2,
+            "explanation": "Drunk это третья форма."
+          },
+          {
+            "text": "She ___ a letter last week.",
+            "options": [
+              "writed",
+              "wrote",
+              "written"
+            ],
+            "correct": 1,
+            "explanation": "Write, wrote."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Группы",
+          "description": "Выпишите по четыре глагола каждой группы. Из десяти составьте смешную историю о неудачном дне.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "flask",
+        "friend": "robot",
+        "bubble": "I *thought*, I *wrote*, I *forgot*…",
+        "lead": "Второй урок о неправильных глаголах: учим группами.",
+        "rule": [
+          {
+            "left": "ought, aught",
+            "right": "thought, brought, taught"
+          },
+          {
+            "left": "i → a →",
+            "right": "sing, sang; drink, drank"
+          },
+          {
+            "left": "не меняются",
+            "right": "put, cut, hit"
+          },
+          {
+            "left": "e-e → e-t",
+            "right": "sleep, slept; keep, kept"
+          }
+        ],
+        "note": "Группы запоминаются легче, чем алфавитный список.",
+        "examples": [
+          {
+            "text": "He brought a cake.",
+            "translation": "Он принёс торт.",
+            "picture": "🎂"
+          },
+          {
+            "text": "I slept well.",
+            "translation": "Я хорошо спал.",
+            "picture": "😴"
+          },
+          {
+            "text": "She taught me English.",
+            "translation": "Она учила меня английскому.",
+            "picture": "👩‍🏫"
+          }
+        ],
+        "reading": {
+          "title": "Плохой пикник",
+          "lines": [
+            {
+              "text": "We went to the forest and brought a big cake.",
+              "translation": "Мы пошли в лес и принесли большой торт."
+            },
+            {
+              "text": "I put it on the grass and slept a little.",
+              "translation": "Я положил его на траву и немного поспал."
+            },
+            {
+              "text": "A bear came.",
+              "translation": "Пришёл медведь."
+            },
+            {
+              "text": "He ate the cake, drank our juice and left a note: More sugar, please!",
+              "translation": "Он съел торт, выпил сок и оставил записку: «Побольше сахара, пожалуйста!»"
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Прошлое: вопросы и отрицания",
       "content": "# Прошлое: вопросы и отрицания\n\n| Утверждение | Вопрос | Отрицание |\n| --- | --- | --- |\n| You **went**. | **Did** you **go**? | You **didn't go**. |\n| She **worked**. | **Did** she **work**? | She **didn't work**. |\n\nDid уже показывает прошлое, поэтому второй раз менять глагол не нужно.\n\n## Вопросительные слова\n\n**Where did** you go? **What did** he say? **Why did** they leave?\n\n## Когда did не нужен\n\nЕсли спрашиваем, КТО это сделал:\n\n- **Who called** you? Кто тебе звонил?\n- **What happened?** Что случилось?\n\nИ с глаголом to be: *Were you there?*\n\nКороткий ответ: *Yes, I did. No, I didn't.*",
       "words": [
@@ -1021,6 +1710,183 @@
             {
               "text": "Oh! I left them at school.",
               "translation": "Ой! Я оставил их в школе."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Рассказываем историю",
+      "content": "# Рассказываем историю\n\n## Скелет рассказа\n\n| Часть | Что сказать | Слова |\n| --- | --- | --- |\n| Начало | кто, где, когда | One day, Last summer |\n| Развитие | что делали | First, Then, After that |\n| Поворот | что случилось | Suddenly, But |\n| Конец | чем кончилось | In the end, Finally |\n\n## Время рассказа\n\nПочти всё в **Past Simple**: *I got up, I heard, I went*. Описание тоже в прошлом: *It **was** dark.*\n\n## Чувства оживляют\n\n| Слово | Перевод |\n| --- | --- |\n| afraid | испуганный |\n| surprised | удивлённый |\n| excited | взволнованный, в предвкушении |\n| proud | гордый |\n\n## Слушаем активно\n\n*Really?* Правда? *What happened next?* И что дальше? *Oh no!* О нет! *That's funny!* Забавно!\n\n## At the end и in the end\n\n**at the end of** the film: в конце фильма. **In the end**, we went home: в конце концов.",
+      "words": [
+        {
+          "word": "story",
+          "translation": "история",
+          "picture": "📖"
+        },
+        {
+          "word": "suddenly",
+          "translation": "вдруг",
+          "picture": "⚡"
+        },
+        {
+          "word": "luckily",
+          "translation": "к счастью",
+          "picture": "🍀"
+        },
+        {
+          "word": "unfortunately",
+          "translation": "к сожалению",
+          "picture": "😞"
+        },
+        {
+          "word": "strange",
+          "translation": "странный",
+          "picture": "👽"
+        },
+        {
+          "word": "afraid",
+          "translation": "испуганный",
+          "picture": "😨"
+        },
+        {
+          "word": "in the end",
+          "translation": "в конце концов",
+          "picture": "🏁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "С чего обычно начинают историю?",
+            "options": [
+              "One day",
+              "Finally",
+              "In the end"
+            ],
+            "correct": 0,
+            "explanation": "Однажды."
+          },
+          {
+            "text": "___ the lights went out!",
+            "options": [
+              "Suddenly",
+              "Every day",
+              "Luckily not"
+            ],
+            "correct": 0,
+            "explanation": "Неожиданность."
+          },
+          {
+            "text": "We lost the game. ___!",
+            "options": [
+              "Unfortunately",
+              "Excited",
+              "Luckily"
+            ],
+            "correct": 0,
+            "explanation": "Плохая новость."
+          },
+          {
+            "text": "Как спросить, что было дальше?",
+            "options": [
+              "What happened next?",
+              "What happens you?",
+              "What is next door?"
+            ],
+            "correct": 0,
+            "explanation": "Проявляем интерес."
+          },
+          {
+            "text": "В конце концов:",
+            "options": [
+              "in the end",
+              "at the end of",
+              "on the end"
+            ],
+            "correct": 0,
+            "explanation": "Итог истории."
+          },
+          {
+            "text": "She was ___ of the dog.",
+            "options": [
+              "proud dog",
+              "excited",
+              "afraid"
+            ],
+            "correct": 2,
+            "explanation": "Afraid of: бояться."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя история",
+          "description": "Расскажите реальный или выдуманный случай в пятнадцати предложениях. Используйте one day, suddenly, luckily или unfortunately и in the end.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "*One day*… *suddenly*… *in the end*!",
+        "lead": "Связываем прошлое в рассказ, который хочется дослушать.",
+        "rule": [
+          {
+            "left": "One day",
+            "right": "однажды"
+          },
+          {
+            "left": "suddenly",
+            "right": "вдруг"
+          },
+          {
+            "left": "luckily, unfortunately",
+            "right": "к счастью, к сожалению"
+          },
+          {
+            "left": "in the end",
+            "right": "в конце концов"
+          }
+        ],
+        "note": "В начале расскажите, кто, где и когда. Потом пусть что-то случится.",
+        "examples": [
+          {
+            "text": "One day I met a lion.",
+            "translation": "Однажды я встретил льва.",
+            "picture": "🦁"
+          },
+          {
+            "text": "Suddenly the door opened.",
+            "translation": "Вдруг дверь открылась.",
+            "picture": "🚪"
+          },
+          {
+            "text": "In the end we laughed.",
+            "translation": "В конце концов мы смеялись.",
+            "picture": "😂"
+          }
+        ],
+        "reading": {
+          "title": "Шум ночью",
+          "lines": [
+            {
+              "text": "One night I heard a strange noise.",
+              "translation": "Однажды ночью я услышал странный шум."
+            },
+            {
+              "text": "I was afraid, but I went to the kitchen.",
+              "translation": "Мне было страшно, но я пошёл на кухню."
+            },
+            {
+              "text": "Suddenly I saw two green eyes.",
+              "translation": "Вдруг я увидел два зелёных глаза."
+            },
+            {
+              "text": "Luckily, it was only our cat. Unfortunately, my dinner was inside it.",
+              "translation": "К счастью, это был наш кот. К сожалению, мой ужин был уже внутри него."
             }
           ]
         }
@@ -1363,6 +2229,178 @@
       }
     },
     {
+      "title": "Going to или will",
+      "content": "# Going to или will\n\n## Сравните\n\n| Ситуация | Фраза |\n| --- | --- |\n| Краску я уже купил. | I**'m going to** paint the room. |\n| Ой, тебе тяжело? | I**'ll** help you. |\n| Туча над головой. | It**'s going to** rain. |\n| Мне так кажется. | I think it **will** rain tomorrow. |\n\n## Маленький детектив\n\n> **A:** The phone is ringing.\n>\n> **B:** I'll get it! (решил сейчас)\n\n> **A:** Why are you taking a bag?\n>\n> **B:** I'm going to buy some food. (решил раньше)\n\n## В магазине и кафе\n\nВыбираем на месте, поэтому will: *I**'ll** take this one. I**'ll** have a coffee.*\n\n## Слова уверенности\n\n**definitely** точно, **probably** наверное, **maybe** может быть.\n\nМесто: *She will **probably** come*, но ***Maybe** she will come.*",
+      "words": [
+        {
+          "word": "decide",
+          "translation": "решать",
+          "picture": "✔️"
+        },
+        {
+          "word": "win",
+          "translation": "побеждать",
+          "picture": "🏆"
+        },
+        {
+          "word": "probably",
+          "translation": "наверное",
+          "picture": "🎲"
+        },
+        {
+          "word": "careful",
+          "translation": "осторожный",
+          "picture": "⚠️"
+        },
+        {
+          "word": "fall",
+          "translation": "падать",
+          "picture": "🍂"
+        },
+        {
+          "word": "order",
+          "translation": "заказывать",
+          "picture": "🛎️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "У меня билет на завтра. I ___ visit my aunt.",
+            "options": [
+              "go to",
+              "will maybe",
+              "am going to"
+            ],
+            "correct": 2,
+            "explanation": "План готов."
+          },
+          {
+            "text": "«Тяжело?» — «I ___ help you!»",
+            "options": [
+              "helped",
+              "'ll",
+              "am going"
+            ],
+            "correct": 1,
+            "explanation": "Решение в эту секунду."
+          },
+          {
+            "text": "Look at that tree! It ___ fall!",
+            "options": [
+              "is going to",
+              "falls always",
+              "will maybe"
+            ],
+            "correct": 0,
+            "explanation": "Видно по признакам."
+          },
+          {
+            "text": "I think our team ___ win.",
+            "options": [
+              "goes to",
+              "is going",
+              "will"
+            ],
+            "correct": 2,
+            "explanation": "I think + will."
+          },
+          {
+            "text": "В кафе: I ___ the soup, please.",
+            "options": [
+              "had",
+              "'ll have",
+              "am going have"
+            ],
+            "correct": 1,
+            "explanation": "Выбор на месте."
+          },
+          {
+            "text": "Где правильно стоит maybe?",
+            "options": [
+              "She will come she maybe.",
+              "She maybe will to come.",
+              "Maybe she will come."
+            ],
+            "correct": 2,
+            "explanation": "Maybe в начале."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Диалоги",
+          "description": "Напишите шесть мини-диалогов по две реплики: в трёх ответ с going to, в трёх с will. Рядом объясните выбор.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "morning",
+        "hero": "bulb",
+        "friend": "calc",
+        "bubble": "I'm *going to* cook. OK, *I'll* order pizza.",
+        "lead": "Два будущих рядом: план или решение на месте?",
+        "rule": [
+          {
+            "left": "решил раньше",
+            "right": "be going to"
+          },
+          {
+            "left": "решил сейчас",
+            "right": "will"
+          },
+          {
+            "left": "вижу признаки",
+            "right": "be going to"
+          },
+          {
+            "left": "думаю, обещаю",
+            "right": "will"
+          }
+        ],
+        "note": "Услышали I think или I promise? Почти наверняка дальше will.",
+        "examples": [
+          {
+            "text": "Look! It's going to rain.",
+            "translation": "Смотри! Сейчас пойдёт дождь.",
+            "picture": "⛈️"
+          },
+          {
+            "text": "I think she'll win.",
+            "translation": "Думаю, она победит.",
+            "picture": "🏆"
+          },
+          {
+            "text": "I'll have the soup, please.",
+            "translation": "Я возьму суп, пожалуйста.",
+            "picture": "🍲"
+          }
+        ],
+        "reading": {
+          "title": "Ужин",
+          "lines": [
+            {
+              "text": "I'm going to make a big dinner.",
+              "translation": "Я собираюсь приготовить большой ужин."
+            },
+            {
+              "text": "Great, I'll help you!",
+              "translation": "Отлично, я помогу!"
+            },
+            {
+              "text": "Careful! The soup is going to fall!",
+              "translation": "Осторожно! Суп сейчас упадёт!"
+            },
+            {
+              "text": "Don't worry. I'll call the pizza shop.",
+              "translation": "Не волнуйся. Я позвоню в пиццерию."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Путешествия и транспорт",
       "content": "# Путешествия и транспорт\n\n## На вокзале\n\n| Фраза | Перевод |\n| --- | --- |\n| A single ticket to Bukhara, please. | Билет в один конец |\n| A return ticket, please. | Туда и обратно |\n| What time does the train leave? | Когда отправляется поезд? |\n| Which platform? | Какая платформа? |\n\n## Дорога\n\n- **Go straight.** Идите прямо.\n- **Turn left / right.** Поверните налево, направо.\n- **It is on your left.** Это слева от вас.\n- **It is opposite the park.** Это напротив парка.\n\nВежливое начало: **Excuse me** (Извините). Слово *Sorry* говорят, когда просят прощения.\n\n## На чём едем\n\n| by | get on / get in |\n| --- | --- |\n| by bus, by train, by plane | get **on** the bus, train, plane |\n| by car, by taxi | get **in** the car, taxi |",
       "words": [
@@ -1530,6 +2568,360 @@
             {
               "text": "No, it is five minutes on foot.",
               "translation": "Нет, пять минут пешком."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "В аэропорту",
+      "content": "# В аэропорту\n\n## Путь пассажира\n\n| Шаг | Английский |\n| --- | --- |\n| регистрация | check-in desk |\n| багаж | check in your luggage |\n| досмотр | security |\n| паспортный контроль | passport control |\n| ожидание | departure lounge |\n| посадка | boarding, gate 12 |\n\n## Что вам скажут\n\n- **Did you pack your bags yourself?** Вы сами собирали вещи?\n- **Any liquids or laptops?** Жидкости, ноутбуки?\n- **Would you like a window or an aisle seat?**\n- **Boarding starts at 9:40.**\n\n## Если что-то пошло не так\n\n| Фраза | Перевод |\n| --- | --- |\n| My flight is cancelled. | Мой рейс отменён. |\n| I missed my flight. | Я опоздал на рейс. |\n| My luggage didn't arrive. | Мой багаж не прилетел. |\n| Where can I get help? | Где мне помогут? |\n\n**Luggage** не считают поштучно: *two **pieces of** luggage* или *two bags*.\n\n## На табло\n\n**Departures** вылет, **Arrivals** прилёт, **On time** по расписанию, **Last call** последний вызов.",
+      "words": [
+        {
+          "word": "flight",
+          "translation": "рейс, полёт",
+          "picture": "✈️"
+        },
+        {
+          "word": "gate",
+          "translation": "выход на посадку",
+          "picture": "🚪"
+        },
+        {
+          "word": "luggage",
+          "translation": "багаж",
+          "picture": "🧳"
+        },
+        {
+          "word": "delayed",
+          "translation": "задержан",
+          "picture": "⏰"
+        },
+        {
+          "word": "boarding pass",
+          "translation": "посадочный талон",
+          "picture": "🎫"
+        },
+        {
+          "word": "aisle",
+          "translation": "проход",
+          "picture": "🚶"
+        },
+        {
+          "word": "customs",
+          "translation": "таможня",
+          "picture": "🛃"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Где садятся в самолёт?",
+            "options": [
+              "at arrivals",
+              "at the gate",
+              "at customs"
+            ],
+            "correct": 1,
+            "explanation": "Gate: выход на посадку."
+          },
+          {
+            "text": "A window or an ___ seat?",
+            "options": [
+              "island",
+              "aisle",
+              "ice"
+            ],
+            "correct": 1,
+            "explanation": "Место у прохода."
+          },
+          {
+            "text": "Delayed значит:",
+            "options": [
+              "задержан",
+              "отменён",
+              "прилетел"
+            ],
+            "correct": 0,
+            "explanation": "Cancelled: отменён."
+          },
+          {
+            "text": "Как сказать «два места багажа»?",
+            "options": [
+              "two pieces of luggage",
+              "two luggages",
+              "two luggage"
+            ],
+            "correct": 0,
+            "explanation": "Luggage несчётное."
+          },
+          {
+            "text": "I ___ my flight! (опоздал)",
+            "options": [
+              "missed",
+              "lost",
+              "forgot off"
+            ],
+            "correct": 0,
+            "explanation": "Miss a flight."
+          },
+          {
+            "text": "Табло прилёта:",
+            "options": [
+              "Security",
+              "Arrivals",
+              "Departures"
+            ],
+            "correct": 1,
+            "explanation": "Arrive: прибывать."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой полёт",
+          "description": "Напишите диалог на регистрации из десяти реплик и объявление об отмене или задержке рейса.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "pig",
+        "bubble": "*Passport*, *ticket*, *sandwich*. Ready!",
+        "lead": "От стойки регистрации до посадки.",
+        "rule": [
+          {
+            "left": "check in",
+            "right": "пройти регистрацию"
+          },
+          {
+            "left": "go through security",
+            "right": "пройти досмотр"
+          },
+          {
+            "left": "gate",
+            "right": "выход на посадку"
+          },
+          {
+            "left": "Window or aisle?",
+            "right": "у окна или у прохода?"
+          }
+        ],
+        "note": "Aisle читается «айл», буква s молчит.",
+        "examples": [
+          {
+            "text": "Can I see your passport?",
+            "translation": "Можно ваш паспорт?",
+            "picture": "🛂"
+          },
+          {
+            "text": "A window seat, please.",
+            "translation": "Место у окна, пожалуйста.",
+            "picture": "🪟"
+          },
+          {
+            "text": "The flight is delayed.",
+            "translation": "Рейс задерживается.",
+            "picture": "⏰"
+          }
+        ],
+        "reading": {
+          "title": "Регистрация",
+          "lines": [
+            {
+              "text": "Good morning. Where are you flying to?",
+              "translation": "Доброе утро. Куда летите?"
+            },
+            {
+              "text": "To Madrid. Here's my passport.",
+              "translation": "В Мадрид. Вот паспорт."
+            },
+            {
+              "text": "How many bags are you checking in?",
+              "translation": "Сколько сумок сдаёте?"
+            },
+            {
+              "text": "One bag. The pig flies with me. He's a piggy bank!",
+              "translation": "Одну. Свинья летит со мной. Это копилка!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "В отеле",
+      "content": "# В отеле\n\n## Заселение\n\n| Администратор | Гость |\n| --- | --- |\n| Do you have a reservation? | Yes, the name is Karimov. |\n| How many nights? | Two nights. |\n| Can I see your passport? | Here you are. |\n| Here's your key card. | Thank you. Which floor? |\n| Breakfast is from seven to ten. | Great, thanks. |\n\n## Номер\n\n*a **single** room* на одного, *a **double** room* с большой кроватью, *a **twin** room* с двумя кроватями\n\n## Просьбы\n\n- Could I have **an extra towel**, please? Ещё одно полотенце\n- Could you **wake me up** at six? Разбудите в шесть\n- Can I **leave my bags** here? Можно оставить вещи?\n\n## Жалобы\n\n| Мягкое начало | Проблема |\n| --- | --- |\n| I'm sorry, but… | the shower doesn't work |\n| I'm afraid… | the room is too noisy |\n| There's a problem with… | the TV |\n\n## Выселение\n\n**check out** выехать. *What time is check-out? Can I pay by card?*",
+      "words": [
+        {
+          "word": "reservation",
+          "translation": "бронь",
+          "picture": "📋"
+        },
+        {
+          "word": "reception",
+          "translation": "стойка администратора",
+          "picture": "🛎️"
+        },
+        {
+          "word": "key card",
+          "translation": "ключ-карта",
+          "picture": "💳"
+        },
+        {
+          "word": "towel",
+          "translation": "полотенце",
+          "picture": "🧖"
+        },
+        {
+          "word": "lift",
+          "translation": "лифт",
+          "picture": "🛗"
+        },
+        {
+          "word": "view",
+          "translation": "вид из окна",
+          "picture": "🏞️"
+        },
+        {
+          "word": "noisy",
+          "translation": "шумный",
+          "picture": "📢"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Что сказать на стойке?",
+            "options": [
+              "I have a room my.",
+              "I am a reservation.",
+              "I have a reservation."
+            ],
+            "correct": 2,
+            "explanation": "У меня бронь."
+          },
+          {
+            "text": "Номер с двумя кроватями:",
+            "options": [
+              "twin room",
+              "single room",
+              "view room"
+            ],
+            "correct": 0,
+            "explanation": "Twin: близнецы."
+          },
+          {
+            "text": "The shower ___ work.",
+            "options": [
+              "isn't",
+              "doesn't",
+              "don't"
+            ],
+            "correct": 1,
+            "explanation": "It doesn't work."
+          },
+          {
+            "text": "We'd like a room ___ two nights.",
+            "options": [
+              "at",
+              "on",
+              "for"
+            ],
+            "correct": 2,
+            "explanation": "Срок: for."
+          },
+          {
+            "text": "Самая вежливая жалоба:",
+            "options": [
+              "I'm afraid the room is too noisy.",
+              "Change my room now!",
+              "Your hotel is terrible!"
+            ],
+            "correct": 0,
+            "explanation": "I'm afraid смягчает."
+          },
+          {
+            "text": "Check out это:",
+            "options": [
+              "выехать",
+              "проверить вид",
+              "заселиться"
+            ],
+            "correct": 0,
+            "explanation": "Check in: заселиться."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Отзыв",
+          "description": "Напишите диалог заселения из восьми реплик и отзыв об отеле: три хороших пункта и два плохих.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "bulb",
+        "friend": "pig",
+        "bubble": "A room with a *view*, please. And a cat!",
+        "lead": "Бронируем, заселяемся и вежливо жалуемся.",
+        "rule": [
+          {
+            "left": "I have a reservation.",
+            "right": "У меня бронь."
+          },
+          {
+            "left": "single, double room",
+            "right": "одноместный, двухместный"
+          },
+          {
+            "left": "for two nights",
+            "right": "на две ночи"
+          },
+          {
+            "left": "There's a problem with…",
+            "right": "Проблема с…"
+          }
+        ],
+        "note": "Жалуйтесь мягко: I'm sorry, but the shower doesn't work.",
+        "examples": [
+          {
+            "text": "I have a reservation.",
+            "translation": "У меня забронировано.",
+            "picture": "📋"
+          },
+          {
+            "text": "What time is breakfast?",
+            "translation": "Во сколько завтрак?",
+            "picture": "🥐"
+          },
+          {
+            "text": "The Wi-Fi doesn't work.",
+            "translation": "Не работает вайфай.",
+            "picture": "📶"
+          }
+        ],
+        "reading": {
+          "title": "Жалоба",
+          "lines": [
+            {
+              "text": "Good evening. There's a problem with my room.",
+              "translation": "Добрый вечер. С моим номером проблема."
+            },
+            {
+              "text": "I'm sorry to hear that. What's wrong?",
+              "translation": "Очень жаль. Что случилось?"
+            },
+            {
+              "text": "There is a horse in the bathroom.",
+              "translation": "В ванной лошадь."
+            },
+            {
+              "text": "Oh! That's room twelve's horse. I'll call them.",
+              "translation": "Ой! Это лошадь из двенадцатого. Я им позвоню."
             }
           ]
         }
@@ -1708,6 +3100,183 @@
       }
     },
     {
+      "title": "Too much, enough, a few",
+      "content": "# Too much, enough, a few\n\n## Шкала\n\n| | Считаем | Не считаем |\n| --- | --- | --- |\n| слишком много | too **many** eggs | too **much** salt |\n| много | a lot of eggs | a lot of salt |\n| достаточно | enough eggs | enough salt |\n| немного | a **few** eggs | a **little** salt |\n| мало, не хватает | not enough eggs | not enough salt |\n\n## Few или a few\n\n- *I have **a few** friends.* Несколько есть, хорошо.\n- *I have **few** friends.* Мало, грустно.\n\nОдна буква **a** меняет настроение! То же с *a little* и *little*.\n\n## Too и very\n\n- *It's **very** hot.* Очень жарко, можно терпеть.\n- *It's **too** hot.* Слишком, пить невозможно.\n\n## Место enough\n\n| С предметом: перед | С качеством: после |\n| --- | --- |\n| enough **money** | old **enough** |\n| enough **chairs** | fast **enough** |\n\n*She is old enough **to drive**.* Она достаточно взрослая, чтобы водить.",
+      "words": [
+        {
+          "word": "enough",
+          "translation": "достаточно",
+          "picture": "👌"
+        },
+        {
+          "word": "too",
+          "translation": "слишком",
+          "picture": "🚨"
+        },
+        {
+          "word": "a few",
+          "translation": "несколько",
+          "picture": "🤏"
+        },
+        {
+          "word": "a little",
+          "translation": "немного",
+          "picture": "💧"
+        },
+        {
+          "word": "plate",
+          "translation": "тарелка",
+          "picture": "🍽️"
+        },
+        {
+          "word": "glass",
+          "translation": "стакан",
+          "picture": "🥛"
+        },
+        {
+          "word": "noise",
+          "translation": "шум",
+          "picture": "🔊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Too ___ people.",
+            "options": [
+              "little",
+              "much",
+              "many"
+            ],
+            "correct": 2,
+            "explanation": "Людей считаем."
+          },
+          {
+            "text": "A ___ water, please.",
+            "options": [
+              "little",
+              "few",
+              "many"
+            ],
+            "correct": 0,
+            "explanation": "Вода несчётная."
+          },
+          {
+            "text": "The coat isn't ___.",
+            "options": [
+              "big enough",
+              "enough big",
+              "too enough"
+            ],
+            "correct": 0,
+            "explanation": "После качества."
+          },
+          {
+            "text": "We don't have ___.",
+            "options": [
+              "enough of chair",
+              "chairs enough big",
+              "enough chairs"
+            ],
+            "correct": 2,
+            "explanation": "Перед предметом."
+          },
+          {
+            "text": "I have few friends. Как настроение?",
+            "options": [
+              "Весело, друзей много",
+              "Грустно, друзей мало",
+              "Друзей достаточно"
+            ],
+            "correct": 1,
+            "explanation": "Без a звучит «мало»."
+          },
+          {
+            "text": "It's too cold to swim. Можно плавать?",
+            "options": [
+              "Нет",
+              "Да",
+              "Да, с друзьями"
+            ],
+            "correct": 0,
+            "explanation": "Слишком холодно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Идеальная вечеринка",
+          "description": "Вы готовите праздник на двадцать человек. Напишите двенадцать предложений: чего хватает, чего слишком много, чего мало.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "calc",
+        "bubble": "*Too much* sugar! *Not enough* cake!",
+        "lead": "Второй урок о количестве: мало, хватит, слишком.",
+        "rule": [
+          {
+            "left": "a few + много предметов",
+            "right": "a few eggs"
+          },
+          {
+            "left": "a little + несчётное",
+            "right": "a little milk"
+          },
+          {
+            "left": "too much, too many",
+            "right": "слишком много"
+          },
+          {
+            "left": "enough",
+            "right": "достаточно"
+          }
+        ],
+        "note": "Enough стоит перед предметом, но после качества: enough time, big enough.",
+        "examples": [
+          {
+            "text": "There is too much salt.",
+            "translation": "Слишком много соли.",
+            "picture": "🧂"
+          },
+          {
+            "text": "We have enough time.",
+            "translation": "У нас достаточно времени.",
+            "picture": "⏰"
+          },
+          {
+            "text": "This box isn't big enough.",
+            "translation": "Эта коробка недостаточно большая.",
+            "picture": "📦"
+          }
+        ],
+        "reading": {
+          "title": "Суп Копи",
+          "lines": [
+            {
+              "text": "Is there enough salt in the soup?",
+              "translation": "В супе достаточно соли?"
+            },
+            {
+              "text": "There is too much salt!",
+              "translation": "Соли слишком много!"
+            },
+            {
+              "text": "Then add a little water.",
+              "translation": "Тогда добавь немного воды."
+            },
+            {
+              "text": "Now there is too much soup. Call a few friends. Maybe forty.",
+              "translation": "Теперь слишком много супа. Позови несколько друзей. Человек сорок."
+            }
+          ]
+        }
+      }
+    },
+    {
       "title": "Сравнение: bigger, the biggest",
       "content": "# Сравнение: bigger, the biggest\n\n## Короткие слова\n\n| Слово | Сравнение | Самый |\n| --- | --- | --- |\n| tall | tall**er** | the tall**est** |\n| big | big**ger** | the big**gest** |\n| happy | happ**ier** | the happ**iest** |\n| nice | nice**r** | the nice**st** |\n\n## Длинные слова\n\n| interesting | **more** interesting | **the most** interesting |\n| --- | --- | --- |\n| expensive | more expensive | the most expensive |\n\nНельзя соединять оба способа: *more taller* это ошибка.\n\n## Исключения\n\ngood, **better**, the best; bad, **worse**, the worst; far, **further**, the furthest\n\n## Одинаковые\n\n**as … as**: *Ali is as tall as Timur.* Али такой же высокий, как Тимур.\n\n*He isn't as fast as me.* Он не такой быстрый, как я.",
       "words": [
@@ -1875,6 +3444,709 @@
             {
               "text": "Who is the best at chess? Anna!",
               "translation": "Кто лучше всех играет в шахматы? Анна!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "As … as, less",
+      "content": "# As … as, less\n\n## Одинаково\n\n- Ali is **as tall as** Timur.\n- Their bags are **the same**.\n- Her coat is **the same colour as** mine.\n\n## Не так\n\n*Tashkent isn't **as cold as** Moscow* значит то же, что *Moscow is colder than Tashkent*. Первая фраза мягче.\n\n## Меньше\n\n**less** + длинное слово: *less expensive, less interesting*. С короткими лучше *not as … as*: не *less big*, а *not as big*.\n\n## Намного или чуть-чуть\n\n| Сила | Пример |\n| --- | --- |\n| much, a lot | **much** faster |\n| a bit, a little | **a bit** faster |\n\nНельзя: *very faster*.\n\n## Чем… тем…\n\n***The more** you read, **the more** you know.* Чем больше читаешь, тем больше знаешь.\n\n## Живые сравнения\n\n*as busy as a bee* занят как пчела, *as free as a bird* свободен как птица, *as cold as ice* холодный как лёд",
+      "words": [
+        {
+          "word": "as … as",
+          "translation": "такой же, как",
+          "picture": "🟰"
+        },
+        {
+          "word": "less",
+          "translation": "меньше, менее",
+          "picture": "📉"
+        },
+        {
+          "word": "the same",
+          "translation": "одинаковый",
+          "picture": "👯"
+        },
+        {
+          "word": "different",
+          "translation": "разный",
+          "picture": "🔀"
+        },
+        {
+          "word": "heavy",
+          "translation": "тяжёлый",
+          "picture": "🏋️"
+        },
+        {
+          "word": "light",
+          "translation": "лёгкий",
+          "picture": "🪶"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She is as clever ___ her brother.",
+            "options": [
+              "than",
+              "like",
+              "as"
+            ],
+            "correct": 2,
+            "explanation": "As … as."
+          },
+          {
+            "text": "A plane is ___ faster than a car.",
+            "options": [
+              "much",
+              "more",
+              "very"
+            ],
+            "correct": 0,
+            "explanation": "Намного: much."
+          },
+          {
+            "text": "Этот тест менее трудный:",
+            "options": [
+              "This test is not difficulter.",
+              "This test is least than.",
+              "This test is less difficult."
+            ],
+            "correct": 2,
+            "explanation": "Less + длинное слово."
+          },
+          {
+            "text": "Our bags are ___.",
+            "options": [
+              "the same",
+              "same as the",
+              "as same"
+            ],
+            "correct": 0,
+            "explanation": "Одинаковые."
+          },
+          {
+            "text": "Rome isn't as big as London. Что больше?",
+            "options": [
+              "Они одинаковые",
+              "Rome",
+              "London"
+            ],
+            "correct": 2,
+            "explanation": "Рим не такой большой."
+          },
+          {
+            "text": "The more you practise, ___.",
+            "options": [
+              "the better you speak",
+              "better you speak more",
+              "you speak the good"
+            ],
+            "correct": 0,
+            "explanation": "Чем… тем…."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Два мира",
+          "description": "Сравните два телефона, две игры или двух героев. Напишите десять предложений: as … as, not as … as, less, much и одно «чем… тем…».",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "queen",
+        "friend": "flask",
+        "bubble": "I'm *as tall as* you… on a chair.",
+        "lead": "Второй урок о сравнении: одинаково, меньше и «чем больше».",
+        "rule": [
+          {
+            "left": "as … as",
+            "right": "такой же, как"
+          },
+          {
+            "left": "not as … as",
+            "right": "не такой, как"
+          },
+          {
+            "left": "less, the least",
+            "right": "менее, наименее"
+          },
+          {
+            "left": "much + -er",
+            "right": "намного: much bigger"
+          }
+        ],
+        "note": "После than и as в речи говорят me, him: taller than me.",
+        "examples": [
+          {
+            "text": "He is as old as my father.",
+            "translation": "Он ровесник моего папы.",
+            "picture": "👨"
+          },
+          {
+            "text": "This film is less interesting.",
+            "translation": "Этот фильм менее интересный.",
+            "picture": "🎬"
+          },
+          {
+            "text": "A train is much faster.",
+            "translation": "Поезд намного быстрее.",
+            "picture": "🚄"
+          }
+        ],
+        "reading": {
+          "title": "Кто сильнее?",
+          "lines": [
+            {
+              "text": "My dog is as big as a horse.",
+              "translation": "Моя собака большая, как лошадь."
+            },
+            {
+              "text": "My cat isn't as big as your dog, but he is much cleverer.",
+              "translation": "Мой кот не такой большой, зато намного умнее."
+            },
+            {
+              "text": "Why?",
+              "translation": "Почему?"
+            },
+            {
+              "text": "He sleeps in your dog's bed. And your dog sleeps on the floor.",
+              "translation": "Он спит в кровати твоей собаки. А собака спит на полу."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Наречия: как ты это делаешь",
+      "content": "# Наречия: как ты это делаешь\n\n## Какой или как\n\n| Какой? (о предмете) | Как? (о действии) |\n| --- | --- |\n| a **slow** car | He drives **slowly**. |\n| a **careful** driver | She drives **carefully**. |\n| a **good** player | He plays **well**. |\n\n## Как образовать\n\n| Правило | Пример |\n| --- | --- |\n| + ly | quick, quickly |\n| y → ily | happy, happily |\n| -le → -ly | simple, simply |\n| особое | good, **well** |\n| без изменений | fast, hard, early, late |\n\n## Осторожно: похожие пары\n\n- work **hard** усердно, а **hardly** почти не\n- come **late** поздно, а **lately** в последнее время\n\n## После be, look, feel нужно прилагательное\n\n*You **look happy**. The soup **smells good**. I **feel bad**.* Здесь мы описываем не действие, а состояние.\n\n## Сравнение\n\n*quickly → **more** quickly; fast → fast**er**; well → **better**; badly → **worse***",
+      "words": [
+        {
+          "word": "slowly",
+          "translation": "медленно",
+          "picture": "🐢"
+        },
+        {
+          "word": "quickly",
+          "translation": "быстро",
+          "picture": "🐇"
+        },
+        {
+          "word": "well",
+          "translation": "хорошо",
+          "picture": "👍"
+        },
+        {
+          "word": "badly",
+          "translation": "плохо",
+          "picture": "👎"
+        },
+        {
+          "word": "carefully",
+          "translation": "осторожно",
+          "picture": "🥚"
+        },
+        {
+          "word": "quietly",
+          "translation": "тихо",
+          "picture": "🤫"
+        },
+        {
+          "word": "hard",
+          "translation": "усердно",
+          "picture": "💪"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "She sings ___.",
+            "options": [
+              "beautiful",
+              "beauty",
+              "beautifully"
+            ],
+            "correct": 2,
+            "explanation": "Как поёт: наречие."
+          },
+          {
+            "text": "He is a ___ driver.",
+            "options": [
+              "carefully",
+              "careful",
+              "care"
+            ],
+            "correct": 1,
+            "explanation": "Какой: прилагательное."
+          },
+          {
+            "text": "Наречие от good:",
+            "options": [
+              "good",
+              "well",
+              "goodly"
+            ],
+            "correct": 1,
+            "explanation": "Особая форма."
+          },
+          {
+            "text": "You look ___!",
+            "options": [
+              "happily",
+              "happiness",
+              "happy"
+            ],
+            "correct": 2,
+            "explanation": "После look прилагательное."
+          },
+          {
+            "text": "I hardly eat значит:",
+            "options": [
+              "Я ем твёрдое",
+              "Я почти не ем",
+              "Я усердно ем"
+            ],
+            "correct": 1,
+            "explanation": "Hardly: почти не."
+          },
+          {
+            "text": "Drive ___, please.",
+            "options": [
+              "slow car",
+              "slowness",
+              "slowly"
+            ],
+            "correct": 2,
+            "explanation": "Как: медленно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Как я это делаю",
+          "description": "Напишите десять предложений о том, как вы и ваши друзья делаете разные вещи: поют, бегают, готовят. Используйте восемь разных наречий.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "robot",
+        "friend": "paint",
+        "bubble": "I dance *well*. And *loudly*!",
+        "lead": "Прилагательное говорит «какой», наречие говорит «как».",
+        "rule": [
+          {
+            "left": "slow → slowly",
+            "right": "медленно"
+          },
+          {
+            "left": "easy → easily",
+            "right": "легко"
+          },
+          {
+            "left": "good → well",
+            "right": "хорошо"
+          },
+          {
+            "left": "fast, hard, late",
+            "right": "не меняются"
+          }
+        ],
+        "note": "Hardly не значит «усердно»! I hardly sleep: я почти не сплю.",
+        "examples": [
+          {
+            "text": "She speaks slowly.",
+            "translation": "Она говорит медленно.",
+            "picture": "🐢"
+          },
+          {
+            "text": "He plays well.",
+            "translation": "Он играет хорошо.",
+            "picture": "🎻"
+          },
+          {
+            "text": "They work hard.",
+            "translation": "Они усердно работают.",
+            "picture": "💪"
+          }
+        ],
+        "reading": {
+          "title": "Прослушивание",
+          "lines": [
+            {
+              "text": "Can you sing well?",
+              "translation": "Ты хорошо поёшь?"
+            },
+            {
+              "text": "I sing loudly.",
+              "translation": "Я пою громко."
+            },
+            {
+              "text": "And can you dance?",
+              "translation": "А танцуешь?"
+            },
+            {
+              "text": "Very quickly! I dance so quickly that nobody sees the mistakes.",
+              "translation": "Очень быстро! Так быстро, что никто не видит ошибок."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Somebody, anything, nowhere",
+      "content": "# Somebody, anything, nowhere\n\n## Конструктор\n\n| | человек | вещь | место |\n| --- | --- | --- | --- |\n| some | somebody, someone | something | somewhere |\n| any | anybody, anyone | anything | anywhere |\n| no | nobody, no one | nothing | nowhere |\n| every | everybody, everyone | everything | everywhere |\n\n*-body* и *-one* значат одно и то же.\n\n## Когда какое\n\n- Утверждение: *I saw **somebody**.*\n- Вопрос: *Did you see **anybody**?*\n- Отрицание: *I didn't see **anybody**.* = *I saw **nobody**.*\n- Предлагаем: *Would you like **something** to drink?*\n\n## Одно отрицание\n\nПо-русски два: «Я **ни**чего **не** знаю». По-английски одно. *I don't know nothing* в учебном английском ошибка.\n\n## Все, но в единственном числе\n\n*Everybody **is** happy. Nobody **knows**. Everything **works**.*\n\n## Качество после слова\n\n*something **new**, nothing **interesting**, somewhere **warm***",
+      "words": [
+        {
+          "word": "somebody",
+          "translation": "кто-то",
+          "picture": "👤"
+        },
+        {
+          "word": "something",
+          "translation": "что-то",
+          "picture": "🎁"
+        },
+        {
+          "word": "nobody",
+          "translation": "никто",
+          "picture": "🚷"
+        },
+        {
+          "word": "nothing",
+          "translation": "ничего",
+          "picture": "🕳️"
+        },
+        {
+          "word": "everybody",
+          "translation": "все",
+          "picture": "👥"
+        },
+        {
+          "word": "everywhere",
+          "translation": "везде",
+          "picture": "🌍"
+        },
+        {
+          "word": "anywhere",
+          "translation": "где-нибудь",
+          "picture": "🗺️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ is at the door.",
+            "options": [
+              "Somebody",
+              "Anybody",
+              "Nothing"
+            ],
+            "correct": 0,
+            "explanation": "Утверждение о человеке."
+          },
+          {
+            "text": "I don't know ___.",
+            "options": [
+              "anything",
+              "nothing",
+              "something"
+            ],
+            "correct": 0,
+            "explanation": "Одно отрицание: don't + any."
+          },
+          {
+            "text": "Everybody ___ pizza.",
+            "options": [
+              "are like",
+              "likes",
+              "like"
+            ],
+            "correct": 1,
+            "explanation": "Единственное число."
+          },
+          {
+            "text": "___ was at home. Дом был пуст.",
+            "options": [
+              "Nobody",
+              "Everybody",
+              "Somebody"
+            ],
+            "correct": 0,
+            "explanation": "Никого."
+          },
+          {
+            "text": "Let's go ___ warm.",
+            "options": [
+              "somewhere",
+              "someone",
+              "something"
+            ],
+            "correct": 0,
+            "explanation": "Место."
+          },
+          {
+            "text": "Как правильно?",
+            "options": [
+              "something newly",
+              "something new",
+              "new something"
+            ],
+            "correct": 1,
+            "explanation": "Качество стоит после."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Детектив",
+          "description": "Напишите историю о пропавшей вещи из двенадцати предложений. Используйте не меньше семи слов из таблицы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "globe",
+        "friend": "flask",
+        "bubble": "*Somebody* ate *everything*!",
+        "lead": "Кто-то, что-то, никто, нигде: слова-конструктор.",
+        "rule": [
+          {
+            "left": "some-",
+            "right": "кто-то, что-то: someone"
+          },
+          {
+            "left": "any-",
+            "right": "в вопросах и «не»: anything"
+          },
+          {
+            "left": "no-",
+            "right": "никто, ничего: nobody"
+          },
+          {
+            "left": "every-",
+            "right": "все, всё: everything"
+          }
+        ],
+        "note": "В английском одно «не»: I know nothing или I don't know anything.",
+        "examples": [
+          {
+            "text": "Somebody is at the door.",
+            "translation": "Кто-то у двери.",
+            "picture": "🚪"
+          },
+          {
+            "text": "There is nothing in the fridge.",
+            "translation": "В холодильнике ничего нет.",
+            "picture": "🧊"
+          },
+          {
+            "text": "Everybody is here.",
+            "translation": "Все здесь.",
+            "picture": "👥"
+          }
+        ],
+        "reading": {
+          "title": "Тайна холодильника",
+          "lines": [
+            {
+              "text": "Somebody ate my cake!",
+              "translation": "Кто-то съел мой торт!"
+            },
+            {
+              "text": "Did you see anybody?",
+              "translation": "Ты кого-нибудь видел?"
+            },
+            {
+              "text": "Nobody. But there is cream everywhere.",
+              "translation": "Никого. Но везде крем."
+            },
+            {
+              "text": "And why do you have something white on your nose?",
+              "translation": "А почему у тебя что-то белое на носу?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Примерочная: размер и стиль",
+      "content": "# Примерочная: размер и стиль\n\n## Разговор с продавцом\n\n| Продавец | Покупатель |\n| --- | --- |\n| Can I help you? | I'm just looking, thanks. |\n| What size are you? | I'm a medium. |\n| How does it fit? | It's a bit tight. |\n| Would you like a bigger size? | Yes, please. |\n| How would you like to pay? | By card, please. |\n\n## Четыре глагола\n\n| Глагол | О чём | Пример |\n| --- | --- | --- |\n| try on | примерить | Try **it** on. |\n| fit | размер | These jeans **fit** me. |\n| suit | к лицу | Blue **suits** you. |\n| match, go with | сочетается | The bag **goes with** the shoes. |\n\n## One и ones\n\nЧтобы не повторять слово: *I like the red **one**. Do you have black **ones**?*\n\n## Вернуть покупку\n\n- **I'd like to return this.** Хочу вернуть.\n- **Do you have the receipt?** Чек у вас есть?\n- **Can I have a refund?** Можно вернуть деньги?\n\n## Размеры\n\nS small, M medium, L large, XL extra large. Размеры обуви в Британии, США и Европе разные!",
+      "words": [
+        {
+          "word": "size",
+          "translation": "размер",
+          "picture": "📏"
+        },
+        {
+          "word": "try on",
+          "translation": "примерять",
+          "picture": "👗"
+        },
+        {
+          "word": "fit",
+          "translation": "подходить по размеру",
+          "picture": "👌"
+        },
+        {
+          "word": "suit",
+          "translation": "идти (быть к лицу)",
+          "picture": "😍"
+        },
+        {
+          "word": "tight",
+          "translation": "тесный",
+          "picture": "😖"
+        },
+        {
+          "word": "loose",
+          "translation": "свободный",
+          "picture": "🎈"
+        },
+        {
+          "word": "receipt",
+          "translation": "чек",
+          "picture": "🧾"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как попросить примерить?",
+            "options": [
+              "Can I try it on?",
+              "Can I fit it?",
+              "Can I suit it?"
+            ],
+            "correct": 0,
+            "explanation": "Try on: примерить."
+          },
+          {
+            "text": "Размер подошёл: It ___ me.",
+            "options": [
+              "tries",
+              "fits",
+              "suits"
+            ],
+            "correct": 1,
+            "explanation": "Fit о размере."
+          },
+          {
+            "text": "Тебе идёт зелёный: Green ___ you.",
+            "options": [
+              "fits",
+              "goes",
+              "suits"
+            ],
+            "correct": 2,
+            "explanation": "Suit: к лицу."
+          },
+          {
+            "text": "I like the blue ___.",
+            "options": [
+              "one",
+              "ones one",
+              "it"
+            ],
+            "correct": 0,
+            "explanation": "Заменяем предмет."
+          },
+          {
+            "text": "The shoes are too ___. I can't walk!",
+            "options": [
+              "receipt",
+              "loose hat",
+              "tight"
+            ],
+            "correct": 2,
+            "explanation": "Жмут."
+          },
+          {
+            "text": "Что нужно, чтобы вернуть вещь?",
+            "options": [
+              "a mirror",
+              "a receipt",
+              "a size"
+            ],
+            "correct": 1,
+            "explanation": "Чек."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Помощник по стилю",
+          "description": "Напишите диалог в магазине одежды из двенадцати реплик: поиск, примерка, неудача, второй вариант, оплата.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "paint",
+        "friend": "calc",
+        "bubble": "*Does it fit*? Only my left hand!",
+        "lead": "Покупаем одежду: размер, примерка, обмен.",
+        "rule": [
+          {
+            "left": "Can I try it on?",
+            "right": "Можно примерить?"
+          },
+          {
+            "left": "It fits.",
+            "right": "подходит по размеру"
+          },
+          {
+            "left": "It suits you.",
+            "right": "тебе идёт"
+          },
+          {
+            "left": "too big, too tight",
+            "right": "велико, жмёт"
+          }
+        ],
+        "note": "Fit о размере, suit о красоте: It fits, but it doesn't suit me.",
+        "examples": [
+          {
+            "text": "Can I try this on?",
+            "translation": "Можно это примерить?",
+            "picture": "👗"
+          },
+          {
+            "text": "It's too tight.",
+            "translation": "Оно слишком узкое.",
+            "picture": "😖"
+          },
+          {
+            "text": "This colour suits you.",
+            "translation": "Тебе идёт этот цвет.",
+            "picture": "🎨"
+          }
+        ],
+        "reading": {
+          "title": "Шляпа",
+          "lines": [
+            {
+              "text": "Excuse me, do you have this hat in a smaller size?",
+              "translation": "Извините, есть эта шляпа меньшего размера?"
+            },
+            {
+              "text": "This is the smallest. Can I see?",
+              "translation": "Это самая маленькая. Можно взглянуть?"
+            },
+            {
+              "text": "Well, does it fit?",
+              "translation": "Ну как, подходит?"
+            },
+            {
+              "text": "Sir, that isn't a hat. It's a lamp. But it suits you!",
+              "translation": "Сэр, это не шляпа. Это лампа. Но вам идёт!"
             }
           ]
         }
@@ -2389,8 +4661,362 @@
       }
     },
     {
-      "title": "Итоговый тест A2",
-      "content": "# Итоговый тест A2\n\nПосле трёх ошибок тест начнётся заново. Время здесь не главный враг, торопливость опаснее.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–2 | I am reading или I read |\n| 3–6 | was, were, -ed, went, did |\n| 7–8 | going to и will |\n| 9 | билеты и дорога |\n| 10–11 | much, many, сравнения |\n| 12–14 | could, must, have to, should |\n\nПосле теста вы сможете рассказать историю, обсудить планы и дать совет.",
+      "title": "У врача",
+      "content": "# У врача\n\n## Что случилось\n\n| Фраза | Перевод |\n| --- | --- |\n| I have a cold. | У меня простуда. |\n| I have a cough. | У меня кашель. |\n| I have a headache. | Болит голова. |\n| I have a temperature. | У меня температура. |\n| I feel sick. | Меня тошнит. |\n| I feel dizzy. | Кружится голова. |\n\n## Вопросы врача\n\n- **What's the problem?** Что вас беспокоит?\n- **How long have you had it?** Как давно это у вас?\n- **Are you allergic to anything?** На что у вас аллергия?\n- **Are you taking any medicine?** Принимаете лекарства?\n\nОтвечайте коротко: *For two days. Since Monday.*\n\n## Что скажет врач\n\n| Фраза | Перевод |\n| --- | --- |\n| You should rest. | Вам нужен отдых. |\n| Drink a lot of water. | Пейте много воды. |\n| Take one pill twice a day. | По таблетке дважды в день. |\n| Come back in a week. | Приходите через неделю. |\n\n## Срочно\n\n**Call an ambulance!** Вызовите скорую! **It's an emergency.** Это срочно. Номер скорой помощи в разных странах разный, узнайте его перед поездкой.\n\nЭтот урок учит словам, а не лечению: если плохо, идите к настоящему врачу.",
+      "words": [
+        {
+          "word": "sore throat",
+          "translation": "больное горло",
+          "picture": "🗣️"
+        },
+        {
+          "word": "temperature",
+          "translation": "температура",
+          "picture": "🌡️"
+        },
+        {
+          "word": "stomach",
+          "translation": "живот",
+          "picture": "🩺"
+        },
+        {
+          "word": "tooth",
+          "translation": "зуб",
+          "picture": "🦷"
+        },
+        {
+          "word": "pill",
+          "translation": "таблетка",
+          "picture": "💊"
+        },
+        {
+          "word": "prescription",
+          "translation": "рецепт",
+          "picture": "📝"
+        },
+        {
+          "word": "feel",
+          "translation": "чувствовать себя",
+          "picture": "💗"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "У меня болит зуб:",
+            "options": [
+              "I have toothache.",
+              "My tooth is ache me.",
+              "I am tooth."
+            ],
+            "correct": 0,
+            "explanation": "Ache: боль."
+          },
+          {
+            "text": "Болит горло: I have a ___ throat.",
+            "options": [
+              "sore",
+              "pain",
+              "sick"
+            ],
+            "correct": 0,
+            "explanation": "Sore throat."
+          },
+          {
+            "text": "How long have you had it?",
+            "options": [
+              "Three years old.",
+              "For three days.",
+              "At the doctor."
+            ],
+            "correct": 1,
+            "explanation": "Вопрос о сроке."
+          },
+          {
+            "text": "Twice a day это:",
+            "options": [
+              "весь день",
+              "два раза в день",
+              "раз в два дня"
+            ],
+            "correct": 1,
+            "explanation": "Once, twice."
+          },
+          {
+            "text": "Are you allergic to anything? О чём вопрос?",
+            "options": [
+              "Об аллергии",
+              "О возрасте",
+              "О еде на обед"
+            ],
+            "correct": 0,
+            "explanation": "Врачу важно это знать."
+          },
+          {
+            "text": "Что крикнуть в экстренной ситуации?",
+            "options": [
+              "Call me maybe!",
+              "Call an ambulance!",
+              "Take a pill!"
+            ],
+            "correct": 1,
+            "explanation": "Вызовите скорую."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Разговор с врачом",
+          "description": "Напишите диалог из двенадцати реплик: жалоба, вопросы врача, совет. Используйте should, for или since и одно слово на -ache.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "flask",
+        "friend": "globe",
+        "bubble": "I've got a *cold*. And a *temperature*!",
+        "lead": "Объясняем, что болит, и понимаем ответ врача.",
+        "rule": [
+          {
+            "left": "I have a + болезнь",
+            "right": "I have a cold."
+          },
+          {
+            "left": "My … hurts",
+            "right": "болит"
+          },
+          {
+            "left": "since, for",
+            "right": "с какого времени, как долго"
+          },
+          {
+            "left": "You should…",
+            "right": "вам стоит…"
+          }
+        ],
+        "note": "Headache, toothache, stomach ache: -ache значит «боль», читается «эйк».",
+        "examples": [
+          {
+            "text": "I have a sore throat.",
+            "translation": "У меня болит горло.",
+            "picture": "😷"
+          },
+          {
+            "text": "I feel sick.",
+            "translation": "Меня тошнит.",
+            "picture": "🤢"
+          },
+          {
+            "text": "Take this twice a day.",
+            "translation": "Принимайте дважды в день.",
+            "picture": "💊"
+          }
+        ],
+        "reading": {
+          "title": "Приём",
+          "lines": [
+            {
+              "text": "Good morning. How can I help you?",
+              "translation": "Доброе утро. Чем могу помочь?"
+            },
+            {
+              "text": "Doctor, everything hurts. My head, my arm, my leg.",
+              "translation": "Доктор, у меня болит всё. Голова, рука, нога."
+            },
+            {
+              "text": "Show me where, with your finger.",
+              "translation": "Покажите пальцем где."
+            },
+            {
+              "text": "Here, here and here. Ah! Your finger is broken!",
+              "translation": "Тут, тут и тут. А! У вас сломан палец!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Письмо другу",
+      "content": "# Письмо другу\n\n## Строение письма\n\n| Часть | Фразы |\n| --- | --- |\n| Приветствие | Hi Anna, / Dear Tom, |\n| Начало | How are things? / Thanks for your email. |\n| Новости | Guess what! / You won't believe it! |\n| Подробности | прошлое, сейчас, планы |\n| Вопросы другу | What about you? / What's new? |\n| Конец | Write back soon! / Can't wait to see you! |\n| Подпись | Love, / Hugs, / Take care, |\n\n## Все времена в одном письме\n\n- Что было: *Last week I **went**…*\n- Что сейчас: *I**'m writing** from a café.*\n- Как обычно: *It **rains** here every day.*\n- Что будет: *Next month I**'m going to**…*\n\n## News\n\nСлово **news** всегда с is: *The news **is** good.* Одна новость: ***a piece of** news*.\n\n## Другу и учителю\n\n| Другу | Учителю |\n| --- | --- |\n| Hi! | Dear Mr Brown, |\n| Thanks! | Thank you very much. |\n| Sorry I'm late. | I apologize for the delay. |\n| Bye! | Best wishes, |\n\n## Перед отправкой\n\nПроверьте три вещи: имя друга, окончание -s и знак вопроса.",
+      "words": [
+        {
+          "word": "letter",
+          "translation": "письмо",
+          "picture": "✉️"
+        },
+        {
+          "word": "news",
+          "translation": "новости",
+          "picture": "📰"
+        },
+        {
+          "word": "miss",
+          "translation": "скучать",
+          "picture": "💔"
+        },
+        {
+          "word": "hope",
+          "translation": "надеяться",
+          "picture": "🤞"
+        },
+        {
+          "word": "guess",
+          "translation": "угадывать",
+          "picture": "🤔"
+        },
+        {
+          "word": "hug",
+          "translation": "объятие",
+          "picture": "🤗"
+        },
+        {
+          "word": "soon",
+          "translation": "скоро",
+          "picture": "⏩"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как начать письмо другу?",
+            "options": [
+              "Hi Anna,",
+              "Dear Sir or Madam,",
+              "Best wishes,"
+            ],
+            "correct": 0,
+            "explanation": "Просто и тепло."
+          },
+          {
+            "text": "Guess what! значит:",
+            "options": [
+              "Кто здесь?",
+              "Что это?",
+              "Угадай что!"
+            ],
+            "correct": 2,
+            "explanation": "Так начинают новость."
+          },
+          {
+            "text": "The news ___ good.",
+            "options": [
+              "were",
+              "are",
+              "is"
+            ],
+            "correct": 2,
+            "explanation": "News в единственном числе."
+          },
+          {
+            "text": "Чем закончить письмо другу?",
+            "options": [
+              "Write back soon!",
+              "To whom it may concern",
+              "Yours sincerely, Mr Ali"
+            ],
+            "correct": 0,
+            "explanation": "Тёплое прощание."
+          },
+          {
+            "text": "I miss you значит:",
+            "options": [
+              "Я по тебе скучаю",
+              "Я тебя пропустил на остановке",
+              "Я тебя не знаю"
+            ],
+            "correct": 0,
+            "explanation": "Miss: скучать."
+          },
+          {
+            "text": "Что пишут учителю?",
+            "options": [
+              "Hugs,",
+              "Hey!",
+              "Dear Mr Brown,"
+            ],
+            "correct": 2,
+            "explanation": "Вежливое обращение."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Письмо из путешествия",
+          "description": "Напишите другу письмо из 120–150 слов: где вы, что было вчера, что делаете сейчас, какие планы. Задайте два вопроса.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "paint",
+        "friend": "bulb",
+        "bubble": "*Hi* Anna! *Guess* what happened!",
+        "lead": "Пишем живое письмо: приветствие, новости, вопросы, прощание.",
+        "rule": [
+          {
+            "left": "Hi, Dear",
+            "right": "привет, дорогой"
+          },
+          {
+            "left": "How are things?",
+            "right": "Как дела?"
+          },
+          {
+            "left": "Guess what!",
+            "right": "Угадай что!"
+          },
+          {
+            "left": "Write back soon",
+            "right": "Пиши скорее"
+          }
+        ],
+        "note": "Другу можно писать сокращения: I'm, don't, can't. Учителю лучше полностью.",
+        "examples": [
+          {
+            "text": "How are things?",
+            "translation": "Как дела?",
+            "picture": "💌"
+          },
+          {
+            "text": "Guess what! I got a dog!",
+            "translation": "Угадай что! У меня теперь собака!",
+            "picture": "🐶"
+          },
+          {
+            "text": "Write back soon!",
+            "translation": "Пиши скорее!",
+            "picture": "✍️"
+          }
+        ],
+        "reading": {
+          "title": "Письмо Пикселя",
+          "lines": [
+            {
+              "text": "Hi Globi! How are things? I'm in Paris!",
+              "translation": "Привет, Глоби! Как дела? Я в Париже!"
+            },
+            {
+              "text": "Yesterday I went to a museum and talked to a very old computer.",
+              "translation": "Вчера я ходил в музей и говорил с очень старым компьютером."
+            },
+            {
+              "text": "He told me great stories. Tomorrow I'm going to see the tower.",
+              "translation": "Он рассказал отличные истории. Завтра пойду смотреть башню."
+            },
+            {
+              "text": "I miss you. Write back soon! Hugs, Pixel",
+              "translation": "Скучаю. Пиши скорее! Обнимаю, Пиксель"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест",
+      "content": "# Итоговый тест\n\nПосле трёх ошибок тест начнётся заново. Время здесь не главный враг, торопливость опаснее.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–4 | I am reading или I read |\n| 5–11 | was, were, -ed, went, did |\n| 12–14 | going to и will |\n| 15–17 | билеты и дорога |\n| 18–22 | much, many, сравнения |\n| 25–27 | could, must, have to, should |\n\nПосле теста вы сможете рассказать историю, обсудить планы и дать совет.",
       "words": [
         {
           "word": "learn",
@@ -2647,7 +5273,7 @@
           },
           {
             "left": "дальше",
-            "right": "уровень B1"
+            "right": "следующий уровень"
           }
         ],
         "note": "Сначала найдите слово о времени: now, yesterday, tomorrow.",
@@ -2684,8 +5310,8 @@
               "translation": "Я делал ошибки, но не останавливался."
             },
             {
-              "text": "I am going to reach B1!",
-              "translation": "Я собираюсь дойти до B1!"
+              "text": "I am going to reach the next level!",
+              "translation": "Я собираюсь дойти до следующего уровня!"
             }
           ]
         }

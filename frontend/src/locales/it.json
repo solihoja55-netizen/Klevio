@@ -269,7 +269,7 @@
         },
         {
           "question": "Da quale livello inizio?",
-          "answer": "Le lingue partono da A0, cioè da zero. Puoi scegliere tu il livello. Gli altri corsi non hanno livelli: inizia dalla prima lezione."
+          "answer": "Le lingue partono da zero. Puoi scegliere tu il livello. Gli altri corsi non hanno livelli: inizia dalla prima lezione."
         },
         {
           "question": "Che succede se perdo tutte le vite?",
@@ -314,9 +314,7 @@
     "other": "Altri corsi",
     "languages": "Lingua",
     "levels": "Livelli",
-    "chooseLevel": "Scegli un livello aperto sulla scala.",
     "allSoon": "Le lezioni sono in preparazione, perciò i livelli sono ancora chiusi.",
-    "levelSoon": "Il livello {level} è in preparazione, non si può ancora aprire.",
     "tracks": {
       "en": {
         "name": "Inglese",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Parto da zero",
-      "A1": "Conosco qualche parola",
-      "A2": "Parlo con frasi semplici",
-      "B1": "Racconto di me e dei miei progetti",
-      "B2": "Parlo con facilità di molti argomenti",
-      "C1": "Voglio parlare con precisione ed eleganza"
+      "A0": {
+        "name": "Sono alle prime armi",
+        "about": "Comincio dalle lettere e dalle prime parole"
+      },
+      "A1": {
+        "name": "Conosco qualche parola semplice",
+        "about": "Saluto, conto e nomino gli oggetti"
+      },
+      "A2": {
+        "name": "Riesco a sostenere una conversazione semplice",
+        "about": "Parlo di me, della famiglia e dei miei progetti"
+      },
+      "B1": {
+        "name": "Riesco a parlare di vari argomenti",
+        "about": "Racconto storie e dico la mia opinione"
+      },
+      "B2": {
+        "name": "Riesco a discutere nei dettagli quasi di tutto",
+        "about": "Discuto, scrivo lettere e saggi"
+      },
+      "C1": {
+        "name": "Parlo quasi correntemente",
+        "about": "Voglio parlare con precisione ed eleganza"
+      }
+    },
+    "replies": {
+      "start": "Ottimo! Partiamo proprio dall’inizio.",
+      "good": "Ottima scelta!",
+      "soon": "Queste lezioni sono in preparazione. Scegli un altro livello."
     }
   },
   "course": {
@@ -478,6 +499,7 @@
       "normal": "Normale",
       "slow": "Lenta",
       "details": "Spiegazione dettagliata",
+      "letters": "Lettere della lezione",
       "alphabet": "Tutto l’alfabeto",
       "alphabetHint": "Premi una lettera per ascoltarla."
     },

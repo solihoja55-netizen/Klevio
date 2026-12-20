@@ -1,0 +1,2756 @@
+{
+  "course": {
+    "track": "fr",
+    "level": "A0",
+    "description": "Вы начнёте с нуля: научитесь читать по-французски, знакомиться, рассказывать о себе и семье и делать заказ в кафе."
+  },
+  "lessons": [
+    {
+      "title": "Алфавит и звуки",
+      "content": "# Алфавит и звуки\n\nВо французском алфавите 26 букв, те же, что в английском. Но есть ещё значки над буквами и под ними.\n\n## Значки\n\n| Значок | Буква | Пример | Что делает |\n| --- | --- | --- | --- |\n| острый | é | café | чёткое «э», почти «е» |\n| тупой | è | mère | открытое «э» |\n| домик | ê | fête | открытое «э» |\n| хвостик | ç | ça | читается «с» |\n\n## Сочетания букв\n\n| Буквы | Звук | Пример |\n| --- | --- | --- |\n| ou | у | vous (ву) |\n| oi | уа | moi (муа) |\n| ai | э | j'aime (жэм) |\n| au, eau | о | eau (о) |\n| ch | ш | chat (ша) |\n| qu | к | qui (ки) |\n| gn | нь | montagne (монта́нь) |\n\n## Что молчит\n\n- **h** не читается никогда: *hôtel* (отэ́ль).\n- **e** на конце слова не читается: *rue* (рю).\n- Последние **s, t, d, x, p** обычно молчат: *Paris* (пари́), *chat* (ша).\n\n## Звуки, которых нет в русском\n\n- **u** в слове *rue*: губы как для «у», а произносим «и».\n- **r** звучит глубоко, у горла.\n- Носовые: **an, on, in**. Буква n не слышна, звук идёт через нос: *France, bon, vin*.\n\nУдарение всегда на последнем слоге. Нажимайте на слова и повторяйте за голосом.",
+      "words": [
+        {
+          "word": "le chat",
+          "translation": "кот",
+          "picture": "🐱"
+        },
+        {
+          "word": "le café",
+          "translation": "кофе, кафе",
+          "picture": "☕"
+        },
+        {
+          "word": "l'eau",
+          "translation": "вода",
+          "picture": "💧"
+        },
+        {
+          "word": "moi",
+          "translation": "я (отдельно)",
+          "picture": "🙋"
+        },
+        {
+          "word": "la rue",
+          "translation": "улица",
+          "picture": "🛣️"
+        },
+        {
+          "word": "la France",
+          "translation": "Франция",
+          "picture": "🇫🇷"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Сколько букв во французском алфавите?",
+            "options": [
+              "27",
+              "26",
+              "33"
+            ],
+            "correct": 1,
+            "explanation": "Те же буквы, что в английском."
+          },
+          {
+            "text": "Как читается ou в слове vous?",
+            "options": [
+              "оу",
+              "о",
+              "у"
+            ],
+            "correct": 2,
+            "explanation": "Vous читается «ву»."
+          },
+          {
+            "text": "Как читается слово moi?",
+            "options": [
+              "мои",
+              "мой",
+              "муа"
+            ],
+            "correct": 2,
+            "explanation": "Oi даёт «уа»."
+          },
+          {
+            "text": "Какой звук даёт ch в слове chat?",
+            "options": [
+              "ш",
+              "х",
+              "ч"
+            ],
+            "correct": 0,
+            "explanation": "Chat читается «ша»."
+          },
+          {
+            "text": "Почему Paris звучит «пари́»?",
+            "options": [
+              "Буква r молчит",
+              "Последняя s молчит",
+              "Это ошибка"
+            ],
+            "correct": 1,
+            "explanation": "Согласные на конце обычно не читаются."
+          },
+          {
+            "text": "Где стоит ударение во французском слове?",
+            "options": [
+              "На первом слоге",
+              "Где угодно",
+              "На последнем слоге"
+            ],
+            "correct": 2,
+            "explanation": "Это правило для всех слов."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Читаю по-французски",
+          "description": "Прочитайте вслух слова moi, café, rue, chat, eau, France. Рядом с каждым напишите, какие буквы не читаются или читаются по-особому.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "letters",
+        "hero": "book",
+        "friend": "paint",
+        "bubble": "*A, bé, cé*… Bonjour !",
+        "lead": "Буквы знакомые, но читаются по-своему. Начнём с самых важных сочетаний.",
+        "rule": [
+          {
+            "left": "ou",
+            "right": "у: vous"
+          },
+          {
+            "left": "oi",
+            "right": "уа: moi"
+          },
+          {
+            "left": "ch",
+            "right": "ш: chat"
+          },
+          {
+            "left": "eau, au",
+            "right": "о: eau"
+          },
+          {
+            "left": "é",
+            "right": "чёткое «э»: café"
+          }
+        ],
+        "note": "Последняя согласная в слове обычно молчит: Paris звучит «пари́».",
+        "examples": [
+          {
+            "text": "Le chat est ici.",
+            "translation": "Кот здесь.",
+            "picture": "🐱"
+          },
+          {
+            "text": "Un café, merci.",
+            "translation": "Кофе, спасибо.",
+            "picture": "☕"
+          },
+          {
+            "text": "J'aime Paris.",
+            "translation": "Я люблю Париж.",
+            "picture": "🗼"
+          }
+        ],
+        "reading": {
+          "title": "Где кот?",
+          "lines": [
+            {
+              "text": "Où est le chat ?",
+              "translation": "Где кот?"
+            },
+            {
+              "text": "Il est au café.",
+              "translation": "Он в кафе."
+            },
+            {
+              "text": "Le chat aime le café ?",
+              "translation": "Кот любит кофе?"
+            },
+            {
+              "text": "Non, il aime l'eau et le lait.",
+              "translation": "Нет, он любит воду и молоко."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Приветствия",
+      "content": "# Приветствия\n\n## Когда что говорить\n\n| Фраза | Как читать | Когда |\n| --- | --- | --- |\n| Bonjour | бонжу́р | весь день, всем |\n| Bonsoir | бонсуа́р | вечером |\n| Salut | салю́ | друзьям |\n| Au revoir | о рэвуа́р | прощание со всеми |\n| Bonne nuit | бон нюи́ | перед сном |\n| À bientôt | а бьенто́ | до скорого |\n\n## Имя\n\n- **Comment tu t'appelles ?** Как тебя зовут?\n- **Comment vous appelez-vous ?** Как вас зовут?\n- **Je m'appelle** Paul. Меня зовут Поль.\n- **Enchanté.** Очень приятно. Женщина пишет **Enchantée**, а звучит одинаково.\n\n## Как дела\n\n**Ça va ?** это и вопрос, и ответ: *Ça va ? Ça va !* Меняется только интонация.\n\n## Ты и вы\n\n**tu** другу и ребёнку, **vous** незнакомому взрослому или нескольким людям.\n\nПоэтому «пожалуйста» тоже двух видов: **s'il te plaît** на «ты», **s'il vous plaît** на «вы».\n\nПеред знаками ? и ! французы ставят пробел: *Ça va ?* Это правило, а не ошибка.",
+      "words": [
+        {
+          "word": "bonjour",
+          "translation": "здравствуйте",
+          "picture": "🌅"
+        },
+        {
+          "word": "bonsoir",
+          "translation": "добрый вечер",
+          "picture": "🌆"
+        },
+        {
+          "word": "salut",
+          "translation": "привет",
+          "picture": "👋"
+        },
+        {
+          "word": "merci",
+          "translation": "спасибо",
+          "picture": "🙏"
+        },
+        {
+          "word": "s'il vous plaît",
+          "translation": "пожалуйста (просьба)",
+          "picture": "🤲"
+        },
+        {
+          "word": "oui",
+          "translation": "да",
+          "picture": "✅"
+        },
+        {
+          "word": "non",
+          "translation": "нет",
+          "picture": "❌"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Что сказать продавцу в магазине днём?",
+            "options": [
+              "Bonne nuit",
+              "Bonjour",
+              "Salut, toi"
+            ],
+            "correct": 1,
+            "explanation": "Bonjour подходит всем."
+          },
+          {
+            "text": "Как сказать «Меня зовут Поль»?",
+            "options": [
+              "Je m'appelle Paul.",
+              "Merci Paul.",
+              "Tu t'appelles Paul."
+            ],
+            "correct": 0,
+            "explanation": "Je m'appelle: меня зовут."
+          },
+          {
+            "text": "Что ответить на Ça va?",
+            "options": [
+              "Ça va bien, merci.",
+              "Je m'appelle Anna.",
+              "Bonne nuit."
+            ],
+            "correct": 0,
+            "explanation": "Спросили, как дела."
+          },
+          {
+            "text": "Что говорят перед сном?",
+            "options": [
+              "Bonjour",
+              "Enchanté",
+              "Bonne nuit"
+            ],
+            "correct": 2,
+            "explanation": "Nuit: ночь."
+          },
+          {
+            "text": "Кому говорят vous?",
+            "options": [
+              "Своему коту",
+              "Младшему брату",
+              "Незнакомому взрослому"
+            ],
+            "correct": 2,
+            "explanation": "Vous: вежливое «вы»."
+          },
+          {
+            "text": "Как вежливо попросить незнакомого?",
+            "options": [
+              "au revoir",
+              "s'il te plaît",
+              "s'il vous plaît"
+            ],
+            "correct": 2,
+            "explanation": "Vous: на «вы»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Первый диалог",
+          "description": "Напишите разговор двух людей из шести реплик: приветствие, имена, как дела, прощание. Сделайте его на «ты».",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "morning",
+        "hero": "globe",
+        "friend": "bulb",
+        "bubble": "*Bonjour* ! Ça va ?",
+        "lead": "Здороваемся, знакомимся и прощаемся.",
+        "rule": [
+          {
+            "left": "Bonjour",
+            "right": "здравствуйте, добрый день"
+          },
+          {
+            "left": "Salut",
+            "right": "привет и пока (друзьям)"
+          },
+          {
+            "left": "Bonsoir",
+            "right": "добрый вечер"
+          },
+          {
+            "left": "Au revoir",
+            "right": "до свидания"
+          }
+        ],
+        "note": "Во Франции заходят в магазин и сразу говорят Bonjour!",
+        "examples": [
+          {
+            "text": "Je m'appelle Anna.",
+            "translation": "Меня зовут Анна.",
+            "picture": "🙋‍♀️"
+          },
+          {
+            "text": "Ça va ?",
+            "translation": "Как дела?",
+            "picture": "🙂"
+          },
+          {
+            "text": "Merci beaucoup !",
+            "translation": "Большое спасибо!",
+            "picture": "🙏"
+          }
+        ],
+        "reading": {
+          "title": "Знакомство",
+          "lines": [
+            {
+              "text": "Bonjour ! Comment tu t'appelles ?",
+              "translation": "Привет! Как тебя зовут?"
+            },
+            {
+              "text": "Je m'appelle Anna. Et toi ?",
+              "translation": "Меня зовут Анна. А тебя?"
+            },
+            {
+              "text": "Je m'appelle Paul. Ça va ?",
+              "translation": "Меня зовут Поль. Как дела?"
+            },
+            {
+              "text": "Ça va bien, merci. Salut !",
+              "translation": "Хорошо, спасибо. Пока!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Числа от 0 до 10",
+      "content": "# Числа от 0 до 10\n\n| Число | Слово | Как читать |\n| --- | --- | --- |\n| 0 | zéro | зеро́ |\n| 1 | un | носовое «ан» |\n| 2 | deux | дё |\n| 3 | trois | труа́ |\n| 4 | quatre | катр |\n| 5 | cinq | санк |\n| 6 | six | сис |\n| 7 | sept | сэт |\n| 8 | huit | юи́т |\n| 9 | neuf | нёф |\n| 10 | dix | дис |\n\n## Последняя буква то есть, то нет\n\n- Число само по себе: *six* (сис), *dix* (дис).\n- Перед согласной последний звук исчезает: *six livres* (си ливр).\n- Перед гласной он звучит как «з»: *six euros* (сиз ёро́).\n\n## Un и une\n\n**Un** перед мужским родом, **une** перед женским: *un café, une rue*. Остальные числа не меняются.\n\n## Полезное\n\n- **Combien ?** Сколько?\n- **Ça fait combien ?** Сколько с меня?\n- **Voilà.** Вот, пожалуйста.\n\nПример: *deux et trois font cinq*, два и три будет пять.",
+      "words": [
+        {
+          "word": "un",
+          "translation": "один",
+          "picture": "1️⃣"
+        },
+        {
+          "word": "deux",
+          "translation": "два",
+          "picture": "2️⃣"
+        },
+        {
+          "word": "cinq",
+          "translation": "пять",
+          "picture": "5️⃣"
+        },
+        {
+          "word": "dix",
+          "translation": "десять",
+          "picture": "🔟"
+        },
+        {
+          "word": "zéro",
+          "translation": "ноль",
+          "picture": "0️⃣"
+        },
+        {
+          "word": "le numéro",
+          "translation": "номер",
+          "picture": "🔢"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как сказать 7?",
+            "options": [
+              "six",
+              "dix",
+              "sept"
+            ],
+            "correct": 2,
+            "explanation": "Six это 6, sept это 7."
+          },
+          {
+            "text": "Deux et trois font…",
+            "options": [
+              "six",
+              "cinq",
+              "quatre"
+            ],
+            "correct": 1,
+            "explanation": "2 + 3 = 5."
+          },
+          {
+            "text": "Какое число huit?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 1,
+            "explanation": "Huit: восемь."
+          },
+          {
+            "text": "Как спросить «Сколько с меня?»",
+            "options": [
+              "Ça va ?",
+              "Ça fait combien ?",
+              "Comment tu t'appelles ?"
+            ],
+            "correct": 1,
+            "explanation": "Combien: сколько."
+          },
+          {
+            "text": "___ rue",
+            "options": [
+              "un",
+              "deux",
+              "une"
+            ],
+            "correct": 2,
+            "explanation": "Rue женского рода."
+          },
+          {
+            "text": "Что идёт после neuf?",
+            "options": [
+              "zéro",
+              "huit",
+              "dix"
+            ],
+            "correct": 2,
+            "explanation": "9, потом 10."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Обратный отсчёт",
+          "description": "Напишите словами числа от 10 до 0. Затем составьте три примера на сложение по образцу из урока.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "numbers",
+        "hero": "calc",
+        "friend": "pig",
+        "bubble": "*Un, deux, trois*… partez !",
+        "lead": "Считаем до десяти и называем номер.",
+        "rule": [
+          {
+            "left": "1, 2, 3",
+            "right": "un, deux, trois"
+          },
+          {
+            "left": "4, 5, 6",
+            "right": "quatre, cinq, six"
+          },
+          {
+            "left": "7, 8, 9",
+            "right": "sept, huit, neuf"
+          },
+          {
+            "left": "10 и 0",
+            "right": "dix и zéro"
+          }
+        ],
+        "note": "В словах six и dix буква x звучит как «с»: сис, дис.",
+        "examples": [
+          {
+            "text": "J'ai deux chats.",
+            "translation": "У меня две кошки.",
+            "picture": "🐱"
+          },
+          {
+            "text": "Ça fait trois euros.",
+            "translation": "С вас три евро.",
+            "picture": "💶"
+          },
+          {
+            "text": "Un café, s'il vous plaît.",
+            "translation": "Один кофе, пожалуйста.",
+            "picture": "☕"
+          }
+        ],
+        "reading": {
+          "title": "В булочной",
+          "lines": [
+            {
+              "text": "Bonjour ! Deux croissants, s'il vous plaît.",
+              "translation": "Здравствуйте! Два круассана, пожалуйста."
+            },
+            {
+              "text": "Voilà. Ça fait trois euros.",
+              "translation": "Вот. С вас три евро."
+            },
+            {
+              "text": "Voilà trois euros. Merci !",
+              "translation": "Вот три евро. Спасибо!"
+            },
+            {
+              "text": "Oh ! Un croissant. Où est le deuxième ? Pixel !",
+              "translation": "Ой! Один круассан. Где второй? Пиксель!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Глагол être: je suis, tu es",
+      "content": "# Глагол être: je suis, tu es\n\nПо-русски «Я студент» говорят без глагола. Во французском он обязателен.\n\n| Кто | Глагол | Как читать |\n| --- | --- | --- |\n| je | suis | жё сюи́ |\n| tu | es | тю э |\n| il, elle, on | est | иль э, эль э |\n| nous | sommes | ну сом |\n| vous | êtes | ву зэт |\n| ils, elles | sont | иль сон |\n\nВ отличие от испанского, местоимение пропускать нельзя: всегда *je suis*, а не просто *suis*.\n\n## On\n\nВ разговоре вместо *nous* часто говорят **on**: *On est amis.* Мы друзья.\n\n## Не\n\nОтрицание обнимает глагол с двух сторон: **ne … pas**.\n\n- Je **ne** suis **pas** professeur. Я не учитель.\n- Il **n'**est **pas** grand. Он невысокий.\n\n## Вопрос\n\nСамый простой способ это интонация: *Tu es étudiant ?*\n\n## Профессия\n\nГоворим без артикля: *Je suis professeur.*\n\nК женскому роду часто добавляется **e**: *étudiant, étudiant**e***. Тогда последняя t уже слышна.",
+      "words": [
+        {
+          "word": "être",
+          "translation": "быть",
+          "picture": "🟰"
+        },
+        {
+          "word": "l'étudiant",
+          "translation": "студент",
+          "picture": "🎓"
+        },
+        {
+          "word": "le professeur",
+          "translation": "учитель",
+          "picture": "👨‍🏫"
+        },
+        {
+          "word": "l'ami",
+          "translation": "друг",
+          "picture": "🤝"
+        },
+        {
+          "word": "grand",
+          "translation": "большой, высокий",
+          "picture": "📏"
+        },
+        {
+          "word": "et",
+          "translation": "и, а",
+          "picture": "➕"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Je ___ étudiant.",
+            "options": [
+              "suis",
+              "es",
+              "est"
+            ],
+            "correct": 0,
+            "explanation": "Я: je suis."
+          },
+          {
+            "text": "Elle ___ grande.",
+            "options": [
+              "es",
+              "est",
+              "sont"
+            ],
+            "correct": 1,
+            "explanation": "Она: elle est."
+          },
+          {
+            "text": "Nous ___ amis.",
+            "options": [
+              "sont",
+              "êtes",
+              "sommes"
+            ],
+            "correct": 2,
+            "explanation": "Мы: nous sommes."
+          },
+          {
+            "text": "Как сказать «Я не учитель»?",
+            "options": [
+              "Je pas suis professeur.",
+              "Je suis ne pas professeur.",
+              "Je ne suis pas professeur."
+            ],
+            "correct": 2,
+            "explanation": "Ne и pas стоят вокруг глагола."
+          },
+          {
+            "text": "Vous ___ Marie ?",
+            "options": [
+              "es",
+              "sommes",
+              "êtes"
+            ],
+            "correct": 2,
+            "explanation": "Вы: vous êtes."
+          },
+          {
+            "text": "Мари студентка:",
+            "options": [
+              "Marie est étudiant.",
+              "Marie suis étudiante.",
+              "Marie est étudiante."
+            ],
+            "correct": 2,
+            "explanation": "Женский род на -e, глагол est."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Кто есть кто",
+          "description": "Напишите семь предложений с être: о себе, о друге, о семье и два с ne … pas.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "queen",
+        "friend": "robot",
+        "bubble": "*Je suis* Gambit. Et toi ?",
+        "lead": "Говорим, кто мы и какие мы.",
+        "rule": [
+          {
+            "left": "je",
+            "right": "suis (я)"
+          },
+          {
+            "left": "tu",
+            "right": "es (ты)"
+          },
+          {
+            "left": "il, elle",
+            "right": "est (он, она)"
+          },
+          {
+            "left": "nous",
+            "right": "sommes (мы)"
+          },
+          {
+            "left": "vous",
+            "right": "êtes (вы)"
+          },
+          {
+            "left": "ils, elles",
+            "right": "sont (они)"
+          }
+        ],
+        "note": "Es и est звучат одинаково, «э».",
+        "examples": [
+          {
+            "text": "Je suis étudiant.",
+            "translation": "Я студент.",
+            "picture": "🎓"
+          },
+          {
+            "text": "Elle est grande.",
+            "translation": "Она высокая.",
+            "picture": "📏"
+          },
+          {
+            "text": "Nous sommes amis.",
+            "translation": "Мы друзья.",
+            "picture": "👫"
+          }
+        ],
+        "reading": {
+          "title": "Мой класс",
+          "lines": [
+            {
+              "text": "Je suis Marie et je suis étudiante.",
+              "translation": "Я Мари, и я студентка."
+            },
+            {
+              "text": "Il est professeur. Il est grand et sympa.",
+              "translation": "Он учитель. Он высокий и приятный."
+            },
+            {
+              "text": "Nous sommes amis.",
+              "translation": "Мы друзья."
+            },
+            {
+              "text": "Et toi ? Tu es étudiant ?",
+              "translation": "А ты? Ты студент?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Страны: Tu viens d'où ?",
+      "content": "# Страны: Tu viens d'où ?\n\n## Вопрос\n\n- **Tu viens d'où ?** Откуда ты?\n- **Vous venez d'où ?** Откуда вы?\n- **Tu habites où ?** Где ты живёшь?\n\n## Где: à, en, au\n\n| Место | Предлог | Пример |\n| --- | --- | --- |\n| город | à | à Paris, à Tachkent |\n| страна на -e | en | en France, en Russie |\n| страна на гласную | en | en Ouzbékistan, en Iran |\n| другие страны | au | au Canada, au Japon |\n| много | aux | aux États-Unis |\n\n## Национальность\n\n| Страна | Он | Она |\n| --- | --- | --- |\n| la France | français | française |\n| la Russie | russe | russe |\n| l'Ouzbékistan | ouzbek | ouzbèke |\n| l'Espagne | espagnol | espagnole |\n\nЯзык пишут с маленькой буквы: *je parle **français***. Человека с большой: *un **F**rançais*.\n\n## Je parle\n\nje parle, tu parles, il parle: пишутся по-разному, а звучат одинаково, «парль».\n\n## Где говорят по-французски\n\nВо Франции, Бельгии, Швейцарии, Канаде и во многих странах Африки.",
+      "words": [
+        {
+          "word": "le pays",
+          "translation": "страна",
+          "picture": "🗺️"
+        },
+        {
+          "word": "la ville",
+          "translation": "город",
+          "picture": "🏙️"
+        },
+        {
+          "word": "habiter",
+          "translation": "жить",
+          "picture": "🏠"
+        },
+        {
+          "word": "parler",
+          "translation": "говорить",
+          "picture": "🗣️"
+        },
+        {
+          "word": "français",
+          "translation": "французский",
+          "picture": "🇫🇷"
+        },
+        {
+          "word": "un peu",
+          "translation": "немного",
+          "picture": "🤏"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Je viens ___ Tachkent.",
+            "options": [
+              "à",
+              "de",
+              "en"
+            ],
+            "correct": 1,
+            "explanation": "Из: de."
+          },
+          {
+            "text": "J'habite ___ Paris.",
+            "options": [
+              "au",
+              "en",
+              "à"
+            ],
+            "correct": 2,
+            "explanation": "Перед городом à."
+          },
+          {
+            "text": "J'habite ___ France.",
+            "options": [
+              "au",
+              "à",
+              "en"
+            ],
+            "correct": 2,
+            "explanation": "Страна женского рода на -e."
+          },
+          {
+            "text": "Il habite ___ Canada.",
+            "options": [
+              "en",
+              "au",
+              "à"
+            ],
+            "correct": 1,
+            "explanation": "Canada мужского рода."
+          },
+          {
+            "text": "Что значит un peu?",
+            "options": [
+              "немного",
+              "город",
+              "быстро"
+            ],
+            "correct": 0,
+            "explanation": "Un peu: немного."
+          },
+          {
+            "text": "О женщине из Франции:",
+            "options": [
+              "Elle est française.",
+              "Elle est français.",
+              "Elle est France."
+            ],
+            "correct": 0,
+            "explanation": "Женский род на -e."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Карточка путешественника",
+          "description": "Напишите о себе: имя, откуда вы, где живёте, на каких языках говорите. Потом придумайте двух друзей из разных стран.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "pig",
+        "bubble": "Je viens *de* Paris. Et toi ?",
+        "lead": "Рассказываем, откуда мы и где живём.",
+        "rule": [
+          {
+            "left": "Je viens de…",
+            "right": "я из…"
+          },
+          {
+            "left": "J'habite à…",
+            "right": "я живу в… (город)"
+          },
+          {
+            "left": "en",
+            "right": "в (страна женского рода)"
+          },
+          {
+            "left": "au",
+            "right": "в (страна мужского рода)"
+          }
+        ],
+        "note": "Страны на -e обычно женского рода: la France, en France.",
+        "examples": [
+          {
+            "text": "Je viens de Tachkent.",
+            "translation": "Я из Ташкента.",
+            "picture": "🕌"
+          },
+          {
+            "text": "J'habite à Paris.",
+            "translation": "Я живу в Париже.",
+            "picture": "🗼"
+          },
+          {
+            "text": "Je parle russe.",
+            "translation": "Я говорю по-русски.",
+            "picture": "🗣️"
+          }
+        ],
+        "reading": {
+          "title": "В поезде",
+          "lines": [
+            {
+              "text": "Tu viens d'où ?",
+              "translation": "Ты откуда?"
+            },
+            {
+              "text": "Je viens de Samarcande, en Ouzbékistan.",
+              "translation": "Я из Самарканда, в Узбекистане."
+            },
+            {
+              "text": "Tu parles français ?",
+              "translation": "Ты говоришь по-французски?"
+            },
+            {
+              "text": "Un peu. Plus lentement, s'il te plaît !",
+              "translation": "Немного. Помедленнее, пожалуйста!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Le и la: мужской и женский род",
+      "content": "# Le и la: мужской и женский род\n\n## Четыре артикля\n\n| | Какой-то, один | Тот самый |\n| --- | --- | --- |\n| мужской | **un** livre | **le** livre |\n| женский | **une** table | **la** table |\n| перед гласной или h | un ami, une école | **l'**ami, **l'**école |\n\n## Как угадать род\n\n| Конец слова | Обычно | Примеры |\n| --- | --- | --- |\n| -tion, -té, -ure | женский | la station, la voiture |\n| -age, -ment, -eau | мужской | le garage, le bateau |\n| -e | часто женский | la table, la chaise |\n\nЕсть исключения: **le** livre, **le** musée, **l'eau** (женский род).\n\n## Не как в русском\n\nLa table женского рода, а «стол» мужского. Le livre мужского, а «книга» женского.\n\n## Спрашиваем\n\n**Qu'est-ce que c'est ?** Читается «кэс кё сэ». Ответ: **C'est un…** или **C'est une…**\n\n## Прилагательное\n\nЖенский род чаще всего получает **-e**: *petit, petit**e**; grand, grand**e***. В мужском роде последняя согласная молчит, в женском слышна.",
+      "words": [
+        {
+          "word": "le livre",
+          "translation": "книга",
+          "picture": "📕"
+        },
+        {
+          "word": "la table",
+          "translation": "стол",
+          "picture": "🍽️"
+        },
+        {
+          "word": "la chaise",
+          "translation": "стул",
+          "picture": "🪑"
+        },
+        {
+          "word": "la voiture",
+          "translation": "машина",
+          "picture": "🚗"
+        },
+        {
+          "word": "la porte",
+          "translation": "дверь",
+          "picture": "🚪"
+        },
+        {
+          "word": "l'école",
+          "translation": "школа",
+          "picture": "🏫"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ table",
+            "options": [
+              "le",
+              "la",
+              "l'"
+            ],
+            "correct": 1,
+            "explanation": "Table женского рода."
+          },
+          {
+            "text": "___ école",
+            "options": [
+              "l'",
+              "la",
+              "le"
+            ],
+            "correct": 0,
+            "explanation": "Перед гласной артикль сокращается."
+          },
+          {
+            "text": "C'est ___ livre.",
+            "options": [
+              "la",
+              "un",
+              "une"
+            ],
+            "correct": 1,
+            "explanation": "Livre мужского рода."
+          },
+          {
+            "text": "La chaise est ___.",
+            "options": [
+              "le petit",
+              "petite",
+              "petit"
+            ],
+            "correct": 1,
+            "explanation": "Chaise женского рода."
+          },
+          {
+            "text": "Как спросить «Что это?»",
+            "options": [
+              "Ça va ?",
+              "Tu viens d'où ?",
+              "Qu'est-ce que c'est ?"
+            ],
+            "correct": 2,
+            "explanation": "Ответ начинается с C'est."
+          },
+          {
+            "text": "Какое слово женского рода?",
+            "options": [
+              "bateau",
+              "voiture",
+              "garage"
+            ],
+            "correct": 1,
+            "explanation": "Окончание -ure обычно женское."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мои вещи",
+          "description": "Найдите дома десять предметов, узнайте их французские названия и запишите с un или une. С четырьмя составьте предложения с C'est.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "paint",
+        "friend": "calc",
+        "bubble": "*Le* livre et *la* table.",
+        "lead": "У каждого предмета есть род, его видно по артиклю.",
+        "rule": [
+          {
+            "left": "le",
+            "right": "мужской род: le livre"
+          },
+          {
+            "left": "la",
+            "right": "женский род: la table"
+          },
+          {
+            "left": "l'",
+            "right": "перед гласной: l'école"
+          },
+          {
+            "left": "un, une",
+            "right": "какой-то, один"
+          }
+        ],
+        "note": "Учите слово сразу с артиклем: не table, а la table.",
+        "examples": [
+          {
+            "text": "Le livre est ici.",
+            "translation": "Книга здесь.",
+            "picture": "📕"
+          },
+          {
+            "text": "La table est grande.",
+            "translation": "Стол большой.",
+            "picture": "🪑"
+          },
+          {
+            "text": "C'est une chaise.",
+            "translation": "Это стул.",
+            "picture": "💺"
+          }
+        ],
+        "reading": {
+          "title": "Что это?",
+          "lines": [
+            {
+              "text": "Qu'est-ce que c'est ?",
+              "translation": "Что это?"
+            },
+            {
+              "text": "C'est une chaise. La chaise est petite.",
+              "translation": "Это стул. Стул маленький."
+            },
+            {
+              "text": "Et ça ?",
+              "translation": "А это?"
+            },
+            {
+              "text": "C'est un chat. Non ! C'est un grand chat !",
+              "translation": "Это кот. Нет! Это большой кот!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Множественное число",
+      "content": "# Множественное число\n\n## Окончание\n\n| Один | Много |\n| --- | --- |\n| le chat | les chats |\n| la pomme | les pommes |\n| l'enfant | les enfants |\n| le bateau | les bateaux |\n| le prix | les prix, слова на -s, -x, -z не меняются |\n\nБуква **s** на конце **не читается**. Число слышно по артиклю: *le* (лё), *les* (лэ).\n\n## Связывание\n\nПеред гласной молчащая **s** оживает и звучит как «з»:\n\n- les enfants: «лэз анфа́н»\n- des amis: «дэз ами́»\n\n## C'est и ce sont\n\n- **C'est** une pomme. Это яблоко.\n- **Ce sont** des pommes. Это яблоки.\n\n## Всё согласуется\n\n*La petite fleur* → *les petite**s** fleur**s***.\n\n## Много\n\n**beaucoup de** без артикля: *beaucoup **de** fleurs*, а не *beaucoup des fleurs*.",
+      "words": [
+        {
+          "word": "la fleur",
+          "translation": "цветок",
+          "picture": "🌸"
+        },
+        {
+          "word": "le chien",
+          "translation": "собака",
+          "picture": "🐶"
+        },
+        {
+          "word": "la pomme",
+          "translation": "яблоко",
+          "picture": "🍎"
+        },
+        {
+          "word": "l'enfant",
+          "translation": "ребёнок",
+          "picture": "🧒"
+        },
+        {
+          "word": "beaucoup de",
+          "translation": "много",
+          "picture": "🧮"
+        },
+        {
+          "word": "petit",
+          "translation": "маленький",
+          "picture": "🐜"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Множественное число: le chat",
+            "options": [
+              "le chats",
+              "la chats",
+              "les chats"
+            ],
+            "correct": 2,
+            "explanation": "Le меняется на les."
+          },
+          {
+            "text": "Множественное число: une pomme",
+            "options": [
+              "une pommes",
+              "les pomme",
+              "des pommes"
+            ],
+            "correct": 2,
+            "explanation": "Une меняется на des."
+          },
+          {
+            "text": "Множественное число: le bateau",
+            "options": [
+              "les bateaus",
+              "les bateau",
+              "les bateaux"
+            ],
+            "correct": 2,
+            "explanation": "Слова на -eau получают x."
+          },
+          {
+            "text": "Как на слух узнать, что котов много?",
+            "options": [
+              "По артиклю les",
+              "По букве s в конце",
+              "Никак нельзя"
+            ],
+            "correct": 0,
+            "explanation": "Буква s не читается."
+          },
+          {
+            "text": "Как звучит les enfants?",
+            "options": [
+              "лэ анфа́нс",
+              "лес энфант",
+              "лэз анфа́н"
+            ],
+            "correct": 2,
+            "explanation": "Перед гласной s звучит как «з»."
+          },
+          {
+            "text": "Beaucoup ___ fleurs.",
+            "options": [
+              "de",
+              "les",
+              "des"
+            ],
+            "correct": 0,
+            "explanation": "После beaucoup ставим de."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Было одно, стало много",
+          "description": "Запишите десять слов с артиклем и поставьте их во множественное число. К пяти добавьте petit или grand в нужной форме.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "calc",
+        "friend": "queen",
+        "bubble": "Un chat, *des chats* !",
+        "lead": "Предметов много, а слышно это только по артиклю.",
+        "rule": [
+          {
+            "left": "+ s",
+            "right": "chats (s не читается)"
+          },
+          {
+            "left": "le, la, l'",
+            "right": "les"
+          },
+          {
+            "left": "un, une",
+            "right": "des"
+          },
+          {
+            "left": "-eau",
+            "right": "-eaux: bateaux"
+          }
+        ],
+        "note": "Le chat и les chats отличаются на слух только словом впереди.",
+        "examples": [
+          {
+            "text": "Les chats sont noirs.",
+            "translation": "Коты чёрные.",
+            "picture": "🐈‍⬛"
+          },
+          {
+            "text": "J'aime les fleurs.",
+            "translation": "Я люблю цветы.",
+            "picture": "💐"
+          },
+          {
+            "text": "Ce sont des pommes.",
+            "translation": "Это яблоки.",
+            "picture": "🍎"
+          }
+        ],
+        "reading": {
+          "title": "На рынке",
+          "lines": [
+            {
+              "text": "Bonjour ! Les pommes, c'est combien ?",
+              "translation": "Здравствуйте! Сколько стоят яблоки?"
+            },
+            {
+              "text": "Deux euros le kilo.",
+              "translation": "Два евро за килограмм."
+            },
+            {
+              "text": "Et les fleurs ? Elles sont belles !",
+              "translation": "А цветы? Они красивые!"
+            },
+            {
+              "text": "Les fleurs sont pour le chien. Il mange les fleurs !",
+              "translation": "Цветы для собаки. Она ест цветы!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Семья: mon, ma, mes",
+      "content": "# Семья: mon, ma, mes\n\n## Семья\n\n| Мужчина | Женщина |\n| --- | --- |\n| le père, папа | la mère, мама |\n| le frère, брат | la sœur, сестра |\n| le fils (фис), сын | la fille (фий), дочь |\n| le grand-père, дедушка | la grand-mère, бабушка |\n| l'oncle, дядя | la tante, тётя |\n\nЛасково: **maman** мама, **papa** папа.\n\n## Чей?\n\n| | мужской | женский | много |\n| --- | --- | --- | --- |\n| мой | mon | ma | mes |\n| твой | ton | ta | tes |\n| его, её | son | sa | ses |\n| наш | notre | notre | nos |\n| ваш | votre | votre | vos |\n\nСмотрим на **предмет**, а не на хозяина: *son père* это и «его папа», и «её папа».\n\n## Перед гласной\n\n*mon amie, mon école*: так легче произнести.\n\n## Чей через de\n\n*la maison **de** Paul*, дом Поля. *la sœur **d'**Anna*, сестра Анны.",
+      "words": [
+        {
+          "word": "la mère",
+          "translation": "мама",
+          "picture": "👩"
+        },
+        {
+          "word": "le père",
+          "translation": "папа",
+          "picture": "👨"
+        },
+        {
+          "word": "le frère",
+          "translation": "брат",
+          "picture": "👦"
+        },
+        {
+          "word": "la sœur",
+          "translation": "сестра",
+          "picture": "👧"
+        },
+        {
+          "word": "les parents",
+          "translation": "родители",
+          "picture": "👫"
+        },
+        {
+          "word": "la grand-mère",
+          "translation": "бабушка",
+          "picture": "👵"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ mère",
+            "options": [
+              "ma",
+              "mes",
+              "mon"
+            ],
+            "correct": 0,
+            "explanation": "Mère женского рода."
+          },
+          {
+            "text": "___ parents",
+            "options": [
+              "ma",
+              "mon",
+              "mes"
+            ],
+            "correct": 2,
+            "explanation": "Родителей двое."
+          },
+          {
+            "text": "___ amie Léa",
+            "options": [
+              "mes",
+              "ma",
+              "mon"
+            ],
+            "correct": 2,
+            "explanation": "Перед гласной всегда mon."
+          },
+          {
+            "text": "Son père значит:",
+            "options": [
+              "только его папа",
+              "твой папа",
+              "его или её папа"
+            ],
+            "correct": 2,
+            "explanation": "Son согласуется со словом père."
+          },
+          {
+            "text": "Как сказать «дом Поля»?",
+            "options": [
+              "Paul's maison",
+              "la Paul maison",
+              "la maison de Paul"
+            ],
+            "correct": 2,
+            "explanation": "Принадлежность через de."
+          },
+          {
+            "text": "Сестра:",
+            "options": [
+              "la sœur",
+              "la tante",
+              "la fille"
+            ],
+            "correct": 0,
+            "explanation": "Sœur: сестра."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя семья",
+          "description": "Опишите пять человек из своей или придуманной семьи: кто это, как зовут, какой он или она. Используйте mon, ma и mes.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "C'est *ma* famille.",
+        "lead": "Представляем родных и говорим, чьё это.",
+        "rule": [
+          {
+            "left": "мой",
+            "right": "mon père"
+          },
+          {
+            "left": "моя",
+            "right": "ma mère"
+          },
+          {
+            "left": "мои",
+            "right": "mes parents"
+          },
+          {
+            "left": "твой, твоя, твои",
+            "right": "ton, ta, tes"
+          }
+        ],
+        "note": "Перед гласной всегда mon: mon amie, хотя подруга женского рода.",
+        "examples": [
+          {
+            "text": "C'est ma mère.",
+            "translation": "Это моя мама.",
+            "picture": "👩"
+          },
+          {
+            "text": "C'est ton frère ?",
+            "translation": "Это твой брат?",
+            "picture": "👦"
+          },
+          {
+            "text": "Mes parents sont ici.",
+            "translation": "Мои родители здесь.",
+            "picture": "👫"
+          }
+        ],
+        "reading": {
+          "title": "Фотография",
+          "lines": [
+            {
+              "text": "Qui est-ce ?",
+              "translation": "Кто это?"
+            },
+            {
+              "text": "C'est ma sœur Léa.",
+              "translation": "Это моя сестра Леа."
+            },
+            {
+              "text": "Et là, c'est ton grand-père ?",
+              "translation": "А вот это твой дедушка?"
+            },
+            {
+              "text": "Non, c'est moi ! C'est le carnaval !",
+              "translation": "Нет, это я! Это карнавал."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Цвета",
+      "content": "# Цвета\n\n| Цвет | Мужской | Женский |\n| --- | --- | --- |\n| красный | rouge | rouge |\n| жёлтый | jaune | jaune |\n| розовый | rose | rose |\n| синий | bleu | bleue |\n| чёрный | noir | noire |\n| зелёный | vert (вэр) | verte (вэрт) |\n| серый | gris (гри) | grise (гриз) |\n| белый | blanc (блан) | blanche (бланш) |\n| фиолетовый | violet | violette |\n\nМного: добавляем **s**. *des chats noir**s**, des portes vert**es***. На слух она не слышна.\n\n## Место\n\nЦвет всегда **после** предмета: *une fleur jaune*. А *petit, grand, beau* обычно **перед**: *une petite fleur jaune*.\n\n## Неизменяемые\n\n**Orange** и **marron** (коричневый) не меняются совсем: *des yeux marron*.\n\n## Вопрос\n\n**De quelle couleur est… ?** Какого цвета…?\n\nОттенки: *bleu clair* голубой, *bleu foncé* тёмно-синий. Эти сочетания тоже не меняются.\n\nФранцузский флаг так и называют: **bleu, blanc, rouge**.",
+      "words": [
+        {
+          "word": "rouge",
+          "translation": "красный",
+          "picture": "🔴"
+        },
+        {
+          "word": "bleu",
+          "translation": "синий",
+          "picture": "🔵"
+        },
+        {
+          "word": "vert",
+          "translation": "зелёный",
+          "picture": "🟢"
+        },
+        {
+          "word": "jaune",
+          "translation": "жёлтый",
+          "picture": "🟡"
+        },
+        {
+          "word": "noir",
+          "translation": "чёрный",
+          "picture": "⚫"
+        },
+        {
+          "word": "blanc",
+          "translation": "белый",
+          "picture": "⚪"
+        },
+        {
+          "word": "la couleur",
+          "translation": "цвет",
+          "picture": "🎨"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "La porte est ___.",
+            "options": [
+              "verts",
+              "verte",
+              "vert"
+            ],
+            "correct": 1,
+            "explanation": "Porte женского рода."
+          },
+          {
+            "text": "Как сказать «красная машина»?",
+            "options": [
+              "un voiture rouge",
+              "une voiture rouge",
+              "une rouge voiture"
+            ],
+            "correct": 1,
+            "explanation": "Цвет после предмета."
+          },
+          {
+            "text": "La maison est ___.",
+            "options": [
+              "blancs",
+              "blanche",
+              "blanc"
+            ],
+            "correct": 1,
+            "explanation": "Особая женская форма."
+          },
+          {
+            "text": "Какой цвет не меняется по роду?",
+            "options": [
+              "noir",
+              "jaune",
+              "vert"
+            ],
+            "correct": 1,
+            "explanation": "Он уже оканчивается на -e."
+          },
+          {
+            "text": "Цвета французского флага:",
+            "options": [
+              "bleu, blanc, rouge",
+              "vert, blanc, rouge",
+              "noir, jaune, rouge"
+            ],
+            "correct": 0,
+            "explanation": "Синий, белый, красный."
+          },
+          {
+            "text": "Les chats sont ___.",
+            "options": [
+              "noir",
+              "noirs",
+              "noires"
+            ],
+            "correct": 1,
+            "explanation": "Мужской род, много."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Нарисуй словами",
+          "description": "Опишите картину, комнату или одежду в восьми предложениях. Используйте шесть цветов и проверьте окончания.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "robot",
+        "bubble": "Le ciel est *bleu* !",
+        "lead": "Раскрашиваем мир и следим за окончаниями.",
+        "rule": [
+          {
+            "left": "мужской",
+            "right": "vert, noir, bleu"
+          },
+          {
+            "left": "женский + e",
+            "right": "verte, noire, bleue"
+          },
+          {
+            "left": "белый",
+            "right": "blanc, blanche"
+          },
+          {
+            "left": "без изменений",
+            "right": "rouge, jaune"
+          }
+        ],
+        "note": "Цвет стоит после предмета: une voiture rouge.",
+        "examples": [
+          {
+            "text": "J'ai une voiture rouge.",
+            "translation": "У меня красная машина.",
+            "picture": "🚗"
+          },
+          {
+            "text": "La feuille est verte.",
+            "translation": "Лист зелёный.",
+            "picture": "🍃"
+          },
+          {
+            "text": "Le chat est noir.",
+            "translation": "Кот чёрный.",
+            "picture": "🐈‍⬛"
+          }
+        ],
+        "reading": {
+          "title": "Художник",
+          "lines": [
+            {
+              "text": "De quelle couleur est la maison ?",
+              "translation": "Какого цвета дом?"
+            },
+            {
+              "text": "Elle est blanche, avec une porte bleue.",
+              "translation": "Он белый, с синей дверью."
+            },
+            {
+              "text": "Et le chat ?",
+              "translation": "А кот?"
+            },
+            {
+              "text": "Il était blanc. Maintenant, il est bleu aussi.",
+              "translation": "Он был белым. Теперь он тоже синий."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Avoir: у меня есть",
+      "content": "# Avoir: у меня есть\n\n| Кто | avoir | Как читать |\n| --- | --- | --- |\n| je | j'ai | жэ |\n| tu | as | тю а |\n| il, elle, on | a | иль а |\n| nous | avons | нуз аво́н |\n| vous | avez | вуз авэ́ |\n| ils, elles | ont | ильз он |\n\nОсторожно: **ils ont** («ильз он») это «у них есть», а **ils sont** («иль сон») это «они есть».\n\n## Возраст\n\n- **Tu as quel âge ?** Сколько тебе лет?\n- **J'ai vingt ans.** Мне двадцать лет.\n\nНельзя: *Je suis vingt ans*.\n\n| Число | Слово | Число | Слово |\n| --- | --- | --- | --- |\n| 11 | onze | 16 | seize |\n| 12 | douze | 17 | dix-sept |\n| 13 | treize | 18 | dix-huit |\n| 14 | quatorze | 19 | dix-neuf |\n| 15 | quinze | 20 | vingt |\n\n## Нет чего-то\n\nПосле **pas** вместо *un, une, des* ставим **de**: *J'ai **un** chien* → *Je n'ai pas **de** chien*.\n\n## Состояния\n\n| Французский | Русский |\n| --- | --- |\n| J'ai faim. | Я голоден. |\n| J'ai soif. | Я хочу пить. |\n| J'ai froid. | Мне холодно. |\n| J'ai chaud. | Мне жарко. |\n| J'ai sommeil. | Я хочу спать. |",
+      "words": [
+        {
+          "word": "avoir",
+          "translation": "иметь",
+          "picture": "🎒"
+        },
+        {
+          "word": "l'an",
+          "translation": "год",
+          "picture": "📅"
+        },
+        {
+          "word": "le vélo",
+          "translation": "велосипед",
+          "picture": "🚲"
+        },
+        {
+          "word": "le temps",
+          "translation": "время",
+          "picture": "⏰"
+        },
+        {
+          "word": "faim",
+          "translation": "голод",
+          "picture": "🍽️"
+        },
+        {
+          "word": "soif",
+          "translation": "жажда",
+          "picture": "🥤"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ un chien.",
+            "options": [
+              "Tu as de",
+              "Je suis",
+              "J'ai"
+            ],
+            "correct": 2,
+            "explanation": "У меня есть: j'ai."
+          },
+          {
+            "text": "Как сказать «Мне двадцать лет»?",
+            "options": [
+              "Je suis vingt ans.",
+              "J'ai vingt ans.",
+              "J'ai vingt."
+            ],
+            "correct": 1,
+            "explanation": "Возраст с avoir и словом ans."
+          },
+          {
+            "text": "Nous ___ une maison.",
+            "options": [
+              "avons",
+              "avez",
+              "ont"
+            ],
+            "correct": 0,
+            "explanation": "Мы: nous avons."
+          },
+          {
+            "text": "Je n'ai pas ___ vélo.",
+            "options": [
+              "un",
+              "de",
+              "le"
+            ],
+            "correct": 1,
+            "explanation": "После pas ставим de."
+          },
+          {
+            "text": "J'ai soif. Что мне нужно?",
+            "options": [
+              "Куртка",
+              "Велосипед",
+              "Вода"
+            ],
+            "correct": 2,
+            "explanation": "Soif: жажда."
+          },
+          {
+            "text": "Ils ont un chat значит:",
+            "options": [
+              "Он кот",
+              "Они коты",
+              "У них есть кот"
+            ],
+            "correct": 2,
+            "explanation": "Ont от avoir, sont от être."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Анкета",
+          "description": "Напишите десять предложений: сколько лет вам и двум другим людям, что у вас есть, чего нет и что вы сейчас чувствуете.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "robot",
+        "friend": "globe",
+        "bubble": "*J'ai* dix ans !",
+        "lead": "Говорим, что у нас есть и сколько нам лет.",
+        "rule": [
+          {
+            "left": "je",
+            "right": "j'ai"
+          },
+          {
+            "left": "tu",
+            "right": "as"
+          },
+          {
+            "left": "il, elle",
+            "right": "a"
+          },
+          {
+            "left": "nous, vous",
+            "right": "avons, avez"
+          },
+          {
+            "left": "ils, elles",
+            "right": "ont"
+          }
+        ],
+        "note": "Возраст по-французски «имеют»: J'ai 20 ans.",
+        "examples": [
+          {
+            "text": "J'ai un chien.",
+            "translation": "У меня есть собака.",
+            "picture": "🐶"
+          },
+          {
+            "text": "Elle a quinze ans.",
+            "translation": "Ей пятнадцать лет.",
+            "picture": "🎂"
+          },
+          {
+            "text": "Je n'ai pas de vélo.",
+            "translation": "У меня нет велосипеда.",
+            "picture": "🚲"
+          }
+        ],
+        "reading": {
+          "title": "В парке",
+          "lines": [
+            {
+              "text": "Tu as des frères et sœurs ?",
+              "translation": "У тебя есть братья и сёстры?"
+            },
+            {
+              "text": "Oui, j'ai une sœur. Elle a huit ans.",
+              "translation": "Да, у меня есть сестра. Ей восемь лет."
+            },
+            {
+              "text": "Elle a un vélo ?",
+              "translation": "У неё есть велосипед?"
+            },
+            {
+              "text": "Non, mais elle a mon vélo !",
+              "translation": "Нет, но у неё мой велосипед!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Еда и кафе",
+      "content": "# Еда и кафе\n\n## Заказ шаг за шагом\n\n| Официант | Вы |\n| --- | --- |\n| Vous désirez ? | Je voudrais une soupe, s'il vous plaît. |\n| Et comme boisson ? А пить? | De l'eau, s'il vous plaît. |\n| Et avec ça ? | C'est tout, merci. Это всё. |\n| | L'addition, s'il vous plaît. |\n\n## Сколько-то еды\n\nКогда берём часть, а не целое, ставим особый артикль:\n\n| Род | Артикль | Пример |\n| --- | --- | --- |\n| мужской | **du** | du pain, du fromage |\n| женский | **de la** | de la soupe, de la viande |\n| перед гласной | **de l'** | de l'eau |\n| много | **des** | des légumes |\n\nПосле **pas** остаётся только **de**: *Je ne mange pas **de** viande.*\n\n## С и без\n\n**avec** с, **sans** без: *un café **sans** sucre*, кофе без сахара.\n\n## Начинки с à\n\n*un café **au** lait, une glace **à la** vanille*: с чем или какого вкуса.\n\n**Bon appétit !** Приятного аппетита!",
+      "words": [
+        {
+          "word": "le pain",
+          "translation": "хлеб",
+          "picture": "🥖"
+        },
+        {
+          "word": "le fromage",
+          "translation": "сыр",
+          "picture": "🧀"
+        },
+        {
+          "word": "le lait",
+          "translation": "молоко",
+          "picture": "🥛"
+        },
+        {
+          "word": "la soupe",
+          "translation": "суп",
+          "picture": "🍲"
+        },
+        {
+          "word": "le poulet",
+          "translation": "курица",
+          "picture": "🍗"
+        },
+        {
+          "word": "l'addition",
+          "translation": "счёт",
+          "picture": "🧾"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Как вежливо заказать?",
+            "options": [
+              "Je veux café !",
+              "Café, toi !",
+              "Je voudrais un café, s'il vous plaît."
+            ],
+            "correct": 2,
+            "explanation": "Je voudrais: я хотел бы."
+          },
+          {
+            "text": "Je mange ___ pain.",
+            "options": [
+              "du",
+              "de la",
+              "des"
+            ],
+            "correct": 0,
+            "explanation": "Pain мужского рода."
+          },
+          {
+            "text": "Je voudrais ___ eau.",
+            "options": [
+              "de l'",
+              "de la",
+              "du"
+            ],
+            "correct": 0,
+            "explanation": "Перед гласной de l'."
+          },
+          {
+            "text": "Что попросить в конце обеда?",
+            "options": [
+              "L'addition",
+              "Le lait",
+              "Le pain"
+            ],
+            "correct": 0,
+            "explanation": "Addition: счёт."
+          },
+          {
+            "text": "Un café ___ sucre: кофе без сахара.",
+            "options": [
+              "avec",
+              "sans",
+              "au"
+            ],
+            "correct": 1,
+            "explanation": "Sans: без."
+          },
+          {
+            "text": "Je ne mange pas ___ fromage.",
+            "options": [
+              "de",
+              "du",
+              "le"
+            ],
+            "correct": 0,
+            "explanation": "После pas ставим de."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моё кафе",
+          "description": "Придумайте меню из восьми блюд и напитков и диалог заказа из шести реплик. Используйте je voudrais, du и de la.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "bulb",
+        "bubble": "*Je voudrais* une crêpe !",
+        "lead": "Заказываем вежливо и вкусно.",
+        "rule": [
+          {
+            "left": "Je voudrais…",
+            "right": "я хотел бы…"
+          },
+          {
+            "left": "du",
+            "right": "немного (мужской род)"
+          },
+          {
+            "left": "de la",
+            "right": "немного (женский род)"
+          },
+          {
+            "left": "L'addition",
+            "right": "счёт"
+          }
+        ],
+        "note": "Je veux («я хочу») звучит резко. В кафе говорите je voudrais.",
+        "examples": [
+          {
+            "text": "Un café au lait, s'il vous plaît.",
+            "translation": "Кофе с молоком, пожалуйста.",
+            "picture": "☕"
+          },
+          {
+            "text": "Je mange du pain.",
+            "translation": "Я ем хлеб.",
+            "picture": "🥖"
+          },
+          {
+            "text": "L'addition, s'il vous plaît.",
+            "translation": "Счёт, пожалуйста.",
+            "picture": "🧾"
+          }
+        ],
+        "reading": {
+          "title": "В кафе",
+          "lines": [
+            {
+              "text": "Bonjour, vous désirez ?",
+              "translation": "Здравствуйте, что желаете?"
+            },
+            {
+              "text": "Je voudrais une soupe et de l'eau, s'il vous plaît.",
+              "translation": "Я хотел бы суп и воду, пожалуйста."
+            },
+            {
+              "text": "Et avec ça ?",
+              "translation": "Что-нибудь ещё?"
+            },
+            {
+              "text": "Du fromage ! Et encore du fromage !",
+              "translation": "Сыр! И ещё сыра!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Дом: il y a и est",
+      "content": "# Дом: il y a и est\n\n## Il y a или est\n\n| il y a | est, sont |\n| --- | --- |\n| есть ли вообще | где именно |\n| **Il y a un** parc. Есть парк | **Le** parc **est** ici. Парк здесь |\n\nОдинаково для одного и многих: *Il y a une chaise. Il y a trois chaises.*\n\nНет: **il n'y a pas de** *Il n'y a pas **de** lit.*\n\n## Где?\n\n| Предлог | Перевод |\n| --- | --- |\n| dans | в, внутри |\n| sur | на |\n| sous | под |\n| devant | перед |\n| derrière | за |\n| à côté de | рядом с |\n| entre | между |\n\n**de + le = du**: *à côté **du** lit*. С la слияния нет: *à côté **de la** table*.\n\n## Комнаты\n\n*la cuisine* кухня, *la chambre* спальня, *le salon* гостиная, *la salle de bains* ванная, *les toilettes* туалет (всегда во множественном числе).\n\n## Ой, похоже!\n\n**sur** (на) и **sous** (под): в первом звук «ю», во втором «у». Кот очень просит не путать.",
+      "words": [
+        {
+          "word": "la cuisine",
+          "translation": "кухня",
+          "picture": "🍳"
+        },
+        {
+          "word": "la chambre",
+          "translation": "спальня",
+          "picture": "🛏️"
+        },
+        {
+          "word": "le lit",
+          "translation": "кровать",
+          "picture": "🛌"
+        },
+        {
+          "word": "dans",
+          "translation": "в",
+          "picture": "📥"
+        },
+        {
+          "word": "sur",
+          "translation": "на",
+          "picture": "⬆️"
+        },
+        {
+          "word": "sous",
+          "translation": "под",
+          "picture": "⬇️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ un lit dans la chambre.",
+            "options": [
+              "Il y a",
+              "Il a",
+              "Il est"
+            ],
+            "correct": 0,
+            "explanation": "Есть, имеется."
+          },
+          {
+            "text": "Où ___ le chat ?",
+            "options": [
+              "a",
+              "il y a",
+              "est"
+            ],
+            "correct": 2,
+            "explanation": "Спрашиваем о месте."
+          },
+          {
+            "text": "Кот под столом: Le chat est ___ la table.",
+            "options": [
+              "dans",
+              "sous",
+              "sur"
+            ],
+            "correct": 1,
+            "explanation": "Sous: под."
+          },
+          {
+            "text": "à côté ___ lit",
+            "options": [
+              "de la",
+              "de le",
+              "du"
+            ],
+            "correct": 2,
+            "explanation": "De и le сливаются в du."
+          },
+          {
+            "text": "Как сказать «Там нет кровати»?",
+            "options": [
+              "Il n'y a pas de lit.",
+              "Il y a pas un lit de.",
+              "Il ne lit pas."
+            ],
+            "correct": 0,
+            "explanation": "Il n'y a pas de."
+          },
+          {
+            "text": "La cuisine это:",
+            "options": [
+              "кухня",
+              "ванная",
+              "спальня"
+            ],
+            "correct": 0,
+            "explanation": "Там готовят."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "План комнаты",
+          "description": "Опишите комнату: четыре предложения с il y a и четыре с est или sont. Используйте не меньше четырёх предлогов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "bulb",
+        "friend": "pig",
+        "bubble": "Où *est* le chat ?",
+        "lead": "Что есть в комнате и где это находится?",
+        "rule": [
+          {
+            "left": "il y a",
+            "right": "есть, имеется"
+          },
+          {
+            "left": "est, sont",
+            "right": "находится, находятся"
+          },
+          {
+            "left": "dans, sur",
+            "right": "в, на"
+          },
+          {
+            "left": "sous, devant",
+            "right": "под, перед"
+          }
+        ],
+        "note": "Il y a быстро произносят «ийа», и оно никогда не меняется.",
+        "examples": [
+          {
+            "text": "Il y a un lit dans la chambre.",
+            "translation": "В комнате есть кровать.",
+            "picture": "🛏️"
+          },
+          {
+            "text": "Le chat est sur la table.",
+            "translation": "Кот на столе.",
+            "picture": "🐱"
+          },
+          {
+            "text": "Où sont les toilettes ?",
+            "translation": "Где туалет?",
+            "picture": "🚻"
+          }
+        ],
+        "reading": {
+          "title": "Где кот?",
+          "lines": [
+            {
+              "text": "Où est mon chat ?",
+              "translation": "Где мой кот?"
+            },
+            {
+              "text": "Il est sous le lit ? Non.",
+              "translation": "Он под кроватью? Нет."
+            },
+            {
+              "text": "Il est dans la cuisine ? Non.",
+              "translation": "Он на кухне? Нет."
+            },
+            {
+              "text": "Il y a un chat sur mon ordinateur !",
+              "translation": "На моём компьютере кот!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Дни недели",
+      "content": "# Дни недели\n\n| День | Французский | Как читать |\n| --- | --- | --- |\n| понедельник | lundi | лёнди́ |\n| вторник | mardi | марди́ |\n| среда | mercredi | мэркрэди́ |\n| четверг | jeudi | жёди́ |\n| пятница | vendredi | вандрэди́ |\n| суббота | samedi | самди́ |\n| воскресенье | dimanche | дима́нш |\n\nОкончание **-di** пришло из латыни и значит «день». В слове *dimanche* оно переехало в начало.\n\n## С артиклем и без\n\n- **Lundi**, j'ai un cours. В этот понедельник.\n- **Le lundi**, j'ai un cours. Каждый понедельник.\n\n## Какой сегодня день\n\n**C'est quel jour aujourd'hui ?** *C'est jeudi.* Или: *On est jeudi.*\n\n## До…\n\n- **À demain !** До завтра!\n- **À lundi !** До понедельника!\n- **À tout à l'heure !** Увидимся позже сегодня.\n\n## Время суток\n\n*le matin* утром, *l'après-midi* днём, *le soir* вечером, *la nuit* ночью. Например: *samedi soir*, в субботу вечером.\n\n**Bon week-end !** Хороших выходных!",
+      "words": [
+        {
+          "word": "lundi",
+          "translation": "понедельник",
+          "picture": "1️⃣"
+        },
+        {
+          "word": "mercredi",
+          "translation": "среда",
+          "picture": "3️⃣"
+        },
+        {
+          "word": "vendredi",
+          "translation": "пятница",
+          "picture": "5️⃣"
+        },
+        {
+          "word": "dimanche",
+          "translation": "воскресенье",
+          "picture": "🌞"
+        },
+        {
+          "word": "aujourd'hui",
+          "translation": "сегодня",
+          "picture": "📍"
+        },
+        {
+          "word": "demain",
+          "translation": "завтра",
+          "picture": "⏭️"
+        },
+        {
+          "word": "la semaine",
+          "translation": "неделя",
+          "picture": "🗓️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Какой день после mardi?",
+            "options": [
+              "mercredi",
+              "lundi",
+              "jeudi"
+            ],
+            "correct": 0,
+            "explanation": "Вторник, среда."
+          },
+          {
+            "text": "«По понедельникам»:",
+            "options": [
+              "en lundi",
+              "le lundi",
+              "lundi"
+            ],
+            "correct": 1,
+            "explanation": "Артикль le говорит о каждом."
+          },
+          {
+            "text": "À demain ! значит:",
+            "options": [
+              "До завтра!",
+              "Доброе утро!",
+              "До понедельника!"
+            ],
+            "correct": 0,
+            "explanation": "Demain: завтра."
+          },
+          {
+            "text": "Aujourd'hui это:",
+            "options": [
+              "сегодня",
+              "завтра",
+              "неделя"
+            ],
+            "correct": 0,
+            "explanation": "Одно слово с апострофом внутри."
+          },
+          {
+            "text": "Какие дни выходные?",
+            "options": [
+              "jeudi и vendredi",
+              "lundi и mardi",
+              "samedi и dimanche"
+            ],
+            "correct": 2,
+            "explanation": "Суббота и воскресенье."
+          },
+          {
+            "text": "Как ответить на C'est quel jour?",
+            "options": [
+              "À jeudi !",
+              "C'est jeudi.",
+              "J'ai jeudi."
+            ],
+            "correct": 1,
+            "explanation": "Сегодня четверг."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя неделя",
+          "description": "Составьте расписание: для каждого дня одно предложение с j'ai или je suis. Добавьте одно предложение с le samedi.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "flask",
+        "bubble": "C'est *vendredi* !",
+        "lead": "Называем дни и договариваемся о встрече.",
+        "rule": [
+          {
+            "left": "lundi",
+            "right": "в этот понедельник"
+          },
+          {
+            "left": "le lundi",
+            "right": "каждый понедельник"
+          },
+          {
+            "left": "aujourd'hui",
+            "right": "сегодня"
+          },
+          {
+            "left": "demain",
+            "right": "завтра"
+          }
+        ],
+        "note": "Дни пишут с маленькой буквы и без предлога.",
+        "examples": [
+          {
+            "text": "Aujourd'hui, c'est lundi.",
+            "translation": "Сегодня понедельник.",
+            "picture": "📅"
+          },
+          {
+            "text": "Samedi, je dors.",
+            "translation": "В субботу я сплю.",
+            "picture": "😴"
+          },
+          {
+            "text": "À demain !",
+            "translation": "До завтра!",
+            "picture": "👋"
+          }
+        ],
+        "reading": {
+          "title": "Встреча",
+          "lines": [
+            {
+              "text": "Tu es libre mardi ?",
+              "translation": "Ты свободен во вторник?"
+            },
+            {
+              "text": "Non, le mardi, j'ai un cours.",
+              "translation": "Нет, по вторникам у меня урок."
+            },
+            {
+              "text": "Et dimanche ?",
+              "translation": "А в воскресенье?"
+            },
+            {
+              "text": "Parfait ! À dimanche !",
+              "translation": "Отлично! До воскресенья!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "J'aime: мне нравится",
+      "content": "# J'aime: мне нравится\n\n## Глаголы на -er\n\nТаких большинство, и они меняются одинаково:\n\n| Кто | aimer | Как читать |\n| --- | --- | --- |\n| j' | aime | жэм |\n| tu | aimes | тю эм |\n| il, elle | aime | эм |\n| nous | aimons | нуз эмо́н |\n| vous | aimez | вуз эмэ́ |\n| ils, elles | aiment | ильз эм |\n\nОкончания **-e, -es, -ent** не читаются!\n\n## Что после aimer\n\n- Предмет с артиклем: *J'aime **le** café, **la** musique, **les** chats.*\n- Действие без артикля: *J'aime **danser**.*\n\nАртикль остаётся и при отрицании: *Je n'aime pas **le** café.*\n\n## Насколько\n\n| Фраза | Перевод |\n| --- | --- |\n| J'adore | обожаю |\n| J'aime beaucoup | очень люблю |\n| J'aime bien | нравится |\n| Je n'aime pas beaucoup | не очень |\n| Je déteste | терпеть не могу |\n\nО людях осторожно: *Je t'aime* значит «Я тебя люблю», а *Je t'aime bien* просто «Ты мне нравишься», по-дружески.\n\n## Я тоже\n\n- *J'aime le thé.* **Moi aussi.** Я тоже.\n- *Je n'aime pas le thé.* **Moi non plus.** Я тоже нет.",
+      "words": [
+        {
+          "word": "la musique",
+          "translation": "музыка",
+          "picture": "🎵"
+        },
+        {
+          "word": "le foot",
+          "translation": "футбол",
+          "picture": "⚽"
+        },
+        {
+          "word": "lire",
+          "translation": "читать",
+          "picture": "📖"
+        },
+        {
+          "word": "danser",
+          "translation": "танцевать",
+          "picture": "💃"
+        },
+        {
+          "word": "aussi",
+          "translation": "тоже",
+          "picture": "➕"
+        },
+        {
+          "word": "mais",
+          "translation": "но",
+          "picture": "↔️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "J'aime ___ café.",
+            "options": [
+              "le",
+              "du",
+              "de"
+            ],
+            "correct": 0,
+            "explanation": "После aimer артикль le."
+          },
+          {
+            "text": "Vous ___ danser ?",
+            "options": [
+              "aimez",
+              "aimes",
+              "aime"
+            ],
+            "correct": 0,
+            "explanation": "Вы: vous aimez."
+          },
+          {
+            "text": "Как сказать «Я не люблю холод»?",
+            "options": [
+              "J'aime ne pas le froid.",
+              "Je n'aime pas le froid.",
+              "Je n'aime le froid pas."
+            ],
+            "correct": 1,
+            "explanation": "Ne и pas вокруг глагола."
+          },
+          {
+            "text": "Что сильнее всего?",
+            "options": [
+              "J'adore",
+              "J'aime beaucoup",
+              "J'aime bien"
+            ],
+            "correct": 0,
+            "explanation": "Adorer: обожать."
+          },
+          {
+            "text": "J'aime lire. Вы тоже:",
+            "options": [
+              "Merci.",
+              "Moi non plus.",
+              "Moi aussi."
+            ],
+            "correct": 2,
+            "explanation": "Aussi: тоже."
+          },
+          {
+            "text": "Какое окончание не читается в ils aiment?",
+            "options": [
+              "-ent",
+              "ils",
+              "ai"
+            ],
+            "correct": 0,
+            "explanation": "Aiment звучит «эм»."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Люблю и не люблю",
+          "description": "Напишите пять вещей, которые вы любите, и три, которые нет. Используйте j'adore, j'aime bien и je n'aime pas. Задайте два вопроса другу.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "queen",
+        "friend": "paint",
+        "bubble": "*J'adore* le chocolat !",
+        "lead": "Рассказываем, что любим и чего не любим.",
+        "rule": [
+          {
+            "left": "j'adore",
+            "right": "обожаю"
+          },
+          {
+            "left": "j'aime",
+            "right": "люблю"
+          },
+          {
+            "left": "je n'aime pas",
+            "right": "не люблю"
+          },
+          {
+            "left": "je déteste",
+            "right": "терпеть не могу"
+          }
+        ],
+        "note": "После aimer всегда le, la, les: J'aime le café.",
+        "examples": [
+          {
+            "text": "J'aime la musique.",
+            "translation": "Я люблю музыку.",
+            "picture": "🎵"
+          },
+          {
+            "text": "Je n'aime pas le froid.",
+            "translation": "Я не люблю холод.",
+            "picture": "🥶"
+          },
+          {
+            "text": "Tu aimes danser ?",
+            "translation": "Ты любишь танцевать?",
+            "picture": "💃"
+          }
+        ],
+        "reading": {
+          "title": "Вкусы",
+          "lines": [
+            {
+              "text": "Tu aimes le foot ?",
+              "translation": "Ты любишь футбол?"
+            },
+            {
+              "text": "Oui, beaucoup ! Et toi ?",
+              "translation": "Да, очень! А ты?"
+            },
+            {
+              "text": "Pas beaucoup. J'aime lire.",
+              "translation": "Не очень. Я люблю читать."
+            },
+            {
+              "text": "Mon chien aussi aime les livres. Il a mangé Victor Hugo !",
+              "translation": "Моя собака тоже любит книги. Она съела Виктора Гюго!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест A0",
+      "content": "# Итоговый тест A0\n\nПосле трёх ошибок тест начнётся заново. Можно вернуться к урокам и повторить.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–3 | звуки, приветствия, числа |\n| 4–5 | je suis, ne … pas, страны |\n| 6–7 | le, la, les, un, une, des |\n| 8–9 | mon, ma, mes и цвета |\n| 10–11 | j'ai и заказ в кафе |\n| 12–14 | il y a, дни, j'aime |\n\nПосле теста вы сможете представиться, рассказать о семье и заказать обед во французском кафе.",
+      "words": [
+        {
+          "word": "prêt",
+          "translation": "готовый",
+          "picture": "💪"
+        },
+        {
+          "word": "facile",
+          "translation": "лёгкий",
+          "picture": "🪶"
+        },
+        {
+          "word": "difficile",
+          "translation": "трудный",
+          "picture": "🧗"
+        },
+        {
+          "word": "la question",
+          "translation": "вопрос",
+          "picture": "❓"
+        },
+        {
+          "word": "la réponse",
+          "translation": "ответ",
+          "picture": "💬"
+        },
+        {
+          "word": "bravo",
+          "translation": "молодец",
+          "picture": "👏"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "Как читается oi в слове moi?",
+            "options": [
+              "уа",
+              "ой",
+              "и"
+            ],
+            "correct": 0,
+            "explanation": "Moi: «муа»."
+          },
+          {
+            "text": "Что сказать вечером при встрече?",
+            "options": [
+              "Bonne nuit",
+              "Au revoir",
+              "Bonsoir"
+            ],
+            "correct": 2,
+            "explanation": "Bonne nuit говорят перед сном."
+          },
+          {
+            "text": "Comment tu t'appelles ?",
+            "options": [
+              "Je m'appelle Léa.",
+              "J'ai dix ans.",
+              "Ça va bien."
+            ],
+            "correct": 0,
+            "explanation": "Спросили имя."
+          },
+          {
+            "text": "Trois et quatre font…",
+            "options": [
+              "huit",
+              "six",
+              "sept"
+            ],
+            "correct": 2,
+            "explanation": "3 + 4 = 7."
+          },
+          {
+            "text": "Vous ___ professeur ?",
+            "options": [
+              "es",
+              "est",
+              "êtes"
+            ],
+            "correct": 2,
+            "explanation": "Вы: vous êtes."
+          },
+          {
+            "text": "Je ___ suis pas grand.",
+            "options": [
+              "non",
+              "n'",
+              "ne"
+            ],
+            "correct": 2,
+            "explanation": "Ne … pas, перед согласной полная форма."
+          },
+          {
+            "text": "J'habite ___ Tachkent.",
+            "options": [
+              "à",
+              "au",
+              "en"
+            ],
+            "correct": 0,
+            "explanation": "Перед городом à."
+          },
+          {
+            "text": "___ chaise",
+            "options": [
+              "un",
+              "une",
+              "le"
+            ],
+            "correct": 1,
+            "explanation": "Chaise женского рода."
+          },
+          {
+            "text": "___ enfants",
+            "options": [
+              "les",
+              "l'",
+              "la"
+            ],
+            "correct": 0,
+            "explanation": "Детей много."
+          },
+          {
+            "text": "C'est ___ père.",
+            "options": [
+              "mon",
+              "mes",
+              "ma"
+            ],
+            "correct": 0,
+            "explanation": "Père мужского рода."
+          },
+          {
+            "text": "La voiture est ___.",
+            "options": [
+              "blancs",
+              "blanc",
+              "blanche"
+            ],
+            "correct": 2,
+            "explanation": "Voiture женского рода."
+          },
+          {
+            "text": "Как сказать «чёрный кот»?",
+            "options": [
+              "un noir chat",
+              "un chat noir",
+              "une chat noire"
+            ],
+            "correct": 1,
+            "explanation": "Цвет после предмета."
+          },
+          {
+            "text": "Elle ___ quinze ans.",
+            "options": [
+              "a",
+              "est",
+              "as"
+            ],
+            "correct": 0,
+            "explanation": "Возраст с avoir."
+          },
+          {
+            "text": "Je n'ai pas ___ chien.",
+            "options": [
+              "le",
+              "un",
+              "de"
+            ],
+            "correct": 2,
+            "explanation": "После pas ставим de."
+          },
+          {
+            "text": "J'ai faim. Что предложить?",
+            "options": [
+              "De l'eau",
+              "Du pain",
+              "Une chaise"
+            ],
+            "correct": 1,
+            "explanation": "Faim: голод."
+          },
+          {
+            "text": "Как попросить счёт?",
+            "options": [
+              "L'addition, s'il vous plaît.",
+              "L'école, s'il vous plaît.",
+              "Ça va ?"
+            ],
+            "correct": 0,
+            "explanation": "Addition: счёт."
+          },
+          {
+            "text": "___ un chat dans la cuisine.",
+            "options": [
+              "Il y a",
+              "Il a",
+              "Il est"
+            ],
+            "correct": 0,
+            "explanation": "Есть, имеется."
+          },
+          {
+            "text": "Le livre est ___ la table (на столе).",
+            "options": [
+              "sous",
+              "sur",
+              "dans"
+            ],
+            "correct": 1,
+            "explanation": "Sur: на."
+          },
+          {
+            "text": "После jeudi идёт:",
+            "options": [
+              "mercredi",
+              "vendredi",
+              "samedi"
+            ],
+            "correct": 1,
+            "explanation": "Четверг, пятница."
+          },
+          {
+            "text": "Nous ___ la musique.",
+            "options": [
+              "aime",
+              "aimez",
+              "aimons"
+            ],
+            "correct": 2,
+            "explanation": "Мы: nous aimons."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Это я",
+          "description": "Напишите рассказ о себе из десяти предложений: имя, город, возраст, семья, что у вас есть, что вы любите и чего не любите.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "*Allez* ! Tu peux le faire !",
+        "lead": "20 вопросов обо всём, что вы узнали.",
+        "rule": [
+          {
+            "left": "20 вопросов",
+            "right": "20 минут"
+          },
+          {
+            "left": "3 жизни",
+            "right": "не спешите"
+          },
+          {
+            "left": "дальше",
+            "right": "уровень A1"
+          }
+        ],
+        "note": "Ищите подсказку: кто это, какой род, один или много.",
+        "examples": [
+          {
+            "text": "Je suis prêt !",
+            "translation": "Я готов!",
+            "picture": "💪"
+          },
+          {
+            "text": "C'est facile.",
+            "translation": "Это легко.",
+            "picture": "🪶"
+          },
+          {
+            "text": "Bravo !",
+            "translation": "Молодец!",
+            "picture": "👏"
+          }
+        ],
+        "reading": {
+          "title": "Мой рассказ",
+          "lines": [
+            {
+              "text": "Bonjour ! Je m'appelle Léa et j'habite à Lyon.",
+              "translation": "Привет! Меня зовут Леа, и я живу в Лионе."
+            },
+            {
+              "text": "J'ai vingt ans et un chat noir.",
+              "translation": "Мне двадцать лет, и у меня чёрный кот."
+            },
+            {
+              "text": "J'aime la musique et le café au lait.",
+              "translation": "Я люблю музыку и кофе с молоком."
+            },
+            {
+              "text": "Aujourd'hui, c'est dimanche et je suis prête pour le test !",
+              "translation": "Сегодня воскресенье, и я готова к тесту!"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

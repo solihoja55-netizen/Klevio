@@ -1,12 +1,12 @@
 // Запуск: npm run import-translations -- english-a0 uz
-// Загружает перевод уроков из backend/content/translations. english-all и spanish-all загружают
+// Загружает перевод уроков из backend/content/translations. english-all, spanish-all и french-all загружают
 // все переводы на этот язык, которые уже есть. Повторный запуск обновляет перевод.
-// Русские уроки, прогресс и попытки не меняются
+// Урок без перевода остаётся на русском. Русские уроки, прогресс и попытки не меняются
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { importTranslation } from '../services/translationImportService.js';
 import { lessonFileSchema } from '../validators/lessonFileValidator.js';
-import { findDifferences, translationFileSchema } from '../validators/translationFileValidator.js';
+import { findFileDifferences, translationFileSchema } from '../validators/translationFileValidator.js';
 import { chooseFiles, makeFileError, readLessonFile } from './lessonFiles.js';
 
 async function readPair(name, locale) {
@@ -15,7 +15,7 @@ async function readPair(name, locale) {
   const translation = await readLessonFile(name, translationFileSchema, path);
   const problems = [
     ...(translation.locale === locale ? [] : [`locale: нужен ${locale}`]),
-    ...findDifferences(original, translation),
+    ...findFileDifferences(original, translation),
   ];
   if (problems.length > 0) {
     throw makeFileError(path, problems);

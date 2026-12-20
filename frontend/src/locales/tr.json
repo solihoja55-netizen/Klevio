@@ -269,7 +269,7 @@
         },
         {
           "question": "Hangi seviyeden başlamalıyım?",
-          "answer": "Diller A0’dan, yani sıfırdan başlar. Seviyeyi kendiniz seçebilirsiniz. Diğer kurslarda seviye yoktur: ilk dersten başlayın."
+          "answer": "Diller sıfırdan başlar. Seviyeyi kendiniz seçebilirsiniz. Diğer kurslarda seviye yoktur: ilk dersten başlayın."
         },
         {
           "question": "Tüm canlarımı kaybedersem ne olur?",
@@ -314,9 +314,7 @@
     "other": "Diğer kurslar",
     "languages": "Dil",
     "levels": "Seviyeler",
-    "chooseLevel": "Merdivende açık bir seviye seçin.",
     "allSoon": "Dersler hazırlanıyor, bu yüzden seviyeler şimdilik kapalı.",
-    "levelSoon": "{level} seviyesi hazırlanıyor, henüz açılamaz.",
     "tracks": {
       "en": {
         "name": "İngilizce",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Sıfırdan başlıyorum",
-      "A1": "Bazı kelimeleri biliyorum",
-      "A2": "Basit cümlelerle konuşuyorum",
-      "B1": "Kendimi ve planlarımı anlatıyorum",
-      "B2": "Birçok konuda rahatça konuşuyorum",
-      "C1": "Doğru ve güzel konuşmak istiyorum"
+      "A0": {
+        "name": "Yeni başlıyorum",
+        "about": "Harflerle ve ilk kelimelerle başlayacağım"
+      },
+      "A1": {
+        "name": "Birkaç basit kelime biliyorum",
+        "about": "Selam veriyor, sayıyor, eşyaları söylüyorum"
+      },
+      "A2": {
+        "name": "Basit bir sohbeti sürdürebilirim",
+        "about": "Kendimden, ailemden ve planlarımdan söz ediyorum"
+      },
+      "B1": {
+        "name": "Farklı konuları konuşabilirim",
+        "about": "Hikâyeler ve fikrimi anlatıyorum"
+      },
+      "B2": {
+        "name": "Çoğu konuyu ayrıntılı tartışabilirim",
+        "about": "Tartışıyor, mektup ve deneme yazıyorum"
+      },
+      "C1": {
+        "name": "Neredeyse akıcı konuşuyorum",
+        "about": "Doğru ve güzel konuşmak istiyorum"
+      }
+    },
+    "replies": {
+      "start": "Harika! En baştan başlayalım.",
+      "good": "Güzel seçim!",
+      "soon": "Bu dersler hazırlanıyor. Başka bir seviye seçin."
     }
   },
   "course": {
@@ -478,6 +499,7 @@
       "normal": "Normal",
       "slow": "Yavaş",
       "details": "Ayrıntılı açıklama",
+      "letters": "Dersin harfleri",
       "alphabet": "Alfabenin tamamı",
       "alphabetHint": "Duymak için harfe basın."
     },

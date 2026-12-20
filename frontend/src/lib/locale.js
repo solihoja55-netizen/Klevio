@@ -1,4 +1,5 @@
 import { DATE_FORMATS } from './intlData';
+import { replaceLevel } from './levels';
 import { DEFAULT_LOCALE, getDirection } from './locales';
 
 const MAX_FOUND_NAMES = 30; // названия уходят в адрес запроса, он не должен быть слишком длинным
@@ -62,9 +63,11 @@ export function createLocale(code, ui) {
   }
 
   // Разделы, курсы и товары лежат в базе на русском. Переводим только названия из seed:
-  // если админ изменил название, в словаре его нет, и показываем текст админа
+  // если админ изменил название, в словаре его нет, и показываем текст админа.
+  // Код уровня (A0) видит только админ, ученику вместо него пишем «Я новичок»
   function getName(text) {
-    return ui.names[text] ?? text;
+    const name = ui.names[text] ?? text;
+    return ui.admin || !name ? name : replaceLevel(name, ui.category.languageLevels);
   }
 
   // Для поиска o‘zbek, oʻzbek и o'zbek — одно и то же, как и español с espanol.
@@ -142,9 +145,8 @@ export function createLocale(code, ui) {
     matches,
     // Русские названия, перевод которых подходит под поиск: сервер ищет только по базе
     findNames: (query) =>
-      Object.entries(ui.names)
-        .filter(([original, name]) => name !== original && matches(name, query))
-        .map(([original]) => original)
+      Object.keys(ui.names)
+        .filter((original) => getName(original) !== original && matches(getName(original), query))
         .slice(0, MAX_FOUND_NAMES),
     formatLocation,
     translateLocations,

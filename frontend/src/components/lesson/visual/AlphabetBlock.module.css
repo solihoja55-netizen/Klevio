@@ -52,10 +52,18 @@
   color: var(--soft);
 }
 
+/* Букв мало: они делят всю строку поровну */
+.few {
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+}
+
 /* Ширина самого блока, а не экрана: рядом бывает меню кабинета */
 @container (min-width: 600px) {
   .letters {
-    grid-template-columns: repeat(9, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .letters:not(.few) {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
   }
 }

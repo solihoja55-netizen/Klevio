@@ -1,11 +1,11 @@
 import mongoose from 'mongoose';
 import { Course } from '../models/Course.js';
-import { Lesson } from '../models/Lesson.js';
+import { Lesson, notArchived } from '../models/Lesson.js';
 import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
-import { getTitle, getTranslation, titleFields } from '../utils/translations.js';
+import { getStudentTitle, getTranslation, titleFields } from '../utils/translations.js';
 import {
   findVisibleCourse,
   onlyStudentCourses,
@@ -13,15 +13,39 @@ import {
   withCategories,
 } from './courseService.js';
 
+// Что открыто ученику. lessons — все уроки курса по порядку, вместе с архивными.
+// Открыты пройденные уроки, все уроки перед самым дальним пройденным и один следующий после него.
+// Поэтому новые уроки в начале курса не закрывают дорогу дальше.
+// Архивный урок тоже показывает, докуда ученик дошёл, но сам не открыт
+function findOpenLessons(progress, lessons) {
+  const isDone = (lesson) => isLessonCompleted(progress, lesson._id);
+  const last = lessons.findLastIndex(isDone);
+  const current = lessons.filter(({ isArchived }) => !isArchived);
+
+  // Если дальше уроков нет, зовём на пропущенный. null: курс закончен
+  const next =
+    lessons.slice(last + 1).find(({ isArchived }) => !isArchived) ??
+    current.find((lesson) => !isDone(lesson)) ??
+    null;
+  const before = lessons.slice(0, last + 1);
+  return {
+    current,
+    next,
+    open: current.filter((lesson) => lesson === next || before.includes(lesson)),
+  };
+}
+
 // Считаем только по урокам, которые сейчас есть в курсе
-function buildProgress(progress, lessonIds) {
-  const done = new Set(progress.completedLessons.map(String));
-  const completedLessons = lessonIds.filter((id) => done.has(String(id)));
-  const total = lessonIds.length;
+function buildProgress(progress, lessons) {
+  const { current, next, open } = findOpenLessons(progress, lessons);
+  const completedLessons = current
+    .filter((lesson) => isLessonCompleted(progress, lesson._id))
+    .map((lesson) => lesson._id);
+  const total = current.length;
 
   return {
-    // Первый непройденный урок. Он и пройденные открыты, остальные закрыты. null: курс закончен
-    nextLessonId: lessonIds.find((id) => !done.has(String(id))) ?? null,
+    nextLessonId: next?._id ?? null,
+    openLessonIds: open.map((lesson) => lesson._id),
     courseId: progress.courseId,
     startedAt: progress.startedAt,
     completedLessons,
@@ -32,11 +56,10 @@ function buildProgress(progress, lessonIds) {
 }
 
 async function withPercent(progress) {
-  const lessons = await Lesson.find({ courseId: progress.courseId }).select('_id').sort({ order: 1, _id: 1 });
-  return buildProgress(
-    progress,
-    lessons.map((lesson) => lesson._id),
-  );
+  const lessons = await Lesson.find({ courseId: progress.courseId })
+    .select('isArchived')
+    .sort({ order: 1, _id: 1 });
+  return buildProgress(progress, lessons);
 }
 
 // created: true, если курс начат сейчас, false, если был начат раньше
@@ -69,16 +92,10 @@ export function isLessonCompleted(progress, lessonId) {
   return progress.completedLessons.some((id) => id.equals(lessonId));
 }
 
-// Следующий урок открывается только после прошлого. Пройденные можно повторять.
-// progress здесь — ответ withPercent
-function isLessonOpen(progress, lessonId) {
-  return progress.nextLessonId?.equals(lessonId) || isLessonCompleted(progress, lessonId);
-}
-
 // Урок открыт, если курс сейчас опубликован, пользователь его начал и прошёл прошлые уроки.
 // Через эту проверку идут урок, тест, заметка, избранное и домашняя работа
 export async function getLessonForStudent(userId, lessonId) {
-  const lesson = await Lesson.findById(lessonId);
+  const lesson = await Lesson.findOne({ _id: lessonId, ...notArchived() });
   const isOpen =
     lesson &&
     (await Course.exists({ _id: lesson.courseId, status: 'published', ...onlyStudentCourses() }));
@@ -92,7 +109,8 @@ export async function getLessonForStudent(userId, lessonId) {
   if (!progress) {
     throw courseNotStarted(lesson.courseId);
   }
-  if (!isLessonOpen(await withPercent(progress), lesson._id)) {
+  const { openLessonIds } = await withPercent(progress);
+  if (!openLessonIds.some((id) => id.equals(lesson._id))) {
     throw new AppError(403, 'LESSON_LOCKED', 'Сначала пройдите прошлый урок', {
       courseId: lesson.courseId,
     });
@@ -101,7 +119,7 @@ export async function getLessonForStudent(userId, lessonId) {
   return { lesson, progress };
 }
 
-// Все уроки, которые ученику сейчас открыты: пройденные и следующий. Курсы идут от нового к старому.
+// Все уроки, которые ученику сейчас открыты. Курсы идут от нового к старому.
 // locale: язык названий. withWords: нужны и слова. courseId: только этот курс
 export async function listOpenLessons(userId, { locale = 'ru', withWords = false, courseId } = {}) {
   const fields = withWords ? `words translations.${locale}.words` : '';
@@ -117,7 +135,7 @@ export async function listOpenLessons(userId, { locale = 'ru', withWords = false
       ...onlyStudentCourses(),
     }),
     Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
-      .select(`courseId ${titleFields(locale)} ${fields}`)
+      .select(`courseId isArchived ${titleFields(locale)} ${fields}`)
       .sort({ order: 1, _id: 1 }),
   ]);
   const courses = await withCategories(found);
@@ -129,18 +147,15 @@ export async function listOpenLessons(userId, { locale = 'ru', withWords = false
     }
     const { _id, title, track, category } = course;
     const own = lessons.filter((lesson) => lesson.courseId.equals(progress.courseId));
-    const next = own.find((lesson) => !isLessonCompleted(progress, lesson._id));
-    return own
-      .filter((lesson) => lesson === next || isLessonCompleted(progress, lesson._id))
-      .map((lesson) => ({
-        lesson: {
-          _id: lesson._id,
-          title: getTitle(lesson, locale),
-          ...(withWords && { words: getTranslation(lesson, locale)?.words ?? lesson.words }),
-        },
-        course: { _id, title, track, category },
-        isCompleted: lesson !== next,
-      }));
+    return findOpenLessons(progress, own).open.map((lesson) => ({
+      lesson: {
+        _id: lesson._id,
+        title: getStudentTitle(lesson, locale),
+        ...(withWords && { words: getTranslation(lesson, locale)?.words ?? lesson.words }),
+      },
+      course: { _id, title, track, category },
+      isCompleted: isLessonCompleted(progress, lesson._id),
+    }));
   });
 }
 
@@ -189,7 +204,7 @@ export async function listMyCourses(userId, locale) {
   const [found, lessons] = await Promise.all([
     Course.find({ _id: mongoose.trusted({ $in: courseIds }), ...visibleToStudents() }),
     Lesson.find({ courseId: mongoose.trusted({ $in: courseIds }) })
-      .select('courseId')
+      .select('courseId isArchived')
       .sort({ order: 1, _id: 1 }),
   ]);
   const courses = await withCategories(found, locale);
@@ -199,9 +214,7 @@ export async function listMyCourses(userId, locale) {
     if (!course) {
       return [];
     }
-    const lessonIds = lessons
-      .filter((lesson) => lesson.courseId.equals(progress.courseId))
-      .map((lesson) => lesson._id);
-    return [{ course, progress: buildProgress(progress, lessonIds) }];
+    const own = lessons.filter((lesson) => lesson.courseId.equals(progress.courseId));
+    return [{ course, progress: buildProgress(progress, own) }];
   });
 }

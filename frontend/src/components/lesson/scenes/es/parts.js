@@ -122,7 +122,7 @@ export function Fan({ x, y, scale = 1, color = '#e0334f' }) {
 }
 
 // Гирлянда из флажков на всю ширину: слева провисает вниз, справа поднимается вверх
-export function Garland({ y }) {
+export function Garland({ y, colors = FIESTA }) {
   return (
     <>
       <path d={`M0 ${y}q160 34 320 0t320 0`} stroke="#fff" strokeWidth="3" fill="none" />
@@ -130,7 +130,7 @@ export function Garland({ y }) {
         const x = 14 + i * 40;
         // Округляем: у сервера и браузера последние знаки синуса могут отличаться
         const flagY = (y + 17 * Math.sin((Math.PI * x) / 320)).toFixed(2);
-        return <path key={i} d={`M${x} ${flagY}h26v24l-13-8-13 8z`} fill={FIESTA[i % 4]} />;
+        return <path key={i} d={`M${x} ${flagY}h26v24l-13-8-13 8z`} fill={colors[i % 4]} />;
       })}
     </>
   );

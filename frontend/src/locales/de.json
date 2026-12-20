@@ -269,7 +269,7 @@
         },
         {
           "question": "Mit welchem Niveau soll ich anfangen?",
-          "answer": "Sprachen beginnen bei A0, also ganz bei null. Das Niveau kannst du selbst wählen. Andere Kurse haben keine Niveaus: Fang einfach mit der ersten Lektion an."
+          "answer": "Sprachen beginnen ganz bei null. Das Niveau kannst du selbst wählen. Andere Kurse haben keine Niveaus: Fang einfach mit der ersten Lektion an."
         },
         {
           "question": "Was passiert, wenn ich alle Leben verliere?",
@@ -314,9 +314,7 @@
     "other": "Andere Kurse",
     "languages": "Sprache",
     "levels": "Niveaus",
-    "chooseLevel": "Wähle ein offenes Niveau auf der Treppe.",
     "allSoon": "Die Lektionen sind noch in Arbeit, deshalb sind die Niveaus noch geschlossen.",
-    "levelSoon": "Niveau {level} ist noch in Arbeit und lässt sich noch nicht öffnen.",
     "tracks": {
       "en": {
         "name": "Englisch",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "Ich fange bei null an",
-      "A1": "Ich kenne einzelne Wörter",
-      "A2": "Ich spreche in einfachen Sätzen",
-      "B1": "Ich erzähle von mir und meinen Plänen",
-      "B2": "Ich spreche sicher über viele Themen",
-      "C1": "Ich möchte genau und schön sprechen"
+      "A0": {
+        "name": "Ich bin Anfänger",
+        "about": "Ich beginne mit Buchstaben und ersten Wörtern"
+      },
+      "A1": {
+        "name": "Ich kenne ein paar einfache Wörter",
+        "about": "Ich grüße, zähle und benenne Dinge"
+      },
+      "A2": {
+        "name": "Ich kann ein einfaches Gespräch führen",
+        "about": "Ich spreche über mich, Familie und Pläne"
+      },
+      "B1": {
+        "name": "Ich kann über verschiedene Themen reden",
+        "about": "Ich erzähle Geschichten und sage meine Meinung"
+      },
+      "B2": {
+        "name": "Ich kann die meisten Themen ausführlich besprechen",
+        "about": "Ich diskutiere, schreibe Briefe und Aufsätze"
+      },
+      "C1": {
+        "name": "Ich spreche fast fließend",
+        "about": "Ich möchte genau und schön sprechen"
+      }
+    },
+    "replies": {
+      "start": "Super! Wir fangen ganz von vorne an.",
+      "good": "Gute Wahl!",
+      "soon": "Diese Lektionen sind noch in Arbeit. Wähle ein anderes Niveau."
     }
   },
   "course": {
@@ -478,6 +499,7 @@
       "normal": "Normal",
       "slow": "Langsam",
       "details": "Ausführliche Erklärung",
+      "letters": "Buchstaben der Lektion",
       "alphabet": "Das ganze Alphabet",
       "alphabetHint": "Klick auf einen Buchstaben, um ihn zu hören."
     },

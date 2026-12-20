@@ -3,6 +3,7 @@ import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { Flag, hasFlag } from '@/components/course/Flag';
+import { LevelBars } from '@/components/course/LevelBars';
 import { StatusTag } from '@/components/course/StatusTag';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -62,6 +63,14 @@ export function CoursePicker({ onPick, isStarting }) {
       })}
     </div>
   );
+}
+
+// У языков полоски уровня, у шахмат фигура, у остальных курсов эмодзи
+function CourseIcon({ course }) {
+  if (hasFlag(course.track)) {
+    return <LevelBars level={course.level} />;
+  }
+  return isChess(course) ? '♟️' : course.icon;
 }
 
 function CategoryCourses({ category, onPick, isStarting }) {
@@ -142,7 +151,7 @@ function CategoryCourses({ category, onPick, isStarting }) {
               onClick={() => pick(course)}
             >
               <span className={styles.badge} aria-hidden="true">
-                {isChess(course) ? '♟️' : (course.icon ?? course.level)}
+                <CourseIcon course={course} />
               </span>
               <span className={styles.name}>{getName(course.title)}</span>
               <StatusTag isOpen={course.status === 'published'} />

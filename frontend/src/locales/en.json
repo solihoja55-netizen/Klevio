@@ -269,7 +269,7 @@
         },
         {
           "question": "Which level should I start with?",
-          "answer": "Languages start at A0, which means from zero. You can choose your own level. Other courses have no levels: just start with the first lesson."
+          "answer": "Languages start from zero. You can choose your own level. Other courses have no levels: just start with the first lesson."
         },
         {
           "question": "What happens if I lose all my lives?",
@@ -314,9 +314,7 @@
     "other": "Other courses",
     "languages": "Language",
     "levels": "Levels",
-    "chooseLevel": "Choose an open level on the stairs.",
     "allSoon": "The lessons are still being prepared, so the levels are closed for now.",
-    "levelSoon": "Level {level} is still being prepared, you cannot open it yet.",
     "tracks": {
       "en": {
         "name": "English",
@@ -340,12 +338,35 @@
       }
     },
     "languageLevels": {
-      "A0": "I’m starting from zero",
-      "A1": "I know some words",
-      "A2": "I speak in simple phrases",
-      "B1": "I can talk about myself and my plans",
-      "B2": "I discuss many topics freely",
-      "C1": "I want to speak precisely and beautifully"
+      "A0": {
+        "name": "I’m a beginner",
+        "about": "I’ll start with letters and first words"
+      },
+      "A1": {
+        "name": "I know a few simple words",
+        "about": "I can say hello, count and name things"
+      },
+      "A2": {
+        "name": "I can keep up a simple conversation",
+        "about": "I talk about myself, my family and plans"
+      },
+      "B1": {
+        "name": "I can discuss different topics",
+        "about": "I tell stories and share my opinion"
+      },
+      "B2": {
+        "name": "I can discuss most topics in detail",
+        "about": "I debate and write letters and essays"
+      },
+      "C1": {
+        "name": "I speak almost fluently",
+        "about": "I want to speak precisely and beautifully"
+      }
+    },
+    "replies": {
+      "start": "Great! Let’s start from the very beginning.",
+      "good": "Good choice!",
+      "soon": "These lessons are still being prepared. Choose another level."
     }
   },
   "course": {
@@ -478,6 +499,7 @@
       "normal": "Normal",
       "slow": "Slow",
       "details": "Detailed explanation",
+      "letters": "Letters of the lesson",
       "alphabet": "The whole alphabet",
       "alphabetHint": "Press a letter to hear it."
     },

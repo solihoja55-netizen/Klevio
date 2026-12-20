@@ -1,28 +1,10 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Assignment } from '../models/Assignment.js';
 import { Course } from '../models/Course.js';
-import { Lesson } from '../models/Lesson.js';
+import { Lesson, notArchived } from '../models/Lesson.js';
 import { Test } from '../models/Test.js';
+import { getLessonTexts } from '../utils/lessonTexts.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
-
-// Только тексты урока, в одинаковом виде для файла и для базы
-function getTexts({ title, content = '', images = [], words = [], visual = null }, test, assignments) {
-  const texts = {
-    title,
-    content,
-    images,
-    words,
-    visual,
-    questions: test?.questions.map(({ text, options, correct, explanation = '' }) => ({
-      text,
-      options,
-      correct,
-      explanation,
-    })),
-    assignments: assignments.map((item) => ({ title: item.title, description: item.description })),
-  };
-  return JSON.parse(JSON.stringify(texts)); // убирает undefined и служебные поля Mongoose
-}
 
 // Записывает перевод рядом с оригиналом. timestamps: сам урок не изменился
 function saveTranslation(Model, { _id }, locale, texts) {
@@ -34,7 +16,7 @@ function saveTranslation(Model, { _id }, locale, texts) {
 }
 
 // Оба файла уже проверены. Всё в одной транзакции: половины перевода в базе не останется.
-// Урок ищем по номеру и русскому названию. Если его текст в базе другой, перевод к нему не подходит
+// Урок ищем по русскому названию, в файле перевода это original. Если его текст в базе другой, перевод к нему не подходит
 export async function importTranslation({ original, translation }) {
   const { locale } = translation;
   const { track, level } = original.course;
@@ -46,23 +28,23 @@ export async function importTranslation({ original, translation }) {
     }
 
     const skipped = [];
-    if (course.description === original.course.description) {
-      const { description } = translation.course;
+    const { description } = translation.course;
+    if (description && course.description === original.course.description) {
       await saveTranslation(Course, course, locale, { description });
-    } else {
+    } else if (description) {
       skipped.push('описание курса');
     }
 
-    const lessons = await Lesson.find({ courseId: course._id });
+    const lessons = await Lesson.find({ courseId: course._id, ...notArchived() });
     let saved = 0;
-    for (const [i, source] of original.lessons.entries()) {
-      const lesson = lessons.find(({ order, title }) => order === i + 1 && title === source.title);
-      const isSaved =
-        lesson && (await saveLesson(lesson, source, translation.lessons[i], locale));
+    for (const translated of translation.lessons) {
+      const source = original.lessons.find(({ title }) => title === translated.original);
+      const lesson = lessons.find(({ title }) => title === source.title);
+      const isSaved = lesson && (await saveLesson(lesson, source, translated, locale));
       if (isSaved) {
         saved += 1;
       } else {
-        skipped.push(`урок ${i + 1} «${source.title}»`);
+        skipped.push(`урок «${source.title}»`);
       }
     }
     return { title: course.title, saved, skipped };
@@ -74,8 +56,8 @@ async function saveLesson(lesson, source, translated, locale) {
   const test = await Test.findOne({ lessonId: lesson._id });
   const assignments = await Assignment.find({ lessonId: lesson._id }).sort({ _id: 1 });
   const isSame = isDeepStrictEqual(
-    getTexts(lesson.toJSON(), test?.toJSON(), assignments),
-    getTexts(source, source.test, source.assignments),
+    getLessonTexts(lesson.toJSON(), test?.toJSON(), assignments),
+    getLessonTexts(source, source.test, source.assignments),
   );
   if (!isSame) {
     return false;

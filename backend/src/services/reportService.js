@@ -105,7 +105,7 @@ async function getCourses() {
           localField: '_id',
           foreignField: 'courseId',
           as: 'lessons',
-          pipeline: [{ $project: { _id: 1 } }],
+          pipeline: [{ $match: { isArchived: { $ne: true } } }, { $project: { _id: 1 } }],
         },
       },
       {

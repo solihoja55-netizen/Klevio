@@ -2,7 +2,30 @@ import { Assignment } from '../models/Assignment.js';
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { Test } from '../models/Test.js';
+import { getLessonHash } from '../utils/lessonTexts.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
+
+// Создаёт уроки с тестами и заданиями. items: [{ source — урок из файла, order }].
+// Вызывать внутри транзакции
+export async function insertLessons(courseId, items) {
+  const created = await Lesson.insertMany(
+    items.map(({ source: { test, assignments, ...lesson }, order }) => ({
+      ...lesson,
+      courseId,
+      order,
+      importHash: getLessonHash(lesson, test, assignments),
+    })),
+  );
+  await Test.insertMany(
+    items.map(({ source }, i) => ({ ...source.test, lessonId: created[i]._id })),
+  );
+  await Assignment.insertMany(
+    items.flatMap(({ source }, i) =>
+      source.assignments.map((assignment) => ({ ...assignment, lessonId: created[i]._id })),
+    ),
+  );
+  return created;
+}
 
 // Создаёт уроки курса вместе с тестами и заданиями. data уже проверена схемой lessonFileSchema.
 // Всё в одной транзакции: при любой ошибке в базе не останется половины курса.
@@ -25,18 +48,9 @@ export async function importLessons({ course: { track, level, description }, les
       { description: course.description.trim() ? course.description : description },
     );
 
-    const created = await Lesson.insertMany(
-      lessons.map(({ test, assignments, ...lesson }, i) => ({
-        ...lesson,
-        courseId: course._id,
-        order: i + 1,
-      })),
-    );
-    await Test.insertMany(lessons.map(({ test }, i) => ({ ...test, lessonId: created[i]._id })));
-    await Assignment.insertMany(
-      lessons.flatMap(({ assignments }, i) =>
-        assignments.map((assignment) => ({ ...assignment, lessonId: created[i]._id })),
-      ),
+    const created = await insertLessons(
+      course._id,
+      lessons.map((source, i) => ({ source, order: i + 1 })),
     );
     return { title: course.title, created: created.length };
   });

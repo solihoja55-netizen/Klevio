@@ -20,6 +20,8 @@ const visualSchema = new Schema(
     lead: String, // о чём урок, одной фразой
     rule: [new Schema({ left: String, right: String }, { _id: false })],
     note: String, // что важно запомнить
+    // Буквы урока. default: undefined — в остальных уроках пустой список не появится
+    letters: { type: [String], default: undefined },
     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
     reading: {
       title: String,
@@ -47,6 +49,9 @@ const lessonSchema = new Schema(
     visual: { type: visualSchema, default: null }, // null: урок показываем обычным текстом
     chessPosition: { type: String, default: null }, // расстановка фигур в формате FEN
     order: { type: Number, required: true }, // номер урока в курсе
+    // Урока больше нет в курсе, но ученики его проходили. Ученикам он не виден
+    isArchived: { type: Boolean, default: false },
+    importHash: String, // каким урок пришёл из файла. Отпечаток другой — урок менял админ
     // Растёт при каждом сохранении. По нему видно, что урок не изменили в другой вкладке
     version: { type: Number, default: 1 },
   },
@@ -64,5 +69,10 @@ addTranslations(lessonSchema, {
   words: { type: [wordSchema], default: undefined },
   visual: visualSchema,
 });
+
+// Условие для запросов: уроки, которые сейчас есть в курсе
+export function notArchived() {
+  return { isArchived: mongoose.trusted({ $ne: true }) };
+}
 
 export const Lesson = mongoose.model('Lesson', lessonSchema);

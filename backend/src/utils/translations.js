@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import mongoose from 'mongoose';
+import { TRACK_LEVELS } from './courseOptions.js';
 
 // Перевод хранится в том же документе, но отдельно от русского оригинала:
 // translations: { uz: { title, content, …, isOutdated } }
@@ -66,6 +67,13 @@ export function titleFields(locale) {
 
 export function getTitle(doc, locale) {
   return getTranslation(doc, locale)?.title ?? doc.title;
+}
+
+// Код уровня ученикам не показываем: «Итоговый тест B1» → «Итоговый тест»
+const LEVEL_AT_END = new RegExp(`\\s+(${TRACK_LEVELS.join('|')})$`);
+
+export function getStudentTitle(lesson, locale) {
+  return getTitle(lesson, locale).replace(LEVEL_AT_END, '');
 }
 
 // Для админа: на какие языки переведено и где перевод устарел.

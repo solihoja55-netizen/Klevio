@@ -1,5 +1,6 @@
+import mongoose from 'mongoose';
 import { Course } from '../models/Course.js';
-import { Lesson } from '../models/Lesson.js';
+import { Lesson, notArchived } from '../models/Lesson.js';
 import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
@@ -12,13 +13,14 @@ import { keepReady } from './readinessService.js';
 
 // Список для админа. Содержание не берём: оно большое, а в списке не нужно
 export async function listLessons({ courseId, page, limit }) {
+  const filter = { courseId, ...notArchived() };
   const [lessons, total] = await Promise.all([
-    Lesson.find({ courseId })
+    Lesson.find(filter)
       .select('courseId title order createdAt updatedAt')
       .sort({ order: 1, _id: 1 })
       .skip((page - 1) * limit)
       .limit(limit),
-    Lesson.countDocuments({ courseId }),
+    Lesson.countDocuments(filter),
   ]);
 
   return { lessons, meta: { page, limit, total, pages: Math.ceil(total / limit) } };
@@ -42,7 +44,9 @@ export async function createLesson(data) {
   let { order } = data;
   if (!order) {
     // Номер не указан: ставим урок в конец курса
-    const last = await Lesson.findOne({ courseId: data.courseId }).sort({ order: -1 });
+    const last = await Lesson.findOne({ courseId: data.courseId, ...notArchived() }).sort({
+      order: -1,
+    });
     order = (last?.order ?? 0) + 1;
   }
 
@@ -58,9 +62,12 @@ export async function updateLesson(id, data) {
 
 // Номер урока в курсе, считая с 1. Соседние уроки сдвигаются
 export async function moveLesson(id, position) {
-  const { courseId } = await getLesson(id);
+  const { courseId, isArchived } = await getLesson(id);
+  if (isArchived) {
+    throw new AppError(404, 'LESSON_NOT_FOUND', 'Урок не найден'); // места в курсе у него нет
+  }
   return keepReady(courseId, async () => {
-    await moveInList(Lesson, { courseId }, id, position);
+    await moveInList(Lesson, { courseId, ...notArchived() }, id, position);
     return getLesson(id);
   });
 }
@@ -85,7 +92,8 @@ async function removeLesson(id) {
 
   // Опубликованный курс не должен остаться без уроков
   const isPublished = await Course.exists({ _id: lesson.courseId, status: 'published' });
-  if (isPublished && (await Lesson.countDocuments({ courseId: lesson.courseId })) === 1) {
+  const others = { courseId: lesson.courseId, _id: mongoose.trusted({ $ne: lesson._id }) };
+  if (isPublished && !(await Lesson.exists({ ...others, ...notArchived() }))) {
     throw new AppError(409, 'LAST_LESSON', 'Это последний урок опубликованного курса, удалить его нельзя');
   }
 

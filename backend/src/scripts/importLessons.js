@@ -1,5 +1,5 @@
 // Запуск: npm run import-lessons -- english-a1
-// Загружает готовые уроки из папки backend/content. english-all и spanish-all загружают
+// Загружает готовые уроки из папки backend/content. english-all, spanish-all и french-all загружают
 // все файлы языка, которые уже есть.
 // Если в курсе уже есть хотя бы один урок, курс не меняется
 import mongoose from 'mongoose';
