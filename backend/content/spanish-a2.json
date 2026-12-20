@@ -1,0 +1,5208 @@
+{
+  "course": {
+    "track": "es",
+    "level": "A2",
+    "description": "Вы научитесь рассказывать истории о прошлом, говорить о будущем, давать советы и решать проблемы в поездке."
+  },
+  "lessons": [
+    {
+      "title": "Pretérito perfecto: he hecho",
+      "content": "# Pretérito perfecto: he hecho\n\n## Как построить\n\n**haber** + причастие\n\n| | haber | | причастие |\n| --- | --- | --- | --- |\n| yo | he | -ar | **-ado**: hablado |\n| tú | has | -er | **-ido**: comido |\n| él | ha | -ir | **-ido**: vivido |\n| nosotros | hemos | | |\n| vosotros | habéis | | |\n| ellos | han | | |\n\nПричастие не меняется: *ella ha **llegado**, ellos han **llegado***.\n\n## Когда говорим\n\n1. Время ещё не закончилось: *hoy, esta semana, este año*.\n2. Опыт: *¿**Has estado** en Perú?*\n3. С **ya** и **todavía no**: *Todavía no he terminado.*\n\n## Возвратные\n\n*Me he levantado tarde.* Частица перед *haber*.\n\n## В Латинской Америке\n\nТам чаще говорят в другом прошедшем: *Hoy **comí** pescado*. Оба варианта понятны везде.",
+      "words": [
+        {
+          "word": "hoy",
+          "translation": "сегодня",
+          "picture": "📍"
+        },
+        {
+          "word": "ya",
+          "translation": "уже",
+          "picture": "✅"
+        },
+        {
+          "word": "todavía no",
+          "translation": "ещё не",
+          "picture": "⏳"
+        },
+        {
+          "word": "alguna vez",
+          "translation": "когда-нибудь",
+          "picture": "❓"
+        },
+        {
+          "word": "esta semana",
+          "translation": "на этой неделе",
+          "picture": "🗓️"
+        },
+        {
+          "word": "la experiencia",
+          "translation": "опыт",
+          "picture": "🎒"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Yo ___ comido.",
+            "options": [
+              "he",
+              "has",
+              "ha"
+            ],
+            "correct": 0,
+            "explanation": "Я: he."
+          },
+          {
+            "text": "¿Vosotros ___ llegado?",
+            "options": [
+              "han",
+              "hemos",
+              "habéis"
+            ],
+            "correct": 2,
+            "explanation": "Вы: habéis."
+          },
+          {
+            "text": "Причастие от vivir:",
+            "options": [
+              "vivido",
+              "viviendo",
+              "vivado"
+            ],
+            "correct": 0,
+            "explanation": "-ir: -ido."
+          },
+          {
+            "text": "Как сказать «Я ещё не закончил»?",
+            "options": [
+              "Todavía no he terminado.",
+              "No terminado he.",
+              "He no terminado todavía."
+            ],
+            "correct": 0,
+            "explanation": "Не разделяем he и причастие."
+          },
+          {
+            "text": "Ellas han ___.",
+            "options": [
+              "llegadas",
+              "llegado",
+              "llegados"
+            ],
+            "correct": 1,
+            "explanation": "Причастие не меняется."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Сегодня",
+          "description": "Напишите десять предложений о том, что вы уже сделали сегодня и чего ещё не сделали.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "book",
+        "friend": "globe",
+        "bubble": "Hoy *he leído* tres libros. ¡Y uno era yo!",
+        "lead": "Первое прошедшее время: сегодня, на этой неделе, в жизни.",
+        "rule": [
+          {
+            "left": "yo",
+            "right": "he hablado"
+          },
+          {
+            "left": "tú",
+            "right": "has hablado"
+          },
+          {
+            "left": "él, ella",
+            "right": "ha hablado"
+          },
+          {
+            "left": "nosotros",
+            "right": "hemos hablado"
+          },
+          {
+            "left": "vosotros",
+            "right": "habéis hablado"
+          },
+          {
+            "left": "ellos",
+            "right": "han hablado"
+          }
+        ],
+        "note": "Haber и причастие не разделяются: No he comido, а не He no comido.",
+        "examples": [
+          {
+            "text": "Hoy he trabajado mucho.",
+            "translation": "Сегодня я много работал.",
+            "picture": "💼"
+          },
+          {
+            "text": "¿Has comido ya?",
+            "translation": "Ты уже поел?",
+            "picture": "🍽️"
+          },
+          {
+            "text": "Nunca he estado en Cuba.",
+            "translation": "Я никогда не был на Кубе.",
+            "picture": "🇨🇺"
+          }
+        ],
+        "reading": {
+          "title": "Тортилья",
+          "lines": [
+            {
+              "text": "¿Has cocinado alguna vez?",
+              "translation": "Ты когда-нибудь готовил?"
+            },
+            {
+              "text": "Claro. Esta mañana he preparado una tortilla.",
+              "translation": "Конечно. Сегодня утром я приготовил тортилью."
+            },
+            {
+              "text": "¿Y ha salido bien?",
+              "translation": "И хорошо получилось?"
+            },
+            {
+              "text": "Los bomberos han dicho que olía muy bien.",
+              "translation": "Пожарные сказали, что пахло очень вкусно."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Неправильные причастия: hecho, visto",
+      "content": "# Неправильные причастия: hecho, visto\n\n| Инфинитив | Причастие |\n| --- | --- |\n| hacer | **hecho** |\n| decir | **dicho** |\n| ver | **visto** |\n| escribir | **escrito** |\n| romper | **roto** |\n| abrir | **abierto** |\n| poner | **puesto** |\n| volver | **vuelto** |\n| morir | **muerto** |\n| cubrir | **cubierto** |\n\n## С чёрточкой\n\nЕсли перед *-ido* стоит a, e, o: *leer* → *le**í**do*, *traer* → *tra**í**do*, *oír* → *o**í**do*.\n\n## Причастие как прилагательное\n\nС *haber* не меняется, а с *estar* меняется:\n\n- *He **abierto** la puerta.*\n- *La puerta está **abierta**.*\n\n## Фразы\n\n- *Yo no **he sido**.* Это не я.\n- ***Dicho** y **hecho**.* Сказано, сделано.\n- *¡Bien **hecho**!* Молодец!",
+      "words": [
+        {
+          "word": "hecho",
+          "translation": "сделанный",
+          "picture": "🛠️"
+        },
+        {
+          "word": "visto",
+          "translation": "увиденный",
+          "picture": "👀"
+        },
+        {
+          "word": "dicho",
+          "translation": "сказанный",
+          "picture": "💬"
+        },
+        {
+          "word": "roto",
+          "translation": "сломанный",
+          "picture": "💔"
+        },
+        {
+          "word": "abierto",
+          "translation": "открытый",
+          "picture": "🚪"
+        },
+        {
+          "word": "muerto",
+          "translation": "мёртвый",
+          "picture": "🥀"
+        },
+        {
+          "word": "el jarrón",
+          "translation": "ваза",
+          "picture": "🏺"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¿Qué has ___?",
+            "options": [
+              "hecho",
+              "haciendo",
+              "hacido"
+            ],
+            "correct": 0,
+            "explanation": "Hacer: hecho."
+          },
+          {
+            "text": "He ___ una carta.",
+            "options": [
+              "escribido",
+              "escribiendo",
+              "escrito"
+            ],
+            "correct": 2,
+            "explanation": "Escribir: escrito."
+          },
+          {
+            "text": "Ha ___ el vaso. (разбил)",
+            "options": [
+              "roto",
+              "rotado",
+              "rompido"
+            ],
+            "correct": 0,
+            "explanation": "Romper: roto."
+          },
+          {
+            "text": "Las ventanas están ___.",
+            "options": [
+              "abiertas",
+              "abierto",
+              "abrido"
+            ],
+            "correct": 0,
+            "explanation": "С estar меняется."
+          },
+          {
+            "text": "Yo no he sido значит:",
+            "options": [
+              "Меня там не было.",
+              "Я не был рад.",
+              "Это не я."
+            ],
+            "correct": 2,
+            "explanation": "Так отрицают вину."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Детектив",
+          "description": "Напишите рассказ о пропаже торта, десять предложений. Используйте восемь неправильных причастий.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "robot",
+        "friend": "paint",
+        "bubble": "¿Quién *ha roto* el jarrón? ¡Nadie *ha visto* nada!",
+        "lead": "Десяток частых глаголов с особой формой. Их просто запоминают.",
+        "rule": [
+          {
+            "left": "hacer",
+            "right": "hecho"
+          },
+          {
+            "left": "ver",
+            "right": "visto"
+          },
+          {
+            "left": "decir",
+            "right": "dicho"
+          },
+          {
+            "left": "escribir",
+            "right": "escrito"
+          },
+          {
+            "left": "romper",
+            "right": "roto"
+          },
+          {
+            "left": "volver, poner",
+            "right": "vuelto, puesto"
+          }
+        ],
+        "note": "Семья сохраняет форму: escribir, escrito и describir, descrito.",
+        "examples": [
+          {
+            "text": "¿Qué has hecho?",
+            "translation": "Что ты сделал?",
+            "picture": "😮"
+          },
+          {
+            "text": "He visto un oso.",
+            "translation": "Я видел медведя.",
+            "picture": "🐻"
+          },
+          {
+            "text": "Ha vuelto tarde.",
+            "translation": "Он вернулся поздно.",
+            "picture": "🌙"
+          }
+        ],
+        "reading": {
+          "title": "Расследование",
+          "lines": [
+            {
+              "text": "Alguien ha roto el jarrón.",
+              "translation": "Кто-то разбил вазу."
+            },
+            {
+              "text": "Yo no he sido. He escrito cartas todo el día.",
+              "translation": "Это не я. Я весь день писал письма."
+            },
+            {
+              "text": "¿Y quién ha abierto la ventana?",
+              "translation": "А кто открыл окно?"
+            },
+            {
+              "text": "El gato no ha dicho nada, pero se ha puesto rojo.",
+              "translation": "Кот ничего не сказал, но покраснел."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Indefinido: hablé, hablaste",
+      "content": "# Indefinido: hablé, hablaste\n\n| Кто | -ar | hablar |\n| --- | --- | --- |\n| yo | **-é** | habl**é** |\n| tú | **-aste** | habl**aste** |\n| él | **-ó** | habl**ó** |\n| nosotros | **-amos** | habl**amos** |\n| vosotros | **-asteis** | habl**asteis** |\n| ellos | **-aron** | habl**aron** |\n\n*Hablamos* одинаково в настоящем и прошедшем. Подскажет *ayer*.\n\n## Когда\n\nВремя закончилось: *ayer, anoche, el lunes pasado, en 2020, hace tres años* (три года назад).\n\n## Буквы меняются только у yo\n\nЧтобы сохранить звук:\n\n| Инфинитив | yo |\n| --- | --- |\n| to**c**ar, bus**c**ar | to**qu**é, bus**qu**é |\n| lle**g**ar, ju**g**ar, pa**g**ar | lle**gu**é, ju**gu**é, pa**gu**é |\n| empe**z**ar, almor**z**ar | empe**c**é, almor**c**é |\n\nКорень при этом не меняется: *juego*, но *jugué*.",
+      "words": [
+        {
+          "word": "ayer",
+          "translation": "вчера",
+          "picture": "⬅️"
+        },
+        {
+          "word": "anoche",
+          "translation": "вчера вечером",
+          "picture": "🌃"
+        },
+        {
+          "word": "pasado",
+          "translation": "прошлый",
+          "picture": "⏮️"
+        },
+        {
+          "word": "llegar",
+          "translation": "прибывать",
+          "picture": "📍"
+        },
+        {
+          "word": "ganar",
+          "translation": "выигрывать",
+          "picture": "🏆"
+        },
+        {
+          "word": "terminar",
+          "translation": "заканчивать",
+          "picture": "🏁"
+        },
+        {
+          "word": "hace dos días",
+          "translation": "два дня назад",
+          "picture": "📅"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ayer yo ___ con mi abuela.",
+            "options": [
+              "hablé",
+              "habló",
+              "hablo"
+            ],
+            "correct": 0,
+            "explanation": "Я: -é."
+          },
+          {
+            "text": "Ellos ___ una casa en 2019.",
+            "options": [
+              "compran",
+              "compraron",
+              "compraban"
+            ],
+            "correct": 1,
+            "explanation": "Они: -aron."
+          },
+          {
+            "text": "Habló значит:",
+            "options": [
+              "он сказал",
+              "я сказал",
+              "я говорю"
+            ],
+            "correct": 0,
+            "explanation": "Ударение на конце: он."
+          },
+          {
+            "text": "Yo от llegar:",
+            "options": [
+              "llegué",
+              "llegé",
+              "llegó"
+            ],
+            "correct": 0,
+            "explanation": "Gu сохраняет звук."
+          },
+          {
+            "text": "Hace dos años значит:",
+            "options": [
+              "два года подряд",
+              "два года назад",
+              "через два года"
+            ],
+            "correct": 1,
+            "explanation": "Hace + срок."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Вчера",
+          "description": "Напишите двенадцать предложений о вчерашнем дне только с глаголами на -ar.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "calc",
+        "friend": "queen",
+        "bubble": "Ayer *gané* la partida. ¡*Jugué* genial!",
+        "lead": "Второе прошедшее время: вчера, в прошлом году, один раз.",
+        "rule": [
+          {
+            "left": "yo",
+            "right": "hablé"
+          },
+          {
+            "left": "tú",
+            "right": "hablaste"
+          },
+          {
+            "left": "él, ella",
+            "right": "habló"
+          },
+          {
+            "left": "nosotros",
+            "right": "hablamos"
+          },
+          {
+            "left": "vosotros",
+            "right": "hablasteis"
+          },
+          {
+            "left": "ellos",
+            "right": "hablaron"
+          }
+        ],
+        "note": "Чёрточка важна: hablo я говорю, habló он сказал.",
+        "examples": [
+          {
+            "text": "Ayer hablé con Ana.",
+            "translation": "Вчера я говорил с Аной.",
+            "picture": "💬"
+          },
+          {
+            "text": "Compraron un coche.",
+            "translation": "Они купили машину.",
+            "picture": "🚗"
+          },
+          {
+            "text": "¿A qué hora llegaste?",
+            "translation": "Во сколько ты пришёл?",
+            "picture": "🕐"
+          }
+        ],
+        "reading": {
+          "title": "Концерт",
+          "lines": [
+            {
+              "text": "Anoche toqué el piano en un restaurante.",
+              "translation": "Вчера вечером я играл на пианино в ресторане."
+            },
+            {
+              "text": "¿Y qué pasó?",
+              "translation": "И что было?"
+            },
+            {
+              "text": "La gente escuchó y luego un señor me pagó cien euros.",
+              "translation": "Люди слушали, а потом один сеньор заплатил мне сто евро."
+            },
+            {
+              "text": "¡Para no tocar más!",
+              "translation": "Чтобы я больше не играл!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Indefinido: comí, viví",
+      "content": "# Indefinido: comí, viví\n\n| Кто | comer | vivir |\n| --- | --- | --- |\n| yo | com**í** | viv**í** |\n| tú | com**iste** | viv**iste** |\n| él | com**ió** | viv**ió** |\n| nosotros | com**imos** | viv**imos** |\n| vosotros | com**isteis** | viv**isteis** |\n| ellos | com**ieron** | viv**ieron** |\n\n## I превращается в Y\n\nМежду гласными: *leer* → *le**y**ó, le**y**eron*; *oír* → *o**y**ó, o**y**eron*.\n\n## Короткие без чёрточки\n\n*ver*: vi, viste, v**io**, vimos, visteis, vieron. *dar* берёт те же окончания: di, diste, d**io**, dimos, disteis, dieron.\n\n## Биография\n\n> *Frida Kahlo **nació** en México en 1907. **Aprendió** a pintar en la cama, después de un accidente. **Se casó** con Diego Rivera. **Murió** en 1954.*",
+      "words": [
+        {
+          "word": "nacer",
+          "translation": "родиться",
+          "picture": "👶"
+        },
+        {
+          "word": "conocer",
+          "translation": "познакомиться",
+          "picture": "🤝"
+        },
+        {
+          "word": "salir",
+          "translation": "выйти",
+          "picture": "🚪"
+        },
+        {
+          "word": "perder",
+          "translation": "потерять",
+          "picture": "🕳️"
+        },
+        {
+          "word": "recibir",
+          "translation": "получать",
+          "picture": "📬"
+        },
+        {
+          "word": "decidir",
+          "translation": "решать",
+          "picture": "⚖️"
+        },
+        {
+          "word": "la vida",
+          "translation": "жизнь",
+          "picture": "🌱"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Yo ___ una pizza.",
+            "options": [
+              "comió",
+              "comé",
+              "comí"
+            ],
+            "correct": 2,
+            "explanation": "Я: -í."
+          },
+          {
+            "text": "Cervantes ___ en el siglo XVI.",
+            "options": [
+              "nacieron",
+              "nacé",
+              "nació"
+            ],
+            "correct": 2,
+            "explanation": "Он: -ió."
+          },
+          {
+            "text": "Ellos ___ el periódico.",
+            "options": [
+              "leeron",
+              "leieron",
+              "leyeron"
+            ],
+            "correct": 2,
+            "explanation": "I становится y."
+          },
+          {
+            "text": "¿Tú ___ la película?",
+            "options": [
+              "viste",
+              "vio",
+              "veíste"
+            ],
+            "correct": 0,
+            "explanation": "Ver: viste."
+          },
+          {
+            "text": "Nosotros ___ a las ocho.",
+            "options": [
+              "salieron",
+              "salemos",
+              "salimos"
+            ],
+            "correct": 2,
+            "explanation": "-ir: -imos."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Биография",
+          "description": "Напишите биографию дедушки, бабушки или известного человека в двенадцати предложениях.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "flask",
+        "bubble": "¡*Comí*, *bebí* y *salí* sin pagar! …Es broma.",
+        "lead": "Глаголы на -er и -ir в прошлом совсем одинаковые.",
+        "rule": [
+          {
+            "left": "yo",
+            "right": "comí, viví"
+          },
+          {
+            "left": "tú",
+            "right": "comiste"
+          },
+          {
+            "left": "él, ella",
+            "right": "comió"
+          },
+          {
+            "left": "nosotros",
+            "right": "comimos"
+          },
+          {
+            "left": "vosotros",
+            "right": "comisteis"
+          },
+          {
+            "left": "ellos",
+            "right": "comieron"
+          }
+        ],
+        "note": "Две группы, одни окончания. Учить нужно вдвое меньше!",
+        "examples": [
+          {
+            "text": "Nací en Samarcanda.",
+            "translation": "Я родился в Самарканде.",
+            "picture": "👶"
+          },
+          {
+            "text": "Vivió en París dos años.",
+            "translation": "Он жил в Париже два года.",
+            "picture": "🗼"
+          },
+          {
+            "text": "No entendimos nada.",
+            "translation": "Мы ничего не поняли.",
+            "picture": "😵"
+          }
+        ],
+        "reading": {
+          "title": "История любви",
+          "lines": [
+            {
+              "text": "Mis abuelos se conocieron en 1960.",
+              "translation": "Мои бабушка и дедушка познакомились в 1960 году."
+            },
+            {
+              "text": "Él perdió el tren y ella también.",
+              "translation": "Он опоздал на поезд, и она тоже."
+            },
+            {
+              "text": "Comieron un bocadillo juntos en la estación.",
+              "translation": "Они вместе съели бутерброд на вокзале."
+            },
+            {
+              "text": "Después perdieron otros tres trenes… ¡a propósito!",
+              "translation": "Потом они опоздали ещё на три поезда… нарочно!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Indefinido: fui, hice, tuve",
+      "content": "# Indefinido: fui, hice, tuve\n\n## Ser и ir: одна форма на двоих\n\n*fui, fuiste, fue, fuimos, fuisteis, fueron*\n\n- *Fue médico.* Он был врачом.\n- *Fue al médico.* Он ходил к врачу.\n\n## Особый корень + одни окончания\n\nОкончания без чёрточек: **-e, -iste, -o, -imos, -isteis, -ieron**.\n\n| Глагол | Корень | yo | él |\n| --- | --- | --- | --- |\n| tener | tuv- | tuve | tuvo |\n| estar | estuv- | estuve | estuvo |\n| poder | pud- | pude | pudo |\n| poner | pus- | puse | puso |\n| saber | sup- | supe | supo |\n| hacer | hic- | hice | hi**z**o |\n| querer | quis- | quise | quiso |\n| venir | vin- | vine | vino |\n| decir | dij- | dije | dijo |\n| traer | traj- | traje | trajo |\n\nПосле **j** они: *dij**eron**, traj**eron***, без i.\n\n## Hubo\n\n*Hay* в прошлом: ***Hubo** un accidente.* Форма одна для одного и многих: ***hubo** muchos problemas*.\n\n## Смысл меняется\n\n*supe* узнал, *conocí* познакомился, *quise* попытался.",
+      "words": [
+        {
+          "word": "el viaje",
+          "translation": "поездка",
+          "picture": "🧳"
+        },
+        {
+          "word": "la suerte",
+          "translation": "удача",
+          "picture": "🍀"
+        },
+        {
+          "word": "el problema",
+          "translation": "проблема",
+          "picture": "⚠️"
+        },
+        {
+          "word": "traer",
+          "translation": "приносить",
+          "picture": "🎁"
+        },
+        {
+          "word": "la verdad",
+          "translation": "правда",
+          "picture": "✅"
+        },
+        {
+          "word": "de repente",
+          "translation": "вдруг",
+          "picture": "⚡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Ayer ___ al cine. (я)",
+            "options": [
+              "fui",
+              "fue",
+              "iba a"
+            ],
+            "correct": 0,
+            "explanation": "Ir: fui."
+          },
+          {
+            "text": "¿Qué ___ tú?",
+            "options": [
+              "hizo",
+              "hiciste",
+              "haciste"
+            ],
+            "correct": 1,
+            "explanation": "Hacer: hiciste."
+          },
+          {
+            "text": "Ellos ___ la verdad.",
+            "options": [
+              "decieron",
+              "dijieron",
+              "dijeron"
+            ],
+            "correct": 2,
+            "explanation": "После j без i."
+          },
+          {
+            "text": "Anoche ___ una tormenta.",
+            "options": [
+              "hubieron",
+              "hubo",
+              "estuvo"
+            ],
+            "correct": 1,
+            "explanation": "Hay в прошлом."
+          },
+          {
+            "text": "Él ___ que trabajar.",
+            "options": [
+              "tuvo",
+              "tenió",
+              "tuve"
+            ],
+            "correct": 0,
+            "explanation": "Tener: tuvo."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моё путешествие",
+          "description": "Расскажите о поездке, настоящей или придуманной, в двенадцати предложениях. Используйте восемь глаголов из таблицы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "pig",
+        "bubble": "¡*Fui* a la luna y no *hubo* queso!",
+        "lead": "Самые частые глаголы ведут себя по-своему.",
+        "rule": [
+          {
+            "left": "ser, ir",
+            "right": "fui, fue"
+          },
+          {
+            "left": "hacer",
+            "right": "hice, hizo"
+          },
+          {
+            "left": "tener",
+            "right": "tuve, tuvo"
+          },
+          {
+            "left": "estar",
+            "right": "estuve, estuvo"
+          },
+          {
+            "left": "venir",
+            "right": "vine, vino"
+          },
+          {
+            "left": "decir",
+            "right": "dije, dijo"
+          }
+        ],
+        "note": "У ser и ir одинаковые формы: fue значит «был» и «пошёл».",
+        "examples": [
+          {
+            "text": "Fuimos a la playa.",
+            "translation": "Мы ходили на пляж.",
+            "picture": "🏖️"
+          },
+          {
+            "text": "¿Qué hiciste ayer?",
+            "translation": "Что ты делал вчера?",
+            "picture": "🤔"
+          },
+          {
+            "text": "Tuve mucha suerte.",
+            "translation": "Мне очень повезло.",
+            "picture": "🍀"
+          }
+        ],
+        "reading": {
+          "title": "Путешествие Копи",
+          "lines": [
+            {
+              "text": "El verano pasado fui a Barcelona.",
+              "translation": "Прошлым летом я ездил в Барселону."
+            },
+            {
+              "text": "Estuve allí una semana e hice muchas fotos.",
+              "translation": "Я был там неделю и сделал много фото."
+            },
+            {
+              "text": "¿Y qué trajiste?",
+              "translation": "А что ты привёз?"
+            },
+            {
+              "text": "Traje mil fotos de escaparates. ¡No tuve dinero para más!",
+              "translation": "Тысячу фотографий витрин. На большее денег не было!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Indefinido: pidió, durmió",
+      "content": "# Indefinido: pidió, durmió\n\n| | pedir (e → i) | dormir (o → u) |\n| --- | --- | --- |\n| yo | pedí | dormí |\n| tú | pediste | dormiste |\n| él | p**i**dió | d**u**rmió |\n| nosotros | pedimos | dormimos |\n| vosotros | pedisteis | dormisteis |\n| ellos | p**i**dieron | d**u**rmieron |\n\n## Кто в группе\n\nГлаголы на **-ir**, у которых корень менялся в настоящем: *pedir, servir, repetir, seguir, vestirse, sentir, preferir, divertirse, dormir, morir*.\n\n## Только -ir\n\nГлаголы на -ar и -er корень не меняют: *pensar* → *pensó*, *volver* → *volvió*.\n\n## Сравните три времени\n\n| Сейчас | Вчера | Прямо сейчас |\n| --- | --- | --- |\n| duermo | dormí | estoy d**u**rmiendo |\n| pide | p**i**dió | está p**i**diendo |\n\nБуква, которая появляется в *pidió*, живёт и в *pidiendo*.",
+      "words": [
+        {
+          "word": "sentirse",
+          "translation": "чувствовать себя",
+          "picture": "💗"
+        },
+        {
+          "word": "servir",
+          "translation": "подавать, служить",
+          "picture": "🍽️"
+        },
+        {
+          "word": "seguir",
+          "translation": "продолжать, следовать",
+          "picture": "➡️"
+        },
+        {
+          "word": "vestirse",
+          "translation": "одеваться",
+          "picture": "👔"
+        },
+        {
+          "word": "divertirse",
+          "translation": "веселиться",
+          "picture": "🥳"
+        },
+        {
+          "word": "morir",
+          "translation": "умирать",
+          "picture": "🥀"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Él ___ una sopa.",
+            "options": [
+              "pidió",
+              "pidí",
+              "pedió"
+            ],
+            "correct": 0,
+            "explanation": "Он: i в корне."
+          },
+          {
+            "text": "Yo ___ mal.",
+            "options": [
+              "dormí",
+              "durmió",
+              "durmí"
+            ],
+            "correct": 0,
+            "explanation": "Я: без перемены."
+          },
+          {
+            "text": "Los niños se ___.",
+            "options": [
+              "divirtieron",
+              "divertieron",
+              "divirtió"
+            ],
+            "correct": 0,
+            "explanation": "Они: i в корне."
+          },
+          {
+            "text": "Ella ___ a casa. (volver)",
+            "options": [
+              "volvió",
+              "vuelvió",
+              "vulvió"
+            ],
+            "correct": 0,
+            "explanation": "-er корень не меняет."
+          },
+          {
+            "text": "Форма от pensar (он):",
+            "options": [
+              "pinsó",
+              "piensó",
+              "pensó"
+            ],
+            "correct": 2,
+            "explanation": "-ar корень не меняет."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Ужин с сюрпризом",
+          "description": "Напишите рассказ о вечере в ресторане: что просили, что подали, кто как себя чувствовал. Двенадцать предложений.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "flask",
+        "friend": "bulb",
+        "bubble": "El bebé *durmió* bien. Yo no *dormí* nada.",
+        "lead": "Маленькая группа на -ir: корень меняется только у «он» и «они».",
+        "rule": [
+          {
+            "left": "pedir",
+            "right": "pidió, pidieron"
+          },
+          {
+            "left": "dormir",
+            "right": "durmió, durmieron"
+          },
+          {
+            "left": "sentir",
+            "right": "sintió, sintieron"
+          },
+          {
+            "left": "morir",
+            "right": "murió, murieron"
+          },
+          {
+            "left": "yo, tú, nosotros",
+            "right": "без перемены"
+          }
+        ],
+        "note": "Меняются только третьи лица: pedí, но pidió.",
+        "examples": [
+          {
+            "text": "Pidió un café solo.",
+            "translation": "Он заказал чёрный кофе.",
+            "picture": "☕"
+          },
+          {
+            "text": "Durmieron diez horas.",
+            "translation": "Они проспали десять часов.",
+            "picture": "😴"
+          },
+          {
+            "text": "Me sentí muy bien.",
+            "translation": "Я чувствовал себя отлично.",
+            "picture": "😊"
+          }
+        ],
+        "reading": {
+          "title": "Гостиница",
+          "lines": [
+            {
+              "text": "¿Durmió usted bien, señora?",
+              "translation": "Вы хорошо спали, сеньора?"
+            },
+            {
+              "text": "No. Pedí una habitación tranquila y me sirvieron música toda la noche.",
+              "translation": "Нет. Я попросила тихий номер, а мне всю ночь подавали музыку."
+            },
+            {
+              "text": "Lo siento. ¿Qué pasó?",
+              "translation": "Мне жаль. Что случилось?"
+            },
+            {
+              "text": "Los vecinos se divirtieron mucho. Yo también, desde las tres.",
+              "translation": "Соседи очень веселились. Я тоже, начиная с трёх."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Imperfecto: как было раньше",
+      "content": "# Imperfecto: как было раньше\n\n| | hablar | comer, vivir |\n| --- | --- | --- |\n| yo | habl**aba** | com**ía** |\n| tú | habl**abas** | com**ías** |\n| él | habl**aba** | com**ía** |\n| nosotros | habl**ábamos** | com**íamos** |\n| vosotros | habl**abais** | com**íais** |\n| ellos | habl**aban** | com**ían** |\n\n*Я* и *он* совпадают. Если неясно, добавьте *yo* или *él*.\n\n## Три исключения\n\n| | ser | ir | ver |\n| --- | --- | --- | --- |\n| yo | era | iba | veía |\n| nosotros | éramos | íbamos | veíamos |\n| ellos | eran | iban | veían |\n\n## Когда\n\n1. **Привычка:** *Todos los domingos **comíamos** paella.*\n2. **Описание:** *La casa **era** blanca y **tenía** un jardín.*\n3. **Возраст и время:** ***Tenía** ocho años. **Eran** las tres.*\n4. **Вежливая просьба:** ***Quería** un kilo de tomates.*\n\n## Было много\n\n*Hay* в этом времени: ***había***. *Antes **había** un cine aquí.*",
+      "words": [
+        {
+          "word": "antes",
+          "translation": "раньше",
+          "picture": "⏪"
+        },
+        {
+          "word": "el niño",
+          "translation": "ребёнок",
+          "picture": "🧒"
+        },
+        {
+          "word": "el pueblo",
+          "translation": "деревня, городок",
+          "picture": "🏘️"
+        },
+        {
+          "word": "el recuerdo",
+          "translation": "воспоминание",
+          "picture": "💭"
+        },
+        {
+          "word": "jugar",
+          "translation": "играть",
+          "picture": "🪁"
+        },
+        {
+          "word": "mientras",
+          "translation": "пока",
+          "picture": "↔️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "De niño yo ___ al fútbol.",
+            "options": [
+              "jugabo",
+              "jugué",
+              "jugaba"
+            ],
+            "correct": 2,
+            "explanation": "Привычка: -aba."
+          },
+          {
+            "text": "Nosotros ___ en Lima.",
+            "options": [
+              "vivábamos",
+              "vivíamos",
+              "vivamos"
+            ],
+            "correct": 1,
+            "explanation": "-ir: -íamos."
+          },
+          {
+            "text": "Форма ser для «я»:",
+            "options": [
+              "era",
+              "fui",
+              "iba"
+            ],
+            "correct": 0,
+            "explanation": "Исключение."
+          },
+          {
+            "text": "Antes aquí ___ un parque.",
+            "options": [
+              "estaba",
+              "hubo una vez",
+              "había"
+            ],
+            "correct": 2,
+            "explanation": "Раньше был: había."
+          },
+          {
+            "text": "___ las cinco de la tarde.",
+            "options": [
+              "Era",
+              "Eran",
+              "Fueron"
+            ],
+            "correct": 1,
+            "explanation": "Время: imperfecto, много часов."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Раньше и теперь",
+          "description": "Сравните своё детство и сегодняшний день в двенадцати предложениях: Antes… ahora…",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "sea",
+        "hero": "paint",
+        "friend": "book",
+        "bubble": "Cuando *era* pequeño, *pintaba* en las paredes.",
+        "lead": "Третье прошедшее: привычки, описания, фон.",
+        "rule": [
+          {
+            "left": "-ar",
+            "right": "hablaba, hablabas"
+          },
+          {
+            "left": "-er, -ir",
+            "right": "comía, vivía"
+          },
+          {
+            "left": "ser",
+            "right": "era"
+          },
+          {
+            "left": "ir",
+            "right": "iba"
+          },
+          {
+            "left": "ver",
+            "right": "veía"
+          }
+        ],
+        "note": "Всего три неправильных глагола на весь язык: ser, ir, ver.",
+        "examples": [
+          {
+            "text": "De niño vivía en un pueblo.",
+            "translation": "В детстве я жил в деревне.",
+            "picture": "🏡"
+          },
+          {
+            "text": "Era alta y tenía el pelo largo.",
+            "translation": "Она была высокая, с длинными волосами.",
+            "picture": "💁‍♀️"
+          },
+          {
+            "text": "Íbamos al mar cada verano.",
+            "translation": "Каждое лето мы ездили на море.",
+            "picture": "🌊"
+          }
+        ],
+        "reading": {
+          "title": "Когда я был маленьким",
+          "lines": [
+            {
+              "text": "Abuelo, ¿cómo era tu infancia?",
+              "translation": "Дедушка, каким было твоё детство?"
+            },
+            {
+              "text": "Vivíamos sin televisión y sin internet.",
+              "translation": "Мы жили без телевизора и интернета."
+            },
+            {
+              "text": "¿Y qué hacíais todo el día?",
+              "translation": "И что вы делали целый день?"
+            },
+            {
+              "text": "Jugábamos, hablábamos… y mirábamos a los vecinos. ¡Era mejor que una serie!",
+              "translation": "Играли, разговаривали… и смотрели на соседей. Это было лучше сериала!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Imperfecto или indefinido",
+      "content": "# Imperfecto или indefinido\n\n| Imperfecto: декорации | Indefinido: действие |\n| --- | --- |\n| Какой, какая погода: *Hacía frío.* | Что произошло: *Nevó.* |\n| Что длилось: *Dormía.* | Что прервало: *Llamaron.* |\n| Как обычно: *Siempre iba a pie.* | Один раз: *Ayer fui en taxi.* |\n| Чувства и желания: *Quería salir.* | Итог: *Salí.* |\n\n## Одна фраза, два смысла\n\n- *Cuando llegué, **se iban**.* Я пришёл, они как раз уходили.\n- *Cuando llegué, **se fueron**.* Я пришёл, и они ушли.\n\n## Срок\n\nЕсть чёткий срок? Значит, **indefinido**, даже если долго: *Viví allí **diez años**.*\n\n## Как начать рассказ\n\n> ***Era** un día de otoño. La calle **estaba** vacía y **hacía** viento. De repente **apareció** un hombre…*\n\nДва-три предложения декораций, потом *de repente*.",
+      "words": [
+        {
+          "word": "la historia",
+          "translation": "история",
+          "picture": "📖"
+        },
+        {
+          "word": "pasar",
+          "translation": "происходить, проходить",
+          "picture": "⚡"
+        },
+        {
+          "word": "sonar",
+          "translation": "звучать, звонить",
+          "picture": "🔔"
+        },
+        {
+          "word": "caerse",
+          "translation": "упасть",
+          "picture": "🍂"
+        },
+        {
+          "word": "gritar",
+          "translation": "кричать",
+          "picture": "📣"
+        },
+        {
+          "word": "el miedo",
+          "translation": "страх",
+          "picture": "😱"
+        },
+        {
+          "word": "la oscuridad",
+          "translation": "темнота",
+          "picture": "🌑"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ cuando salí de casa.",
+            "options": [
+              "Llueve",
+              "Llovió",
+              "Llovía"
+            ],
+            "correct": 2,
+            "explanation": "Фон."
+          },
+          {
+            "text": "Mientras yo dormía, alguien ___ la puerta.",
+            "options": [
+              "abre",
+              "abrió",
+              "abría"
+            ],
+            "correct": 1,
+            "explanation": "Событие."
+          },
+          {
+            "text": "Viví en Roma ___. Почему indefinido?",
+            "options": [
+              "Это привычка",
+              "Есть срок: tres años",
+              "Это описание"
+            ],
+            "correct": 1,
+            "explanation": "Чёткий срок."
+          },
+          {
+            "text": "Cuando era niño, siempre ___ leche.",
+            "options": [
+              "bebía",
+              "bebí",
+              "bebió"
+            ],
+            "correct": 0,
+            "explanation": "Привычка."
+          },
+          {
+            "text": "De repente el gato ___.",
+            "options": [
+              "saltó",
+              "saltaba",
+              "salta"
+            ],
+            "correct": 0,
+            "explanation": "Вдруг: событие."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Страшная или смешная ночь",
+          "description": "Напишите рассказ из пятнадцати предложений: сначала декорации, потом события. Подчеркните глаголы двумя цветами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "*Dormía* tranquilo… ¡y *sonó* el teléfono!",
+        "lead": "Фон и событие. Соединяем два времени в одном рассказе.",
+        "rule": [
+          {
+            "left": "imperfecto",
+            "right": "что было вокруг, шло"
+          },
+          {
+            "left": "indefinido",
+            "right": "что случилось"
+          },
+          {
+            "left": "mientras + imperfecto",
+            "right": "пока"
+          },
+          {
+            "left": "de repente + indefinido",
+            "right": "вдруг"
+          },
+          {
+            "left": "cuando",
+            "right": "когда"
+          }
+        ],
+        "note": "Представьте фильм: декорации в imperfecto, действие в indefinido.",
+        "examples": [
+          {
+            "text": "Llovía cuando salí.",
+            "translation": "Шёл дождь, когда я вышел.",
+            "picture": "🌧️"
+          },
+          {
+            "text": "Mientras cocinaba, llamó Ana.",
+            "translation": "Пока я готовил, позвонила Ана.",
+            "picture": "📞"
+          },
+          {
+            "text": "Tenía hambre y comí.",
+            "translation": "Я был голоден и поел.",
+            "picture": "🍽️"
+          }
+        ],
+        "reading": {
+          "title": "Страшная ночь",
+          "lines": [
+            {
+              "text": "Era medianoche y llovía.",
+              "translation": "Была полночь, шёл дождь."
+            },
+            {
+              "text": "Yo leía solo en casa cuando oí un ruido.",
+              "translation": "Я читал дома один, когда услышал шум."
+            },
+            {
+              "text": "Abrí la puerta muy despacio…",
+              "translation": "Я очень медленно открыл дверь…"
+            },
+            {
+              "text": "Allí estaba mi vecina. Quería azúcar.",
+              "translation": "Там стояла соседка. Ей нужен был сахар."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Perfecto или indefinido",
+      "content": "# Perfecto или indefinido\n\n| Perfecto: время ещё идёт | Indefinido: закончилось |\n| --- | --- |\n| hoy | ayer |\n| esta mañana | anoche |\n| este año | el año pasado |\n| alguna vez, nunca | en 1999 |\n| ya, todavía no | hace una hora |\n\n## Диалог с переходом\n\nСпрашиваем об опыте в perfecto, подробности рассказываем в indefinido:\n\n- *¿**Has estado** en México?*\n- *Sí, **estuve** en 2022. **Fui** con mi hermano.*\n\n## Hace и desde\n\n- ***Hace** tres años que vivo aquí.* Живу уже три года.\n- *Vivo aquí **desde** 2023.* С 2023 года.\n- ***Hace** tres años **compré** la casa.* Три года назад купил.\n\n## Карта мира\n\nЭто правило работает в основном в Испании. В Мексике и Аргентине почти всё прошедшее говорят в indefinido: *Hoy **comí** tarde.* Не удивляйтесь и не исправляйте!",
+      "words": [
+        {
+          "word": "último",
+          "translation": "последний",
+          "picture": "🔚"
+        },
+        {
+          "word": "reciente",
+          "translation": "недавний",
+          "picture": "🕐"
+        },
+        {
+          "word": "probar",
+          "translation": "пробовать",
+          "picture": "😋"
+        },
+        {
+          "word": "cambiar",
+          "translation": "менять",
+          "picture": "🔄"
+        },
+        {
+          "word": "el siglo",
+          "translation": "век",
+          "picture": "🏛️"
+        },
+        {
+          "word": "desde",
+          "translation": "с (какого времени)",
+          "picture": "📍"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Hoy ___ dos cafés. (Испания)",
+            "options": [
+              "he bebido",
+              "bebí ayer",
+              "bebía"
+            ],
+            "correct": 0,
+            "explanation": "Сегодня: perfecto."
+          },
+          {
+            "text": "Ayer ___ a Marta.",
+            "options": [
+              "veo",
+              "vi",
+              "he visto"
+            ],
+            "correct": 1,
+            "explanation": "Вчера: indefinido."
+          },
+          {
+            "text": "¿___ alguna vez en África?",
+            "options": [
+              "Estabas",
+              "Estuviste ayer",
+              "Has estado"
+            ],
+            "correct": 2,
+            "explanation": "Опыт."
+          },
+          {
+            "text": "Hace dos años ___ a esquiar.",
+            "options": [
+              "aprendí",
+              "he aprendido",
+              "aprendo"
+            ],
+            "correct": 0,
+            "explanation": "Два года назад."
+          },
+          {
+            "text": "Vivo aquí ___ 2020.",
+            "options": [
+              "desde",
+              "hace",
+              "por"
+            ],
+            "correct": 0,
+            "explanation": "Точка начала."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Опыт",
+          "description": "Напишите пять вопросов «Ты когда-нибудь…?» и ответьте на каждый: сначала в perfecto, потом подробности в indefinido.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "robot",
+        "bubble": "*Hoy he* contado mil. *Ayer conté* dos mil.",
+        "lead": "Смотрим на календарь: время закончилось или ещё идёт?",
+        "rule": [
+          {
+            "left": "hoy, este mes",
+            "right": "he comido"
+          },
+          {
+            "left": "ayer, el mes pasado",
+            "right": "comí"
+          },
+          {
+            "left": "ya, todavía no",
+            "right": "he comido"
+          },
+          {
+            "left": "hace dos años",
+            "right": "comí"
+          },
+          {
+            "left": "alguna vez, nunca",
+            "right": "he comido"
+          }
+        ],
+        "note": "Нет слова о времени? Опыт в жизни вообще: he estado.",
+        "examples": [
+          {
+            "text": "Esta semana he ido al cine.",
+            "translation": "На этой неделе я ходил в кино.",
+            "picture": "🎬"
+          },
+          {
+            "text": "La semana pasada fui al teatro.",
+            "translation": "На прошлой неделе я ходил в театр.",
+            "picture": "🎭"
+          },
+          {
+            "text": "¿Has probado el gazpacho?",
+            "translation": "Ты пробовал гаспачо?",
+            "picture": "🥣"
+          }
+        ],
+        "reading": {
+          "title": "Новая работа",
+          "lines": [
+            {
+              "text": "¿Has cambiado de trabajo?",
+              "translation": "Ты сменил работу?"
+            },
+            {
+              "text": "Sí, empecé el mes pasado.",
+              "translation": "Да, начал в прошлом месяце."
+            },
+            {
+              "text": "¿Y qué tal ha ido hoy?",
+              "translation": "И как прошёл сегодняшний день?"
+            },
+            {
+              "text": "Muy bien. He llegado tarde, me he dormido y me han hecho jefe.",
+              "translation": "Отлично. Опоздал, уснул, и меня сделали начальником."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Рассказываем по порядку",
+      "content": "# Рассказываем по порядку\n\n## Набор рассказчика\n\n| Зачем | Слова |\n| --- | --- |\n| начать | un día, hace tiempo, todo empezó cuando |\n| порядок | primero, luego, después, más tarde |\n| неожиданность | de repente, de pronto |\n| причина | porque, como (в начале фразы) |\n| следствие | por eso, así que, entonces |\n| противоречие | pero, sin embargo, aunque |\n| оценка | por suerte, por desgracia |\n| конец | al final, por fin |\n\n## Como или porque\n\nПричина стоит первой? Берём **como**: ***Como** llovía, no salimos.* Второй? **porque**: *No salimos **porque** llovía.*\n\n## Al final или por fin\n\n- **al final**: чем всё кончилось.\n- **por fin**: наконец-то, с облегчением! *¡**Por fin** has llegado!*\n\n## Совет\n\nНе начинайте каждое предложение с *y luego*. Меняйте: *un rato después* (немного погодя), *al día siguiente* (на следующий день).",
+      "words": [
+        {
+          "word": "entonces",
+          "translation": "тогда, затем",
+          "picture": "➡️"
+        },
+        {
+          "word": "por eso",
+          "translation": "поэтому",
+          "picture": "🎯"
+        },
+        {
+          "word": "aunque",
+          "translation": "хотя",
+          "picture": "⚖️"
+        },
+        {
+          "word": "de pronto",
+          "translation": "внезапно",
+          "picture": "⚡"
+        },
+        {
+          "word": "por suerte",
+          "translation": "к счастью",
+          "picture": "🍀"
+        },
+        {
+          "word": "el final",
+          "translation": "конец",
+          "picture": "🏁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ de comer, me lavo las manos.",
+            "options": [
+              "Aunque",
+              "Después que",
+              "Antes"
+            ],
+            "correct": 2,
+            "explanation": "Antes de + инфинитив."
+          },
+          {
+            "text": "___ estaba enfermo, no fui a clase.",
+            "options": [
+              "Porque",
+              "Como",
+              "Por eso"
+            ],
+            "correct": 1,
+            "explanation": "Причина впереди."
+          },
+          {
+            "text": "Llovía, ___ nos quedamos en casa.",
+            "options": [
+              "así que",
+              "aunque",
+              "antes"
+            ],
+            "correct": 0,
+            "explanation": "Следствие."
+          },
+          {
+            "text": "¡___ has llegado! Te espero desde las dos.",
+            "options": [
+              "Al final",
+              "Primero",
+              "Por fin"
+            ],
+            "correct": 2,
+            "explanation": "Облегчение."
+          },
+          {
+            "text": "Después de ___, dormí.",
+            "options": [
+              "cenar",
+              "cenando",
+              "cené"
+            ],
+            "correct": 0,
+            "explanation": "После предлога инфинитив."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой смешной случай",
+          "description": "Расскажите историю в пятнадцати предложениях, используя десять слов-мостиков.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "pig",
+        "friend": "paint",
+        "bubble": "*Primero* corrí. *Luego* volé. *Al final*… me desperté.",
+        "lead": "Слова-мостики, которые превращают предложения в рассказ.",
+        "rule": [
+          {
+            "left": "primero, luego",
+            "right": "сначала, потом"
+          },
+          {
+            "left": "después de + глагол",
+            "right": "после того как"
+          },
+          {
+            "left": "antes de + глагол",
+            "right": "перед тем как"
+          },
+          {
+            "left": "por eso, así que",
+            "right": "поэтому"
+          },
+          {
+            "left": "aunque",
+            "right": "хотя"
+          },
+          {
+            "left": "al final",
+            "right": "в конце концов"
+          }
+        ],
+        "note": "После antes de и después de стоит начальная форма: antes de salir.",
+        "examples": [
+          {
+            "text": "Antes de dormir, leo.",
+            "translation": "Перед сном я читаю.",
+            "picture": "📖"
+          },
+          {
+            "text": "Estaba cansado, así que me fui.",
+            "translation": "Я устал, поэтому ушёл.",
+            "picture": "🚶"
+          },
+          {
+            "text": "Aunque llovía, salimos.",
+            "translation": "Хотя шёл дождь, мы вышли.",
+            "picture": "☔"
+          }
+        ],
+        "reading": {
+          "title": "Как я стал художником",
+          "lines": [
+            {
+              "text": "Primero compré pinturas y después pinté la cocina.",
+              "translation": "Сначала я купил краски, а потом раскрасил кухню."
+            },
+            {
+              "text": "Mi madre entró y gritó, así que pinté también el salón.",
+              "translation": "Мама вошла и закричала, поэтому я раскрасил и гостиную."
+            },
+            {
+              "text": "Al final, vendimos la casa.",
+              "translation": "В конце концов мы продали дом."
+            },
+            {
+              "text": "Por suerte, ¡ahora es un museo!",
+              "translation": "К счастью, теперь это музей!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Lo, la, los, las: кого и что",
+      "content": "# Lo, la, los, las: кого и что\n\n## Где стоит\n\n| Глагол | Место | Пример |\n| --- | --- | --- |\n| один | перед | **Lo** compro. |\n| he + причастие | перед he | **Lo** he comprado. |\n| инфинитив | до или слитно | **Lo** voy a comprar. Voy a comprar**lo**. |\n| gerundio | до или слитно | **Lo** estoy leyendo. Estoy leyéndo**lo**. |\n\nМежду *he* и причастием ничего не вставляем.\n\n## Чёрточка\n\nПри слиянии с gerundio она нужна, чтобы ударение не сбежало: *leyendo* → *ley**é**ndolo*.\n\n## Люди\n\n*Veo **a** Marta* → ***La** veo.* Предлог *a* исчезает вместе с именем.\n\n## Повтор\n\nПредмет вынесен вперёд? Местоимение обязательно: *Las llaves **las** tengo yo.*",
+      "words": [
+        {
+          "word": "prestar",
+          "translation": "одалживать",
+          "picture": "🤲"
+        },
+        {
+          "word": "devolver",
+          "translation": "возвращать",
+          "picture": "↩️"
+        },
+        {
+          "word": "recoger",
+          "translation": "забирать, собирать",
+          "picture": "🧺"
+        },
+        {
+          "word": "invitar",
+          "translation": "приглашать",
+          "picture": "💌"
+        },
+        {
+          "word": "olvidar",
+          "translation": "забывать",
+          "picture": "🌫️"
+        },
+        {
+          "word": "tirar",
+          "translation": "бросать, выбросить",
+          "picture": "🗑️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¿Has leído el libro? — Sí, ___ he leído.",
+            "options": [
+              "la",
+              "le a",
+              "lo"
+            ],
+            "correct": 2,
+            "explanation": "Книга мужского рода."
+          },
+          {
+            "text": "Estoy ___. (ищу её)",
+            "options": [
+              "buscándola",
+              "buscandola",
+              "la buscando"
+            ],
+            "correct": 0,
+            "explanation": "Слитно, с чёрточкой."
+          },
+          {
+            "text": "¿Conoces a mis padres? — Sí, ___ conozco.",
+            "options": [
+              "les a",
+              "las",
+              "los"
+            ],
+            "correct": 2,
+            "explanation": "Их: los."
+          },
+          {
+            "text": "La cena ___ preparo yo.",
+            "options": [
+              "la",
+              "lo",
+              "без слова"
+            ],
+            "correct": 0,
+            "explanation": "Повтор обязателен."
+          },
+          {
+            "text": "Где ошибка?",
+            "options": [
+              "Lo he comprado.",
+              "Voy a comprarlo.",
+              "He lo comprado."
+            ],
+            "correct": 2,
+            "explanation": "Не внутрь he + причастие."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Вещи и люди",
+          "description": "Напишите десять пар «вопрос — ответ». В каждом ответе замените предмет или человека местоимением.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "robot",
+        "friend": "calc",
+        "bubble": "¿El cargador? ¡*Lo* necesito *ya*!",
+        "lead": "Второй урок о местоимениях: люди, порядок и два глагола.",
+        "rule": [
+          {
+            "left": "lo veo",
+            "right": "вижу его"
+          },
+          {
+            "left": "la conozco",
+            "right": "знаю её"
+          },
+          {
+            "left": "voy a verlo",
+            "right": "увижу его"
+          },
+          {
+            "left": "lo estoy buscando",
+            "right": "ищу его"
+          },
+          {
+            "left": "lo, целая мысль",
+            "right": "lo sé"
+          }
+        ],
+        "note": "В Испании о мужчине часто говорят le veo вместо lo veo. Верно и то, и другое.",
+        "examples": [
+          {
+            "text": "¿Conoces a Eva? Sí, la conozco.",
+            "translation": "Знаешь Еву? Да, знаю её.",
+            "picture": "👩"
+          },
+          {
+            "text": "Estoy buscándolo.",
+            "translation": "Я его ищу.",
+            "picture": "🔍"
+          },
+          {
+            "text": "¿Las fotos? Ya las he visto.",
+            "translation": "Фото? Я их уже видел.",
+            "picture": "🖼️"
+          }
+        ],
+        "reading": {
+          "title": "Зонтик",
+          "lines": [
+            {
+              "text": "¿Has visto mi paraguas? Lo estoy buscando.",
+              "translation": "Ты видел мой зонт? Я его ищу."
+            },
+            {
+              "text": "Lo he prestado a Luis.",
+              "translation": "Я одолжил его Луису."
+            },
+            {
+              "text": "¡Pero si llueve! ¿Cuándo lo va a devolver?",
+              "translation": "Но ведь дождь! Когда он его вернёт?"
+            },
+            {
+              "text": "Cuando no llueva, claro. Ahora lo necesita.",
+              "translation": "Когда дождя не будет, конечно. Сейчас он ему нужен."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Le, les: кому",
+      "content": "# Le, les: кому\n\n## Кого и кому\n\n| | кого, что | кому |\n| --- | --- | --- |\n| я | me | me |\n| ты | te | te |\n| он, она, вы | lo, la | **le** |\n| мы | nos | nos |\n| вы | os | os |\n| они, вы | los, las | **les** |\n\nРазница только в третьем лице.\n\n## Глаголы «кому»\n\n*dar* дать, *decir* сказать, *escribir* писать, *regalar* подарить, *enviar* отправить, *preguntar* спросить, *enseñar* показать, *pedir* попросить, *prestar* одолжить\n\n## Двойное «кому»\n\n***Le** digo la verdad **a mi padre**.* Местоимение стоит, даже когда человек назван. Это не ошибка, а правило.\n\n## Уточняем\n\n*Le doy el libro.* Кому: ему, ей или вам? Добавляем: ***a él, a ella, a usted***.\n\n## Me parece\n\nРаботает как gustar: ***Me parece** una buena idea.* Мне кажется, идея хорошая. *¿Qué **te parece**?* Как тебе?",
+      "words": [
+        {
+          "word": "regalar",
+          "translation": "дарить",
+          "picture": "🎁"
+        },
+        {
+          "word": "enviar",
+          "translation": "отправлять",
+          "picture": "📤"
+        },
+        {
+          "word": "contar",
+          "translation": "рассказывать",
+          "picture": "🗣️"
+        },
+        {
+          "word": "enseñar",
+          "translation": "показывать, учить",
+          "picture": "👩‍🏫"
+        },
+        {
+          "word": "el consejo",
+          "translation": "совет",
+          "picture": "💡"
+        },
+        {
+          "word": "parecer",
+          "translation": "казаться",
+          "picture": "🤔"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ escribo a mi abuela.",
+            "options": [
+              "La",
+              "Le",
+              "Lo"
+            ],
+            "correct": 1,
+            "explanation": "Кому: le."
+          },
+          {
+            "text": "___ he dicho la verdad a mis padres.",
+            "options": [
+              "Le",
+              "Les",
+              "Los"
+            ],
+            "correct": 1,
+            "explanation": "Им: les."
+          },
+          {
+            "text": "¿___ dejas el móvil? (мне)",
+            "options": [
+              "Te",
+              "Mi",
+              "Me"
+            ],
+            "correct": 2,
+            "explanation": "Мне: me."
+          },
+          {
+            "text": "¿Qué te ___ esta camisa?",
+            "options": [
+              "parezco",
+              "parece",
+              "pareces"
+            ],
+            "correct": 1,
+            "explanation": "Как тебе: te parece."
+          },
+          {
+            "text": "Зачем добавляют a ella?",
+            "options": [
+              "Для вопроса",
+              "Это ошибка",
+              "Чтобы уточнить, кому"
+            ],
+            "correct": 2,
+            "explanation": "Le многозначно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Подарки",
+          "description": "Напишите, что и кому вы подарите на праздник: восемь человек, восемь подарков, и почему.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "flask",
+        "friend": "queen",
+        "bubble": "¿*Le* doy un consejo? ¡Corra!",
+        "lead": "Кому дарим, говорим, пишем.",
+        "rule": [
+          {
+            "left": "me, te",
+            "right": "мне, тебе"
+          },
+          {
+            "left": "le",
+            "right": "ему, ей, вам"
+          },
+          {
+            "left": "nos, os",
+            "right": "нам, вам"
+          },
+          {
+            "left": "les",
+            "right": "им, вам (многим)"
+          },
+          {
+            "left": "le doy a Ana",
+            "right": "даю Ане"
+          }
+        ],
+        "note": "Испанцы повторяют: Le doy el libro a Ana. Дословно «ей даю книгу Ане».",
+        "examples": [
+          {
+            "text": "Le he comprado flores a mi madre.",
+            "translation": "Я купил маме цветы.",
+            "picture": "💐"
+          },
+          {
+            "text": "¿Me dejas tu bolígrafo?",
+            "translation": "Дашь мне свою ручку?",
+            "picture": "🖊️"
+          },
+          {
+            "text": "Les escribo cada semana.",
+            "translation": "Я пишу им каждую неделю.",
+            "picture": "✉️"
+          }
+        ],
+        "reading": {
+          "title": "Подарок",
+          "lines": [
+            {
+              "text": "¿Qué le regalas a tu hermano?",
+              "translation": "Что ты даришь брату?"
+            },
+            {
+              "text": "Le voy a regalar un libro.",
+              "translation": "Подарю ему книгу."
+            },
+            {
+              "text": "¿Le gusta leer?",
+              "translation": "Он любит читать?"
+            },
+            {
+              "text": "No, pero a mí sí. ¡Y me lo va a prestar!",
+              "translation": "Нет, зато я люблю. И он мне её одолжит!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Se lo doy: два местоимения",
+      "content": "# Se lo doy: два местоимения\n\n## Порядок\n\nСначала **кому**, потом **что**:\n\n| Полностью | Коротко |\n| --- | --- |\n| Te doy el libro. | **Te lo** doy. |\n| Me enseñas la foto. | **Me la** enseñas. |\n| Le doy el libro a Luis. | **Se lo** doy. |\n| Les mando las cartas. | **Se las** mando. |\n\n## Почему se\n\nLe lo трудно произнести, поэтому давно превратилось в **se lo**. К возвратному *se* это не относится.\n\n## Где стоят\n\n- Перед глаголом: *No **te lo** digo.*\n- После инфинитива слитно: *Voy a decír**telo***.\n- После gerundio: *Estoy diciéndo**telo***.\n- После приказа: *¡Dá**melo**!*\n\nДва местоимения в хвосте всегда требуют чёрточки.\n\n## Запомните целиком\n\n- *Me lo llevo.* Беру (в магазине).\n- *¿Me lo repites?* Повторишь?\n- *Ya te lo dije.* Я же тебе говорил.",
+      "words": [
+        {
+          "word": "explicar",
+          "translation": "объяснять",
+          "picture": "👩‍🏫"
+        },
+        {
+          "word": "traer",
+          "translation": "приносить",
+          "picture": "🎁"
+        },
+        {
+          "word": "mandar",
+          "translation": "посылать",
+          "picture": "📮"
+        },
+        {
+          "word": "el secreto",
+          "translation": "секрет",
+          "picture": "🤫"
+        },
+        {
+          "word": "prometer",
+          "translation": "обещать",
+          "picture": "🤞"
+        },
+        {
+          "word": "repetir",
+          "translation": "повторять",
+          "picture": "🔁"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¿El libro? ___ doy a Ana.",
+            "options": [
+              "Se lo",
+              "Le lo",
+              "Lo le"
+            ],
+            "correct": 0,
+            "explanation": "Le + lo: se lo."
+          },
+          {
+            "text": "¿La foto? ___ enseño a ti.",
+            "options": [
+              "Te la",
+              "La te",
+              "Te lo"
+            ],
+            "correct": 0,
+            "explanation": "Кому, потом что."
+          },
+          {
+            "text": "Voy a ___. (сказать тебе это)",
+            "options": [
+              "te lo decir",
+              "decírtelo",
+              "decirlote"
+            ],
+            "correct": 1,
+            "explanation": "Слитно: te + lo."
+          },
+          {
+            "text": "¡___! (дай мне это)",
+            "options": [
+              "Dámelo",
+              "Me lo da",
+              "Dálome"
+            ],
+            "correct": 0,
+            "explanation": "Приказ + me + lo."
+          },
+          {
+            "text": "Les mando las flores. Коротко:",
+            "options": [
+              "Se las mando.",
+              "Se los mando.",
+              "Les las mando."
+            ],
+            "correct": 0,
+            "explanation": "Les + las."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Коротко и ясно",
+          "description": "Напишите десять предложений с «кому» и «что», а потом перепишите их с двумя местоимениями.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "pig",
+        "friend": "robot",
+        "bubble": "¿Mi moneda? *¡No te la doy!*",
+        "lead": "Я тебе это дам. Два маленьких слова подряд.",
+        "rule": [
+          {
+            "left": "порядок",
+            "right": "кому + что: te lo doy"
+          },
+          {
+            "left": "me lo, te la",
+            "right": "мне его, тебе её"
+          },
+          {
+            "left": "le + lo",
+            "right": "se lo"
+          },
+          {
+            "left": "les + las",
+            "right": "se las"
+          },
+          {
+            "left": "dámelo",
+            "right": "дай мне это"
+          }
+        ],
+        "note": "Le lo не бывает никогда. Le превращается в se.",
+        "examples": [
+          {
+            "text": "Te lo explico.",
+            "translation": "Я тебе это объясню.",
+            "picture": "👩‍🏫"
+          },
+          {
+            "text": "Se lo he dicho.",
+            "translation": "Я ему это сказал.",
+            "picture": "💬"
+          },
+          {
+            "text": "¿Me la enseñas?",
+            "translation": "Покажешь мне её?",
+            "picture": "🖼️"
+          }
+        ],
+        "reading": {
+          "title": "Секрет",
+          "lines": [
+            {
+              "text": "Tengo un secreto.",
+              "translation": "У меня есть секрет."
+            },
+            {
+              "text": "¿Me lo cuentas?",
+              "translation": "Расскажешь мне?"
+            },
+            {
+              "text": "No puedo. Se lo he prometido a Ana.",
+              "translation": "Не могу. Я обещал это Ане."
+            },
+            {
+              "text": "No importa, ella ya se lo ha contado a todo el mundo.",
+              "translation": "Неважно, она уже всем рассказала."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Gustar и его друзья: me encanta",
+      "content": "# Gustar и его друзья: me encanta\n\n## Строение\n\n| кому | глагол | что |\n| --- | --- | --- |\n| (a mí) me | gusta | el cine |\n| (a ti) te | encanta | bailar |\n| (a él) le | interesan | los libros |\n| (a nosotros) nos | molesta | el ruido |\n| (a vosotros) os | preocupa | el examen |\n| (a ellos) les | faltan | dos euros |\n\nГлагол согласуется с тем, **что** нравится. Действие считается одним: *Me gusta cantar **y** bailar.*\n\n## Имя с a\n\n***A** Marta **le** gusta el té.* И *a*, и *le* обязательны.\n\n## Чувства с dar\n\n*me da miedo* страшно, *me da pena* жалко, *me da igual* всё равно, *me da vergüenza* стыдно, *me da risa* смешно\n\n## В прошлом и в мечтах\n\n- *¿Te **ha gustado** la película?* Понравился фильм?\n- *Me **gustó** mucho.*\n- *Me **gustaría** ir.* Мне бы хотелось.\n\n## Caer bien\n\nО людях: *Marta **me cae bien**.* Марта мне симпатична. *Me gusta Marta* может значить «она мне нравится» в романтическом смысле.",
+      "words": [
+        {
+          "word": "encantar",
+          "translation": "очень нравиться",
+          "picture": "😍"
+        },
+        {
+          "word": "interesar",
+          "translation": "интересовать",
+          "picture": "🧐"
+        },
+        {
+          "word": "molestar",
+          "translation": "мешать",
+          "picture": "😤"
+        },
+        {
+          "word": "preocupar",
+          "translation": "беспокоить",
+          "picture": "😟"
+        },
+        {
+          "word": "faltar",
+          "translation": "не хватать",
+          "picture": "🧩"
+        },
+        {
+          "word": "el gusto",
+          "translation": "вкус",
+          "picture": "👅"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Me ___ los gatos.",
+            "options": [
+              "encanto",
+              "encantan",
+              "encanta"
+            ],
+            "correct": 1,
+            "explanation": "Котов много."
+          },
+          {
+            "text": "A Luis ___ interesa la historia.",
+            "options": [
+              "se",
+              "lo",
+              "le"
+            ],
+            "correct": 2,
+            "explanation": "Ему: le."
+          },
+          {
+            "text": "Me da igual значит:",
+            "options": [
+              "Мне всё равно.",
+              "Мне дали поровну.",
+              "Мне нравится."
+            ],
+            "correct": 0,
+            "explanation": "Igual: одинаково."
+          },
+          {
+            "text": "¿Te ___ la película? (вчера)",
+            "options": [
+              "gusta ayer",
+              "gustó",
+              "gustaste"
+            ],
+            "correct": 1,
+            "explanation": "Indefinido."
+          },
+          {
+            "text": "Твой коллега симпатичный человек:",
+            "options": [
+              "Me cae mal.",
+              "Me gusta mucho él.",
+              "Me cae bien."
+            ],
+            "correct": 2,
+            "explanation": "Caer bien."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Вкусы",
+          "description": "Напишите о вкусах пяти человек: что они обожают, что им мешает, чего боятся. Используйте семь разных глаголов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "paint",
+        "friend": "queen",
+        "bubble": "¡*Me encanta* el rojo! *Me aburre* el gris.",
+        "lead": "Многие чувства в испанском построены как gustar.",
+        "rule": [
+          {
+            "left": "me encanta",
+            "right": "обожаю"
+          },
+          {
+            "left": "me interesa",
+            "right": "мне интересно"
+          },
+          {
+            "left": "me molesta",
+            "right": "мне мешает"
+          },
+          {
+            "left": "me da miedo",
+            "right": "мне страшно"
+          },
+          {
+            "left": "me falta",
+            "right": "мне не хватает"
+          },
+          {
+            "left": "много",
+            "right": "me encantan"
+          }
+        ],
+        "note": "Me encanta уже очень сильное слово, mucho к нему не добавляют.",
+        "examples": [
+          {
+            "text": "Me encanta bailar.",
+            "translation": "Обожаю танцевать.",
+            "picture": "💃"
+          },
+          {
+            "text": "¿Te molesta la música?",
+            "translation": "Тебе мешает музыка?",
+            "picture": "🔊"
+          },
+          {
+            "text": "Nos interesan los museos.",
+            "translation": "Нам интересны музеи.",
+            "picture": "🏛️"
+          }
+        ],
+        "reading": {
+          "title": "Идеальный сосед",
+          "lines": [
+            {
+              "text": "¿Te molesta el ruido?",
+              "translation": "Тебе мешает шум?"
+            },
+            {
+              "text": "No, me encanta la música.",
+              "translation": "Нет, я обожаю музыку."
+            },
+            {
+              "text": "¿Y te interesan los animales?",
+              "translation": "А животные тебе интересны?"
+            },
+            {
+              "text": "¡Muchísimo! — Perfecto. Tengo un elefante que toca la batería.",
+              "translation": "Очень! — Отлично. У меня слон, который играет на барабанах."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Por и para",
+      "content": "# Por и para\n\n| para | por |\n| --- | --- |\n| цель: *Trabajo **para** vivir.* | причина: *Lo hago **por** amor.* |\n| кому: *Es **para** Ana.* | обмен, цена: *Pagué diez **por** el libro.* |\n| куда: *Salgo **para** Madrid.* | через, по: *Paseo **por** el parque.* |\n| срок: ***para** el lunes* | часть дня: ***por** la tarde* |\n| мнение: ***Para** mí, es fácil.* | средство связи: ***por** teléfono* |\n| | сколько раз: *dos veces **por** semana* |\n\n## Проверка\n\nСпросите «для чего? с какой целью?» Это **para**. Спросите «из-за чего? через что? в обмен на что?» Это **por**.\n\n## Одна фраза, два смысла\n\n- *Lo hago **para** ti.* Делаю для тебя: подарок.\n- *Lo hago **por** ti.* Делаю ради тебя, вместо тебя.\n\n## Застывшие\n\n*por favor, por fin, por ejemplo, por cierto* (кстати), *por supuesto* (конечно), *para siempre* (навсегда)",
+      "words": [
+        {
+          "word": "para",
+          "translation": "для, чтобы",
+          "picture": "🎯"
+        },
+        {
+          "word": "por",
+          "translation": "из-за, по, за",
+          "picture": "🔙"
+        },
+        {
+          "word": "la ayuda",
+          "translation": "помощь",
+          "picture": "🤝"
+        },
+        {
+          "word": "el camino",
+          "translation": "дорога, путь",
+          "picture": "🛤️"
+        },
+        {
+          "word": "cambiar",
+          "translation": "менять",
+          "picture": "🔄"
+        },
+        {
+          "word": "la razón",
+          "translation": "причина, правота",
+          "picture": "💡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Gracias ___ todo.",
+            "options": [
+              "por",
+              "de",
+              "para"
+            ],
+            "correct": 0,
+            "explanation": "Спасибо за: por."
+          },
+          {
+            "text": "Estudio ___ ser médico.",
+            "options": [
+              "para",
+              "a",
+              "por"
+            ],
+            "correct": 0,
+            "explanation": "Цель."
+          },
+          {
+            "text": "El informe es ___ el viernes.",
+            "options": [
+              "para",
+              "por",
+              "en"
+            ],
+            "correct": 0,
+            "explanation": "Срок."
+          },
+          {
+            "text": "Paseamos ___ la playa.",
+            "options": [
+              "a",
+              "por",
+              "para"
+            ],
+            "correct": 1,
+            "explanation": "По пляжу."
+          },
+          {
+            "text": "¿Cuánto pagaste ___ el coche?",
+            "options": [
+              "para",
+              "con",
+              "por"
+            ],
+            "correct": 2,
+            "explanation": "Цена, обмен."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "За, для, по",
+          "description": "Напишите двенадцать предложений: шесть с por и шесть с para, каждое с новым значением.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "flask",
+        "bubble": "¿*Por* qué? ¡*Para* aprender!",
+        "lead": "Два предлога, которые по-русски часто звучат одинаково: «для», «за», «по».",
+        "rule": [
+          {
+            "left": "para",
+            "right": "цель, получатель, срок"
+          },
+          {
+            "left": "por",
+            "right": "причина, путь, обмен"
+          },
+          {
+            "left": "para ti",
+            "right": "для тебя"
+          },
+          {
+            "left": "por ti",
+            "right": "из-за тебя, ради тебя"
+          },
+          {
+            "left": "por la calle",
+            "right": "по улице"
+          }
+        ],
+        "note": "Para смотрит вперёд, на цель. Por смотрит назад, на причину.",
+        "examples": [
+          {
+            "text": "Estudio para aprender.",
+            "translation": "Учусь, чтобы знать.",
+            "picture": "🎯"
+          },
+          {
+            "text": "Gracias por tu ayuda.",
+            "translation": "Спасибо за помощь.",
+            "picture": "🙏"
+          },
+          {
+            "text": "Este regalo es para ti.",
+            "translation": "Этот подарок для тебя.",
+            "picture": "🎁"
+          }
+        ],
+        "reading": {
+          "title": "Дорогое яблоко",
+          "lines": [
+            {
+              "text": "He comprado una manzana por diez euros.",
+              "translation": "Я купил яблоко за десять евро."
+            },
+            {
+              "text": "¿Por qué tan cara?",
+              "translation": "Почему так дорого?"
+            },
+            {
+              "text": "Es para una princesa. Viene por el bosque.",
+              "translation": "Оно для принцессы. Она идёт через лес."
+            },
+            {
+              "text": "Espera… ¿para Blancanieves? ¡No se la des!",
+              "translation": "Погоди… для Белоснежки? Не давай ей его!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Самый: el más alto, buenísimo",
+      "content": "# Самый: el más alto, buenísimo\n\n## Самый\n\n**el, la, los, las** + (предмет) + **más, menos** + какой + **de**\n\n| Пример | Перевод |\n| --- | --- |\n| el edificio **más** alto **de** la ciudad | самое высокое здание города |\n| la película **menos** interesante | наименее интересный фильм |\n| **el mejor** restaurante **de** Lima | лучший ресторан Лимы |\n| **la peor** idea | худшая идея |\n\n*Mejor* и *peor* стоят перед словом.\n\n## -ísimo\n\n| Слово | Очень-очень |\n| --- | --- |\n| alto | altísimo |\n| fácil | facilísimo |\n| ri**c**o | ri**qu**ísimo |\n| lar**g**o | lar**gu**ísimo |\n| feli**z** | feli**c**ísimo |\n\nМеняется по роду и числу: *Estas manzanas son buenísim**as***. С *muy* вместе не ставят.\n\n## Разговорно\n\n***súper** fácil, **re**bueno* (Аргентина), ***bien** frío* (Мексика)\n\n## Из всех\n\n*Es **el que más** trabaja.* Он работает больше всех.",
+      "words": [
+        {
+          "word": "el mundo",
+          "translation": "мир",
+          "picture": "🌍"
+        },
+        {
+          "word": "el país",
+          "translation": "страна",
+          "picture": "🗺️"
+        },
+        {
+          "word": "famoso",
+          "translation": "знаменитый",
+          "picture": "⭐"
+        },
+        {
+          "word": "antiguo",
+          "translation": "древний",
+          "picture": "🏺"
+        },
+        {
+          "word": "peligroso",
+          "translation": "опасный",
+          "picture": "☠️"
+        },
+        {
+          "word": "facilísimo",
+          "translation": "очень лёгкий",
+          "picture": "🪶"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Es la ciudad ___ grande de México.",
+            "options": [
+              "más",
+              "muy",
+              "mejor"
+            ],
+            "correct": 0,
+            "explanation": "Самый: la más."
+          },
+          {
+            "text": "el más alto ___ mundo",
+            "options": [
+              "que el",
+              "en el",
+              "del"
+            ],
+            "correct": 2,
+            "explanation": "После «самый»: de."
+          },
+          {
+            "text": "Очень вкусный:",
+            "options": [
+              "ricísimo",
+              "riquísimo",
+              "muy riquísimo"
+            ],
+            "correct": 1,
+            "explanation": "C меняется на qu."
+          },
+          {
+            "text": "Es el ___ día de mi vida. (лучший)",
+            "options": [
+              "mejor",
+              "bien",
+              "más bueno"
+            ],
+            "correct": 0,
+            "explanation": "Особая форма."
+          },
+          {
+            "text": "feliz + -ísimo:",
+            "options": [
+              "felicísimo",
+              "feliquísimo",
+              "felizísimo"
+            ],
+            "correct": 0,
+            "explanation": "Z меняется на c."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Книга рекордов",
+          "description": "Напишите десять рекордов вашей семьи, класса или города и добавьте пять слов на -ísimo.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "queen",
+        "friend": "globe",
+        "bubble": "Soy *la* pieza *más* importante. ¡*Guapísima*!",
+        "lead": "Говорим «самый» и «очень-очень».",
+        "rule": [
+          {
+            "left": "el más … de",
+            "right": "самый … в"
+          },
+          {
+            "left": "el mejor, el peor",
+            "right": "лучший, худший"
+          },
+          {
+            "left": "-ísimo",
+            "right": "очень-очень"
+          },
+          {
+            "left": "rico",
+            "right": "riquísimo"
+          },
+          {
+            "left": "menos",
+            "right": "el menos caro"
+          }
+        ],
+        "note": "После «самый» в испанском de, а не en: el más alto de España.",
+        "examples": [
+          {
+            "text": "Es el río más largo del país.",
+            "translation": "Это самая длинная река страны.",
+            "picture": "🏞️"
+          },
+          {
+            "text": "¡Está buenísimo!",
+            "translation": "Это невероятно вкусно!",
+            "picture": "😋"
+          },
+          {
+            "text": "Es mi mejor amiga.",
+            "translation": "Она моя лучшая подруга.",
+            "picture": "👭"
+          }
+        ],
+        "reading": {
+          "title": "Рекорды",
+          "lines": [
+            {
+              "text": "Vivo en el pueblo más pequeño de España.",
+              "translation": "Я живу в самой маленькой деревне Испании."
+            },
+            {
+              "text": "¿Cuánta gente vive allí?",
+              "translation": "Сколько там живёт людей?"
+            },
+            {
+              "text": "Dos personas. Somos simpatiquísimos.",
+              "translation": "Двое. Мы очень-очень приятные."
+            },
+            {
+              "text": "Y yo soy el alcalde. Mi mujer perdió las elecciones por un voto.",
+              "translation": "И я мэр. Жена проиграла выборы с разницей в один голос."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Приказы другу: ven, haz, pon",
+      "content": "# Приказы другу: ven, haz, pon\n\n## Обычные\n\n| | -ar | -er | -ir |\n| --- | --- | --- | --- |\n| tú | habl**a** | com**e** | escrib**e** |\n| vosotros | habl**ad** | com**ed** | escrib**id** |\n\nКорень меняется, как в настоящем: *c**ie**rra, v**ue**lve, p**i**de*.\n\n## Восемь особых\n\n| Глагол | Приказ | Глагол | Приказ |\n| --- | --- | --- | --- |\n| venir | **ven** | salir | **sal** |\n| hacer | **haz** | decir | **di** |\n| poner | **pon** | ir | **ve** |\n| tener | **ten** | ser | **sé** |\n\nЭто короткие слова: учите вслух, как считалку.\n\n## Местоимения прилипают сзади\n\n*¡Dime! ¡Siéntate! ¡Cómpralo! ¡Dámelo!* Появляется чёрточка, чтобы ударение осталось на месте.\n\n## Мягче\n\nИспанцы приказывают часто, и это не грубо: *Pasa, siéntate, come algo.* Добавляют *por favor, anda* (ну же), *venga* (давай).\n\n*Oye* и *mira* привлекают внимание: *Oye, ¿tienes hora?* Слушай, не знаешь, который час?",
+      "words": [
+        {
+          "word": "el cuidado",
+          "translation": "осторожность",
+          "picture": "⚠️"
+        },
+        {
+          "word": "sentarse",
+          "translation": "садиться",
+          "picture": "🪑"
+        },
+        {
+          "word": "callarse",
+          "translation": "замолчать",
+          "picture": "🤫"
+        },
+        {
+          "word": "mezclar",
+          "translation": "смешивать",
+          "picture": "🥣"
+        },
+        {
+          "word": "añadir",
+          "translation": "добавлять",
+          "picture": "➕"
+        },
+        {
+          "word": "el horno",
+          "translation": "духовка",
+          "picture": "🔥"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¡___ la mesa! (poner, tú)",
+            "options": [
+              "Pone",
+              "Pon",
+              "Pongo"
+            ],
+            "correct": 1,
+            "explanation": "Особая форма."
+          },
+          {
+            "text": "¡___ aquí! (venir)",
+            "options": [
+              "Viene tú",
+              "Ven",
+              "Vene"
+            ],
+            "correct": 1,
+            "explanation": "Особая форма."
+          },
+          {
+            "text": "¡___ la puerta! (cerrar)",
+            "options": [
+              "Cierra",
+              "Cerra",
+              "Cierras"
+            ],
+            "correct": 0,
+            "explanation": "Корень меняется."
+          },
+          {
+            "text": "Садись!",
+            "options": [
+              "¡Te sienta!",
+              "¡Siéntate!",
+              "¡Siéntase tú!"
+            ],
+            "correct": 1,
+            "explanation": "Te прилипает."
+          },
+          {
+            "text": "Vosotros, ¡___! (hablar)",
+            "options": [
+              "hablad",
+              "habla",
+              "hablan"
+            ],
+            "correct": 0,
+            "explanation": "-ad."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мой рецепт",
+          "description": "Напишите рецепт любимого блюда в двенадцати шагах с приказами на tú. Используйте три местоимения в хвосте.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "school",
+        "hero": "robot",
+        "friend": "pig",
+        "bubble": "¡*Ven*! ¡*Siéntate*! ¡*Come*!",
+        "lead": "Просим и советуем на «ты».",
+        "rule": [
+          {
+            "left": "habla, come, escribe",
+            "right": "говори, ешь, пиши"
+          },
+          {
+            "left": "ven, haz, pon",
+            "right": "приди, сделай, положи"
+          },
+          {
+            "left": "sal, di, ten",
+            "right": "выйди, скажи, держи"
+          },
+          {
+            "left": "ve, sé",
+            "right": "иди, будь"
+          },
+          {
+            "left": "siéntate",
+            "right": "садись"
+          }
+        ],
+        "note": "Обычный приказ совпадает с формой «он»: él habla и ¡habla!",
+        "examples": [
+          {
+            "text": "Abre la ventana, por favor.",
+            "translation": "Открой окно, пожалуйста.",
+            "picture": "🪟"
+          },
+          {
+            "text": "¡Ten cuidado!",
+            "translation": "Будь осторожен!",
+            "picture": "⚠️"
+          },
+          {
+            "text": "Dime la verdad.",
+            "translation": "Скажи мне правду.",
+            "picture": "💬"
+          }
+        ],
+        "reading": {
+          "title": "Рецепт Копи",
+          "lines": [
+            {
+              "text": "Pon chocolate en un bol y mézclalo con leche.",
+              "translation": "Положи шоколад в миску и смешай с молоком."
+            },
+            {
+              "text": "Añade azúcar y mételo en el horno.",
+              "translation": "Добавь сахар и поставь в духовку."
+            },
+            {
+              "text": "Espera treinta minutos.",
+              "translation": "Подожди тридцать минут."
+            },
+            {
+              "text": "¿Treinta? ¡Dame una cuchara ahora mismo!",
+              "translation": "Тридцать? Дай мне ложку сейчас же!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Вежливо: pase, siéntese",
+      "content": "# Вежливо: pase, siéntese\n\n## Как построить\n\nБерём *yo* из настоящего, убираем **-o** и ставим «чужую» гласную:\n\n| yo | usted | ustedes |\n| --- | --- | --- |\n| habl-o | habl**e** | habl**en** |\n| com-o | com**a** | com**an** |\n| ten**g**-o | ten**ga** | ten**gan** |\n| ha**g**-o | ha**ga** | ha**gan** |\n| d**ig**-o | di**ga** | di**gan** |\n| cierr-o | cierr**e** | cierr**en** |\n\n## Совсем особые\n\n*ir* → **vaya**, *ser* → **sea**, *dar* → **dé**, *saber* → **sepa**, *estar* → **esté**\n\n## Где встретите\n\n| Фраза | Где |\n| --- | --- |\n| Diga / Dígame | отвечая на телефон |\n| Siga todo recto | на улице |\n| Tome una pastilla | у врача |\n| Introduzca la tarjeta | банкомат |\n| Empuje / Tire | на двери: толкайте / тяните |\n\n## Ещё вежливее\n\nВопрос мягче приказа: *¿**Podría** abrir la ventana?* Не могли бы вы открыть окно?",
+      "words": [
+        {
+          "word": "usted",
+          "translation": "вы (вежливо)",
+          "picture": "🎩"
+        },
+        {
+          "word": "firmar",
+          "translation": "подписывать",
+          "picture": "✍️"
+        },
+        {
+          "word": "rellenar",
+          "translation": "заполнять",
+          "picture": "📝"
+        },
+        {
+          "word": "el formulario",
+          "translation": "анкета",
+          "picture": "📄"
+        },
+        {
+          "word": "esperar",
+          "translation": "ждать",
+          "picture": "⏳"
+        },
+        {
+          "word": "el pasaporte",
+          "translation": "паспорт",
+          "picture": "🛂"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Señora, ___ por favor. (pasar)",
+            "options": [
+              "paso",
+              "pasa",
+              "pase"
+            ],
+            "correct": 2,
+            "explanation": "Usted: -e."
+          },
+          {
+            "text": "___ más agua. (beber, usted)",
+            "options": [
+              "Bebo",
+              "Bebe",
+              "Beba"
+            ],
+            "correct": 2,
+            "explanation": "-er: -a."
+          },
+          {
+            "text": "___ todo recto. (seguir, usted)",
+            "options": [
+              "Siga",
+              "Sigue",
+              "Sega"
+            ],
+            "correct": 0,
+            "explanation": "Корень от sigo."
+          },
+          {
+            "text": "Надпись Tire на двери:",
+            "options": [
+              "тяните",
+              "толкайте",
+              "закрыто"
+            ],
+            "correct": 0,
+            "explanation": "Tirar: тянуть."
+          },
+          {
+            "text": "ir для usted:",
+            "options": [
+              "vas",
+              "ve",
+              "vaya"
+            ],
+            "correct": 2,
+            "explanation": "Особая форма."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Инструкция",
+          "description": "Напишите восемь вежливых указаний для гостей отеля или музея и короткий диалог с клерком.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "queen",
+        "friend": "globe",
+        "bubble": "*Pase*, *siéntese*, *dígame*.",
+        "lead": "Просьбы на «вы» для взрослых, клиентов и чиновников.",
+        "rule": [
+          {
+            "left": "hablar",
+            "right": "hable"
+          },
+          {
+            "left": "comer",
+            "right": "coma"
+          },
+          {
+            "left": "tener",
+            "right": "tenga"
+          },
+          {
+            "left": "ir, ser",
+            "right": "vaya, sea"
+          },
+          {
+            "left": "много людей",
+            "right": "hablen, coman"
+          }
+        ],
+        "note": "Гласная меняется местами: у -ar появляется e, у -er и -ir a.",
+        "examples": [
+          {
+            "text": "Pase, por favor.",
+            "translation": "Проходите, пожалуйста.",
+            "picture": "🚪"
+          },
+          {
+            "text": "Tome asiento.",
+            "translation": "Присаживайтесь.",
+            "picture": "🪑"
+          },
+          {
+            "text": "Perdone, ¿puede ayudarme?",
+            "translation": "Простите, не поможете?",
+            "picture": "🙋"
+          }
+        ],
+        "reading": {
+          "title": "В учреждении",
+          "lines": [
+            {
+              "text": "Buenos días. Pase y siéntese.",
+              "translation": "Доброе утро. Проходите и садитесь."
+            },
+            {
+              "text": "Rellene este formulario y fírmelo.",
+              "translation": "Заполните эту анкету и подпишите её."
+            },
+            {
+              "text": "Ya está. ¿Y ahora?",
+              "translation": "Готово. А теперь?"
+            },
+            {
+              "text": "Ahora vaya a la ventanilla dos. Allí le dirán que vuelva aquí.",
+              "translation": "Теперь идите к окну два. Там вам скажут вернуться сюда."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Не делай этого: no hables",
+      "content": "# Не делай этого: no hables\n\n## Формула\n\nФорма *usted* + **s**:\n\n| Делай (tú) | Делайте (usted) | Не делай (tú) |\n| --- | --- | --- |\n| habla | hable | no hable**s** |\n| come | coma | no coma**s** |\n| escribe | escriba | no escriba**s** |\n| haz | haga | no haga**s** |\n| pon | ponga | no ponga**s** |\n| ve | vaya | no vaya**s** |\n| sé | sea | no sea**s** |\n\nВы (друзья): *no habl**éis**, no com**áis***.\n\n## Местоимения\n\n| Да | Нет |\n| --- | --- |\n| ¡Siéntate! | ¡No **te** sientes! |\n| ¡Dímelo! | ¡No **me lo** digas! |\n| ¡Cómpralo! | ¡No **lo** compres! |\n\nПосле приказа слитно, в запрете отдельно и впереди.\n\n## На табличках\n\n*Prohibido fumar. No fumar. No pisar el césped.* По газону не ходить. Здесь стоит начальная форма.\n\n## Живые фразы\n\n- *No pasa nada.* Ничего страшного.\n- *No me digas.* Да ты что!\n- *No seas tonto.* Не глупи.\n- *¡No te rindas!* Не сдавайся!",
+      "words": [
+        {
+          "word": "tocar",
+          "translation": "трогать",
+          "picture": "✋"
+        },
+        {
+          "word": "mentir",
+          "translation": "лгать",
+          "picture": "🤥"
+        },
+        {
+          "word": "preocuparse",
+          "translation": "волноваться",
+          "picture": "😟"
+        },
+        {
+          "word": "enfadarse",
+          "translation": "сердиться",
+          "picture": "😠"
+        },
+        {
+          "word": "rendirse",
+          "translation": "сдаваться",
+          "picture": "🏳️"
+        },
+        {
+          "word": "prohibido",
+          "translation": "запрещено",
+          "picture": "🚫"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¡No ___ tan rápido! (hablar, tú)",
+            "options": [
+              "hablas",
+              "habla",
+              "hables"
+            ],
+            "correct": 2,
+            "explanation": "Запрет: -es."
+          },
+          {
+            "text": "¡No ___ eso! (comer, tú)",
+            "options": [
+              "comas",
+              "come",
+              "comes"
+            ],
+            "correct": 0,
+            "explanation": "-er: -as."
+          },
+          {
+            "text": "¡No ___! (сердись)",
+            "options": [
+              "te enfades",
+              "enfádate",
+              "te enfadas"
+            ],
+            "correct": 0,
+            "explanation": "Te впереди."
+          },
+          {
+            "text": "Hazlo. Запрет:",
+            "options": [
+              "No lo hagas.",
+              "No hágaslo.",
+              "No hazlo."
+            ],
+            "correct": 0,
+            "explanation": "Lo впереди."
+          },
+          {
+            "text": "No me digas! друг говорит, когда:",
+            "options": [
+              "удивлён",
+              "сердится",
+              "просит молчать"
+            ],
+            "correct": 0,
+            "explanation": "Да ты что!"
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Правила для младшего брата",
+          "description": "Напишите пять «делай» и десять «не делай» для малыша, робота или кота.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "bulb",
+        "friend": "paint",
+        "bubble": "¡*No toques* la bombilla! ¡Ay!",
+        "lead": "Запрет на «ты» строится из вежливой формы.",
+        "rule": [
+          {
+            "left": "habla",
+            "right": "no hables"
+          },
+          {
+            "left": "come",
+            "right": "no comas"
+          },
+          {
+            "left": "ven",
+            "right": "no vengas"
+          },
+          {
+            "left": "haz",
+            "right": "no hagas"
+          },
+          {
+            "left": "no te preocupes",
+            "right": "не волнуйся"
+          }
+        ],
+        "note": "В запрете местоимения переезжают вперёд: hazlo, но no lo hagas.",
+        "examples": [
+          {
+            "text": "¡No corras!",
+            "translation": "Не беги!",
+            "picture": "🛑"
+          },
+          {
+            "text": "No te preocupes.",
+            "translation": "Не волнуйся.",
+            "picture": "😌"
+          },
+          {
+            "text": "No me digas.",
+            "translation": "Да ты что!",
+            "picture": "😲"
+          }
+        ],
+        "reading": {
+          "title": "Мамины советы",
+          "lines": [
+            {
+              "text": "No corras, no grites y no toques nada.",
+              "translation": "Не бегай, не кричи и ничего не трогай."
+            },
+            {
+              "text": "No te acuestes tarde y no comas dulces.",
+              "translation": "Не ложись поздно и не ешь сладкое."
+            },
+            {
+              "text": "Vale, mamá. ¿Algo más?",
+              "translation": "Ладно, мама. Что-нибудь ещё?"
+            },
+            {
+              "text": "Sí: ¡no te olvides de divertirte!",
+              "translation": "Да: не забудь повеселиться!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Будущее: hablaré, tendré",
+      "content": "# Будущее: hablaré, tendré\n\n## Одни окончания\n\n| | hablar | comer | vivir |\n| --- | --- | --- | --- |\n| yo | hablar**é** | comer**é** | vivir**é** |\n| tú | hablar**ás** | comer**ás** | vivir**ás** |\n| él | hablar**á** | comer**á** | vivir**á** |\n| nosotros | hablar**emos** | comer**emos** | vivir**emos** |\n| vosotros | hablar**éis** | comer**éis** | vivir**éis** |\n| ellos | hablar**án** | comer**án** | vivir**án** |\n\n## Корень меняется у немногих\n\n| Глагол | yo | Глагол | yo |\n| --- | --- | --- | --- |\n| tener | ten**dr**é | hacer | **har**é |\n| poner | pon**dr**é | decir | **dir**é |\n| salir | sal**dr**é | poder | po**dr**é |\n| venir | ven**dr**é | querer | que**rr**é |\n| hay | ha**br**á | saber | sa**br**é |\n\n## Voy a или будущее\n\n- *Voy a llamar.* План, уже решил.\n- *Te llamaré.* Обещание или прогноз.\n\n## Догадка о настоящем\n\n*¿Dónde está Luis? — **Estará** en casa.* Наверное, дома. По-русски мы добавим «наверное», а по-испански просто ставим будущее.",
+      "words": [
+        {
+          "word": "el futuro",
+          "translation": "будущее",
+          "picture": "🔮"
+        },
+        {
+          "word": "la promesa",
+          "translation": "обещание",
+          "picture": "🤞"
+        },
+        {
+          "word": "el éxito",
+          "translation": "успех",
+          "picture": "🏆"
+        },
+        {
+          "word": "quizás",
+          "translation": "может быть",
+          "picture": "🎲"
+        },
+        {
+          "word": "seguramente",
+          "translation": "наверняка",
+          "picture": "👍"
+        },
+        {
+          "word": "el sueño",
+          "translation": "мечта, сон",
+          "picture": "💤"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Mañana yo ___ a Madrid.",
+            "options": [
+              "iré",
+              "irá",
+              "voyé"
+            ],
+            "correct": 0,
+            "explanation": "Ir: iré."
+          },
+          {
+            "text": "Ellos ___ una casa. (tener)",
+            "options": [
+              "tendrán",
+              "tendrá",
+              "tenerán"
+            ],
+            "correct": 0,
+            "explanation": "Особый корень."
+          },
+          {
+            "text": "Yo lo ___. (hacer)",
+            "options": [
+              "haceré",
+              "haré",
+              "hago mañana"
+            ],
+            "correct": 1,
+            "explanation": "Особый корень."
+          },
+          {
+            "text": "Suena el teléfono. ___ mi madre.",
+            "options": [
+              "Seré",
+              "Será",
+              "Fue"
+            ],
+            "correct": 1,
+            "explanation": "Догадка: наверное, мама."
+          },
+          {
+            "text": "¿___ mucha gente mañana?",
+            "options": [
+              "Hayrá",
+              "Haberá",
+              "Habrá"
+            ],
+            "correct": 2,
+            "explanation": "Hay в будущем."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мир через 50 лет",
+          "description": "Напишите двенадцать предсказаний о технике, школе, погоде и себе. Используйте шесть особых глаголов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "bulb",
+        "friend": "atom",
+        "bubble": "¡*Será* un éxito! ¡*Lo prometo*!",
+        "lead": "Настоящее будущее время: прогнозы, обещания и догадки.",
+        "rule": [
+          {
+            "left": "yo",
+            "right": "hablaré"
+          },
+          {
+            "left": "tú",
+            "right": "hablarás"
+          },
+          {
+            "left": "él, ella",
+            "right": "hablará"
+          },
+          {
+            "left": "nosotros",
+            "right": "hablaremos"
+          },
+          {
+            "left": "ellos",
+            "right": "hablarán"
+          },
+          {
+            "left": "tener, hacer",
+            "right": "tendré, haré"
+          }
+        ],
+        "note": "Окончания одни для всех глаголов, ставим их прямо к начальной форме.",
+        "examples": [
+          {
+            "text": "Mañana lloverá.",
+            "translation": "Завтра будет дождь.",
+            "picture": "🌧️"
+          },
+          {
+            "text": "Te llamaré esta noche.",
+            "translation": "Я позвоню тебе вечером.",
+            "picture": "📞"
+          },
+          {
+            "text": "¿Qué hora será?",
+            "translation": "Интересно, который час?",
+            "picture": "🤔"
+          }
+        ],
+        "reading": {
+          "title": "Гадалка",
+          "lines": [
+            {
+              "text": "Veo tu futuro: viajarás mucho.",
+              "translation": "Вижу твоё будущее: ты будешь много путешествовать."
+            },
+            {
+              "text": "¿Y tendré dinero?",
+              "translation": "А деньги у меня будут?"
+            },
+            {
+              "text": "Sí, pero hoy tendrás menos.",
+              "translation": "Да, но сегодня станет меньше."
+            },
+            {
+              "text": "¿Por qué? — Son veinte euros, gracias.",
+              "translation": "Почему? — С вас двадцать евро, спасибо."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Если: si llueve, no iré",
+      "content": "# Если: si llueve, no iré\n\n| Si + настоящее | Результат |\n| --- | --- |\n| Si **tengo** dinero, | **viajaré**. (будущее) |\n| Si **hace** sol, | **vamos a ir** a la playa. (план) |\n| Si **ves** a Ana, | **dile** hola. (просьба) |\n| Si **bebo** café, | no **duermo**. (всегда) |\n\nЧасти можно менять местами. Запятая нужна, только если **si** впереди.\n\n## Si и sí\n\n- **si** без чёрточки: если, ли\n- **sí** с чёрточкой: да\n\n*¿Vienes? — **Sí**, **si** termino pronto.* Да, если закончу быстро.\n\n## Ли\n\n*No sé **si** vendrá.* Не знаю, придёт **ли**. Здесь будущее после *si* можно: это уже не условие.\n\n## Когда вместо если\n\n*Cuando* и *si* отличаются уверенностью: ***Cuando** llego a casa, ceno* (всегда); ***Si** llego pronto, ceno contigo* (может быть).",
+      "words": [
+        {
+          "word": "si",
+          "translation": "если",
+          "picture": "🔀"
+        },
+        {
+          "word": "la condición",
+          "translation": "условие",
+          "picture": "📋"
+        },
+        {
+          "word": "aprobar",
+          "translation": "сдать экзамен",
+          "picture": "🎓"
+        },
+        {
+          "word": "suspender",
+          "translation": "провалить экзамен",
+          "picture": "📉"
+        },
+        {
+          "word": "la batería",
+          "translation": "батарея",
+          "picture": "🔋"
+        },
+        {
+          "word": "cuidar",
+          "translation": "заботиться",
+          "picture": "💗"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Si ___ tiempo, te llamaré.",
+            "options": [
+              "tengo",
+              "tenía",
+              "tendré"
+            ],
+            "correct": 0,
+            "explanation": "После si настоящее."
+          },
+          {
+            "text": "Si llueve, ___ en casa.",
+            "options": [
+              "nos quedamos ayer",
+              "quedar",
+              "nos quedaremos"
+            ],
+            "correct": 2,
+            "explanation": "Результат в будущем."
+          },
+          {
+            "text": "Si ves a Luis, ___ esto.",
+            "options": [
+              "dale",
+              "da",
+              "darás lo"
+            ],
+            "correct": 0,
+            "explanation": "Просьба."
+          },
+          {
+            "text": "Где ошибка?",
+            "options": [
+              "No sé si vendrás.",
+              "Si vendrás, comeremos.",
+              "Si vienes, comeremos."
+            ],
+            "correct": 1,
+            "explanation": "После условного si нет будущего."
+          },
+          {
+            "text": "«Да» по-испански:",
+            "options": [
+              "cí",
+              "sí",
+              "si"
+            ],
+            "correct": 1,
+            "explanation": "С чёрточкой."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Цепочка",
+          "description": "Напишите цепочку из десяти условий: конец каждого предложения становится началом следующего.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "globe",
+        "friend": "robot",
+        "bubble": "*Si* tengo batería, *iré* contigo.",
+        "lead": "Реальные условия: если будет так, сделаем вот что.",
+        "rule": [
+          {
+            "left": "si + настоящее",
+            "right": "si llueve"
+          },
+          {
+            "left": "результат",
+            "right": "iré, voy a ir"
+          },
+          {
+            "left": "или приказ",
+            "right": "llámame"
+          },
+          {
+            "left": "всегда так",
+            "right": "si como mucho, duermo mal"
+          }
+        ],
+        "note": "После si будущего не бывает! Si llueve, а не si lloverá.",
+        "examples": [
+          {
+            "text": "Si llueve, no saldremos.",
+            "translation": "Если будет дождь, мы не выйдем.",
+            "picture": "🌧️"
+          },
+          {
+            "text": "Si tienes tiempo, ven.",
+            "translation": "Если есть время, приходи.",
+            "picture": "⏰"
+          },
+          {
+            "text": "Si estudias, aprobarás.",
+            "translation": "Если будешь учиться, сдашь.",
+            "picture": "🎓"
+          }
+        ],
+        "reading": {
+          "title": "Переговоры",
+          "lines": [
+            {
+              "text": "Si ordenas tu cuarto, iremos al cine.",
+              "translation": "Если уберёшь комнату, пойдём в кино."
+            },
+            {
+              "text": "¿Y si ordeno también la cocina?",
+              "translation": "А если я уберу и кухню?"
+            },
+            {
+              "text": "Entonces comeremos palomitas.",
+              "translation": "Тогда будем есть попкорн."
+            },
+            {
+              "text": "¿Y si pago a mi hermano para hacerlo?",
+              "translation": "А если я заплачу брату, чтобы он это сделал?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Condicional: me gustaría",
+      "content": "# Condicional: me gustaría\n\n| | hablar | tener |\n| --- | --- | --- |\n| yo | hablar**ía** | tendr**ía** |\n| tú | hablar**ías** | tendr**ías** |\n| él | hablar**ía** | tendr**ía** |\n| nosotros | hablar**íamos** | tendr**íamos** |\n| vosotros | hablar**íais** | tendr**íais** |\n| ellos | hablar**ían** | tendr**ían** |\n\n## Четыре применения\n\n| Зачем | Пример |\n| --- | --- |\n| вежливо попросить | ¿**Podrías** cerrar la puerta? |\n| помечтать | Me **encantaría** vivir aquí. |\n| посоветовать | **Deberías** descansar. Yo **iría** al médico. |\n| мягко предложить | ¿Te **gustaría** venir? |\n\n## Лестница вежливости\n\n1. *Cierra la puerta.*\n2. *¿Cierras la puerta?*\n3. *¿Puedes cerrar la puerta?*\n4. *¿**Podrías** cerrar la puerta, por favor?*\n\n## На твоём месте\n\n*Yo **en tu lugar**, hablaría con ella. **Yo que tú**, no lo compraría.* Обе фразы значат «на твоём месте».",
+      "words": [
+        {
+          "word": "el lugar",
+          "translation": "место",
+          "picture": "📍"
+        },
+        {
+          "word": "desear",
+          "translation": "желать",
+          "picture": "🌠"
+        },
+        {
+          "word": "aconsejar",
+          "translation": "советовать",
+          "picture": "💡"
+        },
+        {
+          "word": "el deseo",
+          "translation": "желание",
+          "picture": "🌟"
+        },
+        {
+          "word": "imposible",
+          "translation": "невозможный",
+          "picture": "🧗"
+        },
+        {
+          "word": "quizá",
+          "translation": "возможно",
+          "picture": "🎲"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Me ___ aprender a tocar la guitarra.",
+            "options": [
+              "gustaría",
+              "gustaré",
+              "gustarías"
+            ],
+            "correct": 0,
+            "explanation": "Мне бы хотелось."
+          },
+          {
+            "text": "¿___ repetir, por favor?",
+            "options": [
+              "Podrías",
+              "Podías ayer",
+              "Poderías"
+            ],
+            "correct": 0,
+            "explanation": "Вежливо."
+          },
+          {
+            "text": "Yo en tu lugar ___ la verdad.",
+            "options": [
+              "deciría",
+              "diría",
+              "diré"
+            ],
+            "correct": 1,
+            "explanation": "Корень dir-."
+          },
+          {
+            "text": "___ dormir más. (совет тебе)",
+            "options": [
+              "Debías ayer",
+              "Deberías",
+              "Debes que"
+            ],
+            "correct": 1,
+            "explanation": "Следовало бы."
+          },
+          {
+            "text": "Condicional от hacer (я):",
+            "options": [
+              "haría",
+              "haré",
+              "hacería"
+            ],
+            "correct": 0,
+            "explanation": "Корень har-."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мечты и советы",
+          "description": "Напишите пять желаний, пять вежливых просьб и советы другу, который не может выбрать профессию.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "flask",
+        "bubble": "*Me gustaría* ser árbol. Un día tranquilo.",
+        "lead": "Вежливость, мечты и советы.",
+        "rule": [
+          {
+            "left": "yo",
+            "right": "hablaría"
+          },
+          {
+            "left": "tú",
+            "right": "hablarías"
+          },
+          {
+            "left": "nosotros",
+            "right": "hablaríamos"
+          },
+          {
+            "left": "me gustaría",
+            "right": "мне бы хотелось"
+          },
+          {
+            "left": "¿podrías…?",
+            "right": "не мог бы ты…?"
+          },
+          {
+            "left": "deberías",
+            "right": "тебе бы следовало"
+          }
+        ],
+        "note": "Корни те же, что в будущем: tendré и tendría, haré и haría.",
+        "examples": [
+          {
+            "text": "Me gustaría viajar a Japón.",
+            "translation": "Мне бы хотелось поехать в Японию.",
+            "picture": "🗾"
+          },
+          {
+            "text": "¿Podrías ayudarme?",
+            "translation": "Не мог бы ты мне помочь?",
+            "picture": "🤝"
+          },
+          {
+            "text": "Yo en tu lugar, dormiría.",
+            "translation": "На твоём месте я бы поспал.",
+            "picture": "😴"
+          }
+        ],
+        "reading": {
+          "title": "Золотая рыбка",
+          "lines": [
+            {
+              "text": "Te concedo tres deseos.",
+              "translation": "Исполню три твоих желания."
+            },
+            {
+              "text": "Me gustaría tener una casa en la playa.",
+              "translation": "Мне бы хотелось дом на пляже."
+            },
+            {
+              "text": "Hecho. ¿Y el segundo?",
+              "translation": "Готово. А второе?"
+            },
+            {
+              "text": "Deberías entrar en el agua, pececito: ¡hace calor!",
+              "translation": "Тебе бы лучше в воду, рыбка: жарко ведь!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Путешествие: аэропорт и отель",
+      "content": "# Путешествие: аэропорт и отель\n\n## В аэропорту\n\n| Вы слышите | Значит |\n| --- | --- |\n| ¿Lleva equipaje de mano? | Есть ручная кладь? |\n| ¿Ventanilla o pasillo? | У окна или у прохода? |\n| Su tarjeta de embarque. | Ваш посадочный талон. |\n| Último aviso para… | Последний вызов на… |\n\n## В отеле\n\n| Вы говорите | Значит |\n| --- | --- |\n| Quería una habitación individual. | Хотел бы номер на одного. |\n| ¿El desayuno está incluido? | Завтрак включён? |\n| ¿Hay wifi? ¿Cuál es la contraseña? | Пароль? |\n| ¿Podría despertarme a las siete? | Разбудите в семь? |\n\n## Жалуемся вежливо\n\nСхема: извиниться → проблема → просьба.\n\n> *Perdone, **el aire acondicionado no funciona**. ¿Podrían arreglarlo?*\n\n- *No hay agua caliente.* Нет горячей воды.\n- *Falta una toalla.* Не хватает полотенца.\n- *Hay mucho ruido.* Очень шумно.\n\n## Планы по карте\n\n*Primero visitaremos… Después iremos… Si hace sol, …*",
+      "words": [
+        {
+          "word": "el vuelo",
+          "translation": "рейс",
+          "picture": "✈️"
+        },
+        {
+          "word": "el equipaje",
+          "translation": "багаж",
+          "picture": "🧳"
+        },
+        {
+          "word": "la reserva",
+          "translation": "бронь",
+          "picture": "📋"
+        },
+        {
+          "word": "la habitación",
+          "translation": "номер, комната",
+          "picture": "🛏️"
+        },
+        {
+          "word": "la llave",
+          "translation": "ключ",
+          "picture": "🔑"
+        },
+        {
+          "word": "el ascensor",
+          "translation": "лифт",
+          "picture": "🛗"
+        },
+        {
+          "word": "la toalla",
+          "translation": "полотенце",
+          "picture": "🧖"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¿Ventanilla o pasillo? О чём вопрос?",
+            "options": [
+              "О месте в самолёте",
+              "О еде",
+              "О багаже"
+            ],
+            "correct": 0,
+            "explanation": "Окно или проход."
+          },
+          {
+            "text": "Бронь на имя:",
+            "options": [
+              "a nombre de",
+              "por el nombre",
+              "con nombre"
+            ],
+            "correct": 0,
+            "explanation": "Устойчивая фраза."
+          },
+          {
+            "text": "La ducha no ___. (работает)",
+            "options": [
+              "trabaja",
+              "hace",
+              "funciona"
+            ],
+            "correct": 2,
+            "explanation": "О технике: funcionar."
+          },
+          {
+            "text": "___ una toalla. (не хватает)",
+            "options": [
+              "No hace",
+              "Faltan",
+              "Falta"
+            ],
+            "correct": 2,
+            "explanation": "Одно полотенце."
+          },
+          {
+            "text": "¿El desayuno está ___?",
+            "options": [
+              "incluida",
+              "incluyendo",
+              "incluido"
+            ],
+            "correct": 2,
+            "explanation": "Включён."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Отзыв об отеле",
+          "description": "Напишите отзыв на 100 слов: что понравилось, что не работало и вернётесь ли вы. Используйте прошедшие времена и condicional.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "queen",
+        "bubble": "¿Una *habitación*? ¡Con vistas al mar!",
+        "lead": "От стойки регистрации до ключа от номера.",
+        "rule": [
+          {
+            "left": "facturar",
+            "right": "сдать багаж"
+          },
+          {
+            "left": "la puerta de embarque",
+            "right": "выход на посадку"
+          },
+          {
+            "left": "reservar",
+            "right": "бронировать"
+          },
+          {
+            "left": "una habitación doble",
+            "right": "номер на двоих"
+          },
+          {
+            "left": "¿Está incluido…?",
+            "right": "включено ли…?"
+          }
+        ],
+        "note": "В отеле говорят Tengo una reserva a nombre de… и называют фамилию.",
+        "examples": [
+          {
+            "text": "Tengo una reserva.",
+            "translation": "У меня бронь.",
+            "picture": "📋"
+          },
+          {
+            "text": "¿A qué hora es el desayuno?",
+            "translation": "Во сколько завтрак?",
+            "picture": "🥐"
+          },
+          {
+            "text": "El vuelo sale con retraso.",
+            "translation": "Рейс задерживается.",
+            "picture": "✈️"
+          }
+        ],
+        "reading": {
+          "title": "В отеле",
+          "lines": [
+            {
+              "text": "Buenas noches. Tengo una reserva a nombre de Ruiz.",
+              "translation": "Добрый вечер. У меня бронь на имя Руис."
+            },
+            {
+              "text": "Sí, una habitación con vistas.",
+              "translation": "Да, номер с видом."
+            },
+            {
+              "text": "He abierto la ventana y solo veo una pared.",
+              "translation": "Я открыл окно и вижу только стену."
+            },
+            {
+              "text": "Claro, señor: ¡vistas a la pared! El mar cuesta más.",
+              "translation": "Конечно, сеньор: вид на стену! Море стоит дороже."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "У врача и в аптеке",
+      "content": "# У врача и в аптеке\n\n## Разговор\n\n| Врач | Пациент |\n| --- | --- |\n| ¿Qué le pasa? | Me duele el estómago. |\n| ¿Desde cuándo? | Desde el lunes. |\n| ¿Tiene fiebre? | Sí, un poco. |\n| ¿Ha tomado algo? | No, nada todavía. |\n| ¿Es alérgico a algo? | Sí, a la penicilina. |\n\n## Что случилось\n\n- *Me he caído.* Я упал.\n- *Me he cortado.* Я порезался.\n- *Me he roto el brazo.* Я сломал руку.\n- *Estoy mareado.* У меня кружится голова.\n\n## Рекомендации\n\n*Descanse. Beba mucha agua. Tome una pastilla **cada ocho horas**, **después de** comer. Vuelva si no mejora.*\n\n## Запись\n\n*Quería pedir **cita** con el médico. — ¿Le va bien el jueves a las diez?*\n\n## Срочно\n\n*¡Llame a una ambulancia!* Вызовите скорую! Во всей Европе номер **112**.\n\nЭтот урок учит языку, а не лечению. Лекарства назначает врач.",
+      "words": [
+        {
+          "word": "el dolor",
+          "translation": "боль",
+          "picture": "😣"
+        },
+        {
+          "word": "la farmacia",
+          "translation": "аптека",
+          "picture": "💊"
+        },
+        {
+          "word": "la pastilla",
+          "translation": "таблетка",
+          "picture": "💊"
+        },
+        {
+          "word": "el jarabe",
+          "translation": "сироп",
+          "picture": "🍯"
+        },
+        {
+          "word": "la tos",
+          "translation": "кашель",
+          "picture": "😷"
+        },
+        {
+          "word": "la cita",
+          "translation": "приём, встреча",
+          "picture": "📅"
+        },
+        {
+          "word": "grave",
+          "translation": "серьёзный",
+          "picture": "⚠️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "¿Desde cuándo le duele? О чём вопрос?",
+            "options": [
+              "С какого времени",
+              "Где именно",
+              "Как сильно"
+            ],
+            "correct": 0,
+            "explanation": "Desde: с."
+          },
+          {
+            "text": "Каждые шесть часов:",
+            "options": [
+              "seis horas veces",
+              "cada seis horas",
+              "todas seis horas"
+            ],
+            "correct": 1,
+            "explanation": "Cada + срок."
+          },
+          {
+            "text": "Me he ___ el brazo. (сломал)",
+            "options": [
+              "rompido",
+              "roto",
+              "rota"
+            ],
+            "correct": 1,
+            "explanation": "Romper: roto."
+          },
+          {
+            "text": "Estoy constipado значит:",
+            "options": [
+              "Я простужен.",
+              "Я устал.",
+              "Я занят."
+            ],
+            "correct": 0,
+            "explanation": "Ложный друг."
+          },
+          {
+            "text": "Quería pedir ___ con el doctor.",
+            "options": [
+              "cita",
+              "receta",
+              "tos"
+            ],
+            "correct": 0,
+            "explanation": "Запись на приём."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Приём",
+          "description": "Напишите разговор у врача из четырнадцати реплик: жалобы, вопросы, три рекомендации и запись на следующий раз.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "flask",
+        "friend": "bulb",
+        "bubble": "¿*Desde cuándo* le duele la risa?",
+        "lead": "Подробно рассказываем о самочувствии и понимаем рекомендации.",
+        "rule": [
+          {
+            "left": "¿Desde cuándo?",
+            "right": "с каких пор?"
+          },
+          {
+            "left": "Me he hecho daño",
+            "right": "я ушибся"
+          },
+          {
+            "left": "Me encuentro mal",
+            "right": "мне нехорошо"
+          },
+          {
+            "left": "la receta",
+            "right": "рецепт"
+          },
+          {
+            "left": "cada ocho horas",
+            "right": "каждые восемь часов"
+          }
+        ],
+        "note": "Constipado значит «простужен», а не то, что похоже по-английски.",
+        "examples": [
+          {
+            "text": "Me encuentro mal.",
+            "translation": "Я плохо себя чувствую.",
+            "picture": "🤒"
+          },
+          {
+            "text": "¿Es usted alérgico a algo?",
+            "translation": "У вас есть на что-то аллергия?",
+            "picture": "🤧"
+          },
+          {
+            "text": "Necesito una receta.",
+            "translation": "Мне нужен рецепт.",
+            "picture": "📄"
+          }
+        ],
+        "reading": {
+          "title": "Лекарство от смеха",
+          "lines": [
+            {
+              "text": "Doctora, no puedo dejar de reír.",
+              "translation": "Доктор, не могу перестать смеяться."
+            },
+            {
+              "text": "¿Desde cuándo?",
+              "translation": "С каких пор?"
+            },
+            {
+              "text": "Desde ayer. Me contaron un chiste.",
+              "translation": "Со вчерашнего дня. Мне рассказали анекдот."
+            },
+            {
+              "text": "Cuéntemelo… ¡Ja, ja! Ahora necesitamos otro médico.",
+              "translation": "Расскажите мне… Ха-ха! Теперь нам нужен другой врач."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ищем квартиру",
+      "content": "# Ищем квартиру\n\n## Читаем объявление\n\n| Сокращение | Полностью | Перевод |\n| --- | --- | --- |\n| 2 hab. | dos habitaciones | две комнаты |\n| amueb. | amueblado | с мебелью |\n| calef. | calefacción | отопление |\n| asc. | ascensor | лифт |\n| 80 m² | ochenta metros cuadrados | площадь |\n\n## Этажи\n\n*planta baja* первый, *primera planta* второй, *ático* верхний, часто с террасой\n\n## Спросите хозяина\n\n- *¿Los gastos están incluidos?* Коммунальные включены?\n- *¿Hay que pagar una fianza?* Нужен залог?\n- *¿Se admiten animales?* Можно с животными?\n- *¿Está cerca del metro?*\n- *¿Desde cuándo está libre?* С какого числа свободна?\n\n## Сравниваем\n\n*Este piso es **más grande que** el otro, pero está **peor** comunicado.* Больше, но хуже с транспортом.\n\n## Порядковые\n\n*primero, segundo, tercero, cuarto, quinto, sexto, séptimo, octavo, noveno, décimo*. Перед мужским словом *primer, tercer*: *el **tercer** piso*.",
+      "words": [
+        {
+          "word": "el piso",
+          "translation": "квартира, этаж",
+          "picture": "🏢"
+        },
+        {
+          "word": "el dueño",
+          "translation": "хозяин",
+          "picture": "🗝️"
+        },
+        {
+          "word": "el vecino",
+          "translation": "сосед",
+          "picture": "👋"
+        },
+        {
+          "word": "luminoso",
+          "translation": "светлый",
+          "picture": "☀️"
+        },
+        {
+          "word": "el barrio",
+          "translation": "район",
+          "picture": "🏘️"
+        },
+        {
+          "word": "los muebles",
+          "translation": "мебель",
+          "picture": "🛋️"
+        },
+        {
+          "word": "compartir",
+          "translation": "делить",
+          "picture": "🤝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Busco un piso ___. (с мебелью)",
+            "options": [
+              "alquiler",
+              "amueblado",
+              "ascensor"
+            ],
+            "correct": 1,
+            "explanation": "Muebles: мебель."
+          },
+          {
+            "text": "Vivo en el ___ piso. (третьем)",
+            "options": [
+              "tercer",
+              "tercero",
+              "tres"
+            ],
+            "correct": 0,
+            "explanation": "Перед мужским словом."
+          },
+          {
+            "text": "¿Se admiten animales? О чём вопрос?",
+            "options": [
+              "Можно ли с животными",
+              "Сколько стоит кот",
+              "Есть ли зоопарк"
+            ],
+            "correct": 0,
+            "explanation": "Допускаются ли."
+          },
+          {
+            "text": "Planta baja в Испании это:",
+            "options": [
+              "первый этаж",
+              "крыша",
+              "подвал"
+            ],
+            "correct": 0,
+            "explanation": "Нижний этаж."
+          },
+          {
+            "text": "El dueño это:",
+            "options": [
+              "гость",
+              "хозяин",
+              "сосед"
+            ],
+            "correct": 1,
+            "explanation": "Владелец."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Квартира мечты",
+          "description": "Напишите объявление о квартире и разговор с хозяином: восемь вопросов и ответов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "calc",
+        "friend": "pig",
+        "bubble": "¿Tres *habitaciones*? ¡Solo necesito un cerdito… un cuartito!",
+        "lead": "Читаем объявления и говорим с хозяином.",
+        "rule": [
+          {
+            "left": "alquilar",
+            "right": "снимать, сдавать"
+          },
+          {
+            "left": "el alquiler",
+            "right": "арендная плата"
+          },
+          {
+            "left": "amueblado",
+            "right": "с мебелью"
+          },
+          {
+            "left": "la planta, el piso",
+            "right": "этаж"
+          },
+          {
+            "left": "¿Qué gastos hay?",
+            "right": "какие расходы?"
+          }
+        ],
+        "note": "Piso в Испании это и «этаж», и «квартира». В Латинской Америке квартира departamento.",
+        "examples": [
+          {
+            "text": "Busco un piso céntrico.",
+            "translation": "Ищу квартиру в центре.",
+            "picture": "🏙️"
+          },
+          {
+            "text": "Está en la tercera planta.",
+            "translation": "Она на третьем этаже.",
+            "picture": "🛗"
+          },
+          {
+            "text": "¿Cuánto es el alquiler?",
+            "translation": "Сколько стоит аренда?",
+            "picture": "💶"
+          }
+        ],
+        "reading": {
+          "title": "Объявление",
+          "lines": [
+            {
+              "text": "«Piso luminoso y muy tranquilo, con jardín.»",
+              "translation": "«Светлая и очень тихая квартира с садом»."
+            },
+            {
+              "text": "¡Qué bien! ¿Puedo verlo hoy?",
+              "translation": "Здорово! Можно посмотреть сегодня?"
+            },
+            {
+              "text": "Claro. Aquí está.",
+              "translation": "Конечно. Вот она."
+            },
+            {
+              "text": "Señor… no tiene techo. — ¡Por eso es tan luminoso!",
+              "translation": "Сеньор… тут нет крыши. — Поэтому она такая светлая!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Работа и профессии",
+      "content": "# Работа и профессии\n\n## Мужская и женская форма\n\n| он | она |\n| --- | --- |\n| el profesor | la profesor**a** |\n| el cocinero | la cociner**a** |\n| el abogado | la abogad**a** |\n| el periodist**a** | **la** periodist**a** |\n| el dentist**a** | **la** dentist**a** |\n| el estudiant**e** | **la** estudiant**e** |\n\nСлова на **-ista** и **-ante, -ente** не меняются, меняется артикль.\n\n## Llevar: «уже столько»\n\n***Llevo** tres años **trabajando** aquí.* Работаю здесь уже три года. Вопрос: *¿Cuánto tiempo **llevas** estudiando?*\n\n## На собеседовании\n\n| Вопрос | Ответ |\n| --- | --- |\n| ¿Qué ha estudiado? | He estudiado informática. |\n| ¿Dónde ha trabajado antes? | Trabajé dos años en una tienda. |\n| ¿Qué idiomas habla? | Hablo ruso, inglés y un poco de español. |\n| ¿Cuándo puede empezar? | El lunes. |\n\n## О работе\n\n*trabajar a tiempo completo, a media jornada* полный день, полставки; *hacer horas extra* сверхурочные; *estar en paro* быть без работы",
+      "words": [
+        {
+          "word": "la empresa",
+          "translation": "фирма",
+          "picture": "🏢"
+        },
+        {
+          "word": "el sueldo",
+          "translation": "зарплата",
+          "picture": "💶"
+        },
+        {
+          "word": "el horario",
+          "translation": "график",
+          "picture": "🕘"
+        },
+        {
+          "word": "el jefe",
+          "translation": "начальник",
+          "picture": "👔"
+        },
+        {
+          "word": "el cocinero",
+          "translation": "повар",
+          "picture": "👨‍🍳"
+        },
+        {
+          "word": "la enfermera",
+          "translation": "медсестра",
+          "picture": "👩‍⚕️"
+        },
+        {
+          "word": "la entrevista",
+          "translation": "собеседование",
+          "picture": "🎤"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Soy ___ médico.",
+            "options": [
+              "без артикля",
+              "el",
+              "un"
+            ],
+            "correct": 0,
+            "explanation": "Профессия без артикля."
+          },
+          {
+            "text": "Mi madre es ___.",
+            "options": [
+              "periodisto",
+              "una periodisto",
+              "periodista"
+            ],
+            "correct": 2,
+            "explanation": "-ista не меняется."
+          },
+          {
+            "text": "___ un año trabajando aquí.",
+            "options": [
+              "Soy",
+              "Llevo",
+              "Hago"
+            ],
+            "correct": 1,
+            "explanation": "Llevar + gerundio."
+          },
+          {
+            "text": "Trabaja ___ camarero en verano.",
+            "options": [
+              "de",
+              "por",
+              "en"
+            ],
+            "correct": 0,
+            "explanation": "Кем: de."
+          },
+          {
+            "text": "El sueldo это:",
+            "options": [
+              "рабочее время",
+              "начальник",
+              "деньги за работу"
+            ],
+            "correct": 2,
+            "explanation": "Зарплата."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моё резюме вслух",
+          "description": "Напишите рассказ о своём опыте и ответы на шесть вопросов собеседования.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "robot",
+        "friend": "calc",
+        "bubble": "*Trabajo de* robot. Horario: ¡siempre!",
+        "lead": "Рассказываем, кем работаем, и проходим короткое собеседование.",
+        "rule": [
+          {
+            "left": "trabajar de",
+            "right": "работать кем"
+          },
+          {
+            "left": "trabajar en",
+            "right": "работать где"
+          },
+          {
+            "left": "Soy profesora",
+            "right": "я учительница"
+          },
+          {
+            "left": "llevar + срок + -ando",
+            "right": "уже столько времени"
+          },
+          {
+            "left": "el sueldo",
+            "right": "зарплата"
+          }
+        ],
+        "note": "Перед профессией артикль не нужен: Soy médico, а не soy un médico.",
+        "examples": [
+          {
+            "text": "Trabajo de camarero.",
+            "translation": "Я работаю официантом.",
+            "picture": "🤵"
+          },
+          {
+            "text": "Llevo dos años estudiando español.",
+            "translation": "Я учу испанский уже два года.",
+            "picture": "📚"
+          },
+          {
+            "text": "¿Tiene experiencia?",
+            "translation": "У вас есть опыт?",
+            "picture": "📄"
+          }
+        ],
+        "reading": {
+          "title": "Собеседование",
+          "lines": [
+            {
+              "text": "¿Por qué quiere trabajar aquí?",
+              "translation": "Почему хотите здесь работать?"
+            },
+            {
+              "text": "Porque está cerca de mi casa.",
+              "translation": "Потому что это рядом с домом."
+            },
+            {
+              "text": "¿Y qué sabe hacer?",
+              "translation": "А что вы умеете?"
+            },
+            {
+              "text": "Sé llegar puntual. ¡Vivo en el piso de arriba!",
+              "translation": "Умею приходить вовремя. Я живу этажом выше!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Характер и чувства",
+      "content": "# Характер и чувства\n\n## Характер: ser\n\n| Плюс | Минус |\n| --- | --- |\n| trabajador трудолюбивый | perezoso, vago ленивый |\n| generoso щедрый | tacaño жадный |\n| sincero искренний | mentiroso лживый |\n| tranquilo спокойный | nervioso нервный |\n| abierto открытый | cerrado замкнутый |\n\n## Чувства: estar\n\n*contento* доволен, *triste* грустен, *enfadado* сердит, *preocupado* обеспокоен, *enamorado* влюблён, *orgulloso* горд\n\n## Перемены\n\n| Глагол | Пример |\n| --- | --- |\n| ponerse | Se **puso** rojo. Покраснел. |\n| enfadarse | Se **enfadó** conmigo. Рассердился. |\n| enamorarse **de** | Se **enamoró de** Ana. Влюбился. |\n| reírse **de** | No te **rías de** mí. Не смейся надо мной. |\n\n## Отношения\n\n- *Se parece **a** su padre.* Похож на отца.\n- *Me llevo mal **con** él.* Мы не ладим.\n- *Nos conocemos **desde** pequeños.* Знакомы с детства.\n\n## Мягче\n\nВместо *es antipático* говорят *es un poco serio*. Вместо *es vago*: *le gusta descansar*.",
+      "words": [
+        {
+          "word": "simpático",
+          "translation": "приятный",
+          "picture": "😊"
+        },
+        {
+          "word": "antipático",
+          "translation": "неприятный",
+          "picture": "😒"
+        },
+        {
+          "word": "tímido",
+          "translation": "застенчивый",
+          "picture": "🙈"
+        },
+        {
+          "word": "generoso",
+          "translation": "щедрый",
+          "picture": "🎁"
+        },
+        {
+          "word": "perezoso",
+          "translation": "ленивый",
+          "picture": "🦥"
+        },
+        {
+          "word": "orgulloso",
+          "translation": "гордый",
+          "picture": "🦚"
+        },
+        {
+          "word": "feliz",
+          "translation": "счастливый",
+          "picture": "🥳"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Mi abuelo ___ muy generoso.",
+            "options": [
+              "se pone",
+              "es",
+              "está"
+            ],
+            "correct": 1,
+            "explanation": "Характер."
+          },
+          {
+            "text": "Hoy ___ preocupado.",
+            "options": [
+              "estoy",
+              "soy",
+              "pongo"
+            ],
+            "correct": 0,
+            "explanation": "Чувство сейчас."
+          },
+          {
+            "text": "Me ___ nervioso en el avión.",
+            "options": [
+              "llevo",
+              "soy",
+              "pongo"
+            ],
+            "correct": 2,
+            "explanation": "Начинаю нервничать."
+          },
+          {
+            "text": "Se parece ___ su madre.",
+            "options": [
+              "de",
+              "a",
+              "con"
+            ],
+            "correct": 1,
+            "explanation": "Parecerse a."
+          },
+          {
+            "text": "Tacaño это:",
+            "options": [
+              "жадный",
+              "смелый",
+              "щедрый"
+            ],
+            "correct": 0,
+            "explanation": "Не любит тратить."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Портрет души",
+          "description": "Опишите трёх близких людей: характер, что их радует и злит, как вы ладите. По шесть предложений.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "paint",
+        "friend": "atom",
+        "bubble": "Soy *tímido*, pero hoy *estoy* ¡*feliz*!",
+        "lead": "Говорим о людях подробнее: какие они и что с ними сейчас.",
+        "rule": [
+          {
+            "left": "ser + характер",
+            "right": "es generoso"
+          },
+          {
+            "left": "estar + чувство",
+            "right": "está nervioso"
+          },
+          {
+            "left": "ponerse + чувство",
+            "right": "se pone rojo"
+          },
+          {
+            "left": "parecerse a",
+            "right": "быть похожим на"
+          },
+          {
+            "left": "llevarse bien con",
+            "right": "ладить с"
+          }
+        ],
+        "note": "Ponerse говорит о быстрой перемене: me pongo nervioso, я начинаю нервничать.",
+        "examples": [
+          {
+            "text": "Es muy generosa.",
+            "translation": "Она очень щедрая.",
+            "picture": "🎁"
+          },
+          {
+            "text": "Me pongo nervioso antes de un examen.",
+            "translation": "Я нервничаю перед экзаменом.",
+            "picture": "😬"
+          },
+          {
+            "text": "Me llevo bien con mi hermana.",
+            "translation": "Я лажу с сестрой.",
+            "picture": "👭"
+          }
+        ],
+        "reading": {
+          "title": "Близнецы",
+          "lines": [
+            {
+              "text": "Mi hermana y yo somos gemelas, pero muy diferentes.",
+              "translation": "Мы с сестрой близнецы, но очень разные."
+            },
+            {
+              "text": "Ella es ordenada y yo soy un desastre.",
+              "translation": "Она аккуратная, а я ходячая катастрофа."
+            },
+            {
+              "text": "¿Y os lleváis bien?",
+              "translation": "И вы ладите?"
+            },
+            {
+              "text": "Sí, sobre todo en los exámenes: ¡ella los hace por las dos!",
+              "translation": "Да, особенно на экзаменах: она сдаёт их за двоих!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Alguien, nadie, algo, nada",
+      "content": "# Alguien, nadie, algo, nada\n\n| | есть | нет |\n| --- | --- | --- |\n| о людях | alguien | nadie |\n| о вещах | algo | nada |\n| какой-то, ни один | algún, alguna | ningún, ninguna |\n| когда | siempre, a veces | nunca, jamás |\n| тоже | también | tampoco |\n\n## Двойное отрицание\n\n- ***Nadie** sabe.* = ***No** sabe **nadie**.*\n- ***Nunca** miente.* = ***No** miente **nunca**.*\n\nКак в русском: «**Никто не** знает».\n\n## Algún и ningún\n\nПеред мужским словом теряют **-o**: *algún libro, ningún problema*. Отдельно полностью: *No tengo **ninguno***.\n\n*Ninguno* почти всегда в единственном числе: *No tengo **ningún** amigo aquí.*\n\n## Личное a\n\n*¿Ves **a** alguien? — No veo **a** nadie.* О людях предлог сохраняется.\n\n## Фразы\n\n*de nada* не за что; *nada más* больше ничего; *algo más* что-нибудь ещё; *casi nada* почти ничего",
+      "words": [
+        {
+          "word": "alguien",
+          "translation": "кто-то",
+          "picture": "👤"
+        },
+        {
+          "word": "nadie",
+          "translation": "никто",
+          "picture": "👻"
+        },
+        {
+          "word": "algo",
+          "translation": "что-то",
+          "picture": "📦"
+        },
+        {
+          "word": "nada",
+          "translation": "ничего",
+          "picture": "🕳️"
+        },
+        {
+          "word": "alguno",
+          "translation": "какой-нибудь",
+          "picture": "🎲"
+        },
+        {
+          "word": "ninguno",
+          "translation": "ни один",
+          "picture": "0️⃣"
+        },
+        {
+          "word": "la duda",
+          "translation": "сомнение",
+          "picture": "❔"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "No hay ___ en casa.",
+            "options": [
+              "nada más gente",
+              "nadie",
+              "alguien"
+            ],
+            "correct": 1,
+            "explanation": "Людей нет."
+          },
+          {
+            "text": "¿Quieres ___ de beber?",
+            "options": [
+              "nada",
+              "algo",
+              "alguien"
+            ],
+            "correct": 1,
+            "explanation": "Что-нибудь."
+          },
+          {
+            "text": "No tengo ___ problema.",
+            "options": [
+              "algún",
+              "ningún",
+              "ninguno"
+            ],
+            "correct": 1,
+            "explanation": "Перед мужским словом."
+          },
+          {
+            "text": "Где ошибка?",
+            "options": [
+              "No viene nadie.",
+              "Viene nadie.",
+              "Nadie viene."
+            ],
+            "correct": 1,
+            "explanation": "Сзади нужно no."
+          },
+          {
+            "text": "No conozco ___ nadie.",
+            "options": [
+              "a",
+              "без слова",
+              "de"
+            ],
+            "correct": 0,
+            "explanation": "О людях: a."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Дом с привидением",
+          "description": "Опишите пустой дом и странные звуки в двенадцати предложениях, используя все слова таблицы.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "bulb",
+        "friend": "robot",
+        "bubble": "¿Hay *alguien*? — No, *nadie*. — ¿Quién habla?",
+        "lead": "Кто-то, никто, что-то, ничего и двойное отрицание.",
+        "rule": [
+          {
+            "left": "alguien, nadie",
+            "right": "кто-то, никто"
+          },
+          {
+            "left": "algo, nada",
+            "right": "что-то, ничего"
+          },
+          {
+            "left": "alguno, ninguno",
+            "right": "какой-то, ни один"
+          },
+          {
+            "left": "siempre, nunca",
+            "right": "всегда, никогда"
+          },
+          {
+            "left": "no + глагол + nada",
+            "right": "ничего не"
+          }
+        ],
+        "note": "Nadie впереди не требует no: Nadie vino. Сзади требует: No vino nadie.",
+        "examples": [
+          {
+            "text": "No hay nadie.",
+            "translation": "Никого нет.",
+            "picture": "👻"
+          },
+          {
+            "text": "¿Quieres algo?",
+            "translation": "Хочешь чего-нибудь?",
+            "picture": "🥤"
+          },
+          {
+            "text": "No tengo ninguna duda.",
+            "translation": "У меня нет никаких сомнений.",
+            "picture": "💯"
+          }
+        ],
+        "reading": {
+          "title": "Пустой холодильник",
+          "lines": [
+            {
+              "text": "¿Hay algo en la nevera?",
+              "translation": "Есть что-нибудь в холодильнике?"
+            },
+            {
+              "text": "No, no hay nada.",
+              "translation": "Нет, ничего нет."
+            },
+            {
+              "text": "¿Nadie ha ido a comprar?",
+              "translation": "Никто не ходил за покупками?"
+            },
+            {
+              "text": "Alguien ha ido. Pero alguien con mucha hambre ha vuelto.",
+              "translation": "Кто-то ходил. Но вернулся этот кто-то очень голодным."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Se habla español: безличное se",
+      "content": "# Se habla español: безличное se\n\n## Как строится\n\n| Пример | Перевод |\n| --- | --- |\n| **Se habla** inglés. | Говорят по-английски. |\n| **Se vende** casa. | Продаётся дом. |\n| **Se alquilan** pisos. | Сдаются квартиры. |\n| **Se dice** que… | Говорят, что… |\n\nПо-русски получается «-ся» или «говорят, едят, делают».\n\n## Правила и запреты\n\n- *¿**Se puede** pagar con tarjeta?* Можно картой?\n- *No **se puede** entrar.* Входить нельзя.\n- *¿**Se permite** fumar?* Разрешено курить?\n\n## Спасательные вопросы ученика\n\n| Вопрос | Перевод |\n| --- | --- |\n| ¿Cómo **se dice** «дом» en español? | Как будет «дом»? |\n| ¿Cómo **se escribe**? | Как пишется? |\n| ¿Cómo **se pronuncia**? | Как произносится? |\n\n## Обычаи\n\n> *En España **se cena** tarde, a las nueve o a las diez. **Se saluda** con dos besos. En Nochevieja **se comen** doce uvas.*\n\n## Рецепт\n\n***Se pelan** las patatas, **se cortan** y **se fríen**.* Картофель чистят, режут и жарят.\n\n## Другой способ\n\n*La gente dice…* и *Dicen que…* тоже значат «говорят». Слово **gente** единственного числа: *la gente **dice***.",
+      "words": [
+        {
+          "word": "vender",
+          "translation": "продавать",
+          "picture": "🏷️"
+        },
+        {
+          "word": "alquilar",
+          "translation": "сдавать, снимать",
+          "picture": "🗝️"
+        },
+        {
+          "word": "permitir",
+          "translation": "разрешать",
+          "picture": "✅"
+        },
+        {
+          "word": "el cartel",
+          "translation": "вывеска, плакат",
+          "picture": "🪧"
+        },
+        {
+          "word": "la costumbre",
+          "translation": "обычай",
+          "picture": "🎎"
+        },
+        {
+          "word": "la gente",
+          "translation": "люди",
+          "picture": "👥"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Aquí ___ español.",
+            "options": [
+              "se habla",
+              "se hablan",
+              "hablase"
+            ],
+            "correct": 0,
+            "explanation": "Один язык: se habla."
+          },
+          {
+            "text": "___ dos coches.",
+            "options": [
+              "Se venden",
+              "Se vende",
+              "Vende se"
+            ],
+            "correct": 0,
+            "explanation": "Машин две."
+          },
+          {
+            "text": "¿Se ___ pagar con tarjeta?",
+            "options": [
+              "puedo",
+              "pueden",
+              "puede"
+            ],
+            "correct": 2,
+            "explanation": "Можно ли."
+          },
+          {
+            "text": "Как спросить «Как это пишется?»",
+            "options": [
+              "¿Cómo se escribe?",
+              "¿Cómo escribes tú?",
+              "¿Qué escribe?"
+            ],
+            "correct": 0,
+            "explanation": "Безличное se."
+          },
+          {
+            "text": "La gente ___ mucho aquí.",
+            "options": [
+              "trabajan",
+              "trabajo",
+              "trabaja"
+            ],
+            "correct": 2,
+            "explanation": "Gente: единственное число."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Обычаи моей страны",
+          "description": "Расскажите туристу об обычаях и правилах вашей страны: двенадцать предложений с se.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "globe",
+        "friend": "book",
+        "bubble": "Aquí *se habla* español. ¡Y *se come* bien!",
+        "lead": "Говорим о действии, когда неважно, кто его делает.",
+        "rule": [
+          {
+            "left": "se + он",
+            "right": "se habla"
+          },
+          {
+            "left": "se + они",
+            "right": "se venden libros"
+          },
+          {
+            "left": "se puede",
+            "right": "можно"
+          },
+          {
+            "left": "no se puede",
+            "right": "нельзя"
+          },
+          {
+            "left": "¿Cómo se dice…?",
+            "right": "как сказать…?"
+          }
+        ],
+        "note": "Один предмет: se vende piso. Много предметов: se venden pisos.",
+        "examples": [
+          {
+            "text": "Aquí se come muy bien.",
+            "translation": "Здесь очень вкусно кормят.",
+            "picture": "🍽️"
+          },
+          {
+            "text": "Se venden bicicletas.",
+            "translation": "Продаются велосипеды.",
+            "picture": "🚲"
+          },
+          {
+            "text": "¿Cómo se escribe?",
+            "translation": "Как это пишется?",
+            "picture": "✍️"
+          }
+        ],
+        "reading": {
+          "title": "Вывески",
+          "lines": [
+            {
+              "text": "«Se vende coche. Como nuevo.»",
+              "translation": "«Продаётся машина. Как новая»."
+            },
+            {
+              "text": "«Se busca gato negro. Se llama Blanco.»",
+              "translation": "«Ищем чёрного кота. Зовут Белый»."
+            },
+            {
+              "text": "«Aquí no se puede aparcar.»",
+              "translation": "«Здесь нельзя парковаться»."
+            },
+            {
+              "text": "«Se necesita persona que escriba carteles mejores.»",
+              "translation": "«Нужен человек, который пишет вывески получше»."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест",
+      "content": "# Итоговый тест\n\nПосле трёх ошибок тест начнётся заново. Можно вернуться к урокам и повторить.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–2 | he hablado, hecho, visto |\n| 3–6 | hablé, comí, fui, pidió |\n| 7–10 | era, hablaba; рассказ о прошлом |\n| 11–14 | lo, le, se lo, me encanta |\n| 15–16 | por и para, el más, -ísimo |\n| 17–19 | ven, pase, no hables |\n| 20–22 | hablaré, si llueve, me gustaría |\n| 23–29 | отель, врач, квартира, работа, nadie, se habla |\n\nПосле теста вы сможете рассказать историю, дать совет, решить проблему в отеле и поговорить о планах и мечтах.",
+      "words": [
+        {
+          "word": "conseguir",
+          "translation": "добиться",
+          "picture": "🏆"
+        },
+        {
+          "word": "el esfuerzo",
+          "translation": "усилие",
+          "picture": "💪"
+        },
+        {
+          "word": "la meta",
+          "translation": "цель, финиш",
+          "picture": "🏁"
+        },
+        {
+          "word": "recordar",
+          "translation": "помнить",
+          "picture": "💭"
+        },
+        {
+          "word": "elegir",
+          "translation": "выбирать",
+          "picture": "👆"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "Hoy ___ mucho. (trabajar)",
+            "options": [
+              "he trabajado",
+              "trabajaba",
+              "trabajé ayer"
+            ],
+            "correct": 0,
+            "explanation": "Сегодня: perfecto."
+          },
+          {
+            "text": "¿Quién ha ___ la ventana?",
+            "options": [
+              "abrido",
+              "abriendo",
+              "abierto"
+            ],
+            "correct": 2,
+            "explanation": "Abrir: abierto."
+          },
+          {
+            "text": "Ayer ___ con Pedro. (я)",
+            "options": [
+              "habló",
+              "he hablado",
+              "hablé"
+            ],
+            "correct": 2,
+            "explanation": "Вчера, я."
+          },
+          {
+            "text": "Colón ___ a América en 1492.",
+            "options": [
+              "llegaba",
+              "llegó",
+              "ha llegado"
+            ],
+            "correct": 1,
+            "explanation": "Законченное событие."
+          },
+          {
+            "text": "Anoche ellos ___ al teatro.",
+            "options": [
+              "iban siempre",
+              "fueron",
+              "fue"
+            ],
+            "correct": 1,
+            "explanation": "Ir: fueron."
+          },
+          {
+            "text": "Él ___ muy mal anoche.",
+            "options": [
+              "dormió",
+              "durmieron",
+              "durmió"
+            ],
+            "correct": 2,
+            "explanation": "O меняется на u."
+          },
+          {
+            "text": "Cuando ___ niño, vivía en un pueblo.",
+            "options": [
+              "he sido",
+              "era",
+              "fui"
+            ],
+            "correct": 1,
+            "explanation": "Описание прошлого."
+          },
+          {
+            "text": "Leía cuando ___ el teléfono.",
+            "options": [
+              "sonó",
+              "sonaba",
+              "suena"
+            ],
+            "correct": 0,
+            "explanation": "Событие."
+          },
+          {
+            "text": "¿La carta? ___ he enviado.",
+            "options": [
+              "Lo",
+              "Le",
+              "La"
+            ],
+            "correct": 2,
+            "explanation": "Письмо женского рода."
+          },
+          {
+            "text": "¿El regalo? ___ di a mi madre.",
+            "options": [
+              "Se lo",
+              "Le lo",
+              "Lo le"
+            ],
+            "correct": 0,
+            "explanation": "Le + lo."
+          },
+          {
+            "text": "A mis padres ___ encanta el mar.",
+            "options": [
+              "le",
+              "les",
+              "los"
+            ],
+            "correct": 1,
+            "explanation": "Им: les."
+          },
+          {
+            "text": "Gracias ___ venir.",
+            "options": [
+              "para",
+              "por",
+              "de"
+            ],
+            "correct": 1,
+            "explanation": "Спасибо за."
+          },
+          {
+            "text": "Es el río más largo ___ España.",
+            "options": [
+              "de",
+              "que",
+              "en"
+            ],
+            "correct": 0,
+            "explanation": "Самый … de."
+          },
+          {
+            "text": "¡___ la verdad! (decir, tú)",
+            "options": [
+              "Dice",
+              "Di",
+              "Diga"
+            ],
+            "correct": 1,
+            "explanation": "Особая форма."
+          },
+          {
+            "text": "¡No ___ tarde! (venir, tú)",
+            "options": [
+              "ven",
+              "vengas",
+              "vienes"
+            ],
+            "correct": 1,
+            "explanation": "Запрет."
+          },
+          {
+            "text": "Mañana ___ frío.",
+            "options": [
+              "hacerá",
+              "hizo",
+              "hará"
+            ],
+            "correct": 2,
+            "explanation": "Корень har-."
+          },
+          {
+            "text": "Si ___ dinero, compraré un coche.",
+            "options": [
+              "tengo",
+              "tendré",
+              "tenía"
+            ],
+            "correct": 0,
+            "explanation": "После si настоящее."
+          },
+          {
+            "text": "Me ___ visitar Perú.",
+            "options": [
+              "gustarías",
+              "gustaré",
+              "gustaría"
+            ],
+            "correct": 2,
+            "explanation": "Мечта."
+          },
+          {
+            "text": "___ tres años estudiando español.",
+            "options": [
+              "Hace",
+              "Llevo",
+              "Soy"
+            ],
+            "correct": 1,
+            "explanation": "Уже три года."
+          },
+          {
+            "text": "No ha venido ___.",
+            "options": [
+              "nadie",
+              "alguien",
+              "algo"
+            ],
+            "correct": 0,
+            "explanation": "Никто."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моя история",
+          "description": "Напишите рассказ из двадцати предложений: каким было детство, что случилось однажды, что вы сделали сегодня и что будет через пять лет.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "¡*Lo has conseguido*! …casi.",
+        "lead": "20 вопросов обо всём, что вы узнали на этом уровне.",
+        "rule": [
+          {
+            "left": "20 вопросов",
+            "right": "20 минут"
+          },
+          {
+            "left": "3 жизни",
+            "right": "не спешите"
+          },
+          {
+            "left": "дальше",
+            "right": "следующий уровень"
+          }
+        ],
+        "note": "Ищите слово-подсказку: hoy, ayer, siempre, de repente, si.",
+        "examples": [
+          {
+            "text": "¡Lo he conseguido!",
+            "translation": "У меня получилось!",
+            "picture": "🏆"
+          },
+          {
+            "text": "No te rindas.",
+            "translation": "Не сдавайся.",
+            "picture": "💪"
+          },
+          {
+            "text": "Será fácil.",
+            "translation": "Будет легко.",
+            "picture": "🪶"
+          }
+        ],
+        "reading": {
+          "title": "Моя история с испанским",
+          "lines": [
+            {
+              "text": "Cuando empecé, no entendía nada.",
+              "translation": "Когда я начал, я ничего не понимал."
+            },
+            {
+              "text": "Un día conocí a una chica de Sevilla y hablamos diez minutos.",
+              "translation": "Однажды я познакомился с девушкой из Севильи, и мы говорили десять минут."
+            },
+            {
+              "text": "Hoy he visto una película sin subtítulos.",
+              "translation": "Сегодня я посмотрел фильм без субтитров."
+            },
+            {
+              "text": "Y si sigo así, el año que viene la invitaré al cine… ¡en español!",
+              "translation": "И если так пойдёт, в следующем году я приглашу её в кино… по-испански!"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
