@@ -1,4 +1,4 @@
-// Файлы уроков в backend/content. Нужны скриптам importLessons и importTranslations
+// Файлы уроков в backend/content. Нужны скриптам importLessons, updateLessons и importTranslations
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 
@@ -16,8 +16,14 @@ const FILES = {
   'spanish-b1': { track: 'es', level: 'B1' },
   'spanish-b2': { track: 'es', level: 'B2' },
   'spanish-c1': { track: 'es', level: 'C1' },
+  'french-a0': { track: 'fr', level: 'A0' },
+  'french-a1': { track: 'fr', level: 'A1' },
+  'french-a2': { track: 'fr', level: 'A2' },
+  'french-b1': { track: 'fr', level: 'B1' },
+  'french-b2': { track: 'fr', level: 'B2' },
+  'french-c1': { track: 'fr', level: 'C1' },
 };
-const GROUPS = { 'english-all': 'en', 'spanish-all': 'es' };
+const GROUPS = { 'english-all': 'en', 'spanish-all': 'es', 'french-all': 'fr' };
 
 // path — путь внутри backend/content, например translations/english-a0.uz
 function getFileUrl(path) {
