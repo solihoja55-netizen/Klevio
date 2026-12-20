@@ -1,0 +1,5287 @@
+{
+  "course": {
+    "track": "fr",
+    "level": "B2",
+    "description": "Вы научитесь точно выражать сожаления и условия, понимать прессу, писать эссе и выступать перед людьми."
+  },
+  "lessons": [
+    {
+      "title": "Обычная форма или subjonctif: карта",
+      "content": "# Обычная форма или subjonctif: карта\n\n| Ситуация | Форма | Пример |\n| --- | --- | --- |\n| знаю, думаю, вижу | обычная | **Je vois que** tu **vas** bien. |\n| НЕ думаю, НЕ вижу | subjonctif | **Je ne vois pas que** tu **ailles** mieux. |\n| хочу, требую, запрещаю | subjonctif | **J'exige que** tu **partes**. |\n| радует, злит, странно | subjonctif | **C'est bizarre qu'**il **soit** là. |\n| ясно, вероятно | обычная | **Il est clair qu'**il **ment**. |\n| возможно | subjonctif | **Il est possible qu'**il **mente**. |\n| надеюсь | обычная | **J'espère qu'**il **viendra**. |\n| чтобы, хотя, до того как | subjonctif | **pour que, bien que, avant que** |\n| после того как, пока | обычная | **après que, pendant que** |\n\n## Один глагол, два смысла\n\n| Глагол | Обычная: сообщаю | Subjonctif: влияю, чувствую |\n| --- | --- | --- |\n| dire | Il dit que tu **viens**. | Il dit que tu **viennes**. Велит. |\n| comprendre | Je comprends que c'**est** fini. Понял факт. | Je comprends que tu **sois** fâché. Понимаю чувство. |\n| admettre | J'admets que c'**est** vrai. Признаю. | Admettons que ce **soit** vrai. Допустим. |\n| supposer | Je suppose que tu **as** faim. | Supposons que tu **aies** faim. |\n\n## Le fait que\n\n*Le fait qu'il **soit** jeune ne change rien.* Хотя слово *fait* значит «факт», чаще берут subjonctif: о нём все уже знают.\n\n## Вопрос с перестановкой\n\n*Penses-tu qu'il **vienne** ?* книжно, с сомнением. *Tu penses qu'il **vient** ?* обычно.",
+      "words": [
+        {
+          "word": "affirmer",
+          "translation": "утверждать",
+          "picture": "📢"
+        },
+        {
+          "word": "nier",
+          "translation": "отрицать",
+          "picture": "🙅"
+        },
+        {
+          "word": "influencer",
+          "translation": "влиять",
+          "picture": "🧲"
+        },
+        {
+          "word": "le fait",
+          "translation": "факт",
+          "picture": "📌"
+        },
+        {
+          "word": "supposer",
+          "translation": "предполагать",
+          "picture": "🤔"
+        },
+        {
+          "word": "éclaircir",
+          "translation": "прояснять",
+          "picture": "💡"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Il est clair qu'il ___ raison.",
+            "options": [
+              "a",
+              "ait",
+              "aie"
+            ],
+            "correct": 0,
+            "explanation": "Факт."
+          },
+          {
+            "text": "Je comprends que tu ___ triste. (сочувствую)",
+            "options": [
+              "seras",
+              "sois",
+              "es"
+            ],
+            "correct": 1,
+            "explanation": "Чувство."
+          },
+          {
+            "text": "Supposons que tu ___ riche.",
+            "options": [
+              "es",
+              "seras",
+              "sois"
+            ],
+            "correct": 2,
+            "explanation": "Допущение."
+          },
+          {
+            "text": "J'espère qu'elle ___. (réussir)",
+            "options": [
+              "réussisse",
+              "réussir",
+              "réussira"
+            ],
+            "correct": 2,
+            "explanation": "Espérer."
+          },
+          {
+            "text": "Après qu'il ___ parti, on a ri.",
+            "options": [
+              "ait",
+              "est",
+              "soit"
+            ],
+            "correct": 1,
+            "explanation": "Après que: обычная."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Карта в действии",
+          "description": "Придумайте по два предложения на каждую строку карты, все на одну тему.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "calc",
+        "bubble": "Fait ou souhait ? *Voilà* tout le secret !",
+        "lead": "Собираем всё, что знаем о subjonctif, в одну карту.",
+        "rule": [
+          {
+            "left": "сообщаю факт",
+            "right": "обычная"
+          },
+          {
+            "left": "хочу, требую",
+            "right": "subjonctif"
+          },
+          {
+            "left": "чувствую, оцениваю",
+            "right": "subjonctif"
+          },
+          {
+            "left": "сомневаюсь, отрицаю",
+            "right": "subjonctif"
+          },
+          {
+            "left": "союзы pour que, avant que",
+            "right": "subjonctif"
+          },
+          {
+            "left": "espérer, après que",
+            "right": "обычная"
+          }
+        ],
+        "note": "Главный вопрос: я сообщаю это как факт? Да: обычная форма. Нет: subjonctif.",
+        "examples": [
+          {
+            "text": "Je sais que tu viens.",
+            "translation": "Я знаю, что ты придёшь.",
+            "picture": "✅"
+          },
+          {
+            "text": "Je veux que tu viennes.",
+            "translation": "Я хочу, чтобы ты пришёл.",
+            "picture": "❤️"
+          },
+          {
+            "text": "Je suis heureux que tu viennes.",
+            "translation": "Я рад, что ты придёшь.",
+            "picture": "😊"
+          }
+        ],
+        "reading": {
+          "title": "Судья",
+          "lines": [
+            {
+              "text": "Vous affirmez que le chat a cassé le vase ?",
+              "translation": "Вы утверждаете, что кот разбил вазу?"
+            },
+            {
+              "text": "Je n'affirme pas qu'il l'ait cassé. Je dis qu'il était à côté.",
+              "translation": "Я не утверждаю, что разбил. Говорю, что был рядом."
+            },
+            {
+              "text": "Et vous trouvez étrange qu'il se soit enfui ?",
+              "translation": "И вам кажется странным, что он убежал?"
+            },
+            {
+              "text": "Non, monsieur le juge. Moi aussi, je m'enfuis quand ma belle-mère arrive.",
+              "translation": "Нет, господин судья. Я тоже убегаю, когда приходит тёща."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Que tu aies fait: уже случилось",
+      "content": "# Que tu aies fait: уже случилось\n\n| | manger | partir | se lever |\n| --- | --- | --- | --- |\n| que je | aie mangé | sois parti(e) | me sois levé(e) |\n| que tu | aies mangé | sois parti(e) | te sois levé(e) |\n| qu'il, elle | ait mangé | soit parti(e) | se soit levé(e) |\n| que nous | ayons mangé | soyons parti(e)s | nous soyons levé(e)s |\n| que vous | ayez mangé | soyez parti(e)(s) | vous soyez levé(e)(s) |\n| qu'ils, elles | aient mangé | soient parti(e)s | se soient levé(e)s |\n\n## Когда случилось\n\n| Сейчас или потом | Уже |\n| --- | --- |\n| Je doute qu'il **vienne**. | Je doute qu'il **soit venu**. |\n| Je suis triste que tu **partes**. | Je suis triste que tu **sois parti**. |\n\n## К сроку\n\n*Il faut que tu **aies fini** avant midi.* Надо, чтобы к полудню ты закончил.\n\n## Главный глагол в прошлом\n\nФорма не меняется: *J'**étais** content que tu **sois venu**.* В отличие от испанского и английского, современный французский здесь прост.\n\n## Один человек\n\n*Je suis content **d'avoir réussi**. J'ai peur **d'avoir oublié** la clé.* De + avoir или être + причастие.",
+      "words": [
+        {
+          "word": "réussir",
+          "translation": "добиться",
+          "picture": "🏆"
+        },
+        {
+          "word": "échouer",
+          "translation": "потерпеть неудачу",
+          "picture": "📉"
+        },
+        {
+          "word": "à temps",
+          "translation": "вовремя",
+          "picture": "⏰"
+        },
+        {
+          "word": "soulagé",
+          "translation": "с облегчением",
+          "picture": "😮‍💨"
+        },
+        {
+          "word": "l'exploit",
+          "translation": "подвиг",
+          "picture": "🦸"
+        },
+        {
+          "word": "il se peut que",
+          "translation": "может быть, что",
+          "picture": "🎲"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Je suis content que tu ___ venu.",
+            "options": [
+              "es",
+              "aies",
+              "sois"
+            ],
+            "correct": 2,
+            "explanation": "Venir с être."
+          },
+          {
+            "text": "Je doute qu'ils ___ compris.",
+            "options": [
+              "aient",
+              "ont",
+              "soient"
+            ],
+            "correct": 0,
+            "explanation": "Comprendre с avoir."
+          },
+          {
+            "text": "Je regrette ___ trop parlé. (я сам)",
+            "options": [
+              "avoir de",
+              "que j'aie",
+              "d'avoir"
+            ],
+            "correct": 2,
+            "explanation": "Один человек."
+          },
+          {
+            "text": "Il faut que tu aies fini ___ midi.",
+            "options": [
+              "avant",
+              "après que",
+              "pendant"
+            ],
+            "correct": 0,
+            "explanation": "К сроку."
+          },
+          {
+            "text": "J'étais triste que tu ___ malade hier.",
+            "options": [
+              "as été",
+              "auras été",
+              "aies été"
+            ],
+            "correct": 2,
+            "explanation": "Прошлое."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мамины сообщения",
+          "description": "Напишите двенадцать сообщений заботливой мамы: радость, сомнения и тревоги о том, что уже случилось.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "globe",
+        "friend": "queen",
+        "bubble": "Je suis ravi que tu *sois arrivé* jusqu'ici !",
+        "lead": "Чувство или сомнение о том, что уже произошло.",
+        "rule": [
+          {
+            "left": "avoir",
+            "right": "que j'aie mangé"
+          },
+          {
+            "left": "être",
+            "right": "que je sois parti"
+          },
+          {
+            "left": "возвратные",
+            "right": "que je me sois levé"
+          },
+          {
+            "left": "радость о прошлом",
+            "right": "content que tu sois venu"
+          },
+          {
+            "left": "сомнение о прошлом",
+            "right": "je doute qu'il ait fini"
+          }
+        ],
+        "note": "Это passé composé, только avoir и être стоят в subjonctif.",
+        "examples": [
+          {
+            "text": "Je suis content que tu aies réussi.",
+            "translation": "Я рад, что у тебя получилось.",
+            "picture": "🎉"
+          },
+          {
+            "text": "Je ne crois pas qu'il soit parti.",
+            "translation": "Не думаю, что он ушёл.",
+            "picture": "🚪"
+          },
+          {
+            "text": "C'est dommage qu'elle ait raté son train.",
+            "translation": "Жаль, что она опоздала на поезд.",
+            "picture": "🚆"
+          }
+        ],
+        "reading": {
+          "title": "Сообщение на автоответчике",
+          "lines": [
+            {
+              "text": "Allô, mon chéri ? J'espère que tu as mangé.",
+              "translation": "Алло, дорогой? Надеюсь, ты поел."
+            },
+            {
+              "text": "Je suis contente que tu aies mis ton manteau.",
+              "translation": "Я рада, что ты надел пальто."
+            },
+            {
+              "text": "Je doute que tu aies appelé ta grand-mère.",
+              "translation": "Сомневаюсь, что ты позвонил бабушке."
+            },
+            {
+              "text": "Il se peut que j'aie laissé quarante messages. Bisous, maman.",
+              "translation": "Возможно, я оставила сорок сообщений. Целую, мама."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Où que tu ailles, quoi que tu fasses",
+      "content": "# Où que tu ailles, quoi que tu fasses\n\n| Слово | Пример | Перевод |\n| --- | --- | --- |\n| **où que** + subj. | **Où que** tu **ailles** | куда бы ты ни пошёл |\n| **qui que** | **Qui que** vous **soyez** | кто бы вы ни были |\n| **quoi que** | **Quoi que** tu **fasses** | что бы ты ни делал |\n| **quel que soit** + предмет | **Quels que soient** tes choix | каков бы ни был твой выбор |\n| **quelque … que** + какой | **Quelque** grands **qu'**ils **soient** | какими бы большими ни были |\n| **si … que** | **Si** riche **qu'**il **soit** | как бы богат ни был |\n\n*Quel que soit* согласуется с предметом: *quel**le** que soit l'heure, quel**les** que soient les raisons*.\n\n## N'importe: «всё равно какой»\n\n| Слово | Перевод |\n| --- | --- |\n| n'importe **qui** | кто угодно |\n| n'importe **quoi** | что угодно; чушь! |\n| n'importe **où** | где угодно |\n| n'importe **quand** | когда угодно |\n| n'importe **comment** | как попало |\n| n'importe **quel** livre | любая книга |\n\n*N'importe qui* может звучать свысока: «первый встречный».\n\n## Quiconque\n\n*Quiconque a faim peut entrer.* Всякий, кто голоден. Обычная форма.\n\n## Quoi qu'il en soit\n\n«Как бы то ни было»: удобно, чтобы вернуться к теме.",
+      "words": [
+        {
+          "word": "n'importe qui",
+          "translation": "кто угодно",
+          "picture": "👤"
+        },
+        {
+          "word": "n'importe quoi",
+          "translation": "что угодно, чушь",
+          "picture": "🙃"
+        },
+        {
+          "word": "peu importe",
+          "translation": "неважно",
+          "picture": "🤷"
+        },
+        {
+          "word": "quelconque",
+          "translation": "какой-нибудь",
+          "picture": "🎲"
+        },
+        {
+          "word": "quiconque",
+          "translation": "всякий, кто",
+          "picture": "👥"
+        },
+        {
+          "word": "partout",
+          "translation": "везде",
+          "picture": "🌍"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ tu ailles, écris-moi.",
+            "options": [
+              "Qui que",
+              "Quoi que",
+              "Où que"
+            ],
+            "correct": 2,
+            "explanation": "Место."
+          },
+          {
+            "text": "___ que soit l'heure, appelle.",
+            "options": [
+              "Quel",
+              "Quelle",
+              "Quelque"
+            ],
+            "correct": 1,
+            "explanation": "Heure женского рода."
+          },
+          {
+            "text": "Quoi qu'il ___, reste calme. (arriver)",
+            "options": [
+              "arrive",
+              "arrivera",
+              "arrivait"
+            ],
+            "correct": 0,
+            "explanation": "Subjonctif."
+          },
+          {
+            "text": "C'est n'importe quoi ! чаще значит:",
+            "options": [
+              "Чушь!",
+              "Что угодно!",
+              "Что важно?"
+            ],
+            "correct": 0,
+            "explanation": "Разговорное."
+          },
+          {
+            "text": "Quoique в одно слово это:",
+            "options": [
+              "почему",
+              "хотя",
+              "что бы ни"
+            ],
+            "correct": 1,
+            "explanation": "Bien que."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Клятва",
+          "description": "Напишите клятву друга, рыцаря или робота из двенадцати предложений с où que, quoi que, qui que, quel que soit.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "robot",
+        "bubble": "*Où que* tu *ailles*, *qui que* tu *sois*, prends un chargeur !",
+        "lead": "Куда бы, кто бы, что бы: уступка в двух словах.",
+        "rule": [
+          {
+            "left": "où que",
+            "right": "куда бы ни"
+          },
+          {
+            "left": "quoi que",
+            "right": "что бы ни"
+          },
+          {
+            "left": "qui que",
+            "right": "кто бы ни"
+          },
+          {
+            "left": "quel que soit",
+            "right": "каков бы ни был"
+          },
+          {
+            "left": "quelques … que",
+            "right": "какие бы ни"
+          }
+        ],
+        "note": "Quoique в одно слово это «хотя», а quoi que в два «что бы ни».",
+        "examples": [
+          {
+            "text": "Où que tu sois, je te trouverai.",
+            "translation": "Где бы ты ни был, я тебя найду.",
+            "picture": "🔦"
+          },
+          {
+            "text": "Quoi qu'il arrive, je viens.",
+            "translation": "Что бы ни случилось, я приду.",
+            "picture": "🤝"
+          },
+          {
+            "text": "Quelle que soit la raison, merci.",
+            "translation": "Какова бы ни была причина, спасибо.",
+            "picture": "🙏"
+          }
+        ],
+        "reading": {
+          "title": "Бабушкин суп",
+          "lines": [
+            {
+              "text": "Où que j'aille, ma grand-mère m'envoie de la soupe.",
+              "translation": "Куда бы я ни поехал, бабушка присылает мне суп."
+            },
+            {
+              "text": "Quel que soit le pays ?",
+              "translation": "В любую страну?"
+            },
+            {
+              "text": "Oui, et quoi que je dise.",
+              "translation": "Да, и что бы я ни говорил."
+            },
+            {
+              "text": "L'an dernier, j'étais dans un sous-marin. Elle a trouvé l'adresse.",
+              "translation": "В прошлом году я был на подводной лодке. Она нашла адрес."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Un robot qui sache cuisiner",
+      "content": "# Un robot qui sache cuisiner\n\n| Знаю, есть такой | Не знаю, есть ли |\n| --- | --- |\n| J'ai un ami qui **parle** russe. | Je cherche un ami qui **parle** russe. (-er: не слышно) |\n| J'ai une voiture qui **est** rapide. | Je veux une voiture qui **soit** rapide. |\n| Je connais quelqu'un qui **peut** aider. | Tu connais quelqu'un qui **puisse** aider ? |\n\n## Нет такого\n\n*Il n'y a **rien** qui me **plaise**. Je ne connais **personne** qui **sache** tout.*\n\n## Единственный и самый\n\nПосле *le seul, le premier, le dernier, l'unique, le plus…*:\n\n- *C'est **le seul** livre qui me **plaise**.*\n- *C'est **la plus belle** ville que je **connaisse**.*\n\nЕсли это голый факт, ставят обычную форму: *C'est le seul train qui **part** à midi.* Разница: оценка или расписание.\n\n## Где и как\n\n*Je cherche un café **où** l'on **puisse** dormir.*\n\n## Формула объявления\n\n*Recherchons personne **sachant** parler trois langues et **pouvant** voyager.* В объявлениях вместо subjonctif часто причастие.",
+      "words": [
+        {
+          "word": "le seul",
+          "translation": "единственный",
+          "picture": "☝️"
+        },
+        {
+          "word": "le premier",
+          "translation": "первый",
+          "picture": "🥇"
+        },
+        {
+          "word": "unique",
+          "translation": "уникальный",
+          "picture": "💎"
+        },
+        {
+          "word": "exigeant",
+          "translation": "требовательный",
+          "picture": "🧐"
+        },
+        {
+          "word": "l'annonce",
+          "translation": "объявление",
+          "picture": "📰"
+        },
+        {
+          "word": "convenir",
+          "translation": "подходить",
+          "picture": "👌"
+        },
+        {
+          "word": "rare",
+          "translation": "редкий",
+          "picture": "🦄"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Je cherche un appartement qui ___ un balcon. (любой)",
+            "options": [
+              "aie",
+              "a",
+              "ait"
+            ],
+            "correct": 2,
+            "explanation": "Ещё не нашёл."
+          },
+          {
+            "text": "J'ai un voisin qui ___ jouer du piano.",
+            "options": [
+              "sait",
+              "sache",
+              "saurait"
+            ],
+            "correct": 0,
+            "explanation": "Знаю его."
+          },
+          {
+            "text": "C'est le plus beau film que j'___ vu.",
+            "options": [
+              "aie",
+              "aurais",
+              "ai eu"
+            ],
+            "correct": 0,
+            "explanation": "Оценка."
+          },
+          {
+            "text": "Il n'y a personne qui ___ m'aider.",
+            "options": [
+              "puisse",
+              "pourra",
+              "peut"
+            ],
+            "correct": 0,
+            "explanation": "Нет такого."
+          },
+          {
+            "text": "C'est le seul train qui part à midi. Почему part?",
+            "options": [
+              "Это мечта",
+              "Ошибка",
+              "Это факт из расписания"
+            ],
+            "correct": 2,
+            "explanation": "Просто сообщаем."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Ищу идеал",
+          "description": "Напишите три объявления: друг, работа, дом. В каждом шесть требований.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "shop",
+        "hero": "robot",
+        "friend": "flask",
+        "bubble": "Je cherche un robot *qui sache* cuisiner. Pas moi !",
+        "lead": "Ищем то, чего ещё не нашли, и хвалим единственное в мире.",
+        "rule": [
+          {
+            "left": "знаю, какой",
+            "right": "qui + обычная"
+          },
+          {
+            "left": "ещё не нашёл",
+            "right": "qui + subjonctif"
+          },
+          {
+            "left": "нет такого",
+            "right": "personne qui + subjonctif"
+          },
+          {
+            "left": "le seul qui, le plus … que",
+            "right": "subjonctif"
+          }
+        ],
+        "note": "Je cherche la fille qui chante: знаю её. Je cherche une fille qui chante ou qui sache chanter: любую.",
+        "examples": [
+          {
+            "text": "Je cherche quelqu'un qui puisse m'aider.",
+            "translation": "Ищу того, кто смог бы мне помочь.",
+            "picture": "🆘"
+          },
+          {
+            "text": "Il n'y a personne qui le sache.",
+            "translation": "Нет никого, кто знал бы это.",
+            "picture": "🤷"
+          },
+          {
+            "text": "C'est le meilleur film que j'aie vu.",
+            "translation": "Это лучший фильм, что я видел.",
+            "picture": "🎬"
+          }
+        ],
+        "reading": {
+          "title": "Объявление",
+          "lines": [
+            {
+              "text": "« Cherche appartement qui soit grand, qui ait un balcon et qui ne coûte rien. »",
+              "translation": "«Ищу квартиру: большую, с балконом и бесплатную»."
+            },
+            {
+              "text": "Vous l'avez trouvé ?",
+              "translation": "Нашли?"
+            },
+            {
+              "text": "Non, mais j'ai trouvé dix personnes qui cherchent la même chose.",
+              "translation": "Нет, но нашёл десять человек, которые ищут то же самое."
+            },
+            {
+              "text": "On vit ensemble maintenant. Dans ma voiture.",
+              "translation": "Теперь живём вместе. В моей машине."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Tant que, dès que, à mesure que",
+      "content": "# Tant que, dès que, à mesure que\n\n| Союз | Смысл | Форма |\n| --- | --- | --- |\n| quand, lorsque | когда | обычная |\n| **dès que, aussitôt que** | как только | обычная, о будущем futur |\n| **tant que** | до тех пор, пока | обычная |\n| **depuis que** | с тех пор как | обычная |\n| **à mesure que** | по мере того как | обычная |\n| **après que** | после того как | обычная |\n| **avant que** | прежде чем | **subjonctif** |\n| **jusqu'à ce que** | пока не | **subjonctif** |\n| **en attendant que** | пока, ожидая | **subjonctif** |\n\n## Будущее после quand\n\n*Quand tu **viendras**, dès que j'**aurai** fini, tant que tu **voudras***. Всё как в русском.\n\n## À peine\n\n*À peine **était-il** entré **que** le téléphone sonna.* Едва он вошёл, как зазвонил телефон. После *à peine* в начале фразы меняем порядок слов: книжно и красиво.\n\n## Предлоги времени\n\n*dès lundi* начиная с понедельника, *lors de la réunion* во время собрания, *d'ici demain* к завтра, *au bout d'une heure* через час (в итоге), *en l'espace de* в течение\n\n## Чем дальше, тем\n\n***Plus** le temps passe, **plus** j'oublie. **Plus** je lis, **moins** je regarde la télé.* Без *que* и артиклей.",
+      "words": [
+        {
+          "word": "aussitôt",
+          "translation": "тотчас",
+          "picture": "⚡"
+        },
+        {
+          "word": "à peine",
+          "translation": "едва",
+          "picture": "🤏"
+        },
+        {
+          "word": "désormais",
+          "translation": "отныне",
+          "picture": "➡️"
+        },
+        {
+          "word": "autrefois",
+          "translation": "когда-то",
+          "picture": "🏺"
+        },
+        {
+          "word": "tandis que",
+          "translation": "тогда как",
+          "picture": "↔️"
+        },
+        {
+          "word": "lors de",
+          "translation": "во время",
+          "picture": "📅"
+        },
+        {
+          "word": "au fur et à mesure",
+          "translation": "постепенно",
+          "picture": "🐌"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Dès que tu ___, appelle. (arriver)",
+            "options": [
+              "arriverais",
+              "arriveras",
+              "arrives hier"
+            ],
+            "correct": 1,
+            "explanation": "Будущее."
+          },
+          {
+            "text": "Reste en attendant qu'il ___.",
+            "options": [
+              "revient",
+              "reviendra",
+              "revienne"
+            ],
+            "correct": 2,
+            "explanation": "Subjonctif."
+          },
+          {
+            "text": "___ tu es là, tout va bien.",
+            "options": [
+              "À peine",
+              "Tant que",
+              "Avant que"
+            ],
+            "correct": 1,
+            "explanation": "До тех пор, пока."
+          },
+          {
+            "text": "Plus je dors, ___ je suis fatigué.",
+            "options": [
+              "tant",
+              "très",
+              "plus"
+            ],
+            "correct": 2,
+            "explanation": "Чем… тем."
+          },
+          {
+            "text": "Au bout d'une heure значит:",
+            "options": [
+              "за час до",
+              "каждый час",
+              "по прошествии часа"
+            ],
+            "correct": 2,
+            "explanation": "Через час, в итоге."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Хроника",
+          "description": "Опишите подготовку к празднику в двенадцати предложениях, каждый раз с новым союзом времени.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "calendar",
+        "hero": "calc",
+        "friend": "bulb",
+        "bubble": "*Tant que* je brille, tu lis. *Dès que* je dors, tu dors.",
+        "lead": "Тонкости времени: пока, как только, по мере того как, едва.",
+        "rule": [
+          {
+            "left": "dès que, aussitôt que",
+            "right": "как только"
+          },
+          {
+            "left": "tant que",
+            "right": "до тех пор, пока"
+          },
+          {
+            "left": "à mesure que",
+            "right": "по мере того как"
+          },
+          {
+            "left": "à peine … que",
+            "right": "едва … как"
+          },
+          {
+            "left": "depuis que",
+            "right": "с тех пор как"
+          },
+          {
+            "left": "chaque fois que",
+            "right": "каждый раз как"
+          }
+        ],
+        "note": "Tant que измеряет срок: Tant qu'il pleut, je reste. Пока идёт дождь, остаюсь.",
+        "examples": [
+          {
+            "text": "Dès que je saurai, je te dirai.",
+            "translation": "Как только узнаю, скажу.",
+            "picture": "📞"
+          },
+          {
+            "text": "Tant que tu es là, je n'ai pas peur.",
+            "translation": "Пока ты здесь, мне не страшно.",
+            "picture": "🫂"
+          },
+          {
+            "text": "À peine assis, il dormait.",
+            "translation": "Едва сев, он уже спал.",
+            "picture": "😴"
+          }
+        ],
+        "reading": {
+          "title": "Идеальный гость",
+          "lines": [
+            {
+              "text": "Tant que j'habiterai ici, je ne toucherai pas à ton frigo.",
+              "translation": "Пока я здесь живу, не трону твой холодильник."
+            },
+            {
+              "text": "Depuis que tu es là, les yaourts disparaissent.",
+              "translation": "С тех пор как ты здесь, йогурты исчезают."
+            },
+            {
+              "text": "Dès que je rentre, on en parle.",
+              "translation": "Как только вернусь, поговорим."
+            },
+            {
+              "text": "D'accord, mais avant que tu partes… où sont les cuillères ?",
+              "translation": "Ладно, но пока не ушёл… где ложки?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Au cas où, pourvu que: условия",
+      "content": "# Au cas où, pourvu que: условия\n\n| Союз | Форма | Пример |\n| --- | --- | --- |\n| **à condition que** | subj. | Viens, **à condition que** tu **sois** calme. |\n| **pourvu que** | subj. | Tout ira bien **pourvu qu'**il **vienne**. |\n| **à moins que (ne)** | subj. | J'irai, **à moins qu'**il (ne) **pleuve**. |\n| **à supposer que** | subj. | **À supposer que** ce **soit** vrai… |\n| **au cas où** | conditionnel | **Au cas où** tu **aurais** faim… |\n| **quand bien même** | conditionnel | **Quand bien même** il **pleuvrait**… |\n| **même si** | обычная | **Même s'**il **pleut**… |\n| **tant que** | обычная | **Tant que** tu **paies**… |\n\n## Pourvu que: два лица\n\n- В середине фразы: при условии.\n- В начале восклицания: только бы! ***Pourvu que** ça **dure** !* Лишь бы это продлилось!\n\n## Предмет вместо фразы\n\n***En cas de** pluie* в случае дождя, ***avec** un peu de chance* при капле удачи, ***sans** toi* без тебя, ***sauf** imprévu* если ничего не случится\n\n## Глагол вместо фразы\n\n*à condition **de payer**, à moins **d'être** malade, **à en croire** la météo* (если верить прогнозу)\n\n## Au cas où один\n\nВ разговоре фразу обрывают: *Je prends un pull, **au cas où**.* На всякий случай.",
+      "words": [
+        {
+          "word": "l'exception",
+          "translation": "исключение",
+          "picture": "⚠️"
+        },
+        {
+          "word": "le risque",
+          "translation": "риск",
+          "picture": "🎲"
+        },
+        {
+          "word": "l'assurance",
+          "translation": "страховка, уверенность",
+          "picture": "🛡️"
+        },
+        {
+          "word": "prudent",
+          "translation": "осторожный",
+          "picture": "🦉"
+        },
+        {
+          "word": "prévoir",
+          "translation": "предусмотреть",
+          "picture": "🔮"
+        },
+        {
+          "word": "autrement",
+          "translation": "иначе",
+          "picture": "↪️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Prends de l'argent au cas où tu en ___ besoin.",
+            "options": [
+              "auras",
+              "aurais",
+              "aies"
+            ],
+            "correct": 1,
+            "explanation": "Conditionnel."
+          },
+          {
+            "text": "J'irai à moins qu'il ___. (pleuvoir)",
+            "options": [
+              "pleut",
+              "pleuve",
+              "pleuvrait"
+            ],
+            "correct": 1,
+            "explanation": "Subjonctif."
+          },
+          {
+            "text": "___ qu'il réussisse ! (только бы)",
+            "options": [
+              "Au cas",
+              "Pourvu",
+              "À moins"
+            ],
+            "correct": 1,
+            "explanation": "Надежда."
+          },
+          {
+            "text": "Même s'il ___, on sort.",
+            "options": [
+              "pleuve",
+              "pleut",
+              "pleuvrait"
+            ],
+            "correct": 1,
+            "explanation": "Обычная."
+          },
+          {
+            "text": "___ cas d'incendie, sortez.",
+            "options": [
+              "En",
+              "Dans",
+              "Au"
+            ],
+            "correct": 0,
+            "explanation": "En cas de + предмет."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Договор",
+          "description": "Составьте шуточный договор о дружбе или аренде: десять условий с разными союзами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "globe",
+        "friend": "pig",
+        "bubble": "Je prends du fromage *au cas où*. *Pourvu qu'*il en reste !",
+        "lead": "Условия без si: при условии, на случай если, если только не.",
+        "rule": [
+          {
+            "left": "à condition que",
+            "right": "при условии, что"
+          },
+          {
+            "left": "pourvu que",
+            "right": "лишь бы"
+          },
+          {
+            "left": "à moins que",
+            "right": "если только не"
+          },
+          {
+            "left": "au cas où + conditionnel",
+            "right": "на случай, если"
+          },
+          {
+            "left": "sinon",
+            "right": "иначе"
+          }
+        ],
+        "note": "Au cas où берёт conditionnel, а не subjonctif: au cas où il pleuvrait.",
+        "examples": [
+          {
+            "text": "Prends un parapluie au cas où il pleuvrait.",
+            "translation": "Возьми зонт на случай дождя.",
+            "picture": "☔"
+          },
+          {
+            "text": "Pourvu qu'il vienne !",
+            "translation": "Только бы он пришёл!",
+            "picture": "🤞"
+          },
+          {
+            "text": "On part, à moins qu'il neige.",
+            "translation": "Едем, если только не пойдёт снег.",
+            "picture": "❄️"
+          }
+        ],
+        "reading": {
+          "title": "Мамины условия",
+          "lines": [
+            {
+              "text": "Tu peux sortir à condition que tu rentres à dix heures.",
+              "translation": "Можешь идти при условии, что вернёшься в десять."
+            },
+            {
+              "text": "Prends ton manteau au cas où il ferait froid.",
+              "translation": "Возьми пальто на случай холода."
+            },
+            {
+              "text": "Et pourvu que tu n'oublies pas ton téléphone !",
+              "translation": "И только бы ты не забыл телефон!"
+            },
+            {
+              "text": "Maman, je descends la poubelle.",
+              "translation": "Мама, я выношу мусор."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Смешанные условия и quand bien même",
+      "content": "# Смешанные условия и quand bien même\n\n| | результат сейчас | результат тогда |\n| --- | --- | --- |\n| **условие сейчас** | Si j'**étais** riche, je **voyagerais**. | Si j'**étais** plus grand, j'**aurais joué** au basket. |\n| **условие тогда** | Si j'**avais mangé**, je n'**aurais** pas faim. | Si j'**avais su**, je **serais venu**. |\n\n## Проверка на одном ключе\n\n1. *Si je n'**avais** pas **perdu** ma clé* (вчера), *je **serais** chez moi* (сейчас).\n2. *Si je n'**étais** pas si distrait* (всегда), *je ne l'**aurais** pas **perdue*** (вчера).\n\n## Даже если бы\n\n| Слово | Форма | Пример |\n| --- | --- | --- |\n| **même si** | imparfait | Même si tu me **payais**, je n'irais pas. |\n| **quand bien même** | conditionnel | Quand bien même tu me **paierais**, je n'irais pas. |\n\n## Без si: перестановка\n\nКнижно: ***Serait-il** riche, il serait triste.* Будь он богат, всё равно бы грустил. ***Eussé-je su…*** такое вы встретите только в старой книге.\n\n## Два условия\n\nВторое si можно заменить на **que** + subjonctif: *S'il pleut **et que** tu **sois** fatigué, reste.* Красиво и очень по-французски.\n\n## Сожаление одной фразой\n\n***Dire que** j'aurais pu être riche !* Подумать только, а ведь мог быть богатым!",
+      "words": [
+        {
+          "word": "courageux",
+          "translation": "смелый",
+          "picture": "🦁"
+        },
+        {
+          "word": "lâche",
+          "translation": "трусливый",
+          "picture": "🐭"
+        },
+        {
+          "word": "économiser",
+          "translation": "копить",
+          "picture": "🐷"
+        },
+        {
+          "word": "investir",
+          "translation": "вкладывать",
+          "picture": "📈"
+        },
+        {
+          "word": "le présent",
+          "translation": "настоящее",
+          "picture": "📍"
+        },
+        {
+          "word": "le passé",
+          "translation": "прошлое",
+          "picture": "⏪"
+        },
+        {
+          "word": "autrement dit",
+          "translation": "иначе говоря",
+          "picture": "🔄"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Si j'avais étudié, je ___ médecin aujourd'hui.",
+            "options": [
+              "serais",
+              "aurais été hier",
+              "serai"
+            ],
+            "correct": 0,
+            "explanation": "Результат сейчас."
+          },
+          {
+            "text": "Si j'étais plus rapide, j'___ la course hier.",
+            "options": [
+              "aurais gagné",
+              "gagnerais hier",
+              "gagnerai"
+            ],
+            "correct": 0,
+            "explanation": "Результат тогда."
+          },
+          {
+            "text": "Quand bien même il ___ riche, il serait triste.",
+            "options": [
+              "soit",
+              "est",
+              "serait"
+            ],
+            "correct": 2,
+            "explanation": "Conditionnel."
+          },
+          {
+            "text": "S'il fait froid et que tu ___ malade, reste.",
+            "options": [
+              "seras",
+              "sois",
+              "es"
+            ],
+            "correct": 1,
+            "explanation": "Que + subjonctif."
+          },
+          {
+            "text": "Dire que j'aurais pu gagner ! Чувство:",
+            "options": [
+              "гордость",
+              "досада",
+              "страх"
+            ],
+            "correct": 1,
+            "explanation": "Подумать только."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Один ключ",
+          "description": "Придумайте пять событий и напишите о каждом два предложения: «тогда → сейчас» и «сейчас → тогда».",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "calc",
+        "friend": "atom",
+        "bubble": "*Si j'avais bien compté*, je *serais* riche *aujourd'hui*.",
+        "lead": "Если бы тогда, то сейчас. И даже если бы.",
+        "rule": [
+          {
+            "left": "тогда → сейчас",
+            "right": "si j'avais…, je serais"
+          },
+          {
+            "left": "сейчас → тогда",
+            "right": "si j'étais…, j'aurais"
+          },
+          {
+            "left": "quand bien même",
+            "right": "даже если бы"
+          },
+          {
+            "left": "sans ça",
+            "right": "если бы не это"
+          },
+          {
+            "left": "j'aurais beau",
+            "right": "сколько бы я ни"
+          }
+        ],
+        "note": "Спросите о каждой половине отдельно: когда? Форма у каждой своя.",
+        "examples": [
+          {
+            "text": "Si j'avais dormi, je serais en forme.",
+            "translation": "Если бы я поспал, был бы в форме.",
+            "picture": "💪"
+          },
+          {
+            "text": "Si j'étais courageux, je le lui aurais dit.",
+            "translation": "Будь я смелым, я бы ей сказал.",
+            "picture": "🦁"
+          },
+          {
+            "text": "Quand bien même tu crierais, il n'entendrait pas.",
+            "translation": "Даже если бы ты кричал, он бы не услышал.",
+            "picture": "🙉"
+          }
+        ],
+        "reading": {
+          "title": "Кофейные миллионы",
+          "lines": [
+            {
+              "text": "Si je n'avais pas bu de café tous les jours, j'aurais une voiture aujourd'hui.",
+              "translation": "Если бы я не пил кофе каждый день, сегодня у меня была бы машина."
+            },
+            {
+              "text": "Et toi, tu bois du café ?",
+              "translation": "А ты пьёшь кофе?"
+            },
+            {
+              "text": "Jamais.",
+              "translation": "Никогда."
+            },
+            {
+              "text": "Alors, où est ta voiture ?",
+              "translation": "Тогда где твоя машина?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Si seulement: сожаления и мечты",
+      "content": "# Si seulement: сожаления и мечты\n\n## Мечта или сожаление\n\n| Фраза | О чём |\n| --- | --- |\n| Si seulement j'**étais** libre ! | сейчас |\n| Si seulement j'**avais su** ! | тогда |\n| J'**aimerais que** tu **viennes**. | сейчас, потом |\n| J'**aurais aimé que** tu **viennes**. | тогда, не случилось |\n\nПосле *j'aurais aimé que* современный французский ставит обычный subjonctif: *viennes* или *sois venu*.\n\n## Формулы сожаления\n\n| Формула | Пример |\n| --- | --- |\n| regretter **de** | Je regrette **d'avoir crié**. |\n| regretter **que** + subj. | Je regrette qu'il **soit** parti. |\n| s'en vouloir | Je **m'en veux** de t'avoir menti. Я виню себя. |\n| en vouloir à | Tu **m'en veux** ? Ты на меня сердишься? |\n| c'est bien fait | **Bien fait** pour toi ! Так тебе и надо! |\n| tant pis | **Tant pis** ! Ну и ладно. |\n\n## En vouloir\n\nПолезнейшее выражение без перевода по словам: *Il **en veut à** son frère.* Он держит обиду на брата. *Ne m'**en veux** pas !* Не сердись на меня!\n\n## Мечты\n\n*Je rêve **de** voyager. Mon rêve **serait** de… Ce **serait** merveilleux si… Ah, **être** un oiseau !*\n\n## Хорошо, что не\n\n*Heureusement que tu n'**es** pas venu ! J'ai bien fait **de** rester.* Правильно сделал, что остался.",
+      "words": [
+        {
+          "word": "le regret",
+          "translation": "сожаление",
+          "picture": "💔"
+        },
+        {
+          "word": "le remords",
+          "translation": "раскаяние",
+          "picture": "😣"
+        },
+        {
+          "word": "soupirer",
+          "translation": "вздыхать",
+          "picture": "😮‍💨"
+        },
+        {
+          "word": "envier",
+          "translation": "завидовать",
+          "picture": "😒"
+        },
+        {
+          "word": "la nostalgie",
+          "translation": "ностальгия",
+          "picture": "🌅"
+        },
+        {
+          "word": "hélas",
+          "translation": "увы",
+          "picture": "😔"
+        },
+        {
+          "word": "irréel",
+          "translation": "нереальный",
+          "picture": "🦄"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Si seulement il ___ là ! (сейчас)",
+            "options": [
+              "serait",
+              "était",
+              "est"
+            ],
+            "correct": 1,
+            "explanation": "Imparfait."
+          },
+          {
+            "text": "Si seulement tu m'___ écouté ! (тогда)",
+            "options": [
+              "aurais",
+              "as",
+              "avais"
+            ],
+            "correct": 2,
+            "explanation": "Сожаление о прошлом."
+          },
+          {
+            "text": "___ les vacances ! (скорей бы)",
+            "options": [
+              "Vivement",
+              "Seulement",
+              "Hélas"
+            ],
+            "correct": 0,
+            "explanation": "Нетерпение."
+          },
+          {
+            "text": "Tu m'en veux ? значит:",
+            "options": [
+              "Ты хочешь меня?",
+              "Ты на меня сердишься?",
+              "Ты хочешь этого?"
+            ],
+            "correct": 1,
+            "explanation": "En vouloir à."
+          },
+          {
+            "text": "Bien fait pour toi ! говорит человек:",
+            "options": [
+              "благодарный",
+              "добрый",
+              "злорадный"
+            ],
+            "correct": 2,
+            "explanation": "Так тебе и надо."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Письмо вздохов",
+          "description": "Напишите смешное письмо вечно недовольного человека: пятнадцать сожалений и мечтаний.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "sea",
+        "hero": "paint",
+        "friend": "queen",
+        "bubble": "*Si seulement* la mer *était* rose…",
+        "lead": "Мечтаем, жалеем и вздыхаем по-французски.",
+        "rule": [
+          {
+            "left": "si seulement + imparfait",
+            "right": "эх, было бы"
+          },
+          {
+            "left": "si seulement + plus-que-parfait",
+            "right": "эх, если бы тогда"
+          },
+          {
+            "left": "j'aurais aimé que",
+            "right": "хотел бы, чтобы тогда"
+          },
+          {
+            "left": "dommage que",
+            "right": "жаль, что"
+          },
+          {
+            "left": "vivement … !",
+            "right": "скорей бы!"
+          }
+        ],
+        "note": "Vivement требует предмета или que: Vivement les vacances ! Vivement qu'on parte !",
+        "examples": [
+          {
+            "text": "Si seulement j'avais le temps !",
+            "translation": "Было бы у меня время!",
+            "picture": "⏰"
+          },
+          {
+            "text": "Si seulement tu m'avais prévenu !",
+            "translation": "Если бы ты меня предупредил!",
+            "picture": "🔔"
+          },
+          {
+            "text": "Vivement dimanche !",
+            "translation": "Скорей бы воскресенье!",
+            "picture": "🛋️"
+          }
+        ],
+        "reading": {
+          "title": "Вздохи",
+          "lines": [
+            {
+              "text": "Si seulement j'étais en vacances…",
+              "translation": "Быть бы мне в отпуске…"
+            },
+            {
+              "text": "Tu es en vacances !",
+              "translation": "Ты же в отпуске!"
+            },
+            {
+              "text": "Si seulement j'avais apporté un bon livre…",
+              "translation": "Если бы я взял хорошую книгу…"
+            },
+            {
+              "text": "J'aurais aimé que tu apportes aussi ta bonne humeur. Vivement lundi !",
+              "translation": "Хотел бы я, чтобы ты взял и хорошее настроение. Скорей бы понедельник!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Tout riche qu'il est: уступка",
+      "content": "# Tout riche qu'il est: уступка\n\n| Конструкция | Форма | Пример |\n| --- | --- | --- |\n| bien que, quoique | subj. | **Bien qu'**il **soit** riche… |\n| **si, aussi** + какой + **que** | subj. | **Si** riche **qu'**il **soit**… |\n| **tout** + какой + **que** | обычная | **Tout** riche **qu'**il **est**… |\n| **avoir beau** | + глагол | Il **a beau** être riche… |\n| **malgré** | + предмет | **Malgré** sa richesse… |\n| **quitte à** | + глагол | Je pars, **quitte à** tout perdre. |\n| **sans pour autant** | + глагол | Il rit **sans pour autant** être heureux. |\n| **n'empêche que** | обычная | **N'empêche que** j'ai raison. |\n\nНе говорите *malgré que*: слышно часто, но в письме считается ошибкой.\n\n## Лестница «однако»\n\n| Разговор | Нейтрально | Книжно |\n| --- | --- | --- |\n| quand même, n'empêche | pourtant, cependant | néanmoins, toutefois, or |\n\n## Or\n\nНе «или» (*ou*) и не «золото» (*l'or*): вводит важный факт в рассуждении. *Il dit qu'il dormait. **Or**, la lumière était allumée.* А между тем свет горел.\n\n## Certes\n\n1. *Certes, la ville est bruyante.* 2. *Mais elle offre…* Три хода: уступил, возразил, доказал.\n\n## Il n'en reste pas moins que\n\nТяжёлая артиллерия: «это ничуть не отменяет того, что». *Il est jeune ; **il n'en reste pas moins qu'**il est compétent.*",
+      "words": [
+        {
+          "word": "certes",
+          "translation": "конечно, правда",
+          "picture": "☝️"
+        },
+        {
+          "word": "néanmoins",
+          "translation": "тем не менее",
+          "picture": "↩️"
+        },
+        {
+          "word": "toutefois",
+          "translation": "однако",
+          "picture": "⚖️"
+        },
+        {
+          "word": "quitte à",
+          "translation": "пусть даже",
+          "picture": "🎲"
+        },
+        {
+          "word": "obstiné",
+          "translation": "упрямый",
+          "picture": "🐂"
+        },
+        {
+          "word": "le sommet",
+          "translation": "вершина",
+          "picture": "🏔️"
+        },
+        {
+          "word": "grimper",
+          "translation": "карабкаться",
+          "picture": "🧗"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Si intelligent qu'il ___, il se trompe.",
+            "options": [
+              "est",
+              "soit",
+              "sera"
+            ],
+            "correct": 1,
+            "explanation": "Subjonctif."
+          },
+          {
+            "text": "Tout intelligent qu'il ___, il se trompe.",
+            "options": [
+              "serait",
+              "est",
+              "soit"
+            ],
+            "correct": 1,
+            "explanation": "Обычная."
+          },
+          {
+            "text": "___, c'est cher, mais ça vaut le coup.",
+            "options": [
+              "Or",
+              "Quitte",
+              "Certes"
+            ],
+            "correct": 2,
+            "explanation": "Уступка."
+          },
+          {
+            "text": "Où est l'erreur ?",
+            "options": [
+              "malgré qu'il pleut",
+              "bien qu'il pleuve",
+              "malgré la pluie"
+            ],
+            "correct": 0,
+            "explanation": "Malgré + предмет."
+          },
+          {
+            "text": "Il dit qu'il dormait. ___, la lumière était allumée.",
+            "options": [
+              "Donc",
+              "Or",
+              "Certes"
+            ],
+            "correct": 1,
+            "explanation": "Важный факт."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Адвокат",
+          "description": "Защитите самого невыносимого героя сказки: 150 слов, восемь разных уступок.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "globe",
+        "friend": "flask",
+        "bubble": "*Toute petite que* je suis, je grimpe !",
+        "lead": "Сильные «хотя»: как бы ни, при всём том, пусть и.",
+        "rule": [
+          {
+            "left": "si … que + subj.",
+            "right": "как бы ни"
+          },
+          {
+            "left": "tout … que + обычная",
+            "right": "при всём том, что"
+          },
+          {
+            "left": "quitte à",
+            "right": "даже если придётся"
+          },
+          {
+            "left": "n'empêche que",
+            "right": "и всё-таки"
+          },
+          {
+            "left": "certes …, mais",
+            "right": "конечно, … но"
+          }
+        ],
+        "note": "Certes…, mais это любимая уступка французского эссе: сначала согласились, потом возразили.",
+        "examples": [
+          {
+            "text": "Si difficile que ce soit, j'essaierai.",
+            "translation": "Как бы ни было трудно, я попробую.",
+            "picture": "💪"
+          },
+          {
+            "text": "Il est gentil, n'empêche qu'il ment.",
+            "translation": "Он милый, и всё-таки врёт.",
+            "picture": "🤥"
+          },
+          {
+            "text": "Certes, c'est cher, mais c'est beau.",
+            "translation": "Конечно, это дорого, но красиво.",
+            "picture": "💎"
+          }
+        ],
+        "reading": {
+          "title": "Упрямый осёл",
+          "lines": [
+            {
+              "text": "J'ai beau tirer, l'âne ne bouge pas.",
+              "translation": "Сколько ни тяну, осёл не двигается."
+            },
+            {
+              "text": "Donne-lui une carotte.",
+              "translation": "Дай ему морковку."
+            },
+            {
+              "text": "Si grosse que soit la carotte, il refuse.",
+              "translation": "Какой бы большой ни была морковка, он отказывается."
+            },
+            {
+              "text": "Et si tu enlevais le frein de la charrette ?",
+              "translation": "А если снять телегу с тормоза?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "D'autant plus que, faute de",
+      "content": "# D'autant plus que, faute de\n\n## Причина\n\n| Слово | Оттенок |\n| --- | --- |\n| **étant donné que, vu que** | учитывая известный факт |\n| **d'autant plus que** | ещё одна, главная причина |\n| **sous prétexte que** | говорит так, а я не верю |\n| **ce n'est pas que** + subj. | не то чтобы |\n| **soit que … soit que** + subj. | то ли … то ли |\n| **faute de** | потому что не было |\n| **à force de** | от долгих повторов |\n| **pour** + avoir fait | за то, что: puni **pour avoir menti** |\n\n## Не потому, а потому\n\n***Ce n'est pas que** je ne **veuille** pas, **c'est que** je ne **peux** pas.* Не то чтобы я не хотел, я не могу.\n\n## Следствие\n\n| Слово | Форма |\n| --- | --- |\n| **si bien que, de sorte que** | обычная |\n| **au point que, à tel point que** | обычная |\n| **au point de** | + глагол |\n| **d'où, de là** | + предмет: **d'où** mon retard |\n| **assez, trop … pour que** | subj.: trop tard **pour qu'**il **vienne** |\n\n## Глаголы\n\n| Причина → следствие | Следствие ← причина |\n| --- | --- |\n| provoquer, causer, entraîner | venir de, être dû à |\n| engendrer, susciter | résulter de, découler de |\n\n*Le tabac **provoque** des maladies. Ces maladies **sont dues au** tabac.*\n\n## De sorte que: два смысла\n\n- Результат: *Il parle fort, de sorte qu'on l'**entend**.*\n- Цель: *Il parle fort, de sorte qu'on l'**entende**.*\n\nОдна буква в глаголе решает, получилось или только задумано.",
+      "words": [
+        {
+          "word": "le prétexte",
+          "translation": "предлог",
+          "picture": "🎭"
+        },
+        {
+          "word": "l'origine",
+          "translation": "происхождение",
+          "picture": "🌱"
+        },
+        {
+          "word": "entraîner",
+          "translation": "повлечь",
+          "picture": "🔗"
+        },
+        {
+          "word": "résulter de",
+          "translation": "проистекать из",
+          "picture": "➡️"
+        },
+        {
+          "word": "engendrer",
+          "translation": "порождать",
+          "picture": "💥"
+        },
+        {
+          "word": "susciter",
+          "translation": "вызывать",
+          "picture": "✨"
+        },
+        {
+          "word": "vu",
+          "translation": "ввиду",
+          "picture": "👀"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ temps, je n'ai pas fini.",
+            "options": [
+              "Grâce à",
+              "Faute de",
+              "Vu que"
+            ],
+            "correct": 1,
+            "explanation": "Не было времени."
+          },
+          {
+            "text": "Je viens, d'autant plus ___ tu insistes.",
+            "options": [
+              "pour",
+              "que",
+              "de"
+            ],
+            "correct": 1,
+            "explanation": "D'autant plus que."
+          },
+          {
+            "text": "Sous prétexte qu'il était malade… Говорящий:",
+            "options": [
+              "сочувствует",
+              "не верит",
+              "сам болен"
+            ],
+            "correct": 1,
+            "explanation": "Отговорка."
+          },
+          {
+            "text": "Cet accident est ___ au brouillard.",
+            "options": [
+              "causé de",
+              "provoqué",
+              "dû"
+            ],
+            "correct": 2,
+            "explanation": "Être dû à."
+          },
+          {
+            "text": "Ce n'est pas que je ne ___ pas, je ne peux pas.",
+            "options": [
+              "veuille",
+              "voudrais",
+              "veux"
+            ],
+            "correct": 0,
+            "explanation": "Subjonctif."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Расследование",
+          "description": "Напишите отчёт о странном происшествии на 160 слов с восемью причинами и пятью следствиями.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "flask",
+        "friend": "atom",
+        "bubble": "J'ai peur, *d'autant plus que* ça fume !",
+        "lead": "Почему и к чему это привело: точные слова для причин и следствий.",
+        "rule": [
+          {
+            "left": "d'autant plus que",
+            "right": "тем более что"
+          },
+          {
+            "left": "faute de",
+            "right": "за неимением"
+          },
+          {
+            "left": "sous prétexte que",
+            "right": "под предлогом, что"
+          },
+          {
+            "left": "étant donné que",
+            "right": "учитывая, что"
+          },
+          {
+            "left": "au point de",
+            "right": "до такой степени, что"
+          },
+          {
+            "left": "d'où + предмет",
+            "right": "отсюда"
+          }
+        ],
+        "note": "После faute de нет артикля: faute de temps, faute d'argent.",
+        "examples": [
+          {
+            "text": "Reste, d'autant plus qu'il pleut.",
+            "translation": "Останься, тем более что идёт дождь.",
+            "picture": "🌧️"
+          },
+          {
+            "text": "Faute de temps, j'ai annulé.",
+            "translation": "За неимением времени я отменил.",
+            "picture": "📅"
+          },
+          {
+            "text": "Il a ri au point de pleurer.",
+            "translation": "Он смеялся до слёз.",
+            "picture": "😂"
+          }
+        ],
+        "reading": {
+          "title": "Объяснительная",
+          "lines": [
+            {
+              "text": "Vu la couleur de la fumée, j'ai ouvert la fenêtre.",
+              "translation": "Ввиду цвета дыма я открыл окно."
+            },
+            {
+              "text": "Faute d'eau, j'ai utilisé le café du directeur.",
+              "translation": "За неимением воды я использовал кофе директора."
+            },
+            {
+              "text": "Le mélange a grandi au point de remplir la pièce.",
+              "translation": "Смесь выросла так, что заполнила комнату."
+            },
+            {
+              "text": "D'où ma demande : un nouveau laboratoire. Et un café pour le directeur.",
+              "translation": "Отсюда моя просьба: новая лаборатория. И кофе директору."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "De peur que, de façon à: цель",
+      "content": "# De peur que, de façon à: цель\n\n| Другой человек: + subjonctif | Сам: + глагол |\n| --- | --- |\n| pour que, **afin que** | pour, **afin de** |\n| **de peur que, de crainte que** (ne) | **de peur de, de crainte de** |\n| **de façon que, de manière que** | **de façon à, de manière à** |\n| **que** после приказа | — |\n\n## Que после приказа\n\n*Approche, **que** je te **voie** !* Подойди, чтобы я тебя видел. Коротко и живо.\n\n## Чтобы не\n\n*afin de **ne pas** tomber*: обе части отрицания вместе перед глаголом.\n\n## Разговорное\n\n***Histoire de** rire.* Просто посмеяться. *On sort, **histoire de** prendre l'air.* Выйдем, просто подышать.\n\n## Деловое\n\n*en vue de* + предмет: *une réunion **en vue d'**un accord*. *Ce projet **vise à** réduire les coûts. Il **a pour but de**… Il **est destiné à**…*\n\n## Цель или следствие\n\n| Цель, ещё неизвестно | Результат, факт |\n| --- | --- |\n| Il crie **pour qu'**on l'**entende**. | Il crie, **si bien qu'**on l'**entend**. |\n\n## Глаголы старания\n\n*chercher à* стараться, *s'efforcer de* прилагать усилия, *tâcher de* постараться, *faire en sorte que* + subj. сделать так, чтобы: ***Fais en sorte qu'**il **vienne**.*",
+      "words": [
+        {
+          "word": "le but",
+          "translation": "цель",
+          "picture": "🎯"
+        },
+        {
+          "word": "viser à",
+          "translation": "иметь целью",
+          "picture": "🏹"
+        },
+        {
+          "word": "éviter",
+          "translation": "избегать",
+          "picture": "🚷"
+        },
+        {
+          "word": "la ruse",
+          "translation": "хитрость",
+          "picture": "🦊"
+        },
+        {
+          "word": "discrètement",
+          "translation": "незаметно",
+          "picture": "🥷"
+        },
+        {
+          "word": "histoire de",
+          "translation": "просто чтобы",
+          "picture": "😌"
+        },
+        {
+          "word": "chercher à",
+          "translation": "стараться",
+          "picture": "🔎"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Il marche doucement de peur ___ tomber.",
+            "options": [
+              "de",
+              "que",
+              "à"
+            ],
+            "correct": 0,
+            "explanation": "Сам: de."
+          },
+          {
+            "text": "Approche que je te ___. (voir)",
+            "options": [
+              "verrai",
+              "vois",
+              "voie"
+            ],
+            "correct": 2,
+            "explanation": "Subjonctif после приказа."
+          },
+          {
+            "text": "Fais en sorte qu'il ___ là.",
+            "options": [
+              "est",
+              "sera",
+              "soit"
+            ],
+            "correct": 2,
+            "explanation": "Subjonctif."
+          },
+          {
+            "text": "«de peur qu'il ne tombe»: ne здесь",
+            "options": [
+              "лишнее, не отрицание",
+              "отрицание",
+              "вопрос"
+            ],
+            "correct": 0,
+            "explanation": "Книжное ne."
+          },
+          {
+            "text": "On sort, histoire ___ prendre l'air.",
+            "options": [
+              "à",
+              "de",
+              "que"
+            ],
+            "correct": 1,
+            "explanation": "Просто чтобы."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "План ограбления холодильника",
+          "description": "Напишите план из двенадцати шагов с разными выражениями цели.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "kitchen",
+        "hero": "pig",
+        "friend": "robot",
+        "bubble": "Je mange vite *de peur que* tu m'en *demandes*.",
+        "lead": "Чтобы, чтобы не, так чтобы: оттенки цели.",
+        "rule": [
+          {
+            "left": "afin que, pour que",
+            "right": "чтобы"
+          },
+          {
+            "left": "de peur que",
+            "right": "из страха, что"
+          },
+          {
+            "left": "de façon à",
+            "right": "так, чтобы (сам)"
+          },
+          {
+            "left": "de manière que",
+            "right": "так, чтобы"
+          },
+          {
+            "left": "en vue de",
+            "right": "с целью"
+          }
+        ],
+        "note": "После de peur que в книгах стоит ne без отрицания: de peur qu'il ne tombe.",
+        "examples": [
+          {
+            "text": "Parle bas de peur qu'il ne se réveille.",
+            "translation": "Говори тихо, чтобы он не проснулся.",
+            "picture": "🤫"
+          },
+          {
+            "text": "Il s'est levé tôt de façon à finir.",
+            "translation": "Он встал рано, чтобы успеть.",
+            "picture": "⏰"
+          },
+          {
+            "text": "J'écris afin de ne pas oublier.",
+            "translation": "Я пишу, чтобы не забыть.",
+            "picture": "✍️"
+          }
+        ],
+        "reading": {
+          "title": "Диета",
+          "lines": [
+            {
+              "text": "J'ai caché le chocolat de façon à ne plus le voir.",
+              "translation": "Я спрятал шоколад так, чтобы его не видеть."
+            },
+            {
+              "text": "Où ?",
+              "translation": "Куда?"
+            },
+            {
+              "text": "Dans ma poche, de peur que quelqu'un ne le trouve.",
+              "translation": "В карман, чтобы кто-нибудь не нашёл."
+            },
+            {
+              "text": "Et je le vérifie toutes les cinq minutes, histoire d'être sûr.",
+              "translation": "И проверяю каждые пять минут, просто чтобы быть уверенным."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Пересказ: все времена",
+      "content": "# Пересказ: все времена\n\n| Прямо | Пересказ |\n| --- | --- |\n| présent | imparfait |\n| passé composé | plus-que-parfait |\n| futur | conditionnel |\n| futur antérieur | conditionnel passé |\n| imparfait, plus-que-parfait | без перемены |\n| conditionnel | без перемены |\n| subjonctif | без перемены |\n| impératif | **de** + глагол |\n\n## Условия\n\n- « Si j'**ai** le temps, je **viendrai**. » → *Il a dit que s'il **avait** le temps, il **viendrait**.*\n- « Si j'**avais** le temps, je **viendrais**. » → то же самое!\n\nВо французском реальное и нереальное условие в пересказе сливаются. Уточняйте словами.\n\n## Точный глагол\n\n| Глагол | Что делает |\n| --- | --- |\n| avouer, admettre, reconnaître | признаёт |\n| nier | отрицает |\n| prétendre | уверяет (а я сомневаюсь) |\n| promettre, jurer | обещает, клянётся |\n| suggérer, proposer **de** | предлагает |\n| reprocher **à** qqn **de** | упрекает |\n| remercier **de**, s'excuser **de** | благодарит, извиняется |\n| se plaindre **de** | жалуется |\n\n« Désolé, je suis en retard » → *Il s'est excusé **de** son retard.*\n\n## Время и место\n\n*avant-hier* → *l'avant-veille*; *après-demain* → *le surlendemain*; *ce soir* → *ce soir-là*; *en ce moment* → *à ce moment-là*\n\n## Пересказываем смысл\n\n« Bof… ouais, si tu veux » → *Il a accepté sans enthousiasme.*",
+      "words": [
+        {
+          "word": "déclarer",
+          "translation": "заявлять",
+          "picture": "🎤"
+        },
+        {
+          "word": "avouer",
+          "translation": "признаться",
+          "picture": "🙋"
+        },
+        {
+          "word": "avertir",
+          "translation": "предупреждать",
+          "picture": "⚠️"
+        },
+        {
+          "word": "reprocher",
+          "translation": "упрекать",
+          "picture": "😠"
+        },
+        {
+          "word": "le témoin",
+          "translation": "свидетель",
+          "picture": "👀"
+        },
+        {
+          "word": "jurer",
+          "translation": "клясться",
+          "picture": "✋"
+        },
+        {
+          "word": "prétendre",
+          "translation": "уверять",
+          "picture": "🤨"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "« Je finirai. » Il a dit qu'il ___.",
+            "options": [
+              "finisse",
+              "finirait",
+              "finira hier"
+            ],
+            "correct": 1,
+            "explanation": "Сдвиг."
+          },
+          {
+            "text": "« J'aurai terminé. » Il a dit qu'il ___ terminé.",
+            "options": [
+              "aura",
+              "aurait",
+              "avait de"
+            ],
+            "correct": 1,
+            "explanation": "Conditionnel passé."
+          },
+          {
+            "text": "Il prétend qu'il dort. Говорящий:",
+            "options": [
+              "сомневается",
+              "спит",
+              "верит"
+            ],
+            "correct": 0,
+            "explanation": "Prétendre."
+          },
+          {
+            "text": "« Merci d'être venu. » Il m'a remercié ___ venu.",
+            "options": [
+              "d'être",
+              "que je sois",
+              "pour que"
+            ],
+            "correct": 0,
+            "explanation": "Remercier de."
+          },
+          {
+            "text": "après-demain в пересказе:",
+            "options": [
+              "le surlendemain",
+              "l'avant-veille",
+              "la veille"
+            ],
+            "correct": 0,
+            "explanation": "Через день."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Протокол",
+          "description": "Напишите диалог подозреваемого и следователя (двенадцать реплик), потом протокол с восемью точными глаголами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "robot",
+        "friend": "book",
+        "bubble": "*Il m'a affirmé* que, s'il *avait su*, il *serait venu*.",
+        "lead": "Сложный пересказ: условия, просьбы и долгие истории.",
+        "rule": [
+          {
+            "left": "futur",
+            "right": "conditionnel"
+          },
+          {
+            "left": "futur antérieur",
+            "right": "conditionnel passé"
+          },
+          {
+            "left": "si j'ai, je viendrai",
+            "right": "s'il avait, il viendrait"
+          },
+          {
+            "left": "plus-que-parfait",
+            "right": "без перемены"
+          },
+          {
+            "left": "subjonctif",
+            "right": "без перемены"
+          }
+        ],
+        "note": "Imparfait, plus-que-parfait, conditionnel и subjonctif дальше не двигаются.",
+        "examples": [
+          {
+            "text": "Il a dit qu'il aurait fini lundi.",
+            "translation": "Он сказал, что закончит к понедельнику.",
+            "picture": "📅"
+          },
+          {
+            "text": "Elle m'a averti que c'était dangereux.",
+            "translation": "Она предупредила, что это опасно.",
+            "picture": "⚠️"
+          },
+          {
+            "text": "Ils voulaient que je parte.",
+            "translation": "Они хотели, чтобы я ушёл.",
+            "picture": "🚪"
+          }
+        ],
+        "reading": {
+          "title": "Показания",
+          "lines": [
+            {
+              "text": "Le témoin a déclaré qu'il dormait à cette heure-là.",
+              "translation": "Свидетель заявил, что в этот час спал."
+            },
+            {
+              "text": "Il a ajouté qu'il n'avait rien entendu.",
+              "translation": "Добавил, что ничего не слышал."
+            },
+            {
+              "text": "Le juge lui a demandé comment il connaissait l'heure.",
+              "translation": "Судья спросил, откуда он знает время."
+            },
+            {
+              "text": "Il a répondu que le voleur la lui avait donnée en partant.",
+              "translation": "Он ответил, что ему сказал вор, уходя."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Nier avoir fait: глаголы речи",
+      "content": "# Nier avoir fait: глаголы речи\n\n| Схема | Глаголы | Пример |\n| --- | --- | --- |\n| + **avoir / être** + прич. | avouer, nier, affirmer, prétendre | Il nie **avoir menti**. |\n| **qqn de** + глагол | accuser, soupçonner, persuader, féliciter, remercier | Je la soupçonne **de mentir**. |\n| **à qqn de** + глагол | reprocher, conseiller, interdire, promettre | Il **lui** reproche **d'être** en retard. |\n| **qqn à** + глагол | encourager, inviter, obliger, aider | Il **m'**oblige **à** venir. |\n| + **que** обычная | affirmer, jurer, assurer | Elle jure qu'elle **dit** vrai. |\n| + **que** subj. | suggérer, proposer, exiger, nier | Je propose qu'on **parte**. |\n\n## Кого или кому\n\n- *Je **l'**accuse* кого, *je **lui** reproche* кому.\n- *Je **l'**encourage*, но *je **lui** conseille*.\n\nЭто частая ошибка: запоминайте с *le* или *lui* сразу.\n\n## Nier que\n\n*Je nie qu'il **soit** venu.* Отрицаем, значит subjonctif.\n\n## Faire semblant de\n\n*Il fait semblant **de** dormir.* Притворяется, что спит.\n\n## Оттенки «сказать»\n\n*chuchoter* шептать, *murmurer* бормотать, *hurler* орать, *s'écrier* воскликнуть, *soupirer* вздохнуть, *insinuer* намекнуть, *se vanter de* хвастаться, *plaisanter* шутить",
+      "words": [
+        {
+          "word": "accuser",
+          "translation": "обвинять",
+          "picture": "👉"
+        },
+        {
+          "word": "soupçonner",
+          "translation": "подозревать",
+          "picture": "🕵️"
+        },
+        {
+          "word": "féliciter",
+          "translation": "поздравлять",
+          "picture": "🎉"
+        },
+        {
+          "word": "encourager",
+          "translation": "подбадривать",
+          "picture": "📣"
+        },
+        {
+          "word": "persuader",
+          "translation": "убеждать",
+          "picture": "🧲"
+        },
+        {
+          "word": "faire semblant",
+          "translation": "притворяться",
+          "picture": "🎭"
+        },
+        {
+          "word": "rejeter",
+          "translation": "отвергать",
+          "picture": "✋"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Il nie ___ menti.",
+            "options": [
+              "qu'a",
+              "avoir",
+              "d'avoir"
+            ],
+            "correct": 1,
+            "explanation": "Nier + инфинитив."
+          },
+          {
+            "text": "On l'accuse ___ tricher.",
+            "options": [
+              "de",
+              "pour",
+              "à"
+            ],
+            "correct": 0,
+            "explanation": "Accuser de."
+          },
+          {
+            "text": "Je ___ reproche son retard.",
+            "options": [
+              "lui",
+              "l'",
+              "le"
+            ],
+            "correct": 0,
+            "explanation": "Кому."
+          },
+          {
+            "text": "Elle m'encourage ___ écrire.",
+            "options": [
+              "de",
+              "à",
+              "pour"
+            ],
+            "correct": 1,
+            "explanation": "Encourager à."
+          },
+          {
+            "text": "Il suggère qu'on ___. (partir)",
+            "options": [
+              "part",
+              "parte",
+              "partira"
+            ],
+            "correct": 1,
+            "explanation": "Subjonctif."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Скандал",
+          "description": "Напишите заметку о школьном происшествии, 150 слов, с десятью глаголами речи и разными схемами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "paint",
+        "bubble": "Je *nie avoir* peint le chat. Il est bleu *de naissance* !",
+        "lead": "Признаваться, отрицать, обвинять: что стоит после этих глаголов.",
+        "rule": [
+          {
+            "left": "nier avoir fait",
+            "right": "отрицать, что сделал"
+          },
+          {
+            "left": "accuser de",
+            "right": "обвинять в"
+          },
+          {
+            "left": "suggérer que + subj.",
+            "right": "предлагать"
+          },
+          {
+            "left": "encourager à",
+            "right": "подбадривать"
+          },
+          {
+            "left": "s'excuser de",
+            "right": "извиняться за"
+          }
+        ],
+        "note": "Если сделал сам, хватит avoir или être с причастием: Il avoue avoir menti.",
+        "examples": [
+          {
+            "text": "Il avoue avoir triché.",
+            "translation": "Он признаётся, что жульничал.",
+            "picture": "🃏"
+          },
+          {
+            "text": "On l'accuse de vol.",
+            "translation": "Его обвиняют в краже.",
+            "picture": "👮"
+          },
+          {
+            "text": "Elle m'a encouragé à continuer.",
+            "translation": "Она убедила меня продолжать.",
+            "picture": "📣"
+          }
+        ],
+        "reading": {
+          "title": "Синий кот",
+          "lines": [
+            {
+              "text": "On m'accuse d'avoir peint le chat.",
+              "translation": "Меня обвиняют в том, что я покрасил кота."
+            },
+            {
+              "text": "Et tu le nies ?",
+              "translation": "И ты это отрицаешь?"
+            },
+            {
+              "text": "Je nie l'avoir fait exprès.",
+              "translation": "Я отрицаю, что сделал это нарочно."
+            },
+            {
+              "text": "J'avoue avoir laissé le pot ouvert. Et lui avoir suggéré la couleur.",
+              "translation": "Признаю, что оставил банку открытой. И подсказал ему цвет."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Il se trouve que: безличные обороты",
+      "content": "# Il se trouve que: безличные обороты\n\n| Оборот | Форма | Пример |\n| --- | --- | --- |\n| **il paraît que** | обычная | слышал от других |\n| **il me semble que** | обычная | моё впечатление |\n| **il semble que** | subj. (чаще) | похоже, не уверен |\n| **il se trouve que** | обычная | так уж вышло |\n| **il se peut que** | subj. | возможно |\n| **il arrive que** | subj. | бывает, что |\n| **il suffit que, de** | subj., глагол | достаточно |\n| **il vaut mieux que** | subj. | лучше |\n| **il est temps que** | subj. | пора |\n| **il s'agit de** | предмет, глагол | речь о; нужно |\n\n## Событие вперёд\n\nКогда новость важнее деятеля, подлежащее прячут за *il*:\n\n- *Des gens arrivent.* → ***Il** arrive des gens.*\n- *Un accident s'est produit.* → ***Il** s'est produit un accident.*\n\nГлагол тогда всегда в единственном: ***Il reste** trois jours.*\n\n## Пассив без хозяина\n\n*Il **a été décidé** que… Il **est interdit** de… Il **est conseillé** de…* Голос учреждения: решение есть, а кто решил, неизвестно.\n\n## On: многоликий\n\n| On | Пример |\n| --- | --- |\n| мы | **On** y va ? |\n| люди | **On** vit mieux ici. |\n| кто-то | **On** frappe. |\n| ты (ирония) | Alors, **on** boude ? Ну что, дуемся? |\n\n## C'est или il est\n\n- ***Il est** difficile **de** lire ce livre.* Мысль впереди ещё неизвестна.\n- *Lire ce livre, **c'est** difficile **à** faire.* Возвращаемся к сказанному.",
+      "words": [
+        {
+          "word": "le malentendu",
+          "translation": "недоразумение",
+          "picture": "🌀"
+        },
+        {
+          "word": "suffire",
+          "translation": "быть достаточным",
+          "picture": "👌"
+        },
+        {
+          "word": "convenir",
+          "translation": "подходить, следовать",
+          "picture": "✅"
+        },
+        {
+          "word": "se produire",
+          "translation": "происходить",
+          "picture": "⚡"
+        },
+        {
+          "word": "la place",
+          "translation": "место",
+          "picture": "🪑"
+        },
+        {
+          "word": "rester",
+          "translation": "оставаться",
+          "picture": "🧩"
+        },
+        {
+          "word": "éventuel",
+          "translation": "возможный",
+          "picture": "🎲"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ d'une erreur.",
+            "options": [
+              "Il s'agit",
+              "Ce s'agit",
+              "L'erreur s'agit"
+            ],
+            "correct": 0,
+            "explanation": "Il не меняется."
+          },
+          {
+            "text": "Il ___ trois personnes. (осталось)",
+            "options": [
+              "sont restés",
+              "reste",
+              "restent"
+            ],
+            "correct": 1,
+            "explanation": "Единственное число."
+          },
+          {
+            "text": "Il paraît que tu ___ malade.",
+            "options": [
+              "sois",
+              "es",
+              "serais de"
+            ],
+            "correct": 1,
+            "explanation": "Обычная форма."
+          },
+          {
+            "text": "Il arrive qu'il ___ en retard.",
+            "options": [
+              "est",
+              "sera",
+              "soit"
+            ],
+            "correct": 2,
+            "explanation": "Бывает, что."
+          },
+          {
+            "text": "Alors, on boude ? Кому говорят?",
+            "options": [
+              "Всем нам",
+              "Никому",
+              "Собеседнику"
+            ],
+            "correct": 2,
+            "explanation": "Ироничное on."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Протокол собрания",
+          "description": "Напишите смешной протокол собрания жильцов: пятнадцать предложений, ни одного имени, десять безличных оборотов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "calc",
+        "friend": "bulb",
+        "bubble": "*Il paraît qu'*il *manque* une ampoule… c'est moi !",
+        "lead": "Французы любят прятаться за il. Учимся делать это красиво.",
+        "rule": [
+          {
+            "left": "il paraît que",
+            "right": "говорят, что"
+          },
+          {
+            "left": "il semble que",
+            "right": "похоже, что"
+          },
+          {
+            "left": "il se trouve que",
+            "right": "так вышло, что"
+          },
+          {
+            "left": "il s'agit de",
+            "right": "речь идёт о"
+          },
+          {
+            "left": "il reste, il manque",
+            "right": "остаётся, не хватает"
+          },
+          {
+            "left": "il vaut mieux",
+            "right": "лучше"
+          }
+        ],
+        "note": "В il s'agit de слово il никогда не меняется: говорить ce livre s'agit de нельзя.",
+        "examples": [
+          {
+            "text": "Il s'agit d'un malentendu.",
+            "translation": "Речь о недоразумении.",
+            "picture": "🤷"
+          },
+          {
+            "text": "Il reste deux places.",
+            "translation": "Осталось два места.",
+            "picture": "🎟️"
+          },
+          {
+            "text": "Il vaut mieux partir.",
+            "translation": "Лучше уйти.",
+            "picture": "🚶"
+          }
+        ],
+        "reading": {
+          "title": "Собрание жильцов",
+          "lines": [
+            {
+              "text": "Il paraît que quelqu'un chante sous la douche à minuit.",
+              "translation": "Говорят, кто-то поёт под душем в полночь."
+            },
+            {
+              "text": "Il semble que ce soit au troisième étage.",
+              "translation": "Похоже, это на третьем этаже."
+            },
+            {
+              "text": "Il se trouve que j'habite au troisième.",
+              "translation": "Так вышло, что я живу на третьем."
+            },
+            {
+              "text": "Il s'agit donc de vous ! — Il vaudrait mieux parler de l'ascenseur…",
+              "translation": "Значит, речь о вас! — Лучше бы поговорить о лифте…"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ce à quoi, auprès duquel",
+      "content": "# Ce à quoi, auprès duquel\n\n## Quoi после предлога\n\n| Глагол | Пример |\n| --- | --- |\n| penser **à** | **ce à quoi** je pense |\n| s'attendre **à** | **ce à quoi** je m'attends |\n| compter **sur** | **ce sur quoi** je compte |\n| parler **de** | **ce dont** je parle |\n\nПосле *rien, quelque chose, c'est*: *Il n'y a rien **à quoi** je tienne plus. C'est **en quoi** tu te trompes.*\n\n## Длинный предлог с de\n\n*près de, à côté de, au cours de, au sujet de, à cause de* → **duquel, de laquelle, desquels, desquelles**:\n\n*la réunion **au cours de laquelle** il a dormi*; *les gens **à côté desquels** je suis assis*\n\n## Dont: полный список\n\n1. *parler de* → le film **dont** je parle\n2. чей → l'ami **dont la** sœur chante\n3. из них → dix élèves, **dont** deux absents\n4. прилагательное с de → un fils **dont** elle est fière\n\nDont не стоит после предлога: *l'auteur **dans le livre duquel**…*, а не *dans le livre dont*. Чаще фразу просто переделывают.\n\n## После чего, без чего\n\n***après quoi** il est parti* после чего, *paie, **sans quoi** tu sortiras* иначе, ***moyennant quoi** благодаря чему\n\n## Запятая\n\n- *Les élèves **qui ont triché** sont punis.* Только они.\n- *Les élèves**,** qui ont triché**,** sont punis.* Все, и все жульничали.",
+      "words": [
+        {
+          "word": "faire allusion à",
+          "translation": "намекать на",
+          "picture": "😏"
+        },
+        {
+          "word": "s'attendre à",
+          "translation": "ожидать",
+          "picture": "🔮"
+        },
+        {
+          "word": "reposer sur",
+          "translation": "основываться на",
+          "picture": "🏛️"
+        },
+        {
+          "word": "auprès de",
+          "translation": "рядом с, у",
+          "picture": "🫂"
+        },
+        {
+          "word": "au cours de",
+          "translation": "в течение",
+          "picture": "⏳"
+        },
+        {
+          "word": "l'auteur",
+          "translation": "автор",
+          "picture": "✍️"
+        },
+        {
+          "word": "l'intrigue",
+          "translation": "интрига, сюжет",
+          "picture": "🧵"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "C'est ce ___ je m'attendais.",
+            "options": [
+              "auquel",
+              "dont à",
+              "à quoi"
+            ],
+            "correct": 2,
+            "explanation": "S'attendre à."
+          },
+          {
+            "text": "Le pont près ___ j'habite.",
+            "options": [
+              "de quoi le",
+              "duquel",
+              "dont"
+            ],
+            "correct": 1,
+            "explanation": "Près de."
+          },
+          {
+            "text": "Un auteur ___ les livres se vendent bien.",
+            "options": [
+              "que",
+              "de qui que",
+              "dont"
+            ],
+            "correct": 2,
+            "explanation": "Чей."
+          },
+          {
+            "text": "Paie, sans ___ tu ne sortiras pas.",
+            "options": [
+              "quoi",
+              "que",
+              "lequel"
+            ],
+            "correct": 0,
+            "explanation": "Иначе."
+          },
+          {
+            "text": "La réunion au cours de ___ il a dormi.",
+            "options": [
+              "laquelle",
+              "quoi",
+              "lequel"
+            ],
+            "correct": 0,
+            "explanation": "Réunion женского рода."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Аннотации",
+          "description": "Напишите аннотации к трём выдуманным книгам, используя восемь сложных связок.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "queen",
+        "bubble": "*Ce à quoi* je pense ? À la page *suivante* !",
+        "lead": "Сложные связки: то, о чём; то, на что; рядом с которым.",
+        "rule": [
+          {
+            "left": "ce à quoi",
+            "right": "то, к чему, о чём"
+          },
+          {
+            "left": "ce sur quoi",
+            "right": "то, на что"
+          },
+          {
+            "left": "à côté duquel",
+            "right": "рядом с которым"
+          },
+          {
+            "left": "dont le",
+            "right": "чей"
+          },
+          {
+            "left": "ce qui fait que",
+            "right": "из-за чего"
+          }
+        ],
+        "note": "После предлога о мысли или неопределённой вещи стоит quoi: ce à quoi, rien à quoi.",
+        "examples": [
+          {
+            "text": "C'est ce à quoi je pense.",
+            "translation": "Это то, о чём я думаю.",
+            "picture": "💭"
+          },
+          {
+            "text": "Voilà sur quoi je compte.",
+            "translation": "Вот на что я рассчитываю.",
+            "picture": "🤝"
+          },
+          {
+            "text": "Le parc près duquel je vis.",
+            "translation": "Парк, рядом с которым я живу.",
+            "picture": "🌳"
+          }
+        ],
+        "reading": {
+          "title": "Роман Буквика",
+          "lines": [
+            {
+              "text": "C'est l'histoire d'un roi dont le château n'a pas de porte.",
+              "translation": "Это история короля, в замке которого нет двери."
+            },
+            {
+              "text": "Ce à quoi personne ne s'attend, c'est la fin.",
+              "translation": "Чего никто не ожидает, так это финала."
+            },
+            {
+              "text": "Raconte !",
+              "translation": "Расскажи!"
+            },
+            {
+              "text": "La fenêtre par laquelle il voulait sortir… était peinte.",
+              "translation": "Окно, через которое он хотел выйти… было нарисованным."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Y, en, le: готовые фразы",
+      "content": "# Y, en, le: готовые фразы\n\n## С en\n\n| Выражение | Перевод |\n| --- | --- |\n| s'en aller | уходить |\n| en avoir marre, assez, ras le bol | надоело |\n| s'en faire | переживать |\n| s'en sortir | выпутаться, справиться |\n| s'en ficher | быть безразличным (разговорно) |\n| en vouloir à | сердиться на |\n| s'en prendre à | нападать на |\n| en finir | покончить |\n| en être | быть на каком-то этапе: Où **en es**-tu ? |\n| où veux-tu en venir ? | к чему ты клонишь? |\n\n## С y\n\n| Выражение | Перевод |\n| --- | --- |\n| y arriver | получаться |\n| s'y connaître | разбираться |\n| s'y mettre | взяться |\n| s'y prendre | действовать: s'y prendre bien, mal |\n| s'y faire | привыкнуть |\n| ça y est | готово |\n| y compris | включая |\n| n'y être pour rien | быть ни при чём |\n\n## С le, la, les\n\n*l'emporter* победить, *la ramener* умничать, *les avoir* обойти, *se la couler douce* жить припеваючи, *l'échapper belle* счастливо отделаться\n\n## Порядок слов\n\n*Je **m'en** vais. Va-**t'en** ! Allez-**vous-en** ! Ne **t'en** va pas ! Il **s'y** est mis.*\n\n## Полный набор местоимений\n\nme, te, se, nous, vous → le, la, les → lui, leur → **y** → **en** → глагол. *Il n'**y en** a plus. Je **lui en** ai parlé. Emmène-**les-y** !*",
+      "words": [
+        {
+          "word": "s'en aller",
+          "translation": "уйти",
+          "picture": "🚪"
+        },
+        {
+          "word": "s'en ficher",
+          "translation": "плевать на это",
+          "picture": "🤷"
+        },
+        {
+          "word": "s'en sortir",
+          "translation": "выпутаться",
+          "picture": "🪢"
+        },
+        {
+          "word": "s'y connaître",
+          "translation": "разбираться",
+          "picture": "🤓"
+        },
+        {
+          "word": "s'en prendre à",
+          "translation": "набрасываться на",
+          "picture": "😠"
+        },
+        {
+          "word": "s'y mettre",
+          "translation": "взяться за дело",
+          "picture": "💪"
+        },
+        {
+          "word": "en venir à",
+          "translation": "дойти до",
+          "picture": "➡️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___-t'en ! (уходи)",
+            "options": [
+              "Aller",
+              "Va",
+              "Vas"
+            ],
+            "correct": 1,
+            "explanation": "Va-t'en."
+          },
+          {
+            "text": "Je n'y suis pour rien значит:",
+            "options": [
+              "Я ни при чём.",
+              "Я не за это.",
+              "Меня там нет."
+            ],
+            "correct": 0,
+            "explanation": "Не виноват."
+          },
+          {
+            "text": "Où veux-tu en ___ ? (к чему клонишь)",
+            "options": [
+              "être",
+              "venir",
+              "aller"
+            ],
+            "correct": 1,
+            "explanation": "En venir à."
+          },
+          {
+            "text": "Elle s'___ connaît en cuisine.",
+            "options": [
+              "y",
+              "la",
+              "en"
+            ],
+            "correct": 0,
+            "explanation": "S'y connaître."
+          },
+          {
+            "text": "Je lui en ai parlé. Правильный порядок:",
+            "options": [
+              "en, lui",
+              "lui, en",
+              "y, lui"
+            ],
+            "correct": 1,
+            "explanation": "Lui перед en."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мастер на все руки",
+          "description": "Напишите диалог с горе-мастером, двадцать реплик с двенадцатью выражениями.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "pig",
+        "friend": "paint",
+        "bubble": "*J'en ai assez* ! *Je m'en vais* ! …*Ça y est*, je suis parti.",
+        "lead": "Маленькие слова, которые срослись с глаголом и получили новый смысл.",
+        "rule": [
+          {
+            "left": "s'en aller",
+            "right": "уходить"
+          },
+          {
+            "left": "en avoir marre",
+            "right": "быть сытым по горло"
+          },
+          {
+            "left": "s'y connaître",
+            "right": "разбираться"
+          },
+          {
+            "left": "s'en sortir",
+            "right": "выкарабкаться"
+          },
+          {
+            "left": "y arriver",
+            "right": "справляться"
+          },
+          {
+            "left": "s'y prendre",
+            "right": "браться (за дело)"
+          }
+        ],
+        "note": "Не ищите, что заменяют y и en в этих фразах. Учите целиком, как одно слово.",
+        "examples": [
+          {
+            "text": "Je m'en vais.",
+            "translation": "Я ухожу.",
+            "picture": "👋"
+          },
+          {
+            "text": "Tu t'y connais en vin ?",
+            "translation": "Ты разбираешься в вине?",
+            "picture": "🍷"
+          },
+          {
+            "text": "Ne t'en fais pas.",
+            "translation": "Не переживай.",
+            "picture": "😌"
+          }
+        ],
+        "reading": {
+          "title": "Мастер",
+          "lines": [
+            {
+              "text": "Tu t'y connais en plomberie ?",
+              "translation": "Ты разбираешься в сантехнике?"
+            },
+            {
+              "text": "Bien sûr ! Ne t'en fais pas, je m'y mets tout de suite.",
+              "translation": "Конечно! Не переживай, сейчас возьмусь."
+            },
+            {
+              "text": "Ça y est ? Tu t'en sors ?",
+              "translation": "Готово? Справляешься?"
+            },
+            {
+              "text": "J'en viens à une conclusion : il faut savoir nager.",
+              "translation": "Прихожу к выводу: надо уметь плавать."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ayant fini, sachant que",
+      "content": "# Ayant fini, sachant que\n\n## Три формы\n\n| Форма | Пример | Смысл |\n| --- | --- | --- |\n| **-ant** | **Sachant** la vérité, il se tait. | причина, одновременно |\n| **ayant / étant** + прич. | **Ayant fini**, il sort. | сначала, потом |\n| причастие | **Fatigué**, il dort. | состояние |\n\n## Своё подлежащее\n\n| Полно | Сжато |\n| --- | --- |\n| Quand la nuit est tombée, … | **La nuit tombée**, … |\n| Comme le train avait du retard, … | **Le train ayant** du retard, … |\n| Quand le repas a été fini, … | **Une fois le repas fini**, … |\n\nЕсли подлежащее другое, его называют. Иначе фраза «повиснет»:\n\n> *En ouvrant la porte, le chat est sorti.* Дверь открыл кот?\n\n## -ant: меняется или нет\n\n| Причастие: действие | Прилагательное: качество |\n| --- | --- |\n| une fille **souriant** à sa mère | une fille **souriante** |\n| des gens **amusant** la foule | des gens **amusants** |\n\nПишутся иногда по-разному: *fatig**u**ant* (действие) и *fatigant* (какой), *négli**ge**ant* и *négli**gent***.\n\n## Где уместно\n\nПисьмо, доклад, роман. В разговоре: *Comme j'étais fatigué…*\n\n## Застывшие\n\n*étant donné, vu, y compris, excepté, ci-joint, ci-dessus*. Перед предметом не согласуются: ***vu** les circonstances*.",
+      "words": [
+        {
+          "word": "s'asseoir",
+          "translation": "садиться",
+          "picture": "🪑"
+        },
+        {
+          "word": "se taire",
+          "translation": "умолкнуть",
+          "picture": "🤐"
+        },
+        {
+          "word": "le repas",
+          "translation": "еда, обед",
+          "picture": "🍲"
+        },
+        {
+          "word": "vu que",
+          "translation": "ввиду того, что",
+          "picture": "👀"
+        },
+        {
+          "word": "y compris",
+          "translation": "включая",
+          "picture": "➕"
+        },
+        {
+          "word": "excepté",
+          "translation": "кроме",
+          "picture": "➖"
+        },
+        {
+          "word": "ci-dessus",
+          "translation": "выше (в тексте)",
+          "picture": "⬆️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ malade, il reste chez lui.",
+            "options": [
+              "Être",
+              "Étant",
+              "Ayant"
+            ],
+            "correct": 1,
+            "explanation": "Причина."
+          },
+          {
+            "text": "___ fini son travail, elle sort.",
+            "options": [
+              "En avoir",
+              "Étant",
+              "Ayant"
+            ],
+            "correct": 2,
+            "explanation": "Finir с avoir."
+          },
+          {
+            "text": "Une fois la porte ___, il sourit. (fermer)",
+            "options": [
+              "fermé",
+              "fermant",
+              "fermée"
+            ],
+            "correct": 2,
+            "explanation": "Согласуется."
+          },
+          {
+            "text": "une histoire ___ (какая)",
+            "options": [
+              "s'amusant",
+              "amusante",
+              "amusant"
+            ],
+            "correct": 1,
+            "explanation": "Качество: согласуем."
+          },
+          {
+            "text": "Где уместно «Le train ayant du retard»?",
+            "options": [
+              "В отчёте",
+              "В чате",
+              "В крике"
+            ],
+            "correct": 0,
+            "explanation": "Книжный стиль."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Сжатие",
+          "description": "Возьмите рассказ из пятнадцати простых предложений и сожмите до восьми с шестью причастиями.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "calc",
+        "friend": "flask",
+        "bubble": "*Ayant mangé* la craie, l'élève se tut.",
+        "lead": "Причастия, которые заменяют целые предложения.",
+        "rule": [
+          {
+            "left": "sachant",
+            "right": "зная"
+          },
+          {
+            "left": "étant malade",
+            "right": "будучи больным"
+          },
+          {
+            "left": "ayant fini",
+            "right": "закончив"
+          },
+          {
+            "left": "étant parti",
+            "right": "уйдя"
+          },
+          {
+            "left": "fini",
+            "right": "законченный: le repas fini"
+          }
+        ],
+        "note": "Без en причастие на -ant книжное и показывает причину: Étant malade, il dort.",
+        "examples": [
+          {
+            "text": "Étant fatigué, il est rentré.",
+            "translation": "Будучи усталым, он вернулся домой.",
+            "picture": "🥱"
+          },
+          {
+            "text": "Ayant perdu sa clé, elle attend.",
+            "translation": "Потеряв ключ, она ждёт.",
+            "picture": "🔑"
+          },
+          {
+            "text": "Une fois arrivés, nous avons dîné.",
+            "translation": "Приехав, мы поужинали.",
+            "picture": "🍽️"
+          }
+        ],
+        "reading": {
+          "title": "Первая страница детектива",
+          "lines": [
+            {
+              "text": "La nuit étant tombée, la maison était silencieuse.",
+              "translation": "Наступила ночь, дом молчал."
+            },
+            {
+              "text": "Ayant fermé la porte, l'inspecteur s'assit.",
+              "translation": "Закрыв дверь, инспектор сел."
+            },
+            {
+              "text": "Une fois la lampe allumée, il poussa un cri.",
+              "translation": "Как только зажглась лампа, он вскрикнул."
+            },
+            {
+              "text": "Le gâteau ayant disparu, il n'y avait plus aucune raison de rester.",
+              "translation": "Торт исчез, и оставаться больше не было причин."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Существительные вместо глаголов",
+      "content": "# Существительные вместо глаголов\n\n## Как образовать\n\n| Суффикс | Род | Примеры |\n| --- | --- | --- |\n| **-tion, -sion** | ж | création, décision |\n| **-ment** | м | changement, développement |\n| **-age** | м | passage, nettoyage |\n| **-ure** | ж | ouverture, fermeture |\n| без суффикса | по-разному | départ, retour, choix, fin, vente |\n| **-té, -esse, -eur** | ж | beauté, richesse, lenteur |\n| **-ence, -ance** | ж | patience, importance |\n\n## Заголовок\n\n*Les ouvriers ont arrêté le travail* → ***Arrêt** du travail des ouvriers*. *Le ministre a visité Lyon* → ***Visite** du ministre à Lyon*.\n\n## Зачем в тексте\n\n1. Связать: *Les prix ont augmenté. **Cette hausse**…*\n2. Сжать причину: ***Malgré la fermeture** de l'usine…*\n3. Говорить безлично: ***La décision** a été prise.* Кем?\n\n## Дополнение: de или par\n\n*la construction **du** pont **par** les Romains*: что через **de**, кто через **par**.\n\n## Когда остановиться\n\n> *La réalisation de l'évaluation de la mise en place de…*\n\nВерните глагол: *évaluer la façon dont on a mis en place…*\n\n## Обобщающие слова\n\n*ce phénomène, cette mesure, cette situation, cet événement, ce constat, une telle attitude*",
+      "words": [
+        {
+          "word": "la hausse",
+          "translation": "рост",
+          "picture": "📈"
+        },
+        {
+          "word": "la baisse",
+          "translation": "снижение",
+          "picture": "📉"
+        },
+        {
+          "word": "le licenciement",
+          "translation": "увольнение",
+          "picture": "📦"
+        },
+        {
+          "word": "la mise en place",
+          "translation": "внедрение",
+          "picture": "🧩"
+        },
+        {
+          "word": "effectuer",
+          "translation": "осуществлять",
+          "picture": "⚙️"
+        },
+        {
+          "word": "l'enquête",
+          "translation": "расследование, опрос",
+          "picture": "🔎"
+        },
+        {
+          "word": "la perte",
+          "translation": "потеря",
+          "picture": "🕳️"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Понятие от partir:",
+            "options": [
+              "le départ",
+              "le partage",
+              "la partie"
+            ],
+            "correct": 0,
+            "explanation": "Отъезд."
+          },
+          {
+            "text": "Les prix ont baissé. Cette ___ surprend.",
+            "options": [
+              "baisse",
+              "baisser",
+              "bas"
+            ],
+            "correct": 0,
+            "explanation": "Связываем."
+          },
+          {
+            "text": "Какого рода слова на -tion?",
+            "options": [
+              "Женского",
+              "Любого",
+              "Мужского"
+            ],
+            "correct": 0,
+            "explanation": "La création."
+          },
+          {
+            "text": "Заголовок: «Le musée a ouvert»",
+            "options": [
+              "Musée ouvrant",
+              "Ouvrir le musée",
+              "Ouverture du musée"
+            ],
+            "correct": 2,
+            "explanation": "Понятие."
+          },
+          {
+            "text": "la construction du pont ___ les Romains",
+            "options": [
+              "de",
+              "par",
+              "des"
+            ],
+            "correct": 1,
+            "explanation": "Кто."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Первая полоса",
+          "description": "Напишите десять заголовков о событиях вашей недели и превратите три из них обратно в обычный рассказ.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "book",
+        "bubble": "*Disparition* du fromage : *ouverture* d'une enquête !",
+        "lead": "Язык заголовков и докладов: действие становится понятием.",
+        "rule": [
+          {
+            "left": "augmenter",
+            "right": "l'augmentation"
+          },
+          {
+            "left": "partir",
+            "right": "le départ"
+          },
+          {
+            "left": "construire",
+            "right": "la construction"
+          },
+          {
+            "left": "lent",
+            "right": "la lenteur"
+          },
+          {
+            "left": "глагол-пустышка",
+            "right": "procéder à, effectuer"
+          }
+        ],
+        "note": "Слова на -tion, -sion, -ure, -té женского рода, на -ment и -age мужского.",
+        "examples": [
+          {
+            "text": "L'ouverture du musée est prévue demain.",
+            "translation": "Открытие музея намечено на завтра.",
+            "picture": "🏛️"
+          },
+          {
+            "text": "Son départ m'a surpris.",
+            "translation": "Его отъезд меня удивил.",
+            "picture": "🚗"
+          },
+          {
+            "text": "La hausse des prix inquiète.",
+            "translation": "Рост цен беспокоит.",
+            "picture": "📈"
+          }
+        ],
+        "reading": {
+          "title": "Два отчёта о коте",
+          "lines": [
+            {
+              "text": "Version A : Le chat est tombé parce qu'il s'est endormi.",
+              "translation": "Версия А: кот упал, потому что уснул."
+            },
+            {
+              "text": "Version B : L'endormissement du chat a provoqué sa chute.",
+              "translation": "Версия Б: засыпание кота вызвало его падение."
+            },
+            {
+              "text": "Version C : Il a été procédé à la constatation d'une descente involontaire.",
+              "translation": "Версия В: было произведено установление непроизвольного спуска."
+            },
+            {
+              "text": "Le chat préfère la A : il peut se rendormir plus vite.",
+              "translation": "Кот предпочитает А: можно быстрее уснуть снова."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Коннекторы: связный текст",
+      "content": "# Коннекторы: связный текст\n\n| Зачем | Разговор | Текст |\n| --- | --- | --- |\n| порядок | d'abord, après | tout d'abord, ensuite, enfin |\n| добавить | et puis, en plus | de plus, en outre, par ailleurs |\n| объяснить | parce que | en effet, car |\n| поправить | en fait | en réalité |\n| противопоставить | mais, par contre | cependant, en revanche, or |\n| пример | genre | par exemple, notamment, ainsi |\n| тема | pour… | quant à, en ce qui concerne |\n| переформулировать | c'est-à-dire | autrement dit, en d'autres termes |\n| итог | bref, du coup | ainsi, en somme, en définitive |\n\n## Три близнеца\n\n| Слово | Смысл | Пример |\n| --- | --- | --- |\n| **en effet** | ведь, и правда | Il pleut. **En effet**, regarde ! |\n| **en fait** | а на деле | **En fait**, c'est faux. |\n| **au fait** | кстати! | **Au fait**, tu as mangé ? |\n\n## D'ailleurs и par ailleurs\n\n- **d'ailleurs**: к тому же, подкрепляю. *Je n'aime pas ce film ; **d'ailleurs**, personne ne l'aime.*\n- **par ailleurs**: с другой стороны, новая тема.\n\n## Donc: место\n\nВ начале вывода или после глагола: *Je pense, **donc** je suis. Je vous propose **donc** de…*\n\n## Ainsi\n\n*Ainsi* в начале часто меняет порядок слов: ***Ainsi** va la vie.* Такова жизнь.\n\n## Не частим\n\nОдин коннектор на абзац работает лучше пяти. Уберите его: если смысл не пострадал, он был лишним.",
+      "words": [
+        {
+          "word": "en effet",
+          "translation": "действительно",
+          "picture": "✅"
+        },
+        {
+          "word": "en fait",
+          "translation": "на самом деле",
+          "picture": "🔄"
+        },
+        {
+          "word": "d'ailleurs",
+          "translation": "впрочем, к тому же",
+          "picture": "💬"
+        },
+        {
+          "word": "par ailleurs",
+          "translation": "кроме того",
+          "picture": "➕"
+        },
+        {
+          "word": "bref",
+          "translation": "короче",
+          "picture": "✂️"
+        },
+        {
+          "word": "ainsi",
+          "translation": "таким образом",
+          "picture": "➡️"
+        },
+        {
+          "word": "notamment",
+          "translation": "в частности",
+          "picture": "👉"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Je pensais qu'il était riche. ___, il est pauvre.",
+            "options": [
+              "Au fait",
+              "En fait",
+              "En effet"
+            ],
+            "correct": 1,
+            "explanation": "Поправка."
+          },
+          {
+            "text": "Il dort. ___, il a travaillé toute la nuit.",
+            "options": [
+              "En effet",
+              "En fait",
+              "Au fait"
+            ],
+            "correct": 0,
+            "explanation": "Подтверждение."
+          },
+          {
+            "text": "___, tu as vu mes clés ? (кстати)",
+            "options": [
+              "En fait",
+              "Au fait",
+              "En effet"
+            ],
+            "correct": 1,
+            "explanation": "Au fait."
+          },
+          {
+            "text": "___ à Paul, il arrive demain.",
+            "options": [
+              "Quand",
+              "Quant",
+              "Tant"
+            ],
+            "correct": 1,
+            "explanation": "Что касается."
+          },
+          {
+            "text": "Слово для примера:",
+            "options": [
+              "notamment",
+              "désormais",
+              "néanmoins"
+            ],
+            "correct": 0,
+            "explanation": "В частности."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Рельсы",
+          "description": "Напишите текст на 180 слов о пользе сна или чтения. Восемь коннекторов, у каждого своя задача.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "flask",
+        "bubble": "*D'abord*, je lis. *Or*, j'ai sommeil. *Bref*, je dors.",
+        "lead": "Слова-рельсы: мысль едет от начала к выводу.",
+        "rule": [
+          {
+            "left": "tout d'abord",
+            "right": "прежде всего"
+          },
+          {
+            "left": "par ailleurs, en outre",
+            "right": "кроме того"
+          },
+          {
+            "left": "en effet",
+            "right": "действительно, ведь"
+          },
+          {
+            "left": "en fait",
+            "right": "на самом деле"
+          },
+          {
+            "left": "quant à",
+            "right": "что касается"
+          },
+          {
+            "left": "ainsi, donc",
+            "right": "таким образом"
+          }
+        ],
+        "note": "En effet подтверждает, en fait поправляет. Не путайте, это видно сразу.",
+        "examples": [
+          {
+            "text": "Il est absent. En effet, il est malade.",
+            "translation": "Его нет. Ведь он болен.",
+            "picture": "🤒"
+          },
+          {
+            "text": "Je croyais qu'il dormait. En fait, il lisait.",
+            "translation": "Я думал, он спит. На самом деле он читал.",
+            "picture": "📖"
+          },
+          {
+            "text": "Quant à moi, je reste.",
+            "translation": "Что до меня, я остаюсь.",
+            "picture": "🪑"
+          }
+        ],
+        "reading": {
+          "title": "Речь мэра",
+          "lines": [
+            {
+              "text": "Tout d'abord, merci d'être venus.",
+              "translation": "Прежде всего, спасибо, что пришли."
+            },
+            {
+              "text": "Ensuite, le nouveau pont est magnifique.",
+              "translation": "Далее, новый мост великолепен."
+            },
+            {
+              "text": "Cependant, il reste un petit détail.",
+              "translation": "Однако остаётся маленькая деталь."
+            },
+            {
+              "text": "Bref : il nous manque la rivière.",
+              "translation": "Короче: не хватает реки."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Тонкие сравнения",
+      "content": "# Тонкие сравнения\n\n## Сила разницы\n\n| Разница | Слова | Пример |\n| --- | --- | --- |\n| маленькая | un peu, légèrement | **un peu** plus grand |\n| большая | bien, beaucoup, nettement | **nettement** moins cher |\n| огромная | infiniment, mille fois | **mille fois** mieux |\n| точная | deux fois, de 10 % | **deux fois** plus long |\n| самый | de loin | **de loin** le plus beau |\n\n## Meilleur, mieux, moindre, pire\n\n*bien meilleur, beaucoup mieux, bien pire*. *Le moindre* = самый маленький, малейший: ***le moindre** bruit*.\n\n## Davantage\n\nКнижное «больше», не перед прилагательным: *Il travaille **davantage**.* Но *plus grand*, а не *davantage grand*.\n\n## Autant\n\n- ***Autant** partir tout de suite.* Уж лучше сразу уйти.\n- ***Autant** j'aime la mer, **autant** je déteste le sable.* Насколько люблю, настолько ненавижу.\n- ***d'autant plus** utile **que**…* тем полезнее, что\n\n## Похоже\n\n| Слово | Пример |\n| --- | --- |\n| comme | fort **comme** un lion |\n| le même … que | **le même** sac **que** toi |\n| tel, telle | **tel** père, **tel** fils |\n| ainsi que | Paul **ainsi que** Marie |\n| on dirait | **On dirait** un chat ! Похоже на кота! |\n\n## Plutôt\n\n*Je suis **plutôt** content.* Скорее доволен. ***Plutôt** mourir **que** chanter !* Лучше умереть, чем петь! Не путать с *plus tôt* (раньше): звучат одинаково.",
+      "words": [
+        {
+          "word": "davantage",
+          "translation": "больше (книжно)",
+          "picture": "➕"
+        },
+        {
+          "word": "semblable",
+          "translation": "похожий",
+          "picture": "👯"
+        },
+        {
+          "word": "équivalent",
+          "translation": "равный",
+          "picture": "🟰"
+        },
+        {
+          "word": "moindre",
+          "translation": "меньший",
+          "picture": "➖"
+        },
+        {
+          "word": "dépasser",
+          "translation": "превосходить",
+          "picture": "🏃"
+        },
+        {
+          "word": "le double",
+          "translation": "двойное",
+          "picture": "✌️"
+        },
+        {
+          "word": "identique",
+          "translation": "одинаковый",
+          "picture": "♊"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "C'est ___ plus cher.",
+            "options": [
+              "trop de",
+              "très",
+              "bien"
+            ],
+            "correct": 2,
+            "explanation": "Гораздо."
+          },
+          {
+            "text": "Je n'ai pas la ___ idée.",
+            "options": [
+              "mieux",
+              "moindre",
+              "plus petit"
+            ],
+            "correct": 1,
+            "explanation": "Малейшая."
+          },
+          {
+            "text": "Il est ___ le plus fort.",
+            "options": [
+              "loin de",
+              "très",
+              "de loin"
+            ],
+            "correct": 2,
+            "explanation": "Безусловно."
+          },
+          {
+            "text": "___ père, tel fils.",
+            "options": [
+              "Quel",
+              "Comme",
+              "Tel"
+            ],
+            "correct": 2,
+            "explanation": "Каков отец."
+          },
+          {
+            "text": "Je préfère ___ rester que sortir.",
+            "options": [
+              "plutard",
+              "plus tôt",
+              "plutôt"
+            ],
+            "correct": 2,
+            "explanation": "Скорее."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Два рыбака",
+          "description": "Напишите спор двух хвастунов, двадцать реплик с двенадцатью видами сравнений.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "park",
+        "hero": "queen",
+        "friend": "calc",
+        "bubble": "Je suis *de loin* la meilleure. *D'autant plus* que je suis seule.",
+        "lead": "Гораздо, почти, вдвое, всё больше и чем… тем.",
+        "rule": [
+          {
+            "left": "bien plus, beaucoup plus",
+            "right": "гораздо"
+          },
+          {
+            "left": "de loin",
+            "right": "намного, явно"
+          },
+          {
+            "left": "deux fois plus",
+            "right": "вдвое больше"
+          },
+          {
+            "left": "de plus en plus",
+            "right": "всё больше"
+          },
+          {
+            "left": "d'autant plus … que",
+            "right": "тем более … что"
+          },
+          {
+            "left": "le moindre",
+            "right": "малейший"
+          }
+        ],
+        "note": "Très нельзя ставить перед plus: не très plus grand, а bien plus grand.",
+        "examples": [
+          {
+            "text": "C'est bien plus facile.",
+            "translation": "Это гораздо легче.",
+            "picture": "🪶"
+          },
+          {
+            "text": "Il est de loin le meilleur.",
+            "translation": "Он безусловно лучший.",
+            "picture": "🥇"
+          },
+          {
+            "text": "Je n'ai pas la moindre idée.",
+            "translation": "Не имею ни малейшего понятия.",
+            "picture": "🤷"
+          }
+        ],
+        "reading": {
+          "title": "Два рыбака",
+          "lines": [
+            {
+              "text": "Mon poisson était deux fois plus gros que le tien.",
+              "translation": "Моя рыба была вдвое больше твоей."
+            },
+            {
+              "text": "Le mien était bien plus lourd !",
+              "translation": "А моя гораздо тяжелее!"
+            },
+            {
+              "text": "Le mien parlait.",
+              "translation": "Моя разговаривала."
+            },
+            {
+              "text": "Le mien aussi. D'ailleurs, il disait que le tien mentait.",
+              "translation": "Моя тоже. И, кстати, говорила, что твоя врёт."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Предлоги: трудные случаи",
+      "content": "# Предлоги: трудные случаи\n\n## Время\n\n| Предлог | Вопрос | Пример |\n| --- | --- | --- |\n| **en** | за сколько? | Il l'a fait **en** une heure. |\n| **dans** | через сколько? | Je pars **dans** une heure. |\n| **pendant** | как долго? | J'ai dormi **pendant** une heure. |\n| **pour** | на какой срок? | Je pars **pour** une semaine. |\n| **depuis** | как давно? | Je dors **depuis** une heure. |\n| **d'ici** | к какому сроку? | **d'ici** lundi |\n\n## Место\n\n| Где | Предлог |\n| --- | --- |\n| город | **à** Paris |\n| страна (она, гласная) | **en** France, **en** Iran |\n| страна (он) | **au** Japon |\n| острова по-разному | **à** Cuba, **en** Corse |\n| у человека | **chez** le médecin |\n| на улице | **dans** la rue, но **sur** la place, **sur** le boulevard |\n| в поезде | **dans** le train (внутри), **en** train (способ) |\n\n## Par\n\n*par la fenêtre* через окно, *par cœur* наизусть, *par amour* из любви, *par jour* в день, *par hasard* случайно, *commencer **par*** начать с\n\n## À: примета\n\n*un homme **à** la barbe* с бородой, *une tasse **à** café* для кофе (пустая!), *une tasse **de** café* с кофе, *une machine **à** laver*\n\n## Entre и parmi\n\n*entre* двумя, *parmi* многими: ***entre** toi et moi, **parmi** mes amis*\n\n## Ловушки\n\n| Русский | Французский |\n| --- | --- |\n| на фотографии | **sur** la photo |\n| по телевизору | **à** la télé |\n| по-французски | **en** français |\n| на солнце | **au** soleil |\n| 2 **из** 10 | 2 **sur** 10 |",
+      "words": [
+        {
+          "word": "envers",
+          "translation": "по отношению к",
+          "picture": "🤝"
+        },
+        {
+          "word": "parmi",
+          "translation": "среди (многих)",
+          "picture": "👥"
+        },
+        {
+          "word": "hors de",
+          "translation": "вне",
+          "picture": "🚪"
+        },
+        {
+          "word": "à travers",
+          "translation": "сквозь",
+          "picture": "🌫️"
+        },
+        {
+          "word": "selon",
+          "translation": "согласно",
+          "picture": "📋"
+        },
+        {
+          "word": "dès",
+          "translation": "начиная с",
+          "picture": "▶️"
+        },
+        {
+          "word": "sauf",
+          "translation": "кроме",
+          "picture": "➖"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "J'ai lu ce livre ___ deux jours. (за)",
+            "options": [
+              "en",
+              "pour",
+              "dans"
+            ],
+            "correct": 0,
+            "explanation": "За сколько."
+          },
+          {
+            "text": "une tasse ___ café (с кофе внутри)",
+            "options": [
+              "en",
+              "à",
+              "de"
+            ],
+            "correct": 2,
+            "explanation": "Содержимое."
+          },
+          {
+            "text": "Il y a un enfant ___ la rue.",
+            "options": [
+              "en",
+              "dans",
+              "sur"
+            ],
+            "correct": 1,
+            "explanation": "Dans la rue."
+          },
+          {
+            "text": "Neuf élèves ___ dix. (из)",
+            "options": [
+              "sur",
+              "entre",
+              "de"
+            ],
+            "correct": 0,
+            "explanation": "Девять из десяти."
+          },
+          {
+            "text": "Je connais ce poème ___ cœur.",
+            "options": [
+              "de",
+              "par",
+              "en"
+            ],
+            "correct": 1,
+            "explanation": "Наизусть."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Детектив",
+          "description": "Напишите полицейский отчёт из пятнадцати предложений с пятнадцатью разными предлогами.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "paint",
+        "bubble": "*En* été, *au* printemps, *dans* dix ans… *chez* moi !",
+        "lead": "À, de, en, dans, chez, par, pour: там, где русский подсказывает неверно.",
+        "rule": [
+          {
+            "left": "dans",
+            "right": "внутри; через (время)"
+          },
+          {
+            "left": "en",
+            "right": "в, на (без артикля); за (время)"
+          },
+          {
+            "left": "chez",
+            "right": "у кого-то"
+          },
+          {
+            "left": "par",
+            "right": "через, кем, из (побуждения)"
+          },
+          {
+            "left": "pour",
+            "right": "для, на (срок), в (направление)"
+          }
+        ],
+        "note": "En не любит артикля: en été, en ville, en classe. Dans его требует: dans la classe.",
+        "examples": [
+          {
+            "text": "Je pars pour trois jours.",
+            "translation": "Я уезжаю на три дня.",
+            "picture": "🧳"
+          },
+          {
+            "text": "Il regarde par la fenêtre.",
+            "translation": "Он смотрит в окно.",
+            "picture": "🪟"
+          },
+          {
+            "text": "Je reviens dans une heure.",
+            "translation": "Вернусь через час.",
+            "picture": "⏰"
+          }
+        ],
+        "reading": {
+          "title": "Следователь",
+          "lines": [
+            {
+              "text": "D'après le voisin, vous êtes entré par la fenêtre.",
+              "translation": "По словам соседа, вы вошли через окно."
+            },
+            {
+              "text": "Oui, à trois heures du matin, dans le noir, sur la pointe des pieds.",
+              "translation": "Да, в три утра, в темноте, на цыпочках."
+            },
+            {
+              "text": "Pour quelle raison ?",
+              "translation": "По какой причине?"
+            },
+            {
+              "text": "Par politesse : mon chat dormait derrière la porte.",
+              "translation": "Из вежливости: за дверью спал мой кот."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Словообразование: re-, in-, -ette",
+      "content": "# Словообразование: re-, in-, -ette\n\n## Приставки\n\n| Приставка | Смысл | Пример |\n| --- | --- | --- |\n| **re-, ré-, r-** | снова | relire, réécrire, rouvrir |\n| **dé-, dés-, dis-** | наоборот | déshabiller, disparaître |\n| **in-, im-, il-, ir-** | не | inconnu, illégal, irréel |\n| **mal-, mé-** | плохо, не | malheureux, mécontent |\n| **pré-** | до | prévoir |\n| **sur-, sous-** | сверх, недо | surestimer, sous-estimer |\n| **anti-, co-, inter-** | против, вместе, между | collaborer |\n\n## Из глагола\n\n*laver → le lavage, lavable, un laveur, une laverie*\n\n## Человек\n\n| Суффикс | Пример |\n| --- | --- |\n| -eur, -euse | vendeur |\n| -teur, -trice | lecteur |\n| -ier, -ière | pompier |\n| -iste | dentiste |\n| -ien, -ienne | musicien |\n| -ais, -ois, -ain | Français, Chinois, Mexicain |\n\n## Настроение\n\n- **-ette, -et, -ot**: мило, мало: *chansonnette, livret*\n- **-ard, -asse, -âtre**: презрительно или «-оватый»: *chauffard* (лихач), *paperasse* (бумажки), *rougeâtre* (красноватый)\n\n## Семья\n\n**porter** → *porteur, portable, apporter, emporter, rapporter, supporter* (терпеть!), *transporter, le rapport, la portée*\n\nОсторожно: *supporter* по-французски «выносить, терпеть», а не «поддерживать» (*soutenir*).\n\n## Сокращения\n\n*le métro(politain), la télé(vision), le ciné(ma), un ordi(nateur), une appli(cation)*",
+      "words": [
+        {
+          "word": "inutile",
+          "translation": "бесполезный",
+          "picture": "🗑️"
+        },
+        {
+          "word": "défaire",
+          "translation": "разобрать",
+          "picture": "🧶"
+        },
+        {
+          "word": "le bonheur",
+          "translation": "счастье",
+          "picture": "😊"
+        },
+        {
+          "word": "la fillette",
+          "translation": "девочка",
+          "picture": "👧"
+        },
+        {
+          "word": "lavable",
+          "translation": "моющийся",
+          "picture": "🧼"
+        },
+        {
+          "word": "le malentendu",
+          "translation": "недоразумение",
+          "picture": "🌀"
+        },
+        {
+          "word": "surchargé",
+          "translation": "перегруженный",
+          "picture": "📦"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Противоположность légal:",
+            "options": [
+              "illégal",
+              "inlégal",
+              "délégal"
+            ],
+            "correct": 0,
+            "explanation": "Il- перед l."
+          },
+          {
+            "text": "Je ne supporte pas le bruit значит:",
+            "options": [
+              "Не выношу шум.",
+              "Не поддерживаю шум.",
+              "Не слышу шума."
+            ],
+            "correct": 0,
+            "explanation": "Терпеть."
+          },
+          {
+            "text": "rougeâtre:",
+            "options": [
+              "красноватый",
+              "ярко-красный",
+              "покраснеть"
+            ],
+            "correct": 0,
+            "explanation": "Оттенок."
+          },
+          {
+            "text": "снова открыть:",
+            "options": [
+              "rouvrir",
+              "réouvre",
+              "déouvrir"
+            ],
+            "correct": 0,
+            "explanation": "R- перед гласной."
+          },
+          {
+            "text": "Un chauffard это:",
+            "options": [
+              "повар",
+              "печник",
+              "лихач"
+            ],
+            "correct": 2,
+            "explanation": "Презрительное -ard."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Семья слов",
+          "description": "Возьмите корни faire, port, mal, jour, bon. Постройте для каждого шесть слов и напишите рассказ с пятнадцатью из них.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "letters",
+        "hero": "book",
+        "friend": "atom",
+        "bubble": "*Dé*faire, *re*faire, *par*faire… *Ouf* !",
+        "lead": "Приставки и суффиксы: из одного корня целая семья.",
+        "rule": [
+          {
+            "left": "re-, ré-",
+            "right": "снова: refaire"
+          },
+          {
+            "left": "dé-, dés-",
+            "right": "обратно: défaire"
+          },
+          {
+            "left": "in-, im-, il-, ir-",
+            "right": "не: impossible"
+          },
+          {
+            "left": "-ette, -et",
+            "right": "маленький: maisonnette"
+          },
+          {
+            "left": "-able, -ible",
+            "right": "можно: buvable"
+          },
+          {
+            "left": "-eur, -iste, -ien",
+            "right": "человек"
+          }
+        ],
+        "note": "Перед b, p, m приставка in- становится im-: impossible, immobile.",
+        "examples": [
+          {
+            "text": "C'est incroyable !",
+            "translation": "Это невероятно!",
+            "picture": "🤯"
+          },
+          {
+            "text": "Il faut tout refaire.",
+            "translation": "Надо всё переделать.",
+            "picture": "🔁"
+          },
+          {
+            "text": "Une petite fourchette.",
+            "translation": "Маленькая вилка.",
+            "picture": "🍴"
+          }
+        ],
+        "reading": {
+          "title": "Изобретение",
+          "lines": [
+            {
+              "text": "Mon invention est indispensable, incassable et inimaginable !",
+              "translation": "Моё изобретение незаменимо, небьющееся и невообразимо!"
+            },
+            {
+              "text": "Que fait-elle ?",
+              "translation": "Что оно делает?"
+            },
+            {
+              "text": "Elle referme ce qui est ouvert et rouvre ce qui est fermé.",
+              "translation": "Закрывает открытое и снова открывает закрытое."
+            },
+            {
+              "text": "Mon cher, on appelle ça un enfant de deux ans.",
+              "translation": "Дорогой мой, это называется двухлетний ребёнок."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Сочетания: prendre une décision",
+      "content": "# Сочетания: prendre une décision\n\n## Глагол + существительное\n\n| Глагол | Спутники |\n| --- | --- |\n| **prendre** | une décision, une photo, des notes, rendez-vous, son temps, froid |\n| **faire** | une erreur, un choix, des progrès, la queue, peur, semblant |\n| **poser** | une question, un problème, sa candidature |\n| **mettre** | la table, fin à, en colère, du temps |\n| **tenir** | parole, compte de, tête à |\n| **passer** | un examen (сдавать!), du temps, un coup de fil |\n| **remporter** | un succès, une victoire |\n| **éprouver** | de la joie, des difficultés |\n| **rendre** | visite, service, hommage |\n| **jouer** | un rôle, un tour |\n\n***Passer** un examen*: сдавать. ***Réussir** un examen*: сдать успешно. *J'ai passé l'examen* ещё не значит, что всё хорошо!\n\n## Прилагательное\n\n| Русский | Французский |\n| --- | --- |\n| проливной дождь | une pluie **battante** |\n| глубокий сон | un sommeil **profond** |\n| крепкий кофе | un café **serré** |\n| заклятый враг | un ennemi **juré** |\n| большой курильщик | un **gros** fumeur |\n| белая ночь (без сна) | une nuit **blanche** |\n\n## Наречие\n\n*gravement malade* тяжело болен, *follement amoureux* безумно влюблён, *strictement interdit* строго запрещено, *dormir à poings fermés* спать крепко, «со сжатыми кулаками»\n\n## Visiter или rendre visite\n\nМесто: *visiter un musée*. Человека: ***rendre visite à** sa tante, aller voir sa tante*.",
+      "words": [
+        {
+          "word": "tenir parole",
+          "translation": "держать слово",
+          "picture": "🤞"
+        },
+        {
+          "word": "commettre",
+          "translation": "совершать",
+          "picture": "⚠️"
+        },
+        {
+          "word": "remporter",
+          "translation": "одержать (победу)",
+          "picture": "🏆"
+        },
+        {
+          "word": "atteindre",
+          "translation": "достигать",
+          "picture": "🎯"
+        },
+        {
+          "word": "éprouver",
+          "translation": "испытывать (чувство)",
+          "picture": "💗"
+        },
+        {
+          "word": "battant",
+          "translation": "проливной",
+          "picture": "🌧️"
+        },
+        {
+          "word": "aigu",
+          "translation": "острый",
+          "picture": "📐"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "___ une question",
+            "options": [
+              "poser",
+              "faire à",
+              "demander"
+            ],
+            "correct": 0,
+            "explanation": "Задать."
+          },
+          {
+            "text": "J'ai passé l'examen значит:",
+            "options": [
+              "Я сдавал экзамен.",
+              "Я точно сдал.",
+              "Я пропустил экзамен."
+            ],
+            "correct": 0,
+            "explanation": "Результат неизвестен."
+          },
+          {
+            "text": "Je ___ visite à ma tante.",
+            "options": [
+              "fais de",
+              "rends",
+              "visite"
+            ],
+            "correct": 1,
+            "explanation": "Человека."
+          },
+          {
+            "text": "un café ___ (крепкий)",
+            "options": [
+              "juré",
+              "serré",
+              "battant"
+            ],
+            "correct": 1,
+            "explanation": "Serré."
+          },
+          {
+            "text": "une nuit blanche это:",
+            "options": [
+              "полнолуние",
+              "ночь без сна",
+              "снежная ночь"
+            ],
+            "correct": 1,
+            "explanation": "Не спал."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Охота за парами",
+          "description": "Прочитайте французскую статью, выпишите пятнадцать сочетаний и с десятью напишите рассказ на 150 слов.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "calc",
+        "friend": "globe",
+        "bubble": "*Prendre* une décision, *faire* une erreur, *poser* une question !",
+        "lead": "Слова, которые ходят парами.",
+        "rule": [
+          {
+            "left": "prendre une décision",
+            "right": "принять решение"
+          },
+          {
+            "left": "poser une question",
+            "right": "задать вопрос"
+          },
+          {
+            "left": "faire attention",
+            "right": "быть внимательным"
+          },
+          {
+            "left": "commettre une erreur",
+            "right": "совершить ошибку"
+          },
+          {
+            "left": "une pluie battante",
+            "right": "проливной дождь"
+          }
+        ],
+        "note": "Demander une question это ошибка: вопрос ставят, poser une question.",
+        "examples": [
+          {
+            "text": "J'ai une question à vous poser.",
+            "translation": "У меня к вам вопрос.",
+            "picture": "🙋"
+          },
+          {
+            "text": "Il a pris une grave décision.",
+            "translation": "Он принял серьёзное решение.",
+            "picture": "⚖️"
+          },
+          {
+            "text": "Tiens ta promesse !",
+            "translation": "Сдержи обещание!",
+            "picture": "🤞"
+          }
+        ],
+        "reading": {
+          "title": "План года",
+          "lines": [
+            {
+              "text": "Cette année, je prendrai de bonnes résolutions.",
+              "translation": "В этом году я приму хорошие решения."
+            },
+            {
+              "text": "Je ne commettrai plus les mêmes erreurs.",
+              "translation": "Больше не совершу тех же ошибок."
+            },
+            {
+              "text": "Et tu tiendras tes promesses ?",
+              "translation": "И сдержишь обещания?"
+            },
+            {
+              "text": "Oui : je ferai de nouvelles erreurs, plus grandes et mieux préparées.",
+              "translation": "Да: наделаю новых ошибок, крупнее и лучше подготовленных."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Идиомы: avoir un chat dans la gorge",
+      "content": "# Идиомы: avoir un chat dans la gorge\n\n## Животные\n\n| Идиома | Смысл |\n| --- | --- |\n| poser un lapin | не прийти на встречу |\n| avoir un chat dans la gorge | охрипнуть |\n| avoir le cafard | хандрить |\n| quand les poules auront des dents | когда рак на горе свистнет |\n| avoir d'autres chats à fouetter | иметь дела поважнее |\n| être têtu comme une mule | быть упрямым как осёл |\n\n## Еда\n\n| Идиома | Смысл |\n| --- | --- |\n| tomber dans les pommes | упасть в обморок |\n| raconter des salades | врать, вешать лапшу |\n| c'est du gâteau | проще простого |\n| avoir du pain sur la planche | иметь дел по горло |\n| vouloir le beurre et l'argent du beurre | хотеть всего сразу |\n| mettre son grain de sel | вставлять свои пять копеек |\n\n## Тело\n\n| Идиома | Смысл |\n| --- | --- |\n| avoir la tête dans les nuages | витать в облаках |\n| casser les pieds | надоедать |\n| avoir le cœur sur la main | быть очень щедрым |\n| avoir un poil dans la main | быть лентяем |\n| mettre les pieds dans le plat | ляпнуть неловкое |\n| ne pas avoir la langue dans sa poche | за словом в карман не лезть |\n\n## Как пользоваться\n\n1. Понимать сто важнее, чем сыпать всеми.\n2. Глагол меняется, картинка нет: *Elle m'**a posé** un lapin.*\n3. В официальном письме идиомам не место.",
+      "words": [
+        {
+          "word": "le lapin",
+          "translation": "кролик",
+          "picture": "🐇"
+        },
+        {
+          "word": "le cafard",
+          "translation": "таракан, хандра",
+          "picture": "🪳"
+        },
+        {
+          "word": "la foudre",
+          "translation": "молния",
+          "picture": "⚡"
+        },
+        {
+          "word": "la langue",
+          "translation": "язык",
+          "picture": "👅"
+        },
+        {
+          "word": "la gorge",
+          "translation": "горло",
+          "picture": "🗣️"
+        },
+        {
+          "word": "le nuage",
+          "translation": "облако",
+          "picture": "☁️"
+        },
+        {
+          "word": "le beurre",
+          "translation": "масло",
+          "picture": "🧈"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Il m'a posé un lapin значит:",
+            "options": [
+              "обманул в игре",
+              "не пришёл на встречу",
+              "подарил кролика"
+            ],
+            "correct": 1,
+            "explanation": "Не явился."
+          },
+          {
+            "text": "C'est du gâteau ! значит:",
+            "options": [
+              "Это проще простого!",
+              "Это вкусно!",
+              "Это торт!"
+            ],
+            "correct": 0,
+            "explanation": "Легко."
+          },
+          {
+            "text": "Donner sa langue au chat:",
+            "options": [
+              "сдаться, не отгадав",
+              "накормить кота",
+              "замолчать навсегда"
+            ],
+            "correct": 0,
+            "explanation": "В загадках."
+          },
+          {
+            "text": "Il a un poil dans la main. Он:",
+            "options": [
+              "лентяй",
+              "парикмахер",
+              "щедрый"
+            ],
+            "correct": 0,
+            "explanation": "Не любит работать."
+          },
+          {
+            "text": "Quand les poules auront des dents:",
+            "options": [
+              "очень скоро",
+              "никогда",
+              "на рассвете"
+            ],
+            "correct": 1,
+            "explanation": "Рак свистнет."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Буквально",
+          "description": "Напишите диалог, где один герой говорит идиомами, а другой всё понимает буквально. Восемь идиом.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "paint",
+        "friend": "pig",
+        "bubble": "J'ai *un chat dans la gorge*. Non, pas un vrai !",
+        "lead": "Картинки, за которыми прячется смысл.",
+        "rule": [
+          {
+            "left": "poser un lapin",
+            "right": "не прийти на свидание"
+          },
+          {
+            "left": "avoir le cafard",
+            "right": "хандрить"
+          },
+          {
+            "left": "tomber dans les pommes",
+            "right": "упасть в обморок"
+          },
+          {
+            "left": "coûter les yeux de la tête",
+            "right": "стоить бешеных денег"
+          },
+          {
+            "left": "donner sa langue au chat",
+            "right": "сдаться (в загадке)"
+          },
+          {
+            "left": "avoir un coup de foudre",
+            "right": "влюбиться с первого взгляда"
+          }
+        ],
+        "note": "Не переводите по словам: poser un lapin никак не связано с кроликами.",
+        "examples": [
+          {
+            "text": "Il m'a posé un lapin !",
+            "translation": "Он не пришёл на свидание!",
+            "picture": "🐇"
+          },
+          {
+            "text": "Je donne ma langue au chat.",
+            "translation": "Сдаюсь, не угадаю.",
+            "picture": "😺"
+          },
+          {
+            "text": "J'ai le cafard.",
+            "translation": "Мне тоскливо.",
+            "picture": "🪳"
+          }
+        ],
+        "reading": {
+          "title": "Понимай буквально",
+          "lines": [
+            {
+              "text": "Cette voiture coûte les yeux de la tête.",
+              "translation": "Эта машина стоит бешеных денег."
+            },
+            {
+              "text": "Les deux ? C'est cher, mais j'en ai un de rechange.",
+              "translation": "Оба глаза? Дорого, но у меня есть запасной."
+            },
+            {
+              "text": "Tu me fais marcher !",
+              "translation": "Ты меня разыгрываешь!"
+            },
+            {
+              "text": "Non, tu es assis. Moi, je suis un robot sérieux.",
+              "translation": "Нет, ты же сидишь. А я серьёзный робот."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Три стиля: familier, courant, soutenu",
+      "content": "# Три стиля: familier, courant, soutenu\n\n| Familier | Courant | Soutenu |\n| --- | --- | --- |\n| bouffer | manger | se restaurer |\n| bosser | travailler | œuvrer |\n| un bouquin | un livre | un ouvrage |\n| une bagnole | une voiture | un véhicule |\n| flipper | avoir peur | craindre, redouter |\n| se casser | partir | se retirer |\n| un gosse | un enfant | — |\n| crevé | fatigué | exténué, las |\n| c'est nul | c'est mauvais | c'est médiocre |\n| habiter | habiter | demeurer, résider |\n\n## Вопрос выдаёт стиль\n\n| Стиль | Вопрос |\n| --- | --- |\n| familier | Tu vas où ? |\n| courant | Où est-ce que tu vas ? |\n| soutenu | Où vas-tu ? Où allez-vous ? |\n\n## Отрицание\n\n*J'sais pas* → *Je ne sais pas* → *Je ne sais* (литературное, без *pas*)\n\n## Tu или vous\n\n- Начните с *vous* с незнакомым взрослым, врачом, продавцом.\n- Перейти предлагает старший: *On peut se tutoyer ?*\n- С коллегами сегодня чаще *tu*, но смотрите, как говорят другие.\n\n## Bonjour!\n\nСамое важное правило стиля: войти в магазин и не сказать *Bonjour* грубее, чем любая ошибка в грамматике.\n\n## Нарочно смешать\n\nЮмор: *Je me permets de vous signaler que c'est **carrément naze**.* Работает, только если все видят шутку.",
+      "words": [
+        {
+          "word": "soutenu",
+          "translation": "возвышенный",
+          "picture": "🎩"
+        },
+        {
+          "word": "courant",
+          "translation": "обычный",
+          "picture": "👕"
+        },
+        {
+          "word": "familier",
+          "translation": "разговорный",
+          "picture": "🧢"
+        },
+        {
+          "word": "se restaurer",
+          "translation": "подкрепиться",
+          "picture": "🍽️"
+        },
+        {
+          "word": "demeurer",
+          "translation": "проживать",
+          "picture": "🏠"
+        },
+        {
+          "word": "bavarder",
+          "translation": "болтать",
+          "picture": "💬"
+        },
+        {
+          "word": "la politesse",
+          "translation": "вежливость",
+          "picture": "💐"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Торжественное «бояться»:",
+            "options": [
+              "redouter",
+              "flipper",
+              "avoir la trouille"
+            ],
+            "correct": 0,
+            "explanation": "Soutenu."
+          },
+          {
+            "text": "Где сбой?",
+            "options": [
+              "Veuillez patienter.",
+              "Attends une seconde.",
+              "Veuillez patienter, mec."
+            ],
+            "correct": 2,
+            "explanation": "Смешаны стили."
+          },
+          {
+            "text": "Самый книжный вопрос:",
+            "options": [
+              "Où allez-vous ?",
+              "Où est-ce que tu vas ?",
+              "Tu vas où ?"
+            ],
+            "correct": 0,
+            "explanation": "Перестановка."
+          },
+          {
+            "text": "Что сказать первым в магазине?",
+            "options": [
+              "Combien",
+              "Bonjour",
+              "Je veux"
+            ],
+            "correct": 1,
+            "explanation": "Вежливость."
+          },
+          {
+            "text": "un ouvrage это:",
+            "options": [
+              "открывалка",
+              "рабочий",
+              "книга"
+            ],
+            "correct": 2,
+            "explanation": "Возвышенное livre."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Три письма",
+          "description": "Откажитесь от одного приглашения трижды: другу, коллеге и послу. Подчеркните различия.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "queen",
+        "friend": "robot",
+        "bubble": "*J'bouffe* ? *Je mange* ? *Je me restaure* !",
+        "lead": "Одна мысль в трёх костюмах. Учимся не путать вешалки.",
+        "rule": [
+          {
+            "left": "familier",
+            "right": "друзьям: bouquin, bosser"
+          },
+          {
+            "left": "courant",
+            "right": "всем: livre, travailler"
+          },
+          {
+            "left": "soutenu",
+            "right": "торжественно: ouvrage, œuvrer"
+          },
+          {
+            "left": "on",
+            "right": "в речи вместо nous"
+          },
+          {
+            "left": "ne",
+            "right": "исчезает в речи, остаётся на письме"
+          }
+        ],
+        "note": "Смешение стилей звучит как пародия: Veuillez agréer, mec.",
+        "examples": [
+          {
+            "text": "T'as pas l'heure ?",
+            "translation": "Который час? (другу)",
+            "picture": "⌚"
+          },
+          {
+            "text": "Auriez-vous l'heure ?",
+            "translation": "Не подскажете время? (вежливо)",
+            "picture": "🎩"
+          },
+          {
+            "text": "Je vous prie de m'excuser.",
+            "translation": "Прошу меня извинить.",
+            "picture": "🙇"
+          }
+        ],
+        "reading": {
+          "title": "Три сообщения об опоздании",
+          "lines": [
+            {
+              "text": "À un pote : « Suis à la bourre, commande ! »",
+              "translation": "Приятелю: «Опаздываю, заказывай!»"
+            },
+            {
+              "text": "À la directrice : « Bonjour, j'aurai dix minutes de retard. Désolé. »",
+              "translation": "Директрисе: «Здравствуйте, опоздаю на десять минут. Извините»."
+            },
+            {
+              "text": "Au ministre : « Je vous prie de bien vouloir excuser mon retard. »",
+              "translation": "Министру: «Прошу вас извинить моё опоздание»."
+            },
+            {
+              "text": "J'ai tout envoyé en même temps. Le ministre a commandé des frites.",
+              "translation": "Я отправил всё одновременно. Министр заказал картошку фри."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Франкофония: один язык, много голосов",
+      "content": "# Франкофония: один язык, много голосов\n\n## Еда и время суток\n\n| Приём пищи | Франция | Бельгия, Швейцария, Квебек |\n| --- | --- | --- |\n| утро | petit déjeuner | **déjeuner** |\n| полдень | déjeuner | **dîner** |\n| вечер | dîner | **souper** |\n\n## Числа\n\n| | Франция | Бельгия | Швейцария |\n| --- | --- | --- | --- |\n| 70 | soixante-dix | **septante** | **septante** |\n| 80 | quatre-vingts | quatre-vingts | **huitante** (местами) |\n| 90 | quatre-vingt-dix | **nonante** | **nonante** |\n\n## Квебек\n\n| Квебек | Франция |\n| --- | --- |\n| un char | une voiture |\n| ma blonde, mon chum | ma copine, mon copain |\n| magasiner | faire du shopping |\n| un courriel | un mail |\n| la fin de semaine | le week-end |\n| C'est le fun ! | C'est sympa ! |\n| Bienvenue ! | De rien ! |\n\nКвебек бережёт язык: там на знаке пишут **ARRÊT**, а во Франции *STOP*!\n\n## Африка\n\n*un maquis* ресторанчик (Кот-д'Ивуар), *essencerie* заправка (Сенегал), *camembérer* дурно пахнуть (Сенегал), *on est ensemble* мы с тобой заодно (Камерун и другие страны). Новые слова рождаются там каждый день.\n\n## Звуки\n\nКвебек: *tu* звучит «цю», *moi* иногда «муэ». В Бельгии различают *brun* и *brin*, во Франции многие уже нет.\n\n## Чему учиться\n\nЛюбому. Парижский вариант не «правильнее», он просто чаще в учебниках.",
+      "words": [
+        {
+          "word": "le char",
+          "translation": "машина (Квебек)",
+          "picture": "🚗"
+        },
+        {
+          "word": "le dépanneur",
+          "translation": "магазинчик у дома (Квебек)",
+          "picture": "🏪"
+        },
+        {
+          "word": "la fin de semaine",
+          "translation": "выходные (Квебек)",
+          "picture": "📅"
+        },
+        {
+          "word": "le bac",
+          "translation": "экзамен; кадка",
+          "picture": "🎓"
+        },
+        {
+          "word": "francophone",
+          "translation": "франкоязычный",
+          "picture": "🌍"
+        },
+        {
+          "word": "la poutine",
+          "translation": "путин: картошка с сыром",
+          "picture": "🍟"
+        },
+        {
+          "word": "le déjeuner",
+          "translation": "обед; завтрак",
+          "picture": "🥐"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "nonante:",
+            "options": [
+              "70",
+              "90",
+              "80"
+            ],
+            "correct": 1,
+            "explanation": "Бельгия и Швейцария."
+          },
+          {
+            "text": "Квебекский dîner это:",
+            "options": [
+              "завтрак",
+              "ужин",
+              "обед"
+            ],
+            "correct": 2,
+            "explanation": "В полдень."
+          },
+          {
+            "text": "Bienvenue ! в ответ на merci в Квебеке:",
+            "options": [
+              "Пожалуйста!",
+              "До свидания!",
+              "Добро пожаловать!"
+            ],
+            "correct": 0,
+            "explanation": "De rien."
+          },
+          {
+            "text": "un char в Квебеке:",
+            "options": [
+              "телега",
+              "танк",
+              "машина"
+            ],
+            "correct": 2,
+            "explanation": "Voiture."
+          },
+          {
+            "text": "Где живёт больше всего франкоговорящих?",
+            "options": [
+              "В Африке",
+              "Во Франции",
+              "В Канаде"
+            ],
+            "correct": 0,
+            "explanation": "Больше половины."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Три туриста",
+          "description": "Напишите разговор парижанина, квебекца и бельгийца о планах на день: двенадцать реплик и два недоразумения.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "globe",
+        "friend": "queen",
+        "bubble": "*Septante*, *nonante*… Les Belges comptent *mieux* !",
+        "lead": "Французский за пределами Франции: слова, числа и привычки.",
+        "rule": [
+          {
+            "left": "septante, nonante",
+            "right": "70, 90 (Бельгия, Швейцария)"
+          },
+          {
+            "left": "Québec: un char",
+            "right": "машина"
+          },
+          {
+            "left": "Québec: une blonde",
+            "right": "подруга, девушка"
+          },
+          {
+            "left": "Belgique: un GSM",
+            "right": "мобильный"
+          },
+          {
+            "left": "Afrique: un taxi-brousse",
+            "right": "маршрутка"
+          }
+        ],
+        "note": "По-французски говорят больше трёхсот миллионов человек, и больше половины из них живут в Африке.",
+        "examples": [
+          {
+            "text": "Ça fait nonante euros.",
+            "translation": "С вас девяносто евро.",
+            "picture": "🇧🇪"
+          },
+          {
+            "text": "Bienvenue !",
+            "translation": "Пожалуйста! (в ответ на «спасибо», Квебек)",
+            "picture": "🍁"
+          },
+          {
+            "text": "On se voit tantôt.",
+            "translation": "Увидимся чуть позже.",
+            "picture": "👋"
+          }
+        ],
+        "reading": {
+          "title": "Недоразумение",
+          "lines": [
+            {
+              "text": "Une Québécoise m'a invité à dîner. Je suis arrivé à vingt heures.",
+              "translation": "Девушка из Квебека пригласила меня на dîner. Я пришёл в двадцать часов."
+            },
+            {
+              "text": "Elle m'attendait depuis midi !",
+              "translation": "А она ждала меня с полудня!"
+            },
+            {
+              "text": "Chez elle, le dîner, c'est le repas de midi.",
+              "translation": "У неё dîner это обед."
+            },
+            {
+              "text": "Heureusement, le souper était encore meilleur.",
+              "translation": "К счастью, ужин был ещё лучше."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Новости: факт, слух, мнение",
+      "content": "# Новости: факт, слух, мнение\n\n## Насколько точно?\n\n| Формула | Надёжность |\n| --- | --- |\n| a annoncé, a confirmé | сказано официально |\n| selon, d'après + кто | источник назван |\n| de source sûre | источник не назван, верьте мне |\n| **aurait** + прич., **serait** | не проверено |\n| on prétend que | говорят, а я сомневаюсь |\n\n## Слова выдают мнение\n\n| Нейтрально | С оценкой |\n| --- | --- |\n| dire | avouer, se vanter, oser dire |\n| un groupe | une bande |\n| une hausse | une explosion, une flambée |\n| des manifestants | des casseurs, des héros |\n| *seulement, enfin, même* | мнение уже внутри |\n\n## Разделы\n\n*politique, société, faits divers* (происшествия), *économie, culture, sport, tribune* (колонка гостя), *éditorial* (мнение редакции), *courrier des lecteurs*\n\n## Проценты\n\n*30 % **des** Français **pensent**…* *La moitié **des** gens **est / sont**…* *Un Français **sur** trois…*\n\n## Читаем график\n\n*Le nombre de… **a augmenté de** 5 % (**à** 5 %: до!), **a doublé, a chuté, reste stable**.*\n\n## Пересказ статьи\n\n1. *Cet article, paru dans…, traite de…* 2. Главная мысль. 3. Две-три детали. 4. Без своего мнения, пока не спросят.",
+      "words": [
+        {
+          "word": "la une",
+          "translation": "первая полоса",
+          "picture": "📰"
+        },
+        {
+          "word": "démentir",
+          "translation": "опровергать",
+          "picture": "🙅"
+        },
+        {
+          "word": "la grève",
+          "translation": "забастовка",
+          "picture": "✊"
+        },
+        {
+          "word": "le porte-parole",
+          "translation": "представитель",
+          "picture": "🎤"
+        },
+        {
+          "word": "présumé",
+          "translation": "предполагаемый",
+          "picture": "⚖️"
+        },
+        {
+          "word": "le lecteur",
+          "translation": "читатель",
+          "picture": "👓"
+        },
+        {
+          "word": "la ligne éditoriale",
+          "translation": "линия редакции",
+          "picture": "🧭"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Il aurait gagné un million (в газете):",
+            "options": [
+              "хотел бы",
+              "точно выиграл",
+              "по слухам, выиграл"
+            ],
+            "correct": 2,
+            "explanation": "Осторожность."
+          },
+          {
+            "text": "Un Français ___ trois",
+            "options": [
+              "sur",
+              "de",
+              "entre"
+            ],
+            "correct": 0,
+            "explanation": "Один из трёх."
+          },
+          {
+            "text": "Les prix ont augmenté de 5 %. Было 100, стало:",
+            "options": [
+              "5",
+              "95",
+              "105"
+            ],
+            "correct": 2,
+            "explanation": "De: на сколько."
+          },
+          {
+            "text": "В каком слове есть оценка?",
+            "options": [
+              "une flambée des prix",
+              "les prix",
+              "une hausse des prix"
+            ],
+            "correct": 0,
+            "explanation": "Пожар цен."
+          },
+          {
+            "text": "Démentir:",
+            "options": [
+              "умолчать",
+              "опровергать",
+              "подтверждать"
+            ],
+            "correct": 1,
+            "explanation": "Сказать, что неправда."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Две газеты",
+          "description": "Напишите одну новость дважды: нейтрально и предвзято, по 80 слов. Подчеркните оценочные слова.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "robot",
+        "friend": "bulb",
+        "bubble": "*Un robot aurait volé les piles*. Je *démens* !",
+        "lead": "Читаем прессу: заголовки, осторожность и скрытая оценка.",
+        "rule": [
+          {
+            "left": "à la une",
+            "right": "на первой полосе"
+          },
+          {
+            "left": "selon nos sources",
+            "right": "по нашим данным"
+          },
+          {
+            "left": "aurait été",
+            "right": "был, по слухам"
+          },
+          {
+            "left": "présumé",
+            "right": "вина не доказана"
+          },
+          {
+            "left": "démentir",
+            "right": "опровергать"
+          }
+        ],
+        "note": "Le voleur présumé ещё не вор. До суда газета обязана быть осторожной.",
+        "examples": [
+          {
+            "text": "Le suspect aurait pris la fuite.",
+            "translation": "Подозреваемый, по некоторым данным, скрылся.",
+            "picture": "🏃"
+          },
+          {
+            "text": "Le ministre a démenti.",
+            "translation": "Министр опроверг.",
+            "picture": "🙅"
+          },
+          {
+            "text": "Selon un sondage récent…",
+            "translation": "Согласно недавнему опросу…",
+            "picture": "📊"
+          }
+        ],
+        "reading": {
+          "title": "Срочная новость",
+          "lines": [
+            {
+              "text": "À la une : « Un lion dans un jardin de Lille ».",
+              "translation": "На первой полосе: «Лев в саду Лилля»."
+            },
+            {
+              "text": "L'animal y aurait passé deux nuits.",
+              "translation": "Зверь предположительно провёл там две ночи."
+            },
+            {
+              "text": "Le porte-parole du zoo dément.",
+              "translation": "Представитель зоопарка опровергает."
+            },
+            {
+              "text": "Dernière minute : c'était le chat de la coiffeuse, après un brushing.",
+              "translation": "Срочно: это был кот парикмахерши после укладки."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Пишем эссе по-французски",
+      "content": "# Пишем эссе по-французски\n\n## Введение: воронка\n\n1. **Зацепка:** факт, цитата, наблюдение.\n2. **Тема.**\n3. **Вопрос:** *Dans quelle mesure…? Peut-on dire que…?*\n4. **План:** *Nous verrons d'abord…, puis…, enfin…*\n\n## Три части\n\n| Часть | Задача | Фразы |\n| --- | --- | --- |\n| I | в чём правы сторонники | Il est vrai que…, Certes… |\n| II | где пределы | Cependant…, Il serait réducteur de… |\n| III | новый взгляд | Plutôt que d'opposer X et Y, … |\n\nIII часть не «и то, и другое». Она отвечает на вопрос **иначе**: меняет условие, определение или угол.\n\n## Абзац\n\nМысль → объяснение → пример → мини-вывод. Между частями мостик: *Si X présente des avantages, il n'en comporte pas moins des risques.*\n\n## Безлично\n\n| Вместо | Лучше |\n| --- | --- |\n| Je pense que | On peut estimer que, Il semble que |\n| Tout le monde sait | Il est communément admis que |\n| dire | affirmer, souligner, démontrer |\n| il y a | on observe, on constate |\n| chose | élément, aspect, facteur |\n\n## Заключение\n\nОтвет на вопрос + взгляд дальше. Никаких новых доводов.\n\n## Проверка\n\n1. Ясен ли вопрос? 2. Отвечает ли вывод именно на него? 3. Есть ли пример в каждой части? 4. Нет ли «и то верно, и это верно»? 5. Чёрточки и согласования!",
+      "words": [
+        {
+          "word": "la problématique",
+          "translation": "ключевой вопрос",
+          "picture": "❓"
+        },
+        {
+          "word": "nuancer",
+          "translation": "уточнять оттенки",
+          "picture": "🎨"
+        },
+        {
+          "word": "l'exemple",
+          "translation": "пример",
+          "picture": "📌"
+        },
+        {
+          "word": "la transition",
+          "translation": "переход",
+          "picture": "🌉"
+        },
+        {
+          "word": "soutenir",
+          "translation": "утверждать, поддерживать",
+          "picture": "🏛️"
+        },
+        {
+          "word": "remettre en cause",
+          "translation": "ставить под сомнение",
+          "picture": "🤔"
+        },
+        {
+          "word": "le brouillon",
+          "translation": "черновик",
+          "picture": "📝"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Что ставят в конец введения?",
+            "options": [
+              "Вывод",
+              "План",
+              "Пример"
+            ],
+            "correct": 1,
+            "explanation": "Annonce du plan."
+          },
+          {
+            "text": "Хорошая synthèse:",
+            "options": [
+              "отвечает на вопрос иначе",
+              "шутит",
+              "повторяет обе части"
+            ],
+            "correct": 0,
+            "explanation": "Новый взгляд."
+          },
+          {
+            "text": "Il convient ___ nuancer.",
+            "options": [
+              "de",
+              "que",
+              "à"
+            ],
+            "correct": 0,
+            "explanation": "Convenir de."
+          },
+          {
+            "text": "Безличная замена «Je pense que»:",
+            "options": [
+              "Franchement",
+              "Moi, je crois",
+              "On peut estimer que"
+            ],
+            "correct": 2,
+            "explanation": "On."
+          },
+          {
+            "text": "Чего не должно быть в заключении?",
+            "options": [
+              "Нового довода",
+              "Взгляда дальше",
+              "Ответа"
+            ],
+            "correct": 0,
+            "explanation": "Только итог."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Эссе",
+          "description": "Напишите эссе на 250 слов: «Должна ли школа запрещать телефоны?» или «Нужно ли путешествовать, чтобы понять мир?»",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "calc",
+        "bubble": "*Thèse*, *antithèse*, *synthèse*… et *un croissant* !",
+        "lead": "Рассуждение, которое любят во французской школе.",
+        "rule": [
+          {
+            "left": "l'accroche",
+            "right": "зацепка"
+          },
+          {
+            "left": "la problématique",
+            "right": "вопрос, на который отвечаем"
+          },
+          {
+            "left": "annoncer le plan",
+            "right": "объявить план"
+          },
+          {
+            "left": "thèse, antithèse",
+            "right": "за, против"
+          },
+          {
+            "left": "la synthèse",
+            "right": "вывод, который выше обоих"
+          },
+          {
+            "left": "l'ouverture",
+            "right": "взгляд дальше"
+          }
+        ],
+        "note": "Во введении француз ждёт три вещи: тему, вопрос и план.",
+        "examples": [
+          {
+            "text": "On peut se demander si…",
+            "translation": "Можно задаться вопросом, … ли",
+            "picture": "❓"
+          },
+          {
+            "text": "Il convient de nuancer.",
+            "translation": "Здесь нужны оттенки.",
+            "picture": "🎨"
+          },
+          {
+            "text": "En définitive, il semble que…",
+            "translation": "В конечном счёте, похоже, что…",
+            "picture": "🏁"
+          }
+        ],
+        "reading": {
+          "title": "Черновик",
+          "lines": [
+            {
+              "text": "Thèse : il faut supprimer les devoirs.",
+              "translation": "Тезис: домашние задания надо отменить."
+            },
+            {
+              "text": "Antithèse : certains parents adorent les faire.",
+              "translation": "Антитезис: некоторые родители обожают их делать."
+            },
+            {
+              "text": "Synthèse : que les parents aillent à l'école.",
+              "translation": "Синтез: пусть родители ходят в школу."
+            },
+            {
+              "text": "Ouverture : et les enfants, au bureau ?",
+              "translation": "Взгляд дальше: а дети в офис?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Доклад и дебаты",
+      "content": "# Доклад и дебаты\n\n## Доклад\n\n| Шаг | Фразы |\n| --- | --- |\n| привлечь | Saviez-vous que… ? Imaginez que… |\n| тема | Je vais vous parler de… |\n| план | Mon exposé comportera trois parties. |\n| перейти | Passons maintenant à… |\n| слайд | Comme vous pouvez le voir… |\n| выделить | J'insiste sur ce point : … |\n| закончить | Pour conclure, je dirais que… |\n| вопросы | Je suis à votre disposition pour vos questions. |\n\n## Дебаты\n\n| Зачем | Вежливо |\n| --- | --- |\n| войти | Si je peux me permettre… |\n| подхватить | Je voudrais **rebondir sur** ce que vous avez dit. |\n| не дать перебить | Laissez-moi terminer, je vous prie. |\n| уточнить | Vous voulez dire que… ? |\n| возразить | Je ne suis pas tout à fait d'accord. Je me demande si… |\n| согласиться отчасти | Vous avez raison sur ce point, mais… |\n| вернуть тему | Revenons à notre sujet. |\n\n«Вернёмся к нашим баранам» пришло из французского: *Revenons à nos moutons !*\n\n## Трудный вопрос\n\n1. Поблагодарить. 2. Переформулировать: *Si je comprends bien, vous me demandez si…* 3. Ответить коротко. 4. Не знаете? *Je n'ai pas ce chiffre en tête, mais je vous l'enverrai.*\n\n## Le trac\n\nСтрах есть у всех. Выучите наизусть первую и последнюю фразу, а середину рассказывайте по трём словам на карточке.\n\n## Паузы вместо euh\n\n*Euh* неизбежно, но тишина звучит умнее.",
+      "words": [
+        {
+          "word": "l'exposé",
+          "translation": "доклад",
+          "picture": "🎤"
+        },
+        {
+          "word": "la diapositive",
+          "translation": "слайд",
+          "picture": "🖼️"
+        },
+        {
+          "word": "couper la parole",
+          "translation": "перебивать",
+          "picture": "✂️"
+        },
+        {
+          "word": "le public",
+          "translation": "публика",
+          "picture": "👥"
+        },
+        {
+          "word": "le trac",
+          "translation": "страх сцены",
+          "picture": "😬"
+        },
+        {
+          "word": "résumer",
+          "translation": "подводить итог",
+          "picture": "🧾"
+        },
+        {
+          "word": "rebondir sur",
+          "translation": "подхватить (мысль)",
+          "picture": "🏓"
+        }
+      ],
+      "test": {
+        "timeLimit": 600,
+        "questions": [
+          {
+            "text": "Подхватить мысль собеседника:",
+            "options": [
+              "rebondir sur",
+              "passer",
+              "couper"
+            ],
+            "correct": 0,
+            "explanation": "Продолжить от неё."
+          },
+          {
+            "text": "Revenons à nos moutons значит:",
+            "options": [
+              "Пойдём на ферму.",
+              "Поедим.",
+              "Вернёмся к теме."
+            ],
+            "correct": 2,
+            "explanation": "К нашим баранам."
+          },
+          {
+            "text": "Вежливо войти в спор:",
+            "options": [
+              "Si je peux me permettre…",
+              "N'importe quoi !",
+              "Taisez-vous !"
+            ],
+            "correct": 0,
+            "explanation": "Просим разрешения."
+          },
+          {
+            "text": "Je ne vous suis pas на собрании:",
+            "options": [
+              "Я не вы.",
+              "Я не иду за вами.",
+              "Я вас не понимаю."
+            ],
+            "correct": 2,
+            "explanation": "Не успеваю за мыслью."
+          },
+          {
+            "text": "Le trac это:",
+            "options": [
+              "трюк",
+              "страх сцены",
+              "след"
+            ],
+            "correct": 1,
+            "explanation": "Волнение."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Трёхминутный доклад",
+          "description": "Напишите и произнесите доклад: зацепка, план, две части, вывод. Подготовьте ответы на три трудных вопроса.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "stage",
+        "hero": "queen",
+        "friend": "globe",
+        "bubble": "*Mesdames et messieurs*, *permettez-moi* de gagner.",
+        "lead": "Говорим перед людьми, отвечаем на вопросы и держим нить.",
+        "rule": [
+          {
+            "left": "je vais vous parler de",
+            "right": "я расскажу о"
+          },
+          {
+            "left": "passons à",
+            "right": "перейдём к"
+          },
+          {
+            "left": "si je peux me permettre",
+            "right": "если позволите"
+          },
+          {
+            "left": "laissez-moi finir",
+            "right": "дайте закончить"
+          },
+          {
+            "left": "pour conclure",
+            "right": "в заключение"
+          }
+        ],
+        "note": "Французы перебивают от интереса. Не обижайтесь, а спокойно продолжите: Je termine.",
+        "examples": [
+          {
+            "text": "Permettez-moi d'ajouter un mot.",
+            "translation": "Позвольте добавить слово.",
+            "picture": "✋"
+          },
+          {
+            "text": "Je ne vous suis pas.",
+            "translation": "Я вас не понимаю (не успеваю за мыслью).",
+            "picture": "🤔"
+          },
+          {
+            "text": "C'est une excellente question.",
+            "translation": "Отличный вопрос.",
+            "picture": "👏"
+          }
+        ],
+        "reading": {
+          "title": "Речь Гамбит",
+          "lines": [
+            {
+              "text": "Bonsoir. Je serai brève.",
+              "translation": "Добрый вечер. Буду краткой."
+            },
+            {
+              "text": "Comme vous le voyez, la reine travaille plus que tout le monde.",
+              "translation": "Как видите, ферзь работает больше всех."
+            },
+            {
+              "text": "Si je peux me permettre, Majesté : et les pions ?",
+              "translation": "Если позволите, ваше величество: а пешки?"
+            },
+            {
+              "text": "Excellente question. Les pions, un jour, deviennent reines. Question suivante !",
+              "translation": "Отличный вопрос. Пешки однажды становятся ферзями. Следующий вопрос!"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест",
+      "content": "# Итоговый тест\n\nПосле трёх ошибок тест начнётся заново. Можно вернуться к урокам и повторить.\n\n## Что повторить\n\n| Уроки | Тема |\n| --- | --- |\n| 1–4 | карта форм, que tu aies fait, quoi que, qui sache |\n| 5–8 | время, au cas où, смешанные условия, si seulement |\n| 9–11 | уступка, причина, цель |\n| 12–14 | пересказ, глаголы речи, безличные обороты |\n| 15–18 | ce à quoi, y и en, ayant fini, понятия |\n| 19–24 | коннекторы, сравнения, предлоги, идиомы |\n| 25–29 | стили, франкофония, новости, эссе, доклад |\n\nС этим уровнем можно учиться во французском университете и работать. Дальше речь пойдёт о стиле и красоте.",
+      "words": [
+        {
+          "word": "valoir le coup",
+          "translation": "стоить того",
+          "picture": "💎"
+        },
+        {
+          "word": "le défi",
+          "translation": "вызов",
+          "picture": "🧗"
+        },
+        {
+          "word": "maîtriser",
+          "translation": "владеть",
+          "picture": "👑"
+        },
+        {
+          "word": "la nuance",
+          "translation": "оттенок",
+          "picture": "🎨"
+        },
+        {
+          "word": "l'aisance",
+          "translation": "непринуждённость",
+          "picture": "🌊"
+        }
+      ],
+      "test": {
+        "timeLimit": 1200,
+        "questions": [
+          {
+            "text": "Je comprends que tu ___ fatigué. (сочувствую)",
+            "options": [
+              "es",
+              "seras",
+              "sois"
+            ],
+            "correct": 2,
+            "explanation": "Чувство."
+          },
+          {
+            "text": "Je doute qu'il ___ compris.",
+            "options": [
+              "soit",
+              "ait",
+              "a"
+            ],
+            "correct": 1,
+            "explanation": "Уже случилось."
+          },
+          {
+            "text": "___ que tu ailles, écris-moi.",
+            "options": [
+              "Qui",
+              "Où",
+              "Quoi"
+            ],
+            "correct": 1,
+            "explanation": "Место."
+          },
+          {
+            "text": "Quoi qu'il ___, je viendrai.",
+            "options": [
+              "arrive",
+              "arrivera",
+              "arrivait"
+            ],
+            "correct": 0,
+            "explanation": "Что бы ни."
+          },
+          {
+            "text": "Je cherche quelqu'un qui ___ chanter.",
+            "options": [
+              "sache",
+              "saura hier",
+              "savait"
+            ],
+            "correct": 0,
+            "explanation": "Ещё не нашёл."
+          },
+          {
+            "text": "Dès que tu ___, appelle.",
+            "options": [
+              "arriverais",
+              "arrives hier",
+              "arriveras"
+            ],
+            "correct": 2,
+            "explanation": "Будущее."
+          },
+          {
+            "text": "Au cas où il ___, prends un parapluie.",
+            "options": [
+              "pleuvrait",
+              "pleuve",
+              "pleuvra"
+            ],
+            "correct": 0,
+            "explanation": "Conditionnel."
+          },
+          {
+            "text": "Si j'avais mangé, je n'___ pas faim maintenant.",
+            "options": [
+              "avais",
+              "aurais eu hier",
+              "aurais"
+            ],
+            "correct": 2,
+            "explanation": "Сейчас."
+          },
+          {
+            "text": "Si seulement tu m'___ écouté !",
+            "options": [
+              "as",
+              "avais",
+              "aurais"
+            ],
+            "correct": 1,
+            "explanation": "Тогда."
+          },
+          {
+            "text": "Si riche qu'il ___, il est seul.",
+            "options": [
+              "sera",
+              "est",
+              "soit"
+            ],
+            "correct": 2,
+            "explanation": "Subjonctif."
+          },
+          {
+            "text": "___ temps, je n'ai pas répondu.",
+            "options": [
+              "Faute de",
+              "Grâce à",
+              "À force de"
+            ],
+            "correct": 0,
+            "explanation": "Не было."
+          },
+          {
+            "text": "« Je viendrai. » Il a promis qu'il ___.",
+            "options": [
+              "viendra hier",
+              "vienne",
+              "viendrait"
+            ],
+            "correct": 2,
+            "explanation": "Сдвиг."
+          },
+          {
+            "text": "Il nie ___ menti.",
+            "options": [
+              "avoir",
+              "qu'il a de",
+              "d'avoir"
+            ],
+            "correct": 0,
+            "explanation": "Nier + инфинитив."
+          },
+          {
+            "text": "C'est ce ___ je pense.",
+            "options": [
+              "dont à",
+              "auquel",
+              "à quoi"
+            ],
+            "correct": 2,
+            "explanation": "Penser à."
+          },
+          {
+            "text": "Je m'___ vais.",
+            "options": [
+              "le",
+              "en",
+              "y"
+            ],
+            "correct": 1,
+            "explanation": "S'en aller."
+          },
+          {
+            "text": "___ fini, il est sorti.",
+            "options": [
+              "En",
+              "Étant",
+              "Ayant"
+            ],
+            "correct": 2,
+            "explanation": "Сначала закончил."
+          },
+          {
+            "text": "Je le croyais riche. ___, il est pauvre.",
+            "options": [
+              "Au fait",
+              "En effet",
+              "En fait"
+            ],
+            "correct": 2,
+            "explanation": "Поправка."
+          },
+          {
+            "text": "J'ai une question à vous ___.",
+            "options": [
+              "demander",
+              "poser",
+              "faire"
+            ],
+            "correct": 1,
+            "explanation": "Задать."
+          },
+          {
+            "text": "Il m'a posé un lapin. Он:",
+            "options": [
+              "не пришёл",
+              "пошутил",
+              "подарил кролика"
+            ],
+            "correct": 0,
+            "explanation": "Идиома."
+          },
+          {
+            "text": "Le ministre aurait démissionné:",
+            "options": [
+              "по слухам",
+              "никогда",
+              "точно"
+            ],
+            "correct": 0,
+            "explanation": "Не проверено."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Письмо себе",
+          "description": "Напишите письмо себе в прошлое или в будущее на 250 слов, используя десять тем этого уровня.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "queen",
+        "friend": "book",
+        "bubble": "*Quoi qu'il arrive*, tu *as* déjà *gagné* !",
+        "lead": "20 вопросов обо всём, что вы узнали на этом уровне.",
+        "rule": [
+          {
+            "left": "20 вопросов",
+            "right": "20 минут"
+          },
+          {
+            "left": "3 жизни",
+            "right": "не спешите"
+          },
+          {
+            "left": "дальше",
+            "right": "следующий уровень"
+          }
+        ],
+        "note": "Найдите союз или глагол перед пропуском: обычно он уже выбрал форму за вас.",
+        "examples": [
+          {
+            "text": "Pourvu que tu réussisses !",
+            "translation": "Только бы у тебя получилось!",
+            "picture": "🤞"
+          },
+          {
+            "text": "Ça valait le coup.",
+            "translation": "Это того стоило.",
+            "picture": "💎"
+          },
+          {
+            "text": "Tu t'en sors très bien.",
+            "translation": "Ты отлично справляешься.",
+            "picture": "👏"
+          }
+        ],
+        "reading": {
+          "title": "Письмо себе",
+          "lines": [
+            {
+              "text": "Cher moi d'autrefois, si seulement tu avais commencé plus tôt !",
+              "translation": "Дорогой я из прошлого, если бы ты только начал раньше!"
+            },
+            {
+              "text": "Si difficile que ce soit, n'abandonne pas.",
+              "translation": "Как бы ни было трудно, не бросай."
+            },
+            {
+              "text": "Si tu avais arrêté, je ne rêverais pas en français.",
+              "translation": "Если бы ты бросил, я бы не видел снов на французском."
+            },
+            {
+              "text": "P.-S. : Même dans mes rêves, je ne comprends pas les Québécois.",
+              "translation": "P. S. Даже во сне я не понимаю квебекцев."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
