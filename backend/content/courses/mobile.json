@@ -1,0 +1,3400 @@
+{
+  "course": {
+    "category": "it",
+    "title": "Мобильные приложения",
+    "description": "Делаем приложения для телефона на React Native и Expo: экраны, стили, списки, ввод, навигация, данные с сервера, хранение, камера и уведомления, PWA и публикация в Google Play и App Store."
+  },
+  "lessons": [
+    {
+      "title": "Мир мобильных приложений",
+      "content": "# Мир мобильных приложений\n\nУ большинства людей телефон всегда с собой. Поэтому многие сервисы сначала делают мобильное приложение, а потом сайт.\n\n## Две системы\n\n| | Android | iOS |\n| --- | --- | --- |\n| телефоны | Samsung, Xiaomi и другие | iPhone |\n| родной язык | Kotlin | Swift |\n| магазин | Google Play | App Store |\n\nВ Узбекистане и во многих странах Android у большинства, но iPhone тоже важен.\n\n## Три дороги\n\n| Дорога | Плюсы | Минусы |\n| --- | --- | --- |\n| нативно | максимум скорости и возможностей | два разных кода |\n| кроссплатформенно | один код, быстро | иногда нужен нативный кусок |\n| PWA | это сайт, без магазина | меньше возможностей телефона |\n\n## React Native\n\nПишем на JavaScript и React, а на телефоне получаются **настоящие** кнопки и списки системы, не веб-страница. На нём работают приложения многих крупных компаний.\n\n## Expo\n\nНабор инструментов вокруг React Native: создать проект одной командой, смотреть приложение на своём телефоне через **Expo Go**, собрать для магазинов.\n\n## Что понадобится\n\n- JavaScript и React из наших курсов;\n- Node.js на компьютере;\n- телефон с Expo Go.\n\n## Частые ошибки\n\n- Выбирать технологию «потому что модно», а не под задачу.\n- Начинать с огромного приложения вместо маленького.",
+      "words": [
+        {
+          "word": "мобильное приложение",
+          "translation": "программа для телефона",
+          "picture": "📱"
+        },
+        {
+          "word": "нативное",
+          "translation": "написано на родном языке системы",
+          "picture": "🏠"
+        },
+        {
+          "word": "кроссплатформенное",
+          "translation": "один код для разных систем",
+          "picture": "🔀"
+        },
+        {
+          "word": "PWA",
+          "translation": "сайт, который работает как приложение",
+          "picture": "🌐"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "На каком языке пишут нативно для Android?",
+            "options": [
+              "HTML",
+              "Kotlin",
+              "Swift"
+            ],
+            "correct": 1,
+            "explanation": "Родной."
+          },
+          {
+            "text": "На каком языке пишут нативно для iPhone?",
+            "options": [
+              "Python",
+              "Swift",
+              "Kotlin"
+            ],
+            "correct": 1,
+            "explanation": "Apple."
+          },
+          {
+            "text": "Что значит кроссплатформенное приложение?",
+            "options": [
+              "один код для разных систем",
+              "только для Android",
+              "только сайт"
+            ],
+            "correct": 0,
+            "explanation": "Обе системы."
+          },
+          {
+            "text": "На чём пишут в React Native?",
+            "options": [
+              "JavaScript и React",
+              "Dart",
+              "C#"
+            ],
+            "correct": 0,
+            "explanation": "Знакомо."
+          },
+          {
+            "text": "Что такое PWA?",
+            "options": [
+              "язык",
+              "игра",
+              "сайт, который ставится как приложение"
+            ],
+            "correct": 2,
+            "explanation": "Без магазина."
+          },
+          {
+            "text": "Где публикуют Android-приложения?",
+            "options": [
+              "itch.io",
+              "App Store",
+              "Google Play"
+            ],
+            "correct": 2,
+            "explanation": "Магазин."
+          },
+          {
+            "text": "Главный минус нативной разработки для двух систем?",
+            "options": [
+              "нельзя публиковать",
+              "два разных кода",
+              "медленно работает"
+            ],
+            "correct": 1,
+            "explanation": "Двойная работа."
+          },
+          {
+            "text": "Что даёт Expo?",
+            "options": [
+              "быстрый старт и запуск на своём телефоне",
+              "только дизайн",
+              "базу данных"
+            ],
+            "correct": 0,
+            "explanation": "Инструменты."
+          },
+          {
+            "text": "Что получается на телефоне в React Native?",
+            "options": [
+              "картинка",
+              "настоящие элементы системы",
+              "веб-страница"
+            ],
+            "correct": 1,
+            "explanation": "Нативные кнопки."
+          },
+          {
+            "text": "Что подходит для быстрой проверки идеи?",
+            "options": [
+              "ничего",
+              "огромное нативное приложение",
+              "PWA или Expo"
+            ],
+            "correct": 2,
+            "explanation": "Быстро."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Обзор приложений",
+          "description": "Выберите пять приложений на своём телефоне. Узнайте (поиском), на чём они сделаны: нативно, React Native, Flutter или это PWA. Запишите, что вам в них удобно и что нет.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "robot",
+        "friend": "globe",
+        "bubble": "Приложение в кармане у *миллиардов* людей. Как его сделать? Есть *три дороги*!",
+        "lead": "Какие бывают мобильные приложения и на чём их пишут.",
+        "rule": [
+          {
+            "left": "нативное",
+            "right": "Kotlin для Android, Swift для iPhone"
+          },
+          {
+            "left": "кроссплатформенное",
+            "right": "один код на обе системы"
+          },
+          {
+            "left": "React Native",
+            "right": "JavaScript и React"
+          },
+          {
+            "left": "Flutter",
+            "right": "язык Dart"
+          },
+          {
+            "left": "PWA",
+            "right": "сайт, который ставится как приложение"
+          },
+          {
+            "left": "магазины",
+            "right": "Google Play и App Store"
+          }
+        ],
+        "note": "В этом курсе мы пишем на React Native: вы уже знаете JavaScript и React, поэтому начнёте делать приложения сразу.",
+        "examples": [
+          {
+            "text": "Android",
+            "translation": "самая распространённая система в мире",
+            "picture": "🤖"
+          },
+          {
+            "text": "iOS",
+            "translation": "система iPhone и iPad",
+            "picture": "🍏"
+          },
+          {
+            "text": "Expo",
+            "translation": "быстрый старт для React Native",
+            "picture": "🚀"
+          }
+        ],
+        "reading": {
+          "title": "Два приложения",
+          "lines": [
+            {
+              "text": "Копи сделал приложение для Android. Друзья с iPhone попросили версию для себя.",
+              "translation": ""
+            },
+            {
+              "text": "Копи начал учить Swift и переписывать всё заново.",
+              "translation": ""
+            },
+            {
+              "text": "Через месяц обе версии отличались: в одной есть тёмная тема, в другой нет.",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель показал React Native: один код, два телефона. Копи вздохнул и оставил Swift на потом.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "text",
+          "file": "выбор.txt",
+          "code": "Задача                                 Подходит\n──────────────────────────────────────────────────────────\nИгра с тяжёлой 3D-графикой             Unity, нативное\nПриложение только для Android          Kotlin\nПриложение для iPhone и Android        React Native, Flutter\nУже есть сайт на React                 React Native, PWA\nБыстро проверить идею                  PWA или Expo\nKlevio для учеников                    PWA сейчас, React Native позже"
+        }
+      }
+    },
+    {
+      "title": "Дизайн для телефона",
+      "content": "# Дизайн для телефона\n\nТелефон держат иначе, чем сидят за компьютером: одной рукой, на ходу, на солнце.\n\n## Большой палец\n\nНижняя треть экрана достаётся легко, верхние углы трудно. Поэтому:\n\n- главную кнопку ставят **внизу** или крупно;\n- вкладки приложения внизу (**нижняя навигация**);\n- редкие и опасные действия (удалить) можно наверх.\n\n## Размеры\n\n| Что | Минимум |\n| --- | --- |\n| область нажатия | 44 пункта (iOS), 48 (Android) |\n| основной текст | 16 и больше |\n| расстояние между кнопками | 8 |\n\n## Один экран, одна задача\n\nНа телефоне нет места для трёх колонок. Лучше несколько простых экранов, чем один перегруженный.\n\n## Безопасные зоны\n\nВырез камеры сверху и полоса жестов снизу. Кнопки и текст туда не ставят. В React Native помогает `SafeAreaView`.\n\n## Особенности телефона\n\n- клавиатура закрывает пол-экрана: поле ввода должно оставаться видно;\n- пользователь включил крупный шрифт: макет не ломается;\n- тёмная тема системы;\n- нет наведения мышью: всё важное видно без hover.\n\n## Привычки систем\n\nУ Android и iOS свои правила (Material Design и Human Interface Guidelines): где кнопка «назад», как выглядят переключатели. Приложение, похожее на «родное», понятнее.\n\n## Частые ошибки\n\n- Перенести дизайн сайта на телефон без изменений.\n- Мелкие кнопки близко друг к другу.",
+      "words": [
+        {
+          "word": "зона пальца",
+          "translation": "место, куда легко дотянуться",
+          "picture": "👍"
+        },
+        {
+          "word": "нижняя навигация",
+          "translation": "вкладки внизу экрана",
+          "picture": "🧭"
+        },
+        {
+          "word": "безопасная зона",
+          "translation": "часть экрана без вырезов и жестов",
+          "picture": "📐"
+        },
+        {
+          "word": "адаптивность",
+          "translation": "подстройка под размер экрана",
+          "picture": "📱"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Где на экране легче всего дотянуться пальцем?",
+            "options": [
+              "в верхнем углу",
+              "везде одинаково",
+              "в нижней части"
+            ],
+            "correct": 2,
+            "explanation": "Зона."
+          },
+          {
+            "text": "Где удобно ставить вкладки приложения?",
+            "options": [
+              "в правом верхнем углу",
+              "внизу",
+              "нигде"
+            ],
+            "correct": 1,
+            "explanation": "Нижняя навигация."
+          },
+          {
+            "text": "Минимальная область нажатия на Android?",
+            "options": [
+              "10",
+              "200",
+              "48"
+            ],
+            "correct": 2,
+            "explanation": "Палец."
+          },
+          {
+            "text": "Что делать с тремя колонками сайта на телефоне?",
+            "options": [
+              "оставить",
+              "втиснуть мелко",
+              "разбить на простые экраны"
+            ],
+            "correct": 2,
+            "explanation": "Одна задача."
+          },
+          {
+            "text": "Что такое безопасная зона?",
+            "options": [
+              "часть экрана без выреза и полосы жестов",
+              "зона без интернета",
+              "пароль"
+            ],
+            "correct": 0,
+            "explanation": "Вырез."
+          },
+          {
+            "text": "Что закрывает пол-экрана при вводе?",
+            "options": [
+              "уведомление",
+              "клавиатура",
+              "реклама"
+            ],
+            "correct": 1,
+            "explanation": "Поле видно."
+          },
+          {
+            "text": "Почему нельзя прятать важное в hover?",
+            "options": [
+              "так красивее",
+              "на телефоне нет наведения мышью",
+              "можно"
+            ],
+            "correct": 1,
+            "explanation": "Палец."
+          },
+          {
+            "text": "Что такое Material Design?",
+            "options": [
+              "правила дизайна Google для Android",
+              "шрифт",
+              "язык программирования"
+            ],
+            "correct": 0,
+            "explanation": "Привычки."
+          },
+          {
+            "text": "Куда можно поставить опасное редкое действие?",
+            "options": [
+              "везде",
+              "под палец крупно",
+              "наверх, подальше"
+            ],
+            "correct": 2,
+            "explanation": "Удалить."
+          },
+          {
+            "text": "Как проверить удобство?",
+            "options": [
+              "на настоящем телефоне одной рукой",
+              "не проверять",
+              "только на компьютере"
+            ],
+            "correct": 0,
+            "explanation": "В автобусе."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Экран одной рукой",
+          "description": "Нарисуйте в Figma или на бумаге главный экран приложения Klevio для телефона: нижняя навигация, крупная кнопка «Продолжить», карточки курсов. Измените пример урока под свой рисунок и проверьте на телефоне.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "robot",
+        "bubble": "Палец *толще* курсора, экран *меньше* ладони, а человек *в автобусе*. Проектируем для этого!",
+        "lead": "Чем экран телефона отличается от компьютера и как сделать удобно.",
+        "rule": [
+          {
+            "left": "зона большого пальца",
+            "right": "нижняя часть экрана"
+          },
+          {
+            "left": "кнопка",
+            "right": "от 44–48 пунктов"
+          },
+          {
+            "left": "главное действие",
+            "right": "внизу или крупно"
+          },
+          {
+            "left": "один экран, одна задача",
+            "right": "не втискивать всё"
+          },
+          {
+            "left": "безопасные зоны",
+            "right": "вырез камеры, полоса жестов"
+          },
+          {
+            "left": "крупный шрифт",
+            "right": "учитывать настройки системы"
+          }
+        ],
+        "note": "Проверяйте макет на настоящем телефоне одной рукой. Что неудобно большим пальцем, то неудобно и вашим ученикам.",
+        "examples": [
+          {
+            "text": "нижняя навигация",
+            "translation": "под большим пальцем",
+            "picture": "👍"
+          },
+          {
+            "text": "48 × 48",
+            "translation": "минимум для пальца на Android",
+            "picture": "👆"
+          },
+          {
+            "text": "SafeAreaView",
+            "translation": "не залезть под вырез экрана",
+            "picture": "📐"
+          }
+        ],
+        "reading": {
+          "title": "Кнопка в углу",
+          "lines": [
+            {
+              "text": "Мазок поставил кнопку «Сохранить» в правый верхний угол, как на компьютере.",
+              "translation": ""
+            },
+            {
+              "text": "Глобик держал телефон одной рукой в автобусе и тянулся большим пальцем.",
+              "translation": ""
+            },
+            {
+              "text": "Телефон выскользнул. Хорошо, что упал на колени.",
+              "translation": ""
+            },
+            {
+              "text": "Кнопку перенесли вниз, крупно и на всю ширину. Глобик больше не роняет телефон. Ну, почти.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "html",
+          "file": "телефон.html",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n  .phone { width: 260px; height: 440px; margin: auto; border: 10px solid #16294d;\n           border-radius: 32px; display: flex; flex-direction: column;\n           background: #f5f8ff; overflow: hidden; font-family: sans-serif; }\n  header { padding: 14px; font-weight: 800; color: #16294d; }\n  main { flex: 1; padding: 0 14px; color: #5b6b8c; }\n  .card { background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px; }\n  .cta { margin: 14px; min-height: 48px; border: 0; border-radius: 14px;\n         background: #1668e3; color: #fff; font-size: 17px; font-weight: 700; }\n  nav { display: flex; justify-content: space-around; padding: 10px 0 18px;\n        background: #fff; font-size: 22px; }\n  nav button { min-width: 48px; min-height: 48px; border: 0; background: none; font-size: 22px; }\n</style>\n<div class=\"phone\">\n  <header>Klevio</header>\n  <main>\n    <div class=\"card\">Python · урок 4 из 30</div>\n    <div class=\"card\">React · урок 9 из 25</div>\n  </main>\n  <button class=\"cta\" onclick=\"this.textContent='Поехали! 🚀'\">Продолжить урок</button>\n  <nav><button>🏠</button><button>📚</button><button>💎</button><button>👤</button></nav>\n</div>"
+        }
+      }
+    },
+    {
+      "title": "Первое приложение на Expo",
+      "content": "# Первое приложение на Expo\n\nНачнём с самого приятного: увидеть своё приложение на своём телефоне.\n\n## Шаги\n\n1. Установите **Node.js** (уже есть после курса Node.js).\n2. В терминале:\n\n```\nnpx create-expo-app@latest moe-prilozhenie\ncd moe-prilozhenie\nnpx expo start\n```\n\n3. На телефон поставьте **Expo Go** из Google Play или App Store.\n4. Отсканируйте QR-код из терминала (на iPhone камерой, на Android в Expo Go).\n\n## Что в проекте\n\n| Файл | Что это |\n| --- | --- |\n| `App.js` или папка `app/` | экраны приложения |\n| `package.json` | зависимости |\n| `app.json` | название, иконка, настройки |\n| `assets/` | картинки и шрифты |\n\nНовые шаблоны Expo используют папку `app/` с маршрутами (урок 9). Код из урока можно положить в главный экран.\n\n## Отличия от React для сайта\n\n| Сайт | React Native |\n| --- | --- |\n| `<div>` | `<View>` |\n| `<p>`, `<span>` | `<Text>` |\n| CSS-файл | `StyleSheet.create` |\n| `onClick` | `onPress` |\n\nВесь текст обязательно внутри `<Text>`.\n\n## Если не подключается\n\n- компьютер и телефон в одной Wi-Fi сети;\n- или `npx expo start --tunnel`;\n- брандмауэр Windows может спросить разрешение: разрешите для частной сети.\n\n## Частые ошибки\n\n- Текст прямо в `<View>` без `<Text>`: ошибка.\n- Разные сети Wi-Fi.",
+      "words": [
+        {
+          "word": "Expo",
+          "translation": "инструменты для React Native",
+          "picture": "🚀"
+        },
+        {
+          "word": "Expo Go",
+          "translation": "приложение для просмотра проекта",
+          "picture": "📲"
+        },
+        {
+          "word": "эмулятор",
+          "translation": "телефон, нарисованный на компьютере",
+          "picture": "💻"
+        },
+        {
+          "word": "горячая перезагрузка",
+          "translation": "обновление без перезапуска",
+          "picture": "⚡"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Какая команда создаёт проект Expo?",
+            "options": [
+              "npx create-expo-app",
+              "git init",
+              "npm start react"
+            ],
+            "correct": 0,
+            "explanation": "Создать."
+          },
+          {
+            "text": "Какая команда запускает проект?",
+            "options": [
+              "npm delete",
+              "node app.js",
+              "npx expo start"
+            ],
+            "correct": 2,
+            "explanation": "Старт."
+          },
+          {
+            "text": "Как открыть приложение на телефоне?",
+            "options": [
+              "отправить по почте",
+              "отсканировать QR-код в Expo Go",
+              "никак"
+            ],
+            "correct": 1,
+            "explanation": "Expo Go."
+          },
+          {
+            "text": "Что в React Native вместо div?",
+            "options": [
+              "Image",
+              "Text",
+              "View"
+            ],
+            "correct": 2,
+            "explanation": "Контейнер."
+          },
+          {
+            "text": "Где должен быть любой текст?",
+            "options": [
+              "прямо во View",
+              "в CSS",
+              "внутри Text"
+            ],
+            "correct": 2,
+            "explanation": "Обязательно."
+          },
+          {
+            "text": "Что вместо onClick?",
+            "options": [
+              "onPress",
+              "onTouchClick",
+              "onTap"
+            ],
+            "correct": 0,
+            "explanation": "Нажатие."
+          },
+          {
+            "text": "Как задают стили?",
+            "options": [
+              "StyleSheet.create",
+              "CSS-файл",
+              "тег style"
+            ],
+            "correct": 0,
+            "explanation": "Объект."
+          },
+          {
+            "text": "Телефон не видит компьютер. Что попробовать?",
+            "options": [
+              "удалить проект",
+              "купить новый телефон",
+              "npx expo start --tunnel"
+            ],
+            "correct": 2,
+            "explanation": "Через интернет."
+          },
+          {
+            "text": "Что происходит после сохранения файла?",
+            "options": [
+              "нужно переустановить",
+              "ничего",
+              "телефон обновляется сам"
+            ],
+            "correct": 2,
+            "explanation": "Быстрое обновление."
+          },
+          {
+            "text": "Где название и иконка приложения?",
+            "options": [
+              "README",
+              "App.js",
+              "app.json"
+            ],
+            "correct": 2,
+            "explanation": "Настройки."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моё приложение",
+          "description": "Создайте проект Expo, запустите на своём телефоне. Сделайте экран с вашим именем, любимым предметом и эмодзи. Покажите кому-нибудь на своём телефоне.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "robot",
+        "friend": "calc",
+        "bubble": "Одна команда, QR-код, и твоё приложение *уже на телефоне*!",
+        "lead": "Создаём проект Expo и запускаем его на своём телефоне.",
+        "rule": [
+          {
+            "left": "npx create-expo-app",
+            "right": "создать проект"
+          },
+          {
+            "left": "npx expo start",
+            "right": "запустить"
+          },
+          {
+            "left": "Expo Go",
+            "right": "приложение для просмотра на телефоне"
+          },
+          {
+            "left": "QR-код",
+            "right": "отсканировать телефоном"
+          },
+          {
+            "left": "быстрое обновление",
+            "right": "сохранили файл, телефон обновился"
+          },
+          {
+            "left": "одна сеть Wi-Fi",
+            "right": "компьютер и телефон рядом"
+          }
+        ],
+        "note": "Если телефон не видит компьютер, запустите `npx expo start --tunnel`: связь пойдёт через интернет, а не через Wi-Fi.",
+        "examples": [
+          {
+            "text": "r в терминале",
+            "translation": "перезагрузить приложение",
+            "picture": "🔄"
+          },
+          {
+            "text": "встряхнуть телефон",
+            "translation": "меню разработчика",
+            "picture": "📳"
+          },
+          {
+            "text": "Android Studio, Xcode",
+            "translation": "эмуляторы на компьютере",
+            "picture": "💻"
+          }
+        ],
+        "reading": {
+          "title": "Магия QR-кода",
+          "lines": [
+            {
+              "text": "Гамбит написала «Привет» и навела телефон на QR-код.",
+              "translation": ""
+            },
+            {
+              "text": "На телефоне появилось её приложение. «Это правда моё?»",
+              "translation": ""
+            },
+            {
+              "text": "Поменяла «Привет» на «Шах и мат», сохранила, и текст на телефоне сменился сам.",
+              "translation": ""
+            },
+            {
+              "text": "Весь вечер Гамбит меняла надписи и показывала маме. Мама гордилась, хотя не всё поняла.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "App.js",
+          "code": "import { StatusBar } from 'expo-status-bar';\nimport { StyleSheet, Text, View } from 'react-native';\n\nexport default function App() {\n  return (\n    <View style={styles.container}>\n      <Text style={styles.title}>Привет, Klevio! 👋</Text>\n      <Text style={styles.subtitle}>Моё первое приложение</Text>\n      <StatusBar style=\"auto\" />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#f5f8ff',\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n  title: { fontSize: 28, fontWeight: '800', color: '#16294d' },\n  subtitle: { fontSize: 16, color: '#5b6b8c', marginTop: 8 },\n});",
+          "output": "На телефоне в Expo Go:\n\n  светлый экран, по центру крупно\n  «Привет, Klevio! 👋»\n  а под ним серым\n  «Моё первое приложение»\n\nИзмените текст и сохраните файл:\nтелефон обновится за секунду."
+        }
+      }
+    },
+    {
+      "title": "Компоненты React Native",
+      "content": "# Компоненты React Native\n\nВ React Native нет тегов HTML. Вместо них **компоненты**, которые превращаются в настоящие элементы Android и iOS.\n\n## Главные компоненты\n\n| Компонент | Что делает | В вебе похоже на |\n| --- | --- | --- |\n| `View` | контейнер | `div` |\n| `Text` | текст | `p`, `span` |\n| `Image` | картинка | `img` |\n| `ScrollView` | прокрутка | страница с прокруткой |\n| `Pressable` | нажатие | `button` |\n| `TextInput` | поле ввода | `input` |\n\n## Картинки\n\n- Из проекта: `source={require('./assets/logo.png')}`.\n- Из интернета: `source={{ uri: 'https://...' }}` и **обязательно** `width` и `height`.\n\n## Свои компоненты\n\nКак в React: функция с пропсами. В примере `CourseCard` получает название и прогресс и используется дважды. Повторяющееся выносим в компонент (как компоненты в Figma!).\n\n## Вложенный текст\n\n`Text` можно вкладывать: `<Text>Очки: <Text style={{fontWeight:'700'}}>42</Text></Text>`.\n\n## ScrollView или список\n\nScrollView рисует всё сразу. Для десятков элементов хорошо, для сотен медленно: тогда `FlatList` (урок 6).\n\n## Частые ошибки\n\n- Картинка из сети без размера.\n- Текст вне `<Text>`.",
+      "words": [
+        {
+          "word": "компонент",
+          "translation": "кусочек интерфейса",
+          "picture": "🧩"
+        },
+        {
+          "word": "пропсы",
+          "translation": "данные, переданные компоненту",
+          "picture": "📦"
+        },
+        {
+          "word": "контейнер",
+          "translation": "элемент, внутри которого другие",
+          "picture": "📦"
+        },
+        {
+          "word": "прокрутка",
+          "translation": "движение содержимого пальцем",
+          "picture": "📜"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Что в React Native похоже на div?",
+            "options": [
+              "Image",
+              "Text",
+              "View"
+            ],
+            "correct": 2,
+            "explanation": "Контейнер."
+          },
+          {
+            "text": "Что нужно картинке из интернета?",
+            "options": [
+              "только ссылка",
+              "ширина и высота",
+              "ничего"
+            ],
+            "correct": 1,
+            "explanation": "Иначе 0."
+          },
+          {
+            "text": "Как вставить картинку из проекта?",
+            "options": [
+              "img tag",
+              "require('./assets/logo.png')",
+              "src=\"logo.png\""
+            ],
+            "correct": 1,
+            "explanation": "Файл."
+          },
+          {
+            "text": "Какой компонент для прокрутки?",
+            "options": [
+              "ScrollView",
+              "View",
+              "Text"
+            ],
+            "correct": 0,
+            "explanation": "Не помещается."
+          },
+          {
+            "text": "Что такое свой компонент?",
+            "options": [
+              "стиль",
+              "картинка",
+              "функция, возвращающая разметку"
+            ],
+            "correct": 2,
+            "explanation": "Как в React."
+          },
+          {
+            "text": "Что такое пропсы?",
+            "options": [
+              "стили",
+              "данные, переданные компоненту",
+              "ошибки"
+            ],
+            "correct": 1,
+            "explanation": "title, done."
+          },
+          {
+            "text": "Какой компонент для нажатия?",
+            "options": [
+              "Text",
+              "Pressable",
+              "Image"
+            ],
+            "correct": 1,
+            "explanation": "Кнопка."
+          },
+          {
+            "text": "Можно ли вкладывать Text в Text?",
+            "options": [
+              "нет",
+              "да",
+              "только в iOS"
+            ],
+            "correct": 1,
+            "explanation": "Жирное слово."
+          },
+          {
+            "text": "Когда ScrollView станет медленным?",
+            "options": [
+              "при сотнях элементов",
+              "при двух",
+              "никогда"
+            ],
+            "correct": 0,
+            "explanation": "FlatList."
+          },
+          {
+            "text": "Зачем выносить карточку в компонент?",
+            "options": [
+              "так нельзя",
+              "для цвета",
+              "повторяется несколько раз"
+            ],
+            "correct": 2,
+            "explanation": "Повтор."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Мои карточки",
+          "description": "Сделайте компонент карточки друга: аватар (картинка), имя, любимый предмет. Покажите пять друзей в ScrollView. Добавьте numberOfLines={1} для длинных имён.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "robot",
+        "friend": "paint",
+        "bubble": "View, Text, Image, ScrollView. *Кубики*, из которых собран любой экран!",
+        "lead": "Главные встроенные компоненты и как собрать из них свой.",
+        "rule": [
+          {
+            "left": "View",
+            "right": "контейнер, как div"
+          },
+          {
+            "left": "Text",
+            "right": "любой текст"
+          },
+          {
+            "left": "Image",
+            "right": "картинка: файл или ссылка"
+          },
+          {
+            "left": "ScrollView",
+            "right": "прокрутка, если не помещается"
+          },
+          {
+            "left": "Pressable",
+            "right": "всё, на что можно нажать"
+          },
+          {
+            "left": "свой компонент",
+            "right": "функция, возвращающая разметку"
+          }
+        ],
+        "note": "Картинке из интернета нужно задать ширину и высоту, иначе она будет размером 0 и не появится.",
+        "examples": [
+          {
+            "text": "source={require('./a.png')}",
+            "translation": "картинка из проекта",
+            "picture": "🖼️"
+          },
+          {
+            "text": "numberOfLines={2}",
+            "translation": "обрезать длинный текст",
+            "picture": "✂️"
+          },
+          {
+            "text": "SafeAreaView",
+            "translation": "отступ от выреза",
+            "picture": "📐"
+          }
+        ],
+        "reading": {
+          "title": "Невидимая картинка",
+          "lines": [
+            {
+              "text": "Копи вставил логотип из интернета. Экран пустой.",
+              "translation": ""
+            },
+            {
+              "text": "Проверил ссылку: работает. Перезапустил: пусто.",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель добавил width и height. Логотип появился.",
+              "translation": ""
+            },
+            {
+              "text": "«Почему без размера не видно?» — «Телефон не знает, сколько места оставить, пока не скачал». Копи записал в тетрадь крупно.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "CourseCard.js",
+          "code": "import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';\n\nfunction CourseCard({ title, done, total, icon }) {\n  return (\n    <View style={s.card}>\n      <Image source={{ uri: icon }} style={s.icon} />\n      <View style={{ flex: 1 }}>\n        <Text style={s.title}>{title}</Text>\n        <Text style={s.meta}>{done} из {total} уроков</Text>\n      </View>\n    </View>\n  );\n}\n\nexport default function Home() {\n  return (\n    <ScrollView contentContainerStyle={{ padding: 16 }}>\n      <CourseCard title=\"Python\" done={4} total={30}\n                  icon=\"https://klevio-nine.vercel.app/icon.png\" />\n      <CourseCard title=\"React\" done={9} total={25}\n                  icon=\"https://klevio-nine.vercel.app/icon.png\" />\n    </ScrollView>\n  );\n}\n\nconst s = StyleSheet.create({\n  card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12,\n          marginBottom: 10, borderRadius: 14, backgroundColor: '#fff' },\n  icon: { width: 48, height: 48, borderRadius: 12 },\n  title: { fontSize: 18, fontWeight: '700' },\n  meta: { color: '#5b6b8c', marginTop: 2 },\n});",
+          "output": "Экран с двумя карточками, их можно прокручивать:\n\n  [иконка]  Python\n            4 из 30 уроков\n\n  [иконка]  React\n            9 из 25 уроков"
+        }
+      }
+    },
+    {
+      "title": "Стили и Flexbox",
+      "content": "# Стили и Flexbox\n\nСтили в React Native похожи на CSS, но пишутся объектами JavaScript.\n\n## Отличия от CSS\n\n| CSS | React Native |\n| --- | --- |\n| `background-color: red` | `backgroundColor: 'red'` |\n| `font-size: 16px` | `fontSize: 16` |\n| классы и каскад | стиль прямо у элемента |\n| `display: block` | всё уже flex |\n| row по умолчанию | **column** по умолчанию |\n\nСтили не наследуются (кроме текста внутри Text).\n\n## Flexbox\n\n| Свойство | Что делает |\n| --- | --- |\n| `flexDirection` | `column` или `row` |\n| `justifyContent` | вдоль главной оси |\n| `alignItems` | поперёк |\n| `flex: 1` | занять оставшееся место |\n| `gap` | расстояние между детьми |\n\nПример урока это HTML, который ведёт себя как View: шапка сверху, середина растянута через `flex: 1`, панель снизу. Меняйте и смотрите.\n\n## Несколько стилей\n\n`style={[s.button, isActive && s.active]}`: массив, последние перекрывают первые.\n\n## Размеры\n\nЧисла без единиц, это «точки», не пиксели: на всех телефонах выглядит похоже. Проценты тоже можно: `width: '50%'`.\n\n## Тёмная тема\n\n`useColorScheme()` говорит, светлая или тёмная тема у телефона. Держите цвета в одном файле, как переменные в Figma.\n\n## Частые ошибки\n\n- Ждать ряд без `flexDirection: 'row'`.\n- Писать `px` и дефисы.",
+      "words": [
+        {
+          "word": "flexbox",
+          "translation": "способ раскладки элементов",
+          "picture": "🧱"
+        },
+        {
+          "word": "главная ось",
+          "translation": "направление flexDirection",
+          "picture": "➡️"
+        },
+        {
+          "word": "flex: 1",
+          "translation": "занять свободное место",
+          "picture": "🫧"
+        },
+        {
+          "word": "camelCase",
+          "translation": "слова слитно, каждое с большой буквы",
+          "picture": "🐫"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Какое направление по умолчанию у View?",
+            "options": [
+              "column",
+              "row",
+              "никакое"
+            ],
+            "correct": 0,
+            "explanation": "Столбик."
+          },
+          {
+            "text": "Как поставить элементы в ряд?",
+            "options": [
+              "display: inline",
+              "float: left",
+              "flexDirection: 'row'"
+            ],
+            "correct": 2,
+            "explanation": "Ряд."
+          },
+          {
+            "text": "Как написать цвет фона?",
+            "options": [
+              "bg",
+              "backgroundColor",
+              "background-color"
+            ],
+            "correct": 1,
+            "explanation": "camelCase."
+          },
+          {
+            "text": "Как написать размер шрифта?",
+            "options": [
+              "font-size: 16px",
+              "size 16",
+              "fontSize: 16"
+            ],
+            "correct": 2,
+            "explanation": "Без px."
+          },
+          {
+            "text": "Что делает flex: 1?",
+            "options": [
+              "занимает свободное место",
+              "делает красным",
+              "скрывает"
+            ],
+            "correct": 0,
+            "explanation": "Растянуть."
+          },
+          {
+            "text": "Что делает justifyContent?",
+            "options": [
+              "выравнивает по главной оси",
+              "меняет цвет",
+              "шрифт"
+            ],
+            "correct": 0,
+            "explanation": "Вдоль."
+          },
+          {
+            "text": "Как объединить два стиля?",
+            "options": [
+              "нельзя",
+              "плюсом",
+              "массивом [s.a, s.b]"
+            ],
+            "correct": 2,
+            "explanation": "Массив."
+          },
+          {
+            "text": "Наследуются ли стили в React Native?",
+            "options": [
+              "нет, кроме текста внутри Text",
+              "только цвета",
+              "да, все"
+            ],
+            "correct": 0,
+            "explanation": "Без каскада."
+          },
+          {
+            "text": "Как узнать тему телефона?",
+            "options": [
+              "useColorScheme()",
+              "никак",
+              "useTheme CSS"
+            ],
+            "correct": 0,
+            "explanation": "Тёмная."
+          },
+          {
+            "text": "Что делает gap?",
+            "options": [
+              "рамку",
+              "расстояние между детьми",
+              "тень"
+            ],
+            "correct": 1,
+            "explanation": "Отступ."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Сетка уроков",
+          "description": "Сделайте экран: шапка, сетка 2 × 3 из квадратиков уроков с номерами, нижняя панель с тремя кнопками в ряд. Сначала попробуйте в HTML-примере урока, потом перенесите в Expo.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "paint",
+        "hero": "paint",
+        "friend": "calc",
+        "bubble": "В React Native всё *flex*! И по умолчанию *в столбик*, а не в ряд!",
+        "lead": "Как устроены стили и раскладка в React Native.",
+        "rule": [
+          {
+            "left": "StyleSheet.create",
+            "right": "объект стилей"
+          },
+          {
+            "left": "camelCase",
+            "right": "backgroundColor, не background-color"
+          },
+          {
+            "left": "числа без px",
+            "right": "fontSize: 16"
+          },
+          {
+            "left": "flexDirection",
+            "right": "по умолчанию column"
+          },
+          {
+            "left": "flex: 1",
+            "right": "занять всё свободное место"
+          },
+          {
+            "left": "gap, padding, margin",
+            "right": "отступы"
+          }
+        ],
+        "note": "Главное отличие от CSS: по умолчанию элементы идут сверху вниз (column), а не слева направо. Хотите в ряд, пишите flexDirection: 'row'.",
+        "examples": [
+          {
+            "text": "alignItems",
+            "translation": "по поперечной оси",
+            "picture": "↔️"
+          },
+          {
+            "text": "justifyContent",
+            "translation": "по главной оси",
+            "picture": "↕️"
+          },
+          {
+            "text": "Dimensions, useWindowDimensions",
+            "translation": "размер экрана",
+            "picture": "📏"
+          }
+        ],
+        "reading": {
+          "title": "Кнопки столбиком",
+          "lines": [
+            {
+              "text": "Мазок перенёс стили с сайта. Три кнопки должны были стоять в ряд.",
+              "translation": ""
+            },
+            {
+              "text": "На телефоне они встали столбиком, одна над другой.",
+              "translation": ""
+            },
+            {
+              "text": "«Телефон сломался!» — «Нет, в React Native по умолчанию column».",
+              "translation": ""
+            },
+            {
+              "text": "Одна строчка flexDirection: 'row', и кнопки встали рядом. Мазок теперь пишет это заранее, на всякий случай.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "html",
+          "file": "flex-как-в-rn.html",
+          "code": "<style>\n  /* Так ведёт себя каждый View в React Native */\n  .view { display: flex; flex-direction: column; }\n  .screen { height: 300px; width: 220px; border: 8px solid #16294d; border-radius: 24px;\n            font: 15px sans-serif; overflow: hidden; }\n  .top { padding: 12px; background: #1668e3; color: #fff; font-weight: 700; }\n  .middle { flex: 1; padding: 12px; gap: 8px; background: #f5f8ff; }\n  .row { flex-direction: row; gap: 8px; }\n  .box { flex: 1; height: 48px; border-radius: 10px; background: #ffc83d;\n         display: flex; align-items: center; justify-content: center; }\n  .bottom { padding: 12px; background: #fff; text-align: center; }\n</style>\n<div class=\"view screen\">\n  <div class=\"view top\">Шапка</div>\n  <div class=\"view middle\">\n    <div class=\"view row\"><div class=\"box\">1</div><div class=\"box\">2</div></div>\n    <div class=\"view row\"><div class=\"box\">3</div><div class=\"box\">4</div><div class=\"box\">5</div></div>\n  </div>\n  <div class=\"view bottom\">Нижняя панель</div>\n</div>"
+        }
+      }
+    },
+    {
+      "title": "Списки: FlatList",
+      "content": "# Списки: FlatList\n\nПочти каждое приложение это списки: сообщения, товары, уроки.\n\n## Почему FlatList\n\n`ScrollView` рисует **все** элементы сразу. 1000 строк значит 1000 компонентов в памяти. `FlatList` рисует только видимые и немного вокруг. Прокрутили, он переиспользует место.\n\n## Главные пропсы\n\n| Проп | Что задаёт |\n| --- | --- |\n| `data` | массив |\n| `renderItem` | как нарисовать `{ item }` |\n| `keyExtractor` | ключ из элемента |\n| `ListHeaderComponent` | шапка списка |\n| `ListEmptyComponent` | если пусто |\n| `ItemSeparatorComponent` | разделитель |\n\n## Полезное\n\n- **Потянуть, чтобы обновить**: `refreshing` и `onRefresh`.\n- **Догрузить**: `onEndReached` вызывается у конца списка, загружаем следующую страницу с сервера.\n- **Разделы**: `SectionList` для групп (по курсам, по дням).\n\n## Ключи\n\nКак в React: уникальные и стабильные. Номер в массиве (`index`) ломается при удалении и сортировке.\n\n## Не вкладывать\n\nFlatList внутри ScrollView с той же прокруткой работает плохо. Шапку кладите в `ListHeaderComponent`.\n\n## Частые ошибки\n\n- Огромный список в ScrollView.\n- Нет ключей или ключи-индексы.",
+      "words": [
+        {
+          "word": "список",
+          "translation": "повторяющиеся элементы подряд",
+          "picture": "📋"
+        },
+        {
+          "word": "ключ",
+          "translation": "уникальное имя элемента",
+          "picture": "🔑"
+        },
+        {
+          "word": "виртуализация",
+          "translation": "рисовать только видимое",
+          "picture": "👀"
+        },
+        {
+          "word": "бесконечная прокрутка",
+          "translation": "догрузка при прокрутке вниз",
+          "picture": "♾️"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Почему FlatList быстрее ScrollView для длинного списка?",
+            "options": [
+              "не быстрее",
+              "он новее",
+              "рисует только видимые элементы"
+            ],
+            "correct": 2,
+            "explanation": "Виртуализация."
+          },
+          {
+            "text": "Что передают в data?",
+            "options": [
+              "один элемент",
+              "строку CSS",
+              "массив элементов"
+            ],
+            "correct": 2,
+            "explanation": "Данные."
+          },
+          {
+            "text": "Что делает renderItem?",
+            "options": [
+              "загружает данные",
+              "рисует один элемент",
+              "удаляет"
+            ],
+            "correct": 1,
+            "explanation": "Шаблон."
+          },
+          {
+            "text": "Какой ключ лучше?",
+            "options": [
+              "номер в массиве",
+              "id из базы",
+              "случайное число каждый раз"
+            ],
+            "correct": 1,
+            "explanation": "Стабильный."
+          },
+          {
+            "text": "Как сделать «потянуть, чтобы обновить»?",
+            "options": [
+              "onPress",
+              "refreshing и onRefresh",
+              "ScrollView"
+            ],
+            "correct": 1,
+            "explanation": "Свайп вниз."
+          },
+          {
+            "text": "Что вызывается у конца списка?",
+            "options": [
+              "onStart",
+              "onPress",
+              "onEndReached"
+            ],
+            "correct": 2,
+            "explanation": "Догрузка."
+          },
+          {
+            "text": "Что показать, если список пуст?",
+            "options": [
+              "ListEmptyComponent",
+              "ошибку",
+              "ничего нельзя"
+            ],
+            "correct": 0,
+            "explanation": "Пусто."
+          },
+          {
+            "text": "Какой компонент для списка с разделами?",
+            "options": [
+              "TextInput",
+              "SectionList",
+              "Image"
+            ],
+            "correct": 1,
+            "explanation": "Группы."
+          },
+          {
+            "text": "Куда положить шапку над списком?",
+            "options": [
+              "никуда",
+              "ListHeaderComponent",
+              "в ScrollView снаружи"
+            ],
+            "correct": 1,
+            "explanation": "Без вложения."
+          },
+          {
+            "text": "Что будет с индексами-ключами при удалении?",
+            "options": [
+              "ускорится",
+              "элементы могут перепутаться",
+              "ничего"
+            ],
+            "correct": 1,
+            "explanation": "Нестабильно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Список уроков",
+          "description": "Сделайте FlatList из 50 уроков с отметкой «пройден». Добавьте шапку с названием курса, разделитель, «потянуть, чтобы обновить» (просто перемешайте список) и ListEmptyComponent.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "library",
+        "hero": "book",
+        "friend": "robot",
+        "bubble": "Тысяча уроков в списке, а телефон *не тормозит*! FlatList рисует только *видимое*!",
+        "lead": "Показываем длинные списки быстро и красиво.",
+        "rule": [
+          {
+            "left": "FlatList",
+            "right": "список для многих элементов"
+          },
+          {
+            "left": "data",
+            "right": "массив"
+          },
+          {
+            "left": "renderItem",
+            "right": "как нарисовать один элемент"
+          },
+          {
+            "left": "keyExtractor",
+            "right": "уникальный ключ"
+          },
+          {
+            "left": "рисует видимое",
+            "right": "экономит память"
+          },
+          {
+            "left": "onEndReached",
+            "right": "догрузить ещё"
+          }
+        ],
+        "note": "Ключ должен быть уникальным и стабильным: id из базы, а не номер в массиве. Иначе при удалении элемента список перепутается.",
+        "examples": [
+          {
+            "text": "SectionList",
+            "translation": "список с разделами",
+            "picture": "🗂️"
+          },
+          {
+            "text": "refreshing + onRefresh",
+            "translation": "потянуть вниз, чтобы обновить",
+            "picture": "🔄"
+          },
+          {
+            "text": "ListEmptyComponent",
+            "translation": "что показать, если пусто",
+            "picture": "📭"
+          }
+        ],
+        "reading": {
+          "title": "Тормозящий телефон",
+          "lines": [
+            {
+              "text": "Буль показал все 900 языковых уроков в ScrollView.",
+              "translation": ""
+            },
+            {
+              "text": "Экран открывался пять секунд, телефон грелся, как пирожок в печке.",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель заменил на FlatList. Тот рисовал только 10 видимых строк.",
+              "translation": ""
+            },
+            {
+              "text": "Открывается мгновенно. Пирожки Буль теперь греет в духовке, а не в телефоне.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "Lessons.js",
+          "code": "import { FlatList, Text, View, Pressable, StyleSheet } from 'react-native';\n\nconst lessons = Array.from({ length: 30 }, (_, i) => ({\n  id: 'py-' + (i + 1),\n  title: 'Урок ' + (i + 1),\n  done: i < 4,\n}));\n\nexport default function Lessons() {\n  return (\n    <FlatList\n      data={lessons}\n      keyExtractor={item => item.id}\n      contentContainerStyle={{ padding: 16 }}\n      ItemSeparatorComponent={() => <View style={{ height: 8 }} />}\n      ListHeaderComponent={<Text style={s.h}>Python</Text>}\n      renderItem={({ item }) => (\n        <Pressable style={s.row} onPress={() => console.log('открыть', item.id)}>\n          <Text style={s.mark}>{item.done ? '✅' : '⬜'}</Text>\n          <Text style={s.title}>{item.title}</Text>\n        </Pressable>\n      )}\n    />\n  );\n}\n\nconst s = StyleSheet.create({\n  h: { fontSize: 24, fontWeight: '800', marginBottom: 12 },\n  row: { flexDirection: 'row', alignItems: 'center', gap: 10,\n         padding: 14, borderRadius: 12, backgroundColor: '#fff' },\n  mark: { fontSize: 18 },\n  title: { fontSize: 16 },\n});",
+          "output": "Заголовок «Python», под ним 30 строк:\n\n  ✅ Урок 1\n  ✅ Урок 2\n  ✅ Урок 3\n  ✅ Урок 4\n  ⬜ Урок 5\n  … прокручивается пальцем до «Урок 30»\n\nНажатие на строку пишет в терминал: открыть py-5"
+        }
+      }
+    },
+    {
+      "title": "Ввод, кнопки и состояние",
+      "content": "# Ввод, кнопки и состояние\n\nПриложение отвечает на действия человека. Для этого нужны поля, кнопки и **состояние**.\n\n## useState\n\nКак в React: `const [email, setEmail] = useState('')`. Изменили состояние, экран перерисовался.\n\n## TextInput\n\n| Проп | Что делает |\n| --- | --- |\n| `value` + `onChangeText` | текст хранится в состоянии |\n| `keyboardType` | `email-address`, `number-pad`, `phone-pad` |\n| `secureTextEntry` | скрыть пароль |\n| `autoCapitalize=\"none\"` | не писать почту с большой буквы |\n| `autoComplete` | подсказки системы и менеджера паролей |\n| `placeholder` | подсказка внутри поля |\n\nПодпись над полем обязательна: placeholder исчезает при вводе.\n\n## Кнопки\n\n`Pressable` даёт `pressed` в функцию стиля, и кнопка темнеет при нажатии. Пока идёт запрос к серверу, кнопку выключают (`disabled`) и показывают загрузку, чтобы не отправить дважды.\n\n## Проверка ввода\n\nПроверяйте на телефоне для удобства и **обязательно на сервере** для безопасности (как Zod в Klevio). Ошибку пишите понятно и рядом с полем.\n\n## Клавиатура\n\n`KeyboardAvoidingView` сдвигает экран, чтобы клавиатура не закрыла поле. Нажатие вне поля прячет клавиатуру через `Keyboard.dismiss()`.\n\n## Частые ошибки\n\n- Нет отклика на нажатие.\n- Проверка только на телефоне.",
+      "words": [
+        {
+          "word": "состояние",
+          "translation": "данные, которые меняются и перерисовывают экран",
+          "picture": "🧠"
+        },
+        {
+          "word": "управляемое поле",
+          "translation": "значение поля хранится в состоянии",
+          "picture": "🎛️"
+        },
+        {
+          "word": "валидация",
+          "translation": "проверка введённого",
+          "picture": "✅"
+        },
+        {
+          "word": "отклик",
+          "translation": "видимая реакция на нажатие",
+          "picture": "👆"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Что хранит useState?",
+            "options": [
+              "картинки",
+              "данные, при изменении которых экран перерисуется",
+              "стили"
+            ],
+            "correct": 1,
+            "explanation": "Память."
+          },
+          {
+            "text": "Как сделать управляемое поле?",
+            "options": [
+              "только placeholder",
+              "onPress",
+              "value и onChangeText"
+            ],
+            "correct": 2,
+            "explanation": "Состояние."
+          },
+          {
+            "text": "Как скрыть пароль?",
+            "options": [
+              "type=password в CSS",
+              "secureTextEntry",
+              "hidden"
+            ],
+            "correct": 1,
+            "explanation": "Точки."
+          },
+          {
+            "text": "Какая клавиатура для почты?",
+            "options": [
+              "keyboardType=\"email-address\"",
+              "number-pad",
+              "никакая"
+            ],
+            "correct": 0,
+            "explanation": "С @."
+          },
+          {
+            "text": "Зачем autoCapitalize=\"none\" для почты?",
+            "options": [
+              "чтобы не писать с большой буквы",
+              "для красоты",
+              "для пароля"
+            ],
+            "correct": 0,
+            "explanation": "Почта."
+          },
+          {
+            "text": "Зачем кнопке менять вид при нажатии?",
+            "options": [
+              "не нужно",
+              "чтобы человек видел отклик",
+              "для экономии"
+            ],
+            "correct": 1,
+            "explanation": "Не жать дважды."
+          },
+          {
+            "text": "Что делать с кнопкой во время запроса?",
+            "options": [
+              "спрятать экран",
+              "ничего",
+              "выключить и показать загрузку"
+            ],
+            "correct": 2,
+            "explanation": "Двойной."
+          },
+          {
+            "text": "Где обязательно проверять ввод?",
+            "options": [
+              "нигде",
+              "только на телефоне",
+              "на сервере"
+            ],
+            "correct": 2,
+            "explanation": "Безопасность."
+          },
+          {
+            "text": "Почему нужна подпись над полем?",
+            "options": [
+              "не нужна",
+              "placeholder исчезает при вводе",
+              "для цвета"
+            ],
+            "correct": 1,
+            "explanation": "Понятно."
+          },
+          {
+            "text": "Что помогает, если клавиатура закрыла поле?",
+            "options": [
+              "ScrollView без настроек",
+              "KeyboardAvoidingView",
+              "ничего"
+            ],
+            "correct": 1,
+            "explanation": "Сдвиг."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Экран регистрации",
+          "description": "Сделайте экран регистрации: имя, почта, пароль, повтор пароля. Кнопка активна, только когда всё верно. Понятные ошибки под полями. Отклик при нажатии.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "robot",
+        "friend": "queen",
+        "bubble": "Печатаешь, *нажимаешь*, экран *меняется*. Приложение оживает через useState!",
+        "lead": "Поля ввода, кнопки и хранение состояния экрана.",
+        "rule": [
+          {
+            "left": "TextInput",
+            "right": "поле ввода"
+          },
+          {
+            "left": "value + onChangeText",
+            "right": "управляемое поле"
+          },
+          {
+            "left": "Pressable",
+            "right": "кнопка с любым видом"
+          },
+          {
+            "left": "useState",
+            "right": "память компонента"
+          },
+          {
+            "left": "keyboardType",
+            "right": "цифры, email"
+          },
+          {
+            "left": "KeyboardAvoidingView",
+            "right": "клавиатура не закрывает поле"
+          }
+        ],
+        "note": "Кнопка должна показывать, что её нажали: менять цвет или прозрачность. Без отклика человек жмёт дважды.",
+        "examples": [
+          {
+            "text": "secureTextEntry",
+            "translation": "скрыть пароль",
+            "picture": "🔒"
+          },
+          {
+            "text": "keyboardType=\"number-pad\"",
+            "translation": "только цифры",
+            "picture": "🔢"
+          },
+          {
+            "text": "autoComplete",
+            "translation": "подсказки и менеджер паролей",
+            "picture": "🗝️"
+          }
+        ],
+        "reading": {
+          "title": "Двойной заказ",
+          "lines": [
+            {
+              "text": "Копи нажал «Купить курс» (курс бесплатный, но всё же). Ничего не изменилось. Нажал ещё раз.",
+              "translation": ""
+            },
+            {
+              "text": "Записался на курс дважды.",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель добавил: кнопка темнеет при нажатии и выключается, пока идёт запрос.",
+              "translation": ""
+            },
+            {
+              "text": "Теперь Копи жмёт один раз. Иногда два, по привычке, но второй уже ничего не делает.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "Login.js",
+          "code": "import { useState } from 'react';\nimport { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';\n\nexport default function Login() {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const [error, setError] = useState('');\n  const ready = email.includes('@') && password.length >= 8;\n\n  function submit() {\n    if (!ready) return setError('Проверьте почту и пароль (от 8 знаков)');\n    setError('');\n    // здесь будет запрос к серверу (урок 10)\n  }\n\n  return (\n    <View style={s.box}>\n      <Text style={s.label}>Почта</Text>\n      <TextInput style={s.input} value={email} onChangeText={setEmail}\n                 keyboardType=\"email-address\" autoCapitalize=\"none\"\n                 autoComplete=\"email\" placeholder=\"you@mail.uz\" />\n      <Text style={s.label}>Пароль</Text>\n      <TextInput style={s.input} value={password} onChangeText={setPassword}\n                 secureTextEntry autoComplete=\"password\" />\n      {error ? <Text style={s.error}>⚠ {error}</Text> : null}\n      <Pressable onPress={submit}\n                 style={({ pressed }) => [s.btn, !ready && s.off, pressed && { opacity: 0.7 }]}>\n        <Text style={s.btnText}>Войти</Text>\n      </Pressable>\n    </View>\n  );\n}\n\nconst s = StyleSheet.create({\n  box: { padding: 20, gap: 6 },\n  label: { fontWeight: '700', color: '#16294d', marginTop: 8 },\n  input: { borderWidth: 1, borderColor: '#c9d4ea', borderRadius: 12,\n           padding: 12, fontSize: 16 },\n  error: { color: '#c0301a', marginTop: 8 },\n  btn: { marginTop: 16, minHeight: 48, borderRadius: 12, backgroundColor: '#1668e3',\n         alignItems: 'center', justifyContent: 'center' },\n  off: { backgroundColor: '#9db8e8' },\n  btnText: { color: '#fff', fontSize: 17, fontWeight: '700' },\n});",
+          "output": "Экран входа: подписи «Почта» и «Пароль», два поля.\n\n  Поле почты открывает клавиатуру с @\n  Пароль скрыт точками\n  Кнопка «Войти» бледная, пока почта без @\n    или пароль короче 8 знаков\n  Нажатие на бледную кнопку: красное «⚠ Проверьте почту и пароль (от 8 знаков)»\n  При нажатии кнопка становится полупрозрачной"
+        }
+      }
+    },
+    {
+      "title": "Контрольная 1: основы мобильных",
+      "content": "# Контрольная 1: основы мобильных\n\nПоловина курса. Вы умеете собирать экраны и показывать их на телефоне.\n\n## Карта\n\n| Тема | Главное | Урок |\n| --- | --- | --- |\n| дороги | нативно, React Native, PWA | 1 |\n| дизайн | низ экрана, 48, безопасные зоны | 2 |\n| Expo | create-expo-app, expo start, Expo Go | 3 |\n| компоненты | View, Text, Image, ScrollView, Pressable | 4 |\n| стили | camelCase, без px, column | 5 |\n| списки | FlatList, ключи, onRefresh | 6 |\n| ввод | TextInput, useState, отклик | 7 |\n\n## Шпаргалка «сайт → телефон»\n\n| Сайт | React Native |\n| --- | --- |\n| div | View |\n| p | Text |\n| img | Image |\n| button | Pressable |\n| input | TextInput |\n| onClick | onPress |\n| CSS | StyleSheet |\n\n## Что дальше\n\nНавигация, данные с сервера, хранение на телефоне, камера и геолокация, PWA и публикация.",
+      "words": [
+        {
+          "word": "экран",
+          "translation": "одна страница приложения",
+          "picture": "📱"
+        },
+        {
+          "word": "макет экрана",
+          "translation": "расположение элементов",
+          "picture": "🖼️"
+        },
+        {
+          "word": "переиспользование",
+          "translation": "один компонент много раз",
+          "picture": "♻️"
+        },
+        {
+          "word": "отладка",
+          "translation": "поиск ошибок",
+          "picture": "🐞"
+        }
+      ],
+      "test": {
+        "timeLimit": 1800,
+        "questions": [
+          {
+            "text": "Один код для Android и iPhone это…",
+            "options": [
+              "кроссплатформенная разработка",
+              "нативная",
+              "PWA всегда"
+            ],
+            "correct": 0,
+            "explanation": "Обе."
+          },
+          {
+            "text": "Где удобнее главная кнопка?",
+            "options": [
+              "в центре мелко",
+              "в верхнем углу",
+              "внизу, под большим пальцем"
+            ],
+            "correct": 2,
+            "explanation": "Зона."
+          },
+          {
+            "text": "Минимальный размер нажатия на Android?",
+            "options": [
+              "4",
+              "48",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Палец."
+          },
+          {
+            "text": "Как запустить проект Expo?",
+            "options": [
+              "npm build css",
+              "node index.html",
+              "npx expo start"
+            ],
+            "correct": 2,
+            "explanation": "Старт."
+          },
+          {
+            "text": "Чем открыть приложение на телефоне при разработке?",
+            "options": [
+              "браузером без ничего",
+              "Expo Go",
+              "почтой"
+            ],
+            "correct": 1,
+            "explanation": "QR."
+          },
+          {
+            "text": "Что вместо div?",
+            "options": [
+              "Section",
+              "View",
+              "Text"
+            ],
+            "correct": 1,
+            "explanation": "Контейнер."
+          },
+          {
+            "text": "Где обязан быть текст?",
+            "options": [
+              "внутри View",
+              "в стиле",
+              "внутри Text"
+            ],
+            "correct": 2,
+            "explanation": "Правило."
+          },
+          {
+            "text": "Что нужно картинке из сети?",
+            "options": [
+              "ширина и высота",
+              "только ссылка",
+              "ничего"
+            ],
+            "correct": 0,
+            "explanation": "Иначе 0."
+          },
+          {
+            "text": "Направление View по умолчанию?",
+            "options": [
+              "никакое",
+              "column",
+              "row"
+            ],
+            "correct": 1,
+            "explanation": "Столбик."
+          },
+          {
+            "text": "Как написать отступ?",
+            "options": [
+              "padding: 16",
+              "padding-16",
+              "padding: 16px"
+            ],
+            "correct": 0,
+            "explanation": "Числа."
+          },
+          {
+            "text": "Чем показать 500 элементов?",
+            "options": [
+              "ScrollView",
+              "десятью View вручную",
+              "FlatList"
+            ],
+            "correct": 2,
+            "explanation": "Видимое."
+          },
+          {
+            "text": "Какой ключ у элемента списка лучше?",
+            "options": [
+              "id из базы",
+              "индекс",
+              "случайное число"
+            ],
+            "correct": 0,
+            "explanation": "Стабильный."
+          },
+          {
+            "text": "Как хранить текст поля?",
+            "options": [
+              "в стиле",
+              "useState с value и onChangeText",
+              "в глобальной переменной"
+            ],
+            "correct": 1,
+            "explanation": "Управляемое."
+          },
+          {
+            "text": "Что вместо onClick?",
+            "options": [
+              "onTap",
+              "onHover",
+              "onPress"
+            ],
+            "correct": 2,
+            "explanation": "Нажатие."
+          },
+          {
+            "text": "Зачем кнопке отклик при нажатии?",
+            "options": [
+              "чтобы не нажимали дважды",
+              "для красоты",
+              "не нужен"
+            ],
+            "correct": 0,
+            "explanation": "Видно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Экран профиля",
+          "description": "Соберите в Expo экран профиля Klevio: аватар, имя, число алмазов, FlatList курсов с прогрессом, поле «Изменить имя» и кнопка «Сохранить» с откликом. Проверьте на своём телефоне одной рукой.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "robot",
+        "friend": "queen",
+        "bubble": "Expo, компоненты, *стили*, *списки*, ввод. Ты уже делаешь экраны приложения!",
+        "lead": "Проверяем первые семь уроков.",
+        "rule": [
+          {
+            "left": "дороги",
+            "right": "нативно, кроссплатформенно, PWA"
+          },
+          {
+            "left": "дизайн",
+            "right": "палец, низ экрана, 48"
+          },
+          {
+            "left": "Expo",
+            "right": "create, start, Expo Go"
+          },
+          {
+            "left": "компоненты",
+            "right": "View, Text, Image, Pressable"
+          },
+          {
+            "left": "стили",
+            "right": "camelCase, column по умолчанию"
+          },
+          {
+            "left": "FlatList",
+            "right": "data, renderItem, ключи"
+          },
+          {
+            "left": "ввод",
+            "right": "TextInput, useState"
+          }
+        ],
+        "note": "Сомневаетесь в ответе, представьте экран на своём телефоне и палец, который тянется к кнопке.",
+        "examples": [
+          {
+            "text": "column",
+            "translation": "направление по умолчанию",
+            "picture": "⬇️"
+          },
+          {
+            "text": "FlatList",
+            "translation": "длинные списки",
+            "picture": "📋"
+          },
+          {
+            "text": "useState",
+            "translation": "память экрана",
+            "picture": "🧠"
+          }
+        ],
+        "reading": {
+          "title": "Экран из кубиков",
+          "lines": [
+            {
+              "text": "Глобик за вечер собрал экран профиля: аватар, имя, алмазы, список курсов.",
+              "translation": ""
+            },
+            {
+              "text": "Всё из View, Text, Image, FlatList и пары useState.",
+              "translation": ""
+            },
+            {
+              "text": "Показал младшему брату на телефоне. Брат нажал на алмаз и спросил: «А где магазин?»",
+              "translation": ""
+            },
+            {
+              "text": "«Магазина нет, Klevio бесплатный». Брат не поверил и пошёл проверять.",
+              "translation": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Навигация между экранами",
+      "content": "# Навигация между экранами\n\nВ настоящем приложении много экранов. **Навигация** связывает их.\n\n## expo-router\n\nВ Expo экраны это **файлы** в папке `app/`, как страницы в Next.js:\n\n| Файл | Адрес |\n| --- | --- |\n| `app/index.js` | `/` |\n| `app/profile.js` | `/profile` |\n| `app/lesson/[id].js` | `/lesson/py-5` |\n\n`_layout.js` задаёт, как экраны связаны: стек или вкладки.\n\n## Стек и вкладки\n\n| | Стек | Вкладки |\n| --- | --- | --- |\n| как лежат | друг на друге | рядом |\n| пример | список → урок → тест | главная, курсы, профиль |\n| назад | стрелка, жест, кнопка Android | переключение внизу |\n\nОбычно сочетают: вкладки, а внутри стек.\n\n## Переходы\n\n- `<Link href=\"/profile\">` в разметке;\n- `router.push('/lesson/py-5')` из кода;\n- `router.back()` назад;\n- `router.replace('/home')` без возврата (после входа).\n\n## Параметры\n\n`[id].js` получает `id` через `useLocalSearchParams()`. Передавайте id, а данные загружайте на экране.\n\n## Кнопка «назад» Android\n\nСтек обрабатывает её сам. Не ломайте ожидания: «назад» должен возвращать, а не закрывать приложение внезапно.\n\n## Глубокие ссылки\n\nСсылка вида `klevio://lesson/py-5` открывает нужный экран сразу. expo-router делает это почти без настроек.\n\n## Частые ошибки\n\n- Передавать весь объект урока в параметрах вместо id.\n- После входа `push`, и «назад» возвращает на экран входа.",
+      "words": [
+        {
+          "word": "навигация",
+          "translation": "переходы между экранами",
+          "picture": "🧭"
+        },
+        {
+          "word": "стек",
+          "translation": "экраны стопкой",
+          "picture": "🥞"
+        },
+        {
+          "word": "вкладки",
+          "translation": "экраны рядом с переключением внизу",
+          "picture": "🗂️"
+        },
+        {
+          "word": "глубокая ссылка",
+          "translation": "ссылка сразу на нужный экран",
+          "picture": "🔗"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Что такое экран в expo-router?",
+            "options": [
+              "функция в CSS",
+              "картинка",
+              "файл в папке app"
+            ],
+            "correct": 2,
+            "explanation": "Как Next.js."
+          },
+          {
+            "text": "Как работает стек экранов?",
+            "options": [
+              "новые сверху, назад снимает верхний",
+              "рядом",
+              "случайно"
+            ],
+            "correct": 0,
+            "explanation": "Тарелки."
+          },
+          {
+            "text": "Для чего вкладки?",
+            "options": [
+              "для уроков подряд",
+              "для ошибок",
+              "переключать главные разделы внизу"
+            ],
+            "correct": 2,
+            "explanation": "Рядом."
+          },
+          {
+            "text": "Как перейти из кода?",
+            "options": [
+              "window.open",
+              "router.push",
+              "router.go.css"
+            ],
+            "correct": 1,
+            "explanation": "Переход."
+          },
+          {
+            "text": "Как вернуться назад?",
+            "options": [
+              "router.push('/') всегда",
+              "закрыть приложение",
+              "router.back()"
+            ],
+            "correct": 2,
+            "explanation": "Назад."
+          },
+          {
+            "text": "Как получить id в [id].js?",
+            "options": [
+              "props.css",
+              "useLocalSearchParams()",
+              "localStorage"
+            ],
+            "correct": 1,
+            "explanation": "Параметр."
+          },
+          {
+            "text": "Что передавать в параметрах?",
+            "options": [
+              "картинку",
+              "весь объект урока",
+              "id, а данные загрузить на экране"
+            ],
+            "correct": 2,
+            "explanation": "Лёгкий."
+          },
+          {
+            "text": "Что использовать после входа, чтобы назад не вело на вход?",
+            "options": [
+              "Link",
+              "router.replace",
+              "router.push"
+            ],
+            "correct": 1,
+            "explanation": "Без возврата."
+          },
+          {
+            "text": "Что задаёт _layout.js?",
+            "options": [
+              "как связаны экраны: стек или вкладки",
+              "цвет",
+              "данные"
+            ],
+            "correct": 0,
+            "explanation": "Схема."
+          },
+          {
+            "text": "Что такое глубокая ссылка?",
+            "options": [
+              "длинная ссылка",
+              "ошибка",
+              "ссылка сразу на нужный экран"
+            ],
+            "correct": 2,
+            "explanation": "klevio://."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Три экрана",
+          "description": "Сделайте приложение со вкладками «Главная» и «Профиль». С главной список уроков ведёт на экран урока по id. На уроке кнопка «Назад» и кнопка «Следующий урок» (router.replace на id+1).",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "city",
+        "hero": "globe",
+        "friend": "robot",
+        "bubble": "Главная, урок, профиль. Переходим *вперёд* и возвращаемся *назад* жестом!",
+        "lead": "Как сделать несколько экранов и переходы между ними.",
+        "rule": [
+          {
+            "left": "expo-router",
+            "right": "экраны это файлы в папке app"
+          },
+          {
+            "left": "стек",
+            "right": "экраны друг на друге, назад снимает верхний"
+          },
+          {
+            "left": "вкладки",
+            "right": "нижняя навигация"
+          },
+          {
+            "left": "Link и router.push",
+            "right": "перейти"
+          },
+          {
+            "left": "параметры",
+            "right": "id в адресе экрана"
+          },
+          {
+            "left": "router.back",
+            "right": "назад"
+          }
+        ],
+        "note": "Стек работает как стопка тарелок: новый экран кладётся сверху, «назад» снимает верхний. Вкладки же лежат рядом.",
+        "examples": [
+          {
+            "text": "[id].js",
+            "translation": "экран с параметром",
+            "picture": "🔑"
+          },
+          {
+            "text": "(tabs)",
+            "translation": "группа экранов во вкладках",
+            "picture": "🗂️"
+          },
+          {
+            "text": "React Navigation",
+            "translation": "библиотека под expo-router",
+            "picture": "🧭"
+          }
+        ],
+        "reading": {
+          "title": "Застрявший урок",
+          "lines": [
+            {
+              "text": "Буль сделал переход на урок, но забыл про «назад».",
+              "translation": ""
+            },
+            {
+              "text": "Пользователи заходили в урок и оставались там навсегда.",
+              "translation": ""
+            },
+            {
+              "text": "Кто-то закрывал приложение, кто-то проходил урок по второму кругу.",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель включил стек: стрелка и свайп назад появились сами. Ученики выбрались. Некоторые грустили: урок был хороший.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "app-structure.jsx",
+          "code": "// Структура папки app/ (каждый файл это экран)\n// app/_layout.js            стек для всего приложения\n// app/(tabs)/_layout.js     нижние вкладки\n// app/(tabs)/index.js       Главная\n// app/(tabs)/profile.js     Профиль\n// app/lesson/[id].js        Урок с параметром id\n\n// ── app/(tabs)/_layout.js ──\nimport { Tabs } from 'expo-router';\nexport default function TabsLayout() {\n  return (\n    <Tabs>\n      <Tabs.Screen name=\"index\" options={{ title: 'Главная' }} />\n      <Tabs.Screen name=\"profile\" options={{ title: 'Профиль' }} />\n    </Tabs>\n  );\n}\n\n// ── app/(tabs)/index.js ──\nimport { Link } from 'expo-router';\nimport { View, Text } from 'react-native';\nexport function Home() {\n  return (\n    <View style={{ padding: 20 }}>\n      <Link href=\"/lesson/py-5\">Открыть урок 5</Link>\n    </View>\n  );\n}\n\n// ── app/lesson/[id].js ──\nimport { useLocalSearchParams, router } from 'expo-router';\nimport { Pressable, Text } from 'react-native';\nexport function Lesson() {\n  const { id } = useLocalSearchParams();\n  return (\n    <Pressable onPress={() => router.back()}>\n      <Text>Урок {id}. Нажмите, чтобы вернуться</Text>\n    </Pressable>\n  );\n}",
+          "output": "Внизу две вкладки: «Главная» и «Профиль».\n\nНа Главной ссылка «Открыть урок 5»:\n  → открывается экран «Урок py-5» поверх, со стрелкой «назад»\n  → нажатие или свайп назад возвращает на Главную\n\n(В настоящем проекте у каждого файла свой export default.)"
+        }
+      }
+    },
+    {
+      "title": "Данные с сервера",
+      "content": "# Данные с сервера\n\nПриложению нужны данные: уроки, профиль, прогресс. Они живут на сервере, как в Klevio на Render.\n\n## Запрос\n\n`fetch` работает как в браузере. Сервер возвращает JSON.\n\n## Три состояния\n\n| Состояние | Что показать |\n| --- | --- |\n| загрузка | `ActivityIndicator` или скелет |\n| ошибка | понятный текст и «Повторить» |\n| данные | сам экран |\n\nПлюс четвёртое: **пусто** (данных нет).\n\n## Когда загружать\n\n`useEffect(() => { load(); }, [])` при открытии экрана. Для «потянуть, чтобы обновить» вызываем `load` снова.\n\n## Адрес\n\nНа телефоне `localhost` это сам телефон. Используйте:\n\n- адрес сервера в интернете (`https://klevio.onrender.com`);\n- или IP компьютера в Wi-Fi для разработки.\n\nАдрес храните в одном месте (переменная `API` или настройки Expo), а не в каждом файле.\n\n## Авторизация\n\nЗащищённые запросы с токеном:\n\n```js\nfetch(API + '/me', { headers: { Authorization: 'Bearer ' + token } })\n```\n\nГде хранить токен безопасно, урок 11.\n\n## Медленный интернет\n\nМобильная сеть бывает медленной и пропадает. Таймаут, повтор, кэш последних данных. Библиотека **TanStack Query** делает это за вас.\n\n## Безопасность\n\nСекретные ключи (как `GEMINI_API_KEY`) **никогда** не кладут в приложение: его можно разобрать. Ключи только на сервере, приложение просит сервер.\n\n## Частые ошибки\n\n- Только «данные», без загрузки и ошибки.\n- Секретный ключ внутри приложения.",
+      "words": [
+        {
+          "word": "API",
+          "translation": "адрес, где программа просит данные",
+          "picture": "🔌"
+        },
+        {
+          "word": "запрос",
+          "translation": "обращение к серверу",
+          "picture": "📨"
+        },
+        {
+          "word": "кэш",
+          "translation": "сохранённая копия данных",
+          "picture": "🗃️"
+        },
+        {
+          "word": "таймаут",
+          "translation": "время ожидания ответа",
+          "picture": "⏱️"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Какие три состояния у загрузки?",
+            "options": [
+              "старт, пауза, конец",
+              "загрузка, ошибка, данные",
+              "меню, игра, выход"
+            ],
+            "correct": 1,
+            "explanation": "Всегда."
+          },
+          {
+            "text": "Что показать при ошибке сети?",
+            "options": [
+              "понятный текст и кнопку «Повторить»",
+              "ничего",
+              "белый экран"
+            ],
+            "correct": 0,
+            "explanation": "Честно."
+          },
+          {
+            "text": "Когда загружать при открытии экрана?",
+            "options": [
+              "в стилях",
+              "в app.json",
+              "в useEffect с пустым массивом"
+            ],
+            "correct": 2,
+            "explanation": "Один раз."
+          },
+          {
+            "text": "Что такое localhost на телефоне?",
+            "options": [
+              "ваш компьютер",
+              "сам телефон",
+              "сервер Render"
+            ],
+            "correct": 1,
+            "explanation": "Осторожно."
+          },
+          {
+            "text": "Как передать токен?",
+            "options": [
+              "в заголовке Authorization",
+              "в картинке",
+              "в названии приложения"
+            ],
+            "correct": 0,
+            "explanation": "Bearer."
+          },
+          {
+            "text": "Можно ли класть секретный ключ API в приложение?",
+            "options": [
+              "да",
+              "нет, его можно извлечь",
+              "если спрятать в стили"
+            ],
+            "correct": 1,
+            "explanation": "Только сервер."
+          },
+          {
+            "text": "Что делает ActivityIndicator?",
+            "options": [
+              "показывает крутилку загрузки",
+              "отправляет почту",
+              "удаляет данные"
+            ],
+            "correct": 0,
+            "explanation": "Ждём."
+          },
+          {
+            "text": "Что помогает с кэшем и повторами?",
+            "options": [
+              "Excel",
+              "TanStack Query",
+              "Figma"
+            ],
+            "correct": 1,
+            "explanation": "Библиотека."
+          },
+          {
+            "text": "Где хранить адрес API?",
+            "options": [
+              "в пароле",
+              "в каждом файле заново",
+              "в одном месте"
+            ],
+            "correct": 2,
+            "explanation": "Порядок."
+          },
+          {
+            "text": "Что проверить после fetch?",
+            "options": [
+              "цвет экрана",
+              "res.ok",
+              "размер шрифта"
+            ],
+            "correct": 1,
+            "explanation": "Статус."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Курсы из Klevio",
+          "description": "Подключите экран курсов к своему API Klevio на Render. Сделайте загрузку, ошибку с «Повторить», пустое состояние и «потянуть, чтобы обновить». Проверьте в режиме полёта.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "office",
+        "hero": "robot",
+        "friend": "globe",
+        "bubble": "Приложение берёт уроки *с сервера Klevio*! Загрузка, *ошибка*, данные — три состояния!",
+        "lead": "Загружаем данные из API, показываем загрузку и ошибки.",
+        "rule": [
+          {
+            "left": "fetch",
+            "right": "запрос к API"
+          },
+          {
+            "left": "три состояния",
+            "right": "загрузка, ошибка, данные"
+          },
+          {
+            "left": "useEffect",
+            "right": "загрузить при открытии экрана"
+          },
+          {
+            "left": "адрес API",
+            "right": "https, не localhost"
+          },
+          {
+            "left": "токен",
+            "right": "в заголовке Authorization"
+          },
+          {
+            "left": "нет интернета",
+            "right": "понятное сообщение и «Повторить»"
+          }
+        ],
+        "note": "На телефоне localhost это сам телефон, а не ваш компьютер. Для разработки используйте IP компьютера в сети или адрес на Render.",
+        "examples": [
+          {
+            "text": "ActivityIndicator",
+            "translation": "крутилка загрузки",
+            "picture": "⏳"
+          },
+          {
+            "text": "TanStack Query",
+            "translation": "кэш и повторы запросов",
+            "picture": "🗃️"
+          },
+          {
+            "text": "NetInfo",
+            "translation": "есть ли интернет",
+            "picture": "📶"
+          }
+        ],
+        "reading": {
+          "title": "Белый экран",
+          "lines": [
+            {
+              "text": "Копи загрузил курсы с сервера. У него дома всё работало.",
+              "translation": ""
+            },
+            {
+              "text": "В метро приложение показывало белый экран. Навсегда.",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель добавил три состояния: крутилка, ошибка с «Повторить», данные.",
+              "translation": ""
+            },
+            {
+              "text": "Теперь в метро честно написано: «Нет интернета». Копи считает, что честный экран лучше белого.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "Courses.js",
+          "code": "import { useEffect, useState } from 'react';\nimport { View, Text, FlatList, ActivityIndicator, Pressable } from 'react-native';\n\nconst API = 'https://klevio.onrender.com/api';\n\nexport default function Courses() {\n  const [courses, setCourses] = useState([]);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState('');\n\n  async function load() {\n    setLoading(true);\n    setError('');\n    try {\n      const res = await fetch(API + '/courses');\n      if (!res.ok) throw new Error('Сервер ответил ' + res.status);\n      setCourses(await res.json());\n    } catch (e) {\n      setError('Не удалось загрузить. Проверьте интернет.');\n    } finally {\n      setLoading(false);\n    }\n  }\n\n  useEffect(() => { load(); }, []);\n\n  if (loading) return <ActivityIndicator size=\"large\" style={{ flex: 1 }} />;\n  if (error) return (\n    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 }}>\n      <Text>{error}</Text>\n      <Pressable onPress={load}><Text style={{ color: '#1668e3' }}>Повторить</Text></Pressable>\n    </View>\n  );\n  return (\n    <FlatList data={courses} keyExtractor={c => String(c._id ?? c.id)}\n              renderItem={({ item }) => <Text style={{ padding: 14 }}>{item.title}</Text>} />\n  );\n}",
+          "output": "Сначала крутится индикатор загрузки.\n\nЕсли сервер ответил: список названий курсов.\nЕсли нет интернета или сервер «спит»:\n  «Не удалось загрузить. Проверьте интернет.»\n  и синее «Повторить».\n\n(Точный адрес и формат ответа берите из своего API Klevio.)"
+        }
+      }
+    },
+    {
+      "title": "Хранение на телефоне",
+      "content": "# Хранение на телефоне\n\nПриложение должно помнить настройки, вход и иногда данные для работы без интернета.\n\n## Что где хранить\n\n| Что | Где |\n| --- | --- |\n| тема, язык, «видел обучение» | AsyncStorage |\n| токен входа | SecureStore |\n| много записей офлайн | SQLite |\n| пароль пользователя | **нигде** |\n\n## AsyncStorage\n\nКлюч и строка, как `localStorage` в браузере, только с `await`. Объекты превращаем в строку `JSON.stringify` и обратно `JSON.parse`. Не шифрует.\n\n## SecureStore\n\nИспользует защищённые хранилища системы: Keychain на iPhone, Keystore на Android. Для токенов и секретов. Небольшой размер.\n\n## Вход в приложении\n\n1. Пользователь вводит почту и пароль.\n2. Сервер отвечает токеном.\n3. Токен в SecureStore, пароль забываем.\n4. При запуске читаем токен: есть, значит, вошёл.\n5. Выход: удаляем токен (и на сервере отзываем refresh).\n\nВ Klevio на сайте refresh-токен в защищённой cookie. В приложении его кладут в SecureStore.\n\n## Офлайн\n\nСохраните последний список уроков, и он откроется без сети. Изменения можно копить и отправлять, когда интернет вернётся.\n\n## Установка\n\n`npx expo install @react-native-async-storage/async-storage expo-secure-store` подберёт совместимые версии.\n\n## Частые ошибки\n\n- Токен в AsyncStorage.\n- Хранить пароль.",
+      "words": [
+        {
+          "word": "локальное хранилище",
+          "translation": "данные на самом телефоне",
+          "picture": "💾"
+        },
+        {
+          "word": "шифрование",
+          "translation": "превращение данных в нечитаемый вид без ключа",
+          "picture": "🔐"
+        },
+        {
+          "word": "офлайн",
+          "translation": "работа без интернета",
+          "picture": "✈️"
+        },
+        {
+          "word": "сериализация",
+          "translation": "превращение объекта в строку",
+          "picture": "🔤"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Где хранить тему и язык?",
+            "options": [
+              "на сервере только",
+              "SecureStore обязательно",
+              "AsyncStorage"
+            ],
+            "correct": 2,
+            "explanation": "Настройки."
+          },
+          {
+            "text": "Где хранить токен входа?",
+            "options": [
+              "AsyncStorage",
+              "SecureStore",
+              "в тексте экрана"
+            ],
+            "correct": 1,
+            "explanation": "Зашифровано."
+          },
+          {
+            "text": "Где хранить пароль пользователя?",
+            "options": [
+              "в AsyncStorage",
+              "нигде",
+              "в SecureStore"
+            ],
+            "correct": 1,
+            "explanation": "Только токен."
+          },
+          {
+            "text": "Как сохранить объект в AsyncStorage?",
+            "options": [
+              "через CSS",
+              "напрямую",
+              "JSON.stringify"
+            ],
+            "correct": 2,
+            "explanation": "Строка."
+          },
+          {
+            "text": "Шифрует ли AsyncStorage?",
+            "options": [
+              "да",
+              "нет",
+              "только ночью"
+            ],
+            "correct": 1,
+            "explanation": "Открыто."
+          },
+          {
+            "text": "Что использует SecureStore на iPhone?",
+            "options": [
+              "Excel",
+              "Downloads",
+              "Keychain"
+            ],
+            "correct": 2,
+            "explanation": "Система."
+          },
+          {
+            "text": "Что делать при выходе?",
+            "options": [
+              "удалить токен",
+              "удалить приложение",
+              "ничего"
+            ],
+            "correct": 0,
+            "explanation": "Logout."
+          },
+          {
+            "text": "Что подходит для многих записей офлайн?",
+            "options": [
+              "SQLite",
+              "SecureStore",
+              "стили"
+            ],
+            "correct": 0,
+            "explanation": "База."
+          },
+          {
+            "text": "Как поставить пакеты с правильными версиями?",
+            "options": [
+              "копировать с сайта",
+              "npx expo install",
+              "никак"
+            ],
+            "correct": 1,
+            "explanation": "Совместимость."
+          },
+          {
+            "text": "Что вернёт getToken, если токена нет?",
+            "options": [
+              "пароль",
+              "ошибку всегда",
+              "null"
+            ],
+            "correct": 2,
+            "explanation": "Пусто."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Помню всё",
+          "description": "Добавьте в своё приложение выбор темы (светлая или тёмная) с сохранением в AsyncStorage и вход с сохранением токена в SecureStore. Проверьте: закрыть и открыть приложение, тема и вход на месте; «Выйти» всё очищает.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "room",
+        "hero": "queen",
+        "friend": "robot",
+        "bubble": "Закрыл приложение, открыл, а тема и прогресс *на месте*. И токен *под замком*!",
+        "lead": "Где и как хранить данные на телефоне, и что хранить нельзя открыто.",
+        "rule": [
+          {
+            "left": "AsyncStorage",
+            "right": "простые настройки: тема, язык"
+          },
+          {
+            "left": "SecureStore",
+            "right": "секреты: токен входа"
+          },
+          {
+            "left": "только строки",
+            "right": "объекты через JSON.stringify"
+          },
+          {
+            "left": "SQLite",
+            "right": "много данных офлайн"
+          },
+          {
+            "left": "не хранить пароль",
+            "right": "только токен"
+          },
+          {
+            "left": "выход",
+            "right": "удалить токен"
+          }
+        ],
+        "note": "Токен входа это ключ от аккаунта. Обычное хранилище читается легко, поэтому токен кладут только в зашифрованное SecureStore.",
+        "examples": [
+          {
+            "text": "npx expo install",
+            "translation": "правильная версия пакета",
+            "picture": "📦"
+          },
+          {
+            "text": "Keychain, Keystore",
+            "translation": "защищённые хранилища iOS и Android",
+            "picture": "🔐"
+          },
+          {
+            "text": "expo-sqlite",
+            "translation": "база данных на телефоне",
+            "picture": "🗄️"
+          }
+        ],
+        "reading": {
+          "title": "Пароль в блокноте",
+          "lines": [
+            {
+              "text": "Буль сохранил пароль пользователя в AsyncStorage, «чтобы не вводить каждый раз».",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель напомнил: обычное хранилище можно прочитать на взломанном телефоне.",
+              "translation": ""
+            },
+            {
+              "text": "Переделали: пароль не храним вообще, токен в SecureStore, при выходе удаляем.",
+              "translation": ""
+            },
+            {
+              "text": "Буль теперь и свой настоящий пароль не пишет на стикере. Почти.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "storage.js",
+          "code": "import AsyncStorage from '@react-native-async-storage/async-storage';\nimport * as SecureStore from 'expo-secure-store';\n\n// Настройки: обычное хранилище\nexport async function saveSettings(settings) {\n  await AsyncStorage.setItem('settings', JSON.stringify(settings));\n}\nexport async function loadSettings() {\n  const raw = await AsyncStorage.getItem('settings');\n  return raw ? JSON.parse(raw) : { theme: 'light', language: 'ru' };\n}\n\n// Токен: зашифрованное хранилище системы\nexport async function saveToken(token) {\n  await SecureStore.setItemAsync('token', token);\n}\nexport async function getToken() {\n  return SecureStore.getItemAsync('token');        // null, если нет\n}\nexport async function logout() {\n  await SecureStore.deleteItemAsync('token');\n}\n\n// Использование:\n//   await saveSettings({ theme: 'dark', language: 'uz' });\n//   const s = await loadSettings();      → { theme: 'dark', language: 'uz' }\n//   await saveToken(accessTokenFromServer);"
+        }
+      }
+    },
+    {
+      "title": "Возможности телефона",
+      "content": "# Возможности телефона\n\nТелефон умеет больше сайта: камера, место, вибрация, уведомления. Но всё это личное, поэтому система требует **разрешений**.\n\n## Правила разрешений\n\n1. Просите **когда нужно**, а не при запуске.\n2. Сначала своим экраном объясните зачем.\n3. Отказ это нормально: приложение работает дальше, функция просто недоступна.\n4. Просите **только нужное**. Магазины отклоняют приложения с лишними разрешениями.\n\n## Главные модули Expo\n\n| Модуль | Что даёт |\n| --- | --- |\n| `expo-image-picker` | фото из галереи или камеры |\n| `expo-camera` | камера внутри экрана, сканер QR |\n| `expo-location` | координаты |\n| `expo-notifications` | уведомления |\n| `expo-haptics` | вибрация-отклик |\n| `expo-sharing` | «Поделиться» |\n\n## Уведомления\n\n- **Локальные**: приложение само ставит напоминание («Пора учиться, 19:00»).\n- **Push**: сервер отправляет сообщение через сервис Expo, Apple и Google.\n\nНе спамьте: человек отключит уведомления или удалит приложение. Дайте настройки: какие и когда.\n\n## Приватность\n\nФото и место это личные данные. Отправляйте на сервер только нужное, объясните в политике конфиденциальности, не храните дольше необходимого. Геолокацию детей особенно бережём.\n\n## Частые ошибки\n\n- Просить всё при первом запуске.\n- Падать или ломаться при отказе.",
+      "words": [
+        {
+          "word": "разрешение",
+          "translation": "согласие пользователя на доступ",
+          "picture": "✋"
+        },
+        {
+          "word": "геолокация",
+          "translation": "определение места",
+          "picture": "📍"
+        },
+        {
+          "word": "push-уведомление",
+          "translation": "сообщение от сервера на телефон",
+          "picture": "🔔"
+        },
+        {
+          "word": "тактильный отклик",
+          "translation": "лёгкая вибрация",
+          "picture": "📳"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Когда просить разрешение?",
+            "options": [
+              "в момент, когда функция нужна",
+              "при первом запуске всё сразу",
+              "никогда"
+            ],
+            "correct": 0,
+            "explanation": "Вовремя."
+          },
+          {
+            "text": "Что сделать до системного окна?",
+            "options": [
+              "ничего",
+              "закрыть приложение",
+              "объяснить зачем"
+            ],
+            "correct": 2,
+            "explanation": "Честно."
+          },
+          {
+            "text": "Пользователь отказал. Что делать?",
+            "options": [
+              "продолжать работу без этой функции",
+              "спрашивать каждую секунду",
+              "закрыть приложение"
+            ],
+            "correct": 0,
+            "explanation": "Отказ нормален."
+          },
+          {
+            "text": "Какой модуль выбирает фото из галереи?",
+            "options": [
+              "expo-location",
+              "expo-image-picker",
+              "expo-haptics"
+            ],
+            "correct": 1,
+            "explanation": "Фото."
+          },
+          {
+            "text": "Какой модуль даёт координаты?",
+            "options": [
+              "expo-camera",
+              "expo-location",
+              "expo-sharing"
+            ],
+            "correct": 1,
+            "explanation": "Место."
+          },
+          {
+            "text": "Что такое push-уведомление?",
+            "options": [
+              "сообщение от сервера на телефон",
+              "вибрация",
+              "фото"
+            ],
+            "correct": 0,
+            "explanation": "Сервер."
+          },
+          {
+            "text": "Чем опасны лишние разрешения?",
+            "options": [
+              "люди не доверяют, магазины отклоняют",
+              "ускоряют",
+              "ничем"
+            ],
+            "correct": 0,
+            "explanation": "Фонарик."
+          },
+          {
+            "text": "Что даёт expo-haptics?",
+            "options": [
+              "лёгкую вибрацию-отклик",
+              "камеру",
+              "звук"
+            ],
+            "correct": 0,
+            "explanation": "Тактильно."
+          },
+          {
+            "text": "Как не надоесть уведомлениями?",
+            "options": [
+              "дать настройки и не спамить",
+              "отправлять каждый час",
+              "без выключения"
+            ],
+            "correct": 0,
+            "explanation": "Уважение."
+          },
+          {
+            "text": "Как обращаться с фото и местом пользователя?",
+            "options": [
+              "продавать",
+              "как с личными данными: только нужное",
+              "публиковать"
+            ],
+            "correct": 1,
+            "explanation": "Приватность."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Фото профиля",
+          "description": "Добавьте в профиль выбор фото с объяснением перед запросом разрешения и вибрацией при успехе. Добавьте локальное напоминание «Пора учиться» в выбранное время с кнопкой выключения.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "mountains",
+        "hero": "robot",
+        "friend": "globe",
+        "bubble": "Камера, *геолокация*, вибрация, уведомления. Телефон умеет то, *чего нет* у сайта!",
+        "lead": "Используем камеру, геолокацию и уведомления и честно просим разрешения.",
+        "rule": [
+          {
+            "left": "разрешение",
+            "right": "спросить перед доступом"
+          },
+          {
+            "left": "объяснить зачем",
+            "right": "до системного окна"
+          },
+          {
+            "left": "отказ",
+            "right": "приложение продолжает работать"
+          },
+          {
+            "left": "expo-image-picker",
+            "right": "фото и галерея"
+          },
+          {
+            "left": "expo-location",
+            "right": "геолокация"
+          },
+          {
+            "left": "expo-notifications",
+            "right": "уведомления"
+          }
+        ],
+        "note": "Просите разрешение в момент, когда оно нужно, и объясните зачем. «Разрешите камеру, чтобы поставить фото профиля» звучит честно, а просьба при первом запуске пугает.",
+        "examples": [
+          {
+            "text": "expo-camera",
+            "translation": "камера прямо в экране",
+            "picture": "📷"
+          },
+          {
+            "text": "expo-haptics",
+            "translation": "лёгкая вибрация",
+            "picture": "📳"
+          },
+          {
+            "text": "push-уведомления",
+            "translation": "сообщения от сервера",
+            "picture": "🔔"
+          }
+        ],
+        "reading": {
+          "title": "Слишком любопытное приложение",
+          "lines": [
+            {
+              "text": "Глобик открыл новое приложение-фонарик. Оно попросило камеру, контакты, геолокацию и микрофон.",
+              "translation": ""
+            },
+            {
+              "text": "«Фонарику нужны мои контакты?»",
+              "translation": ""
+            },
+            {
+              "text": "Глобик удалил его и рассказал всем в классе.",
+              "translation": ""
+            },
+            {
+              "text": "Когда Глобик делал своё приложение, он просил только нужное и объяснял зачем. Его скачали все, кто слышал историю о фонарике.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "jsx",
+          "file": "Avatar.js",
+          "code": "import { useState } from 'react';\nimport { View, Image, Pressable, Text, Alert } from 'react-native';\nimport * as ImagePicker from 'expo-image-picker';\nimport * as Haptics from 'expo-haptics';\n\nexport default function Avatar() {\n  const [uri, setUri] = useState(null);\n\n  async function pick() {\n    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();\n    if (!perm.granted) {\n      Alert.alert('Нет доступа', 'Разрешите доступ к фото в настройках, если передумаете.');\n      return;\n    }\n    const result = await ImagePicker.launchImageLibraryAsync({\n      mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.7,\n    });\n    if (!result.canceled) {\n      setUri(result.assets[0].uri);\n      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);\n    }\n  }\n\n  return (\n    <View style={{ alignItems: 'center', gap: 10, padding: 20 }}>\n      {uri ? <Image source={{ uri }} style={{ width: 120, height: 120, borderRadius: 60 }} />\n           : <Text style={{ fontSize: 64 }}>🙂</Text>}\n      <Pressable onPress={pick}>\n        <Text style={{ color: '#1668e3', fontWeight: '700' }}>Выбрать фото профиля</Text>\n      </Pressable>\n    </View>\n  );\n}",
+          "output": "Смайлик и ссылка «Выбрать фото профиля».\n\nНажатие:\n  1. система спрашивает доступ к фото\n  2. отказ → окно «Нет доступа…», приложение работает дальше\n  3. разрешение → галерея, обрезка квадратом\n  4. фото появляется кругом, телефон коротко вибрирует"
+        }
+      }
+    },
+    {
+      "title": "PWA: сайт как приложение",
+      "content": "# PWA: сайт как приложение\n\n**PWA** (прогрессивное веб-приложение) это сайт, который можно установить на телефон и открыть как приложение.\n\n## Что нужно\n\n1. **HTTPS**: Vercel даёт сам.\n2. **Манифест**: название, иконки, цвета, `display: standalone`.\n3. **Service worker** (желательно): кэш для быстрой загрузки и офлайна.\n\n## В Next.js\n\nФайл `app/manifest.js` (или `manifest.json` в `public/`), иконки 192 и 512 пикселей в `public/`. Next.js подключит сам. Проверьте в Chrome: DevTools → Lighthouse или Application → Manifest.\n\n## Плюсы\n\n| | PWA | Магазин |\n| --- | --- | --- |\n| публикация | деплой сайта | проверка магазином |\n| обновление | сразу | через магазин |\n| один код | сайт = приложение | отдельный проект |\n| цена | бесплатно | у Apple годовой взнос |\n\n## Минусы\n\n- Меньше доступа к телефону, особенно на iPhone.\n- Нет в магазинах: люди хуже находят.\n- На iPhone установка только через Safari и «На экран Домой».\n- Push-уведомления на iPhone работают только у установленных PWA, с ограничениями.\n\n## Офлайн\n\nService worker хранит копии страниц. Для учёбы удобно: урок, открытый дома, читается в метро. Для Next.js есть готовые пакеты (например, Serwist).\n\n## Вывод для Klevio\n\nСначала PWA: дёшево и быстро. Если понадобятся камера, сложные уведомления, магазины, тогда React Native.\n\n## Частые ошибки\n\n- Иконки не тех размеров.\n- Ждать установку на iPhone так же, как на Android.",
+      "words": [
+        {
+          "word": "PWA",
+          "translation": "прогрессивное веб-приложение",
+          "picture": "🌐"
+        },
+        {
+          "word": "манифест",
+          "translation": "файл с названием и иконками приложения",
+          "picture": "📄"
+        },
+        {
+          "word": "service worker",
+          "translation": "скрипт для кэша и офлайна",
+          "picture": "⚙️"
+        },
+        {
+          "word": "установка",
+          "translation": "добавление на главный экран",
+          "picture": "➕"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Что такое PWA?",
+            "options": [
+              "язык",
+              "игра",
+              "сайт, который ставится как приложение"
+            ],
+            "correct": 2,
+            "explanation": "Без магазина."
+          },
+          {
+            "text": "Что обязательно для PWA?",
+            "options": [
+              "HTTPS",
+              "магазин",
+              "платный хостинг"
+            ],
+            "correct": 0,
+            "explanation": "Безопасно."
+          },
+          {
+            "text": "Что описывает манифест?",
+            "options": [
+              "базу данных",
+              "название, иконки, цвета",
+              "пароли"
+            ],
+            "correct": 1,
+            "explanation": "Файл."
+          },
+          {
+            "text": "Что делает display: standalone?",
+            "options": [
+              "скрывает иконку",
+              "открывает без адресной строки",
+              "красит"
+            ],
+            "correct": 1,
+            "explanation": "Как приложение."
+          },
+          {
+            "text": "Что даёт service worker?",
+            "options": [
+              "кэш и работу офлайн",
+              "дизайн",
+              "вход"
+            ],
+            "correct": 0,
+            "explanation": "Скрипт."
+          },
+          {
+            "text": "Как обновить PWA?",
+            "options": [
+              "переустановкой всем вручную",
+              "задеплоить сайт",
+              "через магазин"
+            ],
+            "correct": 1,
+            "explanation": "Сразу."
+          },
+          {
+            "text": "Как установить PWA на iPhone?",
+            "options": [
+              "из App Store",
+              "Safari, «Поделиться» → «На экран Домой»",
+              "никак"
+            ],
+            "correct": 1,
+            "explanation": "Вручную."
+          },
+          {
+            "text": "Минус PWA?",
+            "options": [
+              "меньше доступа к возможностям телефона",
+              "дорого",
+              "нельзя обновить"
+            ],
+            "correct": 0,
+            "explanation": "Ограничения."
+          },
+          {
+            "text": "Где манифест в Next.js?",
+            "options": [
+              "в .env",
+              "в базе",
+              "app/manifest.js или public/manifest.json"
+            ],
+            "correct": 2,
+            "explanation": "Файл."
+          },
+          {
+            "text": "Чем проверить PWA в Chrome?",
+            "options": [
+              "Lighthouse",
+              "Excel",
+              "Figma"
+            ],
+            "correct": 0,
+            "explanation": "Проверка."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Klevio на телефоне",
+          "description": "Добавьте в Klevio манифест и иконки 192 и 512, задеплойте на Vercel. Установите сайт на телефон (Android и, если есть, iPhone). Проверьте в Lighthouse. Запишите, что работает, а что нет.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "home",
+        "hero": "globe",
+        "friend": "robot",
+        "bubble": "Klevio уже сайт. *Две строчки* настроек, и он ставится на телефон *как приложение*!",
+        "lead": "Превращаем сайт в устанавливаемое приложение без магазинов.",
+        "rule": [
+          {
+            "left": "manifest",
+            "right": "название, иконки, цвет"
+          },
+          {
+            "left": "service worker",
+            "right": "работа офлайн и кэш"
+          },
+          {
+            "left": "HTTPS",
+            "right": "обязательно"
+          },
+          {
+            "left": "установка",
+            "right": "«Добавить на главный экран»"
+          },
+          {
+            "left": "обновление",
+            "right": "сразу, без магазина"
+          },
+          {
+            "left": "ограничения",
+            "right": "меньше доступа к телефону, особенно на iPhone"
+          }
+        ],
+        "note": "Для Klevio PWA это самый быстрый путь на телефоны учеников: сайт уже есть на Vercel, а магазины не нужны.",
+        "examples": [
+          {
+            "text": "app/manifest.js",
+            "translation": "манифест в Next.js",
+            "picture": "📄"
+          },
+          {
+            "text": "Lighthouse",
+            "translation": "проверка PWA в Chrome",
+            "picture": "🔦"
+          },
+          {
+            "text": "display: standalone",
+            "translation": "без адресной строки",
+            "picture": "📱"
+          }
+        ],
+        "reading": {
+          "title": "Приложение за вечер",
+          "lines": [
+            {
+              "text": "Учитель спросил: «Можно Klevio на телефон, как приложение?» Глобик испугался: магазины, проверки, месяцы.",
+              "translation": ""
+            },
+            {
+              "text": "Пиксель добавил манифест и иконки в Next.js и задеплоил на Vercel.",
+              "translation": ""
+            },
+            {
+              "text": "Учитель нажал «Установить». Иконка Klevio появилась рядом с калькулятором.",
+              "translation": ""
+            },
+            {
+              "text": "Глобик спросил: «А обновлять как?» — «Задеплоим сайт, и всё». Глобик решил, что PWA придумали волшебники.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "json",
+          "file": "manifest.json",
+          "code": "{\n  \"name\": \"Klevio — бесплатная учёба\",\n  \"short_name\": \"Klevio\",\n  \"start_url\": \"/\",\n  \"display\": \"standalone\",\n  \"orientation\": \"portrait\",\n  \"background_color\": \"#f5f8ff\",\n  \"theme_color\": \"#1668e3\",\n  \"lang\": \"ru\",\n  \"icons\": [\n    { \"src\": \"/icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" },\n    { \"src\": \"/icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" },\n    { \"src\": \"/icon-maskable.png\", \"sizes\": \"512x512\", \"type\": \"image/png\",\n      \"purpose\": \"maskable\" }\n  ]\n}",
+          "output": "После подключения манифеста:\n\n  Android, Chrome: «Установить приложение»\n  iPhone, Safari: «Поделиться» → «На экран Домой»\n\nНа главном экране иконка Klevio.\nОткрывается на весь экран, без адресной строки браузера."
+        }
+      }
+    },
+    {
+      "title": "Публикация в магазины",
+      "content": "# Публикация в магазины\n\nГотовое приложение нужно **собрать** и **опубликовать**.\n\n## Аккаунты\n\n| Магазин | Взнос | Проверка |\n| --- | --- | --- |\n| Google Play | разовый | от часов до нескольких дней |\n| App Store | ежегодный | обычно 1–3 дня |\n\nТочные суммы и правила смотрите на официальных сайтах: они меняются. Для детских приложений у обоих есть **особые требования**.\n\n## Сборка с EAS\n\nExpo собирает в облаке, даже iPhone-версию без Mac. Команды в примере. Номер версии меняйте в `app.json` перед каждой сборкой.\n\n## Что нужно для страницы\n\n- название и короткое описание;\n- иконка 512 × 512 (Google) и 1024 × 1024 (Apple);\n- скриншоты экранов;\n- **политика конфиденциальности** (ссылка на страницу сайта);\n- возрастной рейтинг и анкета о данных.\n\n## Тестирование\n\n- Google Play: внутреннее и закрытое тестирование;\n- Apple: **TestFlight**.\n\nДайте друзьям, соберите ошибки, потом публикуйте всем.\n\n## Обновления\n\n- новая сборка через магазин для изменений нативной части;\n- `eas update` для исправлений JavaScript сразу на телефоны.\n\n## Почему отказывают\n\nПадает при запуске, лишние разрешения, нет политики, обманчивое описание, чужие логотипы, сбор данных детей без правил.\n\n## Частые ошибки\n\n- Публиковать без тестирования.\n- Забыть увеличить номер версии.",
+      "words": [
+        {
+          "word": "сборка",
+          "translation": "готовый файл приложения",
+          "picture": "📦"
+        },
+        {
+          "word": "модерация",
+          "translation": "проверка магазином",
+          "picture": "🔍"
+        },
+        {
+          "word": "политика конфиденциальности",
+          "translation": "документ о том, какие данные собирает приложение",
+          "picture": "📜"
+        },
+        {
+          "word": "версия",
+          "translation": "номер выпуска 1.0.1",
+          "picture": "🔢"
+        }
+      ],
+      "test": {
+        "timeLimit": 900,
+        "questions": [
+          {
+            "text": "Чем Expo собирает приложение в облаке?",
+            "options": [
+              "EAS Build",
+              "Figma",
+              "Vercel"
+            ],
+            "correct": 0,
+            "explanation": "Сборка."
+          },
+          {
+            "text": "Какой файл нужен для Google Play?",
+            "options": [
+              ".html",
+              ".exe",
+              ".aab"
+            ],
+            "correct": 2,
+            "explanation": "Android."
+          },
+          {
+            "text": "Что обязательно на странице приложения?",
+            "options": [
+              "личный телефон автора",
+              "политика конфиденциальности",
+              "пароль"
+            ],
+            "correct": 1,
+            "explanation": "Данные."
+          },
+          {
+            "text": "Как дать iPhone-приложение друзьям до публикации?",
+            "options": [
+              "никак",
+              "TestFlight",
+              "по почте файлом"
+            ],
+            "correct": 1,
+            "explanation": "Тест."
+          },
+          {
+            "text": "Как быстро исправить опечатку в JS-коде?",
+            "options": [
+              "eas update",
+              "удалить приложение",
+              "новый аккаунт"
+            ],
+            "correct": 0,
+            "explanation": "Без магазина."
+          },
+          {
+            "text": "Что менять перед каждой сборкой?",
+            "options": [
+              "название компании",
+              "язык",
+              "номер версии"
+            ],
+            "correct": 2,
+            "explanation": "1.0.1."
+          },
+          {
+            "text": "Частая причина отказа магазина?",
+            "options": [
+              "красивые скриншоты",
+              "короткое название",
+              "лишние разрешения"
+            ],
+            "correct": 2,
+            "explanation": "Проверка."
+          },
+          {
+            "text": "Нужен ли Mac для сборки iOS через EAS?",
+            "options": [
+              "нет, собирает облако",
+              "да, всегда",
+              "только для Android"
+            ],
+            "correct": 0,
+            "explanation": "Облако."
+          },
+          {
+            "text": "Что отправляет приложение в магазин?",
+            "options": [
+              "eas submit",
+              "npm start",
+              "eas login"
+            ],
+            "correct": 0,
+            "explanation": "Отправка."
+          },
+          {
+            "text": "Есть ли особые правила для детских приложений?",
+            "options": [
+              "да",
+              "только в Google Play",
+              "нет"
+            ],
+            "correct": 0,
+            "explanation": "Бережно."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Подготовка к магазину",
+          "description": "Подготовьте всё для страницы приложения Klevio: название, описание на 80 символов, иконку 512 и 1024, три скриншота из Expo, страницу политики конфиденциальности на сайте. Сделайте пробную сборку eas build для Android (профиль preview) и установите на свой телефон.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "airport",
+        "hero": "robot",
+        "friend": "queen",
+        "bubble": "Сборка, *иконка*, скриншоты, *политика конфиденциальности*. И твоё приложение в Google Play!",
+        "lead": "Как собрать приложение и пройти проверку магазинов.",
+        "rule": [
+          {
+            "left": "EAS Build",
+            "right": "сборка в облаке Expo"
+          },
+          {
+            "left": "AAB",
+            "right": "файл для Google Play"
+          },
+          {
+            "left": "аккаунт разработчика",
+            "right": "Google разовый взнос, Apple ежегодный"
+          },
+          {
+            "left": "страница в магазине",
+            "right": "описание, скриншоты, иконка"
+          },
+          {
+            "left": "политика конфиденциальности",
+            "right": "обязательна"
+          },
+          {
+            "left": "проверка",
+            "right": "несколько дней, бывает отказ"
+          }
+        ],
+        "note": "Начните с внутреннего тестирования: Google Play и TestFlight позволяют дать приложение друзьям до публикации всем.",
+        "examples": [
+          {
+            "text": "Google Play Console",
+            "translation": "кабинет Android-разработчика",
+            "picture": "🤖"
+          },
+          {
+            "text": "App Store Connect",
+            "translation": "кабинет Apple",
+            "picture": "🍏"
+          },
+          {
+            "text": "TestFlight",
+            "translation": "тест iPhone-приложения с друзьями",
+            "picture": "✈️"
+          }
+        ],
+        "reading": {
+          "title": "Отказ",
+          "lines": [
+            {
+              "text": "Копи отправил приложение в магазин. Через три дня: «Отклонено».",
+              "translation": ""
+            },
+            {
+              "text": "Причина: нет политики конфиденциальности и лишнее разрешение на контакты.",
+              "translation": ""
+            },
+            {
+              "text": "Копи убрал разрешение, написал понятную политику, добавил ссылку.",
+              "translation": ""
+            },
+            {
+              "text": "Через два дня приложение опубликовали. Копи понял: магазин не враг, он просто дотошный учитель.",
+              "translation": ""
+            }
+          ]
+        },
+        "figure": {
+          "type": "code",
+          "language": "shell",
+          "file": "терминал",
+          "code": "# 1. Инструмент сборки\nnpm install -g eas-cli\neas login\n\n# 2. Настройка проекта (создаст eas.json)\neas build:configure\n\n# 3. Сборка для Android (файл .aab для Google Play)\neas build --platform android --profile production\n\n# 4. Сборка для iPhone (нужен аккаунт Apple Developer)\neas build --platform ios --profile production\n\n# 5. Отправка в магазин\neas submit --platform android\n\n# Мелкие исправления без новой сборки (только JS-код)\neas update --branch production --message \"Исправил опечатку\"",
+          "output": "eas build показывает ссылку на сборку в облаке Expo.\nЧерез 10–30 минут: готовый файл .aab (Android) или .ipa (iOS).\neas submit загружает его в консоль магазина.\nДальше: заполнить страницу, отправить на проверку."
+        }
+      }
+    },
+    {
+      "title": "Итоговый тест: мобильные приложения",
+      "content": "# Итоговый тест: мобильные приложения\n\nВы прошли путь от «Привет» на телефоне до публикации.\n\n## Карта курса\n\n| Часть | Что внутри | Уроки |\n| --- | --- | --- |\n| 1 | дороги, дизайн, Expo, компоненты, стили, списки, ввод | 1–7 |\n| 2 | навигация, сервер, хранение, возможности телефона | 9–12 |\n| 3 | PWA, магазины | 13–14 |\n\n## Десять привычек\n\n1. Проверять одной рукой на настоящем телефоне.\n2. Главное внизу, нажатие от 48.\n3. Текст только в Text.\n4. Длинные списки в FlatList.\n5. Отклик на каждое нажатие.\n6. Загрузка, ошибка, данные, пусто.\n7. Секреты только на сервере.\n8. Токен в SecureStore, пароль нигде.\n9. Разрешения вовремя и с объяснением.\n10. Тест на друзьях до публикации.\n\n## Для Klevio\n\nСначала PWA (уже сегодня), потом приложение на Expo с тем же API на Render.\n\n## Перед тестом\n\nДвадцать вопросов, три жизни. Удачи!",
+      "words": [
+        {
+          "word": "мобильный разработчик",
+          "translation": "делает приложения для телефонов",
+          "picture": "📱"
+        },
+        {
+          "word": "выпуск",
+          "translation": "публикация версии",
+          "picture": "🚀"
+        },
+        {
+          "word": "отзывы",
+          "translation": "оценки пользователей в магазине",
+          "picture": "⭐"
+        },
+        {
+          "word": "аналитика",
+          "translation": "данные о том, как пользуются приложением",
+          "picture": "📊"
+        }
+      ],
+      "test": {
+        "timeLimit": 1800,
+        "questions": [
+          {
+            "text": "На чём пишут в React Native?",
+            "options": [
+              "JavaScript и React",
+              "Dart",
+              "Swift"
+            ],
+            "correct": 0,
+            "explanation": "Знакомо."
+          },
+          {
+            "text": "Что такое PWA?",
+            "options": [
+              "сайт, который ставится как приложение",
+              "нативное приложение",
+              "игра"
+            ],
+            "correct": 0,
+            "explanation": "Без магазина."
+          },
+          {
+            "text": "Где удобнее главная кнопка?",
+            "options": [
+              "в верхнем углу",
+              "мелко в центре",
+              "внизу"
+            ],
+            "correct": 2,
+            "explanation": "Палец."
+          },
+          {
+            "text": "Чем открыть проект на телефоне при разработке?",
+            "options": [
+              "Блокнотом",
+              "Expo Go",
+              "почтой"
+            ],
+            "correct": 1,
+            "explanation": "QR."
+          },
+          {
+            "text": "Что вместо div в React Native?",
+            "options": [
+              "View",
+              "Div",
+              "Text"
+            ],
+            "correct": 0,
+            "explanation": "Контейнер."
+          },
+          {
+            "text": "Направление View по умолчанию?",
+            "options": [
+              "row",
+              "grid",
+              "column"
+            ],
+            "correct": 2,
+            "explanation": "Столбик."
+          },
+          {
+            "text": "Как написать размер шрифта?",
+            "options": [
+              "size 16px",
+              "font-size: 16px",
+              "fontSize: 16"
+            ],
+            "correct": 2,
+            "explanation": "Объект."
+          },
+          {
+            "text": "Чем показать 1000 строк?",
+            "options": [
+              "ScrollView",
+              "FlatList",
+              "1000 View вручную"
+            ],
+            "correct": 1,
+            "explanation": "Видимое."
+          },
+          {
+            "text": "Какой ключ элемента списка лучше?",
+            "options": [
+              "индекс",
+              "id из базы",
+              "случайный каждый раз"
+            ],
+            "correct": 1,
+            "explanation": "Стабильный."
+          },
+          {
+            "text": "Как скрыть пароль в поле?",
+            "options": [
+              "secureTextEntry",
+              "opacity 0",
+              "hidden"
+            ],
+            "correct": 0,
+            "explanation": "Точки."
+          },
+          {
+            "text": "Что такое стек экранов?",
+            "options": [
+              "список уроков",
+              "экраны рядом",
+              "экраны стопкой, назад снимает верхний"
+            ],
+            "correct": 2,
+            "explanation": "Тарелки."
+          },
+          {
+            "text": "Что такое экран в expo-router?",
+            "options": [
+              "стиль",
+              "файл в папке app",
+              "картинка"
+            ],
+            "correct": 1,
+            "explanation": "Файлы."
+          },
+          {
+            "text": "Какие состояния у загрузки?",
+            "options": [
+              "вход, выход, сон",
+              "меню, игра, конец",
+              "загрузка, ошибка, данные"
+            ],
+            "correct": 2,
+            "explanation": "Плюс пусто."
+          },
+          {
+            "text": "Что такое localhost на телефоне?",
+            "options": [
+              "сам телефон",
+              "Render",
+              "ваш компьютер"
+            ],
+            "correct": 0,
+            "explanation": "Осторожно."
+          },
+          {
+            "text": "Можно ли класть секретный ключ API в приложение?",
+            "options": [
+              "если в стилях",
+              "нет",
+              "да"
+            ],
+            "correct": 1,
+            "explanation": "Сервер."
+          },
+          {
+            "text": "Где хранить токен входа?",
+            "options": [
+              "в тексте",
+              "SecureStore",
+              "AsyncStorage"
+            ],
+            "correct": 1,
+            "explanation": "Зашифровано."
+          },
+          {
+            "text": "Когда просить разрешение на камеру?",
+            "options": [
+              "когда функция нужна, с объяснением",
+              "никогда",
+              "при запуске"
+            ],
+            "correct": 0,
+            "explanation": "Вовремя."
+          },
+          {
+            "text": "Что обязательно для PWA?",
+            "options": [
+              "Swift",
+              "HTTPS и манифест",
+              "магазин"
+            ],
+            "correct": 1,
+            "explanation": "Сайт."
+          },
+          {
+            "text": "Как дать iPhone-приложение друзьям до публикации?",
+            "options": [
+              "TestFlight",
+              "по почте",
+              "никак"
+            ],
+            "correct": 0,
+            "explanation": "Тест."
+          },
+          {
+            "text": "Частая причина отказа магазина?",
+            "options": [
+              "лишние разрешения или нет политики конфиденциальности",
+              "короткое описание",
+              "красивая иконка"
+            ],
+            "correct": 0,
+            "explanation": "Правила."
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "title": "Моё приложение",
+          "description": "Сделайте маленькое законченное приложение на Expo (словарь, трекер привычек или Klevio-лайт): 3 экрана, список, ввод, данные с сервера или из хранилища, тема. Дайте пяти друзьям через Expo Go, соберите отзывы и выпустите версию 1.0.1.",
+          "maxScore": 10
+        }
+      ],
+      "visual": {
+        "scene": "finish",
+        "hero": "robot",
+        "friend": "queen",
+        "bubble": "Пятнадцать уроков! Экраны, навигация, *сервер*, хранилище, *камера*, PWA и магазины!",
+        "lead": "Двадцать вопросов по всему курсу.",
+        "rule": [
+          {
+            "left": "основа",
+            "right": "Expo, компоненты, стили"
+          },
+          {
+            "left": "списки и ввод",
+            "right": "FlatList, TextInput, useState"
+          },
+          {
+            "left": "навигация",
+            "right": "стек и вкладки"
+          },
+          {
+            "left": "данные",
+            "right": "три состояния, токен"
+          },
+          {
+            "left": "телефон",
+            "right": "разрешения, хранение"
+          },
+          {
+            "left": "выпуск",
+            "right": "PWA и магазины"
+          }
+        ],
+        "note": "Представляйте, что держите телефон в одной руке, а интернет то есть, то нет. Ответы найдутся быстрее.",
+        "examples": [
+          {
+            "text": "15 уроков",
+            "translation": "и своё приложение",
+            "picture": "🏆"
+          },
+          {
+            "text": "Expo Go",
+            "translation": "тест на телефоне",
+            "picture": "📲"
+          },
+          {
+            "text": "PWA",
+            "translation": "Klevio на телефоне сегодня",
+            "picture": "🌐"
+          }
+        ],
+        "reading": {
+          "title": "Первый отзыв",
+          "lines": [
+            {
+              "text": "Глобик опубликовал маленькое приложение-словарь. Первый отзыв: одна звезда. «Шрифт мелкий».",
+              "translation": ""
+            },
+            {
+              "text": "Глобик расстроился, потом увеличил шрифт и выпустил 1.0.1.",
+              "translation": ""
+            },
+            {
+              "text": "Тот же человек исправил отзыв на пять звёзд: «Услышали!»",
+              "translation": ""
+            },
+            {
+              "text": "Глобик понял, что отзыв это подсказка, а не оценка за четверть.",
+              "translation": ""
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
