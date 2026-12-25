@@ -5,7 +5,20 @@ import styles from './WordsBlock.module.css';
 
 const SHORT_TEXT = /^[\dA-Za-z✕<>=+]{1,4}$/; // «12» или «we» вместо эмодзи
 
+const PHOTO = /^img:([a-z0-9-]{1,12})$/; // «img:leopard» — фото из public/world/photos
+const FLAG = /^flag:([a-z]{2,3}(?:-[a-z]{2,3})?)$/; // «flag:uz» — флаг из public/flags
+
 export function WordPicture({ picture }) {
+  const photo = picture?.match(PHOTO);
+  if (photo) {
+    // Настоящее фото из public/world/photos: животные, планеты. Авторы — в блоке «Фото в уроке»
+    return <img className={styles.photo} src={`/world/photos/${photo[1]}.jpg`} alt="" loading="lazy" />;
+  }
+  const flag = picture?.match(FLAG);
+  if (flag) {
+    // Флаг рисунком, а не эмодзи: на Windows эмодзи флагов показываются буквами
+    return <img className={styles.flag} src={`/flags/${flag[1]}.svg`} alt="" loading="lazy" />;
+  }
   return (
     picture && (
       <span

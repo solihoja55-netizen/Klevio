@@ -112,3 +112,34 @@ button.word:hover {
   margin: 14px 0 0;
   color: var(--soft);
 }
+
+/* Флаг страны: картинка 4 × 3 с тонкой рамкой, чтобы белые флаги не сливались с фоном */
+.flag {
+  width: 88px;
+  height: 66px;
+  margin-bottom: 9px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line);
+  object-fit: cover;
+}
+
+/* «Выучи»: карточек больше, чем терминов, поэтому они чуть шире */
+.learn {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.learn .word > strong {
+  font-size: 18px;
+  hyphens: auto;
+}
+
+/* Фото в карточке «Выучи»: 4 × 3, обрезано по центру */
+.photo {
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: #0b1530;
+  object-fit: cover;
+}

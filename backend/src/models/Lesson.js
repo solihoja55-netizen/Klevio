@@ -24,6 +24,8 @@ const visualSchema = new Schema(
     letters: { type: [String], default: undefined },
     // Рисунок или код: { type: "grid", rows, … }. У каждого вида свои поля, их проверяет lessonFigureValidator
     figure: Schema.Types.Mixed,
+    // Глобус, путешествие, опыты и фото уроков «Знаний о мире». Поля проверяет lessonWorldValidator
+    world: Schema.Types.Mixed,
     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
     reading: {
       title: String,
