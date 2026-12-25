@@ -6,6 +6,7 @@ import { httpsUrl, makeUpdateSchema, NOT_JSON, objectId, pagination } from './co
 import { lessonFigureSchema } from './lessonFigureValidator.js';
 import { lessonWorldSchema } from './lessonWorldValidator.js';
 import { createTestSchema } from './testValidator.js';
+import { TRAINER_KEYS } from '../utils/trainers.js';
 
 // Пример: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 const FEN = /^([1-8pnbrqkPNBRQK]{1,8}\/){7}[1-8pnbrqkPNBRQK]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
@@ -61,6 +62,8 @@ const visual = z.object(
     letters: list(line('Буква', 4), 'Буквы', 60).optional(),
     figure: lessonFigureSchema.optional(), // рисунок или окно с кодом
     world: lessonWorldSchema.optional(), // глобус, путешествие, опыты, фото — «Знания о мире»
+    // Тренажёры «Развития мышления»: ['schulte', 'stroop']. Не больше двух в уроке
+    trainers: z.array(z.enum(TRAINER_KEYS, 'Неизвестный тренажёр'), 'Тренажёры').max(2, 'Не больше двух тренажёров').optional(),
     examples: list(
       z.object(
         { text: line('Пример', 200), translation: visualTranslation, picture },

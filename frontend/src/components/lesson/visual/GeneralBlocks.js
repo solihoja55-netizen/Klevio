@@ -1,5 +1,6 @@
 import { useLocale } from '@/context/LocaleContext';
 import { PhotoCredits, photoKeys, WorldFacts, WorldHero, WorldInteractive, WorldMapQuiz, WorldPlanetGame } from '../world/WorldBlocks';
+import { TrainerBlock } from '../trainer/TrainerBlock';
 import { Block } from './Block';
 import { CodeWindow } from './CodeWindow';
 import { ExamplesBlock } from './ExamplesBlock';
@@ -16,7 +17,7 @@ const FIRST = new Set(['tour', 'planets']);
 
 // Блоки урока обычного курса, например арифметики. Объяснение здесь главное, поэтому оно
 // открыто и стоит сразу после правила. В уроках IT перед ним окно с кодом, в «Знаниях о
-// мире» — глобус, планетарий или опыт. Озвучки нет
+// мире» — глобус, планетарий или опыт, в «Развитии мышления» после него тренажёр. Озвучки нет
 export function GeneralBlocks({ lesson, contentLang, speech }) {
   const { ui, fill } = useLocale();
   const t = ui.lesson.visual;
@@ -55,6 +56,7 @@ export function GeneralBlocks({ lesson, contentLang, speech }) {
   }
   if (live && !FIRST.has(world.mode)) wide('live', <WorldInteractive world={world} lessonId={id} number={next()} />);
   if (world?.mode === 'planets' && world.planets?.length === 8) wide('game', <WorldPlanetGame world={world} lessonId={id} number={next()} />);
+  if (visual.trainers?.length) wide('trainer', <TrainerBlock number={next()} trainers={visual.trainers} lessonId={id} />);
   if (isLearn) wide('learn', <LearnBlock key={id} number={next()} words={words} />);
   const examplesNumber = next();
   blocks.push(
