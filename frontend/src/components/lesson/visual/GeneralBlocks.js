@@ -1,5 +1,6 @@
 import { useLocale } from '@/context/LocaleContext';
 import { PhotoCredits, photoKeys, WorldFacts, WorldHero, WorldInteractive, WorldMapQuiz, WorldPlanetGame } from '../world/WorldBlocks';
+import { CalcBlock } from '../calc/CalcBlock';
 import { TrainerBlock } from '../trainer/TrainerBlock';
 import { Block } from './Block';
 import { CodeWindow } from './CodeWindow';
@@ -17,7 +18,8 @@ const FIRST = new Set(['tour', 'planets']);
 
 // Блоки урока обычного курса, например арифметики. Объяснение здесь главное, поэтому оно
 // открыто и стоит сразу после правила. В уроках IT перед ним окно с кодом, в «Знаниях о
-// мире» — глобус, планетарий или опыт, в «Развитии мышления» после него тренажёр. Озвучки нет
+// мире» — глобус, планетарий или опыт, в «Развитии мышления» после него тренажёр, в «Бизнесе и
+// финансах» — калькулятор. Озвучки нет
 export function GeneralBlocks({ lesson, contentLang, speech }) {
   const { ui, fill } = useLocale();
   const t = ui.lesson.visual;
@@ -57,6 +59,7 @@ export function GeneralBlocks({ lesson, contentLang, speech }) {
   if (live && !FIRST.has(world.mode)) wide('live', <WorldInteractive world={world} lessonId={id} number={next()} />);
   if (world?.mode === 'planets' && world.planets?.length === 8) wide('game', <WorldPlanetGame world={world} lessonId={id} number={next()} />);
   if (visual.trainers?.length) wide('trainer', <TrainerBlock number={next()} trainers={visual.trainers} lessonId={id} />);
+  if (visual.calculator) wide('calc', <CalcBlock key={id} number={next()} calculator={visual.calculator} />);
   if (isLearn) wide('learn', <LearnBlock key={id} number={next()} words={words} />);
   const examplesNumber = next();
   blocks.push(
@@ -72,10 +75,13 @@ export function GeneralBlocks({ lesson, contentLang, speech }) {
     );
   }
   if (world?.mapQuiz?.length) wide('quiz', <WorldMapQuiz world={world} lessonId={id} number={next()} />);
-  wide(
-    'reading',
-    <ReadingBlock number={next()} reading={visual.reading} friend={visual.friend} contentLang={contentLang} speech={speech} />,
-  );
+  // Истории нет в уроках «Бизнеса и финансов»
+  if (visual.reading?.lines?.length) {
+    wide(
+      'reading',
+      <ReadingBlock number={next()} reading={visual.reading} friend={visual.friend} contentLang={contentLang} speech={speech} />,
+    );
+  }
   if (photos.length) wide('photos', <PhotoCredits number={next()} keys={photos} />);
 
   return (

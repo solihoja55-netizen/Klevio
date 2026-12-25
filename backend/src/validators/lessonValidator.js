@@ -3,6 +3,7 @@ import { HEROES } from '../models/User.js';
 import { SCENES } from '../utils/visualOptions.js';
 import { createAssignmentSchema } from './assignmentValidator.js';
 import { httpsUrl, makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
+import { lessonCalculatorSchema } from './lessonCalcValidator.js';
 import { lessonFigureSchema } from './lessonFigureValidator.js';
 import { lessonWorldSchema } from './lessonWorldValidator.js';
 import { createTestSchema } from './testValidator.js';
@@ -64,6 +65,7 @@ const visual = z.object(
     world: lessonWorldSchema.optional(), // глобус, путешествие, опыты, фото — «Знания о мире»
     // Тренажёры «Развития мышления»: ['schulte', 'stroop']. Не больше двух в уроке
     trainers: z.array(z.enum(TRAINER_KEYS, 'Неизвестный тренажёр'), 'Тренажёры').max(2, 'Не больше двух тренажёров').optional(),
+    calculator: lessonCalculatorSchema.optional(), // калькулятор «Бизнеса и финансов»
     examples: list(
       z.object(
         { text: line('Пример', 200), translation: visualTranslation, picture },
@@ -72,6 +74,7 @@ const visual = z.object(
       'Примеры',
       6,
     ),
+    // Истории для чтения может не быть: в уроках «Бизнеса и финансов» её нет
     reading: z.object(
       {
         title: line('Название текста', 100),
@@ -85,7 +88,7 @@ const visual = z.object(
         ),
       },
       'Чтение: { title, lines }',
-    ),
+    ).optional(),
   },
   'Укажите оформление урока',
 );

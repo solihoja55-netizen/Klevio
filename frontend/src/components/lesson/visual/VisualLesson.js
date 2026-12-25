@@ -27,6 +27,7 @@ export function VisualLesson({ lesson, position }) {
   const contentLang = getContentLang({ ...course, contentLocale: lesson.contentLocale });
   const letters = getLetters(lesson);
   const hasLetters = letters.length > 0;
+  const hasReading = Boolean(visual.reading?.lines?.length); // истории может не быть
   const speech = useSpeech(course.track);
   const { background, color } = HERO_THEMES[visual.hero];
 
@@ -63,14 +64,16 @@ export function VisualLesson({ lesson, position }) {
             {hasLetters && <AlphabetBlock letters={letters} lang={lang} speech={speech} />}
             <ExamplesBlock visual={visual} lang={lang} speech={speech} />
             {words.length > 0 && <WordsBlock words={words} lang={lang} speech={speech} />}
-            <ReadingBlock
-              reading={visual.reading}
-              friend={visual.friend}
-              lang={lang}
-              contentLang={contentLang}
-              speech={speech}
-            />
-            {lang && <ListeningBlock lines={visual.reading.lines} speech={speech} />}
+            {hasReading && (
+              <ReadingBlock
+                reading={visual.reading}
+                friend={visual.friend}
+                lang={lang}
+                contentLang={contentLang}
+                speech={speech}
+              />
+            )}
+            {lang && hasReading && <ListeningBlock lines={visual.reading.lines} speech={speech} />}
           </div>
         ) : (
           <GeneralBlocks lesson={lesson} contentLang={contentLang} speech={speech} />
