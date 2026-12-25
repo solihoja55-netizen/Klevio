@@ -36,7 +36,12 @@ export function VisualTab({ draft: { title, visual }, change, course }) {
   }
 
   const edit = (changes) => change({ visual: { ...visual, ...changes } });
-  const editReading = (changes) => edit({ reading: { ...visual.reading, ...changes } });
+  // Истории может не быть. Пустую историю не сохраняем: сервер её не примет
+  const reading = visual.reading ?? { title: '', lines: [] };
+  const editReading = (changes) => {
+    const next = { ...reading, ...changes };
+    edit({ reading: next.title.trim() || next.lines.length ? next : undefined });
+  };
 
   return (
     <>
@@ -100,13 +105,13 @@ export function VisualTab({ draft: { title, visual }, change, course }) {
         <h2>{t.reading}</h2>
         <Input
           label={t.readingTitle}
-          value={visual.reading.title}
+          value={reading.title}
           onChange={(event) => editReading({ title: event.target.value })}
           maxLength={100}
         />
         <Rows
           settings={LINES}
-          rows={visual.reading.lines}
+          rows={reading.lines}
           onChange={(lines) => editReading({ lines })}
         />
       </section>

@@ -86,6 +86,10 @@ function trimAll(value) {
   if (Array.isArray(value)) {
     return value.map(trimAll);
   }
+  // Числа и true в калькуляторе или рисунке и пустые места не трогаем
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, trimAll(item)]));
 }
 
@@ -138,13 +142,13 @@ export function findErrors(draft) {
   return errors;
 }
 
-// Пустым может быть только перевод: он нужен не в каждом курсе
+// Пустым может быть только перевод: он нужен не в каждом курсе. Истории (reading) может не быть совсем
 function isVisualFilled({ bubble, lead, note, rule, examples, reading }) {
   return (
-    [bubble, lead, note, reading.title].every(Boolean) &&
+    [bubble, lead, note].every(Boolean) &&
     rule.every(({ left, right }) => left && right) &&
     examples.every(({ text, picture }) => text && picture) &&
-    reading.lines.every(({ text }) => text)
+    (!reading || (Boolean(reading.title) && reading.lines.every(({ text }) => text)))
   );
 }
 

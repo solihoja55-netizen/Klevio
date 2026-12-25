@@ -91,7 +91,7 @@ klevio/
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
-        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
+        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). calc/ — biznes kalkulyatori (CalcBlock.js, valyutalar currencies.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
@@ -148,7 +148,7 @@ Kurs qoidalari:
 - `country` va `flag` faqat tillarda bor, `chess` da `null`. Ularni `track` bo'yicha backend qo'yadi.
 - Kursni `published` qilish uchun: tavsif, kamida bitta dars, birinchi darsda matn va test (`readinessService.js`). `published` kursdan bularni olib tashlab bo'lmaydi.
 - Dars muharriri darsni, testni va vazifalarni bitta so'rovda saqlaydi. `lessons.version` har o'zgarishda oshadi: dars boshqa joyda o'zgargan bo'lsa, 409 `LESSON_CHANGED`. Saqlanmagan o'zgarishlar brauzerda turadi (`lib/lessonDraft.js`).
-- `lessons.visual` — dars sahifasining bezagi (namuna: `design/lesson.html`): `scene`, `hero`, `friend`, `bubble`, `lead`, `rule`, `note`, `examples`, `reading`. `null` bo'lsa, dars oddiy matn ko'rinishida chiqadi. Sahnalar ro'yxati ikki joyda va bir xil bo'lishi kerak: `utils/visualOptions.js` va frontend'dagi `components/lesson/scenes/index.js`. Muharrir so'rovida `visual` kelmasa, bezak o'zgarmaydi; uni faqat `visual: null` olib tashlaydi.
+- `lessons.visual` — dars sahifasining bezagi (namuna: `design/lesson.html`): `scene`, `hero`, `friend`, `bubble`, `lead`, `rule`, `note`, `examples`, `reading` (majburiy emas, bo'lmasa o'qish bloki chiqmaydi). `null` bo'lsa, dars oddiy matn ko'rinishida chiqadi. Sahnalar ro'yxati ikki joyda va bir xil bo'lishi kerak: `utils/visualOptions.js` va frontend'dagi `components/lesson/scenes/index.js`. Muharrir so'rovida `visual` kelmasa, bezak o'zgarmaydi; uni faqat `visual: null` olib tashlaydi.
 - Til kursining o'z fonlari bo'lishi mumkin: sahna nomi o'sha, rasm esa kurs `track` i bo'yicha tanlanadi (`TRACK_SCENES`, `scenes/index.js`). Hozir `es` va `fr` bor (15 tadan, namuna: `design/lesson-spain.html`, `design/lesson-france.html`). Til papkasida yo'q sahna umumiy ro'yxatdan olinadi. Yangi til uchun `scenes/de/` kabi papka va `TRACK_SCENES` ga bitta qator kifoya, baza va server o'zgarmaydi.
 - O'quvchi uchun shaxmat — darajasiz bitta kurs: `track: chess`, `level: A0` (`onlyStudentCourses`, `courseService.js`). Boshqa shaxmat darajalari bazada qoladi, ularni faqat admin ko'radi.
 - Shaxmat kursi tanlanganda menyuda «Учёба» o'rnida «Шахматы» turadi: Уроки, С компьютером, Вдвоём, Задачи. Partiya `sessionStorage` da saqlanadi (`hooks/useChessGame.js`), shuning uchun vkladka almashganda yo'qolmaydi. Kompyuter yurishini Web Worker hisoblaydi (`lib/chess/botWorker.js`). Partiya uchun olmos berilmaydi.
@@ -159,6 +159,8 @@ Kurs qoidalari:
 - `track` yo'q kurs darsi (`GeneralBlocks.js`, namuna: `design/lesson-math.html`): qoida, rasm va ochiq tushuntirish, misollar, «Термины», o'qish. Ovoz yo'q.
 - Arxivdagi darsni o'quvchi ko'rmaydi va u foizda sanalmaydi, lekin olmos, urinish va eslatmalar bazada qoladi. O'quvchi uchun dars so'ralganda doim `notArchived()` qo'shiladi (`models/Lesson.js`).
 - `visual.trainers` — darsdagi trenajyorlar, ko'pi bilan 2 ta, masalan `['schulte']`. Majburiy emas, tushuntirishdan keyin chiqadi.
+- `visual.calculator` — «Biznes va moliya» darsidagi kalkulyator, majburiy emas: `title`, `fields` (1–6 ta: `key`, `label`, `value`, `kind`: `money | percent | number`, `step`, `min`, `max`), `results` (1–8 ta: `label`, `expr`, `format`, `big`, `tone`, `when`), `bar`, `note`. Trenajyordan keyin chiqadi (`CalcBlock.js`), `lessonCalcValidator.js` tekshiradi. Formulalar `eval` siz hisoblanadi: `calcExpr.js` ikki joyda (`backend/src/utils` va `frontend/src/lib`) va bir xil bo'lishi kerak.
+- Kalkulyator valyutasi brauzerda saqlanadi: `localStorage`, kalit `klevio-currency`, odatda `UZS`. Darsda pul (`value`, `min`, `max`) so'mda yoziladi. Boshqa valyutada misol sonlari yaxlitlanadi, bu almashuv kursi emas.
 - `visual.letters` — darsdagi harflar ro'yxati, majburiy emas. Qoidadan keyin «Буквы урока» bloki chiqadi, harf 20 tadan ko'p bo'lsa — «Весь алфавит».
 - A0–C1 kodlari faqat bazada va admin panelida. O'quvchiga «Испанский · Я новичок» ko'rinadi: kurs nomini `getName` (`lib/locale.js`), dars nomini `getStudentTitle` (`utils/translations.js`) almashtiradi. Daraja nomlari lug'atda: `category.languageLevels`.
 - Ovoz (`lib/speech.js`, `hooks/useSpeech.js`) brauzerning `speechSynthesis` i orqali ishlaydi va sahifadan chiqqanda to'xtaydi. Chet tilidagi matn `lang` bilan belgilanadi (`lib/language.js`).

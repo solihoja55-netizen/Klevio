@@ -29,9 +29,12 @@ const visualSchema = new Schema(
     // Тренажёры уроков «Развития мышления», например ['schulte']
     trainers: { type: [String], default: undefined },
     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
+    // Калькулятор «Бизнеса и финансов»: поля и формулы. Их проверяет lessonCalcValidator
+    calculator: Schema.Types.Mixed,
+    // Истории может не быть. default: undefined — иначе у такого урока появится пустая история
     reading: {
-      title: String,
-      lines: [new Schema(translated, { _id: false })],
+      type: new Schema({ title: String, lines: [new Schema(translated, { _id: false })] }, { _id: false }),
+      default: undefined,
     },
   },
   { _id: false },
