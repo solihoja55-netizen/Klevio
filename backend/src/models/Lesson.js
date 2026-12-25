@@ -26,6 +26,8 @@ const visualSchema = new Schema(
     figure: Schema.Types.Mixed,
     // Глобус, путешествие, опыты и фото уроков «Знаний о мире». Поля проверяет lessonWorldValidator
     world: Schema.Types.Mixed,
+    // Тренажёры уроков «Развития мышления», например ['schulte']
+    trainers: { type: [String], default: undefined },
     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
     reading: {
       title: String,

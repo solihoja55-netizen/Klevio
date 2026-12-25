@@ -600,6 +600,15 @@
       "mapQuizTitle": "Test yourself on the globe",
       "credits": "Photos in this lesson",
       "creditsNote": "Photos from Wikimedia Commons. NASA images are public domain; the others are under free Creative Commons licences."
+    },
+    "trainer": {
+      "title": "Trainer",
+      "rules": "Finish a game: +{play} 💎. New record: +{record} 💎. Each trainer gives up to 3 game rewards and 3 record rewards per day.",
+      "guest": "Sign in to earn diamonds and save your records.",
+      "record": "New record! 🏆",
+      "earned": "+{amount} 💎",
+      "noReward": "No more rewards for this trainer today, but you can keep practising.",
+      "left": "Left today: {plays} for games, {records} for records."
     }
   },
   "test": {
@@ -926,7 +935,8 @@
       "test": "テスト",
       "purchase": "購入",
       "puzzle": "今日のチェス問題",
-      "admin": "残高の変更"
+      "admin": "残高の変更",
+      "trainer": "Thinking trainer"
     },
     "reasonsWithTitle": {
       "test": "テスト：{title}",
@@ -1049,7 +1059,8 @@
     "NOTHING_TO_CHANGE": "変更はありません",
     "REPEATED_OPTIONS": "The options must be different",
     "NO_SUCH_OPTION": "There is no such option",
-    "NOT_ZERO": "The number cannot be 0"
+    "NOT_ZERO": "The number cannot be 0",
+    "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again."
   },
   "names": {
     "Языки": "語学",

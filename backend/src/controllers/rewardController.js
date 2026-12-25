@@ -1,5 +1,6 @@
 import * as puzzleService from '../services/puzzleService.js';
 import * as rewardService from '../services/rewardService.js';
+import * as trainerService from '../services/trainerService.js';
 import { getMyTasks as getTasks } from '../services/taskService.js';
 
 export async function getDaily(req, res) {
@@ -24,4 +25,12 @@ export function listPuzzles(req, res) {
 
 export async function getMyTasks(req, res) {
   res.json({ data: await getTasks(req.user._id) });
+}
+
+export async function getTrainers(req, res) {
+  res.json({ data: await trainerService.getMyTrainers(req.user._id) });
+}
+
+export async function saveTrainerResult(req, res) {
+  res.json({ data: await trainerService.saveResult(req.user._id, req.body) });
 }
