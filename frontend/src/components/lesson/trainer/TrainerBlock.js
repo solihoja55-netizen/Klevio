@@ -8,7 +8,7 @@ import { mountTrainer } from './engine';
 import styles from './TrainerBlock.module.css';
 
 // Тренажёр в уроке «Развития мышления». Игру рисует engine.js, а здесь мы
-// отправляем результат на сервер: он сам решает, начислять ли алмазы
+// сообщаем серверу о начале игры и о результате: он сам считает время и решает, начислять ли алмазы
 export function TrainerBlock({ number, trainers, lessonId }) {
   const { ui, fill, getErrorText } = useLocale();
   const t = ui.lesson.trainer;
@@ -21,13 +21,22 @@ export function TrainerBlock({ number, trainers, lessonId }) {
 
   useEffect(() => {
     const host = ref.current;
-    async function onResult(trainer, score) {
+    // Гостю номер игры не нужен: его результат не сохраняем
+    async function onStart(trainer) {
+      if (latest.current.status !== 'user') {
+        return null;
+      }
+      const { data } = await api('POST', '/rewards/trainers/start', { trainer });
+      return data.sessionId;
+    }
+    async function onResult(trainer, score, game) {
       const { t: text, fill: put, getErrorText: errorText, status: who, refresh: update } = latest.current;
       if (who !== 'user') {
         return text.guest;
       }
       try {
-        const { data } = await api('POST', '/rewards/trainers', { trainer, score });
+        const sessionId = await game;
+        const { data } = await api('POST', '/rewards/trainers', { trainer, sessionId, score });
         if (data.earned > 0) {
           update?.();
         }
@@ -48,7 +57,7 @@ export function TrainerBlock({ number, trainers, lessonId }) {
     const stops = trainers.map((key) => {
       const box = document.createElement('div');
       host.append(box);
-      return mountTrainer(box, key, onResult);
+      return mountTrainer(box, key, { onStart, onResult });
     });
     return () => {
       stops.forEach((stop) => stop());

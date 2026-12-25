@@ -1,6 +1,7 @@
 // Тренажёры раздела «Развитие мышления». Обычный JavaScript без React.
 // Тексты лежат в texts.json: это содержание урока, а не надписи интерфейса.
-// каждый тренажёр сам рисует себя в host. В конце игры он вызывает report(счёт),
+// каждый тренажёр сам рисует себя в host. В начале игры он вызывает start(): с этого
+// момента время считает сервер. В конце вызывает report(счёт),
 // а компонент отправляет результат на сервер и показывает, сколько алмазов начислено.
 // mountTrainer возвращает функцию, которая останавливает все таймеры
 
@@ -82,6 +83,7 @@ function knights(ctx) {
       const ch = el('div', 'tk-choice');
       [X.s13, X.s14].forEach((t, k) => {
         const x = btn(t, '', () => {
+          if (task === 0 && pick[0] === null && pick[1] === null) ctx.start();
           pick[i] = k === 0;
           [...ch.children].forEach((c) => c.classList.remove('on'));
           x.classList.add('on');
@@ -131,7 +133,7 @@ function pairs(ctx) {
       c.setAttribute('aria-label', X.s29);
       c.onclick = () => {
         if (lock || c.classList.contains('up')) return;
-        if (!t0) t0 = Date.now();
+        if (!t0) { t0 = Date.now(); ctx.start(); }
         c.classList.add('up');
         open.push([c, e]);
         if (open.length < 2) return;
@@ -166,6 +168,7 @@ function sequence(ctx) {
   const E = ['🐱', '☂️', '🐘', '🍎', '🚀', '📖', '🐧', '⛸️', '🍉', '🎈', '🦒', '🎻'];
   let len = 5;
   function show() {
+    ctx.start();
     const seq = shuffle(E).slice(0, len);
     body.innerHTML = '';
     const row = el('div', 'tk-seq');
@@ -228,7 +231,7 @@ function schulte(ctx) {
     shuffle([...Array(25)].map((_, i) => i + 1)).forEach((n) => {
       const c = btn(String(n), 'tk-cell', () => {
         if (n !== next) { c.classList.add('miss'); ctx.later(() => c.classList.remove('miss'), 300); return; }
-        if (n === 1) { t0 = Date.now(); stop = ctx.every(() => { tm.textContent = fmt(Date.now() - t0); }, 100); }
+        if (n === 1) { t0 = Date.now(); ctx.start(); stop = ctx.every(() => { tm.textContent = fmt(Date.now() - t0); }, 100); }
         c.classList.add('hit');
         next++;
         out.textContent = next <= 25 ? f(X.s47, next) : '';
@@ -258,6 +261,7 @@ function stroop(ctx) {
     body.innerHTML = '';
     let k = 0, err = 0, color = 0;
     const t0 = Date.now();
+    ctx.start();
     const word = el('div', 'tk-word');
     const out = el('p', 'tk-out', X.s60);
     const g = el('div', 'tk-choice tk-colors');
@@ -338,7 +342,7 @@ function magic(ctx) {
     [1, 2, 3, 4, 6, 7, 8, 9, '⌫'].forEach((n) => pad.append(btn(String(n), '', () => {
       if (done) return;
       if (sel == null) { out.textContent = X.s77; return; }
-      if (!t0) t0 = Date.now();
+      if (!t0) { t0 = Date.now(); ctx.start(); }
       if (n === '⌫') cells[sel] = 0;
       else { const was = cells.indexOf(n); if (was >= 0) cells[was] = 0; cells[sel] = n; }
       out.className = 'tk-out';
@@ -380,6 +384,7 @@ function facts(ctx) {
     const out = el('p', 'tk-out', '');
     const ch = el('div', 'tk-choice');
     [[X.s99, 1], [X.s100, 0]].forEach(([t, v]) => ch.append(btn(t, '', () => {
+      if (i === 0) ctx.start();
       const ok = v === q[i][1];
       if (ok) score++;
       out.className = 'tk-out ' + (ok ? 'good' : 'bad');
@@ -409,6 +414,7 @@ function analogies(ctx) {
   let q, i, score, t0, stop = () => {}, over = false;
   function start() {
     q = shuffle(A).slice(0, 10); i = 0; score = 0; t0 = Date.now(); over = false;
+    ctx.start();
     stop();
     stop = ctx.every(() => {
       const left = 60 - Math.floor((Date.now() - t0) / 1000);
@@ -455,6 +461,7 @@ function reading(ctx) {
     body.innerHTML = '';
     body.append(el('div', 'tk-text', T));
     t0 = Date.now();
+    ctx.start();
     bar.innerHTML = '';
     bar.append(btn(X.s185, 'tk-main', stop));
   }
@@ -519,6 +526,7 @@ function series(ctx) {
     const out = el('p', 'tk-out', ' ');
     const ch = el('div', 'tk-choice');
     q.opts.forEach((o) => ch.append(btn(String(o), '', () => {
+      if (task === 0) ctx.start();
       const ok = o === q.ans;
       if (ok) right++;
       task++;
@@ -585,6 +593,7 @@ function cube(ctx) {
     const out = el('p', 'tk-out', f(X.s207, task + 1, ROUND, right));
     const ch = el('div', 'tk-choice');
     [[X.s208, true], [X.s209, false]].forEach(([t, v]) => ch.append(btn(t, '', () => {
+      if (task === 0) ctx.start();
       const ok = v === good;
       if (ok) right++;
       task++;
@@ -603,18 +612,24 @@ function cube(ctx) {
 const TRAINERS = { knights, pairs, sequence, schulte, stroop, magic, facts, analogies, reading, series, cube };
 export const TRAINER_KEYS = Object.keys(TRAINERS);
 
-// onResult(ключ, счёт) возвращает Promise с текстом о награде (или null)
-export function mountTrainer(host, key, onResult) {
+// onStart(ключ) возвращает Promise с номером игры на сервере.
+// onResult(ключ, счёт, Promise с номером игры) возвращает Promise с текстом о награде (или null)
+export function mountTrainer(host, key, { onStart, onResult }) {
   const timers = new Set();
   let reward = null;
+  let game = null; // Promise с номером текущей игры
   const ctx = {
     host,
     later(fn, ms) { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); },
     every(fn, ms) { const id = setInterval(fn, ms); timers.add(id); return () => { clearInterval(id); timers.delete(id); }; },
+    start() {
+      game = onStart(key);
+      game.catch(() => {}); // об ошибке скажем в конце игры, когда отправим результат
+    },
     report(score) {
       reward = reward || host.querySelector('.tk-reward');
       const line = reward;
-      Promise.resolve(onResult(key, score)).then((text) => {
+      Promise.resolve(onResult(key, score, game)).then((text) => {
         if (!line || !text) return;
         line.hidden = false;
         line.textContent = text;

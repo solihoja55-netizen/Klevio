@@ -1,4 +1,6 @@
+import mongoose from 'mongoose';
 import { TrainerRecord } from '../models/TrainerRecord.js';
+import { TrainerSession } from '../models/TrainerSession.js';
 import { AppError } from '../utils/AppError.js';
 import { dayKey, nextDay } from '../utils/day.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
@@ -6,10 +8,12 @@ import { runInTransaction } from '../utils/runInTransaction.js';
 import {
   isBetter,
   isPassed,
+  isPossible,
   PLAY_REWARD,
   PLAYS_PER_DAY,
   RECORD_REWARD,
   RECORDS_PER_DAY,
+  SESSION_MS,
   TRAINER_KEYS,
   TRAINERS,
 } from '../utils/trainers.js';
@@ -39,17 +43,54 @@ export async function getMyTrainers(userId) {
   };
 }
 
-// Результат игры. Начисляет +2 за пройденную игру (3 раза в день)
-// и +5 за новый рекорд (3 раза в день). Всё сохраняется в одной транзакции
-export async function saveResult(userId, { trainer, score }) {
-  const { min, max } = TRAINERS[trainer];
-  if (score < min || score > max) {
+// Ученик начал игру: запоминаем время на сервере
+export async function startGame(userId, { trainer }) {
+  const session = await TrainerSession.create({ userId, trainer, startedAt: new Date() });
+  return { sessionId: session.id };
+}
+
+// Отмечает игру использованной и возвращает, сколько миллисекунд она шла.
+// Чужая, законченная, старая или начатая в другом тренажёре игра не найдётся
+async function finishGame(userId, { sessionId, trainer }, now, session) {
+  const game = await TrainerSession.findOneAndUpdate(
+    {
+      _id: sessionId,
+      userId,
+      trainer,
+      used: false,
+      startedAt: mongoose.trusted({ $gte: new Date(now.getTime() - SESSION_MS) }),
+    },
+    { used: true },
+    { session },
+  );
+  if (!game) {
+    throw new AppError(409, 'GAME_NOT_ACTIVE', 'Эта игра уже закончена. Начните новую');
+  }
+  return now.getTime() - game.startedAt.getTime();
+}
+
+function assertPossible(isOk) {
+  if (!isOk) {
     throw new AppError(400, 'IMPOSSIBLE_RESULT', 'Такой результат невозможен');
   }
+}
 
-  const day = dayKey(new Date());
+// Результат игры. За пройденную игру начисляет +2, а если это ещё и рекорд, то +5.
+// Каждая награда не больше 3 раз в день. Всё сохраняется в одной транзакции
+export async function saveResult(userId, { trainer, sessionId, score: sentScore }) {
+  assertPossible(isPossible(trainer, sentScore));
+
+  const now = new Date();
+  const day = dayKey(now);
   try {
     return await runInTransaction(async (session) => {
+      const gameTime = await finishGame(userId, { sessionId, trainer }, now, session);
+      const { minTime, isTimed } = TRAINERS[trainer];
+      assertPossible(gameTime >= minTime);
+      // Время из браузера меньше, чем на сервере: верим серверу
+      const score = isTimed ? Math.max(sentScore, gameTime) : sentScore;
+      assertPossible(isPossible(trainer, score));
+
       const record =
         (await TrainerRecord.findOne({ userId, trainer }).session(session)) ??
         new TrainerRecord({ userId, trainer });
@@ -57,8 +98,10 @@ export async function saveResult(userId, { trainer, score }) {
         Object.assign(record, { day, plays: 0, records: 0 });
       }
 
-      const isRecord = isBetter(trainer, score, record.best);
-      const getsPlay = isPassed(trainer, score) && record.plays < PLAYS_PER_DAY;
+      const isBest = isBetter(trainer, score, record.best);
+      const passed = isPassed(trainer, score);
+      const isRecord = isBest && passed; // слабый результат запоминаем, но рекордом не считаем
+      const getsPlay = passed && record.plays < PLAYS_PER_DAY;
       const getsRecord = isRecord && record.records < RECORDS_PER_DAY;
       let earned = 0;
       let diamonds = null;
@@ -79,7 +122,7 @@ export async function saveResult(userId, { trainer, score }) {
           session,
         );
       }
-      if (isRecord) {
+      if (isBest) {
         record.best = score;
       }
       await record.save({ session });
