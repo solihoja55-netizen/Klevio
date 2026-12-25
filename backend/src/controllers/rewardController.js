@@ -31,6 +31,10 @@ export async function getTrainers(req, res) {
   res.json({ data: await trainerService.getMyTrainers(req.user._id) });
 }
 
+export async function startTrainer(req, res) {
+  res.status(201).json({ data: await trainerService.startGame(req.user._id, req.body) });
+}
+
 export async function saveTrainerResult(req, res) {
   res.json({ data: await trainerService.saveResult(req.user._id, req.body) });
 }

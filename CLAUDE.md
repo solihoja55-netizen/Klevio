@@ -91,7 +91,7 @@ klevio/
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
-        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
+        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
@@ -128,7 +128,9 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | progress | userId + courseId (unique), completedLessons, startedAt |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, purchase, admin), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, purchase, admin), sourceId, comment, key (unique) |
+| trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
+| trainerSessions | userId, trainer, startedAt (TTL indeks, 1 soat), used |
 | shopItems | type (frame, background, badge, hat, eyes, neck), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
 | purchases | userId + itemId (unique), price, createdAt |
 | auditLogs | adminId, action, target { type, id, name }, fields, details, createdAt |
@@ -156,6 +158,7 @@ Kurs qoidalari:
 - `visual.figure` — matematika darsining rasmi, majburiy emas: `type` va shu turning maydonlari (`lessonFigureValidator.js`, uni `LessonFigure.js` chizadi).
 - `track` yo'q kurs darsi (`GeneralBlocks.js`, namuna: `design/lesson-math.html`): qoida, rasm va ochiq tushuntirish, misollar, «Термины», o'qish. Ovoz yo'q.
 - Arxivdagi darsni o'quvchi ko'rmaydi va u foizda sanalmaydi, lekin olmos, urinish va eslatmalar bazada qoladi. O'quvchi uchun dars so'ralganda doim `notArchived()` qo'shiladi (`models/Lesson.js`).
+- `visual.trainers` — darsdagi trenajyorlar, ko'pi bilan 2 ta, masalan `['schulte']`. Majburiy emas, tushuntirishdan keyin chiqadi.
 - `visual.letters` — darsdagi harflar ro'yxati, majburiy emas. Qoidadan keyin «Буквы урока» bloki chiqadi, harf 20 tadan ko'p bo'lsa — «Весь алфавит».
 - A0–C1 kodlari faqat bazada va admin panelida. O'quvchiga «Испанский · Я новичок» ko'rinadi: kurs nomini `getName` (`lib/locale.js`), dars nomini `getStudentTitle` (`utils/translations.js`) almashtiradi. Daraja nomlari lug'atda: `category.languageLevels`.
 - Ovoz (`lib/speech.js`, `hooks/useSpeech.js`) brauzerning `speechSynthesis` i orqali ishlaydi va sahifadan chiqqanda to'xtaydi. Chet tilidagi matn `lang` bilan belgilanadi (`lib/language.js`).
@@ -198,6 +201,9 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
 - Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi. Masala `/learn/chess` da, shaxmat kursida esa «Задачи» vkladkasida ochiladi. Qolgan 29 tasi mashq uchun, olmossiz.
+- Trenajyorlar (`utils/trainers.js`, 11 ta): o'tilgan o'yin uchun 2 olmos, o'tilgan o'yindagi yangi rekord uchun yana 5 olmos. Har bir trenajyorda kuniga ko'pi bilan 3 ta o'yin va 3 ta rekord mukofoti. O'yin `pass` chegarasiga yetsa, o'tilgan hisoblanadi (`isPassed`). Kuchsiz natija `best` ga yoziladi, lekin mukofot berilmaydi.
+- Trenajyor vaqtini server hisoblaydi: o'yin boshida `POST /rewards/trainers/start` sessiya ochadi, natija `sessionId` bilan keladi. Sessiya o'ziniki, shu trenajyorniki, ishlatilmagan va 30 daqiqadan eski bo'lmasligi kerak, aks holda 409 `GAME_NOT_ACTIVE`. Bitta sessiya — bitta natija. O'yin `minTime` dan tez tugasa, 400 `IMPOSSIBLE_RESULT`. `schulte`, `stroop` va `magic` da serverdagi vaqt yuborilgan natijadan katta bo'lsa, serverniki yoziladi.
+- Trenajyordagi to'g'ri javoblar sonini brauzer yuboradi, server faqat chegaralar va vaqtni tekshiradi.
 - `earned` hech qachon kamaymaydi, `balance` 0 dan kichik bo'lmaydi.
 - Reyting `diamonds.earned` bo'yicha: dunyo, davlat, viloyat. Xarid reytingni pasaytirmaydi.
 - Do'kon faqat olmosga ishlaydi, haqiqiy pul yo'q.
@@ -253,6 +259,9 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, POST /rewards/daily | kirgan |
 | GET, POST /rewards/puzzle | kirgan |
 | GET /rewards/puzzles | kirgan, mashq masalalari (bugungisiz) |
+| GET /rewards/trainers | kirgan, rekordlar va bugun qolgan mukofotlar |
+| POST /rewards/trainers/start | kirgan, `{ trainer }` → `{ sessionId }` |
+| POST /rewards/trainers | kirgan, `{ trainer, sessionId, score }` |
 | GET /leaderboard?scope=world\|country\|region&page=&limit= | world: hamma, country va region: kirgan |
 | GET /shop/items | hamma |
 | POST /shop/items/:id/buy | kirgan |
