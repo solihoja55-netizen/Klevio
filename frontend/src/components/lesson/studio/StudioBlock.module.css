@@ -64,7 +64,7 @@
 .root :global(.st-draw) { cursor:crosshair }
 .root :global(.st-colors) { display:flex;gap:8px;flex-wrap:wrap }
 .root :global(.st-colors button) { width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e2d8ff;cursor:pointer }
-.root :global(.st-colors button[aria-pressed=true]) { box-shadow:0 0 0 3px var(--st-ink) }
+.root :global(.st-colors button[aria-pressed=true]) { box-shadow:0 0 0 3px var(--ink) }
 .root :global(.st-facts) { display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px }
 .root :global(.st-facts div) { background:var(--st-soft);border-radius:14px;padding:10px;display:grid;gap:2px;text-align:center }
 .root :global(.st-facts b) { font-size:22px }
