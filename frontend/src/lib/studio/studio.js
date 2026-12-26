@@ -15,7 +15,7 @@ let cleanups = [];
 
 let uid = 0;
 const el = (tag, attrs = {}, ...kids) => {
-  const svg = ['svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polygon', 'text', 'defs', 'radialGradient', 'linearGradient', 'stop', 'filter', 'feGaussianBlur', 'feTurbulence', 'feColorMatrix', 'feComposite', 'clipPath'].includes(tag);
+  const svg = ['svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'text', 'defs', 'radialGradient', 'linearGradient', 'stop', 'filter', 'feGaussianBlur', 'feTurbulence', 'feColorMatrix', 'feComposite', 'clipPath'].includes(tag);
   const n = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (k === 'on') for (const [e, f] of Object.entries(v)) n.addEventListener(e, f);
