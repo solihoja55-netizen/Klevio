@@ -1,6 +1,7 @@
 import { useLocale } from '@/context/LocaleContext';
 import { PhotoCredits, photoKeys, WorldFacts, WorldHero, WorldInteractive, WorldMapQuiz, WorldPlanetGame } from '../world/WorldBlocks';
 import { CalcBlock } from '../calc/CalcBlock';
+import { StudioBlock } from '../studio/StudioBlock';
 import { TrainerBlock } from '../trainer/TrainerBlock';
 import { Block } from './Block';
 import { CodeWindow } from './CodeWindow';
@@ -60,6 +61,7 @@ export function GeneralBlocks({ lesson, contentLang, speech }) {
   if (world?.mode === 'planets' && world.planets?.length === 8) wide('game', <WorldPlanetGame world={world} lessonId={id} number={next()} />);
   if (visual.trainers?.length) wide('trainer', <TrainerBlock number={next()} trainers={visual.trainers} lessonId={id} />);
   if (visual.calculator) wide('calc', <CalcBlock key={id} number={next()} calculator={visual.calculator} />);
+  if (visual.studio) wide('studio', <StudioBlock key={id} number={next()} studio={visual.studio} />);
   if (isLearn) wide('learn', <LearnBlock key={id} number={next()} words={words} />);
   const examplesNumber = next();
   blocks.push(

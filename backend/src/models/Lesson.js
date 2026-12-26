@@ -31,6 +31,7 @@ const visualSchema = new Schema(
     examples: [new Schema({ ...translated, picture: String }, { _id: false })],
     // Калькулятор «Бизнеса и финансов»: поля и формулы. Их проверяет lessonCalcValidator
     calculator: Schema.Types.Mixed,
+    studio: Schema.Types.Mixed, // «Мастерская» урока дизайна, проверяется lessonStudioValidator
     // Истории может не быть. default: undefined — иначе у такого урока появится пустая история
     reading: {
       type: new Schema({ title: String, lines: [new Schema(translated, { _id: false })] }, { _id: false }),

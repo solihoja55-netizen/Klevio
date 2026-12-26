@@ -5,6 +5,7 @@ import { createAssignmentSchema } from './assignmentValidator.js';
 import { httpsUrl, makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
 import { lessonCalculatorSchema } from './lessonCalcValidator.js';
 import { lessonFigureSchema } from './lessonFigureValidator.js';
+import { lessonStudioSchema } from './lessonStudioValidator.js';
 import { lessonWorldSchema } from './lessonWorldValidator.js';
 import { createTestSchema } from './testValidator.js';
 import { TRAINER_KEYS } from '../utils/trainers.js';
@@ -66,6 +67,7 @@ const visual = z.object(
     // Тренажёры «Развития мышления»: ['schulte', 'stroop']. Не больше двух в уроке
     trainers: z.array(z.enum(TRAINER_KEYS, 'Неизвестный тренажёр'), 'Тренажёры').max(2, 'Не больше двух тренажёров').optional(),
     calculator: lessonCalculatorSchema.optional(), // калькулятор «Бизнеса и финансов»
+    studio: lessonStudioSchema.optional(), // «Мастерская» «Дизайна и творчества»
     examples: list(
       z.object(
         { text: line('Пример', 200), translation: visualTranslation, picture },
