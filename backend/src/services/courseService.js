@@ -73,6 +73,15 @@ function emptyList({ page, limit }) {
   return { courses: [], meta: { page, limit, total: 0, pages: 0 } };
 }
 
+// Сколько уроков в каждом курсе, без архивных: Map «id курса → число»
+async function countLessons(courses) {
+  const counts = await Lesson.aggregate([
+    { $match: { courseId: { $in: courses.map(({ _id }) => _id) }, isArchived: { $ne: true } } },
+    { $group: { _id: '$courseId', count: { $sum: 1 } } },
+  ]);
+  return new Map(counts.map(({ _id, count }) => [String(_id), count]));
+}
+
 // Каталог для всех: скрытых курсов нет
 export async function listPublicCourses({ page, limit, ...query }, locale) {
   const filter = await buildFilter(visibleToStudents(), query);
@@ -88,9 +97,13 @@ export async function listPublicCourses({ page, limit, ...query }, locale) {
       .limit(limit),
     Course.countDocuments(filter),
   ]);
+  const lessonCounts = await countLessons(courses);
 
   return {
-    courses: courses.map((course) => translate(course, locale)),
+    courses: courses.map((course) => ({
+      ...translate(course, locale),
+      lessonCount: lessonCounts.get(String(course._id)) ?? 0,
+    })),
     meta: { page, limit, total, pages: Math.ceil(total / limit) },
   };
 }

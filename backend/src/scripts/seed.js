@@ -1,6 +1,6 @@
 // Запуск: npm run seed
 // Создаёт разделы, курсы и товары магазина. Запускать можно много раз: копий не будет.
-// В том, что уже есть, меняет только две вещи: добавляет курсу значок, если его нет,
+// В том, что уже есть, меняет только три вещи: добавляет курсу значок и предмет, если их нет,
 // и заменяет старого героя knight на queen
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
@@ -101,12 +101,15 @@ async function seedGeneralCourses() {
     const { _id: categoryId } = await Category.findOne({ slug });
     total += courses.length;
 
-    for (const [title, icon] of courses) {
+    for (const [title, icon, subject = null] of courses) {
       if (await Course.exists({ categoryId, title })) {
-        // Значок, который выбрал админ, не меняем
+        // Значок и предмет, которые выбрал админ, не меняем
         await Course.updateOne({ categoryId, title, icon: null }, { icon });
+        if (subject) {
+          await Course.updateOne({ categoryId, title, subject: null }, { subject });
+        }
       } else {
-        await createCourse({ categoryId, title, icon, level: 'beginner', status: 'soon' });
+        await createCourse({ categoryId, title, icon, subject, level: 'beginner', status: 'soon' });
         created += 1;
       }
     }

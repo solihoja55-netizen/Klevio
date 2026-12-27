@@ -17,6 +17,7 @@ import { CourseCardBig } from './CourseCardBig';
 import styles from './CourseView.module.css';
 import { FirstLessons } from './FirstLessons';
 import { Flag, hasFlag } from './Flag';
+import { getSubjectHref } from './subjects';
 
 export function CourseView({ id }) {
   const { ui, getErrorText, getName } = useLocale();
@@ -49,12 +50,16 @@ export function CourseView({ id }) {
   return <CourseContent course={course} />;
 }
 
-// Куда вернуться из курса: в раздел, а у языков ещё и к нужному языку
-function getBack({ category, track }, locale) {
+// Куда вернуться из курса: в раздел, а у языков ещё и к нужному языку.
+// Если у курса есть предмет — к курсам этого предмета
+function getBack({ category, track, subject }, locale) {
   const { ui, getName } = locale;
   const t = ui.course;
   if (!category) {
     return { href: '/courses', text: t.toCatalog };
+  }
+  if (subject) {
+    return { href: getSubjectHref(category.slug, subject), text: getName(subject) };
   }
   const query = hasFlag(track) ? `?track=${track}` : '';
   return { href: `/categories/${category.slug}${query}`, text: getName(category.name) };

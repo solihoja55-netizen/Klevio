@@ -11,6 +11,8 @@ const courseSchema = new Schema(
     description: { type: String, default: '' },
     // Значок на карточке, эмодзи. У языков и шахмат null: там есть флаг и уровень
     icon: { type: String, default: null },
+    // Предмет внутри раздела, например «Физика». null — курс стоит в разделе сам по себе
+    subject: { type: String, default: null },
     // Направление: код языка или chess. У обычных курсов null
     track: { type: String, enum: [...TRACK_CODES, null], default: null },
     level: { type: String, enum: ALL_LEVELS, required: true },
