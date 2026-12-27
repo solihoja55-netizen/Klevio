@@ -304,24 +304,24 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 
 ## Katalog
 
-10 bo'lim: Tillar, Maktab darslari, Fanlar va imtihonlar, Matematika, Shaxmat, IT, Tafakkurni rivojlantirish, Dunyo haqida bilim, Biznes va moliya, Dizayn va ijod.
+10 bo'lim: Tillar, Tabiiy fanlar, Fanlar va imtihonlar, Matematika, Shaxmat, IT, Tafakkurni rivojlantirish, Dunyo haqida bilim, Biznes va moliya, Dizayn va ijod.
 
 Har bir bo'limning o'z qahramoni bor. U bo'lim kartochkasida va shu bo'limdagi har bir kursda turadi:
 
 | `slug` | Bo'lim | Qahramon (`hero`) | Ismi | Kurslar |
 | --- | --- | --- | --- | --- |
 | languages | Tillar | book | Клёви | 30 |
-| school | Maktab darslari | flask | Буль | 9 |
-| science | Fanlar va imtihonlar | atom | Атомик | 8 |
-| math | Matematika | calc | Плюсик | 4 |
+| school | Tabiiy fanlar | flask | Буль | 23 |
+| science | Fanlar va imtihonlar | atom | Атомик | 7 |
+| math | Matematika | calc | Плюсик | 3 |
 | chess | Shaxmat | queen | Гамбит | 1 (bazada 6) |
 | it | IT | robot | Пиксель | 14 |
 | thinking | Tafakkurni rivojlantirish | bulb | Лампик | 9 |
-| world | Dunyo haqida bilim | globe | Глобик | 10 |
+| world | Dunyo haqida bilim | globe | Глобик | 11 |
 | business | Biznes va moliya | pig | Копи | 10 |
 | design | Dizayn va ijod | paint | Мазок | 9 |
 
-Til va shaxmatdan boshqa 73 ta kursda `icon` (emoji) bor, ro'yxati `scripts/generalCourses.js` da. Til va shaxmat kurslarida `icon: null`.
+Til va shaxmatdan boshqa 86 ta kursda `icon` (emoji) bor, ro'yxati `scripts/generalCourses.js` da. Til va shaxmat kurslarida `icon: null`.
 
 Tillar (5 ta, har birida 6 daraja, A0–C1):
 
