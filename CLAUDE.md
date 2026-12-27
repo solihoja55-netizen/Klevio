@@ -119,7 +119,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
-| courses | categoryId, title, description, icon, track, level, status, country, flag |
+| courses | categoryId, title, description, icon, subject, track, level, status, country, flag |
 | lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, order, version, isArchived, importHash |
 | tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
@@ -145,6 +145,7 @@ Kurs qoidalari:
 
 - `track` — kurs yo'nalishi: `en | es | fr | de | ru | chess`. Oddiy kurslarda `null`.
 - `track + level` juftligi takrorlanmaydi. `track` yo'q kurslarga bu qoida tegishli emas.
+- `subject` — bo'lim ichidagi fan (masalan, «Физика»), majburiy emas. Bo'lim sahifasida avval fanlar kartochkalari chiqadi, fan `?subject=` orqali ochiladi. Fanlar tartibi va belgilari: `frontend/src/lib/subjects.json`. Fan ichida kurslar yaratilgan tartibda turadi (`createdAt`). Bor kurslarga `scripts/setSubjects.js` yozadi.
 - `country` va `flag` faqat tillarda bor, `chess` da `null`. Ularni `track` bo'yicha backend qo'yadi.
 - Kursni `published` qilish uchun: tavsif, kamida bitta dars, birinchi darsda matn va test (`readinessService.js`). `published` kursdan bularni olib tashlab bo'lmaydi.
 - Dars muharriri darsni, testni va vazifalarni bitta so'rovda saqlaydi. `lessons.version` har o'zgarishda oshadi: dars boshqa joyda o'zgargan bo'lsa, 409 `LESSON_CHANGED`. Saqlanmagan o'zgarishlar brauzerda turadi (`lib/lessonDraft.js`).
@@ -242,7 +243,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | PUT /users/me/equipment | kirgan |
 | GET /locations | hamma |
 | GET /categories | hamma |
-| GET /courses?search=&names=&category=&track=&level=&page=&limit= (`names` — tarjimasi qidiruvga mos kelgan asl nomlar) | hamma |
+| GET /courses?search=&names=&category=&track=&level=&page=&limit= (`names` — tarjimasi qidiruvga mos kelgan asl nomlar; javobda `lessonCount` ham bor) | hamma |
 | GET /courses/:id | hamma |
 | POST /courses/:id/enroll | kirgan |
 | GET /courses/:id/progress, /courses/:id/words | kursni boshlagan |

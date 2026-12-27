@@ -99,9 +99,9 @@ async function removeCourses(slug, categoryId) {
 }
 
 async function addCourses(slug, categoryId) {
-  for (const [title, icon] of ADDED[slug] ?? []) {
+  for (const [title, icon, subject = null] of ADDED[slug] ?? []) {
     if (!(await Course.exists({ categoryId, title }))) {
-      await createCourse({ categoryId, title, icon, level: 'beginner', status: 'soon' });
+      await createCourse({ categoryId, title, icon, subject, level: 'beginner', status: 'soon' });
       report.created.push(`${slug}: «${title}»`);
     }
   }

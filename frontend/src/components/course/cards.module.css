@@ -34,6 +34,10 @@
   transform: none;
 }
 
+.muted .closed {
+  filter: grayscale(1);
+}
+
 .name {
   font-size: 18px;
   font-weight: 900;

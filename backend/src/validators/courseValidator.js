@@ -28,6 +28,14 @@ export const createCourseSchema = z.object(
       .max(16, 'Значок не длиннее 16 символов')
       .nullable()
       .optional(),
+    // Пустая строка из формы — предмета нет
+    subject: z
+      .string('Предмет должен быть строкой')
+      .trim()
+      .max(50, 'Предмет не длиннее 50 символов')
+      .transform((value) => value || null)
+      .nullable()
+      .optional(),
     track: track.nullable().optional(),
     level,
     status: status.optional(),

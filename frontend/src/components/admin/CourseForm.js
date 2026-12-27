@@ -9,6 +9,7 @@ import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
+import SUBJECTS from '@/lib/subjects.json';
 import styles from './Admin.module.css';
 import { ErrorText, useConfirm } from './ConfirmDialog';
 import { OriginalNote, TranslationNotice } from './TranslationNotice';
@@ -99,6 +100,19 @@ function GeneralFields({ course }) {
         placeholder={ui.admin.courses.chooseCategory}
         options={options}
       />
+      <Input
+        label={t.subject}
+        name="subject"
+        hint={t.subjectHint}
+        defaultValue={course.subject ?? ''}
+        maxLength={50}
+        list="subjects"
+      />
+      <datalist id="subjects">
+        {SUBJECTS.map(({ name }) => (
+          <option key={name} value={name} />
+        ))}
+      </datalist>
       <Select
         label={t.level}
         name="level"
