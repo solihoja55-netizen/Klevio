@@ -14,7 +14,7 @@ import { GENERAL_COURSES } from './generalCourses.js';
 
 const categories = [
   { slug: 'languages', name: 'Языки', icon: '🌐' },
-  { slug: 'school', name: 'Школьные предметы', icon: '🎒' },
+  { slug: 'school', name: 'Естественные науки', icon: '🧪' },
   { slug: 'science', name: 'Науки и экзамены', icon: '🔬' },
   { slug: 'math', name: 'Математика', icon: '📐' },
   { slug: 'chess', name: 'Шахматы', icon: '♟️' },
