@@ -1,6 +1,8 @@
 // Запуск: npm run update-lessons -- english-a0
 // Приводит уроки курса к файлу из backend/content и сохраняет прогресс учеников.
 // Без --yes только показывает план. --force заменяет и уроки, изменённые в админ-панели.
+// --by-order сопоставляет уроки по номеру, а не по названию: нужен, если в файле изменились названия.
+// Число уроков в файле и в курсе должно совпадать, иначе курс не меняется.
 // Группы english-all, spanish-all, french-all, german-all и russian-all обновляют все файлы языка,
 // каждый курс в своей транзакции.
 // Обычные курсы: arithmetic, math-all (весь раздел) и courses-all (все)
@@ -42,11 +44,16 @@ try {
   const args = process.argv.slice(2);
   const flags = args.filter((arg) => arg.startsWith('--'));
   const [name] = args.filter((arg) => !arg.startsWith('--'));
-  const unknown = flags.find((flag) => !['--yes', '--force'].includes(flag));
+  const unknown = flags.find((flag) => !['--yes', '--force', '--by-order'].includes(flag));
   if (unknown) {
-    throw new Error(`Нет такого ключа: ${unknown}. Есть --yes и --force`);
+    throw new Error(`Нет такого ключа: ${unknown}. Есть --yes, --force и --by-order`);
   }
   const isDryRun = !flags.includes('--yes');
+  const options = {
+    isDryRun,
+    force: flags.includes('--force'),
+    byOrder: flags.includes('--by-order'),
+  };
 
   // Сначала проверяем все файлы и только потом подключаемся к базе
   const files = [];
@@ -56,12 +63,21 @@ try {
 
   await connectDB();
   for (const file of files) {
-    printPlan(await updateLessons(file, { isDryRun, force: flags.includes('--force') }));
+    const plan = await updateLessons(file, options);
+    if (!plan.steps) {
+      console.log(`\n${plan.title}: в курсе и в файле разное число уроков, ничего не изменено`);
+      continue;
+    }
+    printPlan(plan);
+    if (!isDryRun) {
+      const updated = plan.steps.filter(({ action }) => action === 'update').length;
+      console.log(`${plan.title}: обновлено уроков: ${updated}`);
+    }
   }
   console.log(
     isDryRun
       ? `\nЭто только план, в базе ничего не изменено. Записать: npm run update-lessons -- ${args.join(' ')} --yes`
-      : '\nГотово, всё записано',
+      : '\nГотово',
   );
 } catch (error) {
   console.error('Ошибка:', error.message);
