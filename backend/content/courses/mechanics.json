@@ -4904,7 +4904,7 @@
             {
               "type": "polygon",
               "attrs": {
-                "points": "40,200 280,200 280,{200-240*sin(ang*0.01745)/cos(ang*0.01745)}",
+                "points": "40,200 280,200 280,{200-240*sin(ang)/cos(ang)}",
                 "fill": "#c9b38a"
               }
             },
@@ -4912,11 +4912,11 @@
               "type": "rect",
               "attrs": {
                 "x": "{210-if(ang>=17,40,0)}",
-                "y": "{176-(170-if(ang>=17,40,0))*sin(ang*0.01745)/cos(ang*0.01745)}",
+                "y": "{176-(170-if(ang>=17,40,0))*sin(ang)/cos(ang)}",
                 "w": "34",
                 "h": "24",
                 "fill": "#8a5a2b",
-                "transform": "rotate({-ang} {227-if(ang>=17,40,0)} {200-(187-if(ang>=17,40,0))*sin(ang*0.01745)/cos(ang*0.01745)})"
+                "transform": "rotate({-ang} {227-if(ang>=17,40,0)} {200-(187-if(ang>=17,40,0))*sin(ang)/cos(ang)})"
               }
             },
             {
@@ -4934,12 +4934,12 @@
           "show": [
             {
               "label": "Скатывающая сила (на 1 кг), Н",
-              "expr": "9.8*sin(ang*0.01745)",
+              "expr": "9.8*sin(ang)",
               "format": "decimal"
             },
             {
               "label": "Трение (на 1 кг), Н",
-              "expr": "0.3*9.8*cos(ang*0.01745)",
+              "expr": "0.3*9.8*cos(ang)",
               "format": "decimal"
             }
           ],
