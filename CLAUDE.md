@@ -316,13 +316,13 @@ Har bir bo'limning o'z qahramoni bor. U bo'lim kartochkasida va shu bo'limdagi h
 | science | Fanlar va imtihonlar | atom | Атомик | 7 |
 | math | Matematika | calc | Плюсик | 3 |
 | chess | Shaxmat | queen | Гамбит | 1 (bazada 6) |
-| it | IT | robot | Пиксель | 14 |
+| it | IT | robot | Пиксель | 19 |
 | thinking | Tafakkurni rivojlantirish | bulb | Лампик | 9 |
 | world | Dunyo haqida bilim | globe | Глобик | 11 |
 | business | Biznes va moliya | pig | Копи | 10 |
 | design | Dizayn va ijod | paint | Мазок | 9 |
 
-Til va shaxmatdan boshqa 86 ta kursda `icon` (emoji) bor, ro'yxati `scripts/generalCourses.js` da. Til va shaxmat kurslarida `icon: null`.
+Til va shaxmatdan boshqa 91 ta kursda `icon` (emoji) bor, ro'yxati `scripts/generalCourses.js` da. Til va shaxmat kurslarida `icon: null`.
 
 Tillar (5 ta, har birida 6 daraja, A0–C1):
 
