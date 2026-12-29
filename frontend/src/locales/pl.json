@@ -22,8 +22,7 @@
     "loading": "Ładowanie…",
     "offline": "Brak połączenia z serwerem",
     "retry": "Ponów",
-    "cabinet": "Panel ucznia",
-    "language": "Nauka języka"
+    "cabinet": "Panel ucznia"
   },
   "footer": {
     "about": "Bezpłatna platforma do nauki"
@@ -125,107 +124,530 @@
       "text": "Bez rejestracji, to tylko rozgrzewka.",
       "heroes": "Bohaterowie",
       "wrong": "Niestety nie. Spróbuj ponownie.",
+      "done": "Wszystkie pytania za tobą!",
+      "score": "Dobrze za pierwszym razem: {count} z {total}",
+      "restart": "Zacznij od nowa",
       "questions": {
-        "book": {
-          "text": "Jak po angielsku jest „książka”?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Dobrze! Book to ja."
-        },
-        "calc": {
-          "text": "Ile to jest 7 × 8?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Dobrze, 56. Szybko liczysz!"
-        },
-        "queen": {
-          "text": "Ile pól ma szachownica?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Dobrze, 8 razy 8 to 64."
-        },
-        "robot": {
-          "text": "Co odpowiada za wygląd strony internetowej?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Dobrze! CSS to kolory, czcionki i odstępy."
-        },
-        "flask": {
-          "text": "Jakim gazem oddychamy, żeby żyć?",
-          "options": [
-            "Hel",
-            "Tlen",
-            "Wodór"
-          ],
-          "correct": 1,
-          "explanation": "Dobrze, to tlen, O₂."
-        },
-        "atom": {
-          "text": "Która planeta jest najbliżej Słońca?",
-          "options": [
-            "Merkury",
-            "Mars",
-            "Ziemia"
-          ],
-          "correct": 0,
-          "explanation": "Dobrze, to Merkury."
-        },
-        "bulb": {
-          "text": "Dokończ ciąg: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Dobrze! Każda liczba jest dwa razy większa."
-        },
-        "globe": {
-          "text": "Który ocean jest największy?",
-          "options": [
-            "Spokojny",
-            "Atlantycki",
-            "Indyjski"
-          ],
-          "correct": 0,
-          "explanation": "Dobrze, największy jest Ocean Spokojny."
-        },
-        "pig": {
-          "text": "Dochód 100, wydatki 70. Ile można odłożyć?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Dobrze: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Co powstanie po zmieszaniu niebieskiej i żółtej farby?",
-          "options": [
-            "Czerwony",
-            "Zielony",
-            "Biały"
-          ],
-          "correct": 1,
-          "explanation": "Dobrze, powstanie zielony!"
-        }
+        "book": [
+          {
+            "text": "Jak po angielsku jest „książka”?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! Book to ja."
+          },
+          {
+            "text": "Które angielskie słowo pasuje do obrazka: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 🏠 — house"
+          },
+          {
+            "text": "Które angielskie słowo pasuje do obrazka: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 💧 — water"
+          },
+          {
+            "text": "Które angielskie słowo pasuje do obrazka: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! ☀️ — sun"
+          },
+          {
+            "text": "Które angielskie słowo pasuje do obrazka: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "Ile to jest 7 × 8?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze, 56. Szybko liczysz!"
+          },
+          {
+            "text": "Ile to jest 12 × 12?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 12 × 12 = 144"
+          },
+          {
+            "text": "Ile to jest 81 ÷ 9?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "Ile to jest 28 + 15?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! 28 + 15 = 43"
+          },
+          {
+            "text": "Ile to jest 100 − 37?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Ile pól ma szachownica?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze, 8 razy 8 to 64."
+          },
+          {
+            "text": "Ile pionków ma każdy gracz na początku partii?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 8"
+          },
+          {
+            "text": "Która figura może przeskakiwać inne?",
+            "options": [
+              "♜ wieża",
+              "♝ goniec",
+              "♞ skoczek"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! ♞ skoczek"
+          },
+          {
+            "text": "Której figurze trzeba dać mata, żeby wygrać?",
+            "options": [
+              "♚ król",
+              "♛ hetman",
+              "♜ wieża"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! ♚ król"
+          },
+          {
+            "text": "Która figura porusza się tylko po przekątnej?",
+            "options": [
+              "♜ wieża",
+              "♝ goniec",
+              "♞ skoczek"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! ♝ goniec"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Co odpowiada za wygląd strony internetowej?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! CSS to kolory, czcionki i odstępy."
+          },
+          {
+            "text": "Który język ożywia strony internetowe: przyciski, menu, gry?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! JavaScript"
+          },
+          {
+            "text": "Ile bitów ma jeden bajt?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 8"
+          },
+          {
+            "text": "Który znacznik HTML tworzy link?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! <a>"
+          },
+          {
+            "text": "Jak zapisać liczbę 5 w systemie dwójkowym?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Jakim gazem oddychamy, żeby żyć?",
+            "options": [
+              "Hel",
+              "Tlen",
+              "Wodór"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze, to tlen, O₂."
+          },
+          {
+            "text": "Jaki jest wzór wody?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! H₂O"
+          },
+          {
+            "text": "W jakiej temperaturze wrze woda na poziomie morza?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 100 °C"
+          },
+          {
+            "text": "Jaki gaz rośliny pochłaniają na świetle?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! CO₂"
+          },
+          {
+            "text": "Jakim symbolem oznacza się złoto?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Która planeta jest najbliżej Słońca?",
+            "options": [
+              "Merkury",
+              "Mars",
+              "Ziemia"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze, to Merkury."
+          },
+          {
+            "text": "Ile planet jest w Układzie Słonecznym?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 8"
+          },
+          {
+            "text": "W ile minut światło Słońca dociera do Ziemi?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! 8"
+          },
+          {
+            "text": "Ile naturalnych satelitów ma Ziemia?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 1"
+          },
+          {
+            "text": "W ile godzin Ziemia obraca się raz wokół własnej osi?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Dokończ ciąg: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! Każda liczba jest dwa razy większa."
+          },
+          {
+            "text": "Dokończ ciąg: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 25"
+          },
+          {
+            "text": "Dokończ ciąg: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 13"
+          },
+          {
+            "text": "Dokończ ciąg: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! 8"
+          },
+          {
+            "text": "Dokończ ciąg: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Który ocean jest największy?",
+            "options": [
+              "Spokojny",
+              "Atlantycki",
+              "Indyjski"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze, największy jest Ocean Spokojny."
+          },
+          {
+            "text": "W jakim kraju stoją piramidy w Gizie?",
+            "options": [
+              "Grecja",
+              "Egipt",
+              "Meksyk"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! Egipt"
+          },
+          {
+            "text": "Który kraj ma największą powierzchnię?",
+            "options": [
+              "Rosja",
+              "Kanada",
+              "Chiny"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! Rosja"
+          },
+          {
+            "text": "W jakim kraju stoi wieża Eiffla?",
+            "options": [
+              "Hiszpania",
+              "Włochy",
+              "Francja"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! Francja"
+          },
+          {
+            "text": "Który kraj wygląda na mapie jak but?",
+            "options": [
+              "Portugalia",
+              "Włochy",
+              "Grecja"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! Włochy"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Dochód 100, wydatki 70. Ile można odłożyć?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze: 100 − 70 = 30."
+          },
+          {
+            "text": "Rzecz kosztuje 200, rabat wynosi 10%. Ile trzeba zapłacić?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 200 − 20 = 180"
+          },
+          {
+            "text": "Odkładasz 50 tygodniowo. Ile uzbierasz w 4 tygodnie?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 50 × 4 = 200"
+          },
+          {
+            "text": "Wpłacasz do banku 1000 na 10% rocznie. Ile będzie po roku?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! 1000 + 100 = 1100"
+          },
+          {
+            "text": "Kupno za 60, sprzedaż za 85. Jaki jest zysk?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Co powstanie po zmieszaniu niebieskiej i żółtej farby?",
+            "options": [
+              "Czerwony",
+              "Zielony",
+              "Biały"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze, powstanie zielony!"
+          },
+          {
+            "text": "Co powstanie po zmieszaniu czerwonej i żółtej farby?",
+            "options": [
+              "Pomarańczowy",
+              "Fioletowy",
+              "Zielony"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Co powstanie po zmieszaniu czerwonej i niebieskiej farby?",
+            "options": [
+              "Zielony",
+              "Pomarańczowy",
+              "Fioletowy"
+            ],
+            "correct": 2,
+            "explanation": "Dobrze! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Który kolor leży naprzeciw zielonego w kole barw?",
+            "options": [
+              "Niebieski",
+              "Czerwony",
+              "Żółty"
+            ],
+            "correct": 1,
+            "explanation": "Dobrze! Czerwony"
+          },
+          {
+            "text": "Ile jest kolorów podstawowych w malarstwie?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Dobrze! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -771,7 +1193,12 @@
       "added": "Dodano kurs: {title}",
       "progress": "Ukończone lekcje: {done} z {total}",
       "noneTitle": "Wybierz pierwszy kurs",
-      "noneText": "Potem pojawią się tu Twoje lekcje."
+      "noneText": "Potem pojawią się tu Twoje lekcje.",
+      "remove": "Usuń",
+      "removeName": "Usuń kurs: {title}",
+      "removeTitle": "Usunąć kurs z listy?",
+      "removeText": "„{title}” zniknie z twojej listy. Postępy i diamenty zostaną zachowane: zacznij kurs ponownie, a wrócisz w to samo miejsce.",
+      "removed": "Kurs usunięty z listy"
     },
     "learn": {
       "first": "Wszystko gotowe, zaczynamy od pierwszej lekcji!",

@@ -6,7 +6,9 @@ import { Tag } from '@/components/ui/Tag';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { CoursePicker } from './CoursePicker';
+import { RemoveCourseDialog } from './RemoveCourseDialog';
 import { CourseRow, RowList } from './Row';
+import styles from './Row.module.css';
 
 // Окно с курсами: сначала свои (mine), потом выбор нового (all)
 export function CourseDialog() {
@@ -57,23 +59,39 @@ export function CourseDialog() {
 
 // Мои курсы: в окне и в профиле
 export function MyCourses({ onOpen }) {
-  const { ui } = useLocale();
+  const { ui, fill, getName } = useLocale();
   const t = ui.cabinet.courses;
   const { courses, current } = useCabinet();
+  const [removing, setRemoving] = useState(null); // курс, который хотят убрать
 
+  if (courses.data.length === 0) {
+    return <p>{t.noneText}</p>; // убрали последний курс
+  }
   return (
-    <RowList>
-      {courses.data.map(({ course, progress }) => (
-        <CourseRow key={course._id} course={course} progress={progress}>
-          {course._id === current.course._id ? (
-            <Tag tone="ok">{t.now}</Tag>
-          ) : (
-            <Button variant="plain" onClick={() => onOpen(course._id)}>
-              {t.open}
-            </Button>
-          )}
-        </CourseRow>
-      ))}
-    </RowList>
+    <>
+      <RowList>
+        {courses.data.map(({ course, progress }) => (
+          <CourseRow key={course._id} course={course} progress={progress}>
+            <span className={styles.actions}>
+              {course._id === current.course._id ? (
+                <Tag tone="ok">{t.now}</Tag>
+              ) : (
+                <Button variant="plain" onClick={() => onOpen(course._id)}>
+                  {t.open}
+                </Button>
+              )}
+              <Button
+                variant="danger"
+                aria-label={fill(t.removeName, { title: getName(course.title) })}
+                onClick={() => setRemoving(course)}
+              >
+                {t.remove}
+              </Button>
+            </span>
+          </CourseRow>
+        ))}
+      </RowList>
+      {removing && <RemoveCourseDialog course={removing} onClose={() => setRemoving(null)} />}
+    </>
   );
 }

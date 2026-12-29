@@ -58,6 +58,15 @@ export function CabinetProvider({ user, children }) {
     [refreshCourses, refreshTasks, refreshUser],
   );
 
+  // Сервер прогресс не удаляет. Вместе с курсом из кабинета уходят его слова и домашние работы
+  const removeCourse = useCallback(
+    async (courseId) => {
+      await api('DELETE', `/courses/${courseId}/enroll`);
+      await Promise.all([refreshCourses(), refreshTasks()]);
+    },
+    [refreshCourses, refreshTasks],
+  );
+
   const showToast = useCallback((text) => setToast({ text }), []);
   useEffect(() => {
     if (!toast) {
@@ -69,7 +78,7 @@ export function CabinetProvider({ user, children }) {
 
   return (
     <CabinetContext
-      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, refresh, dialog, setDialog, toast, showToast }}
+      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, removeCourse, refresh, dialog, setDialog, toast, showToast }}
     >
       {children}
     </CabinetContext>

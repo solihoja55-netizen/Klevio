@@ -22,8 +22,7 @@
     "loading": "Yükleniyor…",
     "offline": "Sunucuyla bağlantı yok",
     "retry": "Tekrarla",
-    "cabinet": "Öğrenci paneli",
-    "language": "Dil öğren"
+    "cabinet": "Öğrenci paneli"
   },
   "footer": {
     "about": "Ücretsiz öğrenme platformu"
@@ -125,107 +124,530 @@
       "text": "Kayıt gerekmez, bu sadece bir ısınma.",
       "heroes": "Kahramanlar",
       "wrong": "Bilemediniz. Tekrar deneyin.",
+      "done": "Tüm sorular bitti!",
+      "score": "İlk denemede doğru: {total} sorudan {count}",
+      "restart": "Yeniden başla",
       "questions": {
-        "book": {
-          "text": "İngilizcede “kitap” nasıl denir?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Doğru! Book benim."
-        },
-        "calc": {
-          "text": "7 × 8 kaç eder?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Doğru, 56. Hızlı hesaplıyorsunuz!"
-        },
-        "queen": {
-          "text": "Satranç tahtasında kaç kare vardır?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Doğru, 8 çarpı 8 eşittir 64."
-        },
-        "robot": {
-          "text": "Bir sitenin görünümünü ne belirler?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Doğru! CSS renkler, yazı tipleri ve boşluklardır."
-        },
-        "flask": {
-          "text": "Yaşamak için hangi gazı soluruz?",
-          "options": [
-            "Helyum",
-            "Oksijen",
-            "Hidrojen"
-          ],
-          "correct": 1,
-          "explanation": "Doğru, bu oksijen, O₂."
-        },
-        "atom": {
-          "text": "Güneş’e en yakın gezegen hangisidir?",
-          "options": [
-            "Merkür",
-            "Mars",
-            "Dünya"
-          ],
-          "correct": 0,
-          "explanation": "Doğru, Merkür."
-        },
-        "bulb": {
-          "text": "Diziyi sürdürün: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Doğru! Her sayı öncekinin iki katı."
-        },
-        "globe": {
-          "text": "En büyük okyanus hangisidir?",
-          "options": [
-            "Büyük Okyanus",
-            "Atlas Okyanusu",
-            "Hint Okyanusu"
-          ],
-          "correct": 0,
-          "explanation": "Doğru, en büyüğü Büyük Okyanus."
-        },
-        "pig": {
-          "text": "Gelir 100, gider 70. Ne kadar biriktirilebilir?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Doğru: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Mavi ve sarı boya karışınca ne olur?",
-          "options": [
-            "Kırmızı",
-            "Yeşil",
-            "Beyaz"
-          ],
-          "correct": 1,
-          "explanation": "Doğru, yeşil olur!"
-        }
+        "book": [
+          {
+            "text": "İngilizcede “kitap” nasıl denir?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! Book benim."
+          },
+          {
+            "text": "Resme hangi İngilizce kelime uyuyor: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 🏠 — house"
+          },
+          {
+            "text": "Resme hangi İngilizce kelime uyuyor: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 💧 — water"
+          },
+          {
+            "text": "Resme hangi İngilizce kelime uyuyor: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! ☀️ — sun"
+          },
+          {
+            "text": "Resme hangi İngilizce kelime uyuyor: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8 kaç eder?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Doğru, 56. Hızlı hesaplıyorsunuz!"
+          },
+          {
+            "text": "12 × 12 kaç eder?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9 kaç eder?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15 kaç eder?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! 28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37 kaç eder?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Satranç tahtasında kaç kare vardır?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Doğru, 8 çarpı 8 eşittir 64."
+          },
+          {
+            "text": "Oyunun başında her oyuncunun kaç piyonu vardır?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 8"
+          },
+          {
+            "text": "Hangi taş diğerlerinin üzerinden atlayabilir?",
+            "options": [
+              "♜ kale",
+              "♝ fil",
+              "♞ at"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! ♞ at"
+          },
+          {
+            "text": "Kazanmak için hangi taşı mat etmek gerekir?",
+            "options": [
+              "♚ şah",
+              "♛ vezir",
+              "♜ kale"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! ♚ şah"
+          },
+          {
+            "text": "Hangi taş yalnızca çapraz gider?",
+            "options": [
+              "♜ kale",
+              "♝ fil",
+              "♞ at"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! ♝ fil"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Bir sitenin görünümünü ne belirler?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! CSS renkler, yazı tipleri ve boşluklardır."
+          },
+          {
+            "text": "Hangi dil web sayfalarını canlandırır: düğmeler, menüler, oyunlar?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! JavaScript"
+          },
+          {
+            "text": "Bir baytta kaç bit vardır?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 8"
+          },
+          {
+            "text": "Hangi HTML etiketi bağlantı oluşturur?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! <a>"
+          },
+          {
+            "text": "5 sayısı ikili sistemde nasıl yazılır?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Yaşamak için hangi gazı soluruz?",
+            "options": [
+              "Helyum",
+              "Oksijen",
+              "Hidrojen"
+            ],
+            "correct": 1,
+            "explanation": "Doğru, bu oksijen, O₂."
+          },
+          {
+            "text": "Suyun formülü nedir?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! H₂O"
+          },
+          {
+            "text": "Deniz seviyesinde su kaç derecede kaynar?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 100 °C"
+          },
+          {
+            "text": "Bitkiler ışıkta hangi gazı emer?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! CO₂"
+          },
+          {
+            "text": "Altın hangi sembolle gösterilir?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Güneş’e en yakın gezegen hangisidir?",
+            "options": [
+              "Merkür",
+              "Mars",
+              "Dünya"
+            ],
+            "correct": 0,
+            "explanation": "Doğru, Merkür."
+          },
+          {
+            "text": "Güneş Sistemi’nde kaç gezegen vardır?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 8"
+          },
+          {
+            "text": "Güneş ışığı Dünya’ya kaç dakikada ulaşır?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! 8"
+          },
+          {
+            "text": "Dünya’nın kaç doğal uydusu vardır?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 1"
+          },
+          {
+            "text": "Dünya kendi ekseni etrafında kaç saatte bir döner?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Diziyi sürdürün: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! Her sayı öncekinin iki katı."
+          },
+          {
+            "text": "Diziyi sürdürün: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 25"
+          },
+          {
+            "text": "Diziyi sürdürün: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 13"
+          },
+          {
+            "text": "Diziyi sürdürün: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! 8"
+          },
+          {
+            "text": "Diziyi sürdürün: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "En büyük okyanus hangisidir?",
+            "options": [
+              "Büyük Okyanus",
+              "Atlas Okyanusu",
+              "Hint Okyanusu"
+            ],
+            "correct": 0,
+            "explanation": "Doğru, en büyüğü Büyük Okyanus."
+          },
+          {
+            "text": "Gize Piramitleri hangi ülkededir?",
+            "options": [
+              "Yunanistan",
+              "Mısır",
+              "Meksika"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! Mısır"
+          },
+          {
+            "text": "Yüzölçümü en büyük ülke hangisidir?",
+            "options": [
+              "Rusya",
+              "Kanada",
+              "Çin"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! Rusya"
+          },
+          {
+            "text": "Eyfel Kulesi hangi ülkededir?",
+            "options": [
+              "İspanya",
+              "İtalya",
+              "Fransa"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! Fransa"
+          },
+          {
+            "text": "Haritada hangi ülke çizmeye benzer?",
+            "options": [
+              "Portekiz",
+              "İtalya",
+              "Yunanistan"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! İtalya"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Gelir 100, gider 70. Ne kadar biriktirilebilir?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Doğru: 100 − 70 = 30."
+          },
+          {
+            "text": "Bir ürün 200, indirim %10. Ne kadar ödenir?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 200 − 20 = 180"
+          },
+          {
+            "text": "Haftada 50 biriktiriyorsunuz. 4 haftada ne kadar olur?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 50 × 4 = 200"
+          },
+          {
+            "text": "Bankaya yıllık %10 ile 1000 yatırdınız. Bir yıl sonra ne kadar olur?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! 1000 + 100 = 1100"
+          },
+          {
+            "text": "60’a alıp 85’e sattınız. Kâr ne kadar?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Mavi ve sarı boya karışınca ne olur?",
+            "options": [
+              "Kırmızı",
+              "Yeşil",
+              "Beyaz"
+            ],
+            "correct": 1,
+            "explanation": "Doğru, yeşil olur!"
+          },
+          {
+            "text": "Kırmızı ve sarı boya karışınca ne olur?",
+            "options": [
+              "Turuncu",
+              "Mor",
+              "Yeşil"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Kırmızı ve mavi boya karışınca ne olur?",
+            "options": [
+              "Yeşil",
+              "Turuncu",
+              "Mor"
+            ],
+            "correct": 2,
+            "explanation": "Doğru! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Renk çemberinde yeşilin karşısında hangi renk vardır?",
+            "options": [
+              "Mavi",
+              "Kırmızı",
+              "Sarı"
+            ],
+            "correct": 1,
+            "explanation": "Doğru! Kırmızı"
+          },
+          {
+            "text": "Resimde kaç ana renk vardır?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Doğru! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -767,7 +1189,12 @@
       "added": "Kurs eklendi: {title}",
       "progress": "Tamamlanan dersler: {done} / {total}",
       "noneTitle": "İlk kursunuzu seçin",
-      "noneText": "Sonra dersleriniz burada görünecek."
+      "noneText": "Sonra dersleriniz burada görünecek.",
+      "remove": "Kaldır",
+      "removeName": "Kursu kaldır: {title}",
+      "removeTitle": "Kurs kaldırılsın mı?",
+      "removeText": "“{title}” listenizden kalkacak. İlerlemeniz ve elmaslarınız saklanır: kursu yeniden başlatırsanız aynı yerden devam eder.",
+      "removed": "Kurs listeden kaldırıldı"
     },
     "learn": {
       "first": "Her şey hazır, ilk dersten başlayalım!",

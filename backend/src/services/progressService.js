@@ -101,6 +101,27 @@ async function chooseStart(userId, courseId, startLesson) {
   return progress;
 }
 
+// Ученик убирал курс из списка и начинает снова: возвращаем курс вместе с прогрессом.
+// Другой класс можно выбрать, только если ничего не пройдено. null: курс не убирали
+async function restoreCourse(userId, courseId, startLesson) {
+  const removed = { userId, courseId, removedAt: mongoose.trusted({ $ne: null }) };
+  const options = { returnDocument: 'after' };
+  const fresh =
+    startLesson &&
+    (await Progress.findOneAndUpdate(
+      { ...removed, 'completedLessons.0': mongoose.trusted({ $exists: false }) },
+      { removedAt: null, startLesson },
+      options,
+    ));
+  return fresh || Progress.findOneAndUpdate(removed, { removedAt: null }, options);
+}
+
+// Убирает курс из списка ученика. Прогресс, алмазы и заметки остаются в базе.
+// Повторный запрос ничего не меняет
+export async function removeMyCourse(userId, courseId) {
+  await Progress.updateOne({ userId, courseId, removedAt: null }, { removedAt: new Date() });
+}
+
 // created: true, если курс начат сейчас, false, если был начат раньше.
 // startNumber — номер урока, с которого начать (необязательно)
 export async function enroll(userId, courseId, startNumber) {
@@ -117,9 +138,11 @@ export async function enroll(userId, courseId, startNumber) {
   } catch (error) {
     // Уникальный индекс не дал создать копию: отдаём то, что уже есть
     if (isDuplicateKey(error, 'userId')) {
-      const progress = startLesson
-        ? await chooseStart(userId, courseId, startLesson)
-        : await Progress.findOne({ userId, courseId });
+      const progress =
+        (await restoreCourse(userId, courseId, startLesson)) ??
+        (startLesson
+          ? await chooseStart(userId, courseId, startLesson)
+          : await Progress.findOne({ userId, courseId }));
       return { progress: await withPercent(progress), created: false };
     }
     throw error;
@@ -149,7 +172,7 @@ export async function getLessonForStudent(userId, lessonId) {
     throw new AppError(404, 'LESSON_NOT_FOUND', 'Урок не найден');
   }
 
-  const progress = await Progress.findOne({ userId, courseId: lesson.courseId });
+  const progress = await Progress.findOne({ userId, courseId: lesson.courseId, removedAt: null });
   if (!progress) {
     throw courseNotStarted(lesson.courseId);
   }
@@ -167,9 +190,11 @@ export async function getLessonForStudent(userId, lessonId) {
 // locale: язык названий. withWords: нужны и слова. courseId: только этот курс
 export async function listOpenLessons(userId, { locale = 'ru', withWords = false, courseId } = {}) {
   const fields = withWords ? `words translations.${locale}.words` : '';
-  const progresses = await Progress.find({ userId, ...(courseId && { courseId }) }).sort({
-    startedAt: -1,
-  });
+  const progresses = await Progress.find({
+    userId,
+    removedAt: null,
+    ...(courseId && { courseId }),
+  }).sort({ startedAt: -1 });
   const courseIds = progresses.map((progress) => progress.courseId);
 
   const [found, lessons] = await Promise.all([
@@ -232,16 +257,20 @@ export async function completeLesson(progressId, lessonId) {
 export async function getCourseProgress(userId, courseId) {
   await findVisibleCourse(courseId);
 
-  const progress = await Progress.findOne({ userId, courseId });
+  const progress = await Progress.findOne({ userId, courseId, removedAt: null });
   if (!progress) {
     throw courseNotStarted(courseId);
   }
   return withPercent(progress);
 }
 
-// Начатые курсы с процентами, новые первыми. Скрытых нет, но их прогресс остаётся в базе
-export async function listMyCourses(userId, locale) {
-  const progresses = await Progress.find({ userId }).sort({ startedAt: -1 });
+// Начатые курсы с процентами, новые первыми. Скрытых нет, но их прогресс остаётся в базе.
+// withRemoved: нужны и курсы, которые ученик убрал из списка (их видит админ в карточке)
+export async function listMyCourses(userId, locale, { withRemoved = false } = {}) {
+  const progresses = await Progress.find({
+    userId,
+    ...(!withRemoved && { removedAt: null }),
+  }).sort({ startedAt: -1 });
   const courseIds = progresses.map((progress) => progress.courseId);
 
   // Два запроса на все курсы сразу, а не по запросу на каждый курс

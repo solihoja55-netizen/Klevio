@@ -1,7 +1,16 @@
 import { useRef } from 'react';
+import { HERO_THEMES } from '@/components/character/heroThemes';
 import { useLocale } from '@/context/LocaleContext';
 import { getCurrentSection } from '@/lib/sections';
 import styles from './LessonSections.module.css';
+
+// Цвета разделов из палитры героев: соседние не похожи друг на друга. Цвет текста идёт вместе
+// с фоном, поэтому он читается в обеих темах. Разделов больше, чем цветов, — начинаем сначала
+const COLORS = ['book', 'bulb', 'pig', 'flask', 'atom', 'calc', 'paint', 'queen'];
+
+function getColor({ number }) {
+  return HERO_THEMES[COLORS[(number - 1) % COLORS.length]];
+}
 
 // Разделы курса по классам. Открыт раздел с текущим уроком, остальные раскрывает нажатие:
 // это умеет сам <details>. sections — результат splitSections, progress — если курс начат,
@@ -33,7 +42,7 @@ export function LessonSections({ sections, progress, children }) {
           className={styles.section}
           open={section === current}
         >
-          <summary className={styles.head}>
+          <summary className={styles.head} style={getColor(section)}>
             <h3 className={styles.title}>{getTitle(section)}</h3>
             <SectionCount lessons={section.lessons} progress={progress} />
             <svg className={styles.arrow} viewBox="0 0 16 16" aria-hidden="true">
@@ -83,6 +92,7 @@ function SectionNav({ sections, current, onChoose }) {
           key={section.first}
           type="button"
           className={styles.jump}
+          style={getColor(section)}
           aria-label={getTitle(section)}
           aria-current={section === current ? 'true' : undefined}
           onClick={() => onChoose(section.number)}
@@ -103,8 +113,9 @@ function SectionCount({ lessons, progress }) {
   const done = lessons.filter(({ _id }) => progress.completedLessons.includes(_id)).length;
   const total = lessons.length;
   return (
-    <span className={`${styles.count} ${done === total ? styles.done : ''}`}>
+    <span className={styles.count}>
       <bdi dir="ltr" aria-hidden="true">
+        {done === total && '✓ '}
         {formatNumber(done)}/{formatNumber(total)}
       </bdi>
       <span className="visually-hidden">{fill(ui.course.progress, { done, total })}</span>

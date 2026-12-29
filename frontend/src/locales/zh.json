@@ -22,8 +22,7 @@
     "loading": "加载中…",
     "offline": "无法连接服务器",
     "retry": "重试",
-    "cabinet": "学习中心",
-    "language": "学语言"
+    "cabinet": "学习中心"
   },
   "footer": {
     "about": "免费学习平台"
@@ -125,107 +124,530 @@
       "text": "无需注册，只是热身。",
       "heroes": "角色",
       "wrong": "不对，再试一次。",
+      "done": "全部答完了！",
+      "score": "一次答对：{total}题中的{count}题",
+      "restart": "重新开始",
       "questions": {
-        "book": {
-          "text": "“书”用英语怎么说？",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "正确！Book就是我。"
-        },
-        "calc": {
-          "text": "7 × 8等于多少？",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "正确，是56。算得真快！"
-        },
-        "queen": {
-          "text": "国际象棋棋盘有多少格？",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "正确，8乘8等于64。"
-        },
-        "robot": {
-          "text": "网站的外观由什么决定？",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "正确！CSS就是颜色、字体和间距。"
-        },
-        "flask": {
-          "text": "我们靠吸入哪种气体生存？",
-          "options": [
-            "氦气",
-            "氧气",
-            "氢气"
-          ],
-          "correct": 1,
-          "explanation": "正确，是氧气，O₂。"
-        },
-        "atom": {
-          "text": "哪颗行星离太阳最近？",
-          "options": [
-            "水星",
-            "火星",
-            "地球"
-          ],
-          "correct": 0,
-          "explanation": "正确，是水星。"
-        },
-        "bulb": {
-          "text": "继续这个数列：2、4、8、16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "正确！每个数都是前一个的两倍。"
-        },
-        "globe": {
-          "text": "哪个大洋最大？",
-          "options": [
-            "太平洋",
-            "大西洋",
-            "印度洋"
-          ],
-          "correct": 0,
-          "explanation": "正确，太平洋最大。"
-        },
-        "pig": {
-          "text": "收入100，支出70，可以存下多少？",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "正确：100 − 70 = 30。"
-        },
-        "paint": {
-          "text": "蓝色和黄色颜料混合会变成什么颜色？",
-          "options": [
-            "红色",
-            "绿色",
-            "白色"
-          ],
-          "correct": 1,
-          "explanation": "正确，会变成绿色！"
-        }
+        "book": [
+          {
+            "text": "“书”用英语怎么说？",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "正确！Book就是我。"
+          },
+          {
+            "text": "哪个英语单词符合图片：🏠？",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "正确！🏠 — house"
+          },
+          {
+            "text": "哪个英语单词符合图片：💧？",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "正确！💧 — water"
+          },
+          {
+            "text": "哪个英语单词符合图片：☀️？",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "正确！☀️ — sun"
+          },
+          {
+            "text": "哪个英语单词符合图片：🐟？",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "正确！🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8等于多少？",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "正确，是56。算得真快！"
+          },
+          {
+            "text": "12 × 12等于多少？",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "正确！12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9等于多少？",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "正确！81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15等于多少？",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "正确！28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37等于多少？",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "正确！100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "国际象棋棋盘有多少格？",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "正确，8乘8等于64。"
+          },
+          {
+            "text": "开局时每位棋手有几个兵？",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "正确！8"
+          },
+          {
+            "text": "哪个棋子可以跳过其他棋子？",
+            "options": [
+              "♜ 车",
+              "♝ 象",
+              "♞ 马"
+            ],
+            "correct": 2,
+            "explanation": "正确！♞ 马"
+          },
+          {
+            "text": "要将死哪个棋子才能获胜？",
+            "options": [
+              "♚ 王",
+              "♛ 后",
+              "♜ 车"
+            ],
+            "correct": 0,
+            "explanation": "正确！♚ 王"
+          },
+          {
+            "text": "哪个棋子只能斜着走？",
+            "options": [
+              "♜ 车",
+              "♝ 象",
+              "♞ 马"
+            ],
+            "correct": 1,
+            "explanation": "正确！♝ 象"
+          }
+        ],
+        "robot": [
+          {
+            "text": "网站的外观由什么决定？",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "正确！CSS就是颜色、字体和间距。"
+          },
+          {
+            "text": "哪种语言让网页动起来：按钮、菜单、游戏？",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "正确！JavaScript"
+          },
+          {
+            "text": "一个字节有多少位？",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "正确！8"
+          },
+          {
+            "text": "哪个HTML标签用来创建链接？",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "正确！<a>"
+          },
+          {
+            "text": "数字5用二进制怎么写？",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "正确！101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "我们靠吸入哪种气体生存？",
+            "options": [
+              "氦气",
+              "氧气",
+              "氢气"
+            ],
+            "correct": 1,
+            "explanation": "正确，是氧气，O₂。"
+          },
+          {
+            "text": "水的化学式是什么？",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "正确！H₂O"
+          },
+          {
+            "text": "在海平面，水在多少度沸腾？",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "正确！100 °C"
+          },
+          {
+            "text": "植物在光照下吸收哪种气体？",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "正确！CO₂"
+          },
+          {
+            "text": "金的符号是什么？",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "正确！Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "哪颗行星离太阳最近？",
+            "options": [
+              "水星",
+              "火星",
+              "地球"
+            ],
+            "correct": 0,
+            "explanation": "正确，是水星。"
+          },
+          {
+            "text": "太阳系有几颗行星？",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "正确！8"
+          },
+          {
+            "text": "太阳光大约几分钟到达地球？",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "正确！8"
+          },
+          {
+            "text": "地球有几颗天然卫星？",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "正确！1"
+          },
+          {
+            "text": "地球自转一圈大约需要多少小时？",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "正确！24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "继续这个数列：2、4、8、16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "正确！每个数都是前一个的两倍。"
+          },
+          {
+            "text": "继续这个数列：1、4、9、16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "正确！25"
+          },
+          {
+            "text": "继续这个数列：1、1、2、3、5、8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "正确！13"
+          },
+          {
+            "text": "继续这个数列：20、17、14、11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "正确！8"
+          },
+          {
+            "text": "继续这个数列：🔴、🔵、🔵、🔴、🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "正确！🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "哪个大洋最大？",
+            "options": [
+              "太平洋",
+              "大西洋",
+              "印度洋"
+            ],
+            "correct": 0,
+            "explanation": "正确，太平洋最大。"
+          },
+          {
+            "text": "吉萨金字塔在哪个国家？",
+            "options": [
+              "希腊",
+              "埃及",
+              "墨西哥"
+            ],
+            "correct": 1,
+            "explanation": "正确！埃及"
+          },
+          {
+            "text": "面积最大的国家是哪个？",
+            "options": [
+              "俄罗斯",
+              "加拿大",
+              "中国"
+            ],
+            "correct": 0,
+            "explanation": "正确！俄罗斯"
+          },
+          {
+            "text": "埃菲尔铁塔在哪个国家？",
+            "options": [
+              "西班牙",
+              "意大利",
+              "法国"
+            ],
+            "correct": 2,
+            "explanation": "正确！法国"
+          },
+          {
+            "text": "地图上哪个国家像一只靴子？",
+            "options": [
+              "葡萄牙",
+              "意大利",
+              "希腊"
+            ],
+            "correct": 1,
+            "explanation": "正确！意大利"
+          }
+        ],
+        "pig": [
+          {
+            "text": "收入100，支出70，可以存下多少？",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "正确：100 − 70 = 30。"
+          },
+          {
+            "text": "商品价格200，打九折（便宜10%），要付多少？",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "正确！200 − 20 = 180"
+          },
+          {
+            "text": "每周存50，4周能存多少？",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "正确！50 × 4 = 200"
+          },
+          {
+            "text": "在银行存1000，年利率10%，一年后有多少？",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "正确！1000 + 100 = 1100"
+          },
+          {
+            "text": "60买进，85卖出，利润是多少？",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "正确！85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "蓝色和黄色颜料混合会变成什么颜色？",
+            "options": [
+              "红色",
+              "绿色",
+              "白色"
+            ],
+            "correct": 1,
+            "explanation": "正确，会变成绿色！"
+          },
+          {
+            "text": "红色和黄色颜料混合会变成什么颜色？",
+            "options": [
+              "橙色",
+              "紫色",
+              "绿色"
+            ],
+            "correct": 0,
+            "explanation": "正确！🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "红色和蓝色颜料混合会变成什么颜色？",
+            "options": [
+              "绿色",
+              "橙色",
+              "紫色"
+            ],
+            "correct": 2,
+            "explanation": "正确！🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "色环上绿色的对面是什么颜色？",
+            "options": [
+              "蓝色",
+              "红色",
+              "黄色"
+            ],
+            "correct": 1,
+            "explanation": "正确！红色"
+          },
+          {
+            "text": "绘画中有几种原色？",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "正确！🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -763,7 +1185,12 @@
       "added": "已添加课程：{title}",
       "progress": "已完成课时：{done}/{total}",
       "noneTitle": "选择第一门课程",
-      "noneText": "之后你的课时会显示在这里。"
+      "noneText": "之后你的课时会显示在这里。",
+      "remove": "移除",
+      "removeName": "移除课程：{title}",
+      "removeTitle": "要移除这门课程吗？",
+      "removeText": "“{title}”将从列表中消失。进度和钻石都会保留：重新开始这门课程，就能从原来的地方继续。",
+      "removed": "课程已从列表中移除"
     },
     "learn": {
       "first": "一切就绪，从第一课开始吧！",

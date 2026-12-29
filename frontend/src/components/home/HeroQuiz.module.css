@@ -38,10 +38,26 @@
   max-width: 120px;
 }
 
+.step {
+  margin: 0 0 6px;
+  color: var(--soft);
+  font-weight: 700;
+}
+
 .question {
   margin: 0 0 16px;
   font-size: 26px;
   line-height: 1.2;
+}
+
+/* Фокус сюда ставит сам сайт после кнопки «Следующий вопрос», рамка не нужна */
+.question:focus {
+  outline: none;
+}
+
+.score {
+  font-size: 20px;
+  font-weight: 700;
 }
 
 /* Место под ответ занято заранее, чтобы страница не прыгала */
@@ -49,6 +65,10 @@
   min-height: 48px;
   margin: 4px 0 0;
   font-weight: 700;
+}
+
+.next {
+  min-height: 54px;
 }
 
 .correct {
@@ -63,7 +83,7 @@
   .duel {
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 34px;
-    min-height: 330px;
+    min-height: 420px;
   }
 
   .big {

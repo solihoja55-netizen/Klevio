@@ -83,7 +83,7 @@ klevio/
         │       └── log/page.js              # jurnal, faqat superAdmin
         ├── components/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
-        │   ├── layout/        # Header, LanguageMenu (o'rganiladigan til), LocaleButton va LocaleDialog (interfeys tili), Footer, AdminSidebar
+        │   ├── layout/        # Header, AccountMenu (qahramon va ism kabinetga olib boradi), LocaleButton va LocaleDialog (interfeys tili), Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
         │   ├── auth/          # kirish va ro'yxatdan o'tish formalari
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
@@ -125,7 +125,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
 | submissions | assignmentId + userId (unique), text, url, status, score, feedback, version |
-| progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt |
+| progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt, removedAt (yoki `null`) |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
 | diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, purchase, admin), sourceId, comment, key (unique) |
@@ -171,6 +171,8 @@ Kurs qoidalari:
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
 - Darslar tartib bilan ochiladi: eng uzoq o'tilgan darsgacha hammasi va undan keyingi bittasi ochiq, qolganlari 403 `LESSON_LOCKED` (`findOpenLessons`). Shuning uchun oldinga qo'shilgan yangi dars yo'lni yopmaydi. Ochiq darslar ro'yxati progressda: `openLessonIds`. Dars, test, eslatma, sevimli va uy vazifasi shu tekshiruvdan o'tadi (`getLessonForStudent`).
 - `courses.startPoints` — «С какого класса начать?»: sinf nomi va dars raqami (1 dan, o'quvchi ko'rgandek). Admin kurs sahifasida o'zgartiradi, matematika kurslariga `scripts/setStartPoints.js` yozadi (`--yes` siz faqat reja). Tanlov `progress.startLesson` da dars `_id` si bo'lib turadi: undan oldingi darslar ochiq, lekin o'tilmagan, keyingi dars — tanlangani. Faqat bir marta va bitta ham dars o'tilmaganda tanlanadi (`canChooseStart`), aks holda 409 `START_ALREADY_CHOSEN`. Mehmon tanlovi kirish sahifasiga `?start=` orqali o'tadi. Shu ro'yxat bo'yicha darslar bo'limlarga bo'linadi: «Раздел 4 · 10 класс» (`lib/sections.js`, `LessonSections.js`), `/learn` da ham, kurs sahifasida ham. Joriy dars bo'limi ochiq, qolganlari yig'ilgan. Tepada qisqa o'tish qatori: 7 · 8 · 9 · 10 · 11. `startPoints` bo'sh bo'lsa, bitta ro'yxat.
+- O'quvchi kursni «Мои курсы» dan olib tashlashi mumkin: `progress.removedAt` yoziladi, progress va olmoslar o'chmaydi. Bunday kurs o'quvchi uchun boshlanmagan hisoblanadi (`COURSE_NOT_STARTED`), `enroll` uni progressi bilan qaytaradi. Admin kartochkada uni ko'radi.
+- Bo'limlar rangi (`LessonSections.js`) qahramonlar palitrasidan olinadi, tartib raqami bo'yicha.
 - Tanlangan kurs brauzerda saqlanadi (`lib/currentCourse.js`), progress esa bazada, har bir kursda alohida.
 - `GET /categories` har bir bo'limda `courseCount` ni qaytaradi, `hidden` kurslar sanalmaydi. `GET /courses/:id` kursning bo'limini ham qaytaradi: `category { name, slug }`.
 - Progress foizini backend kursda hozir bor darslar bo'yicha hisoblaydi (0–100), bazada saqlanmaydi.
@@ -249,6 +251,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /courses?search=&names=&category=&track=&level=&page=&limit= (`names` — tarjimasi qidiruvga mos kelgan asl nomlar; javobda `lessonCount` ham bor) | hamma |
 | GET /courses/:id | hamma |
 | POST /courses/:id/enroll | kirgan, `{ startLesson }` majburiy emas: dars raqami |
+| DELETE /courses/:id/enroll | kirgan: kursni ro'yxatdan olib tashlaydi, javob 204 |
 | GET /courses/:id/progress, /courses/:id/words | kursni boshlagan |
 | PUT, DELETE /courses/:id/favorite | kirgan |
 | GET /lessons/:id | kursni boshlagan |
@@ -279,10 +282,10 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, PUT /admin/lessons/:id/editor | admin |
 | GET /admin/submissions/counts | admin |
 | GET /admin/stats?days=7\|30\|90&tz=+05:00 | admin |
-| GET /admin/users?search=&role=&online=true&page=&limit=, /admin/users/:id, /admin/users/:id/diamonds | admin, faqat `user` larni ko'radi |
+| GET /admin/users?search=&role=&online=true&blocked=true&page=&limit=, /admin/users/:id, /admin/users/:id/diamonds | admin, faqat `user` larni ko'radi |
 | PUT, DELETE /admin/users/:id/block | admin |
 | GET /admin/purchases | admin |
-| GET /admin/leaderboard?period=all\|week\|month&country=UZ&region=samarkand | admin |
+| GET /admin/leaderboard?country=UZ&region=samarkand | admin |
 | GET /admin/reports/students, courses, diamonds | admin |
 | POST /admin/users/:id/diamonds, PATCH /admin/users/:id/role | superAdmin |
 | GET /admin/audit-logs | superAdmin |
@@ -370,6 +373,8 @@ Himoyagacha 5 ta kurs to'liq tayyorlanadi, har birida 5 dars: Ingliz tili, Infor
 - Avval mobil ekran, keyin kompyuter. Qorong'i va yorug' mavzu CSS o'zgaruvchilari orqali.
 - Takrorlanadigan qismlar `components/ui` ga chiqariladi.
 - Bosh sahifadagi «Начать учиться» va «Выбрать курс» tugmalari `/courses` ga olib boradi. Manzil bitta joyda: `app/(site)/page.js` dagi `START_HREF`.
+- Bosh sahifadagi qahramon savollari: har birida 5 ta, matni lug'atda (`home.quiz.questions`), javoblar `localStorage` da har bir qahramon uchun alohida (`lib/heroQuiz.js`). Olmos berilmaydi.
+- Admin kurslar ro'yxatidagi «Bo'lim» va «Holat» filtrlari brauzerda saqlanadi (`lib/courseFilter.js`).
 - Hali tayyor bo'lmagan sahifalarga havola qo'yilmaydi.
 
 ## Ish tartibi

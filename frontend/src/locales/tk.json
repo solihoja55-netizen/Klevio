@@ -22,8 +22,7 @@
     "loading": "Ýüklenýär…",
     "offline": "Serwer bilen aragatnaşyk ýok",
     "retry": "Gaýtala",
-    "cabinet": "Okuwçy otagy",
-    "language": "Dil öwren"
+    "cabinet": "Okuwçy otagy"
   },
   "footer": {
     "about": "Mugt okuw platformasy"
@@ -125,107 +124,530 @@
       "text": "Hasap açmak gerek däl, bu diňe türgenleşik.",
       "heroes": "Gahrymanlar",
       "wrong": "Tapmadyňyz. Täzeden synanyşyň.",
+      "done": "Ähli soraglar tamamlandy!",
+      "score": "Birinji synanyşykda dogry: {total} soragdan {count}",
+      "restart": "Täzeden başlamak",
       "questions": {
-        "book": {
-          "text": "«Kitap» iňlisçe nähili bolýar?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Dogry! Book — bu men."
-        },
-        "calc": {
-          "text": "7 × 8 näçe bolýar?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Dogry, 56. Çalt hasaplaýarsyňyz!"
-        },
-        "queen": {
-          "text": "Küşt tagtasynda näçe öýjük bar?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Dogry, 8 gezek 8 — 64."
-        },
-        "robot": {
-          "text": "Saýtyň görnüşine näme jogap berýär?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Dogry! CSS — bu reňkler, şriftler we aralyklar."
-        },
-        "flask": {
-          "text": "Ýaşamak üçin haýsy gazdan dem alýarys?",
-          "options": [
-            "Geliý",
-            "Kislorod",
-            "Wodorod"
-          ],
-          "correct": 1,
-          "explanation": "Dogry, bu kislorod, O₂."
-        },
-        "atom": {
-          "text": "Haýsy planeta Güne iň ýakyn?",
-          "options": [
-            "Merkuriý",
-            "Mars",
-            "Ýer"
-          ],
-          "correct": 0,
-          "explanation": "Dogry, bu Merkuriý."
-        },
-        "bulb": {
-          "text": "Hatary dowam ediň: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Dogry! Her san iki esse uly."
-        },
-        "globe": {
-          "text": "Iň uly okean haýsy?",
-          "options": [
-            "Ýuwaş okean",
-            "Atlantik okeany",
-            "Hindi okeany"
-          ],
-          "correct": 0,
-          "explanation": "Dogry, iň ulusy Ýuwaş okean."
-        },
-        "pig": {
-          "text": "Girdeji 100, çykdajy 70. Näçe süýşürip bolar?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Dogry: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Gök we sary boýagy garsaň, näme bolar?",
-          "options": [
-            "Gyzyl",
-            "Ýaşyl",
-            "Ak"
-          ],
-          "correct": 1,
-          "explanation": "Dogry, ýaşyl bolar!"
-        }
+        "book": [
+          {
+            "text": "«Kitap» iňlisçe nähili bolýar?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! Book — bu men."
+          },
+          {
+            "text": "Surata haýsy iňlis sözi gabat gelýär: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 🏠 — house"
+          },
+          {
+            "text": "Surata haýsy iňlis sözi gabat gelýär: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 💧 — water"
+          },
+          {
+            "text": "Surata haýsy iňlis sözi gabat gelýär: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! ☀️ — sun"
+          },
+          {
+            "text": "Surata haýsy iňlis sözi gabat gelýär: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8 näçe bolýar?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Dogry, 56. Çalt hasaplaýarsyňyz!"
+          },
+          {
+            "text": "12 × 12 näçe bolýar?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9 näçe bolýar?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15 näçe bolýar?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! 28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37 näçe bolýar?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Küşt tagtasynda näçe öýjük bar?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Dogry, 8 gezek 8 — 64."
+          },
+          {
+            "text": "Oýnuň başynda her oýunçyda näçe pyýada bolýar?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 8"
+          },
+          {
+            "text": "Haýsy figura beýlekileriň üstünden böküp bilýär?",
+            "options": [
+              "♜ ruh",
+              "♝ pil",
+              "♞ at"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! ♞ at"
+          },
+          {
+            "text": "Ýeňmek üçin haýsy figura mat goýmaly?",
+            "options": [
+              "♚ şa",
+              "♛ wezir",
+              "♜ ruh"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! ♚ şa"
+          },
+          {
+            "text": "Haýsy figura diňe diagonal boýunça ýöreýär?",
+            "options": [
+              "♜ ruh",
+              "♝ pil",
+              "♞ at"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! ♝ pil"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Saýtyň görnüşine näme jogap berýär?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! CSS — bu reňkler, şriftler we aralyklar."
+          },
+          {
+            "text": "Haýsy dil saýt sahypalaryny janlandyrýar: düwmeler, menýu, oýunlar?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! JavaScript"
+          },
+          {
+            "text": "Bir baýtda näçe bit bar?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 8"
+          },
+          {
+            "text": "Haýsy HTML tegi baglanyşyk döredýär?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! <a>"
+          },
+          {
+            "text": "5 sany ikilik ulgamda nähili ýazylýar?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Ýaşamak üçin haýsy gazdan dem alýarys?",
+            "options": [
+              "Geliý",
+              "Kislorod",
+              "Wodorod"
+            ],
+            "correct": 1,
+            "explanation": "Dogry, bu kislorod, O₂."
+          },
+          {
+            "text": "Suwuň formulasy nähili?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! H₂O"
+          },
+          {
+            "text": "Deňiz derejesinde suw näçe gradusda gaýnaýar?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 100 °C"
+          },
+          {
+            "text": "Ösümlikler ýagtylykda haýsy gazy siňdirýär?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! CO₂"
+          },
+          {
+            "text": "Altyn haýsy nyşan bilen bellenilýär?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Haýsy planeta Güne iň ýakyn?",
+            "options": [
+              "Merkuriý",
+              "Mars",
+              "Ýer"
+            ],
+            "correct": 0,
+            "explanation": "Dogry, bu Merkuriý."
+          },
+          {
+            "text": "Gün ulgamynda näçe planeta bar?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 8"
+          },
+          {
+            "text": "Günüň ýagtylygy Ýere näçe minutda ýetýär?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! 8"
+          },
+          {
+            "text": "Ýeriň näçe tebigy hemrasy bar?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 1"
+          },
+          {
+            "text": "Ýer öz okunyň daşynda näçe sagatda bir aýlanýar?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Hatary dowam ediň: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! Her san iki esse uly."
+          },
+          {
+            "text": "Hatary dowam ediň: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 25"
+          },
+          {
+            "text": "Hatary dowam ediň: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 13"
+          },
+          {
+            "text": "Hatary dowam ediň: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! 8"
+          },
+          {
+            "text": "Hatary dowam ediň: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Iň uly okean haýsy?",
+            "options": [
+              "Ýuwaş okean",
+              "Atlantik okeany",
+              "Hindi okeany"
+            ],
+            "correct": 0,
+            "explanation": "Dogry, iň ulusy Ýuwaş okean."
+          },
+          {
+            "text": "Giza piramidalary haýsy ýurtda?",
+            "options": [
+              "Gresiýa",
+              "Müsür",
+              "Meksika"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! Müsür"
+          },
+          {
+            "text": "Meýdany boýunça iň uly ýurt haýsy?",
+            "options": [
+              "Russiýa",
+              "Kanada",
+              "Hytaý"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! Russiýa"
+          },
+          {
+            "text": "Eýfel diňi haýsy ýurtda?",
+            "options": [
+              "Ispaniýa",
+              "Italiýa",
+              "Fransiýa"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! Fransiýa"
+          },
+          {
+            "text": "Kartada haýsy ýurt ädige meňzeýär?",
+            "options": [
+              "Portugaliýa",
+              "Italiýa",
+              "Gresiýa"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! Italiýa"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Girdeji 100, çykdajy 70. Näçe süýşürip bolar?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Dogry: 100 − 70 = 30."
+          },
+          {
+            "text": "Haryt 200 durýar, arzanladyş 10%. Näçe tölemeli?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 200 − 20 = 180"
+          },
+          {
+            "text": "Hepdede 50 ýygnaýarsyňyz. 4 hepdede näçe bolar?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 50 × 4 = 200"
+          },
+          {
+            "text": "Banka ýyllyk 10% bilen 1000 goýduňyz. Bir ýyldan näçe bolar?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! 1000 + 100 = 1100"
+          },
+          {
+            "text": "60-a alyp, 85-e satdyňyz. Peýda näçe?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Gök we sary boýagy garsaň, näme bolar?",
+            "options": [
+              "Gyzyl",
+              "Ýaşyl",
+              "Ak"
+            ],
+            "correct": 1,
+            "explanation": "Dogry, ýaşyl bolar!"
+          },
+          {
+            "text": "Gyzyl we sary boýagy garsaň, näme bolar?",
+            "options": [
+              "Mämişi",
+              "Melewşe",
+              "Ýaşyl"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Gyzyl we gök boýagy garsaň, näme bolar?",
+            "options": [
+              "Ýaşyl",
+              "Mämişi",
+              "Melewşe"
+            ],
+            "correct": 2,
+            "explanation": "Dogry! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Reňk tegeleginde ýaşylyň garşysynda haýsy reňk dur?",
+            "options": [
+              "Gök",
+              "Gyzyl",
+              "Sary"
+            ],
+            "correct": 1,
+            "explanation": "Dogry! Gyzyl"
+          },
+          {
+            "text": "Suratkeşlikde näçe esasy reňk bar?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Dogry! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -767,7 +1189,12 @@
       "added": "Kurs goşuldy: {title}",
       "progress": "Geçilen sapaklar: {done} / {total}",
       "noneTitle": "Birinji kursy saýlaň",
-      "noneText": "Şondan soň sapaklaryňyz şu ýerde görner."
+      "noneText": "Şondan soň sapaklaryňyz şu ýerde görner.",
+      "remove": "Aýyrmak",
+      "removeName": "Kursy aýyrmak: {title}",
+      "removeTitle": "Kursy aýyrmalymy?",
+      "removeText": "«{title}» sanawdan ýiter. Netijeler we almazlar saklanar: kursy täzeden başlasaňyz, şol ýerden dowam eder.",
+      "removed": "Kurs sanawdan aýryldy"
     },
     "learn": {
       "first": "Hemme zat taýýar, birinji sapakdan başlalyň!",

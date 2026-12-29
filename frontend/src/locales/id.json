@@ -22,8 +22,7 @@
     "loading": "Memuat…",
     "offline": "Tidak ada koneksi ke server",
     "retry": "Ulangi",
-    "cabinet": "Ruang belajar",
-    "language": "Belajar bahasa"
+    "cabinet": "Ruang belajar"
   },
   "footer": {
     "about": "Platform belajar gratis"
@@ -125,107 +124,530 @@
       "text": "Tidak perlu daftar, ini hanya pemanasan.",
       "heroes": "Karakter",
       "wrong": "Belum tepat. Coba lagi.",
+      "done": "Semua pertanyaan selesai!",
+      "score": "Benar pada percobaan pertama: {count} dari {total}",
+      "restart": "Mulai lagi",
       "questions": {
-        "book": {
-          "text": "Apa bahasa Inggrisnya “buku”?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Benar! Book itu aku."
-        },
-        "calc": {
-          "text": "Berapa 7 × 8?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Benar, 56. Cepat sekali!"
-        },
-        "queen": {
-          "text": "Ada berapa kotak di papan catur?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Benar, 8 kali 8 sama dengan 64."
-        },
-        "robot": {
-          "text": "Apa yang mengatur tampilan situs web?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Benar! CSS adalah warna, huruf, dan jarak."
-        },
-        "flask": {
-          "text": "Gas apa yang kita hirup untuk hidup?",
-          "options": [
-            "Helium",
-            "Oksigen",
-            "Hidrogen"
-          ],
-          "correct": 1,
-          "explanation": "Benar, itu oksigen, O₂."
-        },
-        "atom": {
-          "text": "Planet mana yang paling dekat dengan Matahari?",
-          "options": [
-            "Merkurius",
-            "Mars",
-            "Bumi"
-          ],
-          "correct": 0,
-          "explanation": "Benar, itu Merkurius."
-        },
-        "bulb": {
-          "text": "Lanjutkan deretnya: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Benar! Setiap angka dua kali lebih besar."
-        },
-        "globe": {
-          "text": "Samudra mana yang terbesar?",
-          "options": [
-            "Pasifik",
-            "Atlantik",
-            "Hindia"
-          ],
-          "correct": 0,
-          "explanation": "Benar, Samudra Pasifik yang terbesar."
-        },
-        "pig": {
-          "text": "Pemasukan 100, pengeluaran 70. Berapa yang bisa ditabung?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Benar: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Apa hasil campuran cat biru dan kuning?",
-          "options": [
-            "Merah",
-            "Hijau",
-            "Putih"
-          ],
-          "correct": 1,
-          "explanation": "Benar, jadinya hijau!"
-        }
+        "book": [
+          {
+            "text": "Apa bahasa Inggrisnya “buku”?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Benar! Book itu aku."
+          },
+          {
+            "text": "Kata bahasa Inggris mana yang cocok dengan gambar: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 🏠 — house"
+          },
+          {
+            "text": "Kata bahasa Inggris mana yang cocok dengan gambar: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 💧 — water"
+          },
+          {
+            "text": "Kata bahasa Inggris mana yang cocok dengan gambar: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Benar! ☀️ — sun"
+          },
+          {
+            "text": "Kata bahasa Inggris mana yang cocok dengan gambar: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "Berapa 7 × 8?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Benar, 56. Cepat sekali!"
+          },
+          {
+            "text": "Berapa 12 × 12?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 12 × 12 = 144"
+          },
+          {
+            "text": "Berapa 81 ÷ 9?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "Berapa 28 + 15?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Benar! 28 + 15 = 43"
+          },
+          {
+            "text": "Berapa 100 − 37?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Ada berapa kotak di papan catur?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Benar, 8 kali 8 sama dengan 64."
+          },
+          {
+            "text": "Berapa pion yang dimiliki setiap pemain di awal?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 8"
+          },
+          {
+            "text": "Buah catur mana yang bisa melompati yang lain?",
+            "options": [
+              "♜ benteng",
+              "♝ gajah",
+              "♞ kuda"
+            ],
+            "correct": 2,
+            "explanation": "Benar! ♞ kuda"
+          },
+          {
+            "text": "Buah catur mana yang harus diskakmat untuk menang?",
+            "options": [
+              "♚ raja",
+              "♛ menteri",
+              "♜ benteng"
+            ],
+            "correct": 0,
+            "explanation": "Benar! ♚ raja"
+          },
+          {
+            "text": "Buah catur mana yang hanya bergerak diagonal?",
+            "options": [
+              "♜ benteng",
+              "♝ gajah",
+              "♞ kuda"
+            ],
+            "correct": 1,
+            "explanation": "Benar! ♝ gajah"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Apa yang mengatur tampilan situs web?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Benar! CSS adalah warna, huruf, dan jarak."
+          },
+          {
+            "text": "Bahasa apa yang menghidupkan halaman web: tombol, menu, gim?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Benar! JavaScript"
+          },
+          {
+            "text": "Berapa bit dalam satu byte?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 8"
+          },
+          {
+            "text": "Tag HTML mana yang membuat tautan?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Benar! <a>"
+          },
+          {
+            "text": "Bagaimana menulis angka 5 dalam biner?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Gas apa yang kita hirup untuk hidup?",
+            "options": [
+              "Helium",
+              "Oksigen",
+              "Hidrogen"
+            ],
+            "correct": 1,
+            "explanation": "Benar, itu oksigen, O₂."
+          },
+          {
+            "text": "Apa rumus air?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Benar! H₂O"
+          },
+          {
+            "text": "Pada suhu berapa air mendidih di permukaan laut?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 100 °C"
+          },
+          {
+            "text": "Gas apa yang diserap tumbuhan saat ada cahaya?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Benar! CO₂"
+          },
+          {
+            "text": "Apa lambang emas?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Benar! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Planet mana yang paling dekat dengan Matahari?",
+            "options": [
+              "Merkurius",
+              "Mars",
+              "Bumi"
+            ],
+            "correct": 0,
+            "explanation": "Benar, itu Merkurius."
+          },
+          {
+            "text": "Berapa jumlah planet di Tata Surya?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 8"
+          },
+          {
+            "text": "Berapa menit cahaya Matahari sampai ke Bumi?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Benar! 8"
+          },
+          {
+            "text": "Berapa satelit alami yang dimiliki Bumi?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 1"
+          },
+          {
+            "text": "Berapa jam Bumi berputar satu kali pada porosnya?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Lanjutkan deretnya: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Benar! Setiap angka dua kali lebih besar."
+          },
+          {
+            "text": "Lanjutkan deretnya: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 25"
+          },
+          {
+            "text": "Lanjutkan deretnya: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 13"
+          },
+          {
+            "text": "Lanjutkan deretnya: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Benar! 8"
+          },
+          {
+            "text": "Lanjutkan deretnya: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Samudra mana yang terbesar?",
+            "options": [
+              "Pasifik",
+              "Atlantik",
+              "Hindia"
+            ],
+            "correct": 0,
+            "explanation": "Benar, Samudra Pasifik yang terbesar."
+          },
+          {
+            "text": "Di negara mana Piramida Giza berada?",
+            "options": [
+              "Yunani",
+              "Mesir",
+              "Meksiko"
+            ],
+            "correct": 1,
+            "explanation": "Benar! Mesir"
+          },
+          {
+            "text": "Negara mana yang paling luas?",
+            "options": [
+              "Rusia",
+              "Kanada",
+              "Tiongkok"
+            ],
+            "correct": 0,
+            "explanation": "Benar! Rusia"
+          },
+          {
+            "text": "Di negara mana Menara Eiffel berada?",
+            "options": [
+              "Spanyol",
+              "Italia",
+              "Prancis"
+            ],
+            "correct": 2,
+            "explanation": "Benar! Prancis"
+          },
+          {
+            "text": "Negara mana yang mirip sepatu bot di peta?",
+            "options": [
+              "Portugal",
+              "Italia",
+              "Yunani"
+            ],
+            "correct": 1,
+            "explanation": "Benar! Italia"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Pemasukan 100, pengeluaran 70. Berapa yang bisa ditabung?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Benar: 100 − 70 = 30."
+          },
+          {
+            "text": "Harga barang 200, diskon 10%. Berapa yang harus dibayar?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 200 − 20 = 180"
+          },
+          {
+            "text": "Kamu menabung 50 per minggu. Berapa jumlahnya dalam 4 minggu?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 50 × 4 = 200"
+          },
+          {
+            "text": "Kamu menyimpan 1000 di bank dengan bunga 10% per tahun. Berapa setelah setahun?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Benar! 1000 + 100 = 1100"
+          },
+          {
+            "text": "Dibeli 60, dijual 85. Berapa untungnya?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Benar! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Apa hasil campuran cat biru dan kuning?",
+            "options": [
+              "Merah",
+              "Hijau",
+              "Putih"
+            ],
+            "correct": 1,
+            "explanation": "Benar, jadinya hijau!"
+          },
+          {
+            "text": "Apa hasil campuran cat merah dan kuning?",
+            "options": [
+              "Oranye",
+              "Ungu",
+              "Hijau"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Apa hasil campuran cat merah dan biru?",
+            "options": [
+              "Hijau",
+              "Oranye",
+              "Ungu"
+            ],
+            "correct": 2,
+            "explanation": "Benar! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Warna apa yang berseberangan dengan hijau di roda warna?",
+            "options": [
+              "Biru",
+              "Merah",
+              "Kuning"
+            ],
+            "correct": 1,
+            "explanation": "Benar! Merah"
+          },
+          {
+            "text": "Berapa warna primer dalam seni lukis?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Benar! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -763,7 +1185,12 @@
       "added": "Kursus ditambahkan: {title}",
       "progress": "Pelajaran selesai: {done} dari {total}",
       "noneTitle": "Pilih kursus pertama",
-      "noneText": "Setelah itu pelajaranmu akan muncul di sini."
+      "noneText": "Setelah itu pelajaranmu akan muncul di sini.",
+      "remove": "Hapus",
+      "removeName": "Hapus kursus: {title}",
+      "removeTitle": "Hapus kursus dari daftar?",
+      "removeText": "“{title}” akan hilang dari daftarmu. Kemajuan dan berlian tetap tersimpan: mulai lagi kursusnya dan lanjutkan dari tempat yang sama.",
+      "removed": "Kursus dihapus dari daftar"
     },
     "learn": {
       "first": "Semua siap, mulai dari pelajaran pertama!",

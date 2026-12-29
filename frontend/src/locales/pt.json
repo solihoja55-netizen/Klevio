@@ -22,8 +22,7 @@
     "loading": "Carregando…",
     "offline": "Sem conexão com o servidor",
     "retry": "Repetir",
-    "cabinet": "Meu espaço",
-    "language": "Aprender idioma"
+    "cabinet": "Meu espaço"
   },
   "footer": {
     "about": "Plataforma de ensino gratuita"
@@ -125,107 +124,530 @@
       "text": "Não precisa criar conta, é só um aquecimento.",
       "heroes": "Heróis",
       "wrong": "Não foi dessa vez. Tente de novo.",
+      "done": "Todas as perguntas concluídas!",
+      "score": "Certas na primeira tentativa: {count} de {total}",
+      "restart": "Começar de novo",
       "questions": {
-        "book": {
-          "text": "Como se diz «livro» em inglês?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Certo! Book sou eu."
-        },
-        "calc": {
-          "text": "Quanto é 7 × 8?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Certo, 56. Que rapidez!"
-        },
-        "queen": {
-          "text": "Quantas casas tem um tabuleiro de xadrez?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Certo, 8 por 8 são 64."
-        },
-        "robot": {
-          "text": "O que define a aparência de um site?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Certo! CSS são as cores, as fontes e os espaços."
-        },
-        "flask": {
-          "text": "Qual gás respiramos para viver?",
-          "options": [
-            "Hélio",
-            "Oxigênio",
-            "Hidrogênio"
-          ],
-          "correct": 1,
-          "explanation": "Certo, é o oxigênio, O₂."
-        },
-        "atom": {
-          "text": "Qual planeta fica mais perto do Sol?",
-          "options": [
-            "Mercúrio",
-            "Marte",
-            "Terra"
-          ],
-          "correct": 0,
-          "explanation": "Certo, é Mercúrio."
-        },
-        "bulb": {
-          "text": "Continue a sequência: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Certo! Cada número é o dobro do anterior."
-        },
-        "globe": {
-          "text": "Qual é o maior oceano?",
-          "options": [
-            "Pacífico",
-            "Atlântico",
-            "Índico"
-          ],
-          "correct": 0,
-          "explanation": "Certo, o Pacífico é o maior."
-        },
-        "pig": {
-          "text": "Renda 100, gastos 70. Quanto dá para guardar?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Certo: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "O que surge quando misturamos tinta azul e amarela?",
-          "options": [
-            "Vermelho",
-            "Verde",
-            "Branco"
-          ],
-          "correct": 1,
-          "explanation": "Certo, surge o verde!"
-        }
+        "book": [
+          {
+            "text": "Como se diz «livro» em inglês?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Certo! Book sou eu."
+          },
+          {
+            "text": "Que palavra em inglês combina com a imagem: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 🏠 — house"
+          },
+          {
+            "text": "Que palavra em inglês combina com a imagem: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 💧 — water"
+          },
+          {
+            "text": "Que palavra em inglês combina com a imagem: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Certo! ☀️ — sun"
+          },
+          {
+            "text": "Que palavra em inglês combina com a imagem: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "Quanto é 7 × 8?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Certo, 56. Que rapidez!"
+          },
+          {
+            "text": "Quanto é 12 × 12?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 12 × 12 = 144"
+          },
+          {
+            "text": "Quanto é 81 ÷ 9?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "Quanto é 28 + 15?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Certo! 28 + 15 = 43"
+          },
+          {
+            "text": "Quanto é 100 − 37?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Quantas casas tem um tabuleiro de xadrez?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Certo, 8 por 8 são 64."
+          },
+          {
+            "text": "Quantos peões cada jogador tem no início?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 8"
+          },
+          {
+            "text": "Que peça pode saltar por cima das outras?",
+            "options": [
+              "♜ torre",
+              "♝ bispo",
+              "♞ cavalo"
+            ],
+            "correct": 2,
+            "explanation": "Certo! ♞ cavalo"
+          },
+          {
+            "text": "Em que peça é preciso dar xeque-mate para vencer?",
+            "options": [
+              "♚ rei",
+              "♛ dama",
+              "♜ torre"
+            ],
+            "correct": 0,
+            "explanation": "Certo! ♚ rei"
+          },
+          {
+            "text": "Que peça anda apenas na diagonal?",
+            "options": [
+              "♜ torre",
+              "♝ bispo",
+              "♞ cavalo"
+            ],
+            "correct": 1,
+            "explanation": "Certo! ♝ bispo"
+          }
+        ],
+        "robot": [
+          {
+            "text": "O que define a aparência de um site?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Certo! CSS são as cores, as fontes e os espaços."
+          },
+          {
+            "text": "Que linguagem dá vida às páginas da web: botões, menus, jogos?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Certo! JavaScript"
+          },
+          {
+            "text": "Quantos bits há em um byte?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 8"
+          },
+          {
+            "text": "Que tag HTML cria um link?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Certo! <a>"
+          },
+          {
+            "text": "Como se escreve o número 5 em binário?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Qual gás respiramos para viver?",
+            "options": [
+              "Hélio",
+              "Oxigênio",
+              "Hidrogênio"
+            ],
+            "correct": 1,
+            "explanation": "Certo, é o oxigênio, O₂."
+          },
+          {
+            "text": "Qual é a fórmula da água?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Certo! H₂O"
+          },
+          {
+            "text": "A que temperatura a água ferve ao nível do mar?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 100 °C"
+          },
+          {
+            "text": "Que gás as plantas absorvem na luz?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Certo! CO₂"
+          },
+          {
+            "text": "Que símbolo representa o ouro?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Certo! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Qual planeta fica mais perto do Sol?",
+            "options": [
+              "Mercúrio",
+              "Marte",
+              "Terra"
+            ],
+            "correct": 0,
+            "explanation": "Certo, é Mercúrio."
+          },
+          {
+            "text": "Quantos planetas há no Sistema Solar?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 8"
+          },
+          {
+            "text": "Em quantos minutos a luz do Sol chega à Terra?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Certo! 8"
+          },
+          {
+            "text": "Quantos satélites naturais a Terra tem?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 1"
+          },
+          {
+            "text": "Em quantas horas a Terra dá uma volta em torno do seu eixo?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Continue a sequência: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Certo! Cada número é o dobro do anterior."
+          },
+          {
+            "text": "Continue a sequência: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 25"
+          },
+          {
+            "text": "Continue a sequência: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 13"
+          },
+          {
+            "text": "Continue a sequência: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Certo! 8"
+          },
+          {
+            "text": "Continue a sequência: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Qual é o maior oceano?",
+            "options": [
+              "Pacífico",
+              "Atlântico",
+              "Índico"
+            ],
+            "correct": 0,
+            "explanation": "Certo, o Pacífico é o maior."
+          },
+          {
+            "text": "Em que país ficam as pirâmides de Gizé?",
+            "options": [
+              "Grécia",
+              "Egito",
+              "México"
+            ],
+            "correct": 1,
+            "explanation": "Certo! Egito"
+          },
+          {
+            "text": "Que país é o maior em área?",
+            "options": [
+              "Rússia",
+              "Canadá",
+              "China"
+            ],
+            "correct": 0,
+            "explanation": "Certo! Rússia"
+          },
+          {
+            "text": "Em que país fica a Torre Eiffel?",
+            "options": [
+              "Espanha",
+              "Itália",
+              "França"
+            ],
+            "correct": 2,
+            "explanation": "Certo! França"
+          },
+          {
+            "text": "Que país parece uma bota no mapa?",
+            "options": [
+              "Portugal",
+              "Itália",
+              "Grécia"
+            ],
+            "correct": 1,
+            "explanation": "Certo! Itália"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Renda 100, gastos 70. Quanto dá para guardar?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Certo: 100 − 70 = 30."
+          },
+          {
+            "text": "Um produto custa 200 e o desconto é de 10%. Quanto se paga?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 200 − 20 = 180"
+          },
+          {
+            "text": "Você guarda 50 por semana. Quanto terá em 4 semanas?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 50 × 4 = 200"
+          },
+          {
+            "text": "Você põe 1000 no banco a 10% ao ano. Quanto terá em um ano?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Certo! 1000 + 100 = 1100"
+          },
+          {
+            "text": "Comprou por 60 e vendeu por 85. Qual é o lucro?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Certo! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "O que surge quando misturamos tinta azul e amarela?",
+            "options": [
+              "Vermelho",
+              "Verde",
+              "Branco"
+            ],
+            "correct": 1,
+            "explanation": "Certo, surge o verde!"
+          },
+          {
+            "text": "O que surge quando misturamos tinta vermelha e amarela?",
+            "options": [
+              "Laranja",
+              "Roxo",
+              "Verde"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "O que surge quando misturamos tinta vermelha e azul?",
+            "options": [
+              "Verde",
+              "Laranja",
+              "Roxo"
+            ],
+            "correct": 2,
+            "explanation": "Certo! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Que cor fica em frente ao verde no círculo cromático?",
+            "options": [
+              "Azul",
+              "Vermelho",
+              "Amarelo"
+            ],
+            "correct": 1,
+            "explanation": "Certo! Vermelho"
+          },
+          {
+            "text": "Quantas cores primárias há na pintura?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Certo! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -767,7 +1189,12 @@
       "added": "Curso adicionado: {title}",
       "progress": "Lições concluídas: {done} de {total}",
       "noneTitle": "Escolha o primeiro curso",
-      "noneText": "Depois disso, suas lições aparecerão aqui."
+      "noneText": "Depois disso, suas lições aparecerão aqui.",
+      "remove": "Remover",
+      "removeName": "Remover o curso: {title}",
+      "removeTitle": "Remover o curso?",
+      "removeText": "«{title}» vai sair da sua lista. O progresso e os diamantes ficam guardados: comece o curso de novo e continue do mesmo ponto.",
+      "removed": "Curso removido da lista"
     },
     "learn": {
       "first": "Tudo pronto, vamos começar pela primeira lição!",

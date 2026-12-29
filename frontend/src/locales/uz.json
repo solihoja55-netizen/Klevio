@@ -22,8 +22,7 @@
     "loading": "Yuklanmoqda…",
     "offline": "Server bilan aloqa yo‘q",
     "retry": "Qayta urinish",
-    "cabinet": "O‘quvchi kabineti",
-    "language": "Til o‘rganish"
+    "cabinet": "O‘quvchi kabineti"
   },
   "footer": {
     "about": "Bepul ta’lim platformasi"
@@ -125,107 +124,530 @@
       "text": "Ro‘yxatdan o‘tish shart emas, bu shunchaki mashq.",
       "heroes": "Qahramonlar",
       "wrong": "Topa olmadingiz. Yana urinib ko‘ring.",
+      "done": "Hamma savollar tugadi!",
+      "score": "Birinchi urinishda to‘g‘ri: {total} tadan {count} tasi",
+      "restart": "Qaytadan boshlash",
       "questions": {
-        "book": {
-          "text": "Ingliz tilida «kitob» qanday bo‘ladi?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "To‘g‘ri! Book — bu menman."
-        },
-        "calc": {
-          "text": "7 × 8 nechaga teng?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "To‘g‘ri, 56. Tez hisoblaysiz!"
-        },
-        "queen": {
-          "text": "Shaxmat doskasida nechta katak bor?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "To‘g‘ri, 8 ga 8 — bu 64."
-        },
-        "robot": {
-          "text": "Saytning tashqi ko‘rinishiga nima javob beradi?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "To‘g‘ri! CSS — bu ranglar, shriftlar va oraliqlar."
-        },
-        "flask": {
-          "text": "Yashash uchun qaysi gazdan nafas olamiz?",
-          "options": [
-            "Geliy",
-            "Kislorod",
-            "Vodorod"
-          ],
-          "correct": 1,
-          "explanation": "To‘g‘ri, bu kislorod, O₂."
-        },
-        "atom": {
-          "text": "Quyoshga eng yaqin sayyora qaysi?",
-          "options": [
-            "Merkuriy",
-            "Mars",
-            "Yer"
-          ],
-          "correct": 0,
-          "explanation": "To‘g‘ri, bu Merkuriy."
-        },
-        "bulb": {
-          "text": "Qatorni davom ettiring: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "To‘g‘ri! Har bir son ikki baravar katta."
-        },
-        "globe": {
-          "text": "Eng katta okean qaysi?",
-          "options": [
-            "Tinch okeani",
-            "Atlantika okeani",
-            "Hind okeani"
-          ],
-          "correct": 0,
-          "explanation": "To‘g‘ri, Tinch okeani eng katta."
-        },
-        "pig": {
-          "text": "Daromad 100, xarajat 70. Qancha jamg‘arish mumkin?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "To‘g‘ri: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Ko‘k va sariq bo‘yoq aralashtirilsa, qaysi rang chiqadi?",
-          "options": [
-            "Qizil",
-            "Yashil",
-            "Oq"
-          ],
-          "correct": 1,
-          "explanation": "To‘g‘ri, yashil rang chiqadi!"
-        }
+        "book": [
+          {
+            "text": "Ingliz tilida «kitob» qanday bo‘ladi?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! Book — bu menman."
+          },
+          {
+            "text": "Rasmga qaysi inglizcha so‘z mos keladi: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 🏠 — house"
+          },
+          {
+            "text": "Rasmga qaysi inglizcha so‘z mos keladi: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 💧 — water"
+          },
+          {
+            "text": "Rasmga qaysi inglizcha so‘z mos keladi: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! ☀️ — sun"
+          },
+          {
+            "text": "Rasmga qaysi inglizcha so‘z mos keladi: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8 nechaga teng?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri, 56. Tez hisoblaysiz!"
+          },
+          {
+            "text": "12 × 12 nechaga teng?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9 nechaga teng?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15 nechaga teng?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! 28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37 nechaga teng?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Shaxmat doskasida nechta katak bor?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri, 8 ga 8 — bu 64."
+          },
+          {
+            "text": "O‘yin boshida har bir o‘yinchida nechta piyoda bo‘ladi?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 8"
+          },
+          {
+            "text": "Qaysi dona boshqa donalar ustidan sakray oladi?",
+            "options": [
+              "♜ ruh",
+              "♝ fil",
+              "♞ ot"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! ♞ ot"
+          },
+          {
+            "text": "G‘alaba qozonish uchun qaysi donaga mot qo‘yish kerak?",
+            "options": [
+              "♚ shoh",
+              "♛ farzin",
+              "♜ ruh"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! ♚ shoh"
+          },
+          {
+            "text": "Qaysi dona faqat diagonal bo‘ylab yuradi?",
+            "options": [
+              "♜ ruh",
+              "♝ fil",
+              "♞ ot"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! ♝ fil"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Saytning tashqi ko‘rinishiga nima javob beradi?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! CSS — bu ranglar, shriftlar va oraliqlar."
+          },
+          {
+            "text": "Qaysi til sayt sahifalarini jonlantiradi: tugmalar, menyu, o‘yinlar?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! JavaScript"
+          },
+          {
+            "text": "Bir baytda nechta bit bor?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 8"
+          },
+          {
+            "text": "Qaysi HTML tegi havola yaratadi?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! <a>"
+          },
+          {
+            "text": "5 soni ikkilik sanoq sistemasida qanday yoziladi?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Yashash uchun qaysi gazdan nafas olamiz?",
+            "options": [
+              "Geliy",
+              "Kislorod",
+              "Vodorod"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri, bu kislorod, O₂."
+          },
+          {
+            "text": "Suvning formulasi qanday?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! H₂O"
+          },
+          {
+            "text": "Dengiz sathida suv necha darajada qaynaydi?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 100 °C"
+          },
+          {
+            "text": "O‘simliklar yorug‘likda qaysi gazni yutadi?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! CO₂"
+          },
+          {
+            "text": "Oltin qaysi belgi bilan yoziladi?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Quyoshga eng yaqin sayyora qaysi?",
+            "options": [
+              "Merkuriy",
+              "Mars",
+              "Yer"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri, bu Merkuriy."
+          },
+          {
+            "text": "Quyosh sistemasida nechta sayyora bor?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 8"
+          },
+          {
+            "text": "Quyosh nuri Yerga necha daqiqada yetib keladi?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! 8"
+          },
+          {
+            "text": "Yerning nechta tabiiy yo‘ldoshi bor?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 1"
+          },
+          {
+            "text": "Yer o‘z o‘qi atrofida necha soatda bir marta aylanadi?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Qatorni davom ettiring: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! Har bir son ikki baravar katta."
+          },
+          {
+            "text": "Qatorni davom ettiring: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 25"
+          },
+          {
+            "text": "Qatorni davom ettiring: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 13"
+          },
+          {
+            "text": "Qatorni davom ettiring: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! 8"
+          },
+          {
+            "text": "Qatorni davom ettiring: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Eng katta okean qaysi?",
+            "options": [
+              "Tinch okeani",
+              "Atlantika okeani",
+              "Hind okeani"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri, Tinch okeani eng katta."
+          },
+          {
+            "text": "Giza piramidalari qaysi mamlakatda joylashgan?",
+            "options": [
+              "Gretsiya",
+              "Misr",
+              "Meksika"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! Misr"
+          },
+          {
+            "text": "Maydoni bo‘yicha eng katta mamlakat qaysi?",
+            "options": [
+              "Rossiya",
+              "Kanada",
+              "Xitoy"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! Rossiya"
+          },
+          {
+            "text": "Eyfel minorasi qaysi mamlakatda?",
+            "options": [
+              "Ispaniya",
+              "Italiya",
+              "Fransiya"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! Fransiya"
+          },
+          {
+            "text": "Xaritada qaysi mamlakat etikka o‘xshaydi?",
+            "options": [
+              "Portugaliya",
+              "Italiya",
+              "Gretsiya"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! Italiya"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Daromad 100, xarajat 70. Qancha jamg‘arish mumkin?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri: 100 − 70 = 30."
+          },
+          {
+            "text": "Buyum 200 turadi, chegirma 10%. Qancha to‘lash kerak?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 200 − 20 = 180"
+          },
+          {
+            "text": "Haftasiga 50 dan yig‘asiz. 4 haftada qancha bo‘ladi?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 50 × 4 = 200"
+          },
+          {
+            "text": "Bankka yillik 10% bilan 1000 qo‘ydingiz. Bir yildan keyin qancha bo‘ladi?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! 1000 + 100 = 1100"
+          },
+          {
+            "text": "60 ga olib, 85 ga sotdingiz. Foyda qancha?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Ko‘k va sariq bo‘yoq aralashtirilsa, qaysi rang chiqadi?",
+            "options": [
+              "Qizil",
+              "Yashil",
+              "Oq"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri, yashil rang chiqadi!"
+          },
+          {
+            "text": "Qizil va sariq bo‘yoq aralashtirilsa, qaysi rang chiqadi?",
+            "options": [
+              "To‘q sariq",
+              "Binafsha",
+              "Yashil"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Qizil va ko‘k bo‘yoq aralashtirilsa, qaysi rang chiqadi?",
+            "options": [
+              "Yashil",
+              "To‘q sariq",
+              "Binafsha"
+            ],
+            "correct": 2,
+            "explanation": "To‘g‘ri! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Rang doirasida yashil rangning qarshisida qaysi rang turadi?",
+            "options": [
+              "Ko‘k",
+              "Qizil",
+              "Sariq"
+            ],
+            "correct": 1,
+            "explanation": "To‘g‘ri! Qizil"
+          },
+          {
+            "text": "Rassomchilikda nechta asosiy rang bor?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "To‘g‘ri! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -767,7 +1189,12 @@
       "added": "Kurs qo‘shildi: {title}",
       "progress": "O‘tilgan darslar: {total} tadan {done} tasi",
       "noneTitle": "Birinchi kursni tanlang",
-      "noneText": "Shundan keyin darslaringiz shu yerda chiqadi."
+      "noneText": "Shundan keyin darslaringiz shu yerda chiqadi.",
+      "remove": "Olib tashlash",
+      "removeName": "Kursni olib tashlash: {title}",
+      "removeTitle": "Kurs olib tashlansinmi?",
+      "removeText": "«{title}» ro‘yxatdan yo‘qoladi. Natijalar va olmoslar saqlanadi: kursni yana boshlasangiz, o‘sha joydan davom etadi.",
+      "removed": "Kurs ro‘yxatdan olib tashlandi"
     },
     "learn": {
       "first": "Hammasi tayyor, birinchi darsdan boshlaymiz!",

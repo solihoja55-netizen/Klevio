@@ -1,69 +1,30 @@
 import mongoose from 'mongoose';
-import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { User } from '../models/User.js';
 import { EQUIPPED_ITEMS } from './equipmentService.js';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const TOP_SIZE = 50;
-const PERIOD_DAYS = { week: 7, month: 30 };
 
-export const PERIODS = ['all', ...Object.keys(PERIOD_DAYS)];
-
-// Первые 50 учеников за всё время, за 7 или за 30 дней.
+// Первые 50 учеников по заработанным алмазам.
 // Без country — весь мир, без region — вся страна
-export async function getAdminLeaderboard({ period, country, region }) {
-  const students = { role: 'user', ...(country && { country }), ...(region && { region }) };
-  const rows =
-    period === 'all' ? await getAllTime(students) : await getSince(students, PERIOD_DAYS[period]);
-
-  // При равных алмазах место одинаковое, как и в топе у учеников
-  let place = 0;
-  return rows.map((row, index) => {
-    if (index === 0 || row.earned < rows[index - 1].earned) {
-      place = index + 1;
-    }
-    return { ...row, place };
-  });
-}
-
-function toRow({ _id, name, hero, equipped, country, region }, earned) {
-  return { _id, name, hero, equipped, country, region, earned };
-}
-
-async function getAllTime(students) {
+export async function getAdminLeaderboard({ country, region }) {
   const users = await User.find({
-    ...students,
+    role: 'user',
+    ...(country && { country }),
+    ...(region && { region }),
     'diamonds.earned': mongoose.trusted({ $gt: 0 }),
   })
     .sort({ 'diamonds.earned': -1, _id: 1 })
     .limit(TOP_SIZE)
     .populate(EQUIPPED_ITEMS);
-  return users.map((user) => toRow(user, user.diamonds.earned));
-}
 
-// Складываем награды из истории. Покупки и правки админа заработком не считаются
-async function getSince(students, days) {
-  const ids = await User.distinct('_id', students);
-  const sums = await DiamondTransaction.aggregate([
-    {
-      $match: {
-        userId: { $in: ids },
-        createdAt: { $gte: new Date(Date.now() - days * DAY_MS) },
-        amount: { $gt: 0 },
-        reason: { $ne: 'admin' },
-      },
-    },
-    { $group: { _id: '$userId', earned: { $sum: '$amount' } } },
-    { $sort: { earned: -1, _id: 1 } },
-    { $limit: TOP_SIZE },
-  ]);
-
-  const users = await User.find({
-    _id: mongoose.trusted({ $in: sums.map(({ _id }) => _id) }),
-  }).populate(EQUIPPED_ITEMS);
-  const byId = new Map(users.map((user) => [user.id, user]));
-  return sums.flatMap(({ _id, earned }) => {
-    const user = byId.get(String(_id));
-    return user ? [toRow(user, earned)] : [];
+  // При равных алмазах место одинаковое, как и в топе у учеников
+  let place = 0;
+  return users.map((user, index) => {
+    const { earned } = user.diamonds;
+    if (index === 0 || earned < users[index - 1].diamonds.earned) {
+      place = index + 1;
+    }
+    const { _id, name, hero, equipped } = user;
+    return { _id, name, hero, equipped, country: user.country, region: user.region, earned, place };
   });
 }

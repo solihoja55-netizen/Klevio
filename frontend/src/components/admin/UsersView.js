@@ -38,18 +38,19 @@ export function UsersView() {
         />
       </div>
       <Tabs label={t.filter} tabs={FILTERS} value={filter} onChange={setFilter} />
-      <UserList key={`${filter}:${search}`} search={search} isOnline={filter === 'online'} />
+      <UserList key={`${filter}:${search}`} search={search} filter={filter} />
     </>
   );
 }
 
-function UserList({ search, isOnline }) {
+// filter: all, online или blocked
+function UserList({ search, filter }) {
   const { ui, plural } = useLocale();
   const t = ui.admin.users;
   const query = new URLSearchParams({
     role: 'user',
     limit: 20,
-    online: isOnline,
+    ...(filter !== 'all' && { [filter]: true }),
     ...(search && { search }),
   });
   const state = usePages(`/admin/users?${query}`);
@@ -59,7 +60,7 @@ function UserList({ search, isOnline }) {
     <PageState state={state}>
       {(users) =>
         users.length === 0 ? (
-          <EmptyState title={search ? t.nothing : isOnline ? t.nobodyOnline : t.empty} />
+          <EmptyState title={search ? t.nothing : t.nobody[filter]} />
         ) : (
           <>
             <p className={styles.soft}>{plural(state.meta.total, t.count)}</p>

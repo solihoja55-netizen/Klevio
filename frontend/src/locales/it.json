@@ -22,8 +22,7 @@
     "loading": "Caricamento…",
     "offline": "Nessuna connessione al server",
     "retry": "Riprova",
-    "cabinet": "Il mio spazio",
-    "language": "Impara una lingua"
+    "cabinet": "Il mio spazio"
   },
   "footer": {
     "about": "Piattaforma didattica gratuita"
@@ -125,107 +124,530 @@
       "text": "Non serve registrarsi, è solo un riscaldamento.",
       "heroes": "Eroi",
       "wrong": "Non è giusto. Riprova.",
+      "done": "Hai finito tutte le domande!",
+      "score": "Giuste al primo tentativo: {count} su {total}",
+      "restart": "Ricomincia",
       "questions": {
-        "book": {
-          "text": "Come si dice «libro» in inglese?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Giusto! Book sono io."
-        },
-        "calc": {
-          "text": "Quanto fa 7 × 8?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Giusto, 56. Sei veloce!"
-        },
-        "queen": {
-          "text": "Quante caselle ha una scacchiera?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Giusto, 8 per 8 fa 64."
-        },
-        "robot": {
-          "text": "Che cosa definisce l’aspetto di un sito?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Giusto! CSS sono i colori, i caratteri e i margini."
-        },
-        "flask": {
-          "text": "Quale gas respiriamo per vivere?",
-          "options": [
-            "Elio",
-            "Ossigeno",
-            "Idrogeno"
-          ],
-          "correct": 1,
-          "explanation": "Giusto, è l’ossigeno, O₂."
-        },
-        "atom": {
-          "text": "Quale pianeta è più vicino al Sole?",
-          "options": [
-            "Mercurio",
-            "Marte",
-            "Terra"
-          ],
-          "correct": 0,
-          "explanation": "Giusto, è Mercurio."
-        },
-        "bulb": {
-          "text": "Continua la serie: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Giusto! Ogni numero è il doppio del precedente."
-        },
-        "globe": {
-          "text": "Qual è l’oceano più grande?",
-          "options": [
-            "Pacifico",
-            "Atlantico",
-            "Indiano"
-          ],
-          "correct": 0,
-          "explanation": "Giusto, il Pacifico è il più grande."
-        },
-        "pig": {
-          "text": "Entrate 100, spese 70. Quanto si può risparmiare?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Giusto: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Che cosa si ottiene mescolando il blu e il giallo?",
-          "options": [
-            "Rosso",
-            "Verde",
-            "Bianco"
-          ],
-          "correct": 1,
-          "explanation": "Giusto, si ottiene il verde!"
-        }
+        "book": [
+          {
+            "text": "Come si dice «libro» in inglese?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! Book sono io."
+          },
+          {
+            "text": "Quale parola inglese corrisponde all’immagine: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 🏠 — house"
+          },
+          {
+            "text": "Quale parola inglese corrisponde all’immagine: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 💧 — water"
+          },
+          {
+            "text": "Quale parola inglese corrisponde all’immagine: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! ☀️ — sun"
+          },
+          {
+            "text": "Quale parola inglese corrisponde all’immagine: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "Quanto fa 7 × 8?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Giusto, 56. Sei veloce!"
+          },
+          {
+            "text": "Quanto fa 12 × 12?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 12 × 12 = 144"
+          },
+          {
+            "text": "Quanto fa 81 ÷ 9?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "Quanto fa 28 + 15?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! 28 + 15 = 43"
+          },
+          {
+            "text": "Quanto fa 100 − 37?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Quante caselle ha una scacchiera?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Giusto, 8 per 8 fa 64."
+          },
+          {
+            "text": "Quanti pedoni ha ogni giocatore all’inizio?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 8"
+          },
+          {
+            "text": "Quale pezzo può saltare sopra gli altri?",
+            "options": [
+              "♜ torre",
+              "♝ alfiere",
+              "♞ cavallo"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! ♞ cavallo"
+          },
+          {
+            "text": "A quale pezzo bisogna dare matto per vincere?",
+            "options": [
+              "♚ re",
+              "♛ donna",
+              "♜ torre"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! ♚ re"
+          },
+          {
+            "text": "Quale pezzo si muove solo in diagonale?",
+            "options": [
+              "♜ torre",
+              "♝ alfiere",
+              "♞ cavallo"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! ♝ alfiere"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Che cosa definisce l’aspetto di un sito?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! CSS sono i colori, i caratteri e i margini."
+          },
+          {
+            "text": "Quale linguaggio dà vita alle pagine web: pulsanti, menu, giochi?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! JavaScript"
+          },
+          {
+            "text": "Quanti bit ci sono in un byte?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 8"
+          },
+          {
+            "text": "Quale tag HTML crea un link?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! <a>"
+          },
+          {
+            "text": "Come si scrive il numero 5 in binario?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Quale gas respiriamo per vivere?",
+            "options": [
+              "Elio",
+              "Ossigeno",
+              "Idrogeno"
+            ],
+            "correct": 1,
+            "explanation": "Giusto, è l’ossigeno, O₂."
+          },
+          {
+            "text": "Qual è la formula dell’acqua?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! H₂O"
+          },
+          {
+            "text": "A quale temperatura bolle l’acqua al livello del mare?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 100 °C"
+          },
+          {
+            "text": "Quale gas assorbono le piante alla luce?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! CO₂"
+          },
+          {
+            "text": "Con quale simbolo si indica l’oro?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Quale pianeta è più vicino al Sole?",
+            "options": [
+              "Mercurio",
+              "Marte",
+              "Terra"
+            ],
+            "correct": 0,
+            "explanation": "Giusto, è Mercurio."
+          },
+          {
+            "text": "Quanti pianeti ci sono nel Sistema solare?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 8"
+          },
+          {
+            "text": "In quanti minuti la luce del Sole arriva sulla Terra?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! 8"
+          },
+          {
+            "text": "Quanti satelliti naturali ha la Terra?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 1"
+          },
+          {
+            "text": "In quante ore la Terra compie un giro su se stessa?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Continua la serie: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! Ogni numero è il doppio del precedente."
+          },
+          {
+            "text": "Continua la serie: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 25"
+          },
+          {
+            "text": "Continua la serie: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 13"
+          },
+          {
+            "text": "Continua la serie: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! 8"
+          },
+          {
+            "text": "Continua la serie: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Qual è l’oceano più grande?",
+            "options": [
+              "Pacifico",
+              "Atlantico",
+              "Indiano"
+            ],
+            "correct": 0,
+            "explanation": "Giusto, il Pacifico è il più grande."
+          },
+          {
+            "text": "In quale Paese si trovano le piramidi di Giza?",
+            "options": [
+              "Grecia",
+              "Egitto",
+              "Messico"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! Egitto"
+          },
+          {
+            "text": "Qual è il Paese più grande per superficie?",
+            "options": [
+              "Russia",
+              "Canada",
+              "Cina"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! Russia"
+          },
+          {
+            "text": "In quale Paese si trova la torre Eiffel?",
+            "options": [
+              "Spagna",
+              "Italia",
+              "Francia"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! Francia"
+          },
+          {
+            "text": "Quale Paese sembra uno stivale sulla mappa?",
+            "options": [
+              "Portogallo",
+              "Italia",
+              "Grecia"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! Italia"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Entrate 100, spese 70. Quanto si può risparmiare?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Giusto: 100 − 70 = 30."
+          },
+          {
+            "text": "Un articolo costa 200 e lo sconto è del 10%. Quanto si paga?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 200 − 20 = 180"
+          },
+          {
+            "text": "Risparmi 50 a settimana. Quanto avrai in 4 settimane?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 50 × 4 = 200"
+          },
+          {
+            "text": "Metti 1000 in banca al 10% annuo. Quanto avrai tra un anno?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! 1000 + 100 = 1100"
+          },
+          {
+            "text": "Comprato a 60, venduto a 85. Qual è il guadagno?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Che cosa si ottiene mescolando il blu e il giallo?",
+            "options": [
+              "Rosso",
+              "Verde",
+              "Bianco"
+            ],
+            "correct": 1,
+            "explanation": "Giusto, si ottiene il verde!"
+          },
+          {
+            "text": "Che cosa si ottiene mescolando il rosso e il giallo?",
+            "options": [
+              "Arancione",
+              "Viola",
+              "Verde"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Che cosa si ottiene mescolando il rosso e il blu?",
+            "options": [
+              "Verde",
+              "Arancione",
+              "Viola"
+            ],
+            "correct": 2,
+            "explanation": "Giusto! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Quale colore è opposto al verde nel cerchio cromatico?",
+            "options": [
+              "Blu",
+              "Rosso",
+              "Giallo"
+            ],
+            "correct": 1,
+            "explanation": "Giusto! Rosso"
+          },
+          {
+            "text": "Quanti sono i colori primari in pittura?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Giusto! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -767,7 +1189,12 @@
       "added": "Corso aggiunto: {title}",
       "progress": "Lezioni completate: {done} di {total}",
       "noneTitle": "Scegli il primo corso",
-      "noneText": "Poi qui appariranno le tue lezioni."
+      "noneText": "Poi qui appariranno le tue lezioni.",
+      "remove": "Rimuovi",
+      "removeName": "Rimuovi il corso: {title}",
+      "removeTitle": "Rimuovere il corso?",
+      "removeText": "«{title}» sparirà dalla tua lista. Progressi e diamanti restano salvati: inizia di nuovo il corso e riprenderai dallo stesso punto.",
+      "removed": "Corso rimosso dalla lista"
     },
     "learn": {
       "first": "Tutto pronto, partiamo dalla prima lezione!",
