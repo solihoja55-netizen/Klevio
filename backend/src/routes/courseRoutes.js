@@ -19,6 +19,7 @@ router.post(
   validateBody(enrollSchema),
   progressController.enroll,
 );
+router.delete('/:id/enroll', requireAuth, checkId, progressController.removeMyCourse);
 router.get('/:id/progress', requireAuth, checkId, progressController.getCourseProgress);
 router.get('/:id/words', requireAuth, checkId, progressController.listCourseWords);
 router.put('/:id/favorite', requireAuth, checkId, favoriteController.add);

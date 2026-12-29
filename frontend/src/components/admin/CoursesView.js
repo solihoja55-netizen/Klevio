@@ -16,6 +16,7 @@ import { useApi } from '@/hooks/useApi';
 import { useDebounced } from '@/hooks/useDebounced';
 import { usePages } from '@/hooks/usePages';
 import { api } from '@/lib/api';
+import { readCourseFilter, saveCourseFilter } from '@/lib/courseFilter';
 import styles from './Admin.module.css';
 import { useConfirm } from './ConfirmDialog';
 import { FilterSelect } from './FilterSelect';
@@ -28,7 +29,8 @@ export function CoursesView() {
   const t = ui.admin.courses;
   const STATUSES = Object.entries(ui.admin.statuses).map(([code, name]) => ({ code, name }));
   const categories = useApi('/admin/categories');
-  const [filter, setFilter] = useState({ search: '', category: '', status: '' });
+  // Панель рисуется только в браузере, поэтому хранилище можно читать сразу
+  const [filter, setFilter] = useState(() => ({ search: '', ...readCourseFilter() }));
   const search = useDebounced(filter.search.trim());
 
   const query = new URLSearchParams({ limit: 20 });
@@ -44,7 +46,9 @@ export function CoursesView() {
 
   function change(event) {
     const { name, value } = event.target;
-    setFilter((old) => ({ ...old, [name]: value }));
+    const next = { ...filter, [name]: value };
+    setFilter(next);
+    saveCourseFilter(next);
   }
 
   return (

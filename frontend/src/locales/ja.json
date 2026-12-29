@@ -22,8 +22,7 @@
     "loading": "読み込み中…",
     "offline": "サーバーに接続できません",
     "retry": "再試行",
-    "cabinet": "マイページ",
-    "language": "言語を学ぶ"
+    "cabinet": "マイページ"
   },
   "footer": {
     "about": "無料の学習プラットフォーム"
@@ -125,107 +124,530 @@
       "text": "登録は不要です。ウォーミングアップです。",
       "heroes": "キャラクター",
       "wrong": "残念。もう一度どうぞ。",
+      "done": "全問終了！",
+      "score": "1回目で正解：{total}問中{count}問",
+      "restart": "最初から始める",
       "questions": {
-        "book": {
-          "text": "「本」は英語で何と言いますか？",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "正解！Bookは私です。"
-        },
-        "calc": {
-          "text": "7 × 8はいくつですか？",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "正解、56です。計算が速いですね！"
-        },
-        "queen": {
-          "text": "チェス盤のマスはいくつありますか？",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "正解、8かける8で64です。"
-        },
-        "robot": {
-          "text": "サイトの見た目を決めるのは何ですか？",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "正解！CSSは色、文字、余白です。"
-        },
-        "flask": {
-          "text": "生きるために吸っている気体は何ですか？",
-          "options": [
-            "ヘリウム",
-            "酸素",
-            "水素"
-          ],
-          "correct": 1,
-          "explanation": "正解、酸素（O₂）です。"
-        },
-        "atom": {
-          "text": "太陽に一番近い惑星はどれですか？",
-          "options": [
-            "水星",
-            "火星",
-            "地球"
-          ],
-          "correct": 0,
-          "explanation": "正解、水星です。"
-        },
-        "bulb": {
-          "text": "続きはいくつですか：2、4、8、16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "正解！数は毎回2倍になります。"
-        },
-        "globe": {
-          "text": "一番大きい海はどれですか？",
-          "options": [
-            "太平洋",
-            "大西洋",
-            "インド洋"
-          ],
-          "correct": 0,
-          "explanation": "正解、太平洋が一番大きいです。"
-        },
-        "pig": {
-          "text": "収入100、支出70。いくら貯金できますか？",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "正解：100 − 70 = 30。"
-        },
-        "paint": {
-          "text": "青と黄色の絵の具を混ぜると何色になりますか？",
-          "options": [
-            "赤",
-            "緑",
-            "白"
-          ],
-          "correct": 1,
-          "explanation": "正解、緑になります！"
-        }
+        "book": [
+          {
+            "text": "「本」は英語で何と言いますか？",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "正解！Bookは私です。"
+          },
+          {
+            "text": "絵に合う英語はどれですか：🏠",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "正解！🏠 — house"
+          },
+          {
+            "text": "絵に合う英語はどれですか：💧",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "正解！💧 — water"
+          },
+          {
+            "text": "絵に合う英語はどれですか：☀️",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "正解！☀️ — sun"
+          },
+          {
+            "text": "絵に合う英語はどれですか：🐟",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "正解！🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8はいくつですか？",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "正解、56です。計算が速いですね！"
+          },
+          {
+            "text": "12 × 12はいくつですか？",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "正解！12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9はいくつですか？",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "正解！81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15はいくつですか？",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "正解！28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37はいくつですか？",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "正解！100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "チェス盤のマスはいくつありますか？",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "正解、8かける8で64です。"
+          },
+          {
+            "text": "対局の始めに、ポーンは1人何個ありますか？",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "正解！8"
+          },
+          {
+            "text": "ほかの駒を飛び越えられる駒はどれですか？",
+            "options": [
+              "♜ ルーク",
+              "♝ ビショップ",
+              "♞ ナイト"
+            ],
+            "correct": 2,
+            "explanation": "正解！♞ ナイト"
+          },
+          {
+            "text": "どの駒を詰ませると勝ちになりますか？",
+            "options": [
+              "♚ キング",
+              "♛ クイーン",
+              "♜ ルーク"
+            ],
+            "correct": 0,
+            "explanation": "正解！♚ キング"
+          },
+          {
+            "text": "斜めだけに動く駒はどれですか？",
+            "options": [
+              "♜ ルーク",
+              "♝ ビショップ",
+              "♞ ナイト"
+            ],
+            "correct": 1,
+            "explanation": "正解！♝ ビショップ"
+          }
+        ],
+        "robot": [
+          {
+            "text": "サイトの見た目を決めるのは何ですか？",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "正解！CSSは色、文字、余白です。"
+          },
+          {
+            "text": "ボタンやメニュー、ゲームなど、ウェブページに動きをつける言語はどれですか？",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "正解！JavaScript"
+          },
+          {
+            "text": "1バイトは何ビットですか？",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "正解！8"
+          },
+          {
+            "text": "リンクを作るHTMLタグはどれですか？",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "正解！<a>"
+          },
+          {
+            "text": "5を2進数で書くとどうなりますか？",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "正解！101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "生きるために吸っている気体は何ですか？",
+            "options": [
+              "ヘリウム",
+              "酸素",
+              "水素"
+            ],
+            "correct": 1,
+            "explanation": "正解、酸素（O₂）です。"
+          },
+          {
+            "text": "水の化学式はどれですか？",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "正解！H₂O"
+          },
+          {
+            "text": "海面の高さで、水は何度で沸騰しますか？",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "正解！100 °C"
+          },
+          {
+            "text": "植物は光を受けてどの気体を吸収しますか？",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "正解！CO₂"
+          },
+          {
+            "text": "金を表す記号はどれですか？",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "正解！Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "太陽に一番近い惑星はどれですか？",
+            "options": [
+              "水星",
+              "火星",
+              "地球"
+            ],
+            "correct": 0,
+            "explanation": "正解、水星です。"
+          },
+          {
+            "text": "太陽系に惑星はいくつありますか？",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "正解！8"
+          },
+          {
+            "text": "太陽の光は約何分で地球に届きますか？",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "正解！8"
+          },
+          {
+            "text": "地球の自然の衛星はいくつですか？",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "正解！1"
+          },
+          {
+            "text": "地球は約何時間で1回自転しますか？",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "正解！24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "続きはいくつですか：2、4、8、16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "正解！数は毎回2倍になります。"
+          },
+          {
+            "text": "続きはいくつですか：1、4、9、16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "正解！25"
+          },
+          {
+            "text": "続きはいくつですか：1、1、2、3、5、8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "正解！13"
+          },
+          {
+            "text": "続きはいくつですか：20、17、14、11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "正解！8"
+          },
+          {
+            "text": "続きはいくつですか：🔴、🔵、🔵、🔴、🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "正解！🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "一番大きい海はどれですか？",
+            "options": [
+              "太平洋",
+              "大西洋",
+              "インド洋"
+            ],
+            "correct": 0,
+            "explanation": "正解、太平洋が一番大きいです。"
+          },
+          {
+            "text": "ギザのピラミッドはどの国にありますか？",
+            "options": [
+              "ギリシャ",
+              "エジプト",
+              "メキシコ"
+            ],
+            "correct": 1,
+            "explanation": "正解！エジプト"
+          },
+          {
+            "text": "面積が最も大きい国はどこですか？",
+            "options": [
+              "ロシア",
+              "カナダ",
+              "中国"
+            ],
+            "correct": 0,
+            "explanation": "正解！ロシア"
+          },
+          {
+            "text": "エッフェル塔はどの国にありますか？",
+            "options": [
+              "スペイン",
+              "イタリア",
+              "フランス"
+            ],
+            "correct": 2,
+            "explanation": "正解！フランス"
+          },
+          {
+            "text": "地図で長靴のように見える国はどこですか？",
+            "options": [
+              "ポルトガル",
+              "イタリア",
+              "ギリシャ"
+            ],
+            "correct": 1,
+            "explanation": "正解！イタリア"
+          }
+        ],
+        "pig": [
+          {
+            "text": "収入100、支出70。いくら貯金できますか？",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "正解：100 − 70 = 30。"
+          },
+          {
+            "text": "200の品物が10%引きです。いくら払いますか？",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "正解！200 − 20 = 180"
+          },
+          {
+            "text": "毎週50ずつ貯金します。4週間でいくらになりますか？",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "正解！50 × 4 = 200"
+          },
+          {
+            "text": "年利10%で1000を預けました。1年後はいくらですか？",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "正解！1000 + 100 = 1100"
+          },
+          {
+            "text": "60で買って85で売りました。利益はいくらですか？",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "正解！85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "青と黄色の絵の具を混ぜると何色になりますか？",
+            "options": [
+              "赤",
+              "緑",
+              "白"
+            ],
+            "correct": 1,
+            "explanation": "正解、緑になります！"
+          },
+          {
+            "text": "赤と黄色の絵の具を混ぜると何色になりますか？",
+            "options": [
+              "オレンジ",
+              "紫",
+              "緑"
+            ],
+            "correct": 0,
+            "explanation": "正解！🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "赤と青の絵の具を混ぜると何色になりますか？",
+            "options": [
+              "緑",
+              "オレンジ",
+              "紫"
+            ],
+            "correct": 2,
+            "explanation": "正解！🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "色相環で緑の反対側にある色は何ですか？",
+            "options": [
+              "青",
+              "赤",
+              "黄色"
+            ],
+            "correct": 1,
+            "explanation": "正解！赤"
+          },
+          {
+            "text": "絵画で、混ぜて作れない基本の色はいくつありますか？",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "正解！🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -763,7 +1185,12 @@
       "added": "コースを追加しました：{title}",
       "progress": "完了したレッスン：{done}/{total}",
       "noneTitle": "最初のコースを選びましょう",
-      "noneText": "選ぶと、ここにレッスンが表示されます。"
+      "noneText": "選ぶと、ここにレッスンが表示されます。",
+      "remove": "外す",
+      "removeName": "コースを外す：{title}",
+      "removeTitle": "コースをリストから外しますか？",
+      "removeText": "「{title}」はリストから消えます。進み具合とダイヤは残ります。もう一度コースを始めると、同じところから続けられます。",
+      "removed": "コースをリストから外しました"
     },
     "learn": {
       "first": "準備完了。最初のレッスンから始めましょう！",

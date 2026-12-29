@@ -15,9 +15,7 @@ export function TopAdminView() {
   const { ui } = useLocale();
   const t = ui.admin.top;
   const SCOPES = Object.entries(t.scopes).map(([name, text]) => ({ name, text }));
-  const PERIODS = Object.entries(t.periods).map(([name, text]) => ({ name, text }));
   const [scope, setScope] = useState('world');
-  const [period, setPeriod] = useState('all');
 
   return (
     <>
@@ -25,19 +23,14 @@ export function TopAdminView() {
         <h1>{t.title}</h1>
       </div>
       <Tabs label={ui.cabinet.top.scope} tabs={SCOPES} value={scope} onChange={setScope} />
-      <Tabs label={t.period} tabs={PERIODS} value={period} onChange={setPeriod} />
-      {scope === 'world' ? (
-        <Top query={{ period }} />
-      ) : (
-        <LocalTop period={period} withRegion={scope === 'region'} />
-      )}
+      {scope === 'world' ? <Top query={{}} /> : <LocalTop withRegion={scope === 'region'} />}
       <p className={styles.soft}>{t.text}</p>
     </>
   );
 }
 
 // Топ страны или области. Пока ничего не выбрали, берём первые в списке
-function LocalTop({ period, withRegion }) {
+function LocalTop({ withRegion }) {
   const { ui, translateLocations } = useLocale();
   const state = useApi('/locations');
   const [codes, setCodes] = useState({});
@@ -71,9 +64,7 @@ function LocalTop({ period, withRegion }) {
                 />
               )}
             </div>
-            <Top
-              query={{ period, country: country.code, ...(withRegion && { region: region.code }) }}
-            />
+            <Top query={{ country: country.code, ...(withRegion && { region: region.code }) }} />
           </>
         );
       }}

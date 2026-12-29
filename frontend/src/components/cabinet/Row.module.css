@@ -39,6 +39,29 @@
   overflow-wrap: anywhere;
 }
 
+.actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.error {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+/* На телефоне двум кнопкам рядом с названием тесно: ставим их друг под другом */
+@media (max-width: 600px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+
 .title small {
   display: block;
   color: var(--soft);

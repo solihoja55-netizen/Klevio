@@ -385,7 +385,6 @@
     "search": "Ism bo‘yicha qidiruv",
     "searchSuper": "Ism yoki email bo‘yicha qidiruv",
     "nothing": "Bunday o‘quvchi yo‘q",
-    "empty": "O‘quvchilar hozircha yo‘q",
     "count": {
       "one": "{count} ta o‘quvchi",
       "other": "{count} ta o‘quvchi"
@@ -395,9 +394,14 @@
     "filter": "Kimni ko‘rsatish",
     "filters": {
       "all": "Hammasi",
-      "online": "Hozir onlayn"
+      "online": "Hozir onlayn",
+      "blocked": "Bloklanganlar"
     },
-    "nobodyOnline": "Hozir saytda hech kim yo‘q"
+    "nobody": {
+      "all": "O‘quvchilar hozircha yo‘q",
+      "online": "Hozir saytda hech kim yo‘q",
+      "blocked": "Bloklangan o‘quvchilar yo‘q"
+    }
   },
   "user": {
     "all": "Barcha o‘quvchilar",
@@ -493,12 +497,6 @@
       "world": "Butun dunyo",
       "country": "Davlat",
       "region": "Viloyat"
-    },
-    "period": "Davr",
-    "periods": {
-      "all": "Butun davr",
-      "week": "7 kunda",
-      "month": "30 kunda"
     },
     "text": "Bu yerda birinchi 50 ta o‘quvchi. O‘rin ishlab topilgan olmoslarga bog‘liq: xaridlar va balans o‘zgarishi unga ta’sir qilmaydi."
   },

@@ -385,7 +385,6 @@
     "search": "Search by name",
     "searchSuper": "Search by name or email",
     "nothing": "There is no such student",
-    "empty": "No students yet",
     "count": {
       "one": "{count} student",
       "other": "{count} students"
@@ -395,9 +394,14 @@
     "filter": "Who to show",
     "filters": {
       "all": "All",
-      "online": "Online now"
+      "online": "Online now",
+      "blocked": "Blocked"
     },
-    "nobodyOnline": "Nobody is on the site now"
+    "nobody": {
+      "all": "No students yet",
+      "online": "Nobody is on the site now",
+      "blocked": "There are no blocked students"
+    }
   },
   "user": {
     "all": "All students",
@@ -493,12 +497,6 @@
       "world": "Whole world",
       "country": "Country",
       "region": "Region"
-    },
-    "period": "Period",
-    "periods": {
-      "all": "All time",
-      "week": "Last 7 days",
-      "month": "Last 30 days"
     },
     "text": "The first 50 students are shown here. The place depends on earned diamonds: purchases and balance changes do not affect it."
   },

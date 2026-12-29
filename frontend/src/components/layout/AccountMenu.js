@@ -68,18 +68,20 @@ function UserPanel({ user }) {
 
   return (
     <div className={`${styles.menu} ${styles.user}`}>
-      <span className={styles.avatar}>
-        <Character hero={user.hero} wear={getWear(user.equipped)} decorative />
-      </span>
+      {/* Герой и имя ведут в кабинет */}
+      <Link href="/learn" className={styles.me} title={t.cabinet}>
+        <span className={styles.avatar}>
+          <Character hero={user.hero} wear={getWear(user.equipped)} decorative />
+        </span>
+        <span className="visually-hidden">{t.cabinet}: </span>
+        <bdi className={styles.name}>{user.name}</bdi>
+      </Link>
       {/* Админа после входа ждёт панель. Отсюда он попадает в неё с любой страницы сайта */}
       {user.role !== 'user' && (
         <Link href="/admin" className={styles.link}>
           {ui.cabinet.toAdmin}
         </Link>
       )}
-      <span className={styles.name} title={user.name}>
-        {user.name}
-      </span>
       <span className={styles.diamonds} title={t.diamonds}>
         {formatNumber(user.diamonds.balance)} <Diamond />
         <span className="visually-hidden">{t.diamonds}</span>

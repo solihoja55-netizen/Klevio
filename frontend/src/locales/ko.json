@@ -22,8 +22,7 @@
     "loading": "불러오는 중…",
     "offline": "서버에 연결할 수 없습니다",
     "retry": "다시 시도",
-    "cabinet": "내 학습실",
-    "language": "언어 배우기"
+    "cabinet": "내 학습실"
   },
   "footer": {
     "about": "무료 학습 플랫폼"
@@ -125,107 +124,530 @@
       "text": "가입하지 않아도 됩니다. 가벼운 준비 운동이에요.",
       "heroes": "캐릭터",
       "wrong": "아쉬워요. 다시 해 보세요.",
+      "done": "모든 문제를 풀었어요!",
+      "score": "한 번에 맞힌 문제: {total}개 중 {count}개",
+      "restart": "처음부터 다시",
       "questions": {
-        "book": {
-          "text": "‘책’은 영어로 무엇일까요?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "정답! Book은 바로 저예요."
-        },
-        "calc": {
-          "text": "7 × 8은 얼마일까요?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "정답, 56입니다. 계산이 빠르시네요!"
-        },
-        "queen": {
-          "text": "체스판에는 칸이 몇 개 있을까요?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "정답, 8 곱하기 8은 64입니다."
-        },
-        "robot": {
-          "text": "웹사이트의 모양은 무엇이 정할까요?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "정답! CSS는 색, 글꼴, 여백입니다."
-        },
-        "flask": {
-          "text": "살기 위해 들이마시는 기체는 무엇일까요?",
-          "options": [
-            "헬륨",
-            "산소",
-            "수소"
-          ],
-          "correct": 1,
-          "explanation": "정답, 산소(O₂)입니다."
-        },
-        "atom": {
-          "text": "태양에 가장 가까운 행성은 무엇일까요?",
-          "options": [
-            "수성",
-            "화성",
-            "지구"
-          ],
-          "correct": 0,
-          "explanation": "정답, 수성입니다."
-        },
-        "bulb": {
-          "text": "다음 수를 이어 보세요: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "정답! 수가 매번 두 배가 됩니다."
-        },
-        "globe": {
-          "text": "가장 큰 바다는 어디일까요?",
-          "options": [
-            "태평양",
-            "대서양",
-            "인도양"
-          ],
-          "correct": 0,
-          "explanation": "정답, 태평양이 가장 큽니다."
-        },
-        "pig": {
-          "text": "수입 100, 지출 70. 얼마를 저축할 수 있을까요?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "정답: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "파란색과 노란색 물감을 섞으면 무슨 색이 될까요?",
-          "options": [
-            "빨간색",
-            "초록색",
-            "흰색"
-          ],
-          "correct": 1,
-          "explanation": "정답, 초록색이 됩니다!"
-        }
+        "book": [
+          {
+            "text": "‘책’은 영어로 무엇일까요?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "정답! Book은 바로 저예요."
+          },
+          {
+            "text": "그림에 맞는 영어 단어는 무엇일까요: 🏠",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "정답! 🏠 — house"
+          },
+          {
+            "text": "그림에 맞는 영어 단어는 무엇일까요: 💧",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "정답! 💧 — water"
+          },
+          {
+            "text": "그림에 맞는 영어 단어는 무엇일까요: ☀️",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "정답! ☀️ — sun"
+          },
+          {
+            "text": "그림에 맞는 영어 단어는 무엇일까요: 🐟",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "정답! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8은 얼마일까요?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "정답, 56입니다. 계산이 빠르시네요!"
+          },
+          {
+            "text": "12 × 12의 값은 얼마일까요?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "정답! 12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9의 값은 얼마일까요?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "정답! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15의 값은 얼마일까요?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "정답! 28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37의 값은 얼마일까요?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "정답! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "체스판에는 칸이 몇 개 있을까요?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "정답, 8 곱하기 8은 64입니다."
+          },
+          {
+            "text": "게임을 시작할 때 폰은 한 사람당 몇 개일까요?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "정답! 8"
+          },
+          {
+            "text": "다른 기물을 뛰어넘을 수 있는 기물은 무엇일까요?",
+            "options": [
+              "♜ 룩",
+              "♝ 비숍",
+              "♞ 나이트"
+            ],
+            "correct": 2,
+            "explanation": "정답! ♞ 나이트"
+          },
+          {
+            "text": "이기려면 어떤 기물을 체크메이트해야 할까요?",
+            "options": [
+              "♚ 킹",
+              "♛ 퀸",
+              "♜ 룩"
+            ],
+            "correct": 0,
+            "explanation": "정답! ♚ 킹"
+          },
+          {
+            "text": "대각선으로만 움직이는 기물은 무엇일까요?",
+            "options": [
+              "♜ 룩",
+              "♝ 비숍",
+              "♞ 나이트"
+            ],
+            "correct": 1,
+            "explanation": "정답! ♝ 비숍"
+          }
+        ],
+        "robot": [
+          {
+            "text": "웹사이트의 모양은 무엇이 정할까요?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "정답! CSS는 색, 글꼴, 여백입니다."
+          },
+          {
+            "text": "버튼, 메뉴, 게임처럼 웹 페이지를 살아 움직이게 하는 언어는 무엇일까요?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "정답! JavaScript"
+          },
+          {
+            "text": "1바이트는 몇 비트일까요?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "정답! 8"
+          },
+          {
+            "text": "링크를 만드는 HTML 태그는 무엇일까요?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "정답! <a>"
+          },
+          {
+            "text": "숫자 5를 이진수로 쓰면 무엇일까요?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "정답! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "살기 위해 들이마시는 기체는 무엇일까요?",
+            "options": [
+              "헬륨",
+              "산소",
+              "수소"
+            ],
+            "correct": 1,
+            "explanation": "정답, 산소(O₂)입니다."
+          },
+          {
+            "text": "물의 화학식은 무엇일까요?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "정답! H₂O"
+          },
+          {
+            "text": "해수면에서 물은 몇 도에 끓을까요?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "정답! 100 °C"
+          },
+          {
+            "text": "식물이 빛을 받을 때 흡수하는 기체는 무엇일까요?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "정답! CO₂"
+          },
+          {
+            "text": "금을 나타내는 기호는 무엇일까요?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "정답! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "태양에 가장 가까운 행성은 무엇일까요?",
+            "options": [
+              "수성",
+              "화성",
+              "지구"
+            ],
+            "correct": 0,
+            "explanation": "정답, 수성입니다."
+          },
+          {
+            "text": "태양계에는 행성이 몇 개 있을까요?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "정답! 8"
+          },
+          {
+            "text": "햇빛이 지구에 닿는 데 약 몇 분이 걸릴까요?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "정답! 8"
+          },
+          {
+            "text": "지구의 자연 위성은 몇 개일까요?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "정답! 1"
+          },
+          {
+            "text": "지구가 스스로 한 바퀴 도는 데 약 몇 시간이 걸릴까요?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "정답! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "다음 수를 이어 보세요: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "정답! 수가 매번 두 배가 됩니다."
+          },
+          {
+            "text": "다음 수를 이어 보세요: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "정답! 25"
+          },
+          {
+            "text": "다음 수를 이어 보세요: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "정답! 13"
+          },
+          {
+            "text": "다음 수를 이어 보세요: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "정답! 8"
+          },
+          {
+            "text": "다음 수를 이어 보세요: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "정답! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "가장 큰 바다는 어디일까요?",
+            "options": [
+              "태평양",
+              "대서양",
+              "인도양"
+            ],
+            "correct": 0,
+            "explanation": "정답, 태평양이 가장 큽니다."
+          },
+          {
+            "text": "기자의 피라미드는 어느 나라에 있을까요?",
+            "options": [
+              "그리스",
+              "이집트",
+              "멕시코"
+            ],
+            "correct": 1,
+            "explanation": "정답! 이집트"
+          },
+          {
+            "text": "면적이 가장 넓은 나라는 어디일까요?",
+            "options": [
+              "러시아",
+              "캐나다",
+              "중국"
+            ],
+            "correct": 0,
+            "explanation": "정답! 러시아"
+          },
+          {
+            "text": "에펠탑은 어느 나라에 있을까요?",
+            "options": [
+              "스페인",
+              "이탈리아",
+              "프랑스"
+            ],
+            "correct": 2,
+            "explanation": "정답! 프랑스"
+          },
+          {
+            "text": "지도에서 장화처럼 보이는 나라는 어디일까요?",
+            "options": [
+              "포르투갈",
+              "이탈리아",
+              "그리스"
+            ],
+            "correct": 1,
+            "explanation": "정답! 이탈리아"
+          }
+        ],
+        "pig": [
+          {
+            "text": "수입 100, 지출 70. 얼마를 저축할 수 있을까요?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "정답: 100 − 70 = 30."
+          },
+          {
+            "text": "200짜리 물건을 10% 할인합니다. 얼마를 내야 할까요?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "정답! 200 − 20 = 180"
+          },
+          {
+            "text": "매주 50씩 모으면 4주 뒤에는 얼마가 될까요?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "정답! 50 × 4 = 200"
+          },
+          {
+            "text": "연 10% 이자로 1000을 맡겼습니다. 1년 뒤에는 얼마가 될까요?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "정답! 1000 + 100 = 1100"
+          },
+          {
+            "text": "60에 사서 85에 팔았습니다. 이익은 얼마일까요?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "정답! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "파란색과 노란색 물감을 섞으면 무슨 색이 될까요?",
+            "options": [
+              "빨간색",
+              "초록색",
+              "흰색"
+            ],
+            "correct": 1,
+            "explanation": "정답, 초록색이 됩니다!"
+          },
+          {
+            "text": "빨간색과 노란색 물감을 섞으면 무슨 색이 될까요?",
+            "options": [
+              "주황색",
+              "보라색",
+              "초록색"
+            ],
+            "correct": 0,
+            "explanation": "정답! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "빨간색과 파란색 물감을 섞으면 무슨 색이 될까요?",
+            "options": [
+              "초록색",
+              "주황색",
+              "보라색"
+            ],
+            "correct": 2,
+            "explanation": "정답! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "색상환에서 초록색의 맞은편에 있는 색은 무엇일까요?",
+            "options": [
+              "파란색",
+              "빨간색",
+              "노란색"
+            ],
+            "correct": 1,
+            "explanation": "정답! 빨간색"
+          },
+          {
+            "text": "그림에서 기본이 되는 원색은 몇 가지일까요?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "정답! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -763,7 +1185,12 @@
       "added": "강좌를 추가했습니다: {title}",
       "progress": "완료한 수업: {done}/{total}",
       "noneTitle": "첫 강좌를 고르세요",
-      "noneText": "그러면 여기에 수업이 나타납니다."
+      "noneText": "그러면 여기에 수업이 나타납니다.",
+      "remove": "빼기",
+      "removeName": "코스 빼기: {title}",
+      "removeTitle": "코스를 목록에서 뺄까요?",
+      "removeText": "‘{title}’ 코스가 목록에서 사라집니다. 진도와 다이아몬드는 그대로 남으니, 코스를 다시 시작하면 같은 곳에서 이어집니다.",
+      "removed": "코스를 목록에서 뺐어요"
     },
     "learn": {
       "first": "준비 완료, 첫 수업부터 시작해요!",

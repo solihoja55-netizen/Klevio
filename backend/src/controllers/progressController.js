@@ -13,6 +13,11 @@ export async function enroll(req, res) {
   res.status(created ? 201 : 200).json({ data: progress });
 }
 
+export async function removeMyCourse(req, res) {
+  await progressService.removeMyCourse(req.user._id, req.params.id);
+  res.status(204).end();
+}
+
 // req.lesson и req.progress уже загрузил middleware requireLessonAccess
 export async function getLesson(req, res) {
   const isCompleted = progressService.isLessonCompleted(req.progress, req.lesson._id);

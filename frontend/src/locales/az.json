@@ -22,8 +22,7 @@
     "loading": "Yüklənir…",
     "offline": "Serverlə əlaqə yoxdur",
     "retry": "Təkrarla",
-    "cabinet": "Şagird kabineti",
-    "language": "Dil öyrən"
+    "cabinet": "Şagird kabineti"
   },
   "footer": {
     "about": "Pulsuz təhsil platforması"
@@ -125,107 +124,530 @@
       "text": "Qeydiyyat lazım deyil, bu sadəcə məşqdir.",
       "heroes": "Qəhrəmanlar",
       "wrong": "Tapmadınız. Yenidən cəhd edin.",
+      "done": "Bütün suallar bitdi!",
+      "score": "İlk cəhddən düzgün: {total} sualdan {count}",
+      "restart": "Yenidən başla",
       "questions": {
-        "book": {
-          "text": "«Kitab» ingiliscə necədir?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Düzdür! Book mənəm."
-        },
-        "calc": {
-          "text": "7 × 8 neçə edir?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Düzdür, 56. Tez hesablayırsınız!"
-        },
-        "queen": {
-          "text": "Şahmat taxtasında neçə xana var?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Düzdür, 8 vur 8 bərabərdir 64."
-        },
-        "robot": {
-          "text": "Saytın görünüşünə nə cavabdehdir?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Düzdür! CSS rənglər, şriftlər və boşluqlardır."
-        },
-        "flask": {
-          "text": "Yaşamaq üçün hansı qazı tənəffüs edirik?",
-          "options": [
-            "Helium",
-            "Oksigen",
-            "Hidrogen"
-          ],
-          "correct": 1,
-          "explanation": "Düzdür, bu oksigendir, O₂."
-        },
-        "atom": {
-          "text": "Günəşə ən yaxın planet hansıdır?",
-          "options": [
-            "Merkuri",
-            "Mars",
-            "Yer"
-          ],
-          "correct": 0,
-          "explanation": "Düzdür, bu Merkuridir."
-        },
-        "bulb": {
-          "text": "Sıranı davam etdirin: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Düzdür! Hər ədəd iki dəfə böyükdür."
-        },
-        "globe": {
-          "text": "Ən böyük okean hansıdır?",
-          "options": [
-            "Sakit okean",
-            "Atlantik okeanı",
-            "Hind okeanı"
-          ],
-          "correct": 0,
-          "explanation": "Düzdür, ən böyüyü Sakit okeandır."
-        },
-        "pig": {
-          "text": "Gəlir 100, xərc 70. Nə qədər yığmaq olar?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Düzdür: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Göy və sarı boyanı qarışdırsaq, nə alınar?",
-          "options": [
-            "Qırmızı",
-            "Yaşıl",
-            "Ağ"
-          ],
-          "correct": 1,
-          "explanation": "Düzdür, yaşıl alınar!"
-        }
+        "book": [
+          {
+            "text": "«Kitab» ingiliscə necədir?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! Book mənəm."
+          },
+          {
+            "text": "Şəklə hansı ingilis sözü uyğundur: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 🏠 — house"
+          },
+          {
+            "text": "Şəklə hansı ingilis sözü uyğundur: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 💧 — water"
+          },
+          {
+            "text": "Şəklə hansı ingilis sözü uyğundur: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! ☀️ — sun"
+          },
+          {
+            "text": "Şəklə hansı ingilis sözü uyğundur: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8 neçə edir?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür, 56. Tez hesablayırsınız!"
+          },
+          {
+            "text": "12 × 12 neçə edir?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9 neçə edir?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15 neçə edir?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! 28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37 neçə edir?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Şahmat taxtasında neçə xana var?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür, 8 vur 8 bərabərdir 64."
+          },
+          {
+            "text": "Oyunun əvvəlində hər oyunçunun neçə piyadası olur?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 8"
+          },
+          {
+            "text": "Hansı fiqur digərlərinin üstündən tullana bilir?",
+            "options": [
+              "♜ top",
+              "♝ fil",
+              "♞ at"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! ♞ at"
+          },
+          {
+            "text": "Qalib gəlmək üçün hansı fiqura mat etmək lazımdır?",
+            "options": [
+              "♚ şah",
+              "♛ vəzir",
+              "♜ top"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! ♚ şah"
+          },
+          {
+            "text": "Hansı fiqur yalnız diaqonal üzrə gedir?",
+            "options": [
+              "♜ top",
+              "♝ fil",
+              "♞ at"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! ♝ fil"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Saytın görünüşünə nə cavabdehdir?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! CSS rənglər, şriftlər və boşluqlardır."
+          },
+          {
+            "text": "Hansı dil sayt səhifələrini canlandırır: düymələr, menyu, oyunlar?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! JavaScript"
+          },
+          {
+            "text": "Bir baytda neçə bit var?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 8"
+          },
+          {
+            "text": "Hansı HTML teqi keçid yaradır?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! <a>"
+          },
+          {
+            "text": "5 ədədi ikilik sistemdə necə yazılır?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Yaşamaq üçün hansı qazı tənəffüs edirik?",
+            "options": [
+              "Helium",
+              "Oksigen",
+              "Hidrogen"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür, bu oksigendir, O₂."
+          },
+          {
+            "text": "Suyun formulu necədir?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! H₂O"
+          },
+          {
+            "text": "Dəniz səviyyəsində su neçə dərəcədə qaynayır?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 100 °C"
+          },
+          {
+            "text": "Bitkilər işıqda hansı qazı udur?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! CO₂"
+          },
+          {
+            "text": "Qızıl hansı işarə ilə göstərilir?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Günəşə ən yaxın planet hansıdır?",
+            "options": [
+              "Merkuri",
+              "Mars",
+              "Yer"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür, bu Merkuridir."
+          },
+          {
+            "text": "Günəş sistemində neçə planet var?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 8"
+          },
+          {
+            "text": "Günəş işığı Yerə neçə dəqiqəyə çatır?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! 8"
+          },
+          {
+            "text": "Yerin neçə təbii peyki var?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 1"
+          },
+          {
+            "text": "Yer öz oxu ətrafında neçə saata bir dövr edir?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Sıranı davam etdirin: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! Hər ədəd iki dəfə böyükdür."
+          },
+          {
+            "text": "Sıranı davam etdirin: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 25"
+          },
+          {
+            "text": "Sıranı davam etdirin: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 13"
+          },
+          {
+            "text": "Sıranı davam etdirin: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! 8"
+          },
+          {
+            "text": "Sıranı davam etdirin: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Ən böyük okean hansıdır?",
+            "options": [
+              "Sakit okean",
+              "Atlantik okeanı",
+              "Hind okeanı"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür, ən böyüyü Sakit okeandır."
+          },
+          {
+            "text": "Gizə piramidaları hansı ölkədədir?",
+            "options": [
+              "Yunanıstan",
+              "Misir",
+              "Meksika"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! Misir"
+          },
+          {
+            "text": "Sahəsinə görə ən böyük ölkə hansıdır?",
+            "options": [
+              "Rusiya",
+              "Kanada",
+              "Çin"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! Rusiya"
+          },
+          {
+            "text": "Eyfel qülləsi hansı ölkədədir?",
+            "options": [
+              "İspaniya",
+              "İtaliya",
+              "Fransa"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! Fransa"
+          },
+          {
+            "text": "Xəritədə hansı ölkə çəkməyə bənzəyir?",
+            "options": [
+              "Portuqaliya",
+              "İtaliya",
+              "Yunanıstan"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! İtaliya"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Gəlir 100, xərc 70. Nə qədər yığmaq olar?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür: 100 − 70 = 30."
+          },
+          {
+            "text": "Əşya 200-dür, endirim 10%. Nə qədər ödəmək lazımdır?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 200 − 20 = 180"
+          },
+          {
+            "text": "Həftədə 50 yığırsınız. 4 həftəyə nə qədər olar?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 50 × 4 = 200"
+          },
+          {
+            "text": "Banka illik 10%-lə 1000 qoydunuz. Bir ildən sonra nə qədər olar?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! 1000 + 100 = 1100"
+          },
+          {
+            "text": "60-a alıb 85-ə satdınız. Mənfəət nə qədərdir?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Göy və sarı boyanı qarışdırsaq, nə alınar?",
+            "options": [
+              "Qırmızı",
+              "Yaşıl",
+              "Ağ"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür, yaşıl alınar!"
+          },
+          {
+            "text": "Qırmızı və sarı boyanı qarışdırsaq, nə alınar?",
+            "options": [
+              "Narıncı",
+              "Bənövşəyi",
+              "Yaşıl"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Qırmızı və göy boyanı qarışdırsaq, nə alınar?",
+            "options": [
+              "Yaşıl",
+              "Narıncı",
+              "Bənövşəyi"
+            ],
+            "correct": 2,
+            "explanation": "Düzdür! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Rəng dairəsində yaşılın qarşısında hansı rəng durur?",
+            "options": [
+              "Göy",
+              "Qırmızı",
+              "Sarı"
+            ],
+            "correct": 1,
+            "explanation": "Düzdür! Qırmızı"
+          },
+          {
+            "text": "Rəngkarlıqda neçə əsas rəng var?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Düzdür! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -767,7 +1189,12 @@
       "added": "Kurs əlavə olundu: {title}",
       "progress": "Keçilən dərslər: {done} / {total}",
       "noneTitle": "Birinci kursu seçin",
-      "noneText": "Bundan sonra dərsləriniz burada görünəcək."
+      "noneText": "Bundan sonra dərsləriniz burada görünəcək.",
+      "remove": "Çıxar",
+      "removeName": "Kursu çıxar: {title}",
+      "removeTitle": "Kurs siyahıdan çıxarılsın?",
+      "removeText": "«{title}» siyahıdan itəcək. Nəticələr və almazlar saxlanılır: kursa yenidən başlasanız, həmin yerdən davam edəcək.",
+      "removed": "Kurs siyahıdan çıxarıldı"
     },
     "learn": {
       "first": "Hər şey hazırdır, birinci dərsdən başlayaq!",

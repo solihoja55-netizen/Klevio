@@ -22,8 +22,7 @@
     "loading": "Wird geladen…",
     "offline": "Keine Verbindung zum Server",
     "retry": "Wiederholen",
-    "cabinet": "Mein Lernbereich",
-    "language": "Sprache lernen"
+    "cabinet": "Mein Lernbereich"
   },
   "footer": {
     "about": "Kostenlose Lernplattform"
@@ -125,107 +124,530 @@
       "text": "Ohne Registrierung, nur zum Aufwärmen.",
       "heroes": "Helden",
       "wrong": "Leider falsch. Versuch es noch einmal.",
+      "done": "Alle Fragen geschafft!",
+      "score": "Beim ersten Versuch richtig: {count} von {total}",
+      "restart": "Neu starten",
       "questions": {
-        "book": {
-          "text": "Was heißt „Buch“ auf Englisch?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Richtig! Book, das bin ich."
-        },
-        "calc": {
-          "text": "Wie viel ist 7 × 8?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Richtig, 56. Du rechnest schnell!"
-        },
-        "queen": {
-          "text": "Wie viele Felder hat ein Schachbrett?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Richtig, 8 mal 8 ist 64."
-        },
-        "robot": {
-          "text": "Was bestimmt das Aussehen einer Website?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Richtig! CSS sorgt für Farben, Schriften und Abstände."
-        },
-        "flask": {
-          "text": "Welches Gas atmen wir ein, um zu leben?",
-          "options": [
-            "Helium",
-            "Sauerstoff",
-            "Wasserstoff"
-          ],
-          "correct": 1,
-          "explanation": "Richtig, es ist Sauerstoff, O₂."
-        },
-        "atom": {
-          "text": "Welcher Planet ist der Sonne am nächsten?",
-          "options": [
-            "Merkur",
-            "Mars",
-            "Erde"
-          ],
-          "correct": 0,
-          "explanation": "Richtig, es ist der Merkur."
-        },
-        "bulb": {
-          "text": "Setze die Reihe fort: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Richtig! Jede Zahl ist doppelt so groß."
-        },
-        "globe": {
-          "text": "Welcher Ozean ist der größte?",
-          "options": [
-            "Pazifik",
-            "Atlantik",
-            "Indischer Ozean"
-          ],
-          "correct": 0,
-          "explanation": "Richtig, der Pazifik ist der größte."
-        },
-        "pig": {
-          "text": "Einnahmen 100, Ausgaben 70. Wie viel kann man sparen?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Richtig: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Was entsteht, wenn man Blau und Gelb mischt?",
-          "options": [
-            "Rot",
-            "Grün",
-            "Weiß"
-          ],
-          "correct": 1,
-          "explanation": "Richtig, es entsteht Grün!"
-        }
+        "book": [
+          {
+            "text": "Was heißt „Buch“ auf Englisch?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! Book, das bin ich."
+          },
+          {
+            "text": "Welches englische Wort passt zum Bild: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 🏠 — house"
+          },
+          {
+            "text": "Welches englische Wort passt zum Bild: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 💧 — water"
+          },
+          {
+            "text": "Welches englische Wort passt zum Bild: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! ☀️ — sun"
+          },
+          {
+            "text": "Welches englische Wort passt zum Bild: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "Wie viel ist 7 × 8?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Richtig, 56. Du rechnest schnell!"
+          },
+          {
+            "text": "Wie viel ist 12 × 12?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 12 × 12 = 144"
+          },
+          {
+            "text": "Wie viel ist 81 ÷ 9?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "Wie viel ist 28 + 15?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! 28 + 15 = 43"
+          },
+          {
+            "text": "Wie viel ist 100 − 37?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Wie viele Felder hat ein Schachbrett?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Richtig, 8 mal 8 ist 64."
+          },
+          {
+            "text": "Wie viele Bauern hat jeder Spieler am Anfang?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 8"
+          },
+          {
+            "text": "Welche Figur kann über andere springen?",
+            "options": [
+              "♜ Turm",
+              "♝ Läufer",
+              "♞ Springer"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! ♞ Springer"
+          },
+          {
+            "text": "Welche Figur muss man matt setzen, um zu gewinnen?",
+            "options": [
+              "♚ König",
+              "♛ Dame",
+              "♜ Turm"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! ♚ König"
+          },
+          {
+            "text": "Welche Figur zieht nur diagonal?",
+            "options": [
+              "♜ Turm",
+              "♝ Läufer",
+              "♞ Springer"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! ♝ Läufer"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Was bestimmt das Aussehen einer Website?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! CSS sorgt für Farben, Schriften und Abstände."
+          },
+          {
+            "text": "Welche Sprache macht Webseiten lebendig: Knöpfe, Menüs, Spiele?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! JavaScript"
+          },
+          {
+            "text": "Wie viele Bits hat ein Byte?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 8"
+          },
+          {
+            "text": "Welches HTML-Tag erzeugt einen Link?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! <a>"
+          },
+          {
+            "text": "Wie schreibt man die Zahl 5 im Binärsystem?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Welches Gas atmen wir ein, um zu leben?",
+            "options": [
+              "Helium",
+              "Sauerstoff",
+              "Wasserstoff"
+            ],
+            "correct": 1,
+            "explanation": "Richtig, es ist Sauerstoff, O₂."
+          },
+          {
+            "text": "Wie lautet die Formel von Wasser?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! H₂O"
+          },
+          {
+            "text": "Bei welcher Temperatur kocht Wasser auf Meereshöhe?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 100 °C"
+          },
+          {
+            "text": "Welches Gas nehmen Pflanzen bei Licht auf?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! CO₂"
+          },
+          {
+            "text": "Welches Symbol steht für Gold?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Welcher Planet ist der Sonne am nächsten?",
+            "options": [
+              "Merkur",
+              "Mars",
+              "Erde"
+            ],
+            "correct": 0,
+            "explanation": "Richtig, es ist der Merkur."
+          },
+          {
+            "text": "Wie viele Planeten hat das Sonnensystem?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 8"
+          },
+          {
+            "text": "Wie viele Minuten braucht das Sonnenlicht bis zur Erde?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! 8"
+          },
+          {
+            "text": "Wie viele natürliche Monde hat die Erde?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 1"
+          },
+          {
+            "text": "In wie vielen Stunden dreht sich die Erde einmal um ihre Achse?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Setze die Reihe fort: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! Jede Zahl ist doppelt so groß."
+          },
+          {
+            "text": "Setze die Reihe fort: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 25"
+          },
+          {
+            "text": "Setze die Reihe fort: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 13"
+          },
+          {
+            "text": "Setze die Reihe fort: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! 8"
+          },
+          {
+            "text": "Setze die Reihe fort: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Welcher Ozean ist der größte?",
+            "options": [
+              "Pazifik",
+              "Atlantik",
+              "Indischer Ozean"
+            ],
+            "correct": 0,
+            "explanation": "Richtig, der Pazifik ist der größte."
+          },
+          {
+            "text": "In welchem Land stehen die Pyramiden von Gizeh?",
+            "options": [
+              "Griechenland",
+              "Ägypten",
+              "Mexiko"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! Ägypten"
+          },
+          {
+            "text": "Welches Land hat die größte Fläche?",
+            "options": [
+              "Russland",
+              "Kanada",
+              "China"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! Russland"
+          },
+          {
+            "text": "In welchem Land steht der Eiffelturm?",
+            "options": [
+              "Spanien",
+              "Italien",
+              "Frankreich"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! Frankreich"
+          },
+          {
+            "text": "Welches Land sieht auf der Karte wie ein Stiefel aus?",
+            "options": [
+              "Portugal",
+              "Italien",
+              "Griechenland"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! Italien"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Einnahmen 100, Ausgaben 70. Wie viel kann man sparen?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Richtig: 100 − 70 = 30."
+          },
+          {
+            "text": "Eine Ware kostet 200, der Rabatt beträgt 10 %. Wie viel muss man zahlen?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 200 − 20 = 180"
+          },
+          {
+            "text": "Du sparst 50 pro Woche. Wie viel hast du nach 4 Wochen?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 50 × 4 = 200"
+          },
+          {
+            "text": "Du legst 1000 zu 10 % im Jahr an. Wie viel ist es nach einem Jahr?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! 1000 + 100 = 1100"
+          },
+          {
+            "text": "Für 60 gekauft, für 85 verkauft. Wie hoch ist der Gewinn?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Was entsteht, wenn man Blau und Gelb mischt?",
+            "options": [
+              "Rot",
+              "Grün",
+              "Weiß"
+            ],
+            "correct": 1,
+            "explanation": "Richtig, es entsteht Grün!"
+          },
+          {
+            "text": "Was entsteht, wenn man Rot und Gelb mischt?",
+            "options": [
+              "Orange",
+              "Violett",
+              "Grün"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Was entsteht, wenn man Rot und Blau mischt?",
+            "options": [
+              "Grün",
+              "Orange",
+              "Violett"
+            ],
+            "correct": 2,
+            "explanation": "Richtig! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Welche Farbe liegt im Farbkreis gegenüber von Grün?",
+            "options": [
+              "Blau",
+              "Rot",
+              "Gelb"
+            ],
+            "correct": 1,
+            "explanation": "Richtig! Rot"
+          },
+          {
+            "text": "Wie viele Grundfarben gibt es in der Malerei?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Richtig! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -767,7 +1189,12 @@
       "added": "Kurs hinzugefügt: {title}",
       "progress": "Lektionen geschafft: {done} von {total}",
       "noneTitle": "Wähle deinen ersten Kurs",
-      "noneText": "Danach erscheinen hier deine Lektionen."
+      "noneText": "Danach erscheinen hier deine Lektionen.",
+      "remove": "Entfernen",
+      "removeName": "Kurs entfernen: {title}",
+      "removeTitle": "Kurs entfernen?",
+      "removeText": "„{title}“ verschwindet aus deiner Liste. Fortschritt und Diamanten bleiben erhalten: Starte den Kurs erneut und mach an derselben Stelle weiter.",
+      "removed": "Kurs aus der Liste entfernt"
     },
     "learn": {
       "first": "Alles bereit, los geht’s mit der ersten Lektion!",

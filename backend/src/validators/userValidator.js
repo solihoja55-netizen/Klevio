@@ -23,16 +23,21 @@ export const updateProfileSchema = makeUpdateSchema(
   ),
 );
 
+// В адресе всё приходит строками
+function flag(name) {
+  return z
+    .enum(['true', 'false'], `${name}: true, false`)
+    .default('false')
+    .transform((value) => value === 'true');
+}
+
 export const userQuerySchema = z.object({
   search: searchText.optional(),
   role: z
     .enum(['user', 'admin', 'superAdmin', 'team'], 'role: user, admin, superAdmin, team')
     .optional(),
-  // В адресе всё приходит строками
-  online: z
-    .enum(['true', 'false'], 'online: true, false')
-    .default('false')
-    .transform((value) => value === 'true'),
+  online: flag('online'),
+  blocked: flag('blocked'),
   ...pagination,
 });
 

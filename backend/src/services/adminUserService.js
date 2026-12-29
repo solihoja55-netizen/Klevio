@@ -3,7 +3,7 @@ import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { RefreshToken } from '../models/RefreshToken.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
-import { isBlocked } from '../utils/block.js';
+import { blockedFilter, isBlocked } from '../utils/block.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { getPresence, getTimeOnSite, getTodaySeconds, onlineFilter } from './activityService.js';
 import { changeDiamonds, listTransactions } from './diamondService.js';
@@ -46,11 +46,12 @@ function toRow(user, admin) {
 }
 
 // role: 'team' — admin и superAdmin вместе
-export async function listUsers({ search, role, online, page, limit }, admin) {
+export async function listUsers({ search, role, online, blocked, page, limit }, admin) {
   const roles = role === 'team' ? ['admin', 'superAdmin'] : [role ?? rolesFor(admin)].flat();
   const filter = {
     role: mongoose.trusted({ $in: roles.filter((item) => rolesFor(admin).includes(item)) }),
     ...(online && onlineFilter()),
+    ...(blocked && blockedFilter()),
   };
   if (search) {
     const pattern = new RegExp(escapeRegex(search), 'i');
@@ -90,7 +91,7 @@ export async function getUserCard(id, admin) {
   const user = await findUser(id, admin);
   const [stats, courses, time] = await Promise.all([
     getUserStats(user),
-    listMyCourses(user._id),
+    listMyCourses(user._id, undefined, { withRemoved: true }),
     getTimeOnSite(user._id),
     user.populate([...[EQUIPPED_ITEMS].flat(), { path: 'block.by', select: 'name' }]),
   ]);

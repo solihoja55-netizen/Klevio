@@ -22,8 +22,7 @@
     "loading": "Đang tải…",
     "offline": "Không kết nối được với máy chủ",
     "retry": "Thử lại",
-    "cabinet": "Góc học tập",
-    "language": "Học ngoại ngữ"
+    "cabinet": "Góc học tập"
   },
   "footer": {
     "about": "Nền tảng học tập miễn phí"
@@ -125,107 +124,530 @@
       "text": "Không cần đăng ký, đây chỉ là khởi động.",
       "heroes": "Nhân vật",
       "wrong": "Chưa đúng. Hãy thử lại.",
+      "done": "Bạn đã trả lời hết!",
+      "score": "Đúng ngay lần đầu: {count} trên {total}",
+      "restart": "Bắt đầu lại",
       "questions": {
-        "book": {
-          "text": "“Quyển sách” tiếng Anh là gì?",
-          "options": [
-            "book",
-            "cat",
-            "apple"
-          ],
-          "correct": 0,
-          "explanation": "Đúng rồi! Book chính là mình."
-        },
-        "calc": {
-          "text": "7 × 8 bằng bao nhiêu?",
-          "options": [
-            "54",
-            "56",
-            "64"
-          ],
-          "correct": 1,
-          "explanation": "Đúng, 56. Bạn tính nhanh thật!"
-        },
-        "queen": {
-          "text": "Bàn cờ vua có bao nhiêu ô?",
-          "options": [
-            "32",
-            "64",
-            "100"
-          ],
-          "correct": 1,
-          "explanation": "Đúng, 8 nhân 8 bằng 64."
-        },
-        "robot": {
-          "text": "Cái gì quyết định giao diện của trang web?",
-          "options": [
-            "HTML",
-            "Git",
-            "CSS"
-          ],
-          "correct": 2,
-          "explanation": "Đúng rồi! CSS là màu sắc, phông chữ và khoảng cách."
-        },
-        "flask": {
-          "text": "Chúng ta hít khí nào để sống?",
-          "options": [
-            "Heli",
-            "Oxy",
-            "Hydro"
-          ],
-          "correct": 1,
-          "explanation": "Đúng, đó là oxy, O₂."
-        },
-        "atom": {
-          "text": "Hành tinh nào gần Mặt Trời nhất?",
-          "options": [
-            "Sao Thủy",
-            "Sao Hỏa",
-            "Trái Đất"
-          ],
-          "correct": 0,
-          "explanation": "Đúng, đó là Sao Thủy."
-        },
-        "bulb": {
-          "text": "Viết tiếp dãy số: 2, 4, 8, 16…",
-          "options": [
-            "18",
-            "24",
-            "32"
-          ],
-          "correct": 2,
-          "explanation": "Đúng rồi! Mỗi số gấp đôi số trước."
-        },
-        "globe": {
-          "text": "Đại dương nào lớn nhất?",
-          "options": [
-            "Thái Bình Dương",
-            "Đại Tây Dương",
-            "Ấn Độ Dương"
-          ],
-          "correct": 0,
-          "explanation": "Đúng, Thái Bình Dương lớn nhất."
-        },
-        "pig": {
-          "text": "Thu 100, chi 70. Có thể tiết kiệm bao nhiêu?",
-          "options": [
-            "30",
-            "70",
-            "170"
-          ],
-          "correct": 0,
-          "explanation": "Đúng: 100 − 70 = 30."
-        },
-        "paint": {
-          "text": "Trộn màu xanh dương và màu vàng được màu gì?",
-          "options": [
-            "Đỏ",
-            "Xanh lá",
-            "Trắng"
-          ],
-          "correct": 1,
-          "explanation": "Đúng, được màu xanh lá!"
-        }
+        "book": [
+          {
+            "text": "“Quyển sách” tiếng Anh là gì?",
+            "options": [
+              "book",
+              "cat",
+              "apple"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! Book chính là mình."
+          },
+          {
+            "text": "Từ tiếng Anh nào hợp với hình: 🏠?",
+            "options": [
+              "horse",
+              "house",
+              "mouse"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 🏠 — house"
+          },
+          {
+            "text": "Từ tiếng Anh nào hợp với hình: 💧?",
+            "options": [
+              "water",
+              "winter",
+              "fire"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 💧 — water"
+          },
+          {
+            "text": "Từ tiếng Anh nào hợp với hình: ☀️?",
+            "options": [
+              "son",
+              "moon",
+              "sun"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! ☀️ — sun"
+          },
+          {
+            "text": "Từ tiếng Anh nào hợp với hình: 🐟?",
+            "options": [
+              "fish",
+              "dish",
+              "bird"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 🐟 — fish"
+          }
+        ],
+        "calc": [
+          {
+            "text": "7 × 8 bằng bao nhiêu?",
+            "options": [
+              "54",
+              "56",
+              "64"
+            ],
+            "correct": 1,
+            "explanation": "Đúng, 56. Bạn tính nhanh thật!"
+          },
+          {
+            "text": "12 × 12 bằng bao nhiêu?",
+            "options": [
+              "124",
+              "144",
+              "154"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 12 × 12 = 144"
+          },
+          {
+            "text": "81 ÷ 9 bằng bao nhiêu?",
+            "options": [
+              "9",
+              "8",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 81 ÷ 9 = 9"
+          },
+          {
+            "text": "28 + 15 bằng bao nhiêu?",
+            "options": [
+              "33",
+              "41",
+              "43"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! 28 + 15 = 43"
+          },
+          {
+            "text": "100 − 37 bằng bao nhiêu?",
+            "options": [
+              "73",
+              "63",
+              "67"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 100 − 37 = 63"
+          }
+        ],
+        "queen": [
+          {
+            "text": "Bàn cờ vua có bao nhiêu ô?",
+            "options": [
+              "32",
+              "64",
+              "100"
+            ],
+            "correct": 1,
+            "explanation": "Đúng, 8 nhân 8 bằng 64."
+          },
+          {
+            "text": "Lúc bắt đầu, mỗi người chơi có bao nhiêu quân tốt?",
+            "options": [
+              "6",
+              "8",
+              "10"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 8"
+          },
+          {
+            "text": "Quân nào có thể nhảy qua các quân khác?",
+            "options": [
+              "♜ xe",
+              "♝ tượng",
+              "♞ mã"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! ♞ mã"
+          },
+          {
+            "text": "Muốn thắng phải chiếu hết quân nào?",
+            "options": [
+              "♚ vua",
+              "♛ hậu",
+              "♜ xe"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! ♚ vua"
+          },
+          {
+            "text": "Quân nào chỉ đi theo đường chéo?",
+            "options": [
+              "♜ xe",
+              "♝ tượng",
+              "♞ mã"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! ♝ tượng"
+          }
+        ],
+        "robot": [
+          {
+            "text": "Cái gì quyết định giao diện của trang web?",
+            "options": [
+              "HTML",
+              "Git",
+              "CSS"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! CSS là màu sắc, phông chữ và khoảng cách."
+          },
+          {
+            "text": "Ngôn ngữ nào làm trang web sống động: nút bấm, menu, trò chơi?",
+            "options": [
+              "JavaScript",
+              "SQL",
+              "Git"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! JavaScript"
+          },
+          {
+            "text": "Một byte có bao nhiêu bit?",
+            "options": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 8"
+          },
+          {
+            "text": "Thẻ HTML nào tạo liên kết?",
+            "options": [
+              "<p>",
+              "<img>",
+              "<a>"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! <a>"
+          },
+          {
+            "text": "Số 5 viết trong hệ nhị phân như thế nào?",
+            "options": [
+              "101",
+              "110",
+              "011"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 101 = 4 + 0 + 1"
+          }
+        ],
+        "flask": [
+          {
+            "text": "Chúng ta hít khí nào để sống?",
+            "options": [
+              "Heli",
+              "Oxy",
+              "Hydro"
+            ],
+            "correct": 1,
+            "explanation": "Đúng, đó là oxy, O₂."
+          },
+          {
+            "text": "Công thức của nước là gì?",
+            "options": [
+              "CO₂",
+              "O₂",
+              "H₂O"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! H₂O"
+          },
+          {
+            "text": "Ở mực nước biển, nước sôi ở nhiệt độ nào?",
+            "options": [
+              "50 °C",
+              "100 °C",
+              "200 °C"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 100 °C"
+          },
+          {
+            "text": "Khi có ánh sáng, cây hấp thụ khí nào?",
+            "options": [
+              "CO₂",
+              "N₂",
+              "He"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! CO₂"
+          },
+          {
+            "text": "Ký hiệu của vàng là gì?",
+            "options": [
+              "Ag",
+              "Fe",
+              "Au"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! Au"
+          }
+        ],
+        "atom": [
+          {
+            "text": "Hành tinh nào gần Mặt Trời nhất?",
+            "options": [
+              "Sao Thủy",
+              "Sao Hỏa",
+              "Trái Đất"
+            ],
+            "correct": 0,
+            "explanation": "Đúng, đó là Sao Thủy."
+          },
+          {
+            "text": "Hệ Mặt Trời có bao nhiêu hành tinh?",
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 8"
+          },
+          {
+            "text": "Ánh sáng Mặt Trời đến Trái Đất trong bao nhiêu phút?",
+            "options": [
+              "1",
+              "60",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! 8"
+          },
+          {
+            "text": "Trái Đất có bao nhiêu vệ tinh tự nhiên?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 1"
+          },
+          {
+            "text": "Trái Đất tự quay một vòng trong bao nhiêu giờ?",
+            "options": [
+              "12",
+              "24",
+              "48"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 24"
+          }
+        ],
+        "bulb": [
+          {
+            "text": "Viết tiếp dãy số: 2, 4, 8, 16…",
+            "options": [
+              "18",
+              "24",
+              "32"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! Mỗi số gấp đôi số trước."
+          },
+          {
+            "text": "Viết tiếp dãy số: 1, 4, 9, 16…",
+            "options": [
+              "20",
+              "25",
+              "32"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 25"
+          },
+          {
+            "text": "Viết tiếp dãy số: 1, 1, 2, 3, 5, 8…",
+            "options": [
+              "13",
+              "11",
+              "10"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 13"
+          },
+          {
+            "text": "Viết tiếp dãy số: 20, 17, 14, 11…",
+            "options": [
+              "9",
+              "10",
+              "8"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! 8"
+          },
+          {
+            "text": "Viết tiếp dãy số: 🔴, 🔵, 🔵, 🔴, 🔵…",
+            "options": [
+              "🔴",
+              "🔵",
+              "🟡"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 🔵"
+          }
+        ],
+        "globe": [
+          {
+            "text": "Đại dương nào lớn nhất?",
+            "options": [
+              "Thái Bình Dương",
+              "Đại Tây Dương",
+              "Ấn Độ Dương"
+            ],
+            "correct": 0,
+            "explanation": "Đúng, Thái Bình Dương lớn nhất."
+          },
+          {
+            "text": "Kim tự tháp Giza ở nước nào?",
+            "options": [
+              "Hy Lạp",
+              "Ai Cập",
+              "Mexico"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! Ai Cập"
+          },
+          {
+            "text": "Nước nào có diện tích lớn nhất?",
+            "options": [
+              "Nga",
+              "Canada",
+              "Trung Quốc"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! Nga"
+          },
+          {
+            "text": "Tháp Eiffel ở nước nào?",
+            "options": [
+              "Tây Ban Nha",
+              "Italy",
+              "Pháp"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! Pháp"
+          },
+          {
+            "text": "Nước nào trông giống chiếc ủng trên bản đồ?",
+            "options": [
+              "Bồ Đào Nha",
+              "Italy",
+              "Hy Lạp"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! Italy"
+          }
+        ],
+        "pig": [
+          {
+            "text": "Thu 100, chi 70. Có thể tiết kiệm bao nhiêu?",
+            "options": [
+              "30",
+              "70",
+              "170"
+            ],
+            "correct": 0,
+            "explanation": "Đúng: 100 − 70 = 30."
+          },
+          {
+            "text": "Món hàng giá 200, giảm 10%. Phải trả bao nhiêu?",
+            "options": [
+              "190",
+              "180",
+              "20"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 200 − 20 = 180"
+          },
+          {
+            "text": "Mỗi tuần bạn để dành 50. Sau 4 tuần được bao nhiêu?",
+            "options": [
+              "200",
+              "100",
+              "400"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 50 × 4 = 200"
+          },
+          {
+            "text": "Bạn gửi ngân hàng 1000 với lãi 10% một năm. Sau một năm có bao nhiêu?",
+            "options": [
+              "1010",
+              "2000",
+              "1100"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! 1000 + 100 = 1100"
+          },
+          {
+            "text": "Mua 60, bán 85. Lãi bao nhiêu?",
+            "options": [
+              "35",
+              "25",
+              "145"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! 85 − 60 = 25"
+          }
+        ],
+        "paint": [
+          {
+            "text": "Trộn màu xanh dương và màu vàng được màu gì?",
+            "options": [
+              "Đỏ",
+              "Xanh lá",
+              "Trắng"
+            ],
+            "correct": 1,
+            "explanation": "Đúng, được màu xanh lá!"
+          },
+          {
+            "text": "Trộn màu đỏ và màu vàng được màu gì?",
+            "options": [
+              "Cam",
+              "Tím",
+              "Xanh lá"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 🔴 + 🟡 = 🟠"
+          },
+          {
+            "text": "Trộn màu đỏ và màu xanh dương được màu gì?",
+            "options": [
+              "Xanh lá",
+              "Cam",
+              "Tím"
+            ],
+            "correct": 2,
+            "explanation": "Đúng rồi! 🔴 + 🔵 = 🟣"
+          },
+          {
+            "text": "Màu nào nằm đối diện màu xanh lá trên vòng tròn màu?",
+            "options": [
+              "Xanh dương",
+              "Đỏ",
+              "Vàng"
+            ],
+            "correct": 1,
+            "explanation": "Đúng rồi! Đỏ"
+          },
+          {
+            "text": "Trong hội họa có bao nhiêu màu cơ bản?",
+            "options": [
+              "3",
+              "5",
+              "7"
+            ],
+            "correct": 0,
+            "explanation": "Đúng rồi! 🔴 🟡 🔵"
+          }
+        ]
       }
     },
     "chess": {
@@ -763,7 +1185,12 @@
       "added": "Đã thêm khóa học: {title}",
       "progress": "Đã học: {done} trên {total} bài",
       "noneTitle": "Chọn khóa học đầu tiên",
-      "noneText": "Sau đó các bài học của bạn sẽ hiện ở đây."
+      "noneText": "Sau đó các bài học của bạn sẽ hiện ở đây.",
+      "remove": "Bỏ",
+      "removeName": "Bỏ khóa học: {title}",
+      "removeTitle": "Bỏ khóa học khỏi danh sách?",
+      "removeText": "“{title}” sẽ biến mất khỏi danh sách. Tiến độ và kim cương vẫn được giữ: hãy bắt đầu lại khóa học để học tiếp từ chỗ cũ.",
+      "removed": "Đã bỏ khóa học khỏi danh sách"
     },
     "learn": {
       "first": "Mọi thứ đã sẵn sàng, bắt đầu từ bài đầu tiên nào!",
