@@ -15,14 +15,15 @@ import { LocationFields } from './LocationFields';
 import { useAuthForm } from './useAuthForm';
 
 // Регистрация после «Начать учиться». Курс начнётся сам, а его герой станет героем ученика
-export function RegisterForm({ courseId }) {
+export function RegisterForm({ courseId, startLesson }) {
   const { ui, fill, getName } = useLocale();
   const t = ui.auth.register;
   const { register, updateUser } = useAuth();
   const { data: course } = useApi(`/courses/${courseId}`); // не загрузился — форма работает и без него
   const hero = getCategoryHero(course?.category?.slug);
-  const form = useAuthForm({ send, courseId });
+  const form = useAuthForm({ send, courseId, startLesson });
   const { errors } = form;
+  const firstLesson = course?.lessons[(startLesson ?? 1) - 1];
 
   const locations = useApi('/locations');
   const [country, setCountry] = useState('');
@@ -71,9 +72,7 @@ export function RegisterForm({ courseId }) {
       card={
         course && (
           <CourseCardBig hero={hero} heroState="win" title={getName(course.title)}>
-            {course.lessons.length > 0 && (
-              <p>{fill(t.firstLesson, { title: course.lessons[0].title })}</p>
-            )}
+            {firstLesson && <p>{fill(t.firstLesson, { title: firstLesson.title })}</p>}
           </CourseCardBig>
         )
       }
@@ -82,7 +81,7 @@ export function RegisterForm({ courseId }) {
       onSubmit={handleSubmit}
       question={t.hasAccount}
       linkText={t.toLogin}
-      linkHref={withCourse('/login', courseId)}
+      linkHref={withCourse('/login', courseId, startLesson)}
     >
       <Input label={t.name} name="name" autoComplete="name" hint={t.nameHint} error={errors.name} />
       <Input label={ui.auth.email} name="email" type="email" autoComplete="email" error={errors.email} />

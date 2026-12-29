@@ -8,6 +8,7 @@ import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { getStudentTitle, getTranslation, titleFields } from '../utils/translations.js';
 import {
   findVisibleCourse,
+  invalidField,
   onlyStudentCourses,
   visibleToStudents,
   withCategories,
@@ -16,10 +17,12 @@ import {
 // Что открыто ученику. lessons — все уроки курса по порядку, вместе с архивными.
 // Открыты пройденные уроки, все уроки перед самым дальним пройденным и один следующий после него.
 // Поэтому новые уроки в начале курса не закрывают дорогу дальше.
+// Ученик начал не с первого урока — открыто всё до выбранного, а следующий — сам выбранный.
 // Архивный урок тоже показывает, докуда ученик дошёл, но сам не открыт
 function findOpenLessons(progress, lessons) {
   const isDone = (lesson) => isLessonCompleted(progress, lesson._id);
-  const last = lessons.findLastIndex(isDone);
+  const start = lessons.findIndex(({ _id }) => _id.equals(progress.startLesson));
+  const last = Math.max(lessons.findLastIndex(isDone), start - 1);
   const current = lessons.filter(({ isArchived }) => !isArchived);
 
   // Если дальше уроков нет, зовём на пропущенный. null: курс закончен
@@ -46,6 +49,8 @@ function buildProgress(progress, lessons) {
   return {
     nextLessonId: next?._id ?? null,
     openLessonIds: open.map((lesson) => lesson._id),
+    // Начать с другого урока можно один раз и только пока ничего не пройдено
+    canChooseStart: !progress.startLesson && progress.completedLessons.length === 0,
     courseId: progress.courseId,
     startedAt: progress.startedAt,
     completedLessons,
@@ -62,20 +67,59 @@ async function withPercent(progress) {
   return buildProgress(progress, lessons);
 }
 
-// created: true, если курс начат сейчас, false, если был начат раньше
-export async function enroll(userId, courseId) {
+// Урок с номером number. Начать можно только с тех, которые предлагает курс
+async function findStartLesson(course, number) {
+  const isOffered = course.startPoints.some(({ lesson }) => lesson === number);
+  const lesson =
+    isOffered &&
+    (await Lesson.findOne({ courseId: course._id, ...notArchived() })
+      .select('_id')
+      .sort({ order: 1, _id: 1 })
+      .skip(number - 1));
+  if (!lesson) {
+    throw invalidField('startLesson', 'С этого урока начать нельзя');
+  }
+  return lesson._id;
+}
+
+// Курс уже начат, а класс ещё не выбран. Условие и запись — одна операция:
+// из двух одновременных выборов сработает только первый
+async function chooseStart(userId, courseId, startLesson) {
+  const progress = await Progress.findOneAndUpdate(
+    {
+      userId,
+      courseId,
+      startLesson: null,
+      'completedLessons.0': mongoose.trusted({ $exists: false }),
+    },
+    { startLesson },
+    { returnDocument: 'after' },
+  );
+  if (!progress) {
+    throw new AppError(409, 'START_ALREADY_CHOSEN', 'Вы уже начали этот курс, выбрать класс нельзя');
+  }
+  return progress;
+}
+
+// created: true, если курс начат сейчас, false, если был начат раньше.
+// startNumber — номер урока, с которого начать (необязательно)
+export async function enroll(userId, courseId, startNumber) {
   const course = await findVisibleCourse(courseId);
   if (course.status !== 'published') {
     throw new AppError(409, 'COURSE_NOT_AVAILABLE', 'Курс ещё не открыт');
   }
 
+  const startLesson = startNumber ? await findStartLesson(course, startNumber) : null;
+
   try {
-    const progress = await Progress.create({ userId, courseId });
+    const progress = await Progress.create({ userId, courseId, startLesson });
     return { progress: await withPercent(progress), created: true };
   } catch (error) {
     // Уникальный индекс не дал создать копию: отдаём то, что уже есть
     if (isDuplicateKey(error, 'userId')) {
-      const progress = await Progress.findOne({ userId, courseId });
+      const progress = startLesson
+        ? await chooseStart(userId, courseId, startLesson)
+        : await Progress.findOne({ userId, courseId });
       return { progress: await withPercent(progress), created: false };
     }
     throw error;

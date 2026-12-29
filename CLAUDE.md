@@ -119,13 +119,13 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
-| courses | categoryId, title, description, icon, subject, track, level, status, country, flag |
+| courses | categoryId, title, description, icon, subject, track, level, status, country, flag, startPoints [{ label, lesson }] |
 | lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, order, version, isArchived, importHash |
 | tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
 | submissions | assignmentId + userId (unique), text, url, status, score, feedback, version |
-| progress | userId + courseId (unique), completedLessons, startedAt |
+| progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
 | diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, purchase, admin), sourceId, comment, key (unique) |
@@ -170,6 +170,7 @@ Kurs qoidalari:
 - `hidden` kursni faqat admin va superAdmin ko'radi.
 - Dars faqat kurs `published` bo'lganda va foydalanuvchi uni boshlaganda ochiladi.
 - Darslar tartib bilan ochiladi: eng uzoq o'tilgan darsgacha hammasi va undan keyingi bittasi ochiq, qolganlari 403 `LESSON_LOCKED` (`findOpenLessons`). Shuning uchun oldinga qo'shilgan yangi dars yo'lni yopmaydi. Ochiq darslar ro'yxati progressda: `openLessonIds`. Dars, test, eslatma, sevimli va uy vazifasi shu tekshiruvdan o'tadi (`getLessonForStudent`).
+- `courses.startPoints` — «С какого класса начать?»: sinf nomi va dars raqami (1 dan, o'quvchi ko'rgandek). Admin kurs sahifasida o'zgartiradi, matematika kurslariga `scripts/setStartPoints.js` yozadi (`--yes` siz faqat reja). Tanlov `progress.startLesson` da dars `_id` si bo'lib turadi: undan oldingi darslar ochiq, lekin o'tilmagan, keyingi dars — tanlangani. Faqat bir marta va bitta ham dars o'tilmaganda tanlanadi (`canChooseStart`), aks holda 409 `START_ALREADY_CHOSEN`. Mehmon tanlovi kirish sahifasiga `?start=` orqali o'tadi.
 - Tanlangan kurs brauzerda saqlanadi (`lib/currentCourse.js`), progress esa bazada, har bir kursda alohida.
 - `GET /categories` har bir bo'limda `courseCount` ni qaytaradi, `hidden` kurslar sanalmaydi. `GET /courses/:id` kursning bo'limini ham qaytaradi: `category { name, slug }`.
 - Progress foizini backend kursda hozir bor darslar bo'yicha hisoblaydi (0–100), bazada saqlanmaydi.
@@ -247,7 +248,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /categories | hamma |
 | GET /courses?search=&names=&category=&track=&level=&page=&limit= (`names` — tarjimasi qidiruvga mos kelgan asl nomlar; javobda `lessonCount` ham bor) | hamma |
 | GET /courses/:id | hamma |
-| POST /courses/:id/enroll | kirgan |
+| POST /courses/:id/enroll | kirgan, `{ startLesson }` majburiy emas: dars raqami |
 | GET /courses/:id/progress, /courses/:id/words | kursni boshlagan |
 | PUT, DELETE /courses/:id/favorite | kirgan |
 | GET /lessons/:id | kursni boshlagan |

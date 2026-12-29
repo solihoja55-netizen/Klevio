@@ -9,6 +9,9 @@ const progressSchema = new Schema(
     courseId: { type: Schema.Types.ObjectId, ref: 'Course', required: true, index: true },
     // Только отметки. Процент не храним, его считает progressService
     completedLessons: [{ type: Schema.Types.ObjectId, ref: 'Lesson' }],
+    // Урок, с которого ученик решил начать (course.startPoints). null — выбора не было.
+    // Уроки до него открыты, но не пройдены
+    startLesson: { type: Schema.Types.ObjectId, ref: 'Lesson', default: null },
     startedAt: { type: Date, default: Date.now },
   },
   { collection: 'progress' }, // иначе Mongoose назовёт коллекцию progresses

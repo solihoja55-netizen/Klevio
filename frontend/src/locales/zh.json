@@ -388,6 +388,12 @@
     "lessonsSoon": "课程准备好后，这里会显示课时列表。",
     "continue": "继续",
     "free": "免费",
+    "startPoint": {
+      "title": "从几年级开始？",
+      "from": "从第 {number} 课开始：{title}",
+      "hint": "只能选择一次。之前的课时保持开放，可以随时学习。",
+      "guest": "请登录或创建账号，从这个年级开始。"
+    },
     "path": {
       "section": "第 {number} 部分 · {level} — {title}",
       "locked": "完成上一部分的最后一课后开放。",
@@ -755,6 +761,7 @@
     },
     "learn": {
       "first": "一切就绪，从第一课开始吧！",
+      "fromLesson": "一切就绪，从第 {number} 课开始吧！",
       "finished": "课程已完成！可以复习课时。",
       "done": "已完成，可以复习",
       "now": "开始这一课",
@@ -1042,6 +1049,7 @@
     "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
     "COURSE_NOT_AVAILABLE": "课程还没有开放",
     "COURSE_NOT_STARTED": "请先开始课程",
+    "START_ALREADY_CHOSEN": "您已开始这门课程，不能再选择年级",
     "LESSON_LOCKED": "请先完成上一课",
     "TEST_REQUIRED": "要完成这一课，请通过测验",
     "PUZZLE_CHANGED": "新的一天开始了，棋题已更换",
@@ -1153,6 +1161,14 @@
     "Linux": "Linux",
     "Компьютерные сети": "计算机网络",
     "TypeScript": "TypeScript",
+    "1–4 класс": "1–4 年级",
+    "5 класс": "5 年级",
+    "6 класс": "6 年级",
+    "7 класс": "7 年级",
+    "8 класс": "8 年级",
+    "9 класс": "9 年级",
+    "10 класс": "10 年级",
+    "11 класс": "11 年级",
     "Физика": "物理",
     "Химия": "化学",
     "Биология": "生物",

@@ -23,7 +23,7 @@ function courseNotFound() {
   return new AppError(404, 'COURSE_NOT_FOUND', 'Курс не найден');
 }
 
-function invalidField(field, message) {
+export function invalidField(field, message) {
   return new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
     { field, message, code: 'WRONG_VALUE' },
   ]);
@@ -212,6 +212,8 @@ export async function getPublicCourse(id, locale) {
   return {
     ...translate(course, locale),
     category,
+    // Уроков могло стать меньше: класс, до которого курс уже не доходит, не предлагаем
+    startPoints: course.startPoints.filter(({ lesson }) => lesson <= lessons.length),
     lessons: lessons.map((lesson) => ({
       _id: lesson._id,
       title: getStudentTitle(lesson, locale),
@@ -239,6 +241,13 @@ async function saveCourse(course) {
 
   if (course.isModified('categoryId') && !(await Category.exists({ _id: course.categoryId }))) {
     throw invalidField('categoryId', 'Такого раздела нет');
+  }
+
+  if (course.isModified('startPoints') && course.startPoints.length > 0) {
+    const total = await Lesson.countDocuments({ courseId: course._id, ...notArchived() });
+    if (course.startPoints.some(({ lesson }) => lesson > total)) {
+      throw invalidField('startPoints', `В курсе уроков: ${total}. Номер урока не может быть больше`);
+    }
   }
 
   // Проверяем только в момент публикации. У нового курса уроков ещё нет,

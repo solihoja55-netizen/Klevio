@@ -3,16 +3,22 @@ import * as courseController from '../controllers/courseController.js';
 import * as favoriteController from '../controllers/favoriteController.js';
 import * as progressController from '../controllers/progressController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
-import { validateParams, validateQuery } from '../middleware/validate.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validate.js';
 import { idParamsSchema } from '../validators/commonValidator.js';
-import { courseQuerySchema } from '../validators/courseValidator.js';
+import { courseQuerySchema, enrollSchema } from '../validators/courseValidator.js';
 
 const router = Router();
 const checkId = validateParams(idParamsSchema);
 
 router.get('/', validateQuery(courseQuerySchema), courseController.list);
 router.get('/:id', checkId, courseController.getOne);
-router.post('/:id/enroll', requireAuth, checkId, progressController.enroll);
+router.post(
+  '/:id/enroll',
+  requireAuth,
+  checkId,
+  validateBody(enrollSchema),
+  progressController.enroll,
+);
 router.get('/:id/progress', requireAuth, checkId, progressController.getCourseProgress);
 router.get('/:id/words', requireAuth, checkId, progressController.listCourseWords);
 router.put('/:id/favorite', requireAuth, checkId, favoriteController.add);

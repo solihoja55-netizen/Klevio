@@ -7,11 +7,11 @@ import { withCourse, withNext } from '@/lib/safePath';
 import { AuthLayout } from './AuthLayout';
 import { useAuthForm } from './useAuthForm';
 
-export function LoginForm({ nextPath, courseId }) {
+export function LoginForm({ nextPath, courseId, startLesson }) {
   const { ui } = useLocale();
   const t = ui.auth.login;
   const { login } = useAuth();
-  const form = useAuthForm({ send: login, nextPath, courseId });
+  const form = useAuthForm({ send: login, nextPath, courseId, startLesson });
   const { errors } = form;
 
   function handleSubmit(event) {
@@ -28,7 +28,9 @@ export function LoginForm({ nextPath, courseId }) {
       onSubmit={handleSubmit}
       question={t.noAccount}
       linkText={t.toRegister}
-      linkHref={courseId ? withCourse('/register', courseId) : withNext('/register', nextPath)}
+      linkHref={
+        courseId ? withCourse('/register', courseId, startLesson) : withNext('/register', nextPath)
+      }
     >
       <Input label={ui.auth.email} name="email" type="email" autoComplete="email" error={errors.email} />
       <Input

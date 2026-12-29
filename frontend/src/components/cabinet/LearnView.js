@@ -3,6 +3,7 @@
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { NextSection } from '@/components/course/NextSection';
+import { StartPicker } from '@/components/course/StartPicker';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -10,6 +11,7 @@ import { Loader } from '@/components/ui/Loader';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
+import { useAction } from '@/hooks/useAction';
 import { useApi } from '@/hooks/useApi';
 import { useOpenLevel } from '@/hooks/useOpenLevel';
 import { isChess } from '@/lib/chess/isChess';
@@ -79,9 +81,14 @@ function CourseBanner({ current: { course, progress } }) {
   const t = ui.cabinet.learn;
   const hasNext = canContinue(useCabinet());
   const done = progress.completedLessons.length;
+  // Начали не с первого урока: открыты все уроки до него и он сам
+  const startNumber = done === 0 && progress.openLessonIds.length;
+  const isLaterStart = startNumber > 1;
   const text = fill(ui.course.progress, { done, total: progress.total });
   let message = text;
-  if (done === 0) {
+  if (isLaterStart) {
+    message = fill(t.fromLesson, { number: startNumber });
+  } else if (done === 0) {
     message = t.first;
   } else if (isFinished(progress)) {
     message = t.finished;
@@ -92,7 +99,7 @@ function CourseBanner({ current: { course, progress } }) {
       <h1>{getName(course.title)}</h1>
       <p>{message}</p>
       <ProgressBar percent={progress.percent} label={text} />
-      {hasNext && (
+      {(hasNext || isLaterStart) && (
         <div className={styles.next}>
           <ContinueButton variant="light">{ui.course.continue}</ContinueButton>
         </div>
@@ -104,7 +111,8 @@ function CourseBanner({ current: { course, progress } }) {
 // Названия уроков берём у курса, а какие пройдены — из прогресса
 function CourseLessons({ current: { course, progress } }) {
   const { getErrorText } = useLocale();
-  const { nextLevel } = useCabinet();
+  const { nextLevel, startCourse } = useCabinet();
+  const starting = useAction();
   const { data, error, reload } = useApi(`/courses/${course._id}`);
 
   if (error) {
@@ -116,6 +124,14 @@ function CourseLessons({ current: { course, progress } }) {
   const isDone = isLastLessonDone(progress, data.lessons);
   return (
     <>
+      {progress.canChooseStart && data.startPoints?.length > 0 && (
+        <StartPicker
+          course={data}
+          isSending={starting.isSending}
+          error={starting.error}
+          onStart={(lesson) => starting.run(() => startCourse(course._id, lesson))}
+        />
+      )}
       <LessonStairs
         lessons={data.lessons}
         progress={progress}

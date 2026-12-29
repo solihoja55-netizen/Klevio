@@ -389,6 +389,12 @@
     "lessonsSoon": "La liste des leçons apparaîtra quand le cours sera prêt.",
     "continue": "Continuer",
     "free": "Gratuit",
+    "startPoint": {
+      "title": "À partir de quelle année veux-tu commencer ?",
+      "from": "À partir de la leçon {number} : {title}",
+      "hint": "Tu ne peux choisir qu’une fois. Les leçons d’avant restent ouvertes et tu peux les faire à tout moment.",
+      "guest": "Connecte-toi ou crée un compte pour commencer à partir de cette année."
+    },
     "path": {
       "section": "Section {number} · {level} — {title}",
       "locked": "S’ouvre après la dernière leçon de la section précédente.",
@@ -759,6 +765,7 @@
     },
     "learn": {
       "first": "Tout est prêt, commençons par la première leçon !",
+      "fromLesson": "Tout est prêt, commençons par la leçon {number} !",
       "finished": "Cours terminé ! Tu peux revoir les leçons.",
       "done": "Terminée, tu peux la revoir",
       "now": "Commencer la leçon",
@@ -1048,6 +1055,7 @@
     "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
     "COURSE_NOT_AVAILABLE": "Le cours n’est pas encore ouvert",
     "COURSE_NOT_STARTED": "Commence d’abord le cours",
+    "START_ALREADY_CHOSEN": "Tu as déjà commencé ce cours, l’année ne peut plus être choisie",
     "LESSON_LOCKED": "Termine d’abord la leçon précédente",
     "TEST_REQUIRED": "Pour terminer cette leçon, réussis le test",
     "PUZZLE_CHANGED": "Un nouveau jour a commencé et le problème a changé",
@@ -1161,6 +1169,14 @@
     "Linux": "Linux",
     "Компьютерные сети": "Réseaux informatiques",
     "TypeScript": "TypeScript",
+    "1–4 класс": "1re–4e année",
+    "5 класс": "5e année",
+    "6 класс": "6e année",
+    "7 класс": "7e année",
+    "8 класс": "8e année",
+    "9 класс": "9e année",
+    "10 класс": "10e année",
+    "11 класс": "11e année",
     "Физика": "Physique",
     "Химия": "Chimie",
     "Биология": "Biologie",
