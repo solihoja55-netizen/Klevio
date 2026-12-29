@@ -1,0 +1,3703 @@
+{
+ "course": {
+  "category": "it",
+  "title": "TypeScript",
+  "description": "TypeScript простыми словами: типы, объекты, interface, функции, объединения, сужение, generics, утилиты, enum, классы и TypeScript в React и Node.js."
+ },
+ "lessons": [
+  {
+   "title": "Зачем нужен TypeScript",
+   "content": "# Зачем нужен TypeScript\n\n**TypeScript** это JavaScript, к которому добавили **типы**. Вы пишете, что переменная хранит число, а функция ждёт строку. Проверяет это программа **tsc** ещё до запуска.\n\n## Что он ловит\n\n```ts\nfunction addTax(price: number): number {\n  return price + 20;\n}\naddTax(\"100\"); // ошибка видна сразу\n```\n\nВ JavaScript `\"100\" + 20` даст `\"10020\"`: строки склеились. Ошибку заметит покупатель. В TypeScript редактор подчеркнёт её красным, пока вы печатаете.\n\n## JavaScript и TypeScript\n\n| | JavaScript | TypeScript |\n| --- | --- | --- |\n| типы | только при запуске | проверяются заранее |\n| ошибка видна | у пользователя | в редакторе |\n| подсказки | мало | полные |\n| работает в браузере | сразу | после компиляции в .js |\n\n## Зачем это нужно\n\n- Меньше глупых багов: опечатки, `undefined`, не тот тип.\n- Редактор подсказывает поля и методы.\n- В большом проекте типы работают как документация.\n\n## Частая ошибка\n\nДумать, что TypeScript работает в браузере. Браузер понимает только JavaScript: tsc **стирает** типы и выдаёт обычный `.js`. Типы помогают только вам, пока вы пишете код.",
+   "words": [
+    {
+     "word": "компилятор",
+     "translation": "программа, которая переводит код",
+     "picture": "⚙️"
+    },
+    {
+     "word": "аннотация",
+     "translation": "подпись типа в коде",
+     "picture": "🏷️"
+    },
+    {
+     "word": "статическая проверка",
+     "translation": "проверка без запуска",
+     "picture": "🔍"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что такое TypeScript?",
+      "options": [
+       "новый браузер",
+       "база данных",
+       "JavaScript с типами"
+      ],
+      "correct": 2,
+      "explanation": "Надстройка над JS."
+     },
+     {
+      "text": "Когда TypeScript находит ошибку типа?",
+      "options": [
+       "только у пользователя",
+       "никогда",
+       "до запуска программы"
+      ],
+      "correct": 2,
+      "explanation": "Проверка заранее."
+     },
+     {
+      "text": "Что выведет JavaScript: \"100\" + 20?",
+      "options": [
+       "10020",
+       "120",
+       "ошибку"
+      ],
+      "correct": 0,
+      "explanation": "Строки склеились."
+     },
+     {
+      "text": "Как называется компилятор TypeScript?",
+      "options": [
+       "node",
+       "tsc",
+       "npm"
+      ],
+      "correct": 1,
+      "explanation": "TypeScript Compiler."
+     },
+     {
+      "text": "Какое расширение у файлов TypeScript?",
+      "options": [
+       ".ts",
+       ".js",
+       ".tsx.js"
+      ],
+      "correct": 0,
+      "explanation": "Файлы .ts."
+     },
+     {
+      "text": "Что значит price: number?",
+      "options": [
+       "price равно нулю",
+       "price это строка",
+       "price может быть только числом"
+      ],
+      "correct": 2,
+      "explanation": "Аннотация типа."
+     },
+     {
+      "text": "Понимает ли браузер TypeScript напрямую?",
+      "options": [
+       "нет, нужен перевод в .js",
+       "только Chrome",
+       "да"
+      ],
+      "correct": 0,
+      "explanation": "Браузер знает JS."
+     },
+     {
+      "text": "Что делает tsc с типами при компиляции?",
+      "options": [
+       "стирает их",
+       "оставляет в файле",
+       "превращает в числа"
+      ],
+      "correct": 0,
+      "explanation": "В .js типов нет."
+     },
+     {
+      "text": "Кто создал TypeScript?",
+      "options": [
+       "Google",
+       "Microsoft",
+       "Apple"
+      ],
+      "correct": 1,
+      "explanation": "2012 год."
+     },
+     {
+      "text": "Что ещё дают типы, кроме проверки?",
+      "options": [
+       "красивый дизайн",
+       "подсказки в редакторе",
+       "быстрый интернет"
+      ],
+      "correct": 1,
+      "explanation": "Автодополнение."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Охота на баги",
+     "description": "Найдите в своём старом JavaScript-коде три места, где могла прийти строка вместо числа или undefined. Запишите, какой тип вы бы поставили и какую ошибку он бы поймал.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "office",
+    "hero": "robot",
+    "friend": "bulb",
+    "bubble": "Я JavaScript, только с *охранником*. Он проверяет типы ещё *до запуска*!",
+    "lead": "Узнаём, что такое TypeScript, какие ошибки он ловит и почему его выбирают большие проекты.",
+    "rule": [
+     {
+      "left": "TypeScript",
+      "right": "JavaScript + типы"
+     },
+     {
+      "left": "тип",
+      "right": "какое значение можно положить: число, строку…"
+     },
+     {
+      "left": ": number",
+      "right": "аннотация: подпись типа после двоеточия"
+     },
+     {
+      "left": "tsc",
+      "right": "компилятор: проверяет типы и делает .js"
+     },
+     {
+      "left": ".ts",
+      "right": "файл с TypeScript"
+     },
+     {
+      "left": "ошибка типа",
+      "right": "значение не того вида, что обещали"
+     },
+     {
+      "left": "браузер",
+      "right": "понимает только JavaScript, не TypeScript"
+     }
+    ],
+    "note": "TypeScript придумали в Microsoft в 2012 году. Любой код на JavaScript уже почти готовый TypeScript: типы добавляют постепенно.",
+    "examples": [
+     {
+      "text": "price: number",
+      "translation": "цена только число",
+      "picture": "🏷️"
+     },
+     {
+      "text": "addTax(\"100\")",
+      "translation": "красная волна в редакторе",
+      "picture": "〰️"
+     },
+     {
+      "text": "VS Code",
+      "translation": "сам написан на TypeScript",
+      "picture": "🧑‍💻"
+     }
+    ],
+    "reading": {
+     "title": "Охранник у двери",
+     "lines": [
+      {
+       "text": "Буль написал функцию, которая прибавляет к цене налог.",
+       "translation": ""
+      },
+      {
+       "text": "Сайт посчитал цену 10020 сумов вместо 120, и покупатели удивились.",
+       "translation": ""
+      },
+      {
+       "text": "«Цена пришла из формы строкой», — объяснил Глобик.",
+       "translation": ""
+      },
+      {
+       "text": "Они переписали код на TypeScript, и редактор сразу подчеркнул ошибку красным.",
+       "translation": ""
+      },
+      {
+       "text": "«Теперь ошибки ловлю я, а не покупатели», — обрадовался Буль.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "app.ts",
+     "code": "// Функция ждёт число: это видно из типа\nfunction addTax(price: number): number {\n  return price + 20;\n}\n\nconsole.log(addTax(100)); // 120\n\n// Строка пришла из формы. В JavaScript вышло бы \"10020\"\naddTax(\"100\");",
+     "output": "$ npx tsc app.ts\napp.ts:9:8 - error TS2345: Argument of type 'string' is not\nassignable to parameter of type 'number'.\n\n9 addTax(\"100\");\n         ~~~~~\n\nFound 1 error in app.ts:9"
+    }
+   }
+  },
+  {
+   "title": "Установка и первый файл (tsc)",
+   "content": "# Установка и первый файл (tsc)\n\nЧтобы работать с TypeScript, нужен **Node.js** и пакет **typescript**. В нём живёт компилятор `tsc`.\n\n## Три шага\n\n1. `npm install -D typescript`: поставить в проект.\n2. `npx tsc app.ts`: проверить типы и создать `app.js`.\n3. `node app.js`: запустить.\n\n```ts\nconst user: string = \"Klevio\";\nconsole.log(`Привет, ${user}!`);\n```\n\nПосле компиляции в `app.js` останется `const user = \"Klevio\";`. Типы стёрты: это обычный JavaScript.\n\n## tsconfig.json\n\nДля проекта из многих файлов пишут `npx tsc --init`. Появится файл настроек:\n\n| Настройка | Что делает |\n| --- | --- |\n| `\"strict\": true` | строгие проверки |\n| `\"rootDir\": \"src\"` | где исходники |\n| `\"outDir\": \"dist\"` | куда класть .js |\n| `\"target\"` | версия JavaScript |\n\nДальше достаточно `npx tsc`, а `npx tsc --watch` пересобирает при сохранении.\n\nНовые версии Node.js умеют запускать `.ts` напрямую, просто стирая типы. Но **проверяет** типы только tsc.\n\n## Частая ошибка\n\nЗапускать `node app.ts` в старом Node.js или забыть пересобрать проект. Node выполняет старый `app.js`, а вы удивляетесь, почему изменения не видны. Включите `--watch`.",
+   "words": [
+    {
+     "word": "компиляция",
+     "translation": "перевод кода в другой вид",
+     "picture": "🔄"
+    },
+    {
+     "word": "tsconfig",
+     "translation": "файл с настройками tsc",
+     "picture": "⚙️"
+    },
+    {
+     "word": "npx",
+     "translation": "запуск программы из проекта",
+     "picture": "▶️"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Какой командой поставить TypeScript в проект?",
+      "options": [
+       "npm install -D typescript",
+       "npm install ts",
+       "node install typescript"
+      ],
+      "correct": 0,
+      "explanation": "Пакет typescript."
+     },
+     {
+      "text": "Что делает npx tsc app.ts?",
+      "options": [
+       "запускает app.ts",
+       "удаляет app.js",
+       "проверяет типы и создаёт app.js"
+      ],
+      "correct": 2,
+      "explanation": "Компиляция."
+     },
+     {
+      "text": "Чем запустить готовый app.js?",
+      "options": [
+       "tsc app.js",
+       "npm app.js",
+       "node app.js"
+      ],
+      "correct": 2,
+      "explanation": "Node.js."
+     },
+     {
+      "text": "Что останется от const n: number = 5 в app.js?",
+      "options": [
+       "ничего",
+       "const n = 5",
+       "const n: number = 5"
+      ],
+      "correct": 1,
+      "explanation": "Типы стёрты."
+     },
+     {
+      "text": "Какая команда создаёт tsconfig.json?",
+      "options": [
+       "npx tsc --new",
+       "npm init",
+       "npx tsc --init"
+      ],
+      "correct": 2,
+      "explanation": "Флаг --init."
+     },
+     {
+      "text": "Зачем флаг --watch?",
+      "options": [
+       "смотреть видео",
+       "следить за ошибками в браузере",
+       "пересобирать при сохранении"
+      ],
+      "correct": 2,
+      "explanation": "Автосборка."
+     },
+     {
+      "text": "Что означает \"strict\": true?",
+      "options": [
+       "ускоряет сборку",
+       "включает строгие проверки",
+       "отключает ошибки"
+      ],
+      "correct": 1,
+      "explanation": "Строгий режим."
+     },
+     {
+      "text": "Куда tsc положит файлы при \"outDir\": \"dist\"?",
+      "options": [
+       "в корзину",
+       "в папку dist",
+       "в папку src"
+      ],
+      "correct": 1,
+      "explanation": "Папка результата."
+     },
+     {
+      "text": "Создаст ли tsc app.js, если есть ошибка типа?",
+      "options": [
+       "никогда",
+       "только в браузере",
+       "да, если не включить noEmitOnError"
+      ],
+      "correct": 2,
+      "explanation": "По умолчанию создаёт."
+     },
+     {
+      "text": "Зачем писать npx перед tsc?",
+      "options": [
+       "установить Node.js",
+       "ускорить интернет",
+       "запустить tsc из папки проекта"
+      ],
+      "correct": 2,
+      "explanation": "Версия проекта."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Мой первый проект",
+     "description": "Создайте папку, поставьте TypeScript, напишите app.ts с тремя переменными разных типов и выведите их. Скомпилируйте, откройте app.js и запишите, чем он отличается от app.ts. Включите tsc --init и найдите в tsconfig.json пять настроек.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "room",
+    "hero": "robot",
+    "friend": "book",
+    "bubble": "Пишем *app.ts*, переводим в *app.js*, запускаем. Три шага!",
+    "lead": "Ставим TypeScript, пишем первый файл, компилируем командой tsc и запускаем в Node.js.",
+    "rule": [
+     {
+      "left": "npm install -D typescript",
+      "right": "поставить TypeScript в проект"
+     },
+     {
+      "left": "npx tsc app.ts",
+      "right": "проверить и перевести один файл"
+     },
+     {
+      "left": "node app.js",
+      "right": "запустить готовый JavaScript"
+     },
+     {
+      "left": "npx tsc --init",
+      "right": "создать tsconfig.json"
+     },
+     {
+      "left": "npx tsc",
+      "right": "собрать весь проект по tsconfig"
+     },
+     {
+      "left": "npx tsc --watch",
+      "right": "пересобирать при каждом сохранении"
+     },
+     {
+      "left": "\"strict\": true",
+      "right": "строгий режим, включайте сразу"
+     }
+    ],
+    "note": "Если в коде ошибка типа, tsc всё равно создаст app.js, но напишет ошибку. Опция noEmitOnError запрещает сборку с ошибками.",
+    "examples": [
+     {
+      "text": "npx tsc -v",
+      "translation": "узнать версию",
+      "picture": "🔢"
+     },
+     {
+      "text": "tsconfig.json",
+      "translation": "настройки проекта",
+      "picture": "⚙️"
+     },
+     {
+      "text": "src/ и dist/",
+      "translation": "исходники и результат",
+      "picture": "📁"
+     }
+    ],
+    "reading": {
+     "title": "Где мой файл?",
+     "lines": [
+      {
+       "text": "Буль написал app.ts и сразу набрал node app.js.",
+       "translation": ""
+      },
+      {
+       "text": "«Cannot find module», — ответил терминал.",
+       "translation": ""
+      },
+      {
+       "text": "«Сначала tsc, — подсказал Глобик. — Он сделает из app.ts файл app.js».",
+       "translation": ""
+      },
+      {
+       "text": "Буль скомпилировал, и рядом с app.ts появился app.js.",
+       "translation": ""
+      },
+      {
+       "text": "«Привет, Klevio!» — напечатал терминал. «Получилось!» — закричал Буль.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "app.ts",
+     "code": "# 1. Новый проект и TypeScript в нём\nnpm init -y\nnpm install -D typescript\n\n# 2. Файл app.ts\nconst user: string = \"Klevio\";\nconst lessons: number = 16;\nconsole.log(`Привет, ${user}! Уроков: ${lessons}`);\n\n# 3. Компилируем и запускаем\nnpx tsc app.ts    # рядом появится app.js\nnode app.js\n\n# Для настоящего проекта\nnpx tsc --init    # создаст tsconfig.json\nnpx tsc           # соберёт все файлы проекта",
+     "output": "$ node app.js\nПривет, Klevio! Уроков: 16"
+    }
+   }
+  },
+  {
+   "title": "Базовые типы",
+   "content": "# Базовые типы\n\nУ каждого значения в TypeScript есть **тип**. Тип пишут после двоеточия: это **аннотация**.\n\n## Три главных типа\n\n| Тип | Примеры | Нельзя |\n| --- | --- | --- |\n| `number` | `12`, `3.5`, `-7` | `\"12\"` |\n| `string` | `\"Али\"`, `'да'` | `12` |\n| `boolean` | `true`, `false` | `1`, `\"true\"` |\n\nЦелые и дробные числа это один тип `number`.\n\n## Вывод типов\n\n```ts\nlet city = \"Ташкент\"; // TypeScript понял: string\ncity = 42;            // ошибка\n```\n\nЕсли значение есть сразу, тип можно не писать. TypeScript **выведет** его сам.\n\n## Особые типы\n\n- `null` и `undefined`: пусто и «ещё не задано».\n- `any`: проверка **выключена**, можно всё. Это как JavaScript без защиты.\n- `unknown`: тоже что угодно, но пользоваться можно только после проверки.\n\n```ts\nlet data: unknown = getData();\ndata.toUpperCase();              // ошибка\nif (typeof data === \"string\") data.toUpperCase(); // можно\n```\n\n## Частая ошибка\n\nСтавить `any`, чтобы ошибка «ушла». Ошибка не ушла, вы просто выключили охранника. Если тип неизвестен, пишите `unknown` и проверяйте.",
+   "words": [
+    {
+     "word": "вывод типов",
+     "translation": "TypeScript угадывает тип сам",
+     "picture": "🔮"
+    },
+    {
+     "word": "any",
+     "translation": "«любой», проверки нет",
+     "picture": "🃏"
+    },
+    {
+     "word": "unknown",
+     "translation": "«неизвестный», нужна проверка",
+     "picture": "❔"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Какой тип у значения 3.5?",
+      "options": [
+       "string",
+       "float",
+       "number"
+      ],
+      "correct": 2,
+      "explanation": "Все числа это number."
+     },
+     {
+      "text": "Какой тип у \"12\"?",
+      "options": [
+       "number",
+       "boolean",
+       "string"
+      ],
+      "correct": 2,
+      "explanation": "Кавычки."
+     },
+     {
+      "text": "Что можно положить в boolean?",
+      "options": [
+       "любое число",
+       "только true или false",
+       "0 и 1"
+      ],
+      "correct": 1,
+      "explanation": "Два значения."
+     },
+     {
+      "text": "Будет ли ошибка: let n: number = \"5\"?",
+      "options": [
+       "нет",
+       "да",
+       "только в браузере"
+      ],
+      "correct": 1,
+      "explanation": "Строка не число."
+     },
+     {
+      "text": "Какой тип выведет TypeScript: let x = true?",
+      "options": [
+       "string",
+       "boolean",
+       "any"
+      ],
+      "correct": 1,
+      "explanation": "Вывод типов."
+     },
+     {
+      "text": "Чем опасен any?",
+      "options": [
+       "выключает проверку типов",
+       "замедляет сайт",
+       "удаляет код"
+      ],
+      "correct": 0,
+      "explanation": "Охранник ушёл."
+     },
+     {
+      "text": "Чем unknown лучше any?",
+      "options": [
+       "требует проверить тип перед использованием",
+       "он быстрее",
+       "ничем"
+      ],
+      "correct": 0,
+      "explanation": "Безопасный."
+     },
+     {
+      "text": "Что значит undefined?",
+      "options": [
+       "ноль",
+       "значения ещё нет",
+       "пустая строка"
+      ],
+      "correct": 1,
+      "explanation": "Не задано."
+     },
+     {
+      "text": "Будет ли ошибка: let s = \"кот\"; s = 5?",
+      "options": [
+       "да, s уже string",
+       "только с any",
+       "нет"
+      ],
+      "correct": 0,
+      "explanation": "Тип выведен."
+     },
+     {
+      "text": "Где тип писать обязательно стоит?",
+      "options": [
+       "у параметров функций",
+       "у каждой переменной",
+       "нигде"
+      ],
+      "correct": 0,
+      "explanation": "Снаружи не угадать."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Карточки типов",
+     "description": "Создайте types.ts с десятью переменными: числа, строки, boolean, null, unknown. Специально сделайте три ошибки, запустите tsc и перепишите тексты ошибок с переводом. Потом исправьте их.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "school",
+    "hero": "robot",
+    "friend": "calc",
+    "bubble": "Число, строка, да или нет. Подставь значение, и я *скажу*, подходит ли оно.",
+    "lead": "Знакомимся с number, string, boolean, а ещё с any, unknown, null и undefined.",
+    "rule": [
+     {
+      "left": "number",
+      "right": "любое число: 12, 3.5, -7"
+     },
+     {
+      "left": "string",
+      "right": "текст в кавычках"
+     },
+     {
+      "left": "boolean",
+      "right": "только true или false"
+     },
+     {
+      "left": "null",
+      "right": "специально пусто"
+     },
+     {
+      "left": "undefined",
+      "right": "значения ещё нет"
+     },
+     {
+      "left": "any",
+      "right": "что угодно, проверка выключена"
+     },
+     {
+      "left": "unknown",
+      "right": "что угодно, но сначала проверь"
+     },
+     {
+      "left": "let x = 5",
+      "right": "тип выведен сам: number"
+     }
+    ],
+    "note": "Не пишите тип там, где он очевиден: let x = 5 уже number. Подписывайте параметры функций и то, что приходит снаружи.",
+    "examples": [
+     {
+      "text": "let price = 9.99",
+      "translation": "тоже number",
+      "picture": "💵"
+     },
+     {
+      "text": "let ok: boolean = 1",
+      "translation": "ошибка: 1 не boolean",
+      "picture": "🚫"
+     },
+     {
+      "text": "let data: any",
+      "translation": "дыра в проверке",
+      "picture": "🕳️"
+     }
+    ],
+    "reading": {
+     "title": "Коробки с подписями",
+     "lines": [
+      {
+       "text": "Глобик подписал коробки: «числа», «слова», «да или нет».",
+       "translation": ""
+      },
+      {
+       "text": "Буль положил в коробку «числа» слово «двенадцать».",
+       "translation": ""
+      },
+      {
+       "text": "Коробка звякнула и выплюнула слово обратно.",
+       "translation": ""
+      },
+      {
+       "text": "«А если подписать коробку any?» — спросил Буль.",
+       "translation": ""
+      },
+      {
+       "text": "«Тогда туда влезет всё, даже носок, и ты никогда его не найдёшь», — улыбнулся Глобик.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "types.ts",
+     "code": "let age: number = 12;\nlet userName: string = \"Али\";\nlet isAdmin: boolean = false;\n\n// TypeScript сам догадается о типе\nlet city = \"Ташкент\";   // string\ncity = 42;              // ошибка!\n\nlet notSure: unknown = \"что угодно\";\nlet danger: any = 5;    // проверка выключена\n\nlet nothing: null = null;\nlet notYet: undefined = undefined;",
+     "output": "$ npx tsc types.ts\ntypes.ts:7:1 - error TS2322: Type 'number' is not\nassignable to type 'string'.\n\n7 city = 42;\n  ~~~~\n\nFound 1 error in types.ts:7"
+    }
+   }
+  },
+  {
+   "title": "Массивы и кортежи",
+   "content": "# Массивы и кортежи\n\nМассив хранит **много значений одного типа**. Тип пишут так: тип элемента и квадратные скобки.\n\n```ts\nconst marks: number[] = [5, 4, 5];\nconst names: Array<string> = [\"Али\", \"Лола\"];\n```\n\nОбе записи одинаковы. Чаще пишут `number[]`.\n\n## Кортеж\n\n**Кортеж** это массив, где известны длина и тип на каждом месте:\n\n```ts\nconst student: [string, number] = [\"Али\", 12];\nconst [name, age] = student;\n```\n\n| | Массив | Кортеж |\n| --- | --- | --- |\n| длина | любая | фиксированная |\n| типы | все одинаковые | у каждого места свой |\n| пример | `number[]` | `[string, number]` |\n\n## Где нужны кортежи\n\n- Пары: координаты `[x, y]`.\n- Функция возвращает два значения.\n- `useState` в React отдаёт кортеж `[значение, функция]`.\n\n## Только чтение\n\n`readonly number[]` запрещает `push` и замену элементов. Удобно для настроек, которые нельзя менять.\n\n## Частая ошибка\n\nПутать порядок в кортеже: `[12, \"Али\"]` вместо `[\"Али\", 12]`. Для кортежа порядок это часть типа. Если мест больше двух-трёх, лучше сделать объект с понятными именами полей.",
+   "words": [
+    {
+     "word": "кортеж",
+     "translation": "массив с известной длиной и типами на местах",
+     "picture": "🧩"
+    },
+    {
+     "word": "массив",
+     "translation": "список однотипных значений",
+     "picture": "📚"
+    },
+    {
+     "word": "индекс",
+     "translation": "номер места, с нуля",
+     "picture": "🔢"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Как записать тип массива строк?",
+      "options": [
+       "[string]",
+       "string{}",
+       "string[]"
+      ],
+      "correct": 2,
+      "explanation": "Тип и скобки."
+     },
+     {
+      "text": "Что выведет ошибку для marks: number[]?",
+      "options": [
+       "marks.push(0)",
+       "marks.push(\"5\")",
+       "marks.push(5)"
+      ],
+      "correct": 1,
+      "explanation": "Строка не число."
+     },
+     {
+      "text": "Что такое кортеж?",
+      "options": [
+       "любой массив",
+       "объект",
+       "массив с известной длиной и типами мест"
+      ],
+      "correct": 2,
+      "explanation": "Фиксированный."
+     },
+     {
+      "text": "Подходит ли [\"Али\", 12] под [string, number]?",
+      "options": [
+       "нет",
+       "только с any",
+       "да"
+      ],
+      "correct": 2,
+      "explanation": "Порядок верный."
+     },
+     {
+      "text": "Подходит ли [12, \"Али\"] под [string, number]?",
+      "options": [
+       "да",
+       "только в браузере",
+       "нет"
+      ],
+      "correct": 2,
+      "explanation": "Порядок перепутан."
+     },
+     {
+      "text": "Что делает const [n, a] = student?",
+      "options": [
+       "удаляет элементы",
+       "копирует массив",
+       "раскладывает кортеж по переменным"
+      ],
+      "correct": 2,
+      "explanation": "Деструктуризация."
+     },
+     {
+      "text": "Что запрещает readonly string[]?",
+      "options": [
+       "читать массив",
+       "создавать массив",
+       "изменять массив"
+      ],
+      "correct": 2,
+      "explanation": "Только чтение."
+     },
+     {
+      "text": "Какая запись равна number[]?",
+      "options": [
+       "Array<number>",
+       "Array(number)",
+       "number<>"
+      ],
+      "correct": 0,
+      "explanation": "Две записи."
+     },
+     {
+      "text": "Сколько элементов в [string, number, boolean]?",
+      "options": [
+       "три",
+       "два",
+       "любое число"
+      ],
+      "correct": 0,
+      "explanation": "По одному на место."
+     },
+     {
+      "text": "Что возвращает useState в React?",
+      "options": [
+       "строку",
+       "кортеж",
+       "число"
+      ],
+      "correct": 1,
+      "explanation": "Значение и функция."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Мой класс",
+     "description": "Создайте массив имён одноклассников string[] и массив оценок number[]. Сделайте кортеж [string, number] для каждого ученика и выведите их в консоль. Специально нарушьте порядок в одном кортеже и запишите ошибку tsc.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "numbers",
+    "hero": "robot",
+    "friend": "calc",
+    "bubble": "Массив: много *одинаковых*. Кортеж: мало, но каждый *на своём месте*.",
+    "lead": "Учимся писать типы массивов и кортежей и узнаём, чем они отличаются.",
+    "rule": [
+     {
+      "left": "number[]",
+      "right": "массив чисел"
+     },
+     {
+      "left": "Array<string>",
+      "right": "массив строк, другая запись"
+     },
+     {
+      "left": "[string, number]",
+      "right": "кортеж: строка, потом число"
+     },
+     {
+      "left": "const [a, b] = t",
+      "right": "разложить кортеж по переменным"
+     },
+     {
+      "left": "readonly string[]",
+      "right": "массив только для чтения"
+     },
+     {
+      "left": "(string | number)[]",
+      "right": "массив чисел и строк вперемешку"
+     },
+     {
+      "left": "string[][]",
+      "right": "массив массивов, таблица"
+     }
+    ],
+    "note": "Пустой массив подпишите сразу: const list: string[] = []. Иначе TypeScript не поймёт, что в него класть.",
+    "examples": [
+     {
+      "text": "[10, 20]",
+      "translation": "кортеж точки x, y",
+      "picture": "📍"
+     },
+     {
+      "text": "string[]",
+      "translation": "список имён",
+      "picture": "📋"
+     },
+     {
+      "text": "useState",
+      "translation": "в React возвращает кортеж",
+      "picture": "⚛️"
+     }
+    ],
+    "reading": {
+     "title": "Шкаф и полочки",
+     "lines": [
+      {
+       "text": "Буль сложил в массив оценок пятёрки, четвёрки и одно слово «отлично».",
+       "translation": ""
+      },
+      {
+       "text": "«Здесь только числа», — сказал TypeScript и подчеркнул слово.",
+       "translation": ""
+      },
+      {
+       "text": "Потом Буль сделал кортеж [имя, возраст] и записал туда [12, \"Буль\"].",
+       "translation": ""
+      },
+      {
+       "text": "«Перепутал полки! Имя на первой, возраст на второй», — подсказал Глобик.",
+       "translation": ""
+      },
+      {
+       "text": "Буль поменял местами, и всё стало зелёным.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "arrays.ts",
+     "code": "const marks: number[] = [5, 4, 5];\nmarks.push(3);      // можно\nmarks.push(\"5\");    // ошибка: нужен number\n\nconst names: Array<string> = [\"Али\", \"Лола\"];\n\n// Кортеж: длина и типы на местах известны\nconst student: [string, number] = [\"Али\", 12];\nconst [name, age] = student;\nconsole.log(`${name}: ${age} лет`);\n\nconst bad: [string, number] = [12, \"Али\"]; // ошибка\n\n// Только для чтения\nconst days: readonly string[] = [\"пн\", \"вт\"];",
+     "output": "$ npx tsc arrays.ts\narrays.ts:3:12 - error TS2345: Argument of type 'string' is\nnot assignable to parameter of type 'number'.\narrays.ts:12:32 - error TS2322: Type 'number' is not\nassignable to type 'string'.\narrays.ts:12:36 - error TS2322: Type 'string' is not\nassignable to type 'number'.\n\nFound 3 errors in the same file."
+    }
+   }
+  },
+  {
+   "title": "Объекты и type",
+   "content": "# Объекты и type\n\nОбъект в TypeScript описывают **списком полей** и их типов. Чтобы не повторять это каждый раз, типу дают имя через `type`.\n\n```ts\ntype User = {\n  name: string;\n  age: number;\n  email?: string;\n  readonly id: number;\n};\n```\n\n## Что значат значки\n\n| Запись | Смысл |\n| --- | --- |\n| `name: string` | поле обязательно |\n| `email?: string` | можно не писать |\n| `readonly id` | после создания не менять |\n\nЕсли поля с `?` нет, при чтении будет `undefined`.\n\n## Что проверяет TypeScript\n\n- Все обязательные поля на месте.\n- Типы полей верные.\n- В объекте нет **лишних** полей: опечатка `nmae` сразу видна.\n\n```ts\nconst ali: User = { id: 1, name: \"Али\", age: 12 };\nali.id = 2; // ошибка: readonly\n```\n\n## type для любого типа\n\n`type` даёт имя не только объектам: `type Id = number`, `type Point = [number, number]`. Читать код становится легче.\n\n## Частая ошибка\n\nПисать `email: string | undefined` вместо `email?: string`. Это разные вещи. С `?` поле можно просто не писать. Без `?` его надо указать, хотя бы как `email: undefined`.",
+   "words": [
+    {
+     "word": "тип объекта",
+     "translation": "список полей и их типов",
+     "picture": "🗂️"
+    },
+    {
+     "word": "необязательное поле",
+     "translation": "поле со знаком ?",
+     "picture": "❓"
+    },
+    {
+     "word": "псевдоним типа",
+     "translation": "имя для типа через type",
+     "picture": "🏷️"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Как сделать поле необязательным?",
+      "options": [
+       "поставить ? после имени",
+       "написать optional",
+       "поставить !"
+      ],
+      "correct": 0,
+      "explanation": "Знак вопроса."
+     },
+     {
+      "text": "Что значит readonly id?",
+      "options": [
+       "id не читается",
+       "id необязателен",
+       "id нельзя изменить после создания"
+      ],
+      "correct": 2,
+      "explanation": "Только чтение."
+     },
+     {
+      "text": "Какое значение у отсутствующего поля email?",
+      "options": [
+       "null",
+       "undefined",
+       "пустая строка"
+      ],
+      "correct": 1,
+      "explanation": "Не задано."
+     },
+     {
+      "text": "Будет ли ошибка, если добавить в объект User лишнее поле?",
+      "options": [
+       "да",
+       "только в браузере",
+       "нет"
+      ],
+      "correct": 0,
+      "explanation": "Лишние поля нельзя."
+     },
+     {
+      "text": "Чем type User = ｛ … ｝ полезен?",
+      "options": [
+       "удаляет поля",
+       "даёт имя форме объекта",
+       "создаёт объект"
+      ],
+      "correct": 1,
+      "explanation": "Псевдоним."
+     },
+     {
+      "text": "Будет ли ошибка без обязательного поля name?",
+      "options": [
+       "нет",
+       "только в strict",
+       "да"
+      ],
+      "correct": 2,
+      "explanation": "Обязательное поле."
+     },
+     {
+      "text": "Как правильно назвать тип?",
+      "options": [
+       "user",
+       "USER_TYPE",
+       "User"
+      ],
+      "correct": 2,
+      "explanation": "С большой буквы."
+     },
+     {
+      "text": "Можно ли дать имя типу number?",
+      "options": [
+       "только для объектов",
+       "да: type Id = number",
+       "нет"
+      ],
+      "correct": 1,
+      "explanation": "type для любого типа."
+     },
+     {
+      "text": "Что выведет u.age = \"13\", если age: number?",
+      "options": [
+       "13",
+       "ошибку типа",
+       "\"13\""
+      ],
+      "correct": 1,
+      "explanation": "Строка не число."
+     },
+     {
+      "text": "Где TypeScript ловит опечатку nmae вместо name?",
+      "options": [
+       "нигде",
+       "только при запуске",
+       "в объектном литерале"
+      ],
+      "correct": 2,
+      "explanation": "Лишнее поле."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Тип для урока",
+     "description": "Опишите тип Lesson: id (readonly), title, number, duration, video (необязательное). Создайте три урока. Специально пропустите обязательное поле, добавьте лишнее и попробуйте поменять id. Выпишите три ошибки tsc.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "home",
+    "hero": "robot",
+    "friend": "bulb",
+    "bubble": "Описываем *форму* объекта: какие поля, какого типа, какие можно *не писать*.",
+    "lead": "Учимся описывать объекты, давать типам имена через type и делать поля необязательными.",
+    "rule": [
+     {
+      "left": "type User = ｛ … ｝",
+      "right": "дать имя форме объекта"
+     },
+     {
+      "left": "name: string",
+      "right": "обязательное поле"
+     },
+     {
+      "left": "email?: string",
+      "right": "необязательное поле"
+     },
+     {
+      "left": "readonly id: number",
+      "right": "поле нельзя менять"
+     },
+     {
+      "left": "u.email",
+      "right": "может быть undefined"
+     },
+     {
+      "left": "лишнее поле",
+      "right": "ошибка в объектном литерале"
+     },
+     {
+      "left": "type Id = number",
+      "right": "имя можно дать любому типу"
+     }
+    ],
+    "note": "Имена типов пишут с большой буквы: User, Product, Lesson. Так их легко отличить от переменных.",
+    "examples": [
+     {
+      "text": "type Point = ｛ x: number; y: number ｝",
+      "translation": "точка на карте",
+      "picture": "📍"
+     },
+     {
+      "text": "phone?: string",
+      "translation": "телефон по желанию",
+      "picture": "📱"
+     },
+     {
+      "text": "readonly createdAt",
+      "translation": "дату создания не меняют",
+      "picture": "📅"
+     }
+    ],
+    "reading": {
+     "title": "Анкета для кружка",
+     "lines": [
+      {
+       "text": "Глобик сделал анкету: имя, возраст и почта по желанию.",
+       "translation": ""
+      },
+      {
+       "text": "Буль заполнил только возраст и написал его словами.",
+       "translation": ""
+      },
+      {
+       "text": "«Нет имени и возраст не число», — сказал TypeScript.",
+       "translation": ""
+      },
+      {
+       "text": "Тогда Буль дописал имя и поле «любимый пирожок».",
+       "translation": ""
+      },
+      {
+       "text": "«Такого поля в анкете нет», — засмеялся Глобик. Буль вздохнул и убрал пирожок.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "user.ts",
+     "code": "type User = {\n  name: string;\n  age: number;\n  email?: string;        // необязательное\n  readonly id: number;   // менять нельзя\n};\n\nconst ali: User = { id: 1, name: \"Али\", age: 12 };\nconsole.log(ali.name, ali.email); // Али undefined\n\nali.age = 13;   // можно\nali.id = 2;     // ошибка: readonly\n\nconst lola: User = { id: 2, name: \"Лола\", age: 11, admin: true };",
+     "output": "$ npx tsc user.ts\nuser.ts:12:5 - error TS2540: Cannot assign to 'id' because\nit is a read-only property.\nuser.ts:14:51 - error TS2353: Object literal may only specify\nknown properties, and 'admin' does not exist in type 'User'.\n\nFound 2 errors in the same file."
+    }
+   }
+  },
+  {
+   "title": "interface",
+   "content": "# interface\n\n**interface** описывает форму объекта, как `type`. Но у него есть своё умение: **наследование**.\n\n```ts\ninterface Animal {\n  name: string;\n  sound(): string;\n}\ninterface Dog extends Animal {\n  breed: string;\n}\n```\n\nТеперь у `Dog` три поля: `name`, `sound` и `breed`. А собаку можно передать в функцию, которая ждёт `Animal`.\n\n## interface или type\n\n| | interface | type |\n| --- | --- | --- |\n| объекты | да | да |\n| наследование | `extends` | `&` |\n| объединения `A \\| B` | нет | да |\n| кортежи | нет | да |\n| можно дописать позже | да | нет |\n\n```ts\ntype Pet = Animal & { owner: string }; // как extends\n```\n\n## Методы\n\nМетод пишут двумя способами: `sound(): string` или `sound: () => string`. Это функция внутри объекта.\n\n## implements\n\nКласс может пообещать выполнить договор: `class Cat implements Animal`. Если чего-то не хватит, tsc скажет.\n\n## Частая ошибка\n\nДумать, что `interface` создаёт что-то при запуске. После компиляции от него не остаётся ни строчки. Проверить «объект это `Dog`?» во время работы через `interface` нельзя. Для этого пишут проверки полей.",
+   "words": [
+    {
+     "word": "интерфейс",
+     "translation": "описание формы объекта",
+     "picture": "📜"
+    },
+    {
+     "word": "наследование",
+     "translation": "получить всё от родителя",
+     "picture": "🧬"
+    },
+    {
+     "word": "метод",
+     "translation": "функция внутри объекта",
+     "picture": "🔧"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что описывает interface?",
+      "options": [
+       "форму объекта",
+       "цвет страницы",
+       "базу данных"
+      ],
+      "correct": 0,
+      "explanation": "Договор о полях."
+     },
+     {
+      "text": "Что делает interface Dog extends Animal?",
+      "options": [
+       "Animal получает поля Dog",
+       "ничего",
+       "Dog получает все поля Animal"
+      ],
+      "correct": 2,
+      "explanation": "Наследование."
+     },
+     {
+      "text": "Можно ли передать Dog туда, где ждут Animal?",
+      "options": [
+       "да",
+       "нет",
+       "только с any"
+      ],
+      "correct": 0,
+      "explanation": "В Dog есть всё из Animal."
+     },
+     {
+      "text": "Что умеет type, но не interface?",
+      "options": [
+       "наследование",
+       "методы",
+       "объединения string|number"
+      ],
+      "correct": 2,
+      "explanation": "Объединения."
+     },
+     {
+      "text": "Как записать метод в interface?",
+      "options": [
+       "sound = string",
+       "sound(): string",
+       "method sound"
+      ],
+      "correct": 1,
+      "explanation": "Скобки и тип результата."
+     },
+     {
+      "text": "Что останется от interface после компиляции?",
+      "options": [
+       "объект",
+       "ничего",
+       "класс"
+      ],
+      "correct": 1,
+      "explanation": "Типы стираются."
+     },
+     {
+      "text": "Что делает class Cat implements Animal?",
+      "options": [
+       "удаляет Animal",
+       "обещает выполнить договор Animal",
+       "копирует Animal"
+      ],
+      "correct": 1,
+      "explanation": "implements."
+     },
+     {
+      "text": "Как type повторяет extends?",
+      "options": [
+       "через +",
+       "через &",
+       "через implements"
+      ],
+      "correct": 1,
+      "explanation": "Пересечение."
+     },
+     {
+      "text": "Что будет, если объявить interface User дважды?",
+      "options": [
+       "поля сольются",
+       "ошибка всегда",
+       "второй удалит первый"
+      ],
+      "correct": 0,
+      "explanation": "Слияние."
+     },
+     {
+      "text": "Чего не хватает объекту ｛ breed ｝ под Dog extends Animal?",
+      "options": [
+       "breed",
+       "name и sound",
+       "ничего"
+      ],
+      "correct": 1,
+      "explanation": "Поля родителя."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Зоопарк",
+     "description": "Опишите interface Animal и три интерфейса-наследника: Bird, Fish, Cat, у каждого своё поле. Создайте по одному объекту и напишите функцию, которая принимает Animal и выводит имя. Проверьте, что она принимает всех.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "city",
+    "hero": "robot",
+    "friend": "book",
+    "bubble": "interface это *договор*: «у объекта будут такие поля». А extends *дописывает* договор.",
+    "lead": "Знакомимся с interface, наследованием через extends и узнаём, чем interface отличается от type.",
+    "rule": [
+     {
+      "left": "interface User ｛ … ｝",
+      "right": "описать форму объекта"
+     },
+     {
+      "left": "interface Dog extends Animal",
+      "right": "Dog получает всё от Animal"
+     },
+     {
+      "left": "extends A, B",
+      "right": "можно расширить сразу два"
+     },
+     {
+      "left": "sound(): string",
+      "right": "метод, который вернёт строку"
+     },
+     {
+      "left": "interface ещё раз",
+      "right": "объявления сливаются"
+     },
+     {
+      "left": "type",
+      "right": "умеет и объединения, и кортежи"
+     },
+     {
+      "left": "interface",
+      "right": "только формы объектов и классов"
+     }
+    ],
+    "note": "В команде договоритесь: для объектов interface или type. Оба работают. Многие пишут interface для объектов и type для остального.",
+    "examples": [
+     {
+      "text": "interface Props",
+      "translation": "пропсы компонента",
+      "picture": "⚛️"
+     },
+     {
+      "text": "extends Animal",
+      "translation": "наследование договора",
+      "picture": "🧬"
+     },
+     {
+      "text": "implements",
+      "translation": "класс выполняет interface",
+      "picture": "🏗️"
+     }
+    ],
+    "reading": {
+     "title": "Договор с собакой",
+     "lines": [
+      {
+       "text": "Глобик написал договор Animal: «у животного есть имя и голос».",
+       "translation": ""
+      },
+      {
+       "text": "Буль сделал договор Dog: «у собаки есть порода».",
+       "translation": ""
+      },
+      {
+       "text": "Функция приветствия не приняла собаку: «А где имя и голос?»",
+       "translation": ""
+      },
+      {
+       "text": "«Допиши extends Animal», — подсказал Глобик.",
+       "translation": ""
+      },
+      {
+       "text": "Теперь Шарик сказал «Гав!», и функция его узнала.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "pets.ts",
+     "code": "interface Animal {\n  name: string;\n  sound(): string;\n}\n\n// Dog получает всё от Animal и добавляет своё\ninterface Dog extends Animal {\n  breed: string;\n}\n\nconst rex: Dog = {\n  name: \"Шарик\",\n  breed: \"такса\",\n  sound: () => \"Гав!\",\n};\n\nfunction introduce(a: Animal): string {\n  return `${a.name} говорит ${a.sound()}`;\n}\nconsole.log(introduce(rex)); // собака тоже Animal",
+     "output": "$ npx tsc pets.ts && node pets.js\nШарик говорит Гав!"
+    }
+   }
+  },
+  {
+   "title": "Функции и типы параметров",
+   "content": "# Функции и типы параметров\n\nФункция это главное место для типов. Подпишите **параметры** и **результат**, и её уже не вызовут неправильно.\n\n```ts\nfunction price(cost: number, discount?: number): number {\n  return cost - (discount ?? 0);\n}\n```\n\n## Что тут написано\n\n| Часть | Смысл |\n| --- | --- |\n| `cost: number` | первый параметр, число |\n| `discount?: number` | можно не передавать |\n| `): number` | вернёт число |\n\nНеобязательные параметры пишут **в конце**.\n\n## Что проверяет TypeScript\n\n- Количество аргументов: `price()` это ошибка.\n- Типы аргументов: `price(\"100\")` это ошибка.\n- Что вернул `return`: если обещали `number`, а вернули строку, будет ошибка.\n\n## По умолчанию и void\n\n```ts\nfunction greet(name = \"гость\") { ... } // name: string\nconst log = (msg: string): void => console.log(msg);\n```\n\n`void` значит «ничего полезного не возвращает».\n\n## Тип функции\n\nФункцию можно передать как значение. Её тип пишут стрелкой: `(price: number) => string`. Так описывают обработчики: `onClick: () => void`.\n\n## Частая ошибка\n\nНе подписывать параметры. Тогда TypeScript в строгом режиме ругается: `Parameter 'x' implicitly has an 'any' type`. Это не придирка: без типа параметр становится `any`, и проверка выключается.",
+   "words": [
+    {
+     "word": "параметр",
+     "translation": "переменная в скобках функции",
+     "picture": "📥"
+    },
+    {
+     "word": "аргумент",
+     "translation": "значение при вызове",
+     "picture": "📤"
+    },
+    {
+     "word": "void",
+     "translation": "«ничего не возвращает»",
+     "picture": "🕳️"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Как подписать параметр числом?",
+      "options": [
+       "(n = number)",
+       "(number n)",
+       "(n: number)"
+      ],
+      "correct": 2,
+      "explanation": "Двоеточие и тип."
+     },
+     {
+      "text": "Где пишут тип результата функции?",
+      "options": [
+       "внутри return",
+       "после скобок: ): number",
+       "перед function"
+      ],
+      "correct": 1,
+      "explanation": "После параметров."
+     },
+     {
+      "text": "Как сделать параметр необязательным?",
+      "options": [
+       "optional b",
+       "b?: number",
+       "b!: number"
+      ],
+      "correct": 1,
+      "explanation": "Знак вопроса."
+     },
+     {
+      "text": "Где должны стоять необязательные параметры?",
+      "options": [
+       "в конце",
+       "где угодно",
+       "в начале"
+      ],
+      "correct": 0,
+      "explanation": "После обязательных."
+     },
+     {
+      "text": "Что значит тип void?",
+      "options": [
+       "функция ничего не возвращает",
+       "функция пустая",
+       "ошибка"
+      ],
+      "correct": 0,
+      "explanation": "Нет результата."
+     },
+     {
+      "text": "Что скажет tsc на price() при price(cost: number)?",
+      "options": [
+       "ничего",
+       "Expected 1 arguments, but got 0.",
+       "вернёт 0"
+      ],
+      "correct": 1,
+      "explanation": "Мало аргументов."
+     },
+     {
+      "text": "Какой тип у name в greet(name = \"гость\")?",
+      "options": [
+       "string",
+       "any",
+       "unknown"
+      ],
+      "correct": 0,
+      "explanation": "Выведен из значения."
+     },
+     {
+      "text": "Как записать тип функции, которая берёт число и возвращает строку?",
+      "options": [
+       "(n: number) => string",
+       "number -> string",
+       "function(number): string"
+      ],
+      "correct": 0,
+      "explanation": "Стрелка."
+     },
+     {
+      "text": "Что будет с неподписанным параметром в strict?",
+      "options": [
+       "ошибка implicitly any",
+       "станет number",
+       "станет string"
+      ],
+      "correct": 0,
+      "explanation": "Нужен тип."
+     },
+     {
+      "text": "Что делает cost - (discount ?? 0)?",
+      "options": [
+       "без скидки отнимает 0",
+       "всегда отнимает 0",
+       "делит на 0"
+      ],
+      "correct": 0,
+      "explanation": "Оператор ??."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Библиотека функций",
+     "description": "Напишите пять функций с типами: площадь прямоугольника, приветствие с именем по умолчанию, среднее из массива чисел, функция с необязательным параметром и функция void для вывода. Вызовите каждую правильно и один раз неправильно, выпишите ошибки.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "park",
+    "hero": "robot",
+    "friend": "calc",
+    "bubble": "Подписываю, *что* функция принимает и *что* возвращает. Тогда её не вызовут неправильно!",
+    "lead": "Учимся писать типы параметров и результата, необязательные параметры, значения по умолчанию и тип void.",
+    "rule": [
+     {
+      "left": "(a: number, b: number)",
+      "right": "типы параметров"
+     },
+     {
+      "left": "): number",
+      "right": "тип результата"
+     },
+     {
+      "left": "b?: number",
+      "right": "необязательный параметр, в конце"
+     },
+     {
+      "left": "b = 10",
+      "right": "значение по умолчанию"
+     },
+     {
+      "left": ": void",
+      "right": "функция ничего не возвращает"
+     },
+     {
+      "left": "(x: number) => string",
+      "right": "тип самой функции"
+     },
+     {
+      "left": "...nums: number[]",
+      "right": "сколько угодно аргументов"
+     }
+    ],
+    "note": "Тип результата TypeScript чаще всего выводит сам. Но если его написать, ошибка в return будет видна сразу внутри функции.",
+    "examples": [
+     {
+      "text": "function sum(a: number, b: number)",
+      "translation": "два числа",
+      "picture": "➕"
+     },
+     {
+      "text": "onClick: () => void",
+      "translation": "обработчик кнопки",
+      "picture": "🖱️"
+     },
+     {
+      "text": "greet(name = \"гость\")",
+      "translation": "по умолчанию",
+      "picture": "👋"
+     }
+    ],
+    "reading": {
+     "title": "Кассир без скидки",
+     "lines": [
+      {
+       "text": "Буль написал функцию price(cost, discount) для школьного буфета.",
+       "translation": ""
+      },
+      {
+       "text": "Глобик купил пирожок без скидки и вызвал price(100).",
+       "translation": ""
+      },
+      {
+       "text": "«Expected 2 arguments, but got 1», — сказал TypeScript.",
+       "translation": ""
+      },
+      {
+       "text": "«Скидка бывает не у всех», — догадался Буль и поставил знак вопроса.",
+       "translation": ""
+      },
+      {
+       "text": "Теперь касса считает и со скидкой, и без неё.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "price.ts",
+     "code": "function price(cost: number, discount?: number): number {\n  return cost - (discount ?? 0);\n}\n\nprice(100);        // 100\nprice(100, 20);    // 80\nprice(\"100\");      // ошибка\nprice();           // ошибка: мало аргументов\n\n// Значение по умолчанию: тип выводится сам\nfunction greet(name = \"гость\"): string {\n  return `Привет, ${name}!`;\n}\n\n// void: функция ничего не возвращает\nconst log = (msg: string): void => console.log(msg);",
+     "output": "$ npx tsc price.ts\nprice.ts:7:7 - error TS2345: Argument of type 'string' is not\nassignable to parameter of type 'number'.\nprice.ts:8:1 - error TS2554: Expected 1-2 arguments, but got 0.\n\nFound 2 errors in the same file."
+    }
+   }
+  },
+  {
+   "title": "Контрольная: основы TypeScript",
+   "content": "# Контрольная: основы TypeScript\n\nКонтрольная по первой половине курса.\n\n| Тема | Главное |\n| --- | --- |\n| TypeScript | JavaScript с типами, проверка до запуска |\n| tsc | проверяет и превращает .ts в .js |\n| базовые типы | number, string, boolean, null, undefined |\n| any и unknown | any выключает проверку, unknown требует её |\n| массивы | `number[]` или `Array<number>` |\n| кортежи | `[string, number]`: длина и места известны |\n| type | имя для типа, `?` необязательно, `readonly` |\n| interface | форма объекта, `extends` |\n| функции | типы параметров и результата, `?`, `void` |\n\n## Советы\n\n1. Ищите кавычки: `\"5\"` это строка, а не число.\n2. В кортеже важен порядок и длина.\n3. Поле без `?` обязательно, лишних полей быть не должно.\n4. Считайте аргументы функции: обязательные и необязательные.\n5. Если сомневаетесь, запустите `npx tsc` и прочитайте сообщение.\n\n## Частая ошибка\n\nСпешить. Почти все ошибки на контрольной это кавычки, порядок в кортеже и забытый знак `?`.",
+   "words": [
+    {
+     "word": "контрольная",
+     "translation": "проверка знаний",
+     "picture": "✅"
+    },
+    {
+     "word": "аннотация",
+     "translation": "подпись типа",
+     "picture": "🏷️"
+    },
+    {
+     "word": "компиляция",
+     "translation": "перевод .ts в .js",
+     "picture": "🔄"
+    }
+   ],
+   "test": {
+    "timeLimit": 1800,
+    "questions": [
+     {
+      "text": "Что такое TypeScript?",
+      "options": [
+       "новый браузер",
+       "JavaScript с типами",
+       "язык баз данных"
+      ],
+      "correct": 1,
+      "explanation": "Надстройка."
+     },
+     {
+      "text": "Что делает tsc?",
+      "options": [
+       "рисует страницу",
+       "проверяет типы и делает .js",
+       "запускает сайт"
+      ],
+      "correct": 1,
+      "explanation": "Компилятор."
+     },
+     {
+      "text": "Какой тип у 3.14?",
+      "options": [
+       "float",
+       "decimal",
+       "number"
+      ],
+      "correct": 2,
+      "explanation": "Все числа."
+     },
+     {
+      "text": "Будет ли ошибка: let ok: boolean = \"true\"?",
+      "options": [
+       "нет",
+       "да",
+       "только в браузере"
+      ],
+      "correct": 1,
+      "explanation": "Строка."
+     },
+     {
+      "text": "Чем опасен any?",
+      "options": [
+       "выключает проверку",
+       "медленный",
+       "ничем"
+      ],
+      "correct": 0,
+      "explanation": "Без охранника."
+     },
+     {
+      "text": "Как записать массив чисел?",
+      "options": [
+       "number{}",
+       "[number]",
+       "number[]"
+      ],
+      "correct": 2,
+      "explanation": "Тип и скобки."
+     },
+     {
+      "text": "Подходит ли [7, \"Ли\"] под [string, number]?",
+      "options": [
+       "да",
+       "нет",
+       "только с readonly"
+      ],
+      "correct": 1,
+      "explanation": "Порядок."
+     },
+     {
+      "text": "Как сделать поле необязательным?",
+      "options": [
+       "email?: string",
+       "email!: string",
+       "optional email"
+      ],
+      "correct": 0,
+      "explanation": "Знак вопроса."
+     },
+     {
+      "text": "Что запрещает readonly?",
+      "options": [
+       "изменять поле",
+       "читать поле",
+       "удалять тип"
+      ],
+      "correct": 0,
+      "explanation": "Только чтение."
+     },
+     {
+      "text": "Что делает interface B extends A?",
+      "options": [
+       "B получает поля A",
+       "A получает поля B",
+       "ничего"
+      ],
+      "correct": 0,
+      "explanation": "Наследование."
+     },
+     {
+      "text": "Что умеет только type?",
+      "options": [
+       "описывать объекты",
+       "объединения",
+       "методы"
+      ],
+      "correct": 1,
+      "explanation": "A|B."
+     },
+     {
+      "text": "Где тип результата функции?",
+      "options": [
+       "перед именем",
+       "в return",
+       "после скобок параметров"
+      ],
+      "correct": 2,
+      "explanation": "): number."
+     },
+     {
+      "text": "Что значит void?",
+      "options": [
+       "пустой массив",
+       "функция ничего не возвращает",
+       "null"
+      ],
+      "correct": 1,
+      "explanation": "Нет результата."
+     },
+     {
+      "text": "Будет ли ошибка без обязательного поля у объекта?",
+      "options": [
+       "нет",
+       "да",
+       "только без strict"
+      ],
+      "correct": 1,
+      "explanation": "Обязательное."
+     },
+     {
+      "text": "Какой тип выведет TypeScript для let s = \"кот\"?",
+      "options": [
+       "any",
+       "unknown",
+       "string"
+      ],
+      "correct": 2,
+      "explanation": "Вывод типов."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Карточки по TypeScript",
+     "description": "Сделайте 10 карточек: на одной стороне строка кода, на другой ответ «ошибка» или «без ошибки» и почему. Проверьте себя и друга, а спорные строки проверьте командой npx tsc.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "school",
+    "hero": "queen",
+    "friend": "atom",
+    "bubble": "Контрольная! 15 вопросов: типы, массивы, кортежи, объекты, interface и функции.",
+    "lead": "Проверяем первую половину курса: зачем TypeScript, tsc, базовые типы, массивы и кортежи, type, interface и функции.",
+    "rule": [
+     {
+      "left": "number, string, boolean",
+      "right": "базовые типы"
+     },
+     {
+      "left": "any и unknown",
+      "right": "без проверки и с проверкой"
+     },
+     {
+      "left": "number[]",
+      "right": "массив"
+     },
+     {
+      "left": "[string, number]",
+      "right": "кортеж"
+     },
+     {
+      "left": "type и interface",
+      "right": "форма объекта"
+     },
+     {
+      "left": "email?: string",
+      "right": "необязательное поле"
+     },
+     {
+      "left": "extends",
+      "right": "наследование interface"
+     },
+     {
+      "left": "(a: number): string",
+      "right": "типы функции"
+     }
+    ],
+    "note": "Ошибка tsc это подсказка: где, что и почему не так. Читайте её до конца, обычно там уже есть ответ.",
+    "examples": [
+     {
+      "text": "tsc",
+      "translation": "проверка и компиляция",
+      "picture": "⚙️"
+     },
+     {
+      "text": "[string, number]",
+      "translation": "кортеж из двух мест",
+      "picture": "🧩"
+     },
+     {
+      "text": "?",
+      "translation": "можно не писать",
+      "picture": "❓"
+     }
+    ],
+    "reading": {
+     "title": "Строгий экзамен",
+     "lines": [
+      {
+       "text": "Глобик устроил Булю экзамен: «Найди ошибку в let n: number = \"5\"».",
+       "translation": ""
+      },
+      {
+       "text": "«Тут всё хорошо, пять это число!» — выпалил Буль.",
+       "translation": ""
+      },
+      {
+       "text": "«Посмотри на кавычки», — улыбнулся Глобик.",
+       "translation": ""
+      },
+      {
+       "text": "«Ой, это строка! Ошибка!» — исправился Буль.",
+       "translation": ""
+      },
+      {
+       "text": "Остальные строки он проверил медленно и без ошибок.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "review.ts",
+     "code": "let age: number = 12;\nlet names: string[] = [\"Али\", \"Лола\"];\nlet pair: [string, number] = [\"Али\", 12];\n\ntype User = { name: string; age: number; email?: string };\ninterface Admin extends User { level: number }\n\nfunction hello(u: User, loud?: boolean): string {\n  const text = `Привет, ${u.name}!`;\n  return loud ? text.toUpperCase() : text;\n}\n\nconst boss: Admin = { name: \"Лола\", age: 30, level: 1 };\nconsole.log(hello(boss, true));",
+     "output": "$ npx tsc review.ts && node review.js\nПРИВЕТ, ЛОЛА!"
+    }
+   }
+  },
+  {
+   "title": "Объединения и литеральные типы",
+   "content": "# Объединения и литеральные типы\n\n**Объединение** пишут через знак `|`: «или это, или то».\n\n```ts\nlet id: string | number = 42;\nid = \"a7\"; // можно\n```\n\n## Литеральные типы\n\nТипом может быть **конкретное значение**. Объединение таких значений разрешает только их:\n\n```ts\ntype Status = \"idle\" | \"loading\" | \"done\";\nlet status: Status = \"idle\";\nstatus = \"Done\"; // ошибка\n```\n\n| Тип | Можно | Нельзя |\n| --- | --- | --- |\n| `string` | любой текст | число |\n| `\"S\" \\| \"M\" \\| \"L\"` | три слова | `\"XL\"`, `\"s\"` |\n| `string \\| null` | текст или пусто | `undefined` |\n| `1 \\| 2 \\| 3` | три числа | `4` |\n\n## Зачем это нужно\n\n- Редактор подсказывает все варианты.\n- Опечатки видны сразу.\n\n## Что можно делать с объединением\n\nС `string | number` можно только то, что умеют **оба** типа. `id.toUpperCase()` будет ошибкой: у числа нет такого метода. Как узнать, что внутри, разберём в следующем уроке.\n\n## Частая ошибка\n\nПисать `status: string` там, где вариантов всего три. Тогда пройдёт и `\"Done\"`, и `\"lodaing\"`. Литеральный тип стоит одну строчку, а ловит десятки опечаток.",
+   "words": [
+    {
+     "word": "объединение",
+     "translation": "тип «или то, или другое»",
+     "picture": "🔀"
+    },
+    {
+     "word": "литерал",
+     "translation": "точное значение как тип",
+     "picture": "🎯"
+    },
+    {
+     "word": "регистр",
+     "translation": "большие или маленькие буквы",
+     "picture": "🔠"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что значит string|number?",
+      "options": [
+       "массив",
+       "строка или число",
+       "строка и число сразу"
+      ],
+      "correct": 1,
+      "explanation": "Объединение."
+     },
+     {
+      "text": "Можно ли положить true в string|number?",
+      "options": [
+       "только с readonly",
+       "нет",
+       "да"
+      ],
+      "correct": 1,
+      "explanation": "Не входит."
+     },
+     {
+      "text": "Что разрешает type Size = \"S\"|\"M\"|\"L\"?",
+      "options": [
+       "любые буквы",
+       "только три слова",
+       "любую строку"
+      ],
+      "correct": 1,
+      "explanation": "Литералы."
+     },
+     {
+      "text": "Будет ли ошибка: let s: Size = \"XL\"?",
+      "options": [
+       "нет",
+       "только в браузере",
+       "да"
+      ],
+      "correct": 2,
+      "explanation": "Нет в типе."
+     },
+     {
+      "text": "Подходит ли \"done\" под тип \"Done\"?",
+      "options": [
+       "нет, регистр важен",
+       "только в strict",
+       "да"
+      ],
+      "correct": 0,
+      "explanation": "Разные слова."
+     },
+     {
+      "text": "Как записать «пользователь или пусто»?",
+      "options": [
+       "User|null",
+       "null User",
+       "User?"
+      ],
+      "correct": 0,
+      "explanation": "Объединение с null."
+     },
+     {
+      "text": "Можно ли вызвать id.toUpperCase() при id: string|number?",
+      "options": [
+       "нет, у числа такого метода нет",
+       "да",
+       "только для чисел"
+      ],
+      "correct": 0,
+      "explanation": "Только общее."
+     },
+     {
+      "text": "Бывают ли числовые литеральные типы?",
+      "options": [
+       "только в enum",
+       "да: 1|2|3",
+       "нет"
+      ],
+      "correct": 1,
+      "explanation": "Числа тоже."
+     },
+     {
+      "text": "Чем литеральный тип лучше string для статуса?",
+      "options": [
+       "быстрее работает",
+       "короче",
+       "ловит опечатки"
+      ],
+      "correct": 2,
+      "explanation": "Только нужные слова."
+     },
+     {
+      "text": "Как добавить новое состояние \"error\"?",
+      "options": [
+       "удалить тип",
+       "дописать в объединение",
+       "заменить на any"
+      ],
+      "correct": 1,
+      "explanation": "Дописать."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Светофор и меню",
+     "description": "Опишите типы Light = \"red\"|\"yellow\"|\"green\", Size и Theme. Напишите функцию, которая принимает Light и возвращает совет. Вызовите её со всеми вариантами и с одной опечаткой. Выпишите ошибку tsc.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "stage",
+    "hero": "robot",
+    "friend": "bulb",
+    "bubble": "Знак | значит *или*. А \"done\" в типе значит: только *это слово* и никакое другое!",
+    "lead": "Учимся писать объединения string | number и литеральные типы, которые разрешают только несколько точных значений.",
+    "rule": [
+     {
+      "left": "string | number",
+      "right": "или строка, или число"
+     },
+     {
+      "left": "\"idle\" | \"done\"",
+      "right": "только эти слова"
+     },
+     {
+      "left": "type Status = …",
+      "right": "имя для объединения"
+     },
+     {
+      "left": "(string | number)[]",
+      "right": "массив из того и другого"
+     },
+     {
+      "left": "let x: \"S\" = \"S\"",
+      "right": "тип из одного значения"
+     },
+     {
+      "left": "null | User",
+      "right": "пользователь или пусто"
+     },
+     {
+      "left": "1 | 2 | 3",
+      "right": "литералы бывают и числами"
+     }
+    ],
+    "note": "Объединения из слов удобнее, чем строки: редактор сам подсказывает варианты, а опечатку видно сразу.",
+    "examples": [
+     {
+      "text": "\"light\" | \"dark\"",
+      "translation": "тема сайта",
+      "picture": "🌗"
+     },
+     {
+      "text": "string | null",
+      "translation": "имя может быть пустым",
+      "picture": "📭"
+     },
+     {
+      "text": "1 | 2 | 3 | 4 | 5",
+      "translation": "оценка",
+      "picture": "⭐"
+     }
+    ],
+    "reading": {
+     "title": "Футболка XL",
+     "lines": [
+      {
+       "text": "Буль сделал магазин футболок: размеры \"S\", \"M\" и \"L\".",
+       "translation": ""
+      },
+      {
+       "text": "Глобик заказал размер \"XL\".",
+       "translation": ""
+      },
+      {
+       "text": "«Argument of type \"XL\" is not assignable», — сказал TypeScript.",
+       "translation": ""
+      },
+      {
+       "text": "«Такого размера нет в типе Size», — объяснил Буль.",
+       "translation": ""
+      },
+      {
+       "text": "Он добавил \"XL\" в тип, и теперь Глобику есть в чём ходить.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "status.ts",
+     "code": "// Объединение: или строка, или число\nlet id: string | number = 42;\nid = \"a7\";      // тоже можно\nid = true;      // ошибка\n\n// Литеральный тип: только эти три слова\ntype Status = \"idle\" | \"loading\" | \"done\";\nlet status: Status = \"idle\";\nstatus = \"done\";   // можно\nstatus = \"Done\";   // ошибка: регистр важен\n\ntype Size = \"S\" | \"M\" | \"L\";\nfunction order(size: Size) {\n  console.log(`Размер ${size}`);\n}\norder(\"M\");\norder(\"XL\");      // ошибка",
+     "output": "$ npx tsc status.ts\nstatus.ts:4:1 - error TS2322: Type 'boolean' is not assignable\nto type 'string | number'.\nstatus.ts:10:1 - error TS2322: Type '\"Done\"' is not assignable\nto type 'Status'.\nstatus.ts:17:7 - error TS2345: Argument of type '\"XL\"' is not\nassignable to parameter of type 'Size'.\n\nFound 3 errors in the same file."
+    }
+   }
+  },
+  {
+   "title": "Сужение типов",
+   "content": "# Сужение типов\n\nС объединением `string | number` можно делать только то, что умеют оба типа. Чтобы вызвать метод строки, надо **проверить**, что это строка. TypeScript это видит и **сужает** тип.\n\n```ts\nfunction show(x: string | number) {\n  if (typeof x === \"string\") {\n    x.toUpperCase(); // x: string\n  } else {\n    x.toFixed(1);    // x: number\n  }\n}\n```\n\n## Способы сузить\n\n| Проверка | Для чего |\n| --- | --- |\n| `typeof x === \"string\"` | string, number, boolean |\n| `x === null`, `if (!x)` | убрать null и undefined |\n| `\"bark\" in pet` | объекты с разными полями |\n| `Array.isArray(x)` | массивы |\n| `x instanceof Date` | объекты классов |\n\n## Ранний выход\n\n```ts\nfunction hi(name: string | null) {\n  if (name === null) return \"Привет, гость\";\n  return `Привет, ${name.toUpperCase()}`; // name: string\n}\n```\n\nПосле `return` TypeScript понимает: дальше `null` уже нет.\n\n## Частая ошибка\n\nСужать через `as`: `(x as string).toUpperCase()`. Это не проверка, а приказ «поверь мне». Если там число, программа упадёт при запуске. Проверяйте через `typeof`.",
+   "words": [
+    {
+     "word": "сужение",
+     "translation": "уточнение типа внутри проверки",
+     "picture": "🔍"
+    },
+    {
+     "word": "защитник типа",
+     "translation": "проверка, которая сужает тип",
+     "picture": "🛡️"
+    },
+    {
+     "word": "ветка",
+     "translation": "часть кода внутри if или else",
+     "picture": "🌿"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что такое сужение типа?",
+      "options": [
+       "удаление типа",
+       "TypeScript уточняет тип внутри проверки",
+       "ошибка"
+      ],
+      "correct": 1,
+      "explanation": "Уточнение."
+     },
+     {
+      "text": "Какой тип у x внутри if (typeof x === \"string\") при x: string|number?",
+      "options": [
+       "number",
+       "string",
+       "string|number"
+      ],
+      "correct": 1,
+      "explanation": "Сужен."
+     },
+     {
+      "text": "Какой тип у x в else той же проверки?",
+      "options": [
+       "string",
+       "number",
+       "never"
+      ],
+      "correct": 1,
+      "explanation": "Остался number."
+     },
+     {
+      "text": "Можно ли вызвать x.toFixed(1) без проверки при x: string|number?",
+      "options": [
+       "только в strict",
+       "нет",
+       "да"
+      ],
+      "correct": 1,
+      "explanation": "У строки нет toFixed."
+     },
+     {
+      "text": "Как проверить, что у объекта есть поле bark?",
+      "options": [
+       "pet has bark",
+       "typeof pet.bark",
+       "\"bark\" in pet"
+      ],
+      "correct": 2,
+      "explanation": "Оператор in."
+     },
+     {
+      "text": "Что проверяет Array.isArray(x)?",
+      "options": [
+       "что x пустой",
+       "что x строка",
+       "что x массив"
+      ],
+      "correct": 2,
+      "explanation": "Массив."
+     },
+     {
+      "text": "Что известно после if (name === null) return?",
+      "options": [
+       "name всегда null",
+       "дальше name не null",
+       "ничего"
+      ],
+      "correct": 1,
+      "explanation": "Ранний выход."
+     },
+     {
+      "text": "Чем опасно (x as string)?",
+      "options": [
+       "медленно",
+       "ничем",
+       "это не проверка, а приказ поверить"
+      ],
+      "correct": 2,
+      "explanation": "Может упасть."
+     },
+     {
+      "text": "Какой typeof у числа 3.5?",
+      "options": [
+       "\"decimal\"",
+       "\"float\"",
+       "\"number\""
+      ],
+      "correct": 2,
+      "explanation": "typeof."
+     },
+     {
+      "text": "Какой тип останется в else после проверки на string при x: string|number|boolean?",
+      "options": [
+       "number|boolean",
+       "never",
+       "string"
+      ],
+      "correct": 0,
+      "explanation": "Остальные типы."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Обработчик ответов",
+     "description": "Напишите функцию format(value: string | number | boolean), которая для строки возвращает её длину, для числа округляет, для boolean пишет «да» или «нет». Используйте typeof. Проверьте на шести значениях и наведите курсор на value в каждой ветке.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "mountains",
+    "hero": "robot",
+    "friend": "book",
+    "bubble": "Внутри if (typeof x === \"string\") я *точно знаю*: x строка. Это и есть *сужение*!",
+    "lead": "Учимся проверять тип через typeof, in и сравнение, чтобы TypeScript разрешил нужные методы.",
+    "rule": [
+     {
+      "left": "typeof x === \"string\"",
+      "right": "внутри if x строка"
+     },
+     {
+      "left": "typeof x === \"number\"",
+      "right": "внутри if x число"
+     },
+     {
+      "left": "\"meow\" in pet",
+      "right": "у объекта есть такое поле"
+     },
+     {
+      "left": "x === null",
+      "right": "проверка на пусто"
+     },
+     {
+      "left": "Array.isArray(x)",
+      "right": "x это массив"
+     },
+     {
+      "left": "x instanceof Date",
+      "right": "x создан классом Date"
+     },
+     {
+      "left": "else",
+      "right": "там остальные типы"
+     },
+     {
+      "left": "сужение",
+      "right": "TypeScript уточняет тип в ветке"
+     }
+    ],
+    "note": "TypeScript читает ваши if так же, как вы. После return или throw в ветке он понимает, что дальше этого типа уже нет.",
+    "examples": [
+     {
+      "text": "if (!user) return",
+      "translation": "дальше user точно есть",
+      "picture": "🚪"
+     },
+     {
+      "text": "typeof n === \"number\"",
+      "translation": "проверка числа",
+      "picture": "🔢"
+     },
+     {
+      "text": "\"bark\" in pet",
+      "translation": "это собака",
+      "picture": "🐕"
+     }
+    ],
+    "reading": {
+     "title": "Кто в коробке?",
+     "lines": [
+      {
+       "text": "Буль получил коробку с надписью «строка или число».",
+       "translation": ""
+      },
+      {
+       "text": "Он хотел сразу написать содержимое большими буквами.",
+       "translation": ""
+      },
+      {
+       "text": "«Стоп! Вдруг там число? У чисел нет больших букв», — сказал TypeScript.",
+       "translation": ""
+      },
+      {
+       "text": "Буль сначала заглянул в коробку: typeof x === \"string\".",
+       "translation": ""
+      },
+      {
+       "text": "«Теперь можно», — разрешил TypeScript. Внутри было слово «ts».",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "narrow.ts",
+     "code": "function show(x: string | number) {\n  // x.toUpperCase();  // ошибка: x может быть числом\n\n  if (typeof x === \"string\") {\n    console.log(x.toUpperCase()); // здесь x: string\n  } else {\n    console.log(x.toFixed(1));    // здесь x: number\n  }\n}\nshow(\"ts\");      // TS\nshow(3.14159);   // 3.1\n\ntype Cat = { meow(): void };\ntype Dog = { bark(): void };\nfunction speak(pet: Cat | Dog) {\n  if (\"meow\" in pet) pet.meow(); // здесь pet: Cat\n  else pet.bark();               // здесь pet: Dog\n}",
+     "output": "$ npx tsc narrow.ts && node narrow.js\nTS\n3.1"
+    }
+   }
+  },
+  {
+   "title": "Generics",
+   "content": "# Generics\n\nИногда функция работает одинаково с **любым** типом: взять первый элемент, обернуть в коробку, перевернуть массив. Писать копию для каждого типа долго, а `any` теряет тип. Решение: **generics**.\n\n```ts\nfunction first<T>(arr: T[]): T {\n  return arr[0];\n}\nconst s = first([\"ts\", \"js\"]); // s: string\n```\n\n`<T>` это **параметр типа**. При вызове TypeScript смотрит на аргумент и подставляет вместо `T` настоящий тип.\n\n## any против T\n\n| | `any` | `<T>` |\n| --- | --- | --- |\n| принимает любой тип | да | да |\n| помнит, что вернул | нет | да |\n| подсказки | нет | да |\n\n## Generics вокруг вас\n\n- `Array<string>` это `string[]`.\n- `Promise<User>`: ответ придёт позже, и это будет `User`.\n- `useState<number>(0)` в React.\n\n## Ограничение\n\n```ts\nfunction getId<T extends { id: number }>(x: T) {\n  return x.id;\n}\n```\n\n`extends` требует: у `T` обязательно есть `id`.\n\n## Частая ошибка\n\nСтавить `<T>` везде «на всякий случай». Generic нужен, когда тип **входа** связан с типом **выхода**. Если функция всегда работает со строкой, пишите просто `string`.",
+   "words": [
+    {
+     "word": "generic",
+     "translation": "тип с параметром <T>",
+     "picture": "🧬"
+    },
+    {
+     "word": "параметр типа",
+     "translation": "имя вместо будущего типа",
+     "picture": "🔤"
+    },
+    {
+     "word": "ограничение",
+     "translation": "T extends …, требование к T",
+     "picture": "🚧"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что такое <T> в function first<T>?",
+      "options": [
+       "тип текст",
+       "параметр типа",
+       "тег HTML"
+      ],
+      "correct": 1,
+      "explanation": "Место для типа."
+     },
+     {
+      "text": "Какой тип у first([\"a\", \"b\"])?",
+      "options": [
+       "T",
+       "any",
+       "string"
+      ],
+      "correct": 2,
+      "explanation": "Выведен."
+     },
+     {
+      "text": "Чем T лучше any?",
+      "options": [
+       "ничем",
+       "T помнит тип, any его теряет",
+       "T быстрее"
+      ],
+      "correct": 1,
+      "explanation": "Сохраняет тип."
+     },
+     {
+      "text": "Как указать T самому?",
+      "options": [
+       "first[number](arr)",
+       "first(number arr)",
+       "first<number>(arr)"
+      ],
+      "correct": 2,
+      "explanation": "Угловые скобки."
+     },
+     {
+      "text": "Что значит Array<string>?",
+      "options": [
+       "строка из массивов",
+       "объект",
+       "массив строк"
+      ],
+      "correct": 2,
+      "explanation": "Встроенный generic."
+     },
+     {
+      "text": "Что делает T extends ｛ id: number ｝?",
+      "options": [
+       "копирует id",
+       "удаляет id",
+       "требует, чтобы у T был id"
+      ],
+      "correct": 2,
+      "explanation": "Ограничение."
+     },
+     {
+      "text": "Что значит Promise<User>?",
+      "options": [
+       "ошибка",
+       "позже придёт User",
+       "User уже готов"
+      ],
+      "correct": 1,
+      "explanation": "Обещание."
+     },
+     {
+      "text": "Будет ли ошибка first<number>([\"ts\"])?",
+      "options": [
+       "только в браузере",
+       "нет",
+       "да"
+      ],
+      "correct": 2,
+      "explanation": "Строки не number."
+     },
+     {
+      "text": "Когда generic не нужен?",
+      "options": [
+       "когда тип всегда один и тот же",
+       "никогда",
+       "когда функций много"
+      ],
+      "correct": 0,
+      "explanation": "Пишите конкретный тип."
+     },
+     {
+      "text": "Как записать обобщённый тип коробки?",
+      "options": [
+       "type Box = <T>",
+       "type T<Box>",
+       "type Box<T> = ｛ value: T ｝"
+      ],
+      "correct": 2,
+      "explanation": "Тип с параметром."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Свои generics",
+     "description": "Напишите функции last<T>(arr: T[]): T, wrap<T>(x: T): Box<T> и pair<A, B>(a: A, b: B): [A, B]. Вызовите каждую с числами, строками и объектами. Наведите курсор на результат и запишите, какой тип показал редактор.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "numbers",
+    "hero": "robot",
+    "friend": "calc",
+    "bubble": "<T> это *пустое место для типа*. Функцию пишем один раз, а тип подставляется *при вызове*.",
+    "lead": "Учимся писать обобщённые функции и типы, которые работают с любыми данными и не теряют тип.",
+    "rule": [
+     {
+      "left": "function f<T>(x: T): T",
+      "right": "обобщённая функция"
+     },
+     {
+      "left": "f<number>(5)",
+      "right": "указать T самому"
+     },
+     {
+      "left": "f(5)",
+      "right": "T выведен сам: number"
+     },
+     {
+      "left": "T[]",
+      "right": "массив из T"
+     },
+     {
+      "left": "type Box<T> = ｛ value: T ｝",
+      "right": "обобщённый тип"
+     },
+     {
+      "left": "Array<string>",
+      "right": "встроенный generic"
+     },
+     {
+      "left": "<T extends ｛ id: number ｝>",
+      "right": "T обязан иметь id"
+     },
+     {
+      "left": "Promise<User>",
+      "right": "обещание вернуть User"
+     }
+    ],
+    "note": "T это просто имя, как у параметра. Можно писать Item или TData, но одна буква T принята везде.",
+    "examples": [
+     {
+      "text": "useState<number>(0)",
+      "translation": "в React",
+      "picture": "⚛️"
+     },
+     {
+      "text": "Promise<string>",
+      "translation": "ответ придёт строкой",
+      "picture": "⏳"
+     },
+     {
+      "text": "Map<string, number>",
+      "translation": "словарь",
+      "picture": "📒"
+     }
+    ],
+    "reading": {
+     "title": "Универсальная коробка",
+     "lines": [
+      {
+       "text": "Буль сделал коробку для яблок, потом для груш, потом для слив.",
+       "translation": ""
+      },
+      {
+       "text": "«У тебя три одинаковые коробки», — заметил Глобик.",
+       "translation": ""
+      },
+      {
+       "text": "«Но если сделать одну коробку any, я не знаю, что достану», — сказал Буль.",
+       "translation": ""
+      },
+      {
+       "text": "Глобик нарисовал коробку Box<T>: «Что положишь, то и достанешь, и TypeScript это запомнит».",
+       "translation": ""
+      },
+      {
+       "text": "Буль положил грушу и достал грушу, а не «что-то».",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "generics.ts",
+     "code": "// Без generics: или any, или копии для каждого типа\nfunction firstAny(arr: any[]): any {\n  return arr[0];\n}\n\n// С generics: T подставится при вызове\nfunction first<T>(arr: T[]): T {\n  return arr[0];\n}\n\nconst n = first([10, 20, 30]);     // T = number\nconst s = first([\"ts\", \"js\"]);     // T = string\nconsole.log(n.toFixed(1), s.toUpperCase());\n\nconst x = first<number>([\"ts\"]);   // ошибка\n\n// Обобщённый тип\ntype Box<T> = { value: T };\nconst box: Box<string> = { value: \"подарок\" };",
+     "output": "$ npx tsc generics.ts\ngenerics.ts:15:25 - error TS2322: Type 'string' is not\nassignable to type 'number'.\n\nFound 1 error in generics.ts:15"
+    }
+   }
+  },
+  {
+   "title": "Утилиты типов: Partial, Pick, Omit",
+   "content": "# Утилиты типов: Partial, Pick, Omit\n\nЧасто нужен тип, **похожий** на уже готовый: без одного поля, только с двумя или со всеми необязательными. Писать его заново плохо: поменяете `User`, а копию забудете. Для этого есть **утилиты типов**.\n\n| Утилита | Что делает | Где пригодится |\n| --- | --- | --- |\n| `Partial<User>` | все поля с `?` | форма редактирования |\n| `Required<User>` | все поля обязательные | после проверки |\n| `Readonly<User>` | ничего нельзя менять | настройки |\n| `Pick<User, \"id\" \\| \"name\">` | оставить только эти | карточка в списке |\n| `Omit<User, \"password\">` | всё, кроме этих | публичный профиль |\n| `Record<string, number>` | словарь | оценки по именам |\n\n## Пример\n\n```ts\ntype PublicUser = Omit<User, \"password\">;\nfunction showProfile(u: PublicUser) { ... }\n```\n\nЕсли кто-то передаст объект с паролем в литерале, tsc его остановит.\n\n## Как они устроены\n\nУтилиты это обычные generics, написанные на TypeScript. Например, `Partial<T>` проходит по всем полям `T` и добавляет каждому `?`.\n\n## Частая ошибка\n\nБрать `Partial` там, где нужно убрать **одно** поле. `Partial<User>` пропустит и пустой объект `{}`, а это почти никогда не то, что нужно. Нужно убрать поле: берите `Omit`. Нужно оставить пару полей: `Pick`.",
+   "words": [
+    {
+     "word": "утилита типов",
+     "translation": "встроенный generic, который меняет тип",
+     "picture": "🧰"
+    },
+    {
+     "word": "Pick",
+     "translation": "«выбрать» поля",
+     "picture": "✂️"
+    },
+    {
+     "word": "Omit",
+     "translation": "«пропустить» поля",
+     "picture": "🙈"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что делает Partial<User>?",
+      "options": [
+       "удаляет все поля",
+       "делает поля readonly",
+       "делает все поля необязательными"
+      ],
+      "correct": 2,
+      "explanation": "Знак ? у всех."
+     },
+     {
+      "text": "Что делает Omit<User, \"password\">?",
+      "options": [
+       "всё, кроме password",
+       "удаляет User",
+       "только password"
+      ],
+      "correct": 0,
+      "explanation": "Пропустить."
+     },
+     {
+      "text": "Что делает Pick<User, \"id\"|\"name\">?",
+      "options": [
+       "удаляет id и name",
+       "ничего",
+       "оставляет только id и name"
+      ],
+      "correct": 2,
+      "explanation": "Выбрать."
+     },
+     {
+      "text": "Какая утилита для формы редактирования?",
+      "options": [
+       "Record",
+       "Omit",
+       "Partial"
+      ],
+      "correct": 2,
+      "explanation": "Поля по желанию."
+     },
+     {
+      "text": "Какая утилита для публичного профиля без пароля?",
+      "options": [
+       "Omit",
+       "Partial",
+       "Required"
+      ],
+      "correct": 0,
+      "explanation": "Убрать одно поле."
+     },
+     {
+      "text": "Что делает Readonly<User>?",
+      "options": [
+       "делает поля необязательными",
+       "запрещает менять поля",
+       "удаляет поля"
+      ],
+      "correct": 1,
+      "explanation": "Только чтение."
+     },
+     {
+      "text": "Что описывает Record<string, number>?",
+      "options": [
+       "словарь: строка → число",
+       "массив чисел",
+       "строку из чисел"
+      ],
+      "correct": 0,
+      "explanation": "Ключи и значения."
+     },
+     {
+      "text": "Что будет с Profile = Omit<User, \"password\">, если в User добавить поле age?",
+      "options": [
+       "ошибка",
+       "ничего",
+       "age появится в Profile сам"
+      ],
+      "correct": 2,
+      "explanation": "Утилиты обновляются."
+     },
+     {
+      "text": "Что делает Required<User>?",
+      "options": [
+       "убирает поля",
+       "ничего",
+       "делает все поля обязательными"
+      ],
+      "correct": 2,
+      "explanation": "Противоположность Partial."
+     },
+     {
+      "text": "Почему Partial плох для профиля?",
+      "options": [
+       "он медленный",
+       "его нет в TypeScript",
+       "пропустит даже пустой объект"
+      ],
+      "correct": 2,
+      "explanation": "Все поля по желанию."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Типы для магазина",
+     "description": "Опишите interface Product: id, title, price, description, secretCost. Сделайте через утилиты: ProductCard (id, title, price), ProductUpdate (всё необязательно), PublicProduct (без secretCost), Stock = Record<string, number>. Создайте по объекту каждого типа.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "office",
+    "hero": "robot",
+    "friend": "book",
+    "bubble": "Не переписывай тип заново: *Partial*, *Pick* и *Omit* сделают новый тип из старого за одну строчку.",
+    "lead": "Знакомимся со встроенными утилитами типов: Partial, Required, Readonly, Pick, Omit и Record.",
+    "rule": [
+     {
+      "left": "Partial<T>",
+      "right": "все поля необязательные"
+     },
+     {
+      "left": "Required<T>",
+      "right": "все поля обязательные"
+     },
+     {
+      "left": "Readonly<T>",
+      "right": "все поля только для чтения"
+     },
+     {
+      "left": "Pick<T, \"a\" | \"b\">",
+      "right": "оставить только a и b"
+     },
+     {
+      "left": "Omit<T, \"a\">",
+      "right": "всё, кроме a"
+     },
+     {
+      "left": "Record<K, V>",
+      "right": "словарь: ключи K, значения V"
+     },
+     {
+      "left": "ReturnType<typeof f>",
+      "right": "тип того, что вернёт f"
+     }
+    ],
+    "note": "Утилиты не создают ничего при запуске. Это правила для tsc: новый тип строится из старого, и при изменении User все они обновятся сами.",
+    "examples": [
+     {
+      "text": "Partial<User>",
+      "translation": "форма редактирования",
+      "picture": "✏️"
+     },
+     {
+      "text": "Omit<User, \"password\">",
+      "translation": "профиль без пароля",
+      "picture": "🔐"
+     },
+     {
+      "text": "Record<string, number>",
+      "translation": "оценки по именам",
+      "picture": "📊"
+     }
+    ],
+    "reading": {
+     "title": "Профиль с секретом",
+     "lines": [
+      {
+       "text": "Буль сделал страницу профиля и отдал туда весь объект User.",
+       "translation": ""
+      },
+      {
+       "text": "Глобик открыл страницу и увидел свой пароль.",
+       "translation": ""
+      },
+      {
+       "text": "«Так нельзя!» — испугался Буль.",
+       "translation": ""
+      },
+      {
+       "text": "Он написал type PublicUser = Omit<User, \"password\">.",
+       "translation": ""
+      },
+      {
+       "text": "Теперь, если кто-то попробует показать пароль, TypeScript подчеркнёт это красным.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "utils.ts",
+     "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  password: string;\n}\n\n// Все поля необязательные: для формы редактирования\ntype UserUpdate = Partial<User>;\n\n// Только нужные поля: для карточки в списке\ntype UserCard = Pick<User, \"id\" | \"name\">;\n\n// Всё, кроме пароля: для публичного профиля\ntype PublicUser = Omit<User, \"password\">;\n\nconst card: UserCard = { id: 1, name: \"Али\" };\nconst pub: PublicUser = { id: 1, name: \"Али\", email: \"a@b.uz\" };\n\n// Словарь: ключ это строка, значение число\nconst scores: Record<string, number> = { Али: 5, Лола: 4 };",
+     "output": "$ npx tsc utils.ts\n(ошибок нет)"
+    }
+   }
+  },
+  {
+   "title": "enum и as const",
+   "content": "# enum и as const\n\nКогда значение бывает только одним из нескольких, например цвет светофора, удобно дать вариантам имена. Для этого есть **enum** (перечисление).\n\n```ts\nenum Light { Red, Yellow, Green }\nconsole.log(Light.Green); // 2\n```\n\n## Числовой и строковый\n\n| Вид | Запись | В логе |\n| --- | --- | --- |\n| числовой | `Red, Yellow, Green` | 0, 1, 2 |\n| строковый | `Red = \"RED\"` | RED |\n\nСтроковый enum понятнее в логах и в базе данных. А функция с параметром `light: Light` не примет просто строку `\"GREEN\"`: только `Light.Green`.\n\n## as const\n\nМногие команды обходятся без enum. Объект или массив с `as const` становится **только для чтения** с точными значениями:\n\n```ts\nconst ROLES = [\"student\", \"teacher\"] as const;\ntype Role = (typeof ROLES)[number];\n// \"student\" | \"teacher\"\n```\n\n\n## Что выбрать\n\n- Просто набор слов: литеральное объединение `\"red\" | \"green\"`.\n- Нужен ещё и список значений при запуске: `as const`.\n- Так принято в проекте: `enum`, лучше строковый.\n\n## Частая ошибка\n\nСохранять числовой enum в базу данных. Добавите новое значение в середину, и все номера после него сдвинутся: старые записи начнут значить другое. Задавайте значения явно.",
+   "words": [
+    {
+     "word": "перечисление",
+     "translation": "enum, набор именованных значений",
+     "picture": "📋"
+    },
+    {
+     "word": "as const",
+     "translation": "«запомни точно, не меняй»",
+     "picture": "🔒"
+    },
+    {
+     "word": "константа",
+     "translation": "значение, которое не меняется",
+     "picture": "🪨"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что такое enum?",
+      "options": [
+       "функция",
+       "массив чисел",
+       "набор именованных значений"
+      ],
+      "correct": 2,
+      "explanation": "Перечисление."
+     },
+     {
+      "text": "Чему равен Level.Hard в enum Level ｛ Easy, Medium, Hard ｝?",
+      "options": [
+       "3",
+       "2",
+       "\"Hard\""
+      ],
+      "correct": 1,
+      "explanation": "Счёт с нуля."
+     },
+     {
+      "text": "Что выведет Light.Red при Red = \"RED\"?",
+      "options": [
+       "Red",
+       "0",
+       "RED"
+      ],
+      "correct": 2,
+      "explanation": "Строковый."
+     },
+     {
+      "text": "Примет ли go(light: Light) строку \"GREEN\"?",
+      "options": [
+       "да",
+       "только в strict",
+       "нет, нужен Light.Green"
+      ],
+      "correct": 2,
+      "explanation": "Тип Light."
+     },
+     {
+      "text": "Что делает as const?",
+      "options": [
+       "превращает в enum",
+       "делает значения точными и только для чтения",
+       "удаляет значения"
+      ],
+      "correct": 1,
+      "explanation": "Константа."
+     },
+     {
+      "text": "Какой тип у (typeof ROLES)[number] при ROLES = [\"a\", \"b\"] as const?",
+      "options": [
+       "\"a\"|\"b\"",
+       "string[]",
+       "string"
+      ],
+      "correct": 0,
+      "explanation": "Объединение."
+     },
+     {
+      "text": "Остаётся ли enum в JavaScript после компиляции?",
+      "options": [
+       "нет",
+       "только числа",
+       "да, как объект"
+      ],
+      "correct": 2,
+      "explanation": "Исключение."
+     },
+     {
+      "text": "Чем опасен числовой enum в базе данных?",
+      "options": [
+       "номера сдвинутся при вставке",
+       "он медленный",
+       "ничем"
+      ],
+      "correct": 0,
+      "explanation": "Значения явно."
+     },
+     {
+      "text": "Что часто пишут вместо enum?",
+      "options": [
+       "объединение строк",
+       "any",
+       "массив чисел"
+      ],
+      "correct": 0,
+      "explanation": "\"red\"|\"green\"."
+     },
+     {
+      "text": "Почему строковый enum удобнее в логах?",
+      "options": [
+       "он короче",
+       "он быстрее",
+       "видно слово, а не номер"
+      ],
+      "correct": 2,
+      "explanation": "Понятно."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Перечисления в игре",
+     "description": "Опишите строковый enum Direction (Up, Down, Left, Right) и функцию move(d: Direction). Затем сделайте то же через as const и тип из массива. Сравните, что останется в .js после tsc в обоих случаях.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "city",
+    "hero": "robot",
+    "friend": "bulb",
+    "bubble": "Красный, жёлтый, зелёный: набор *именованных значений*. Это enum. А *as const* делает то же без enum.",
+    "lead": "Учимся описывать наборы значений через enum, разбираемся с числовыми и строковыми enum и с as const.",
+    "rule": [
+     {
+      "left": "enum Light ｛ Red, Green ｝",
+      "right": "числовой: 0, 1"
+     },
+     {
+      "left": "enum Light ｛ Red = \"RED\" ｝",
+      "right": "строковый"
+     },
+     {
+      "left": "Light.Red",
+      "right": "обращение к значению"
+     },
+     {
+      "left": "as const",
+      "right": "точные значения только для чтения"
+     },
+     {
+      "left": "(typeof ROLES)[number]",
+      "right": "объединение из массива"
+     },
+     {
+      "left": "\"red\" | \"green\"",
+      "right": "часто заменяет enum"
+     }
+    ],
+    "note": "enum один из немногих кусков TypeScript, который остаётся в JavaScript: tsc делает из него объект. Литеральные типы и as const после компиляции исчезают.",
+    "examples": [
+     {
+      "text": "enum Level ｛ Easy, Hard ｝",
+      "translation": "уровни сложности",
+      "picture": "🎮"
+     },
+     {
+      "text": "Direction.Up",
+      "translation": "направление",
+      "picture": "⬆️"
+     },
+     {
+      "text": "[\"a\", \"b\"] as const",
+      "translation": "кортеж из точных слов",
+      "picture": "🔒"
+     }
+    ],
+    "reading": {
+     "title": "Загадочная двойка",
+     "lines": [
+      {
+       "text": "Светофор Буля писал в журнал: «Свет: 2».",
+       "translation": ""
+      },
+      {
+       "text": "«Два это что? Два красных? Два часа?» — спросил Глобик.",
+       "translation": ""
+      },
+      {
+       "text": "Буль переписал enum: Green = \"GREEN\".",
+       "translation": ""
+      },
+      {
+       "text": "Теперь в журнале стояло: «Свет: GREEN».",
+       "translation": ""
+      },
+      {
+       "text": "«Вот это я понимаю», — сказал Глобик и спокойно перешёл дорогу.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "light.ts",
+     "code": "enum Light {\n  Red = \"RED\",\n  Yellow = \"YELLOW\",\n  Green = \"GREEN\",\n}\n\nfunction go(light: Light) {\n  console.log(light === Light.Green ? \"Иди\" : \"Стой\");\n}\ngo(Light.Green);   // Иди\ngo(\"GREEN\");       // ошибка: нужен Light\n\n// Числовой enum: 0, 1, 2\nenum Level { Easy, Medium, Hard }\nconsole.log(Level.Hard); // 2\n\n// as const: объект только для чтения с точными значениями\nconst ROLES = [\"student\", \"teacher\"] as const;\ntype Role = (typeof ROLES)[number]; // \"student\" | \"teacher\"",
+     "output": "$ npx tsc light.ts\nlight.ts:11:4 - error TS2345: Argument of type '\"GREEN\"' is\nnot assignable to parameter of type 'Light'.\n\nFound 1 error in light.ts:11"
+    }
+   }
+  },
+  {
+   "title": "Классы в TypeScript",
+   "content": "# Классы в TypeScript\n\nКлассы есть и в JavaScript. TypeScript добавляет к ним **типы полей** и **модификаторы доступа**.\n\n```ts\nclass Account {\n  readonly id: string;\n  private balance = 100;\n  constructor(id: string) { this.id = id; }\n  deposit(amount: number): void { this.balance += amount; }\n}\n```\n\n## Модификаторы\n\n| Слово | Кто может трогать |\n| --- | --- |\n| `public` | все (так по умолчанию) |\n| `private` | только код внутри класса |\n| `protected` | класс и его наследники |\n| `readonly` | задать один раз и не менять |\n\n`acc.balance = 1000000` с `private` даст ошибку. Менять баланс можно только через метод, а метод может проверить сумму.\n\n## Короткая запись\n\n```ts\nclass User {\n  constructor(public name: string, private age: number) {}\n}\n```\n\nПоля `name` и `age` создадутся сами.\n\n## implements\n\n```ts\ninterface Pet { name: string; play(): void }\nclass Cat implements Pet { ... }\n```\n\nЕсли в `Cat` чего-то не хватит, tsc скажет, чего именно.\n\n## Частая ошибка\n\nДумать, что `private` защищает данные при запуске. Это проверка только для tsc: в готовом JavaScript поле видно. Для настоящей защиты есть поля с `#`: `#balance`. А секреты вроде паролей вообще не держат в коде браузера.",
+   "words": [
+    {
+     "word": "класс",
+     "translation": "чертёж для создания объектов",
+     "picture": "🏗️"
+    },
+    {
+     "word": "модификатор доступа",
+     "translation": "кто может трогать поле",
+     "picture": "🚪"
+    },
+    {
+     "word": "экземпляр",
+     "translation": "объект, созданный через new",
+     "picture": "📦"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Что значит private у поля?",
+      "options": [
+       "поле необязательно",
+       "доступно всем",
+       "доступно только внутри класса"
+      ],
+      "correct": 2,
+      "explanation": "Закрыто."
+     },
+     {
+      "text": "Какой модификатор по умолчанию?",
+      "options": [
+       "readonly",
+       "private",
+       "public"
+      ],
+      "correct": 2,
+      "explanation": "Открыто всем."
+     },
+     {
+      "text": "Что значит readonly id?",
+      "options": [
+       "задать один раз и не менять",
+       "можно менять",
+       "нельзя читать"
+      ],
+      "correct": 0,
+      "explanation": "Только чтение."
+     },
+     {
+      "text": "Кто видит protected поле?",
+      "options": [
+       "класс и его наследники",
+       "никто",
+       "все"
+      ],
+      "correct": 0,
+      "explanation": "Семья класса."
+     },
+     {
+      "text": "Что делает constructor(private name: string)?",
+      "options": [
+       "удаляет name",
+       "ничего",
+       "создаёт поле name сразу"
+      ],
+      "correct": 2,
+      "explanation": "Короткая запись."
+     },
+     {
+      "text": "Что делает class Cat implements Pet?",
+      "options": [
+       "обещает выполнить interface Pet",
+       "удаляет Pet",
+       "наследует класс Pet"
+      ],
+      "correct": 0,
+      "explanation": "Договор."
+     },
+     {
+      "text": "Будет ли ошибка acc.balance = 5 при private balance?",
+      "options": [
+       "только при запуске",
+       "да",
+       "нет"
+      ],
+      "correct": 1,
+      "explanation": "Проверка tsc."
+     },
+     {
+      "text": "Защищает ли private поле в готовом JavaScript?",
+      "options": [
+       "да, шифрует",
+       "нет, это проверка только tsc",
+       "да, полностью"
+      ],
+      "correct": 1,
+      "explanation": "Для этого #."
+     },
+     {
+      "text": "Как создать объект класса Account?",
+      "options": [
+       "Account(\"A-1\")",
+       "Account.create()",
+       "new Account(\"A-1\")"
+      ],
+      "correct": 2,
+      "explanation": "Оператор new."
+     },
+     {
+      "text": "Зачем менять баланс через метод deposit?",
+      "options": [
+       "метод может проверить сумму",
+       "так короче",
+       "так быстрее"
+      ],
+      "correct": 0,
+      "explanation": "Контроль."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Класс для игры",
+     "description": "Напишите класс Player: readonly name, private hp = 100, методы damage(n: number) и heal(n: number), которые не дают hp уйти ниже 0 и выше 100, и getHp(). Попробуйте изменить hp снаружи и запишите ошибку tsc.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "home",
+    "hero": "robot",
+    "friend": "calc",
+    "bubble": "private прячет поле от чужих рук, readonly запрещает менять. Класс с типами *охраняет себя сам*!",
+    "lead": "Учимся писать классы с типами полей, модификаторами public, private, readonly и implements.",
+    "rule": [
+     {
+      "left": "class A ｛ x: number ｝",
+      "right": "класс с типом поля"
+     },
+     {
+      "left": "public",
+      "right": "доступно всем (по умолчанию)"
+     },
+     {
+      "left": "private",
+      "right": "только внутри класса"
+     },
+     {
+      "left": "protected",
+      "right": "внутри класса и наследников"
+     },
+     {
+      "left": "readonly",
+      "right": "задать один раз, потом не менять"
+     },
+     {
+      "left": "constructor(private x: number)",
+      "right": "поле прямо в параметре"
+     },
+     {
+      "left": "class Cat implements Pet",
+      "right": "обещание выполнить interface"
+     },
+     {
+      "left": "#secret",
+      "right": "приватное поле JavaScript"
+     }
+    ],
+    "note": "Короткая запись: constructor(private name: string) сразу создаёт поле name и кладёт в него значение. Не нужно писать this.name = name.",
+    "examples": [
+     {
+      "text": "private balance",
+      "translation": "сейф с замком",
+      "picture": "🔒"
+     },
+     {
+      "text": "readonly id",
+      "translation": "номер счёта не меняется",
+      "picture": "🆔"
+     },
+     {
+      "text": "extends Account",
+      "translation": "наследник класса",
+      "picture": "🧬"
+     }
+    ],
+    "reading": {
+     "title": "Копилка Буля",
+     "lines": [
+      {
+       "text": "Буль сделал класс Копилка с полем balance.",
+       "translation": ""
+      },
+      {
+       "text": "Глобик написал piggy.balance = 1000000 и засмеялся.",
+       "translation": ""
+      },
+      {
+       "text": "«Так нечестно!» — расстроился Буль и поставил слово private.",
+       "translation": ""
+      },
+      {
+       "text": "Теперь строку Глобика подчеркнул TypeScript: «balance is private».",
+       "translation": ""
+      },
+      {
+       "text": "Положить деньги можно было только через deposit, и то не ноль.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "account.ts",
+     "code": "class Account {\n  readonly id: string;\n  private balance: number = 100;\n\n  constructor(id: string) {\n    this.id = id;\n  }\n\n  deposit(amount: number): void {\n    if (amount <= 0) throw new Error(\"Сумма должна быть больше 0\");\n    this.balance += amount;\n  }\n\n  getBalance(): number {\n    return this.balance;\n  }\n}\n\nconst acc = new Account(\"A-1\");\nacc.deposit(150);\nconsole.log(acc.getBalance()); // 250\nacc.balance = 1000000;         // ошибка: private",
+     "output": "$ npx tsc account.ts\naccount.ts:22:5 - error TS2341: Property 'balance' is private\nand only accessible within class 'Account'.\n\nFound 1 error in account.ts:22"
+    }
+   }
+  },
+  {
+   "title": "TypeScript с React и Node.js",
+   "content": "# TypeScript с React и Node.js\n\nTypeScript чаще всего встречается не сам по себе, а в **React** и **Node.js**.\n\n## React\n\nФайлы с разметкой называются `.tsx`. Главное место для типов это **пропсы**:\n\n```tsx\ntype Props = { name: string; age?: number };\nfunction Hello({ name, age }: Props) { ... }\n```\n\nЗабыли `name` или передали число, и ошибка видна ещё в редакторе.\n\n| Что | Как типизировать |\n| --- | --- |\n| пропсы | `type Props = { ... }` |\n| состояние | `useState<number>(0)` |\n| событие поля | `React.ChangeEvent<HTMLInputElement>` |\n| дети | `children: React.ReactNode` |\n\nПроект создаёт `npm create vite@latest` с шаблоном `react-ts`.\n\n## Node.js\n\nДля сервера на Express ставят пакеты с типами: `@types/express` и `@types/node`. Обработчик получает `Request` и `Response`.\n\nСамое ценное: **общий тип** данных. `type Lesson` используют и сервер, и сайт. Переименовали поле на сервере, и tsc покажет все места на сайте, которые сломаются.\n\n## Данные снаружи\n\nОтвет сервера или тело запроса TypeScript проверить не может: он не видит интернет. Такие данные считайте `unknown` и проверяйте при запуске, например библиотекой zod.\n\n## Частая ошибка\n\nПисать `res.json() as Lesson[]` и верить. `as` ничего не проверяет. Если сервер прислал другое, ошибка случится у пользователя.",
+   "words": [
+    {
+     "word": "пропсы",
+     "translation": "данные, которые передают компоненту",
+     "picture": "🎁"
+    },
+    {
+     "word": ".tsx",
+     "translation": "TypeScript вместе с JSX",
+     "picture": "⚛️"
+    },
+    {
+     "word": "@types",
+     "translation": "пакеты с описанием типов",
+     "picture": "📦"
+    }
+   ],
+   "test": {
+    "timeLimit": 900,
+    "questions": [
+     {
+      "text": "Какое расширение у компонента React на TypeScript?",
+      "options": [
+       ".jsx.ts",
+       ".tsx",
+       ".ts"
+      ],
+      "correct": 1,
+      "explanation": "TypeScript с JSX."
+     },
+     {
+      "text": "Как описать пропсы компонента?",
+      "options": [
+       "props: any",
+       "let Props = name",
+       "type Props = ｛ name: string ｝"
+      ],
+      "correct": 2,
+      "explanation": "Тип пропсов."
+     },
+     {
+      "text": "Что скажет tsc на <Hello /> без обязательного name?",
+      "options": [
+       "name станет пустым",
+       "Property 'name' is missing",
+       "ничего"
+      ],
+      "correct": 1,
+      "explanation": "Обязательный проп."
+     },
+     {
+      "text": "Как задать тип состояния-числа?",
+      "options": [
+       "useState: number",
+       "useState<number>(0)",
+       "useState(number)"
+      ],
+      "correct": 1,
+      "explanation": "Generic."
+     },
+     {
+      "text": "Зачем пакет @types/express?",
+      "options": [
+       "это новый Express",
+       "ускоряет сервер",
+       "в нём типы для Express"
+      ],
+      "correct": 2,
+      "explanation": "Описания типов."
+     },
+     {
+      "text": "Какие типы у req и res в Express?",
+      "options": [
+       "string и number",
+       "any и any",
+       "Request и Response"
+      ],
+      "correct": 2,
+      "explanation": "Типы Express."
+     },
+     {
+      "text": "Почему полезен общий тип Lesson для сайта и сервера?",
+      "options": [
+       "tsc покажет, что сломалось при изменении",
+       "сайт быстрее",
+       "меньше файлов"
+      ],
+      "correct": 0,
+      "explanation": "Один договор."
+     },
+     {
+      "text": "Проверяет ли TypeScript данные, пришедшие из интернета?",
+      "options": [
+       "только JSON",
+       "да, всегда",
+       "нет, их проверяют при запуске"
+      ],
+      "correct": 2,
+      "explanation": "Не видит сеть."
+     },
+     {
+      "text": "Чем опасно res.json() as Lesson[]?",
+      "options": [
+       "замедляет",
+       "удаляет данные",
+       "as ничего не проверяет"
+      ],
+      "correct": 2,
+      "explanation": "Приказ, не проверка."
+     },
+     {
+      "text": "Как создать проект React с TypeScript?",
+      "options": [
+       "npm install react-ts",
+       "tsc --react",
+       "npm create vite@latest, шаблон react-ts"
+      ],
+      "correct": 2,
+      "explanation": "Vite."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Типизированная карточка",
+     "description": "Создайте проект Vite с шаблоном react-ts. Сделайте компонент LessonCard с пропсами title, number и необязательным done. Выведите три карточки, одну с ошибкой в пропсах, и запишите сообщение tsc. Дополнительно опишите тип Lesson, который подошёл бы и серверу.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "stage",
+    "hero": "robot",
+    "friend": "globe",
+    "bubble": "Пропсы компонента и ответ сервера тоже можно *типизировать*. Тогда ошибки видны *ещё до запуска*!",
+    "lead": "Смотрим, как TypeScript работает в React (.tsx, типы пропсов, useState) и в Node.js (типы для Express и данных).",
+    "rule": [
+     {
+      "left": ".tsx",
+      "right": "файл TypeScript с разметкой JSX"
+     },
+     {
+      "left": "type Props = ｛ … ｝",
+      "right": "типы пропсов компонента"
+     },
+     {
+      "left": "(｛ name ｝: Props)",
+      "right": "пропсы с типом"
+     },
+     {
+      "left": "useState<number>(0)",
+      "right": "состояние-число"
+     },
+     {
+      "left": "React.ChangeEvent<HTMLInputElement>",
+      "right": "событие поля ввода"
+     },
+     {
+      "left": "@types/express",
+      "right": "типы для библиотеки"
+     },
+     {
+      "left": "Request, Response",
+      "right": "типы запроса и ответа Express"
+     },
+     {
+      "left": "res.json(lessons)",
+      "right": "отправить данные с типом"
+     }
+    ],
+    "note": "Многие библиотеки уже написаны на TypeScript. Для старых ставят пакет @types/имя: в нём только описания типов.",
+    "examples": [
+     {
+      "text": "npm create vite@latest",
+      "translation": "шаблон react-ts",
+      "picture": "⚡"
+     },
+     {
+      "text": "@types/node",
+      "translation": "типы для Node.js",
+      "picture": "🟩"
+     },
+     {
+      "text": "Lesson[]",
+      "translation": "общий тип на сервере и сайте",
+      "picture": "🔗"
+     }
+    ],
+    "reading": {
+     "title": "Сайт и сервер договорились",
+     "lines": [
+      {
+       "text": "Сервер Буля отдавал уроки с полем title.",
+       "translation": ""
+      },
+      {
+       "text": "Сайт Глобика ждал поле name и показывал пустые карточки.",
+       "translation": ""
+      },
+      {
+       "text": "Они завели общий тип Lesson и подключили его в оба проекта.",
+       "translation": ""
+      },
+      {
+       "text": "TypeScript сразу подчеркнул lesson.name на сайте: «такого поля нет».",
+       "translation": ""
+      },
+      {
+       "text": "Глобик исправил одно слово, и карточки снова ожили.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "Hello.tsx",
+     "code": "// ---------- React: Hello.tsx ----------\ntype Props = { name: string; age?: number };\n\nfunction Hello({ name, age }: Props) {\n  const [likes, setLikes] = useState<number>(0);\n  return (\n    <button onClick={() => setLikes(likes + 1)}>\n      Привет, {name}! {age && `Тебе ${age}.`} ❤️ {likes}\n    </button>\n  );\n}\n\n<Hello name=\"Али\" age={12} />   // можно\n<Hello age={12} />              // ошибка: нет name\n\n// ---------- Node.js: server.ts ----------\nimport express, { Request, Response } from \"express\";\ntype Lesson = { id: number; title: string };\n\nconst app = express();\napp.get(\"/lessons\", (req: Request, res: Response) => {\n  const lessons: Lesson[] = [{ id: 1, title: \"Generics\" }];\n  res.json(lessons);\n});",
+     "output": "Hello.tsx: error TS2741: Property 'name' is missing in type\n'{ age: number; }' but required in type 'Props'.\n\nУстановка для Node.js:\n$ npm install express\n$ npm install -D typescript @types/express @types/node"
+    }
+   }
+  },
+  {
+   "title": "Итоговый тест: TypeScript",
+   "content": "# Итоговый тест: TypeScript\n\nИтоговый тест по всему курсу.\n\n| Тема | Главное |\n| --- | --- |\n| зачем TypeScript | ошибки типов видны до запуска |\n| tsc | проверяет и делает .js, `tsconfig.json`, `strict` |\n| базовые типы | number, string, boolean, unknown вместо any |\n| массивы, кортежи | `number[]`, `[string, number]` |\n| type, interface | поля, `?`, `readonly`, `extends` |\n| функции | параметры, результат, `?`, `void` |\n| объединения | `string \\| number`, `\"idle\" \\| \"done\"` |\n| сужение | `typeof`, `in`, `=== null` |\n| generics | `<T>` сохраняет тип |\n| утилиты | `Partial`, `Pick`, `Omit`, `Record` |\n| enum, as const | наборы значений |\n| классы | `private`, `readonly`, `implements` |\n| в проектах | `.tsx`, пропсы, `@types` |\n\n## Советы\n\n1. Сначала поймите, что за значение: одно из нескольких, любой тип, часть объекта.\n2. Ищите кавычки и знак `?`.\n3. Помните: `as` и `any` выключают проверку, `unknown` и `typeof` её сохраняют.\n\n## Частая ошибка\n\nПутать `Pick` и `Omit`. Pick говорит, что **оставить**, Omit говорит, что **убрать**.",
+   "words": [
+    {
+     "word": "итоговый тест",
+     "translation": "проверка всего курса",
+     "picture": "🏁"
+    },
+    {
+     "word": "типобезопасность",
+     "translation": "когда ошибки типов ловятся до запуска",
+     "picture": "🛡️"
+    },
+    {
+     "word": "рефакторинг",
+     "translation": "переделка кода без смены поведения",
+     "picture": "🔧"
+    }
+   ],
+   "test": {
+    "timeLimit": 1800,
+    "questions": [
+     {
+      "text": "Когда TypeScript находит ошибки типов?",
+      "options": [
+       "никогда",
+       "только у пользователя",
+       "до запуска"
+      ],
+      "correct": 2,
+      "explanation": "Проверка заранее."
+     },
+     {
+      "text": "Что делает tsc?",
+      "options": [
+       "проверяет типы и делает .js",
+       "рисует страницу",
+       "запускает сервер"
+      ],
+      "correct": 0,
+      "explanation": "Компилятор."
+     },
+     {
+      "text": "Что лучше any для неизвестных данных?",
+      "options": [
+       "never",
+       "object",
+       "unknown"
+      ],
+      "correct": 2,
+      "explanation": "С проверкой."
+     },
+     {
+      "text": "Как записать кортеж «имя и возраст»?",
+      "options": [
+       "(string, number)",
+       "string[]",
+       "[string, number]"
+      ],
+      "correct": 2,
+      "explanation": "Кортеж."
+     },
+     {
+      "text": "Как сделать поле необязательным?",
+      "options": [
+       "email: optional",
+       "email!: string",
+       "email?: string"
+      ],
+      "correct": 2,
+      "explanation": "Знак ?."
+     },
+     {
+      "text": "Что делает interface B extends A?",
+      "options": [
+       "удаляет A",
+       "B получает поля A",
+       "A получает поля B"
+      ],
+      "correct": 1,
+      "explanation": "Наследование."
+     },
+     {
+      "text": "Как подписать тип результата функции?",
+      "options": [
+       "number function f()",
+       "function f(): number",
+       "function f: number()"
+      ],
+      "correct": 1,
+      "explanation": "После скобок."
+     },
+     {
+      "text": "Что значит void?",
+      "options": [
+       "пустая строка",
+       "функция ничего не возвращает",
+       "ноль"
+      ],
+      "correct": 1,
+      "explanation": "Нет результата."
+     },
+     {
+      "text": "Что разрешает type Size = \"S\"|\"M\"?",
+      "options": [
+       "любую строку",
+       "любые буквы",
+       "только \"S\" и \"M\""
+      ],
+      "correct": 2,
+      "explanation": "Литералы."
+     },
+     {
+      "text": "Какой тип у x внутри if (typeof x === \"number\") при x: string|number?",
+      "options": [
+       "string",
+       "number",
+       "string|number"
+      ],
+      "correct": 1,
+      "explanation": "Сужение."
+     },
+     {
+      "text": "Чем опасен (x as string)?",
+      "options": [
+       "ничем",
+       "медленно",
+       "это приказ, а не проверка"
+      ],
+      "correct": 2,
+      "explanation": "Не проверяет."
+     },
+     {
+      "text": "Что даёт <T> в function first<T>(a: T[]): T?",
+      "options": [
+       "сохраняет тип элемента",
+       "превращает в any",
+       "делает массив"
+      ],
+      "correct": 0,
+      "explanation": "Generic."
+     },
+     {
+      "text": "Какой тип у first([1, 2])?",
+      "options": [
+       "number",
+       "T",
+       "any"
+      ],
+      "correct": 0,
+      "explanation": "Вывод T."
+     },
+     {
+      "text": "Что делает Partial<User>?",
+      "options": [
+       "все поля необязательные",
+       "все поля readonly",
+       "удаляет поля"
+      ],
+      "correct": 0,
+      "explanation": "Знак ? у всех."
+     },
+     {
+      "text": "Какая утилита убирает поле password?",
+      "options": [
+       "Pick",
+       "Omit",
+       "Partial"
+      ],
+      "correct": 1,
+      "explanation": "Пропустить."
+     },
+     {
+      "text": "Чему равен Level.Medium в enum Level ｛ Easy, Medium, Hard ｝?",
+      "options": [
+       "1",
+       "\"Medium\"",
+       "2"
+      ],
+      "correct": 0,
+      "explanation": "С нуля."
+     },
+     {
+      "text": "Что значит private у поля класса?",
+      "options": [
+       "доступно всем",
+       "доступно только внутри класса",
+       "необязательное"
+      ],
+      "correct": 1,
+      "explanation": "Закрыто."
+     },
+     {
+      "text": "Какое расширение у компонента React на TypeScript?",
+      "options": [
+       ".tsx",
+       ".ts",
+       ".rts"
+      ],
+      "correct": 0,
+      "explanation": "JSX."
+     },
+     {
+      "text": "Зачем пакеты @types/…?",
+      "options": [
+       "в них описания типов библиотек",
+       "они ускоряют код",
+       "это темы оформления"
+      ],
+      "correct": 0,
+      "explanation": "Типы."
+     },
+     {
+      "text": "Какой режим стоит включать в tsconfig сразу?",
+      "options": [
+       "\"any\": true",
+       "\"loose\": true",
+       "\"strict\": true"
+      ],
+      "correct": 2,
+      "explanation": "Строгий."
+     }
+    ]
+   },
+   "assignments": [
+    {
+     "title": "Мой проект на TypeScript",
+     "description": "Возьмите свой небольшой проект на JavaScript или напишите новый: список задач. Переведите его на TypeScript со strict: true. Используйте минимум: interface, объединение, generic, утилиту и сужение. Запишите, сколько ошибок нашёл tsc и какие из них были настоящими багами.",
+     "maxScore": 10
+    }
+   ],
+   "visual": {
+    "scene": "finish",
+    "hero": "queen",
+    "friend": "atom",
+    "bubble": "Итоговый тест! 20 вопросов обо всём курсе: от базовых типов до generics, классов и React.",
+    "lead": "Проверяем весь курс: типы, массивы, объекты, interface, функции, объединения, сужение, generics, утилиты, enum, классы и TypeScript в проектах.",
+    "rule": [
+     {
+      "left": "базовые типы",
+      "right": "number, string, boolean, unknown"
+     },
+     {
+      "left": "массивы и кортежи",
+      "right": "number[] и [string, number]"
+     },
+     {
+      "left": "type и interface",
+      "right": "формы объектов, ?, readonly"
+     },
+     {
+      "left": "функции",
+      "right": "типы параметров и результата"
+     },
+     {
+      "left": "объединения",
+      "right": "A | B и литералы \"a\" | \"b\""
+     },
+     {
+      "left": "сужение",
+      "right": "typeof, in, проверка на null"
+     },
+     {
+      "left": "generics и утилиты",
+      "right": "<T>, Partial, Pick, Omit"
+     },
+     {
+      "left": "enum и классы",
+      "right": "as const, private, readonly"
+     }
+    ],
+    "note": "Лучший способ закрепить курс: переписать на TypeScript свой старый проект на JavaScript, файл за файлом, со strict: true.",
+    "examples": [
+     {
+      "text": "strict: true",
+      "translation": "строгий режим всегда",
+      "picture": "🛡️"
+     },
+     {
+      "text": "unknown вместо any",
+      "translation": "безопасно",
+      "picture": "✅"
+     },
+     {
+      "text": "npx tsc --noEmit",
+      "translation": "только проверка",
+      "picture": "🔍"
+     }
+    ],
+    "reading": {
+     "title": "Буль переходит на TypeScript",
+     "lines": [
+      {
+       "text": "Буль решил переписать свою игру с JavaScript на TypeScript.",
+       "translation": ""
+      },
+      {
+       "text": "Он переименовал первый файл в .ts и включил strict.",
+       "translation": ""
+      },
+      {
+       "text": "tsc нашёл 14 ошибок, и в трёх из них был баг, который Буль искал целый месяц.",
+       "translation": ""
+      },
+      {
+       "text": "«Это был не TypeScript злой, это мой код был с дырками», — признался Буль.",
+       "translation": ""
+      },
+      {
+       "text": "Глобик выдал ему значок «Типизатор» и пирожок без any.",
+       "translation": ""
+      }
+     ]
+    },
+    "figure": {
+     "type": "code",
+     "language": "text",
+     "file": "final.ts",
+     "code": "type Status = \"new\" | \"done\";\n\ninterface Task {\n  readonly id: number;\n  title: string;\n  status: Status;\n  tags?: string[];\n}\n\nfunction update<T>(item: T, patch: Partial<T>): T {\n  return { ...item, ...patch };\n}\n\nfunction label(x: string | number): string {\n  return typeof x === \"string\" ? x.toUpperCase() : x.toFixed(0);\n}\n\nconst task: Task = { id: 1, title: \"Выучить TS\", status: \"new\" };\nconst done = update(task, { status: \"done\" });\nconsole.log(done.status, label(\"ok\"), label(9.6));",
+     "output": "$ npx tsc final.ts && node final.js\ndone OK 10"
+    }
+   }
+  }
+ ]
+}
