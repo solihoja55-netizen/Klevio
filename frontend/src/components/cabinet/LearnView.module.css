@@ -25,6 +25,10 @@
   max-width: none;
 }
 
+.next {
+  margin-top: 18px;
+}
+
 @media (min-width: 1181px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) 316px;

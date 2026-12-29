@@ -33,3 +33,17 @@
   margin-bottom: 8px;
   color: var(--soft);
 }
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.locked li {
+  opacity: 0.75;
+}
+
+.lock {
+  flex: none;
+  width: 24px;
+}

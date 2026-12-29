@@ -8,15 +8,18 @@ import { Section } from '@/components/ui/Section';
 import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useCourseProgress } from '@/hooks/useCourseProgress';
+import { useNextLevel } from '@/hooks/useNextLevel';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { isLastLessonDone } from '@/lib/progress';
 import { GuestSteps } from '@/components/layout/GuestSteps';
 import { BackLink } from './BackLink';
 import { getCategoryHero } from './categoryHeroes';
 import { CourseAction } from './CourseAction';
 import { CourseCardBig } from './CourseCardBig';
 import styles from './CourseView.module.css';
-import { FirstLessons } from './FirstLessons';
+import { FirstLessons, LessonList } from './FirstLessons';
 import { Flag, hasFlag } from './Flag';
+import { NextSection } from './NextSection';
 import { getSubjectHref } from './subjects';
 
 export function CourseView({ id }) {
@@ -69,7 +72,10 @@ function CourseContent({ course }) {
   const locale = useLocale();
   const { getName } = locale;
   const enrollment = useCourseProgress(course);
+  const next = useNextLevel(course);
   const back = getBack(course, locale);
+  const isDone =
+    enrollment.stage === 'started' && isLastLessonDone(enrollment.progress, course.lessons);
 
   return (
     <Section>
@@ -90,11 +96,22 @@ function CourseContent({ course }) {
             {course.description && <p>{course.description}</p>}
           </CourseCardBig>
           <div className={styles.action}>
-            <CourseAction course={course} enrollment={enrollment} backHref={back.href} />
+            <CourseAction course={course} enrollment={enrollment} next={next} backHref={back.href} />
           </div>
         </div>
-        <FirstLessons lessons={course.lessons} />
+        <div>
+          <FirstLessons lessons={course.lessons} />
+          <NextSection course={course} next={next} isDone={isDone}>
+            {(nextCourse) => <NextPreview course={nextCourse} isDone={isDone} />}
+          </NextSection>
+        </div>
       </div>
     </Section>
   );
+}
+
+// Раздел открыт и тогда, когда его уже начали сами через выбор уровня
+function NextPreview({ course, isDone }) {
+  const { stage } = useCourseProgress(course);
+  return <LessonList lessons={course.lessons} isLocked={!isDone && stage !== 'started'} />;
 }
