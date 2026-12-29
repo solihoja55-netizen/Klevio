@@ -136,7 +136,10 @@ function CourseContent({ course }) {
           </div>
         </div>
         <div>
-          <FirstLessons lessons={course.lessons} />
+          <FirstLessons
+            course={course}
+            progress={enrollment.stage === 'started' ? enrollment.progress : null}
+          />
           <NextSection course={course} next={next} isDone={isDone}>
             {(nextCourse) => <NextPreview course={nextCourse} isDone={isDone} />}
           </NextSection>

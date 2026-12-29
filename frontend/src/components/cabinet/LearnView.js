@@ -2,6 +2,7 @@
 
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
+import { LessonSections } from '@/components/course/LessonSections';
 import { NextSection } from '@/components/course/NextSection';
 import { StartPicker } from '@/components/course/StartPicker';
 import { Button } from '@/components/ui/Button';
@@ -16,6 +17,7 @@ import { useApi } from '@/hooks/useApi';
 import { useOpenLevel } from '@/hooks/useOpenLevel';
 import { isChess } from '@/lib/chess/isChess';
 import { isFinished, isLastLessonDone } from '@/lib/progress';
+import { splitSections } from '@/lib/sections';
 import { ChessRoom } from './chess/ChessRoom';
 import { canContinue, ContinueButton } from './ContinueButton';
 import { CourseGate } from './CourseGate';
@@ -122,6 +124,8 @@ function CourseLessons({ current: { course, progress } }) {
     return <Loader />;
   }
   const isDone = isLastLessonDone(progress, data.lessons);
+  const hero = getCategoryHero(course.category?.slug);
+  const sections = splitSections(data);
   return (
     <>
       {progress.canChooseStart && data.startPoints?.length > 0 && (
@@ -132,11 +136,15 @@ function CourseLessons({ current: { course, progress } }) {
           onStart={(lesson) => starting.run(() => startCourse(course._id, lesson))}
         />
       )}
-      <LessonStairs
-        lessons={data.lessons}
-        progress={progress}
-        hero={getCategoryHero(course.category?.slug)}
-      />
+      {sections.length > 0 ? (
+        <LessonSections sections={sections} progress={progress}>
+          {({ lessons, first }) => (
+            <LessonStairs lessons={lessons} progress={progress} hero={hero} first={first} />
+          )}
+        </LessonSections>
+      ) : (
+        <LessonStairs lessons={data.lessons} progress={progress} hero={hero} />
+      )}
       <NextSection course={course} next={nextLevel} isDone={isDone}>
         {(nextCourse) => <NextStairs course={nextCourse} isDone={isDone} />}
       </NextSection>

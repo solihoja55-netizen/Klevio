@@ -9,14 +9,15 @@ import styles from './LessonStairs.module.css';
 const SHIFTS = [0, 1, 2, 3, 2, 1];
 
 // Какой урок открыт, решает сервер (progress.openLessonIds). Закрытый урок он не отдаст и по прямой ссылке.
+// first — номер первого урока: у раздела курса он не 1.
 // onOpen — если курс ещё не начат: открытая ступень сначала начинает его
-export function LessonStairs({ lessons, progress, hero, onOpen }) {
+export function LessonStairs({ lessons, progress, hero, first = 1, onOpen }) {
   const { ui } = useLocale();
   const t = ui.cabinet.learn;
   const { showToast } = useCabinet();
 
   return (
-    <ol className={styles.stairs}>
+    <ol className={styles.stairs} start={first}>
       {lessons.map(({ _id, title }, i) => {
         const isDone = progress.completedLessons.includes(_id);
         const isNow = _id === progress.nextLessonId;
@@ -25,7 +26,7 @@ export function LessonStairs({ lessons, progress, hero, onOpen }) {
         const state = (isDone && 'done') || (isNow && 'now') || (isOpen && 'open') || 'locked';
         const content = (
           <>
-            <b className={styles.number}>{i + 1}</b>
+            <b className={styles.number}>{first + i}</b>
             <span className={styles.title}>
               <bdi>{title}</bdi>
               <small>{state === 'open' ? t.now : t[state]}</small>
