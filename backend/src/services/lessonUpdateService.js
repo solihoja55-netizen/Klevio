@@ -81,20 +81,33 @@ function chooseAction(item, source, force) {
   return isEdited(item) && !force ? 'skip' : 'update';
 }
 
-// План для --by-order: первый урок файла — первый урок курса и так далее, название может быть новым.
-// Архивные уроки не считаем и не трогаем. Число уроков разное — null, сопоставлять нельзя
-async function makeOrderPlan(course, file, force) {
-  const items = (await loadLessons(course._id)).filter(({ lesson }) => !lesson.isArchived);
-  if (items.length !== file.lessons.length) {
+// План для --by-order и --append: первый урок файла — первый урок курса и так далее,
+// название может быть новым. Архивные уроки не считаем и не трогаем.
+// append: уроки, которых в курсе ещё нет, встают в конец, после всех прежних.
+// null — сопоставлять нельзя: число уроков разное, а с append — в файле их меньше, чем в курсе
+async function makeOrderPlan(course, file, force, append) {
+  const all = await loadLessons(course._id);
+  const items = all.filter(({ lesson }) => !lesson.isArchived);
+  const extra = file.lessons.length - items.length;
+  if (extra < 0 || (extra > 0 && !append)) {
     return null;
   }
-  return file.lessons.map((source, i) => ({
-    source,
-    item: items[i],
-    title: source.title,
-    order: items[i].lesson.order,
-    action: chooseAction(items[i], source, force),
-  }));
+
+  const lastOrder = Math.floor(all.at(-1)?.lesson.order ?? 0); // у архивного урока бывает номер 30.5
+  return file.lessons.map((source, i) => {
+    const item = items[i];
+    if (!item) {
+      return { source, title: source.title, order: lastOrder + 1 + i - items.length, action: 'add' };
+    }
+    return {
+      source,
+      item,
+      title: source.title,
+      oldTitle: item.lesson.title,
+      order: item.lesson.order,
+      action: chooseAction(item, source, force),
+    };
+  });
 }
 
 // Сравнивает файл с базой по названиям уроков. Ничего не записывает
@@ -212,14 +225,18 @@ async function applyPlan(course, steps) {
 }
 
 // Приводит курс к файлу. isDryRun — только показать план. force — заменить и правки админа.
-// byOrder — сопоставить уроки по номеру, а не по названию. steps: null — число уроков разное, запись не идёт.
+// byOrder — сопоставить уроки по номеру, а не по названию. append — то же, но новые уроки добавить в конец.
+// steps: null — число уроков не подходит, запись не идёт.
 // План и запись в одной транзакции: между ними никто ничего не изменит
-export async function updateLessons(file, { isDryRun, force, byOrder = false }) {
+export async function updateLessons(file, { isDryRun, force, byOrder = false, append = false }) {
   const { description } = file.course;
 
   return runInTransaction(async () => {
     const course = await findFileCourse(file.course);
-    const steps = await (byOrder ? makeOrderPlan : makePlan)(course, file, force);
+    const steps =
+      byOrder || append
+        ? await makeOrderPlan(course, file, force, append)
+        : await makePlan(course, file, force);
     if (!steps) {
       return { title: course.title, steps: null };
     }
@@ -237,7 +254,7 @@ export async function updateLessons(file, { isDryRun, force, byOrder = false }) 
     }
     return {
       title: course.title,
-      steps: steps.map(({ action, title, order }) => ({ action, title, order })),
+      steps: steps.map(({ action, title, oldTitle, order }) => ({ action, title, oldTitle, order })),
       description: (!isNewDescription && 'same') || (canReplace ? 'update' : 'skip'),
     };
   });
