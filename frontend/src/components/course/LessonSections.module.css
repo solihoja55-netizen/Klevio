@@ -1,0 +1,85 @@
+/* Быстрый переход: 7 · 8 · 9 · 10 · 11 */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.jump {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tint);
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jump[aria-current] {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Отступ сверху — под липкую шапку кабинета */
+.section {
+  margin-bottom: 14px;
+  scroll-margin-top: 84px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 18px;
+  background: var(--bg);
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Safari рисует свой треугольник */
+.head::-webkit-details-marker {
+  display: none;
+}
+
+.head:hover,
+.section[open] > .head {
+  background: var(--tint);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 22px);
+  overflow-wrap: anywhere;
+}
+
+.count {
+  flex: none;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.done {
+  color: var(--ok);
+}
+
+.arrow {
+  flex: none;
+  width: 18px;
+}
+
+.section[open] > .head .arrow {
+  transform: rotate(180deg);
+}
+
+.body {
+  padding: 18px 0 8px;
+}
