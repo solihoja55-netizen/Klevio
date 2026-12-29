@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useApi } from '@/hooks/useApi';
+import { useNextLevel } from '@/hooks/useNextLevel';
 import { api } from '@/lib/api';
 import { readCurrentCourse, saveCurrentCourse } from '@/lib/currentCourse';
 
@@ -21,6 +22,7 @@ export function CabinetProvider({ user, children }) {
   // Выбранный курс могли скрыть: тогда открываем начатый последним
   const current =
     courses.data?.find(({ course }) => course._id === currentId) ?? courses.data?.[0] ?? null;
+  const nextLevel = useNextLevel(current?.course); // куда идти, когда этот уровень пройден
 
   const selectCourse = useCallback(
     (courseId) => {
@@ -33,12 +35,14 @@ export function CabinetProvider({ user, children }) {
   const refreshCourses = courses.refresh;
   const refreshTasks = tasks.refresh;
 
-  // Курс, который уже начат, сервер второй раз не создаёт и прогресс не меняет
+  // Курс, который уже начат, сервер второй раз не создаёт и прогресс не меняет.
+  // Возвращает прогресс: в нём урок, с которого продолжать
   const startCourse = useCallback(
     async (courseId) => {
-      await api('POST', `/courses/${courseId}/enroll`);
+      const { data } = await api('POST', `/courses/${courseId}/enroll`);
+      await refreshCourses(); // сначала список: иначе на миг откроется другой курс
       selectCourse(courseId);
-      await refreshCourses();
+      return data;
     },
     [selectCourse, refreshCourses],
   );
@@ -60,7 +64,7 @@ export function CabinetProvider({ user, children }) {
 
   return (
     <CabinetContext
-      value={{ user, courses, tasks, current, selectCourse, startCourse, refresh, dialog, setDialog, toast, showToast }}
+      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, refresh, dialog, setDialog, toast, showToast }}
     >
       {children}
     </CabinetContext>

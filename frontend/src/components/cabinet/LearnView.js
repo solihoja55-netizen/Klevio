@@ -2,6 +2,7 @@
 
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
+import { NextSection } from '@/components/course/NextSection';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -10,8 +11,11 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
+import { useOpenLevel } from '@/hooks/useOpenLevel';
 import { isChess } from '@/lib/chess/isChess';
+import { isFinished, isLastLessonDone } from '@/lib/progress';
 import { ChessRoom } from './chess/ChessRoom';
+import { canContinue, ContinueButton } from './ContinueButton';
 import { CourseGate } from './CourseGate';
 import styles from './LearnView.module.css';
 import { LessonStairs } from './LessonStairs';
@@ -73,12 +77,13 @@ function Study({ current }) {
 function CourseBanner({ current: { course, progress } }) {
   const { ui, fill, getName } = useLocale();
   const t = ui.cabinet.learn;
+  const hasNext = canContinue(useCabinet());
   const done = progress.completedLessons.length;
   const text = fill(ui.course.progress, { done, total: progress.total });
   let message = text;
   if (done === 0) {
     message = t.first;
-  } else if (progress.nextLessonId === null) {
+  } else if (isFinished(progress)) {
     message = t.finished;
   }
 
@@ -87,6 +92,11 @@ function CourseBanner({ current: { course, progress } }) {
       <h1>{getName(course.title)}</h1>
       <p>{message}</p>
       <ProgressBar percent={progress.percent} label={text} />
+      {hasNext && (
+        <div className={styles.next}>
+          <ContinueButton variant="light">{ui.course.continue}</ContinueButton>
+        </div>
+      )}
     </div>
   );
 }
@@ -94,6 +104,7 @@ function CourseBanner({ current: { course, progress } }) {
 // Названия уроков берём у курса, а какие пройдены — из прогресса
 function CourseLessons({ current: { course, progress } }) {
   const { getErrorText } = useLocale();
+  const { nextLevel } = useCabinet();
   const { data, error, reload } = useApi(`/courses/${course._id}`);
 
   if (error) {
@@ -102,11 +113,40 @@ function CourseLessons({ current: { course, progress } }) {
   if (!data) {
     return <Loader />;
   }
+  const isDone = isLastLessonDone(progress, data.lessons);
+  return (
+    <>
+      <LessonStairs
+        lessons={data.lessons}
+        progress={progress}
+        hero={getCategoryHero(course.category?.slug)}
+      />
+      <NextSection course={course} next={nextLevel} isDone={isDone}>
+        {(nextCourse) => <NextStairs course={nextCourse} isDone={isDone} />}
+      </NextSection>
+    </>
+  );
+}
+
+// Уроки следующего уровня. Если его уже начали (через выбор уровня), показываем настоящий прогресс.
+// Если нет, после последнего урока этого уровня открыт только первый
+function NextStairs({ course, isDone }) {
+  const { courses } = useCabinet();
+  const { isOpening, openLevel } = useOpenLevel();
+  const started = courses.data.find((item) => item.course._id === course._id);
+  const firstId = isDone ? course.lessons[0]._id : null;
+  const progress = started?.progress ?? {
+    completedLessons: [],
+    nextLessonId: firstId,
+    openLessonIds: firstId ? [firstId] : [],
+  };
+
   return (
     <LessonStairs
-      lessons={data.lessons}
+      lessons={course.lessons}
       progress={progress}
       hero={getCategoryHero(course.category?.slug)}
+      onOpen={started ? undefined : () => !isOpening && openLevel(course._id)}
     />
   );
 }

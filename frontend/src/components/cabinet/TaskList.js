@@ -5,6 +5,7 @@ import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
 import { isChess } from '@/lib/chess/isChess';
+import { ContinueButton } from './ContinueButton';
 import { NavIcon } from './navIcons';
 import { PageState } from './PageState';
 import styles from './TaskList.module.css';
@@ -15,8 +16,6 @@ export function TaskList() {
   const { ui } = locale;
   const t = ui.cabinet.tasks;
   const { tasks, current } = useCabinet();
-  // Тест лежит в уроке, поэтому ведём сразу в следующий урок
-  const nextLessonId = current?.course.status === 'published' && current.progress.nextLessonId;
   // В курсе шахмат задача дня стоит первой на вкладке «Задачи», у остальных — на своей странице
   const puzzleHref = isChess(current?.course) ? '/learn?tab=puzzles' : '/learn/chess';
 
@@ -28,9 +27,8 @@ export function TaskList() {
             <DailyButton amount={daily.amount} />
           </Task>
           <Task icon="learn" title={t.test} text={t.testReward} isDone={test.isDone}>
-            <Button variant="plain" href={nextLessonId ? `/lessons/${nextLessonId}` : '/learn'}>
-              {t.start}
-            </Button>
+            {/* Тест лежит в уроке, поэтому ведём сразу в следующий урок */}
+            <ContinueButton variant="plain">{t.start}</ContinueButton>
           </Task>
           <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount, locale)} isDone={puzzle.isDone}>
             <Button variant="plain" href={puzzleHref}>

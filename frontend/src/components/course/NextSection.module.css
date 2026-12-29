@@ -1,0 +1,46 @@
+.section {
+  margin-top: 34px;
+}
+
+.title {
+  font-size: clamp(21px, 2.6vw, 28px);
+  overflow-wrap: anywhere;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px clamp(16px, 3vw, 26px);
+  border: 2px solid var(--line);
+  border-radius: 26px;
+  background: var(--tint);
+}
+
+.card > div {
+  min-width: 0;
+}
+
+.card p {
+  margin-bottom: 12px;
+  color: var(--soft);
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.done {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+}
+
+.done p {
+  color: var(--ink);
+}
+
+.hero {
+  flex: none;
+  width: clamp(72px, 20vw, 100px);
+}
