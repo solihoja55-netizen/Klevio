@@ -5,7 +5,11 @@ import { getTestSummary } from '../services/testService.js';
 import { getStudentTitle, getTranslation, translate } from '../utils/translations.js';
 
 export async function enroll(req, res) {
-  const { progress, created } = await progressService.enroll(req.user._id, req.params.id);
+  const { progress, created } = await progressService.enroll(
+    req.user._id,
+    req.params.id,
+    req.body.startLesson,
+  );
   res.status(created ? 201 : 200).json({ data: progress });
 }
 

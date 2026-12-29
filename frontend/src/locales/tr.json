@@ -389,6 +389,12 @@
     "lessonsSoon": "Kurs hazır olunca ders listesi burada görünecek.",
     "continue": "Devam et",
     "free": "Ücretsiz",
+    "startPoint": {
+      "title": "Hangi sınıftan başlamak istersiniz?",
+      "from": "{number}. dersten: {title}",
+      "hint": "Yalnızca bir kez seçebilirsiniz. Önceki dersler açık kalır, onları istediğiniz zaman yapabilirsiniz.",
+      "guest": "Bu sınıftan başlamak için giriş yapın veya hesap oluşturun."
+    },
     "path": {
       "section": "Bölüm {number} · {level} — {title}",
       "locked": "Önceki bölümün son dersinden sonra açılır.",
@@ -759,6 +765,7 @@
     },
     "learn": {
       "first": "Her şey hazır, ilk dersten başlayalım!",
+      "fromLesson": "Her şey hazır, {number}. dersten başlayalım!",
       "finished": "Kurs tamamlandı! Dersleri tekrar edebilirsiniz.",
       "done": "Tamamlandı, tekrar edilebilir",
       "now": "Derse başla",
@@ -1048,6 +1055,7 @@
     "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
     "COURSE_NOT_AVAILABLE": "Kurs henüz açık değil",
     "COURSE_NOT_STARTED": "Önce kursa başlayın",
+    "START_ALREADY_CHOSEN": "Bu kursa zaten başladınız, artık sınıf seçilemez",
     "LESSON_LOCKED": "Önce önceki dersi tamamlayın",
     "TEST_REQUIRED": "Bu dersi tamamlamak için testi geçin",
     "PUZZLE_CHANGED": "Yeni bir gün başladı ve problem değişti",
@@ -1161,6 +1169,14 @@
     "Linux": "Linux",
     "Компьютерные сети": "Bilgisayar ağları",
     "TypeScript": "TypeScript",
+    "1–4 класс": "1–4. sınıf",
+    "5 класс": "5. sınıf",
+    "6 класс": "6. sınıf",
+    "7 класс": "7. sınıf",
+    "8 класс": "8. sınıf",
+    "9 класс": "9. sınıf",
+    "10 класс": "10. sınıf",
+    "11 класс": "11. sınıf",
     "Физика": "Fizik",
     "Химия": "Kimya",
     "Биология": "Biyoloji",

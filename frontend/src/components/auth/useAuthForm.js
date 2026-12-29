@@ -11,9 +11,9 @@ const JOY_MS = 1200; // столько герой радуется, прежде
 
 // Вошли с выбранным курсом: начинаем его и возвращаем страницу, которую открыть.
 // Аккаунт уже есть, поэтому неудача здесь не ошибка формы: на странице курса его можно начать снова
-async function startCourse(courseId) {
+async function startCourse(courseId, startLesson) {
   try {
-    await api('POST', `/courses/${courseId}/enroll`);
+    await api('POST', `/courses/${courseId}/enroll`, startLesson ? { startLesson } : undefined);
     saveCurrentCourse(getSessionUserId(), courseId);
     return '/learn';
   } catch {
@@ -21,10 +21,11 @@ async function startCourse(courseId) {
   }
 }
 
-// Общая логика входа и регистрации. courseId — курс, который выбрали до входа.
+// Общая логика входа и регистрации. courseId — курс, который выбрали до входа,
+// startLesson — номер урока, если выбрали и класс.
 // nextPath — страница, с которой пришли. Её нет: ученика ведём в кабинет, админа в админ-панель
 // stage: idle (заполняют), sending (ждём ответ), error, success
-export function useAuthForm({ send, nextPath, courseId }) {
+export function useAuthForm({ send, nextPath, courseId, startLesson }) {
   const { user, status } = useAuth();
   const router = useRouter();
   const formRef = useRef(null);
@@ -71,7 +72,7 @@ export function useAuthForm({ send, nextPath, courseId }) {
       return;
     }
     if (courseId) {
-      setCoursePath(await startCourse(courseId));
+      setCoursePath(await startCourse(courseId, startLesson));
     }
     setStage('success');
   }

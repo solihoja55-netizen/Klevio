@@ -31,9 +31,15 @@ export function getCourseId(value) {
   return /^[0-9a-f]{24}$/i.test(value) ? value : null;
 }
 
-// Вход или регистрация с уже выбранным курсом: после них он начнётся сам
-export function withCourse(href, courseId) {
-  return `${href}?course=${courseId}`;
+// Номер урока из ссылки ?start=... Можно ли с него начать, проверит сервер
+export function getStartLesson(value) {
+  return /^[1-9]\d{0,2}$/.test(value) ? Number(value) : null;
+}
+
+// Вход или регистрация с уже выбранным курсом: после них он начнётся сам.
+// startLesson — номер урока, если гость выбрал класс
+export function withCourse(href, courseId, startLesson) {
+  return `${href}?course=${courseId}${startLesson ? `&start=${startLesson}` : ''}`;
 }
 
 // Добавляет адрес возврата к ссылке на вход или регистрацию

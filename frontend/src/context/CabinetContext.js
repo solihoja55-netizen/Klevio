@@ -36,10 +36,15 @@ export function CabinetProvider({ user, children }) {
   const refreshTasks = tasks.refresh;
 
   // Курс, который уже начат, сервер второй раз не создаёт и прогресс не меняет.
-  // Возвращает прогресс: в нём урок, с которого продолжать
+  // Возвращает прогресс: в нём урок, с которого продолжать.
+  // startLesson — номер урока, если ученик выбрал, с какого класса начать
   const startCourse = useCallback(
-    async (courseId) => {
-      const { data } = await api('POST', `/courses/${courseId}/enroll`);
+    async (courseId, startLesson) => {
+      const { data } = await api(
+        'POST',
+        `/courses/${courseId}/enroll`,
+        startLesson ? { startLesson } : undefined,
+      );
       await refreshCourses(); // сначала список: иначе на миг откроется другой курс
       selectCourse(courseId);
       return data;

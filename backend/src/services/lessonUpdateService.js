@@ -52,8 +52,8 @@ function isEdited({ lesson, test, assignments, hash }) {
   );
 }
 
-// Уроки, с которыми ученики уже что-то делали: прошли, начинали тест, сдали работу,
-// написали заметку или добавили в избранное. Такой урок удалять нельзя
+// Уроки, с которыми ученики уже что-то делали: прошли, начали с них курс, начинали тест,
+// сдали работу, написали заметку или добавили в избранное. Такой урок удалять нельзя
 async function findUsedLessons(items) {
   const ids = items.map(({ lesson }) => lesson._id);
   const assignments = items.flatMap((item) => item.assignments);
@@ -63,6 +63,7 @@ async function findUsedLessons(items) {
 
   const used = [
     ...(await Progress.distinct('completedLessons', { completedLessons: inList(ids) })),
+    ...(await Progress.distinct('startLesson', { startLesson: inList(ids) })),
     ...(await TestAttempt.distinct('lessonId', { lessonId: inList(ids) })),
     ...(await Note.distinct('lessonId', { lessonId: inList(ids) })),
     ...(await User.distinct('favoriteLessons', { favoriteLessons: inList(ids) })),

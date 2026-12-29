@@ -6,6 +6,39 @@ const track = z.enum(TRACK_CODES, `track: ${TRACK_CODES.join(', ')}`);
 const level = z.enum(ALL_LEVELS, `level: ${ALL_LEVELS.join(', ')}`);
 const status = z.enum(COURSE_STATUSES, `status: ${COURSE_STATUSES.join(', ')}`);
 
+const MAX_LESSON = 500;
+
+// Номер урока, с которого можно начать. Есть ли такой урок в курсе, проверяет courseService
+const startLesson = z
+  .int('Номер урока должен быть целым числом')
+  .min(1, 'Номер урока не меньше 1')
+  .max(MAX_LESSON, `Номер урока не больше ${MAX_LESSON}`);
+
+const startPoints = z
+  .array(
+    z.object({
+      label: z
+        .string('Укажите класс')
+        .trim()
+        .min(1, 'Укажите класс')
+        .max(50, 'Класс не длиннее 50 символов'),
+      lesson: startLesson,
+    }),
+    'startPoints должен быть списком',
+  )
+  .max(12, 'Не больше 12 классов')
+  .refine(
+    (points) => new Set(points.map(({ lesson }) => lesson)).size === points.length,
+    'Номера уроков не должны повторяться',
+  )
+  .transform((points) => points.toSorted((a, b) => a.lesson - b.lesson));
+
+// Старт курса: тела у запроса может и не быть
+export const enrollSchema = z.preprocess(
+  (body) => body ?? {},
+  z.object({ startLesson: startLesson.optional() }, NOT_JSON),
+);
+
 // country и flag не принимаем: сервер сам ставит их по track.
 // Подходит ли уровень к track, проверяет courseService
 export const createCourseSchema = z.object(
@@ -39,6 +72,7 @@ export const createCourseSchema = z.object(
     track: track.nullable().optional(),
     level,
     status: status.optional(),
+    startPoints: startPoints.optional(),
   },
   NOT_JSON,
 );

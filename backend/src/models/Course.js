@@ -4,6 +4,12 @@ import { addTranslations } from '../utils/translations.js';
 
 const { Schema } = mongoose;
 
+// С какого урока начать: «9 класс» → 41. Номер урока считается с 1, как его видит ученик
+const startPointSchema = new Schema(
+  { label: { type: String, required: true }, lesson: { type: Number, required: true } },
+  { _id: false },
+);
+
 const courseSchema = new Schema(
   {
     categoryId: { type: Schema.Types.ObjectId, ref: 'Category', required: true, index: true },
@@ -20,6 +26,8 @@ const courseSchema = new Schema(
     // Есть только у языковых курсов, заполняет courseService
     country: { type: String, default: null },
     flag: { type: String, default: null },
+    // Пустой список — курс начинают только с первого урока
+    startPoints: { type: [startPointSchema], default: [] },
   },
   { timestamps: true, toJSON: { versionKey: false } },
 );

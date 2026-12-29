@@ -106,6 +106,16 @@ async function removeLesson(id) {
     { courseId: lesson.courseId, completedLessons: lesson._id },
     { $pull: { completedLessons: lesson._id } },
   );
+  // С этого урока кто-то начал курс: теперь его начало — следующий урок
+  const next = await Lesson.findOne({
+    courseId: lesson.courseId,
+    order: mongoose.trusted({ $gte: lesson.order }),
+    ...notArchived(),
+  }).sort({ order: 1, _id: 1 });
+  await Progress.updateMany(
+    { courseId: lesson.courseId, startLesson: lesson._id },
+    { startLesson: next?._id ?? null },
+  );
   await User.updateMany(
     { favoriteLessons: lesson._id },
     { $pull: { favoriteLessons: lesson._id } },

@@ -389,6 +389,12 @@
     "lessonsSoon": "The list of lessons will appear when the course is ready.",
     "continue": "Continue",
     "free": "Free",
+    "startPoint": {
+      "title": "Which grade do you want to start from?",
+      "from": "From lesson {number}: {title}",
+      "hint": "You can choose only once. The lessons before it stay open, and you can take them at any time.",
+      "guest": "Log in or create an account to start from this grade."
+    },
     "path": {
       "section": "Section {number} · {level} — {title}",
       "locked": "Opens after the last lesson of the previous section.",
@@ -759,6 +765,7 @@
     },
     "learn": {
       "first": "Everything is ready, let’s start with the first lesson!",
+      "fromLesson": "Everything is ready, let’s start with lesson {number}!",
       "finished": "Course completed! You can repeat the lessons.",
       "done": "Completed, you can repeat it",
       "now": "Start the lesson",
@@ -1048,6 +1055,7 @@
     "LAST_LESSON": "This is the last lesson of a published course, it cannot be deleted",
     "COURSE_NOT_AVAILABLE": "This course is not open yet",
     "COURSE_NOT_STARTED": "Start the course first",
+    "START_ALREADY_CHOSEN": "You have already started this course, so the grade can no longer be chosen",
     "LESSON_LOCKED": "Complete the previous lesson first",
     "TEST_REQUIRED": "Pass the test to complete this lesson",
     "PUZZLE_CHANGED": "A new day has begun and the puzzle has changed",
@@ -1161,6 +1169,14 @@
     "Linux": "Linux",
     "Компьютерные сети": "Computer networks",
     "TypeScript": "TypeScript",
+    "1–4 класс": "Grades 1–4",
+    "5 класс": "Grade 5",
+    "6 класс": "Grade 6",
+    "7 класс": "Grade 7",
+    "8 класс": "Grade 8",
+    "9 класс": "Grade 9",
+    "10 класс": "Grade 10",
+    "11 класс": "Grade 11",
     "Физика": "Physics",
     "Химия": "Chemistry",
     "Биология": "Biology",

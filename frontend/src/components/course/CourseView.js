@@ -1,15 +1,18 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Loader } from '@/components/ui/Loader';
 import { Section } from '@/components/ui/Section';
+import { useAuth } from '@/context/AuthContext';
 import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useCourseProgress } from '@/hooks/useCourseProgress';
 import { useNextLevel } from '@/hooks/useNextLevel';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { saveCurrentCourse } from '@/lib/currentCourse';
 import { isLastLessonDone } from '@/lib/progress';
 import { GuestSteps } from '@/components/layout/GuestSteps';
 import { BackLink } from './BackLink';
@@ -20,6 +23,7 @@ import styles from './CourseView.module.css';
 import { FirstLessons, LessonList } from './FirstLessons';
 import { Flag, hasFlag } from './Flag';
 import { NextSection } from './NextSection';
+import { StartPicker } from './StartPicker';
 import { getSubjectHref } from './subjects';
 
 export function CourseView({ id }) {
@@ -68,14 +72,31 @@ function getBack({ category, track, subject }, locale) {
   return { href: `/categories/${category.slug}${query}`, text: getName(category.name) };
 }
 
+// Предлагаем класс, пока курс не начат. Начат, но ни один урок не пройден и класс не выбран — тоже
+function canPickStart(course, { stage, progress }) {
+  if (course.status !== 'published' || !course.startPoints?.length) {
+    return false;
+  }
+  return stage === 'started' ? progress.canChooseStart : ['guest', 'new', 'starting'].includes(stage);
+}
+
 function CourseContent({ course }) {
   const locale = useLocale();
   const { getName } = locale;
   const enrollment = useCourseProgress(course);
   const next = useNextLevel(course);
+  const { user } = useAuth();
+  const router = useRouter();
   const back = getBack(course, locale);
   const isDone =
     enrollment.stage === 'started' && isLastLessonDone(enrollment.progress, course.lessons);
+
+  async function startFrom(lesson) {
+    if (await enrollment.start(lesson)) {
+      saveCurrentCourse(user._id, course._id);
+      router.push('/learn');
+    }
+  }
 
   return (
     <Section>
@@ -96,7 +117,22 @@ function CourseContent({ course }) {
             {course.description && <p>{course.description}</p>}
           </CourseCardBig>
           <div className={styles.action}>
-            <CourseAction course={course} enrollment={enrollment} next={next} backHref={back.href} />
+            {canPickStart(course, enrollment) ? (
+              <StartPicker
+                course={course}
+                isGuest={enrollment.stage === 'guest'}
+                isSending={enrollment.stage === 'starting'}
+                error={enrollment.startError}
+                onStart={startFrom}
+              />
+            ) : (
+              <CourseAction
+                course={course}
+                enrollment={enrollment}
+                next={next}
+                backHref={back.href}
+              />
+            )}
           </div>
         </div>
         <div>

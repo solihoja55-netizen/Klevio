@@ -29,14 +29,22 @@ export function useCourseProgress(course) {
     };
   }, [userId, isOpen, course._id, attempt]);
 
-  // true, если курс начат
-  async function start() {
+  // true, если курс начат. startLesson — номер урока, с которого начать (необязательно)
+  async function start(startLesson) {
     setState({ stage: 'starting' });
     try {
-      const { data } = await api('POST', `/courses/${course._id}/enroll`);
+      const { data } = await api(
+        'POST',
+        `/courses/${course._id}/enroll`,
+        startLesson ? { startLesson } : undefined,
+      );
       setState({ stage: 'started', progress: data });
       return true;
     } catch (error) {
+      if (error.code === 'START_ALREADY_CHOSEN') {
+        setAttempt((count) => count + 1); // класс выбрали в другой вкладке: показываем прогресс
+        return false;
+      }
       setState({ stage: 'new', startError: error });
       return false;
     }

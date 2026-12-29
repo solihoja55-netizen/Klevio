@@ -1,0 +1,35 @@
+.picker {
+  margin-bottom: 26px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.point {
+  min-height: 66px;
+}
+
+.hint {
+  margin: 14px 0;
+  color: var(--soft);
+}
+
+.guest {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.problem {
+  margin-top: 12px;
+  color: var(--bad);
+  font-weight: 700;
+}

@@ -389,6 +389,12 @@
     "lessonsSoon": "Darslar ro‘yxati kurs tayyor bo‘lganda chiqadi.",
     "continue": "Davom etish",
     "free": "Bepul",
+    "startPoint": {
+      "title": "Qaysi sinfdan boshlaysiz?",
+      "from": "{number}-darsdan: {title}",
+      "hint": "Faqat bir marta tanlash mumkin. Undan oldingi darslar ochiq qoladi: ularni istalgan vaqtda o‘tish mumkin.",
+      "guest": "Shu sinfdan boshlash uchun kiring yoki hisob yarating."
+    },
     "path": {
       "section": "{number}-bo‘lim · {level} — {title}",
       "locked": "Oldingi bo‘limning oxirgi darsidan keyin ochiladi.",
@@ -759,6 +765,7 @@
     },
     "learn": {
       "first": "Hammasi tayyor, birinchi darsdan boshlaymiz!",
+      "fromLesson": "Hammasi tayyor, {number}-darsdan boshlaymiz!",
       "finished": "Kurs tugadi! Darslarni takrorlash mumkin.",
       "done": "O‘tilgan, takrorlash mumkin",
       "now": "Darsni boshlash",
@@ -1048,6 +1055,7 @@
     "LAST_LESSON": "Bu ochiq kursning oxirgi darsi, uni o‘chirib bo‘lmaydi",
     "COURSE_NOT_AVAILABLE": "Kurs hali ochilmagan",
     "COURSE_NOT_STARTED": "Avval kursni boshlang",
+    "START_ALREADY_CHOSEN": "Siz bu kursni boshlagansiz, sinfni endi tanlab bo‘lmaydi",
     "LESSON_LOCKED": "Avval oldingi darsdan o‘ting",
     "TEST_REQUIRED": "Bu darsdan o‘tish uchun testni topshiring",
     "PUZZLE_CHANGED": "Yangi kun boshlandi va masala almashdi",
@@ -1161,6 +1169,14 @@
     "Linux": "Linux",
     "Компьютерные сети": "Kompyuter tarmoqlari",
     "TypeScript": "TypeScript",
+    "1–4 класс": "1–4-sinf",
+    "5 класс": "5-sinf",
+    "6 класс": "6-sinf",
+    "7 класс": "7-sinf",
+    "8 класс": "8-sinf",
+    "9 класс": "9-sinf",
+    "10 класс": "10-sinf",
+    "11 класс": "11-sinf",
     "Физика": "Fizika",
     "Химия": "Kimyo",
     "Биология": "Biologiya",
