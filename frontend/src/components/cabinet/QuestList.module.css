@@ -1,0 +1,38 @@
+.list {
+  margin: 0;
+  padding: 0;
+}
+
+.bonus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+}
+
+.done {
+  border-style: solid;
+}
+
+.icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.title {
+  flex: 1 1 110px;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.next {
+  margin: 10px 0 0;
+  color: var(--soft);
+  font-size: 15px;
+}

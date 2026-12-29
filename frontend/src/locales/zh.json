@@ -1228,12 +1228,10 @@
     },
     "waiting": "在等你",
     "tasks": {
-      "text": "每天更新。总共最多可获得10",
+      "text": "每天都有新任务，钻石会自动到账。",
       "daily": "今天来访",
-      "test": "通过一次测验",
       "puzzle": "解出今日棋题",
       "reward": "奖励：{diamonds}",
-      "testReward": "最多5颗钻石",
       "done": "已完成",
       "claim": "领取",
       "start": "开始",
@@ -1377,6 +1375,37 @@
       "puzzleHint": "要走的棋子：{piece}。"
     }
   },
+  "quests": {
+    "bonus": "完成今日全部任务的奖励",
+    "next": "{hours} 小时 {minutes} 分钟后更新任务",
+    "course": "课程任务",
+    "courseText": "只计算本课程的学习。",
+    "also": "今天还有",
+    "example": "每日任务示例",
+    "exampleText": "登录后即可领取自己的任务并收集钻石。",
+    "completed": "任务完成！+{diamonds}",
+    "empty": "今天没有任务。开始新课程后就会出现。",
+    "progress": "已完成 {done}/{total}",
+    "texts": {
+      "lessons": "完成新课节：{count}",
+      "tests": "通过测试：{count}",
+      "correct": "答对测试题：{count}",
+      "perfect": "零错误通过测试：{count}",
+      "almost": "最多错一题通过测试：{count}",
+      "repeat": "复习学过的课节并再次通过测试：{count}",
+      "improve": "提高以前的测试成绩：{count}",
+      "words": "学习新课节中的单词：{count}",
+      "control": "通过阶段测试或期末测试：{count}",
+      "row": "在一次测试中连续答对：{count}",
+      "diamonds": "通过测试获得钻石：{count}",
+      "courses": "在不同课程中完成课节：{count}",
+      "newCategory": "在新的分类中完成课节：{count}",
+      "streak": "连续学习多天：{count}",
+      "correctLanguage": "答对单词和语法题：{count}",
+      "correctMath": "正确解题：{count}",
+      "lessonsIt": "完成编程和 IT 课节：{count}"
+    }
+  },
   "profile": {
     "balance": "余额：{count}",
     "earned": "累计获得：{count}",
@@ -1396,7 +1425,10 @@
       "purchase": "购买",
       "puzzle": "每日棋题",
       "admin": "余额变动",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "每日任务",
+      "courseQuest": "课程任务",
+      "questBonus": "完成今日全部任务的奖励"
     },
     "reasonsWithTitle": {
       "test": "测验：{title}",

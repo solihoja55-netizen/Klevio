@@ -1232,12 +1232,10 @@
     },
     "waiting": "sizi gözləyir",
     "tasks": {
-      "text": "Hər gün yenilənir. Birlikdə qazanmaq olar, ən çoxu: 10",
+      "text": "Hər gün yeni tapşırıqlar. Almazlar özü əlavə olunur.",
       "daily": "Bu gün sayta gir",
-      "test": "Bir testdən keç",
       "puzzle": "Günün tapşırığını həll et",
       "reward": "Mükafat: {diamonds}",
-      "testReward": "5 almazadək",
       "done": "Hazırdır",
       "claim": "Götür",
       "start": "Başla",
@@ -1382,6 +1380,37 @@
       "puzzleHint": "Gedən fiqur: {piece}."
     }
   },
+  "quests": {
+    "bonus": "Günün bütün tapşırıqlarına görə bonus",
+    "next": "Yeni tapşırıqlar {hours} saat {minutes} dəqiqədən sonra",
+    "course": "Kurs tapşırığı",
+    "courseText": "Yalnız bu kursdakı məşğələlər sayılır.",
+    "also": "Bu gün həm də",
+    "example": "Günün tapşırıqlarına nümunə",
+    "exampleText": "Öz tapşırıqlarınızı almaq və almaz toplamaq üçün daxil olun.",
+    "completed": "Tapşırıq yerinə yetirildi! +{diamonds}",
+    "empty": "Bu gün tapşırıq yoxdur. Yeni kursa başlayın, onlar görünəcək.",
+    "progress": "{total} tapşırıqdan {done} hazırdır",
+    "texts": {
+      "lessons": "Yeni dərsləri keçin: {count}",
+      "tests": "Testləri verin: {count}",
+      "correct": "Test suallarına düzgün cavab verin: {count}",
+      "perfect": "Testləri səhvsiz verin: {count}",
+      "almost": "Testləri ən çoxu bir səhvlə verin: {count}",
+      "repeat": "Keçilmiş dərsləri təkrarlayıb testini yenidən verin: {count}",
+      "improve": "Testlərdə əvvəlki nəticənizi yaxşılaşdırın: {count}",
+      "words": "Yeni dərslərdəki sözləri öyrənin: {count}",
+      "control": "Yoxlama və ya yekun testlərini verin: {count}",
+      "row": "Bir testdə ardıcıl düzgün cavab verin: {count}",
+      "diamonds": "Testlərə görə almaz qazanın: {count}",
+      "courses": "Müxtəlif kurslarda dərs keçin: {count}",
+      "newCategory": "Sizin üçün yeni bölmədə dərs keçin: {count}",
+      "streak": "Bir neçə gün ardıcıl məşğul olun: {count}",
+      "correctLanguage": "Söz və qrammatika suallarına düzgün cavab verin: {count}",
+      "correctMath": "Məsələləri düzgün həll edin: {count}",
+      "lessonsIt": "Proqramlaşdırma və İT dərslərini keçin: {count}"
+    }
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Cəmi qazanılıb: {count}",
@@ -1401,7 +1430,10 @@
       "purchase": "Alış",
       "puzzle": "Günün şahmat tapşırığı",
       "admin": "Balansın dəyişməsi",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "Günün tapşırığı",
+      "courseQuest": "Kurs tapşırığı",
+      "questBonus": "Günün bütün tapşırıqlarına görə bonus"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

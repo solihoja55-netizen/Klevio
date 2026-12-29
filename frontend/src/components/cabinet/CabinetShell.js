@@ -8,6 +8,7 @@ import { UserAvatar } from '@/components/character/UserAvatar';
 import { LocaleButton } from '@/components/layout/LocaleButton';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Diamond } from '@/components/ui/Diamond';
+import { Section } from '@/components/ui/Section';
 import { useAuth } from '@/context/AuthContext';
 import { CabinetProvider, useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
@@ -15,6 +16,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { CabinetNav } from './CabinetNav';
 import styles from './CabinetShell.module.css';
 import { CourseDialog } from './CourseDialog';
+import { QuestExample } from './QuestExample';
 
 // Кабинет только для вошедших. Гость видит обычный сайт и объяснение
 export function CabinetShell({ children }) {
@@ -27,6 +29,11 @@ export function CabinetShell({ children }) {
     return (
       <SiteFrame>
         <GuestNotice title={t.guestTitle} path={pathname} />
+        {status === 'guest' && pathname === '/learn/tasks' && (
+          <Section>
+            <QuestExample />
+          </Section>
+        )}
       </SiteFrame>
     );
   }

@@ -5,6 +5,7 @@ import { Progress } from '../models/Progress.js';
 import { Test } from '../models/Test.js';
 import { AppError } from '../utils/AppError.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { runInTransaction } from '../utils/runInTransaction.js';
 import { getStudentTitle, getTranslation, titleFields } from '../utils/translations.js';
 import {
   findVisibleCourse,
@@ -13,13 +14,14 @@ import {
   visibleToStudents,
   withCategories,
 } from './courseService.js';
+import { recordStudy } from './studyService.js';
 
 // Что открыто ученику. lessons — все уроки курса по порядку, вместе с архивными.
 // Открыты пройденные уроки, все уроки перед самым дальним пройденным и один следующий после него.
 // Поэтому новые уроки в начале курса не закрывают дорогу дальше.
 // Ученик начал не с первого урока — открыто всё до выбранного, а следующий — сам выбранный.
 // Архивный урок тоже показывает, докуда ученик дошёл, но сам не открыт
-function findOpenLessons(progress, lessons) {
+export function findOpenLessons(progress, lessons) {
   const isDone = (lesson) => isLessonCompleted(progress, lesson._id);
   const start = lessons.findIndex(({ _id }) => _id.equals(progress.startLesson));
   const last = Math.max(lessons.findLastIndex(isDone), start - 1);
@@ -244,14 +246,18 @@ export async function completeLesson(progressId, lessonId) {
     throw new AppError(409, 'TEST_REQUIRED', 'Чтобы пройти этот урок, сдайте тест');
   }
 
-  // $addToSet добавляет id, только если его ещё нет. Это одна операция в базе,
-  // поэтому два одновременных нажатия не создадут копию
-  const progress = await Progress.findByIdAndUpdate(
-    progressId,
-    { $addToSet: { completedLessons: lessonId } },
-    { returnDocument: 'after' },
-  );
-  return withPercent(progress);
+  // Урок ещё не отмечен — условие запроса, поэтому из двух одновременных нажатий
+  // в журнал учёбы попадёт только одно
+  await runInTransaction(async () => {
+    const progress = await Progress.findOneAndUpdate(
+      { _id: progressId, completedLessons: mongoose.trusted({ $ne: lessonId }) },
+      { $push: { completedLessons: lessonId } },
+    );
+    if (progress) {
+      await recordStudy({ userId: progress.userId, lessonId, isNew: true });
+    }
+  });
+  return withPercent(await Progress.findById(progressId));
 }
 
 export async function getCourseProgress(userId, courseId) {

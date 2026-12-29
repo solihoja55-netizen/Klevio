@@ -14,6 +14,7 @@ import { useNextLevel } from '@/hooks/useNextLevel';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { saveCurrentCourse } from '@/lib/currentCourse';
 import { isLastLessonDone } from '@/lib/progress';
+import { CourseQuest } from '@/components/cabinet/CourseQuest';
 import { GuestSteps } from '@/components/layout/GuestSteps';
 import { BackLink } from './BackLink';
 import { getCategoryHero } from './categoryHeroes';
@@ -134,6 +135,11 @@ function CourseContent({ course }) {
               />
             )}
           </div>
+          {enrollment.stage === 'started' && (
+            <div className={styles.action}>
+              <CourseQuest courseId={course._id} />
+            </div>
+          )}
         </div>
         <div>
           <FirstLessons

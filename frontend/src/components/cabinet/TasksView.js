@@ -1,25 +1,27 @@
 'use client';
 
-import { Diamond } from '@/components/ui/Diamond';
+import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import styles from './Cards.module.css';
+import { ContinueButton } from './ContinueButton';
+import { CourseQuest } from './CourseQuest';
 import { Panel } from './Panel';
 import { TaskList } from './TaskList';
 
 export function TasksView() {
   const { ui } = useLocale();
   const t = ui.cabinet.tasks;
+  const { current } = useCabinet();
   return (
     <>
       <h1>{ui.cabinet.nav.tasks}</h1>
-      <p className={styles.place}>
-        {t.text} <Diamond />
-        <span className="visually-hidden">{ui.header.diamonds}</span>
-      </p>
+      <p className={styles.place}>{t.text}</p>
       <div className={styles.cards}>
         <Panel>
           <TaskList />
         </Panel>
+        {current && <CourseQuest courseId={current.course._id} />}
+        <ContinueButton>{t.start}</ContinueButton>
       </div>
     </>
   );

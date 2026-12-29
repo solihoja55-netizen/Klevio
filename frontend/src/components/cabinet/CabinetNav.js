@@ -35,8 +35,9 @@ function getCounts(tasks) {
   if (!tasks) {
     return {};
   }
-  const { daily, test, puzzle, homework } = tasks;
-  return { tasks: [daily, test, puzzle].filter(({ isDone }) => !isDone).length, homework };
+  const { quests, daily, puzzle, homework } = tasks;
+  const list = [...(quests?.quests ?? []), daily, puzzle];
+  return { tasks: list.filter(({ isDone }) => !isDone).length, homework };
 }
 
 // Меню: на компьютере слева, на телефоне внизу

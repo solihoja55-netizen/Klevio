@@ -1232,12 +1232,10 @@
     },
     "waiting": "size garaşýar",
     "tasks": {
-      "text": "Her gün täzelenýär. Jemi näçe alyp bolýar: 10",
+      "text": "Her gün täze ýumuşlar. Almazlar özi goşulýar.",
       "daily": "Şu gün gir",
-      "test": "Bir test tabşyr",
       "puzzle": "Günüň meselesini çöz",
       "reward": "Baýrak: {diamonds}",
-      "testReward": "5 almaza çenli",
       "done": "Taýýar",
       "claim": "Al",
       "start": "Başla",
@@ -1382,6 +1380,37 @@
       "puzzleHint": "Göçýän figura: {piece}."
     }
   },
+  "quests": {
+    "bonus": "Günüň ähli ýumuşlary üçin bonus",
+    "next": "Täze ýumuşlar {hours} sagat {minutes} minutdan",
+    "course": "Kurs kwesti",
+    "courseText": "Diňe şu kursdaky sapaklar hasaba alynýar.",
+    "also": "Şu gün ýene",
+    "example": "Günüň ýumuşlaryna mysal",
+    "exampleText": "Öz ýumuşlaryňyzy almak we almaz toplamak üçin giriň.",
+    "completed": "Ýumuş ýerine ýetirildi! +{diamonds}",
+    "empty": "Şu gün ýumuş ýok. Täze kursa başlaň, olar peýda bolar.",
+    "progress": "{total} sanydan {done} ýerine ýetirildi",
+    "texts": {
+      "lessons": "Täze sapaklary geçiň: {count}",
+      "tests": "Testleri tabşyryň: {count}",
+      "correct": "Test soraglaryna dogry jogap beriň: {count}",
+      "perfect": "Testleri ýalňyşsyz tabşyryň: {count}",
+      "almost": "Testleri iň köp bir ýalňyş bilen tabşyryň: {count}",
+      "repeat": "Geçilen sapaklary gaýtalap, testini täzeden tabşyryň: {count}",
+      "improve": "Testlerdäki öňki netijäňizi gowulandyryň: {count}",
+      "words": "Täze sapaklardaky sözleri öwreniň: {count}",
+      "control": "Barlag ýa-da jemleýji testleri tabşyryň: {count}",
+      "row": "Bir testde yzygiderli dogry jogap beriň: {count}",
+      "diamonds": "Testler üçin almaz toplaň: {count}",
+      "courses": "Dürli kurslarda sapak geçiň: {count}",
+      "newCategory": "Siziň üçin täze bölümde sapak geçiň: {count}",
+      "streak": "Birnäçe gün yzygiderli okaň: {count}",
+      "correctLanguage": "Söz we grammatika soraglaryna dogry jogap beriň: {count}",
+      "correctMath": "Meseleleri dogry çözüň: {count}",
+      "lessonsIt": "Programmirleme we IT sapaklaryny geçiň: {count}"
+    }
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Jemi gazanyldy: {count}",
@@ -1401,7 +1430,10 @@
       "purchase": "Satyn alma",
       "puzzle": "Günüň küşt meselesi",
       "admin": "Balansyň üýtgemegi",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "Günüň ýumşy",
+      "courseQuest": "Kurs kwesti",
+      "questBonus": "Günüň ähli ýumuşlary üçin bonus"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

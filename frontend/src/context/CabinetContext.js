@@ -1,11 +1,13 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { useNextLevel } from '@/hooks/useNextLevel';
 import { api } from '@/lib/api';
 import { readCurrentCourse, saveCurrentCourse } from '@/lib/currentCourse';
+import { withTimeZone } from '@/lib/timeZone';
 
 const CabinetContext = createContext(null);
 const TOAST_MS = 3500;
@@ -14,7 +16,7 @@ const TOAST_MS = 3500;
 export function CabinetProvider({ user, children }) {
   const { refreshUser } = useAuth();
   const courses = useApi('/users/me/courses');
-  const tasks = useApi('/users/me/tasks'); // задания дня и сколько ждёт домашних работ
+  const tasks = useApi(withTimeZone('/users/me/tasks')); // задания дня и сколько ждёт домашних работ
   const [currentId, setCurrentId] = useState(() => readCurrentCourse(user._id));
   const [dialog, setDialog] = useState(null); // null, mine (мои курсы) или all (выбрать новый)
   const [toast, setToast] = useState(null);
@@ -75,6 +77,7 @@ export function CabinetProvider({ user, children }) {
     const timer = setTimeout(() => setToast(null), TOAST_MS);
     return () => clearTimeout(timer);
   }, [toast]);
+  useQuestToast(tasks.data?.quests?.quests, showToast);
 
   return (
     <CabinetContext
@@ -83,6 +86,24 @@ export function CabinetProvider({ user, children }) {
       {children}
     </CabinetContext>
   );
+}
+
+// Задание было не выполнено, а теперь выполнено: сообщаем о награде
+function useQuestToast(quests, showToast) {
+  const { ui, fill, plural } = useLocale();
+  const waiting = useRef([]); // id заданий, которые ещё не сделаны
+
+  useEffect(() => {
+    if (!quests) {
+      return;
+    }
+    const fresh = quests.filter(({ _id, isDone }) => isDone && waiting.current.includes(_id));
+    waiting.current = quests.filter(({ isDone }) => !isDone).map(({ _id }) => _id);
+    if (fresh.length > 0) {
+      const amount = fresh.reduce((sum, { reward }) => sum + reward, 0);
+      showToast(fill(ui.quests.completed, { diamonds: plural(amount, ui.diamondCount) }));
+    }
+  }, [quests]);
 }
 
 export function useCabinet() {

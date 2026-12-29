@@ -1232,12 +1232,10 @@
     },
     "waiting": "sizni kutmoqda",
     "tasks": {
-      "text": "Har kuni yangilanadi. Hammasidan 10 tagacha olish mumkin",
+      "text": "Har kuni yangi topshiriqlar. Olmoslar o‘zi qo‘shiladi.",
       "daily": "Bugun kirish",
-      "test": "Bitta test topshirish",
       "puzzle": "Kun masalasini yechish",
       "reward": "Mukofot: {diamonds}",
-      "testReward": "5 tagacha olmos",
       "done": "Tayyor",
       "claim": "Olish",
       "start": "Boshlash",
@@ -1382,6 +1380,37 @@
       "puzzleHint": "Yuradigan dona: {piece}."
     }
   },
+  "quests": {
+    "bonus": "Kunning barcha topshiriqlari uchun bonus",
+    "next": "Yangi topshiriqlar {hours} soat {minutes} daqiqadan keyin",
+    "course": "Kurs kvesti",
+    "courseText": "Faqat shu kursdagi mashg‘ulotlar hisoblanadi.",
+    "also": "Bugun yana",
+    "example": "Kun topshiriqlariga misol",
+    "exampleText": "O‘z topshiriqlaringizni olish va olmos yig‘ish uchun kiring.",
+    "completed": "Topshiriq bajarildi! +{diamonds}",
+    "empty": "Bugun topshiriq yo‘q. Yangi kursni boshlang, ular paydo bo‘ladi.",
+    "progress": "{total} tadan {done} tasi bajarildi",
+    "texts": {
+      "lessons": "Yangi darslarni o‘ting: {count}",
+      "tests": "Testlarni topshiring: {count}",
+      "correct": "Test savollariga to‘g‘ri javob bering: {count}",
+      "perfect": "Testlarni xatosiz topshiring: {count}",
+      "almost": "Testlarni ko‘pi bilan bitta xato bilan topshiring: {count}",
+      "repeat": "O‘tilgan darslarni takrorlab, testini qayta topshiring: {count}",
+      "improve": "Testlardagi oldingi natijangizni yaxshilang: {count}",
+      "words": "Yangi darslardagi so‘zlarni o‘rganing: {count}",
+      "control": "Nazorat yoki yakuniy testlarni topshiring: {count}",
+      "row": "Bitta testda ketma-ket to‘g‘ri javob bering: {count}",
+      "diamonds": "Testlar uchun olmos yig‘ing: {count}",
+      "courses": "Turli kurslarda dars o‘ting: {count}",
+      "newCategory": "Siz uchun yangi bo‘limda dars o‘ting: {count}",
+      "streak": "Ketma-ket bir necha kun shug‘ullaning: {count}",
+      "correctLanguage": "So‘z va grammatika savollariga to‘g‘ri javob bering: {count}",
+      "correctMath": "Masalalarni to‘g‘ri yeching: {count}",
+      "lessonsIt": "Dasturlash va IT darslarini o‘ting: {count}"
+    }
+  },
   "profile": {
     "balance": "Balansda {count}",
     "earned": "Jami ishlab topilgan: {count}",
@@ -1401,7 +1430,10 @@
       "purchase": "Xarid",
       "puzzle": "Kun shaxmat masalasi",
       "admin": "Balans o‘zgarishi",
-      "trainer": "Fikrlash trenajyori"
+      "trainer": "Fikrlash trenajyori",
+      "quest": "Kun topshirig‘i",
+      "courseQuest": "Kurs kvesti",
+      "questBonus": "Kunning barcha topshiriqlari uchun bonus"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

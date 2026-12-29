@@ -1232,12 +1232,10 @@
     },
     "waiting": "t’attend",
     "tasks": {
-      "text": "Elles changent chaque jour. Au total, tu peux gagner jusqu’à 10",
+      "text": "De nouvelles tâches chaque jour. Les diamants s’ajoutent tout seuls.",
       "daily": "Venir aujourd’hui",
-      "test": "Réussir un test",
       "puzzle": "Résoudre le problème du jour",
       "reward": "Récompense : {diamonds}",
-      "testReward": "Jusqu’à 5 diamants",
       "done": "Fait",
       "claim": "Récupérer",
       "start": "Commencer",
@@ -1382,6 +1380,37 @@
       "puzzleHint": "Pièce à jouer : {piece}."
     }
   },
+  "quests": {
+    "bonus": "Bonus pour toutes les tâches du jour",
+    "next": "Nouvelles tâches dans {hours} h {minutes} min",
+    "course": "Quête du cours",
+    "courseText": "Seul le travail dans ce cours compte.",
+    "also": "Encore aujourd’hui",
+    "example": "Exemple de tâches du jour",
+    "exampleText": "Connectez-vous pour recevoir vos tâches et gagner des diamants.",
+    "completed": "Tâche accomplie ! +{diamonds}",
+    "empty": "Pas de tâches aujourd’hui. Commencez un nouveau cours et elles apparaîtront.",
+    "progress": "{done} sur {total} fait",
+    "texts": {
+      "lessons": "Terminer de nouvelles leçons : {count}",
+      "tests": "Réussir des tests : {count}",
+      "correct": "Répondre juste aux questions des tests : {count}",
+      "perfect": "Réussir des tests sans faute : {count}",
+      "almost": "Réussir des tests avec une faute au maximum : {count}",
+      "repeat": "Revoir des leçons terminées et réussir à nouveau leurs tests : {count}",
+      "improve": "Améliorer vos anciens résultats aux tests : {count}",
+      "words": "Apprendre des mots dans de nouvelles leçons : {count}",
+      "control": "Réussir des contrôles ou des tests finaux : {count}",
+      "row": "Donner des réponses justes d’affilée dans un test : {count}",
+      "diamonds": "Gagner des diamants grâce aux tests : {count}",
+      "courses": "Terminer des leçons dans des cours différents : {count}",
+      "newCategory": "Terminer une leçon dans une section nouvelle pour vous : {count}",
+      "streak": "Étudier plusieurs jours de suite : {count}",
+      "correctLanguage": "Répondre juste aux questions de vocabulaire et de grammaire : {count}",
+      "correctMath": "Résoudre correctement des problèmes : {count}",
+      "lessonsIt": "Terminer des leçons de programmation et d’informatique : {count}"
+    }
+  },
   "profile": {
     "balance": "Solde : {count}",
     "earned": "Gagnés en tout : {count}",
@@ -1401,7 +1430,10 @@
       "purchase": "Achat",
       "puzzle": "Problème d’échecs du jour",
       "admin": "Modification du solde",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "Tâche du jour",
+      "courseQuest": "Quête du cours",
+      "questBonus": "Bonus pour toutes les tâches du jour"
     },
     "reasonsWithTitle": {
       "test": "Test : {title}",

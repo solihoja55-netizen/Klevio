@@ -1,4 +1,5 @@
 import * as puzzleService from '../services/puzzleService.js';
+import { getExampleQuests } from '../services/questService.js';
 import * as rewardService from '../services/rewardService.js';
 import * as trainerService from '../services/trainerService.js';
 import { getMyTasks as getTasks } from '../services/taskService.js';
@@ -23,8 +24,12 @@ export function listPuzzles(req, res) {
   res.json({ data: puzzleService.listTrainingPuzzles() });
 }
 
+export function listExampleQuests(req, res) {
+  res.json({ data: getExampleQuests() });
+}
+
 export async function getMyTasks(req, res) {
-  res.json({ data: await getTasks(req.user._id) });
+  res.json({ data: await getTasks(req.user._id, req.validQuery.tz) });
 }
 
 export async function getTrainers(req, res) {

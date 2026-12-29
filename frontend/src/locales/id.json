@@ -1228,12 +1228,10 @@
     },
     "waiting": "menunggumu",
     "tasks": {
-      "text": "Diperbarui setiap hari. Totalnya bisa dapat sampai 10",
+      "text": "Tugas baru setiap hari. Berlian ditambahkan otomatis.",
       "daily": "Masuk hari ini",
-      "test": "Lulus satu tes",
       "puzzle": "Pecahkan soal hari ini",
       "reward": "Hadiah: {diamonds}",
-      "testReward": "Sampai 5 berlian",
       "done": "Selesai",
       "claim": "Ambil",
       "start": "Mulai",
@@ -1377,6 +1375,37 @@
       "puzzleHint": "Bidak yang melangkah: {piece}."
     }
   },
+  "quests": {
+    "bonus": "Bonus untuk semua tugas harian",
+    "next": "Tugas baru dalam {hours} jam {minutes} menit",
+    "course": "Misi kursus",
+    "courseText": "Hanya belajar di kursus ini yang dihitung.",
+    "also": "Hari ini juga",
+    "example": "Contoh tugas harian",
+    "exampleText": "Masuk untuk mendapat tugas sendiri dan mengumpulkan berlian.",
+    "completed": "Tugas selesai! +{diamonds}",
+    "empty": "Tidak ada tugas hari ini. Mulai kursus baru dan tugas akan muncul.",
+    "progress": "Selesai {done} dari {total}",
+    "texts": {
+      "lessons": "Selesaikan pelajaran baru: {count}",
+      "tests": "Lulus tes: {count}",
+      "correct": "Jawab soal tes dengan benar: {count}",
+      "perfect": "Lulus tes tanpa kesalahan: {count}",
+      "almost": "Lulus tes dengan paling banyak satu kesalahan: {count}",
+      "repeat": "Ulangi pelajaran yang sudah selesai dan lulus tesnya lagi: {count}",
+      "improve": "Perbaiki hasil tes sebelumnya: {count}",
+      "words": "Pelajari kata di pelajaran baru: {count}",
+      "control": "Lulus tes ulangan atau tes akhir: {count}",
+      "row": "Beri jawaban benar berturut-turut dalam satu tes: {count}",
+      "diamonds": "Dapatkan berlian dari tes: {count}",
+      "courses": "Selesaikan pelajaran di kursus yang berbeda: {count}",
+      "newCategory": "Selesaikan pelajaran di bagian yang baru bagi Anda: {count}",
+      "streak": "Belajar beberapa hari berturut-turut: {count}",
+      "correctLanguage": "Jawab soal kosakata dan tata bahasa dengan benar: {count}",
+      "correctMath": "Selesaikan soal dengan benar: {count}",
+      "lessonsIt": "Selesaikan pelajaran pemrograman dan TI: {count}"
+    }
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Total didapat: {count}",
@@ -1396,7 +1425,10 @@
       "purchase": "Pembelian",
       "puzzle": "Soal catur harian",
       "admin": "Perubahan saldo",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "Tugas harian",
+      "courseQuest": "Misi kursus",
+      "questBonus": "Bonus untuk semua tugas harian"
     },
     "reasonsWithTitle": {
       "test": "Tes: {title}",
