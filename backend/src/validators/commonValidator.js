@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isTimeZone } from '../utils/timeZone.js';
 
 export const NOT_JSON = 'Отправьте данные в формате JSON';
 
@@ -42,6 +43,15 @@ export const pagination = {
     .max(MAX_LIMIT, `limit не больше ${MAX_LIMIT}`)
     .default(DEFAULT_LIMIT),
 };
+
+// Часовой пояс ученика: по нему начинается новый день заданий
+export const timeZoneSchema = z.object({
+  tz: z
+    .string('tz должен быть строкой')
+    .max(60, 'tz не длиннее 60 символов')
+    .refine(isTimeZone, 'tz: часовой пояс, например Asia/Tashkent')
+    .default('UTC'),
+});
 
 // Для списков, где нужны только страницы
 export const paginationSchema = z.object(pagination);

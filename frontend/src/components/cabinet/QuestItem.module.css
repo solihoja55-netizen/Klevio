@@ -1,0 +1,69 @@
+.quest {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 2px solid var(--line);
+  list-style: none;
+}
+
+.quest:first-child {
+  border-top: 0;
+}
+
+.icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.title {
+  flex: 1 1 130px;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.title small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.progress > :first-child {
+  flex: 1;
+}
+
+.count {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 700;
+}

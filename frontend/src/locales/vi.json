@@ -1228,12 +1228,10 @@
     },
     "waiting": "đang chờ bạn",
     "tasks": {
-      "text": "Đổi mới mỗi ngày. Tổng cộng có thể nhận tối đa 10",
+      "text": "Mỗi ngày có nhiệm vụ mới. Kim cương được cộng tự động.",
       "daily": "Vào trang hôm nay",
-      "test": "Đạt một bài kiểm tra",
       "puzzle": "Giải câu đố hôm nay",
       "reward": "Phần thưởng: {diamonds}",
-      "testReward": "Tối đa 5 kim cương",
       "done": "Xong",
       "claim": "Nhận",
       "start": "Bắt đầu",
@@ -1377,6 +1375,37 @@
       "puzzleHint": "Quân cần đi: {piece}."
     }
   },
+  "quests": {
+    "bonus": "Thưởng khi xong mọi nhiệm vụ trong ngày",
+    "next": "Nhiệm vụ mới sau {hours} giờ {minutes} phút",
+    "course": "Nhiệm vụ của khóa học",
+    "courseText": "Chỉ tính việc học trong khóa này.",
+    "also": "Hôm nay còn có",
+    "example": "Ví dụ nhiệm vụ trong ngày",
+    "exampleText": "Đăng nhập để nhận nhiệm vụ của bạn và thu thập kim cương.",
+    "completed": "Đã xong nhiệm vụ! +{diamonds}",
+    "empty": "Hôm nay không có nhiệm vụ. Hãy bắt đầu khóa học mới để có nhiệm vụ.",
+    "progress": "Đã xong {done} trên {total}",
+    "texts": {
+      "lessons": "Hoàn thành bài học mới: {count}",
+      "tests": "Vượt qua bài kiểm tra: {count}",
+      "correct": "Trả lời đúng câu hỏi kiểm tra: {count}",
+      "perfect": "Vượt qua bài kiểm tra không sai câu nào: {count}",
+      "almost": "Vượt qua bài kiểm tra và sai nhiều nhất một câu: {count}",
+      "repeat": "Ôn bài đã học và vượt qua lại bài kiểm tra: {count}",
+      "improve": "Cải thiện kết quả kiểm tra trước đây: {count}",
+      "words": "Học từ trong các bài học mới: {count}",
+      "control": "Vượt qua bài ôn tập hoặc bài kiểm tra cuối: {count}",
+      "row": "Trả lời đúng liên tiếp trong một bài kiểm tra: {count}",
+      "diamonds": "Kiếm kim cương từ bài kiểm tra: {count}",
+      "courses": "Hoàn thành bài học ở các khóa khác nhau: {count}",
+      "newCategory": "Hoàn thành bài học ở mục mới với bạn: {count}",
+      "streak": "Học nhiều ngày liên tiếp: {count}",
+      "correctLanguage": "Trả lời đúng câu hỏi từ vựng và ngữ pháp: {count}",
+      "correctMath": "Giải đúng bài toán: {count}",
+      "lessonsIt": "Hoàn thành bài học lập trình và CNTT: {count}"
+    }
+  },
   "profile": {
     "balance": "Số dư: {count}",
     "earned": "Tổng đã kiếm: {count}",
@@ -1396,7 +1425,10 @@
       "purchase": "Mua đồ",
       "puzzle": "Câu đố cờ vua hôm nay",
       "admin": "Thay đổi số dư",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "Nhiệm vụ trong ngày",
+      "courseQuest": "Nhiệm vụ của khóa học",
+      "questBonus": "Thưởng khi xong mọi nhiệm vụ trong ngày"
     },
     "reasonsWithTitle": {
       "test": "Bài kiểm tra: {title}",

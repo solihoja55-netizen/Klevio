@@ -21,6 +21,7 @@ import { splitSections } from '@/lib/sections';
 import { ChessRoom } from './chess/ChessRoom';
 import { canContinue, ContinueButton } from './ContinueButton';
 import { CourseGate } from './CourseGate';
+import { CourseQuest } from './CourseQuest';
 import styles from './LearnView.module.css';
 import { LessonStairs } from './LessonStairs';
 import { MyPlace } from './MyPlace';
@@ -63,6 +64,7 @@ function Study({ current }) {
         <Panel title={ui.cabinet.nav.tasks}>
           <TaskList />
         </Panel>
+        <CourseQuest courseId={current.course._id} />
         <Panel title={ui.cabinet.top.panel}>
           {/* key: алмазов стало больше, и место могло измениться */}
           <MyPlace key={user.diamonds.earned} />

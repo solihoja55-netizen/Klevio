@@ -10,7 +10,7 @@ import * as statsController from '../controllers/statsController.js';
 import * as userController from '../controllers/userController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody, validateQuery } from '../middleware/validate.js';
-import { paginationSchema } from '../validators/commonValidator.js';
+import { paginationSchema, timeZoneSchema } from '../validators/commonValidator.js';
 import { equipmentSchema } from '../validators/shopValidator.js';
 import { updateProfileSchema } from '../validators/userValidator.js';
 
@@ -19,7 +19,7 @@ const router = Router();
 router.get('/me', requireAuth, userController.getMe);
 router.patch('/me', requireAuth, validateBody(updateProfileSchema), userController.updateMe);
 router.get('/me/stats', requireAuth, statsController.getMyStats);
-router.get('/me/tasks', requireAuth, rewardController.getMyTasks);
+router.get('/me/tasks', requireAuth, validateQuery(timeZoneSchema), rewardController.getMyTasks);
 router.get('/me/courses', requireAuth, progressController.listMyCourses);
 router.get('/me/favorites', requireAuth, favoriteController.list);
 router.get('/me/favorite-lessons', requireAuth, favoriteController.listLessons);

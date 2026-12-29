@@ -7,8 +7,13 @@ const diamondTransactionSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     amount: { type: Number, required: true }, // больше 0 начисление, меньше 0 трата
-    // trainer — тренажёр мышления, admin — баланс исправил superAdmin
-    reason: { type: String, enum: ['daily', 'test', 'puzzle', 'trainer', 'purchase', 'admin'], required: true },
+    // trainer — тренажёр мышления, quest — задание дня, courseQuest — квест курса,
+    // questBonus — выполнены все задания дня, admin — баланс исправил superAdmin
+    reason: {
+      type: String,
+      enum: ['daily', 'test', 'puzzle', 'trainer', 'quest', 'courseQuest', 'questBonus', 'purchase', 'admin'],
+      required: true,
+    },
     sourceId: { type: Schema.Types.ObjectId, default: null }, // например, id попытки
     comment: { type: String, default: null }, // причина правки, её видит и ученик
     // unique не даст выдать одну и ту же награду дважды

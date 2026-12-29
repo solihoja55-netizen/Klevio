@@ -9,6 +9,8 @@ import { getStudentTitle, getTranslation } from '../utils/translations.js';
 import { changeDiamonds } from './diamondService.js';
 import { getPublicCourse } from './courseService.js';
 import { getLessonForStudent } from './progressService.js';
+import { payQuests } from './questService.js';
+import { recordStudy } from './studyService.js';
 import { getTest } from './testService.js';
 
 // Номер в списке — число ошибок: 0 ошибок 5 алмазов, 1 — 4, 2 — 3
@@ -37,7 +39,15 @@ async function settleAttempt(attempt) {
 
 // Статус, алмазы и отметка урока сохраняются вместе или не сохраняются совсем.
 // giveUp: ученик сдаётся, незаконченная попытка считается проваленной
-async function finishAttempt(attemptId, { giveUp = false } = {}) {
+async function finishAttempt(attemptId, options) {
+  const attempt = await saveResult(attemptId, options);
+  if (attempt.status === 'passed') {
+    await payQuests(attempt.userId);
+  }
+  return attempt;
+}
+
+async function saveResult(attemptId, { giveUp = false } = {}) {
   return runInTransaction(async (session) => {
     // Читаем заново: пока мы сюда шли, попытку мог завершить другой запрос
     const attempt = await TestAttempt.findById(attemptId).session(session);
@@ -59,11 +69,17 @@ async function finishAttempt(attemptId, { giveUp = false } = {}) {
     if (status === 'passed') {
       attempt.diamonds = DIAMONDS_BY_MISTAKES[attempt.mistakes];
       attempt.diamondsAdded = await rewardAttempt(attempt, session);
-      await Progress.updateOne(
+      const { modifiedCount } = await Progress.updateOne(
         { userId: attempt.userId, courseId: attempt.courseId },
         { $addToSet: { completedLessons: attempt.lessonId } },
         { session },
       );
+      await recordStudy({
+        userId: attempt.userId,
+        lessonId: attempt.lessonId,
+        isNew: modifiedCount > 0,
+        attempt,
+      });
     }
 
     // Если попытку одновременно завершает второй запрос, база найдёт конфликт,

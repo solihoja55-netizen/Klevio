@@ -1228,12 +1228,10 @@
     },
     "waiting": "기다리는 중",
     "tasks": {
-      "text": "매일 새로워집니다. 모두 합해 최대 10",
+      "text": "매일 새로운 과제가 나옵니다. 다이아몬드는 자동으로 추가됩니다.",
       "daily": "오늘 들어오기",
-      "test": "테스트 하나 통과하기",
       "puzzle": "오늘의 문제 풀기",
       "reward": "보상: {diamonds}",
-      "testReward": "최대 다이아 5개",
       "done": "완료",
       "claim": "받기",
       "start": "시작",
@@ -1377,6 +1375,37 @@
       "puzzleHint": "움직일 기물: {piece}."
     }
   },
+  "quests": {
+    "bonus": "오늘의 과제를 모두 끝낸 보너스",
+    "next": "새 과제까지 {hours}시간 {minutes}분",
+    "course": "강좌 과제",
+    "courseText": "이 강좌에서 공부한 것만 인정됩니다.",
+    "also": "오늘 더 할 일",
+    "example": "오늘의 과제 예시",
+    "exampleText": "로그인하면 내 과제를 받고 다이아몬드를 모을 수 있습니다.",
+    "completed": "과제를 완료했습니다! +{diamonds}",
+    "empty": "오늘은 과제가 없습니다. 새 강좌를 시작하면 나타납니다.",
+    "progress": "{total}개 중 {done}개 완료",
+    "texts": {
+      "lessons": "새 수업 끝내기: {count}",
+      "tests": "시험 통과하기: {count}",
+      "correct": "시험 문제 맞히기: {count}",
+      "perfect": "실수 없이 시험 통과하기: {count}",
+      "almost": "한 번 이하로 틀리고 시험 통과하기: {count}",
+      "repeat": "끝낸 수업을 복습하고 시험 다시 통과하기: {count}",
+      "improve": "이전 시험 결과 높이기: {count}",
+      "words": "새 수업의 단어 배우기: {count}",
+      "control": "중간 점검이나 최종 시험 통과하기: {count}",
+      "row": "한 시험에서 연속으로 맞히기: {count}",
+      "diamonds": "시험으로 다이아몬드 얻기: {count}",
+      "courses": "서로 다른 강좌에서 수업 끝내기: {count}",
+      "newCategory": "처음 배우는 분야에서 수업 끝내기: {count}",
+      "streak": "여러 날 연속으로 공부하기: {count}",
+      "correctLanguage": "단어와 문법 문제 맞히기: {count}",
+      "correctMath": "문제 바르게 풀기: {count}",
+      "lessonsIt": "프로그래밍과 IT 수업 끝내기: {count}"
+    }
+  },
   "profile": {
     "balance": "잔액: {count}",
     "earned": "모은 다이아: {count}",
@@ -1396,7 +1425,10 @@
       "purchase": "구매",
       "puzzle": "오늘의 체스 문제 보상",
       "admin": "잔액 변경",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "오늘의 과제",
+      "courseQuest": "강좌 과제",
+      "questBonus": "오늘의 과제를 모두 끝낸 보너스"
     },
     "reasonsWithTitle": {
       "test": "테스트: {title}",

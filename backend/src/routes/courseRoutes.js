@@ -4,7 +4,7 @@ import * as favoriteController from '../controllers/favoriteController.js';
 import * as progressController from '../controllers/progressController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate.js';
-import { idParamsSchema } from '../validators/commonValidator.js';
+import { idParamsSchema, timeZoneSchema } from '../validators/commonValidator.js';
 import { courseQuerySchema, enrollSchema } from '../validators/courseValidator.js';
 
 const router = Router();
@@ -22,6 +22,13 @@ router.post(
 router.delete('/:id/enroll', requireAuth, checkId, progressController.removeMyCourse);
 router.get('/:id/progress', requireAuth, checkId, progressController.getCourseProgress);
 router.get('/:id/words', requireAuth, checkId, progressController.listCourseWords);
+router.get(
+  '/:id/quest',
+  requireAuth,
+  checkId,
+  validateQuery(timeZoneSchema),
+  progressController.getCourseQuest,
+);
 router.put('/:id/favorite', requireAuth, checkId, favoriteController.add);
 router.delete('/:id/favorite', requireAuth, checkId, favoriteController.remove);
 

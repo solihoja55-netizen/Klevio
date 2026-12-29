@@ -5,37 +5,38 @@ import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
 import { isChess } from '@/lib/chess/isChess';
-import { ContinueButton } from './ContinueButton';
 import { NavIcon } from './navIcons';
 import { PageState } from './PageState';
+import { QuestList } from './QuestList';
 import styles from './TaskList.module.css';
 
-// Три задания дня. Нужны и на своей странице, и сбоку на «Учёбе»
+// Задания дня, а под ними ежедневная награда и шахматная задача.
+// Нужны и на своей странице, и сбоку на «Учёбе»
 export function TaskList() {
   const locale = useLocale();
   const { ui } = locale;
   const t = ui.cabinet.tasks;
-  const { tasks, current } = useCabinet();
+  const { tasks, current, refresh } = useCabinet();
   // В курсе шахмат задача дня стоит первой на вкладке «Задачи», у остальных — на своей странице
   const puzzleHref = isChess(current?.course) ? '/learn?tab=puzzles' : '/learn/chess';
 
   return (
     <PageState state={tasks}>
-      {({ daily, test, puzzle }) => (
-        <ul className={styles.list}>
-          <Task icon="tasks" title={t.daily} text={getReward(daily.amount, locale)} isDone={daily.isDone}>
-            <DailyButton amount={daily.amount} />
-          </Task>
-          <Task icon="learn" title={t.test} text={t.testReward} isDone={test.isDone}>
-            {/* Тест лежит в уроке, поэтому ведём сразу в следующий урок */}
-            <ContinueButton variant="plain">{t.start}</ContinueButton>
-          </Task>
-          <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount, locale)} isDone={puzzle.isDone}>
-            <Button variant="plain" href={puzzleHref}>
-              {t.solve}
-            </Button>
-          </Task>
-        </ul>
+      {({ quests, daily, puzzle }) => (
+        <>
+          <QuestList set={quests} onNewDay={refresh} />
+          <h3 className={styles.also}>{ui.quests.also}</h3>
+          <ul className={styles.list}>
+            <Task icon="tasks" title={t.daily} text={getReward(daily.amount, locale)} isDone={daily.isDone}>
+              <DailyButton amount={daily.amount} />
+            </Task>
+            <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount, locale)} isDone={puzzle.isDone}>
+              <Button variant="plain" href={puzzleHref}>
+                {t.solve}
+              </Button>
+            </Task>
+          </ul>
+        </>
       )}
     </PageState>
   );

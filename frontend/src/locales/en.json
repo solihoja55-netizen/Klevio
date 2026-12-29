@@ -1232,12 +1232,10 @@
     },
     "waiting": "waiting for you",
     "tasks": {
-      "text": "They are updated every day. Together you can get up to 10",
+      "text": "New quests every day. Diamonds for them are added automatically.",
       "daily": "Visit today",
-      "test": "Pass one test",
       "puzzle": "Solve the puzzle of the day",
       "reward": "Reward: {diamonds}",
-      "testReward": "Up to 5 diamonds",
       "done": "Done",
       "claim": "Claim",
       "start": "Start",
@@ -1382,6 +1380,37 @@
       "puzzleHint": "Piece to move: {piece}."
     }
   },
+  "quests": {
+    "bonus": "Bonus for all daily quests",
+    "next": "New quests in {hours} h {minutes} min",
+    "course": "Course quest",
+    "courseText": "Only study in this course counts.",
+    "also": "Also today",
+    "example": "Example of daily quests",
+    "exampleText": "Log in to get your own quests and collect diamonds.",
+    "completed": "Quest completed! +{diamonds}",
+    "empty": "No quests for today. Start a new course and they will appear.",
+    "progress": "{done} of {total} done",
+    "texts": {
+      "lessons": "Complete new lessons: {count}",
+      "tests": "Pass tests: {count}",
+      "correct": "Answer test questions correctly: {count}",
+      "perfect": "Pass tests with no mistakes: {count}",
+      "almost": "Pass tests with no more than one mistake: {count}",
+      "repeat": "Review completed lessons and pass their tests again: {count}",
+      "improve": "Improve your earlier test results: {count}",
+      "words": "Learn words in new lessons: {count}",
+      "control": "Pass review or final tests: {count}",
+      "row": "Give correct answers in a row in one test: {count}",
+      "diamonds": "Earn diamonds from tests: {count}",
+      "courses": "Complete lessons in different courses: {count}",
+      "newCategory": "Complete a lesson in a section new to you: {count}",
+      "streak": "Study several days in a row: {count}",
+      "correctLanguage": "Answer word and grammar questions correctly: {count}",
+      "correctMath": "Solve problems correctly: {count}",
+      "lessonsIt": "Complete programming and IT lessons: {count}"
+    }
+  },
   "profile": {
     "balance": "Balance: {count}",
     "earned": "Earned in total: {count}",
@@ -1401,7 +1430,10 @@
       "purchase": "Purchase",
       "puzzle": "Chess puzzle of the day",
       "admin": "Balance change",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "Daily quest",
+      "courseQuest": "Course quest",
+      "questBonus": "Bonus for all daily quests"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

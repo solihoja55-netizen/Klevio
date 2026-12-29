@@ -128,7 +128,9 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt, removedAt (yoki `null`) |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, purchase, admin), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, purchase, admin), sourceId, comment, key (unique) |
+| studyEvents | userId, courseId, categoryId, lessonId, at, isNew, isControl, words, questions, correct, mistakes, row, diamonds |
+| questSets | userId + courseId (kun topshiriqlarida `null`) + day (unique, o'quvchi soati bo'yicha), startsAt, endsAt, quests [{ template, kind, text, difficulty, target, reward, courseId, categoryId, knownCategories, rewardedAt }], bonus, bonusAt |
 | trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
 | trainerSessions | userId, trainer, startedAt (TTL indeks, 1 soat), used |
 | shopItems | type (frame, background, badge, hat, eyes, neck), name, image (https havola yoki `frame-gold` kabi kod), price, isActive, soldCount |
@@ -208,6 +210,12 @@ Vazifa, do'kon va boshqaruv qoidalari:
 
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
+- Kun topshiriqlari (`questService.js`): har kuni 3 ta, 58 ta shablondan (`utils/questTemplates.js`) server tanlaydi va `questSets` ga yozadi. Sahifa yangilansa, ular o'zgarmaydi. Bajarib bo'lmaydigan topshiriq berilmaydi, oxirgi 3 kundagisi boshqasi bo'lsa takrorlanmaydi. Qiyinligi haftada topshirilgan testlar soniga bog'liq.
+- Topshiriq mukofoti, bonus, kurs kvesti mukofoti va daraja chegaralari faqat `config/quests.js` da. Mukofot o'zi beriladi, «olish» so'rovi yo'q.
+- Topshiriq jarayoni `studyEvents` dan hisoblanadi: uni server test topshirilganda yoki dars o'tilganda o'sha tranzaksiyada yozadi. Bitta testni bir kunda qayta topshirish bitta mashg'ulot hisoblanadi.
+- Topshiriqlar kuni o'quvchi soat mintaqasi bo'yicha (`?tz=Asia/Tashkent`, brauzer yuboradi). Joriy to'plam tugamaguncha yangisi yaratilmaydi, shuning uchun mintaqani almashtirish ortiqcha mukofot bermaydi. Kunlik mukofot va shaxmat masalasi avvalgidek UTC bo'yicha.
+- Kurs kvesti: har bir boshlangan kursda kuniga bitta, turlari bo'lim `slug` iga bog'liq (`COURSE_KINDS`), yangi bo'lim uchun `any`. Boshqa kursdagi mashg'ulot hisoblanmaydi. Nazorat darsi nomidan aniqlanadi (`isControlLesson`).
+- Yangi topshiriq turi qo'shilsa: shablon, `countQuest`, `isPossible` va hamma lug'atda `quests.texts`.
 - Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi. Masala `/learn/chess` da, shaxmat kursida esa «Задачи» vkladkasida ochiladi. Qolgan 29 tasi mashq uchun, olmossiz.
 - Trenajyorlar (`utils/trainers.js`, 11 ta): o'tilgan o'yin uchun 2 olmos, o'tilgan o'yindagi yangi rekord uchun yana 5 olmos. Har bir trenajyorda kuniga ko'pi bilan 3 ta o'yin va 3 ta rekord mukofoti. O'yin `pass` chegarasiga yetsa, o'tilgan hisoblanadi (`isPassed`). Kuchsiz natija `best` ga yoziladi, lekin mukofot berilmaydi.
 - Trenajyor vaqtini server hisoblaydi: o'yin boshida `POST /rewards/trainers/start` sessiya ochadi, natija `sessionId` bilan keladi. Sessiya o'ziniki, shu trenajyorniki, ishlatilmagan va 30 daqiqadan eski bo'lmasligi kerak, aks holda 409 `GAME_NOT_ACTIVE`. Bitta sessiya — bitta natija. O'yin `minTime` dan tez tugasa, 400 `IMPOSSIBLE_RESULT`. `schulte`, `stroop` va `magic` da serverdagi vaqt yuborilgan natijadan katta bo'lsa, serverniki yoziladi.
@@ -242,7 +250,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /users/me/courses | kirgan |
 | GET /users/me/favorites | kirgan |
 | GET /users/me/favorite-lessons, /users/me/notes, /users/me/assignments | kirgan |
-| GET /users/me/tasks | kirgan |
+| GET /users/me/tasks?tz= | kirgan, kun topshiriqlari ham shu yerda |
 | GET /users/me/diamonds?page=&limit= | kirgan |
 | GET /users/me/purchases | kirgan |
 | PUT /users/me/equipment | kirgan |
@@ -265,6 +273,8 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi |
 | GET /attempts/my?testId=&page=&limit= | kirgan |
 | PUT /assignments/:id/submission | kursni boshlagan |
+| GET /courses/:id/quest?tz= | kursni boshlagan |
+| GET /rewards/quests/example | hamma, mehmon uchun namuna |
 | GET, POST /rewards/daily | kirgan |
 | GET, POST /rewards/puzzle | kirgan |
 | GET /rewards/puzzles | kirgan, mashq masalalari (bugungisiz) |

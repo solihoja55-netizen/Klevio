@@ -1,6 +1,7 @@
 import { listForStudent } from '../services/assignmentService.js';
 import { getPublicCourse } from '../services/courseService.js';
 import * as progressService from '../services/progressService.js';
+import { getCourseQuest as getQuest, payQuests } from '../services/questService.js';
 import { getTestSummary } from '../services/testService.js';
 import { getStudentTitle, getTranslation, translate } from '../utils/translations.js';
 
@@ -46,7 +47,13 @@ export async function getLesson(req, res) {
 }
 
 export async function completeLesson(req, res) {
-  res.json({ data: await progressService.completeLesson(req.progress._id, req.lesson._id) });
+  const progress = await progressService.completeLesson(req.progress._id, req.lesson._id);
+  await payQuests(req.user._id);
+  res.json({ data: progress });
+}
+
+export async function getCourseQuest(req, res) {
+  res.json({ data: await getQuest(req.user._id, req.params.id, req.validQuery.tz) });
 }
 
 export async function getCourseProgress(req, res) {

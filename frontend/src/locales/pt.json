@@ -1232,12 +1232,10 @@
     },
     "waiting": "espera por você",
     "tasks": {
-      "text": "Mudam todos os dias. Ao todo, dá para ganhar até 10",
+      "text": "Novas tarefas todos os dias. Os diamantes são somados sozinhos.",
       "daily": "Entrar hoje",
-      "test": "Passar em um teste",
       "puzzle": "Resolver o problema do dia",
       "reward": "Prêmio: {diamonds}",
-      "testReward": "Até 5 diamantes",
       "done": "Feito",
       "claim": "Receber",
       "start": "Começar",
@@ -1382,6 +1380,37 @@
       "puzzleHint": "Peça que joga: {piece}."
     }
   },
+  "quests": {
+    "bonus": "Bônus por todas as tarefas do dia",
+    "next": "Novas tarefas em {hours} h {minutes} min",
+    "course": "Missão do curso",
+    "courseText": "Só conta o estudo neste curso.",
+    "also": "Ainda hoje",
+    "example": "Exemplo de tarefas do dia",
+    "exampleText": "Entre para receber suas tarefas e juntar diamantes.",
+    "completed": "Tarefa concluída! +{diamonds}",
+    "empty": "Não há tarefas para hoje. Comece um novo curso e elas aparecerão.",
+    "progress": "Feito: {done} de {total}",
+    "texts": {
+      "lessons": "Conclua novas lições: {count}",
+      "tests": "Passe em testes: {count}",
+      "correct": "Responda certo a perguntas dos testes: {count}",
+      "perfect": "Passe em testes sem erros: {count}",
+      "almost": "Passe em testes com no máximo um erro: {count}",
+      "repeat": "Revise lições concluídas e passe de novo nos testes: {count}",
+      "improve": "Melhore seus resultados anteriores nos testes: {count}",
+      "words": "Aprenda palavras em novas lições: {count}",
+      "control": "Passe em provas ou testes finais: {count}",
+      "row": "Dê respostas certas seguidas em um teste: {count}",
+      "diamonds": "Ganhe diamantes nos testes: {count}",
+      "courses": "Conclua lições em cursos diferentes: {count}",
+      "newCategory": "Conclua uma lição em uma seção nova para você: {count}",
+      "streak": "Estude vários dias seguidos: {count}",
+      "correctLanguage": "Responda certo a perguntas de vocabulário e gramática: {count}",
+      "correctMath": "Resolva problemas corretamente: {count}",
+      "lessonsIt": "Conclua lições de programação e TI: {count}"
+    }
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Ganhos ao todo: {count}",
@@ -1401,7 +1430,10 @@
       "purchase": "Compra",
       "puzzle": "Problema de xadrez do dia",
       "admin": "Mudança no saldo",
-      "trainer": "Thinking trainer"
+      "trainer": "Thinking trainer",
+      "quest": "Tarefa do dia",
+      "courseQuest": "Missão do curso",
+      "questBonus": "Bônus por todas as tarefas do dia"
     },
     "reasonsWithTitle": {
       "test": "Teste: {title}",
