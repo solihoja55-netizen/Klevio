@@ -63,7 +63,8 @@
       "submit": "Accedi",
       "sending": "Accesso…",
       "noAccount": "Non hai ancora un account?",
-      "toRegister": "Registrati"
+      "toRegister": "Registrati",
+      "forgot": "Password dimenticata?"
     },
     "register": {
       "title": "Salviamo il tuo corso",
@@ -86,6 +87,33 @@
       "text": "Le lezioni sono gratuite, serve solo un account. Dopo l’accesso tornerai qui.",
       "login": "Accedi",
       "choose": "Scegli un corso"
+    },
+    "spam": "Non è arrivata l’email? Controlla la cartella Spam.",
+    "confirm": {
+      "title": "Conferma la tua email",
+      "text": "Abbiamo inviato un codice a {email}.",
+      "code": "Codice ricevuto via email",
+      "submit": "Conferma",
+      "resend": "Invia di nuovo il codice",
+      "resendIn": "Invia di nuovo tra {seconds} s",
+      "sent": "Nuovo codice inviato",
+      "done": "Email confermata!"
+    },
+    "forgot": {
+      "title": "Password dimenticata?",
+      "text": "Inserisci l’email con cui ti sei registrato. Ti invieremo un link per creare una nuova password.",
+      "submit": "Invia il link",
+      "sending": "Invio in corso…",
+      "done": "Se questa email esiste, abbiamo inviato un messaggio",
+      "remembered": "Ti sei ricordato la password?"
+    },
+    "reset": {
+      "title": "Nuova password",
+      "text": "Dopo la modifica dovrai accedere di nuovo su tutti i dispositivi.",
+      "password": "Nuova password",
+      "submit": "Cambia password",
+      "sending": "Modifica in corso…",
+      "done": "La password è stata cambiata. Ora accedi con quella nuova."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Questa partita è finita o è durata più di 30 minuti. Iniziane una nuova.",
-    "STREAK_FREEZE_LIMIT": "Non puoi conservare altri congelamenti"
+    "STREAK_FREEZE_LIMIT": "Non puoi conservare altri congelamenti",
+    "EMAIL_CODE_WRONG": "Codice errato",
+    "EMAIL_CODE_EXPIRED": "Il codice non è più valido, richiedine uno nuovo",
+    "EMAIL_CODE_TOO_SOON": "Potrai richiedere un nuovo codice tra un minuto",
+    "EMAIL_CODE_LIMIT": "Troppe email, riprova tra un’ora",
+    "EMAIL_NOT_SENT": "L’email non è stata inviata, riprova più tardi",
+    "RESET_LINK_INVALID": "Il link è già stato usato o è scaduto, richiedine uno nuovo"
   },
   "names": {
     "Языки": "Lingue",

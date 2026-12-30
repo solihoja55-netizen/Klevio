@@ -53,6 +53,10 @@ const userSchema = new Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     // select: false — поле не приходит в обычных запросах к базе
     passwordHash: { type: String, required: true, select: false },
+    passwordChangedAt: { type: Date, default: null }, // когда сбросили пароль
+    // С какого времени почта не подтверждена. null — подтверждена.
+    // У старых учеников поля нет, поэтому они считаются подтверждёнными
+    emailUnconfirmedSince: { type: Date, default: null },
     role: { type: String, enum: ['user', 'admin', 'superAdmin'], default: 'user' },
 
     country: { type: String, default: null }, // код ISO, например UZ
@@ -100,6 +104,7 @@ const userSchema = new Schema(
       // поэтому убираем хеш ещё и при превращении в JSON
       transform(doc, json) {
         delete json.passwordHash;
+        delete json.passwordChangedAt;
         // Это видят только админы, через adminUserService
         delete json.block;
         delete json.lastSeenAt;

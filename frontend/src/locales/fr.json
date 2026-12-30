@@ -63,7 +63,8 @@
       "submit": "Se connecter",
       "sending": "Connexion…",
       "noAccount": "Pas encore de compte ?",
-      "toRegister": "Créer un compte"
+      "toRegister": "Créer un compte",
+      "forgot": "Mot de passe oublié ?"
     },
     "register": {
       "title": "Gardons ton cours",
@@ -86,6 +87,33 @@
       "text": "Les leçons sont gratuites, il faut juste un compte. Après la connexion, tu reviendras ici.",
       "login": "Se connecter",
       "choose": "Choisir un cours"
+    },
+    "spam": "Vous n’avez rien reçu ? Vérifiez le dossier Spam.",
+    "confirm": {
+      "title": "Confirmez votre e-mail",
+      "text": "Nous avons envoyé un code à {email}.",
+      "code": "Code reçu par e-mail",
+      "submit": "Confirmer",
+      "resend": "Renvoyer le code",
+      "resendIn": "Renvoyer dans {seconds} s",
+      "sent": "Un nouveau code a été envoyé",
+      "done": "E-mail confirmé !"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié ?",
+      "text": "Indiquez l’e-mail utilisé à l’inscription. Nous vous enverrons un lien pour créer un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "sending": "Envoi…",
+      "done": "Si cet e-mail existe, nous avons envoyé un message",
+      "remembered": "Vous vous souvenez du mot de passe ?"
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "text": "Après le changement, il faudra vous reconnecter sur tous vos appareils.",
+      "password": "Nouveau mot de passe",
+      "submit": "Changer le mot de passe",
+      "sending": "Modification…",
+      "done": "Le mot de passe a été changé. Connectez-vous avec."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Cette partie est terminée ou a duré plus de 30 minutes. Commencez-en une nouvelle.",
-    "STREAK_FREEZE_LIMIT": "Impossible de garder plus de gels"
+    "STREAK_FREEZE_LIMIT": "Impossible de garder plus de gels",
+    "EMAIL_CODE_WRONG": "Code incorrect",
+    "EMAIL_CODE_EXPIRED": "Ce code n’est plus valable, demandez-en un nouveau",
+    "EMAIL_CODE_TOO_SOON": "Vous pourrez demander un nouveau code dans une minute",
+    "EMAIL_CODE_LIMIT": "Trop d’e-mails, réessayez dans une heure",
+    "EMAIL_NOT_SENT": "L’e-mail n’a pas été envoyé, réessayez plus tard",
+    "RESET_LINK_INVALID": "Ce lien a déjà servi ou a expiré, demandez-en un nouveau"
   },
   "names": {
     "Языки": "Langues",

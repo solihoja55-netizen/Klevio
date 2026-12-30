@@ -1,11 +1,11 @@
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 import { saveCurrentCourse } from '@/lib/currentCourse';
-import { toFieldErrors } from '@/lib/errors';
 import { getHome } from '@/lib/safePath';
 import { getSessionUserId } from '@/lib/session';
+import { useForm } from './useForm';
 
 const JOY_MS = 1200; // столько герой радуется, прежде чем откроется страница
 
@@ -24,14 +24,19 @@ async function startCourse(courseId, startLesson) {
 // Общая логика входа и регистрации. courseId — курс, который выбрали до входа,
 // startLesson — номер урока, если выбрали и класс.
 // nextPath — страница, с которой пришли. Её нет: ученика ведём в кабинет, админа в админ-панель
-// stage: idle (заполняют), sending (ждём ответ), error, success
 export function useAuthForm({ send, nextPath, courseId, startLesson }) {
   const { user, status } = useAuth();
   const router = useRouter();
-  const formRef = useRef(null);
-  const [stage, setStage] = useState('idle');
-  const [errors, setErrors] = useState({});
   const [coursePath, setCoursePath] = useState(courseId && `/courses/${courseId}`);
+  const form = useForm({
+    async send(values) {
+      await send(values);
+      if (courseId) {
+        setCoursePath(await startCourse(courseId, startLesson));
+      }
+    },
+  });
+  const { stage } = form;
   const target = coursePath || nextPath || getHome(user);
 
   // Уже вошёл (например, в другой вкладке): форма не нужна
@@ -50,39 +55,5 @@ export function useAuthForm({ send, nextPath, courseId, startLesson }) {
     return () => clearTimeout(timer);
   }, [stage, target, router]);
 
-  // Ставим курсор в первое поле с ошибкой
-  useEffect(() => {
-    if (stage === 'error') {
-      formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
-    }
-  }, [stage, errors]);
-
-  function fail(nextErrors) {
-    setErrors(nextErrors);
-    setStage('error');
-  }
-
-  async function submit(values) {
-    setErrors({});
-    setStage('sending');
-    try {
-      await send(values);
-    } catch (error) {
-      fail(toFieldErrors(error, Object.keys(values)));
-      return;
-    }
-    if (courseId) {
-      setCoursePath(await startCourse(courseId, startLesson));
-    }
-    setStage('success');
-  }
-
-  // Поле исправляют: убираем его ошибку, и герой больше не грустит
-  function handleChange(event) {
-    const { name } = event.target;
-    setErrors(({ [name]: removed, form, ...rest }) => rest);
-    setStage('idle');
-  }
-
-  return { formRef, stage, errors, submit, fail, handleChange, isChecking: status === 'loading' || isAlreadyIn };
+  return { ...form, isChecking: status === 'loading' || isAlreadyIn };
 }

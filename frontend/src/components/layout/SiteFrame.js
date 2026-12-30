@@ -1,3 +1,4 @@
+import { EmailBanner } from '@/components/auth/EmailBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -6,6 +7,7 @@ export function SiteFrame({ children }) {
   return (
     <>
       <Header />
+      <EmailBanner />
       <main>{children}</main>
       <Footer />
     </>

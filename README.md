@@ -78,10 +78,12 @@ npm run check-locales
 | --- | --- | --- |
 | `MONGODB_URI` | обязательно | Строка подключения к MongoDB Atlas |
 | `JWT_ACCESS_SECRET` | обязательно | Секрет для подписи Access Token, от 32 символов. На Render свой, не такой, как на компьютере |
-| `CLIENT_URL` | обязательно | Адрес фронтенда для CORS |
+| `CLIENT_URL` | обязательно | Адрес фронтенда: для CORS и для ссылки в письме о сбросе пароля |
 | `PORT` | нет | Порт сервера, по умолчанию 5000. Render задаёт его сам |
 | `TRUST_PROXY_HOPS` | на Render | Число прокси перед сервером, по умолчанию 0. На Render `3` |
 | `PROXY_SECRET` | вместе с Vercel | Общий секрет backend и Next.js, от 32 символов. Без него IP от Next.js не принимается |
+| `BREVO_API_KEY` | для писем | Ключ Brevo. Без него на компьютере письма выводятся в консоль сервера, а на Render не отправляются |
+| `MAIL_FROM` | для писем | Адрес отправителя, подтверждённый в Brevo |
 | `SUPER_ADMIN_NAME`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD` | для скрипта | Данные для `npm run create-superadmin`. На Render не нужны |
 
 ### Frontend
@@ -240,4 +242,21 @@ npm run check-puzzles
 
 ```bash
 npm run seed:test-lesson
+```
+
+## Письма: подтверждение почты и сброс пароля
+
+Письма отправляет [Brevo](https://www.brevo.com) через HTTPS: бесплатный Render закрывает порты SMTP.
+
+1. В Brevo откройте **Senders** и подтвердите адрес, с которого пойдут письма.
+2. В **SMTP & API → API Keys** создайте ключ.
+3. Добавьте `BREVO_API_KEY` и `MAIL_FROM` в `backend/.env` и в **Environment** на Render.
+
+Тексты писем лежат в `backend/src/emails/<код>.json`, их проверяет `npm run check-locales`.
+
+Аккаунты, где почту не подтвердили за 7 дней и ни разу не занимались, удаляет скрипт (в папке `backend`):
+
+```bash
+npm run delete-unconfirmed           # только показать план
+npm run delete-unconfirmed -- --yes  # удалить
 ```

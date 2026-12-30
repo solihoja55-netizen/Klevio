@@ -63,7 +63,8 @@
       "submit": "Gir",
       "sending": "Girilýär…",
       "noAccount": "Entek hasabyňyz ýokmy?",
-      "toRegister": "Hasap aç"
+      "toRegister": "Hasap aç",
+      "forgot": "Paroly unutdyňyzmy?"
     },
     "register": {
       "title": "Kursuňyzy ýatda saklalyň",
@@ -86,6 +87,33 @@
       "text": "Sapaklar mugt, diňe hasap gerek. Girenden soň şu ýere gaýdyp gelersiňiz.",
       "login": "Gir",
       "choose": "Kurs saýla"
+    },
+    "spam": "Hat gelmedimi? «Spam» bukjasyny barlaň.",
+    "confirm": {
+      "title": "Poçtaňyzy tassyklaň",
+      "text": "{email} salgysyna kod iberdik.",
+      "code": "Hatdaky kod",
+      "submit": "Tassykla",
+      "resend": "Kody gaýtadan iber",
+      "resendIn": "{seconds} s soň gaýtadan iber",
+      "sent": "Täze kod iberildi",
+      "done": "Poçta tassyklandy!"
+    },
+    "forgot": {
+      "title": "Paroly unutdyňyzmy?",
+      "text": "Hasaba duran poçtaňyzy ýazyň. Täze parol üçin salgy ibereris.",
+      "submit": "Salgyny iber",
+      "sending": "Iberilýär…",
+      "done": "Şeýle poçta bar bolsa, hat iberdik",
+      "remembered": "Parol ýadyňyza düşdimi?"
+    },
+    "reset": {
+      "title": "Täze parol",
+      "text": "Parol üýtgänden soň ähli enjamlarda täzeden girmeli bolar.",
+      "password": "Täze parol",
+      "submit": "Paroly üýtget",
+      "sending": "Üýtgedilýär…",
+      "done": "Parol üýtgedildi. Indi onuň bilen giriň."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Bu oýun gutardy ýa-da 30 minutdan köp dowam etdi. Täzesine başlaň.",
-    "STREAK_FREEZE_LIMIT": "Ätiýaçlyga mundan köp doňdurma alyp bolmaýar"
+    "STREAK_FREEZE_LIMIT": "Ätiýaçlyga mundan köp doňdurma alyp bolmaýar",
+    "EMAIL_CODE_WRONG": "Kod nädogry",
+    "EMAIL_CODE_EXPIRED": "Kod indi işlemeýär, täzesini soraň",
+    "EMAIL_CODE_TOO_SOON": "Täze kody bir minutdan soň sorap bolýar",
+    "EMAIL_CODE_LIMIT": "Hat gaty köp, bir sagatdan soň synanyşyň",
+    "EMAIL_NOT_SENT": "Hat iberilmedi, soňrak synanyşyň",
+    "RESET_LINK_INVALID": "Salgy ulanylan ýa-da möhleti geçen, täzesini soraň"
   },
   "names": {
     "Языки": "Diller",

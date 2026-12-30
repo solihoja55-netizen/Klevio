@@ -3,10 +3,12 @@ import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { describeBlockTerm, isBlocked } from '../utils/block.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
+import { sendFirstCode } from './emailCodeService.js';
 import { EQUIPPED_ITEMS } from './equipmentService.js';
 import {
   createAccessToken,
   createRefreshToken,
+  getPasswordVersion,
   revokeRefreshToken,
   useRefreshToken,
   verifyAccessToken,
@@ -18,21 +20,35 @@ import { checkRegion } from './userService.js';
 const fakePasswordHash = await argon2.hash('fake-password');
 
 async function createSession(user) {
+  const refreshToken = await createRefreshToken(user._id);
+  // Пока мы шли сюда, пароль могли сбросить. Тогда новый токен пережил бы сброс
+  const fresh = await User.findById(user._id).select('passwordChangedAt');
+  if (!fresh || getPasswordVersion(fresh) !== getPasswordVersion(user)) {
+    await revokeRefreshToken(refreshToken);
+    throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Сессия истекла, войдите снова');
+  }
   return {
     user: await user.populate(EQUIPPED_ITEMS), // такой же ответ, как у GET /users/me
-    accessToken: createAccessToken(user._id),
-    refreshToken: await createRefreshToken(user._id),
+    accessToken: createAccessToken(user),
+    refreshToken,
   };
 }
 
-export async function registerUser({ name, email, password, country, region }) {
+export async function registerUser({ name, email, password, country, region }, locale) {
   checkRegion(country, region);
   const passwordHash = await argon2.hash(password);
   let user;
 
   try {
     // role не передаём: модель сама поставит 'user'
-    user = await User.create({ name, email, passwordHash, country, region });
+    user = await User.create({
+      name,
+      email,
+      passwordHash,
+      country,
+      region,
+      emailUnconfirmedSince: new Date(),
+    });
   } catch (error) {
     if (isDuplicateKey(error, 'email')) {
       throw new AppError(409, 'EMAIL_TAKEN', 'Этот email уже занят');
@@ -40,6 +56,7 @@ export async function registerUser({ name, email, password, country, region }) {
     throw error;
   }
 
+  sendFirstCode(user, locale);
   return createSession(user);
 }
 
@@ -88,10 +105,11 @@ export async function logoutUser(refreshToken) {
 }
 
 export async function getUserByAccessToken(token) {
-  const user = await User.findById(verifyAccessToken(token));
+  const { userId, passwordVersion } = verifyAccessToken(token);
+  const user = await User.findById(userId);
 
-  // Токен ещё действует, но пользователя уже удалили
-  if (!user) {
+  // Токен ещё действует, но пользователя уже удалили или пароль сбросили
+  if (!user || getPasswordVersion(user) !== passwordVersion) {
     throw new AppError(401, 'INVALID_TOKEN', 'Токен недействителен или истёк');
   }
   // Проверяем при каждом запросе, поэтому блокировка действует сразу, а не через 15 минут

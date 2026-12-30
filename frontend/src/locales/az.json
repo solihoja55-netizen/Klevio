@@ -63,7 +63,8 @@
       "submit": "Daxil ol",
       "sending": "Daxil olunur…",
       "noAccount": "Hələ hesabınız yoxdur?",
-      "toRegister": "Qeydiyyatdan keç"
+      "toRegister": "Qeydiyyatdan keç",
+      "forgot": "Şifrəni unutmusunuz?"
     },
     "register": {
       "title": "Kursunuzu yadda saxlayaq",
@@ -86,6 +87,33 @@
       "text": "Dərslər pulsuzdur, yalnız hesab lazımdır. Daxil olandan sonra bura qayıdacaqsınız.",
       "login": "Daxil ol",
       "choose": "Kurs seç"
+    },
+    "spam": "Məktub gəlmədi? «Spam» qovluğunu yoxlayın.",
+    "confirm": {
+      "title": "E-poçtunuzu təsdiqləyin",
+      "text": "{email} ünvanına kod göndərdik.",
+      "code": "Məktubdakı kod",
+      "submit": "Təsdiqlə",
+      "resend": "Kodu yenidən göndər",
+      "resendIn": "{seconds} san sonra yenidən göndər",
+      "sent": "Yeni kod göndərildi",
+      "done": "E-poçt təsdiqləndi!"
+    },
+    "forgot": {
+      "title": "Şifrəni unutmusunuz?",
+      "text": "Qeydiyyatdan keçdiyiniz e-poçtu yazın. Yeni şifrə üçün keçid göndərəcəyik.",
+      "submit": "Keçidi göndər",
+      "sending": "Göndərilir…",
+      "done": "Belə e-poçt varsa, məktub göndərdik",
+      "remembered": "Şifrəni xatırladınız?"
+    },
+    "reset": {
+      "title": "Yeni şifrə",
+      "text": "Şifrə dəyişəndən sonra bütün cihazlarda yenidən daxil olmaq lazım olacaq.",
+      "password": "Yeni şifrə",
+      "submit": "Şifrəni dəyiş",
+      "sending": "Dəyişdirilir…",
+      "done": "Şifrə dəyişdirildi. İndi onunla daxil olun."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Bu oyun artıq bitib və ya 30 dəqiqədən çox çəkib. Yenisinə başlayın.",
-    "STREAK_FREEZE_LIMIT": "Ehtiyata daha çox dondurma götürmək olmaz"
+    "STREAK_FREEZE_LIMIT": "Ehtiyata daha çox dondurma götürmək olmaz",
+    "EMAIL_CODE_WRONG": "Kod səhvdir",
+    "EMAIL_CODE_EXPIRED": "Kod artıq işləmir, yenisini istəyin",
+    "EMAIL_CODE_TOO_SOON": "Yeni kodu bir dəqiqədən sonra istəmək olar",
+    "EMAIL_CODE_LIMIT": "Həddindən çox məktub, bir saatdan sonra yoxlayın",
+    "EMAIL_NOT_SENT": "Məktub göndərilmədi, sonra yoxlayın",
+    "RESET_LINK_INVALID": "Keçid istifadə olunub və ya köhnəlib, yenisini istəyin"
   },
   "names": {
     "Языки": "Dillər",

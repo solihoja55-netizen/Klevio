@@ -32,7 +32,7 @@ function getUserIdFromToken(req) {
     return null;
   }
   try {
-    return verifyAccessToken(token);
+    return verifyAccessToken(token).userId;
   } catch {
     return null;
   }

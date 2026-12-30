@@ -63,7 +63,8 @@
       "submit": "Entrar",
       "sending": "Entrando…",
       "noAccount": "Ainda não tem conta?",
-      "toRegister": "Criar uma conta"
+      "toRegister": "Criar uma conta",
+      "forgot": "Esqueceu a senha?"
     },
     "register": {
       "title": "Vamos salvar seu curso",
@@ -86,6 +87,33 @@
       "text": "As lições são gratuitas, você só precisa de uma conta. Depois de entrar, você voltará para cá.",
       "login": "Entrar",
       "choose": "Escolher um curso"
+    },
+    "spam": "O e-mail não chegou? Verifique a pasta de spam.",
+    "confirm": {
+      "title": "Confirme seu e-mail",
+      "text": "Enviamos um código para {email}.",
+      "code": "Código do e-mail",
+      "submit": "Confirmar",
+      "resend": "Enviar o código de novo",
+      "resendIn": "Enviar de novo em {seconds} s",
+      "sent": "Um novo código foi enviado",
+      "done": "E-mail confirmado!"
+    },
+    "forgot": {
+      "title": "Esqueceu a senha?",
+      "text": "Digite o e-mail usado no cadastro. Enviaremos um link para criar uma nova senha.",
+      "submit": "Enviar link",
+      "sending": "Enviando…",
+      "done": "Se esse e-mail existir, enviamos uma mensagem",
+      "remembered": "Lembrou a senha?"
+    },
+    "reset": {
+      "title": "Nova senha",
+      "text": "Depois da troca, será preciso entrar de novo em todos os dispositivos.",
+      "password": "Nova senha",
+      "submit": "Trocar senha",
+      "sending": "Trocando…",
+      "done": "A senha foi alterada. Agora entre com ela."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Este jogo já terminou ou durou mais de 30 minutos. Comece um novo.",
-    "STREAK_FREEZE_LIMIT": "Não é possível guardar mais congelamentos"
+    "STREAK_FREEZE_LIMIT": "Não é possível guardar mais congelamentos",
+    "EMAIL_CODE_WRONG": "Código errado",
+    "EMAIL_CODE_EXPIRED": "O código não vale mais, peça um novo",
+    "EMAIL_CODE_TOO_SOON": "Você poderá pedir um novo código em um minuto",
+    "EMAIL_CODE_LIMIT": "E-mails demais, tente de novo em uma hora",
+    "EMAIL_NOT_SENT": "O e-mail não foi enviado, tente mais tarde",
+    "RESET_LINK_INVALID": "O link já foi usado ou expirou, peça um novo"
   },
   "names": {
     "Языки": "Idiomas",

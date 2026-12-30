@@ -1,0 +1,60 @@
+.banner {
+  max-width: 1120px;
+  margin: 12px max(5vw, 16px);
+  padding: 14px 16px;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  background: var(--tint);
+}
+
+/* В кабинете поля по бокам уже есть */
+main > .banner {
+  margin-inline: 0;
+}
+
+.done {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.text {
+  max-width: none;
+  margin: 0 0 10px;
+}
+
+.text strong {
+  display: block;
+}
+
+.address {
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 10px;
+}
+
+.code {
+  flex: 1 1 150px;
+  max-width: 260px;
+}
+
+.code > * {
+  margin: 0;
+}
+
+.note {
+  max-width: none;
+  margin: 10px 0 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.error {
+  color: var(--bad);
+}
