@@ -15,6 +15,7 @@ import { LessonFinish } from './LessonFinish';
 import { LessonNav } from './LessonNav';
 import { Figure, LessonText } from './LessonText';
 import { NoteEditor } from './NoteEditor';
+import { PracticeLink } from './practice/PracticeLink';
 import { VisualLesson } from './visual/VisualLesson';
 import { WordCards } from './WordCards';
 
@@ -59,6 +60,7 @@ export function LessonContent({ initialLesson, userId }) {
           isCompleted={lesson.isCompleted}
           onComplete={markCompleted}
         />
+        {lesson.hasPractice && <PracticeLink lessonId={lesson._id} />}
         {lesson.assignments.length > 0 && (
           <Homework assignments={lesson.assignments} hasTest={Boolean(lesson.test)} />
         )}

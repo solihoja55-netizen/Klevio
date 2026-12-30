@@ -59,6 +59,8 @@ const lessonSchema = new Schema(
     visual: { type: visualSchema, default: null }, // null: урок показываем обычным текстом
     chessPosition: { type: String, default: null }, // расстановка фигур в формате FEN
     order: { type: Number, required: true }, // номер урока в курсе
+    // Темы тренажёра «Ещё задачи», их выбрал админ. Поля нет — темы из config/practice.js, [] — тренажёр выключен
+    practice: { type: [String], default: undefined },
     // Урока больше нет в курсе, но ученики его проходили. Ученикам он не виден
     isArchived: { type: Boolean, default: false },
     importHash: String, // каким урок пришёл из файла. Отпечаток другой — урок менял админ

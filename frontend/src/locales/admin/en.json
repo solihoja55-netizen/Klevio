@@ -141,7 +141,8 @@
       "board": "Board",
       "test": "Test",
       "homework": "Homework",
-      "visual": "Design"
+      "visual": "Design",
+      "practice": "Problems"
     },
     "name": "Lesson name",
     "content": "Lesson text",
@@ -265,6 +266,59 @@
         "library": "Library",
         "stage": "Theatre stage",
         "code": "Code"
+      }
+    },
+    "practice": {
+      "hint": "Choose the topics for “More problems”, which students solve after the test. If nothing is selected, the lesson has no such button.",
+      "subjects": {
+        "arithmetic": "Arithmetic",
+        "algebra": "Algebra",
+        "geometry": "Geometry",
+        "physics": "Physics"
+      },
+      "topics": {
+        "fractionReduce": "Reducing fractions",
+        "fractionAdd": "Adding and subtracting fractions",
+        "fractionMultiply": "Multiplying and dividing fractions",
+        "percent": "Percentages",
+        "percentChange": "Discounts and price increases",
+        "proportions": "Proportions",
+        "linearSimple": "Simple linear equations",
+        "linearHard": "Linear equations with brackets and fractions",
+        "quadraticSimple": "Incomplete quadratic equations",
+        "quadraticFull": "Discriminant and roots",
+        "vieta": "Vieta’s formulas",
+        "systems": "Systems of equations",
+        "powerCompute": "Calculating powers",
+        "powerRules": "Rules of exponents",
+        "powerNegative": "Zero and negative exponents",
+        "arithmeticProgression": "Arithmetic progression",
+        "arithmeticSum": "Sum of an arithmetic progression",
+        "geometricProgression": "Geometric progression",
+        "pythagoras": "Pythagorean theorem",
+        "areaRectangle": "Area of a rectangle and a square",
+        "areaTriangle": "Area of a triangle and a parallelogram",
+        "areaTrapezoid": "Area of a trapezoid and a rhombus",
+        "circle": "Circle",
+        "anglesPair": "Adjacent and vertical angles",
+        "anglesTriangle": "Angles of a triangle",
+        "anglesPolygon": "Angles of a polygon",
+        "speed": "Speed, distance, time",
+        "averageSpeed": "Average speed and meeting",
+        "acceleration": "Acceleration",
+        "force": "Force and Newton’s second law",
+        "weight": "Weight and mass",
+        "hooke": "Hooke’s law",
+        "friction": "Friction",
+        "work": "Work",
+        "power": "Power",
+        "energy": "Energy and efficiency",
+        "pressureSolid": "Pressure of solids",
+        "pressureLiquid": "Liquid pressure and density",
+        "ohm": "Ohm’s law",
+        "seriesCircuit": "Series circuit",
+        "parallelCircuit": "Parallel circuit",
+        "electricPower": "Electric power and heat"
       }
     }
   },
@@ -648,7 +702,8 @@
     "words": "Words",
     "images": "Pictures",
     "assignments": "Homework",
-    "chessPosition": "Board"
+    "chessPosition": "Board",
+    "practice": "Problem topics"
   },
   "translation": {
     "original": {

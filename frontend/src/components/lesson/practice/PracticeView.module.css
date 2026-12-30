@@ -1,0 +1,144 @@
+.title {
+  margin-bottom: 4px;
+}
+
+.lesson {
+  margin: 0 0 18px;
+  color: var(--soft);
+}
+
+/* Ширина как у полосы */
+.pack {
+  max-width: 430px;
+  margin-bottom: 18px;
+}
+
+.pack p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin: 6px 0 0;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+  max-width: 980px;
+}
+
+/* На телефоне героя нет: иначе поле ответа уходит за край экрана */
+.hero {
+  display: none;
+}
+
+.task {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 2px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 22px;
+}
+
+.task h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+/* Фокус ставим сами, обводка здесь выглядела бы как ошибка */
+.task h2:focus-visible {
+  outline: none;
+}
+
+.task p {
+  margin: 0 0 10px;
+}
+
+/* Формула. У системы уравнений две строки */
+.task .expr {
+  margin: 0;
+  font-size: clamp(23px, 6vw, 32px);
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.given {
+  margin: 0;
+}
+
+.given dt {
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.given dd {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.given dd + dt {
+  margin-top: 12px;
+}
+
+.given bdi {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.unreduced {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.result strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.result h3 {
+  margin: 16px 0 8px;
+}
+
+.right {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.wrong {
+  color: var(--bad);
+}
+
+.steps {
+  margin: 0 0 18px;
+  padding-inline-start: 22px;
+}
+
+.steps li {
+  margin-bottom: 10px;
+}
+
+.steps p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1001px) {
+  .hero {
+    display: block;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+    gap: 32px;
+  }
+}

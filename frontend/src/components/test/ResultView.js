@@ -94,6 +94,11 @@ function Result({ attempt }) {
             <Button href={`/tests/${attempt.testId}`} variant="plain">
               {t.again}
             </Button>
+            {lesson?.hasPractice && (
+              <Button href={`/lessons/${attempt.lessonId}/practice`} variant="plain">
+                {ui.practice.title}
+              </Button>
+            )}
           </div>
         </div>
         <AnswerReview questions={attempt.questions} isPassed={isPassed} />

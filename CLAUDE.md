@@ -35,14 +35,14 @@ klevio/
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
-│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari
+│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari. practice.js — «Ещё задачи»: mavzular va mukofot
 │   │   ├── models/            # Mongoose modellari
 │   │   ├── routes/            # faqat yo'llar
 │   │   ├── controllers/       # so'rov va javob
 │   │   ├── services/          # butun biznes-logika
 │   │   ├── middleware/        # auth, rol, validate, limit, til (setLocale), xatolar
 │   │   ├── validators/        # Zod sxemalari
-│   │   ├── utils/
+│   │   ├── utils/             # practice/ — masala generatorlari (arifmetika, algebra, geometriya, fizika)
 │   │   ├── bot/               # Telegraf (6-hafta)
 │   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish)
 │   │   ├── emails/            # xatlar matni, har bir til uchun bitta fayl: ru.json, uz.json…
@@ -70,6 +70,7 @@ klevio/
         │   │   ├── learn/page.js            # darslar zinasi; shaxmat kursida ?tab=bot|friend|puzzles
         │   │   ├── learn/…/page.js          # words, review, tasks, homework, chess, top, shop, favorites, notes, profile
         │   │   ├── lessons/[id]/page.js     # dars
+        │   │   ├── lessons/[id]/practice/page.js # «Ещё задачи»: masala trenajyori
         │   │   ├── tests/[id]/page.js       # test
         │   │   └── attempts/[id]/page.js    # natija va xatolar tahlili
         │   └── admin/                       # admin paneli: menyu chapda, telefonda tepada
@@ -77,7 +78,7 @@ klevio/
         │       ├── users/…/page.js          # o'quvchilar; [id] — kartochka, bloklash, olmos
         │       ├── submissions/page.js      # ishlarni tekshirish
         │       ├── courses/…/page.js        # kurslar; [id] — kurs va uning darslari
-        │       ├── lessons/[id]/page.js     # dars muharriri: matn, bezak, so'zlar, rasmlar, doska, test, uy vazifasi
+        │       ├── lessons/[id]/page.js     # dars muharriri: matn, bezak, so'zlar, rasmlar, doska, test, uy vazifasi, masalalar
         │       ├── categories/page.js
         │       ├── top/page.js
         │       ├── shop/page.js
@@ -95,7 +96,7 @@ klevio/
         │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
-        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). calc/ — biznes kalkulyatori (CalcBlock.js, valyutalar currencies.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
+        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. practice/ — «Ещё задачи». trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). calc/ — biznes kalkulyatori (CalcBlock.js, valyutalar currencies.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
@@ -126,7 +127,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | passwordResets | userId, tokenHash (unique), expiresAt (TTL indeks) |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, icon, subject, track, level, status, country, flag, startPoints [{ label, lesson }] |
-| lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, order, version, isArchived, importHash |
+| lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, practice [mavzu] (majburiy emas), order, version, isArchived, importHash |
 | tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
@@ -134,9 +135,11 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt, removedAt (yoki `null`) |
 | wordCards | userId + courseId + word (unique), lessonId, stage (1–5), dueDay (`2026-12-31`, `null` — yodlangan), reviewedAt |
 | reviewSessions | userId, courseId, questions [{ cardId, kind, text, picture, options, correct, answer }], isActive, learned, diamonds, startedAt (TTL indeks, 7 kun) |
+| practiceSessions | userId + lessonId (unique), level (1–3), row, taskId, task (javobi bilan), last (oxirgi javob natijasi) |
+| practiceAnswers | userId + day + number (unique), courseId, at (TTL indeks, 7 kun): har bir to'g'ri yechilgan masala |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice), sourceId, comment, key (unique) |
 | studyEvents | userId, courseId, categoryId, lessonId, at, isNew, isControl, words, questions, correct, mistakes, row, diamonds |
 | questSets | userId + courseId (kun topshiriqlarida `null`) + day (unique, o'quvchi soati bo'yicha), startsAt, endsAt, quests [{ template, kind, text, difficulty, target, reward, courseId, categoryId, knownCategories, rewardedAt }], bonus, bonusAt |
 | trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
@@ -218,7 +221,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
-- Kun topshiriqlari (`questService.js`): har kuni 3 ta, 61 ta shablondan (`utils/questTemplates.js`) server tanlaydi va `questSets` ga yozadi. Sahifa yangilansa, ular o'zgarmaydi. Bajarib bo'lmaydigan topshiriq berilmaydi, oxirgi 3 kundagisi boshqasi bo'lsa takrorlanmaydi. Qiyinligi haftada topshirilgan testlar soniga bog'liq.
+- Kun topshiriqlari (`questService.js`): har kuni 3 ta, 64 ta shablondan (`utils/questTemplates.js`) server tanlaydi va `questSets` ga yozadi. Sahifa yangilansa, ular o'zgarmaydi. Bajarib bo'lmaydigan topshiriq berilmaydi, oxirgi 3 kundagisi boshqasi bo'lsa takrorlanmaydi. Qiyinligi haftada topshirilgan testlar soniga bog'liq.
 - Kunlar seriyasi (`streakService.js`, qoidalari `utils/streak.js` da, bazasiz): kun `studyEvents` ga yozuv tushganda o'sha tranzaksiyada sanaladi, bitta sana bir marta. Kun o'quvchining oxirgi soat mintaqasi bo'yicha (`streak.timeZone`, uni `GET /users/me/streak` yozadi). Seriya faqat `users.streak` da, boshqa joyda qayta hisoblanmaydi, `streak` topshirig'i ham shundan oladi. Eski o'quvchilarda 0 dan boshlanadi.
 - O'tkazib yuborilgan har bir kunga bitta muzlatish o'zi sarflanadi, yetmasa seriya 0. Muzlatilgan kun seriyani saqlaydi, lekin oshirmaydi. Seriyani orqaga qaytarib sotib olib bo'lmaydi. Ko'rish (`GET`) o'tkazib yuborilgan kunlarni faqat hisoblaydi, bazaga ularni keyingi mashg'ulot yoki xarid yozadi.
 - Muzlatish narxi va soni, 7, 30 va 100 kun mukofotlari faqat `config/streak.js` da. Mukofot o'zi beriladi, bir seriyada bir marta (`key` da seriya boshlangan sana bor).
@@ -232,6 +235,10 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Topshiriqlar kuni o'quvchi soat mintaqasi bo'yicha (`?tz=Asia/Tashkent`, brauzer yuboradi). Joriy to'plam tugamaguncha yangisi yaratilmaydi, shuning uchun mintaqani almashtirish ortiqcha mukofot bermaydi. Kunlik mukofot va shaxmat masalasi avvalgidek UTC bo'yicha.
 - Kurs kvesti: har bir boshlangan kursda kuniga bitta, turlari bo'lim `slug` iga bog'liq (`COURSE_KINDS`), yangi bo'lim uchun `any`. Boshqa kursdagi mashg'ulot hisoblanmaydi. Nazorat darsi nomidan aniqlanadi (`isControlLesson`).
 - Yangi topshiriq turi qo'shilsa: shablon, `countQuest`, `isPossible` va hamma lug'atda `quests.texts`.
+- «Ещё задачи» (`practiceService.js`): matematika va fizika darslarida cheksiz masala. Generatorlar `utils/practice` da (192 ta shablon): formula, sonlar oralig'i, javob turi va yechim qadamlari. Masalada matn yo'q, faqat lug'at kalitlari (`practice` bo'limi) va sonlar, shuning uchun u 24 tilda ishlaydi.
+- Dars mavzulari: `lessons.practice` bo'lsa, shu (admin «Задачи» vkladkasida tanlaydi, bo'sh ro'yxat tugmani olib tashlaydi), bo'lmasa — `config/practice.js` dagi ro'yxat, u kurs va dars nomi bo'yicha. Mukofot, kunlik chegara va daraja oshishi ham shu faylda.
+- To'g'ri javob brauzerga faqat javob berilgandan keyin boradi. Bitta masala bir marta hisoblanadi: `taskId` eski bo'lsa, 409 `PRACTICE_TASK_CHANGED`. Qisqartirilmagan kasr xato emas, qayta javob so'raladi. Ketma-ket 3 ta to'g'ri javobdan keyin daraja oshadi.
+- Har 5 ta to'g'ri masala uchun 3 olmos, kuniga ko'pi bilan 3 marta (UTC). Shu 5 ta masala kunni seriyaga ham qo'shadi. `practice` topshirig'i (5, 10, 20 masala) faqat masalali darsi ochiq o'quvchiga beriladi.
 - Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi. Masala `/learn/chess` da, shaxmat kursida esa «Задачи» vkladkasida ochiladi. Qolgan 29 tasi mashq uchun, olmossiz.
 - Trenajyorlar (`utils/trainers.js`, 11 ta): o'tilgan o'yin uchun 2 olmos, o'tilgan o'yindagi yangi rekord uchun yana 5 olmos. Har bir trenajyorda kuniga ko'pi bilan 3 ta o'yin va 3 ta rekord mukofoti. O'yin `pass` chegarasiga yetsa, o'tilgan hisoblanadi (`isPassed`). Kuchsiz natija `best` ga yoziladi, lekin mukofot berilmaydi.
 - Trenajyor vaqtini server hisoblaydi: o'yin boshida `POST /rewards/trainers/start` sessiya ochadi, natija `sessionId` bilan keladi. Sessiya o'ziniki, shu trenajyorniki, ishlatilmagan va 30 daqiqadan eski bo'lmasligi kerak, aks holda 409 `GAME_NOT_ACTIVE`. Bitta sessiya — bitta natija. O'yin `minTime` dan tez tugasa, 400 `IMPOSSIBLE_RESULT`. `schulte`, `stroop` va `magic` da serverdagi vaqt yuborilgan natijadan katta bo'lsa, serverniki yoziladi.
@@ -288,6 +295,8 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | PUT /lessons/:id/complete | kursni boshlagan |
 | PUT, DELETE /lessons/:id/favorite | kursni boshlagan |
 | GET, PUT /lessons/:id/note | kursni boshlagan |
+| POST /lessons/:id/practice | kursni boshlagan: joriy masala yoki yangisi |
+| POST /lessons/:id/practice/answer | kursni boshlagan, `{ taskId, answer }` |
 | GET, POST /lessons/:id/ai | kursni boshlagan |
 | GET /tests/:id | kursni boshlagan, savollarsiz |
 | POST /tests/:id/attempts | kursni boshlagan |

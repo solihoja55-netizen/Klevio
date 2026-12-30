@@ -167,3 +167,38 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Темы тренажёра «Ещё задачи» */
+.topics {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 10px 16px 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.topics legend {
+  padding-inline: 6px;
+  font-weight: 700;
+}
+
+.topics label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+}
+
+.topics input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 701px) {
+  .topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+  }
+}

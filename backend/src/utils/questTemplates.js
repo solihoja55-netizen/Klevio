@@ -12,6 +12,7 @@ const DAILY = {
   improve: [[1, 'medium'], [2, 'hard']], // улучшить прошлый результат
   words: [[5, 'easy'], [10, 'easy'], [15, 'medium'], [20, 'medium'], [30, 'hard']], // слова новых уроков
   review: [[5, 'easy'], [10, 'medium'], [20, 'hard']], // повторить слова из колоды
+  practice: [[5, 'easy'], [10, 'medium'], [20, 'hard']], // решить задачи в тренажёре «Ещё задачи»
   control: [[1, 'medium'], [2, 'hard']], // контрольная или итоговый тест
   row: [[3, 'easy'], [5, 'medium'], [8, 'hard']], // верные ответы подряд в одном тесте
   diamonds: [[3, 'easy'], [5, 'easy'], [10, 'medium'], [15, 'hard']], // алмазы за тесты
@@ -46,11 +47,12 @@ const COURSE_KINDS = {
   any: [['lessons'], ['tests'], ['correct'], ['almost'], ['repeat'], ['control']],
 };
 
-// Повторять слова можно в любом разделе: выпадет, только если слова в курсе ждут (isPossible)
-const REVIEW_KIND = ['review', 'reviewCourse'];
+// Подходят любому разделу: выпадут, только если в курсе есть слова к повторению
+// или открыт урок с тренажёром задач (isPossible)
+const COMMON_KINDS = [['review', 'reviewCourse'], ['practice']];
 
 export function getCourseTemplates(slug) {
-  return [...(COURSE_KINDS[slug] ?? COURSE_KINDS.any), REVIEW_KIND].flatMap(([kind, text]) =>
+  return [...(COURSE_KINDS[slug] ?? COURSE_KINDS.any), ...COMMON_KINDS].flatMap(([kind, text]) =>
     DAILY_TEMPLATES.filter((template) => template.kind === kind).map((template) => ({
       ...template,
       text: text ?? kind,
@@ -76,8 +78,8 @@ function sumBest(tests) {
 // Может ли ученик выполнить задание сегодня. Смотрим на настоящие уроки:
 // upcoming — ещё не пройденные по порядку, done — пройденные.
 // У урока: questions (0 — теста нет), words, isControl, canImprove.
-// dueWords — сколько слов ждёт повторения
-export function isPossible({ kind, target }, { upcoming, done, dueWords = 0 }) {
+// dueWords — сколько слов ждёт повторения, hasPractice — открыт ли урок с тренажёром задач
+export function isPossible({ kind, target }, { upcoming, done, dueWords = 0, hasPractice = false }) {
   const testsAhead = upcoming.filter(({ questions }) => questions > 0);
   const testsDone = done.filter(({ questions }) => questions > 0);
   const tests = [...testsAhead, ...testsDone];
@@ -102,6 +104,8 @@ export function isPossible({ kind, target }, { upcoming, done, dueWords = 0 }) {
       return sum(upcoming.slice(0, 3).map(({ words }) => words)) >= target;
     case 'review':
       return dueWords >= target;
+    case 'practice':
+      return hasPractice; // задачи не кончаются
     case 'control':
       return (
         upcoming.slice(0, target).filter(({ isControl }) => isControl).length +
@@ -131,8 +135,9 @@ export function pickTemplate(templates, { difficulty, recentIds = [], recentKind
 }
 
 // Сколько уже сделано. events — успешные занятия ученика за этот день (StudyEvent),
-// isDayCounted — засчитан ли этот день в серию, reviewed — карточки слов, которые он повторил
-export function countQuest(quest, { events, isDayCounted, reviewed }) {
+// isDayCounted — засчитан ли этот день в серию, reviewed — карточки слов, которые он повторил,
+// solved — верно решённые задачи тренажёра
+export function countQuest(quest, { events, isDayCounted, reviewed, solved }) {
   const { kind, courseId, categoryId, knownCategories = [] } = quest;
   const own = events.filter(
     (event) =>
@@ -167,6 +172,8 @@ export function countQuest(quest, { events, isDayCounted, reviewed }) {
       return sum(fresh.map(({ words }) => words));
     case 'review':
       return reviewed.filter((card) => !courseId || card.courseId.equals(courseId)).length;
+    case 'practice':
+      return solved.filter((item) => !courseId || item.courseId.equals(courseId)).length;
     case 'control':
       return countLessons(tests.filter(({ isControl }) => isControl));
     case 'row':
