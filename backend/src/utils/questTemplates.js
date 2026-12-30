@@ -16,7 +16,7 @@ const DAILY = {
   diamonds: [[3, 'easy'], [5, 'easy'], [10, 'medium'], [15, 'hard']], // алмазы за тесты
   courses: [[2, 'medium'], [3, 'hard']], // уроки в разных курсах
   newCategory: [[1, 'medium']], // урок в разделе, где ученик ещё не занимался
-  streak: [[null, 'easy']], // продлить серию дней. Цель считаем по самой серии
+  streak: [[null, 'easy']], // продлить серию дней. Цель считаем по самой серии (streakService)
   category: [[1, 'easy'], [2, 'medium']], // уроки в знакомом разделе
   course: [[1, 'easy'], [2, 'medium'], [3, 'hard']], // уроки в начатом курсе
   courseCorrect: [[5, 'easy'], [10, 'medium'], [20, 'hard']],
@@ -123,8 +123,9 @@ export function pickTemplate(templates, { difficulty, recentIds = [], recentKind
   return rules.map((rule) => mixed.find(rule)).find(Boolean) ?? null;
 }
 
-// Сколько уже сделано. events — успешные занятия ученика за этот день (StudyEvent)
-export function countQuest(quest, events) {
+// Сколько уже сделано. events — успешные занятия ученика за этот день (StudyEvent),
+// isDayCounted — засчитан ли этот день в серию
+export function countQuest(quest, { events, isDayCounted }) {
   const { kind, courseId, categoryId, knownCategories = [] } = quest;
   const own = events.filter(
     (event) =>
@@ -169,7 +170,7 @@ export function countQuest(quest, events) {
       return fresh.filter(({ categoryId: id }) => !knownCategories.some((known) => known.equals(id))).length;
     case 'streak':
       // До сегодняшнего дня серия была на день короче цели
-      return quest.target - (own.length > 0 ? 0 : 1);
+      return quest.target - (isDayCounted ? 0 : 1);
     default:
       return 0;
   }

@@ -1411,6 +1411,32 @@
       "lessonsIt": "Дарсҳои барномасозӣ ва IT-ро гузаред: {count}"
     }
   },
+  "streak": {
+    "title": "Силсилаи рӯзҳо",
+    "dayCount": {
+      "one": "{count} рӯз",
+      "other": "{count} рӯз"
+    },
+    "best": "Беҳтарин силсила: {days}",
+    "doneToday": "Имрӯз ба ҳисоб гирифта шуд",
+    "goOn": "Барои идомаи силсила дарс ё тест гузаред",
+    "start": "Дарс ё тест гузаред, ва силсила оғоз мешавад",
+    "week": "7 рӯзи охир",
+    "states": {
+      "done": "ба ҳисоб гирифта шуд",
+      "frozen": "яхкунӣ наҷот дод",
+      "empty": "ба ҳисоб гирифта нашуд"
+    },
+    "freezes": "Яхкуниҳо: {count} аз {max}",
+    "freezeText": "Агар як рӯзро гузаронед, яхкунӣ силсиларо худаш наҷот медиҳад.",
+    "buy": "Харидан: {diamonds}",
+    "bought": "Яхкунӣ харида шуд",
+    "full": "Захира пур аст.",
+    "next": "Мукофоти навбатӣ: {days} пайдарпай, +{diamonds}",
+    "allDone": "Ҳамаи мукофотҳои ин силсила гирифта шуданд!",
+    "toast": "Силсила: {days}!",
+    "toastReward": "Силсила: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Дар тавозун: {count}",
     "earned": "Ҳамагӣ ба даст омад: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Вазифаи рӯз",
       "courseQuest": "Квести курс",
-      "questBonus": "Бонус барои ҳамаи вазифаҳои рӯз"
+      "questBonus": "Бонус барои ҳамаи вазифаҳои рӯз",
+      "streak": "Мукофот барои силсилаи рӯзҳо",
+      "streakFreeze": "Яхкунии силсила"
     },
     "reasonsWithTitle": {
       "test": "Тест: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Ин бозӣ аллакай тамом шудааст ё беш аз 30 дақиқа давом кард. Бозии навро оғоз кунед."
+    "GAME_NOT_ACTIVE": "Ин бозӣ аллакай тамом шудааст ё беш аз 30 дақиқа давом кард. Бозии навро оғоз кунед.",
+    "STREAK_FREEZE_LIMIT": "Ба захира зиёда аз ин яхкунӣ гирифтан мумкин нест"
   },
   "names": {
     "Языки": "Забонҳо",

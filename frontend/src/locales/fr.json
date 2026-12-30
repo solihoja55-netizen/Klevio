@@ -1411,6 +1411,32 @@
       "lessonsIt": "Terminer des leçons de programmation et d’informatique : {count}"
     }
   },
+  "streak": {
+    "title": "Série de jours",
+    "dayCount": {
+      "one": "{count} jour",
+      "other": "{count} jours"
+    },
+    "best": "Meilleure série : {days}",
+    "doneToday": "La journée est comptée",
+    "goOn": "Terminez une leçon ou un test pour prolonger la série",
+    "start": "Terminez une leçon ou un test pour commencer une série",
+    "week": "7 derniers jours",
+    "states": {
+      "done": "compté",
+      "frozen": "sauvé par un gel",
+      "empty": "non compté"
+    },
+    "freezes": "Gels : {count} sur {max}",
+    "freezeText": "Le gel sauve automatiquement votre série si vous manquez un jour.",
+    "buy": "Acheter pour {diamonds}",
+    "bought": "Gel acheté",
+    "full": "La réserve est pleine.",
+    "next": "Prochaine récompense : {days} de suite, +{diamonds}",
+    "allDone": "Toutes les récompenses de cette série sont obtenues !",
+    "toast": "Série : {days} !",
+    "toastReward": "Série : {days} ! +{diamonds}"
+  },
   "profile": {
     "balance": "Solde : {count}",
     "earned": "Gagnés en tout : {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Tâche du jour",
       "courseQuest": "Quête du cours",
-      "questBonus": "Bonus pour toutes les tâches du jour"
+      "questBonus": "Bonus pour toutes les tâches du jour",
+      "streak": "Récompense de série",
+      "streakFreeze": "Gel de série"
     },
     "reasonsWithTitle": {
       "test": "Test : {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Cette partie est terminée ou a duré plus de 30 minutes. Commencez-en une nouvelle."
+    "GAME_NOT_ACTIVE": "Cette partie est terminée ou a duré plus de 30 minutes. Commencez-en une nouvelle.",
+    "STREAK_FREEZE_LIMIT": "Impossible de garder plus de gels"
   },
   "names": {
     "Языки": "Langues",

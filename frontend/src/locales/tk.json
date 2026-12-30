@@ -1411,6 +1411,32 @@
       "lessonsIt": "Programmirleme we IT sapaklaryny geçiň: {count}"
     }
   },
+  "streak": {
+    "title": "Günler tapgyry",
+    "dayCount": {
+      "one": "{count} gün",
+      "other": "{count} gün"
+    },
+    "best": "Iň gowy tapgyr: {days}",
+    "doneToday": "Şu gün hasaba alyndy",
+    "goOn": "Tapgyry dowam etdirmek üçin sapak ýa-da test geçiň",
+    "start": "Sapak ýa-da test geçiň, tapgyr başlanar",
+    "week": "Soňky 7 gün",
+    "states": {
+      "done": "hasaba alyndy",
+      "frozen": "doňdurma halas etdi",
+      "empty": "hasaba alynmady"
+    },
+    "freezes": "Doňdurmalar: {count}/{max}",
+    "freezeText": "Bir güni sypdyrsaňyz, doňdurma tapgyry özi halas eder.",
+    "buy": "Satyn al: {diamonds}",
+    "bought": "Doňdurma satyn alyndy",
+    "full": "Ätiýaçlyk doly.",
+    "next": "Indiki baýrak: yzygiderli {days}, +{diamonds}",
+    "allDone": "Bu tapgyryň ähli baýraklary alyndy!",
+    "toast": "Tapgyr: {days}!",
+    "toastReward": "Tapgyr: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Jemi gazanyldy: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Günüň ýumşy",
       "courseQuest": "Kurs kwesti",
-      "questBonus": "Günüň ähli ýumuşlary üçin bonus"
+      "questBonus": "Günüň ähli ýumuşlary üçin bonus",
+      "streak": "Günler tapgyry üçin baýrak",
+      "streakFreeze": "Tapgyry doňdurmak"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Bu oýun gutardy ýa-da 30 minutdan köp dowam etdi. Täzesine başlaň."
+    "GAME_NOT_ACTIVE": "Bu oýun gutardy ýa-da 30 minutdan köp dowam etdi. Täzesine başlaň.",
+    "STREAK_FREEZE_LIMIT": "Ätiýaçlyga mundan köp doňdurma alyp bolmaýar"
   },
   "names": {
     "Языки": "Diller",

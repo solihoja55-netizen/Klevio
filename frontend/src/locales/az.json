@@ -1411,6 +1411,32 @@
       "lessonsIt": "Proqramlaşdırma və İT dərslərini keçin: {count}"
     }
   },
+  "streak": {
+    "title": "Günlər seriyası",
+    "dayCount": {
+      "one": "{count} gün",
+      "other": "{count} gün"
+    },
+    "best": "Ən yaxşı seriya: {days}",
+    "doneToday": "Bu gün hesaba alındı",
+    "goOn": "Seriyanı davam etdirmək üçün dərs və ya test keçin",
+    "start": "Dərs və ya test keçin, seriya başlasın",
+    "week": "Son 7 gün",
+    "states": {
+      "done": "hesaba alınıb",
+      "frozen": "dondurma ilə xilas edilib",
+      "empty": "hesaba alınmayıb"
+    },
+    "freezes": "Dondurmalar: {count}/{max}",
+    "freezeText": "Bir gün buraxsanız, dondurma seriyanı özü xilas edəcək.",
+    "buy": "Al: {diamonds}",
+    "bought": "Dondurma alındı",
+    "full": "Ehtiyat doludur.",
+    "next": "Növbəti mükafat: ardıcıl {days}, +{diamonds}",
+    "allDone": "Bu seriyanın bütün mükafatları alınıb!",
+    "toast": "Seriya: {days}!",
+    "toastReward": "Seriya: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Cəmi qazanılıb: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Günün tapşırığı",
       "courseQuest": "Kurs tapşırığı",
-      "questBonus": "Günün bütün tapşırıqlarına görə bonus"
+      "questBonus": "Günün bütün tapşırıqlarına görə bonus",
+      "streak": "Günlər seriyasına görə mükafat",
+      "streakFreeze": "Seriyanın dondurulması"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Bu oyun artıq bitib və ya 30 dəqiqədən çox çəkib. Yenisinə başlayın."
+    "GAME_NOT_ACTIVE": "Bu oyun artıq bitib və ya 30 dəqiqədən çox çəkib. Yenisinə başlayın.",
+    "STREAK_FREEZE_LIMIT": "Ehtiyata daha çox dondurma götürmək olmaz"
   },
   "names": {
     "Языки": "Dillər",

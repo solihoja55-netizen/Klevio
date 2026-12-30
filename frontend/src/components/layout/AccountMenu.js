@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Character } from '@/components/character/Character';
 import { getWear } from '@/components/character/getWear';
+import { StreakBadge } from '@/components/streak/StreakBadge';
 import { Diamond } from '@/components/ui/Diamond';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useAuth } from '@/context/AuthContext';
@@ -82,6 +83,7 @@ function UserPanel({ user }) {
           {ui.cabinet.toAdmin}
         </Link>
       )}
+      <StreakBadge />
       <span className={styles.diamonds} title={t.diamonds}>
         {formatNumber(user.diamonds.balance)} <Diamond />
         <span className="visually-hidden">{t.diamonds}</span>

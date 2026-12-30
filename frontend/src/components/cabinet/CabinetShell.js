@@ -7,6 +7,7 @@ import { GuestNotice } from '@/components/auth/GuestNotice';
 import { UserAvatar } from '@/components/character/UserAvatar';
 import { LocaleButton } from '@/components/layout/LocaleButton';
 import { SiteFrame } from '@/components/layout/SiteFrame';
+import { StreakBadge } from '@/components/streak/StreakBadge';
 import { Diamond } from '@/components/ui/Diamond';
 import { Section } from '@/components/ui/Section';
 import { useAuth } from '@/context/AuthContext';
@@ -80,6 +81,9 @@ function TopBar() {
           {getName(current.course.title)}
         </button>
       )}
+      <div className={styles.streak}>
+        <StreakBadge />
+      </div>
       <span className={styles.diamonds}>
         {formatNumber(user.diamonds.balance)} <Diamond />
         <span className="visually-hidden">{ui.header.diamonds}</span>

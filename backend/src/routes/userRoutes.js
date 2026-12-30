@@ -20,6 +20,7 @@ router.get('/me', requireAuth, userController.getMe);
 router.patch('/me', requireAuth, validateBody(updateProfileSchema), userController.updateMe);
 router.get('/me/stats', requireAuth, statsController.getMyStats);
 router.get('/me/tasks', requireAuth, validateQuery(timeZoneSchema), rewardController.getMyTasks);
+router.get('/me/streak', requireAuth, validateQuery(timeZoneSchema), rewardController.getMyStreak);
 router.get('/me/courses', requireAuth, progressController.listMyCourses);
 router.get('/me/favorites', requireAuth, favoriteController.list);
 router.get('/me/favorite-lessons', requireAuth, favoriteController.listLessons);

@@ -1406,6 +1406,31 @@
       "lessonsIt": "完成编程和 IT 课节：{count}"
     }
   },
+  "streak": {
+    "title": "连续学习",
+    "dayCount": {
+      "other": "{count}天"
+    },
+    "best": "最长记录：{days}",
+    "doneToday": "今天已计入",
+    "goOn": "完成一节课或一次测试，延续连续学习",
+    "start": "完成一节课或一次测试，开始连续学习",
+    "week": "最近7天",
+    "states": {
+      "done": "已计入",
+      "frozen": "由冻结卡保住",
+      "empty": "未计入"
+    },
+    "freezes": "冻结卡：{count}/{max}",
+    "freezeText": "如果错过一天，冻结卡会自动保住连续记录。",
+    "buy": "用{diamonds}购买",
+    "bought": "已购买冻结卡",
+    "full": "已达上限。",
+    "next": "下一个奖励：连续{days}，+{diamonds}",
+    "allDone": "本次连续学习的奖励已全部获得！",
+    "toast": "连续学习：{days}！",
+    "toastReward": "连续学习：{days}！+{diamonds}"
+  },
   "profile": {
     "balance": "余额：{count}",
     "earned": "累计获得：{count}",
@@ -1428,7 +1453,9 @@
       "trainer": "Thinking trainer",
       "quest": "每日任务",
       "courseQuest": "课程任务",
-      "questBonus": "完成今日全部任务的奖励"
+      "questBonus": "完成今日全部任务的奖励",
+      "streak": "连续学习奖励",
+      "streakFreeze": "连续学习冻结卡"
     },
     "reasonsWithTitle": {
       "test": "测验：{title}",
@@ -1554,7 +1581,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "这局游戏已结束或超过了 30 分钟。请重新开始。"
+    "GAME_NOT_ACTIVE": "这局游戏已结束或超过了 30 分钟。请重新开始。",
+    "STREAK_FREEZE_LIMIT": "无法再存放更多冻结卡"
   },
   "names": {
     "Языки": "语言",

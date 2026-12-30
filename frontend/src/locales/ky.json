@@ -1411,6 +1411,32 @@
       "lessonsIt": "Программалоо жана IT сабактарын өтүңүз: {count}"
     }
   },
+  "streak": {
+    "title": "Күндөр сериясы",
+    "dayCount": {
+      "one": "{count} күн",
+      "other": "{count} күн"
+    },
+    "best": "Эң жакшы серия: {days}",
+    "doneToday": "Бүгүн эсепке алынды",
+    "goOn": "Серияны улантуу үчүн сабак же тест өтүңүз",
+    "start": "Сабак же тест өтүңүз, ошондо серия башталат",
+    "week": "Акыркы 7 күн",
+    "states": {
+      "done": "эсепке алынды",
+      "frozen": "тоңдуруу сактап калды",
+      "empty": "эсепке алынган жок"
+    },
+    "freezes": "Тоңдуруулар: {count}/{max}",
+    "freezeText": "Бир күндү өткөрүп жиберсеңиз, тоңдуруу серияны өзү сактап калат.",
+    "buy": "Сатып алуу: {diamonds}",
+    "bought": "Тоңдуруу сатып алынды",
+    "full": "Кор толук.",
+    "next": "Кийинки сыйлык: катары менен {days}, +{diamonds}",
+    "allDone": "Бул сериянын бардык сыйлыктары алынды!",
+    "toast": "Серия: {days}!",
+    "toastReward": "Серия: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Баланс: {count}",
     "earned": "Баары табылды: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Күн тапшырмасы",
       "courseQuest": "Курс квести",
-      "questBonus": "Күндүн бардык тапшырмалары үчүн бонус"
+      "questBonus": "Күндүн бардык тапшырмалары үчүн бонус",
+      "streak": "Күндөр сериясы үчүн сыйлык",
+      "streakFreeze": "Серияны тоңдуруу"
     },
     "reasonsWithTitle": {
       "test": "Тест: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Бул оюн бүткөн же 30 мүнөттөн ашык созулган. Жаңысын баштаңыз."
+    "GAME_NOT_ACTIVE": "Бул оюн бүткөн же 30 мүнөттөн ашык созулган. Жаңысын баштаңыз.",
+    "STREAK_FREEZE_LIMIT": "Корго мындан көп тоңдуруу алууга болбойт"
   },
   "names": {
     "Языки": "Тилдер",

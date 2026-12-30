@@ -2,6 +2,7 @@ import * as puzzleService from '../services/puzzleService.js';
 import { getExampleQuests } from '../services/questService.js';
 import * as rewardService from '../services/rewardService.js';
 import * as trainerService from '../services/trainerService.js';
+import * as streakService from '../services/streakService.js';
 import { getMyTasks as getTasks } from '../services/taskService.js';
 
 export async function getDaily(req, res) {
@@ -30,6 +31,15 @@ export function listExampleQuests(req, res) {
 
 export async function getMyTasks(req, res) {
   res.json({ data: await getTasks(req.user._id, req.validQuery.tz) });
+}
+
+export async function getMyStreak(req, res) {
+  res.json({ data: await streakService.getStreak(req.user._id, req.validQuery.tz) });
+}
+
+export async function buyStreakFreeze(req, res) {
+  const { requestId } = req.body;
+  res.json({ data: await streakService.buyFreeze(req.user._id, requestId, req.validQuery.tz) });
 }
 
 export async function getTrainers(req, res) {

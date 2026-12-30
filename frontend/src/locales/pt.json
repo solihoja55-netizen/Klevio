@@ -1411,6 +1411,32 @@
       "lessonsIt": "Conclua lições de programação e TI: {count}"
     }
   },
+  "streak": {
+    "title": "Sequência de dias",
+    "dayCount": {
+      "one": "{count} dia",
+      "other": "{count} dias"
+    },
+    "best": "Melhor sequência: {days}",
+    "doneToday": "O dia de hoje já conta",
+    "goOn": "Conclua uma aula ou um teste para continuar a sequência",
+    "start": "Conclua uma aula ou um teste para começar uma sequência",
+    "week": "Últimos 7 dias",
+    "states": {
+      "done": "contado",
+      "frozen": "salvo pelo congelamento",
+      "empty": "não contado"
+    },
+    "freezes": "Congelamentos: {count} de {max}",
+    "freezeText": "O congelamento salva a sequência sozinho se você perder um dia.",
+    "buy": "Comprar por {diamonds}",
+    "bought": "Congelamento comprado",
+    "full": "A reserva está cheia.",
+    "next": "Próximo prêmio: {days} seguidos, +{diamonds}",
+    "allDone": "Você já recebeu todos os prêmios desta sequência!",
+    "toast": "Sequência: {days}!",
+    "toastReward": "Sequência: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Ganhos ao todo: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Tarefa do dia",
       "courseQuest": "Missão do curso",
-      "questBonus": "Bônus por todas as tarefas do dia"
+      "questBonus": "Bônus por todas as tarefas do dia",
+      "streak": "Prêmio pela sequência de dias",
+      "streakFreeze": "Congelamento da sequência"
     },
     "reasonsWithTitle": {
       "test": "Teste: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Este jogo já terminou ou durou mais de 30 minutos. Comece um novo."
+    "GAME_NOT_ACTIVE": "Este jogo já terminou ou durou mais de 30 minutos. Comece um novo.",
+    "STREAK_FREEZE_LIMIT": "Não é possível guardar mais congelamentos"
   },
   "names": {
     "Языки": "Idiomas",

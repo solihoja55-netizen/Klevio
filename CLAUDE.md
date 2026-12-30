@@ -89,13 +89,14 @@ klevio/
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar
+        │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
         │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). calc/ — biznes kalkulyatori (CalcBlock.js, valyutalar currencies.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
-        ├── context/           # AuthContext, ThemeContext, LocaleContext (matnlar, sonlar, sanalar), LocaleChoiceContext (tilni almashtirish), CabinetContext (kurslar, tanlangan kurs, topshiriqlar)
+        ├── context/           # AuthContext, ThemeContext, LocaleContext (matnlar, sonlar, sanalar), LocaleChoiceContext (tilni almashtirish), CabinetContext (kurslar, tanlangan kurs, topshiriqlar), StreakContext (kunlar seriyasi)
         ├── lib/               # send.js: fetch, session.js: token, api.js: token bilan so'rov. locales.js: tillar ro'yxati, locale.js: tilga bog'liq hamma narsa, dictionary.js: lug'atni serverda yig'ish. alphabets.json: 5 ta tilning alifbosi. levels.js: til darajalari va qahramonlari. chess/ — o'yin qoidalari va kompyuter raqib
         ├── locales/           # har bir til uchun bitta fayl: ru.json, uz.json, en.json, es.json…; admin/ — admin paneli matnlari
         └── styles/
@@ -115,7 +116,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, block { reason, until, at, by }, lastSeenAt, theme, language, telegramId |
+| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, streak { current, best, startedDay, lastDay, coveredDay, freezes, days, frozenDays, timeZone }, block { reason, until, at, by }, lastSeenAt, theme, language, telegramId |
 | activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | categories | name, slug (unique), icon, order |
@@ -128,7 +129,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt, removedAt (yoki `null`) |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, purchase, admin), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin), sourceId, comment, key (unique) |
 | studyEvents | userId, courseId, categoryId, lessonId, at, isNew, isControl, words, questions, correct, mistakes, row, diamonds |
 | questSets | userId + courseId (kun topshiriqlarida `null`) + day (unique, o'quvchi soati bo'yicha), startsAt, endsAt, quests [{ template, kind, text, difficulty, target, reward, courseId, categoryId, knownCategories, rewardedAt }], bonus, bonusAt |
 | trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
@@ -211,6 +212,9 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
 - Kun topshiriqlari (`questService.js`): har kuni 3 ta, 58 ta shablondan (`utils/questTemplates.js`) server tanlaydi va `questSets` ga yozadi. Sahifa yangilansa, ular o'zgarmaydi. Bajarib bo'lmaydigan topshiriq berilmaydi, oxirgi 3 kundagisi boshqasi bo'lsa takrorlanmaydi. Qiyinligi haftada topshirilgan testlar soniga bog'liq.
+- Kunlar seriyasi (`streakService.js`, qoidalari `utils/streak.js` da, bazasiz): kun `studyEvents` ga yozuv tushganda o'sha tranzaksiyada sanaladi, bitta sana bir marta. Kun o'quvchining oxirgi soat mintaqasi bo'yicha (`streak.timeZone`, uni `GET /users/me/streak` yozadi). Seriya faqat `users.streak` da, boshqa joyda qayta hisoblanmaydi, `streak` topshirig'i ham shundan oladi. Eski o'quvchilarda 0 dan boshlanadi.
+- O'tkazib yuborilgan har bir kunga bitta muzlatish o'zi sarflanadi, yetmasa seriya 0. Muzlatilgan kun seriyani saqlaydi, lekin oshirmaydi. Seriyani orqaga qaytarib sotib olib bo'lmaydi. Ko'rish (`GET`) o'tkazib yuborilgan kunlarni faqat hisoblaydi, bazaga ularni keyingi mashg'ulot yoki xarid yozadi.
+- Muzlatish narxi va soni, 7, 30 va 100 kun mukofotlari faqat `config/streak.js` da. Mukofot o'zi beriladi, bir seriyada bir marta (`key` da seriya boshlangan sana bor).
 - Topshiriq mukofoti, bonus, kurs kvesti mukofoti va daraja chegaralari faqat `config/quests.js` da. Mukofot o'zi beriladi, «olish» so'rovi yo'q.
 - Topshiriq jarayoni `studyEvents` dan hisoblanadi: uni server test topshirilganda yoki dars o'tilganda o'sha tranzaksiyada yozadi. Bitta testni bir kunda qayta topshirish bitta mashg'ulot hisoblanadi.
 - Topshiriqlar kuni o'quvchi soat mintaqasi bo'yicha (`?tz=Asia/Tashkent`, brauzer yuboradi). Joriy to'plam tugamaguncha yangisi yaratilmaydi, shuning uchun mintaqani almashtirish ortiqcha mukofot bermaydi. Kunlik mukofot va shaxmat masalasi avvalgidek UTC bo'yicha.
@@ -247,6 +251,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, PATCH /users/me | kirgan |
 | GET /users/me/stats | kirgan |
 | POST /users/me/activity | kirgan, javob 204 |
+| GET /users/me/streak?tz= | kirgan |
 | GET /users/me/courses | kirgan |
 | GET /users/me/favorites | kirgan |
 | GET /users/me/favorite-lessons, /users/me/notes, /users/me/assignments | kirgan |
@@ -278,6 +283,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, POST /rewards/daily | kirgan |
 | GET, POST /rewards/puzzle | kirgan |
 | GET /rewards/puzzles | kirgan, mashq masalalari (bugungisiz) |
+| POST /rewards/streak/freeze?tz= | kirgan, `{ requestId }`: muzlatish sotib olish |
 | GET /rewards/trainers | kirgan, rekordlar va bugun qolgan mukofotlar |
 | POST /rewards/trainers/start | kirgan, `{ trainer }` → `{ sessionId }` |
 | POST /rewards/trainers | kirgan, `{ trainer, sessionId, score }` |

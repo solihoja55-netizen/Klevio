@@ -1406,6 +1406,31 @@
       "lessonsIt": "Hoàn thành bài học lập trình và CNTT: {count}"
     }
   },
+  "streak": {
+    "title": "Chuỗi ngày học",
+    "dayCount": {
+      "other": "{count} ngày"
+    },
+    "best": "Chuỗi dài nhất: {days}",
+    "doneToday": "Hôm nay đã được tính",
+    "goOn": "Hoàn thành một bài học hoặc bài kiểm tra để nối tiếp chuỗi",
+    "start": "Hoàn thành một bài học hoặc bài kiểm tra để bắt đầu chuỗi",
+    "week": "7 ngày gần đây",
+    "states": {
+      "done": "được tính",
+      "frozen": "được đóng băng cứu",
+      "empty": "không được tính"
+    },
+    "freezes": "Lượt đóng băng: {count}/{max}",
+    "freezeText": "Lượt đóng băng tự động cứu chuỗi nếu bạn bỏ lỡ một ngày.",
+    "buy": "Mua với giá {diamonds}",
+    "bought": "Đã mua lượt đóng băng",
+    "full": "Đã đạt mức tối đa.",
+    "next": "Phần thưởng tiếp theo: {days} liên tiếp, +{diamonds}",
+    "allDone": "Bạn đã nhận mọi phần thưởng của chuỗi này!",
+    "toast": "Chuỗi: {days}!",
+    "toastReward": "Chuỗi: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Số dư: {count}",
     "earned": "Tổng đã kiếm: {count}",
@@ -1428,7 +1453,9 @@
       "trainer": "Thinking trainer",
       "quest": "Nhiệm vụ trong ngày",
       "courseQuest": "Nhiệm vụ của khóa học",
-      "questBonus": "Thưởng khi xong mọi nhiệm vụ trong ngày"
+      "questBonus": "Thưởng khi xong mọi nhiệm vụ trong ngày",
+      "streak": "Thưởng chuỗi ngày học",
+      "streakFreeze": "Đóng băng chuỗi"
     },
     "reasonsWithTitle": {
       "test": "Bài kiểm tra: {title}",
@@ -1554,7 +1581,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Lượt chơi này đã kết thúc hoặc kéo dài hơn 30 phút. Hãy bắt đầu lượt mới."
+    "GAME_NOT_ACTIVE": "Lượt chơi này đã kết thúc hoặc kéo dài hơn 30 phút. Hãy bắt đầu lượt mới.",
+    "STREAK_FREEZE_LIMIT": "Không thể trữ thêm lượt đóng băng"
   },
   "names": {
     "Языки": "Ngoại ngữ",

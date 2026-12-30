@@ -1411,6 +1411,32 @@
       "lessonsIt": "Completa lezioni di programmazione e informatica: {count}"
     }
   },
+  "streak": {
+    "title": "Serie di giorni",
+    "dayCount": {
+      "one": "{count} giorno",
+      "other": "{count} giorni"
+    },
+    "best": "Serie migliore: {days}",
+    "doneToday": "Oggi è già contato",
+    "goOn": "Completa una lezione o un test per continuare la serie",
+    "start": "Completa una lezione o un test per iniziare una serie",
+    "week": "Ultimi 7 giorni",
+    "states": {
+      "done": "contato",
+      "frozen": "salvato dal congelamento",
+      "empty": "non contato"
+    },
+    "freezes": "Congelamenti: {count} di {max}",
+    "freezeText": "Il congelamento salva la serie da solo se salti un giorno.",
+    "buy": "Compra per {diamonds}",
+    "bought": "Congelamento acquistato",
+    "full": "La scorta è piena.",
+    "next": "Prossimo premio: {days} di fila, +{diamonds}",
+    "allDone": "Hai ricevuto tutti i premi di questa serie!",
+    "toast": "Serie: {days}!",
+    "toastReward": "Serie: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Guadagnati in tutto: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Compito del giorno",
       "courseQuest": "Missione del corso",
-      "questBonus": "Bonus per tutti i compiti del giorno"
+      "questBonus": "Bonus per tutti i compiti del giorno",
+      "streak": "Premio per la serie di giorni",
+      "streakFreeze": "Congelamento della serie"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Questa partita è finita o è durata più di 30 minuti. Iniziane una nuova."
+    "GAME_NOT_ACTIVE": "Questa partita è finita o è durata più di 30 minuti. Iniziane una nuova.",
+    "STREAK_FREEZE_LIMIT": "Non puoi conservare altri congelamenti"
   },
   "names": {
     "Языки": "Lingue",

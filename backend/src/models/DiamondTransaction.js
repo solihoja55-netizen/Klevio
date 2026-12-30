@@ -8,10 +8,23 @@ const diamondTransactionSchema = new Schema(
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     amount: { type: Number, required: true }, // больше 0 начисление, меньше 0 трата
     // trainer — тренажёр мышления, quest — задание дня, courseQuest — квест курса,
-    // questBonus — выполнены все задания дня, admin — баланс исправил superAdmin
+    // questBonus — выполнены все задания дня, streak — награда за серию дней,
+    // streakFreeze — покупка заморозки, admin — баланс исправил superAdmin
     reason: {
       type: String,
-      enum: ['daily', 'test', 'puzzle', 'trainer', 'quest', 'courseQuest', 'questBonus', 'purchase', 'admin'],
+      enum: [
+        'daily',
+        'test',
+        'puzzle',
+        'trainer',
+        'quest',
+        'courseQuest',
+        'questBonus',
+        'streak',
+        'streakFreeze',
+        'purchase',
+        'admin',
+      ],
       required: true,
     },
     sourceId: { type: Schema.Types.ObjectId, default: null }, // например, id попытки

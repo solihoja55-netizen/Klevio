@@ -1431,6 +1431,36 @@
       "lessonsIt": "أكمل دروس البرمجة وتقنية المعلومات: {count}"
     }
   },
+  "streak": {
+    "title": "سلسلة الأيام",
+    "dayCount": {
+      "zero": "{count} يوم",
+      "one": "{count} يوم",
+      "two": "{count} يومان",
+      "few": "{count} أيام",
+      "many": "{count} يومًا",
+      "other": "{count} يوم"
+    },
+    "best": "أفضل سلسلة: {days}",
+    "doneToday": "تم احتساب اليوم",
+    "goOn": "أكمل درسًا أو اختبارًا لتواصل السلسلة",
+    "start": "أكمل درسًا أو اختبارًا لتبدأ سلسلة",
+    "week": "آخر 7 أيام",
+    "states": {
+      "done": "محتسب",
+      "frozen": "أنقذه التجميد",
+      "empty": "غير محتسب"
+    },
+    "freezes": "التجميدات: {count} من {max}",
+    "freezeText": "ينقذ التجميد سلسلتك تلقائيًا إذا فاتك يوم.",
+    "buy": "شراء مقابل {diamonds}",
+    "bought": "تم شراء التجميد",
+    "full": "المخزون ممتلئ.",
+    "next": "المكافأة التالية: {days} متتالية، +{diamonds}",
+    "allDone": "حصلت على كل مكافآت هذه السلسلة!",
+    "toast": "السلسلة: {days}!",
+    "toastReward": "السلسلة: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "الرصيد: {count}",
     "earned": "مجموع ما كسبته: {count}",
@@ -1453,7 +1483,9 @@
       "trainer": "Thinking trainer",
       "quest": "مهمة اليوم",
       "courseQuest": "مهمة الدورة",
-      "questBonus": "مكافأة على كل مهام اليوم"
+      "questBonus": "مكافأة على كل مهام اليوم",
+      "streak": "مكافأة سلسلة الأيام",
+      "streakFreeze": "تجميد السلسلة"
     },
     "reasonsWithTitle": {
       "test": "اختبار: {title}",
@@ -1594,7 +1626,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "انتهت هذه اللعبة أو استمرت أكثر من 30 دقيقة. ابدأ لعبة جديدة."
+    "GAME_NOT_ACTIVE": "انتهت هذه اللعبة أو استمرت أكثر من 30 دقيقة. ابدأ لعبة جديدة.",
+    "STREAK_FREEZE_LIMIT": "لا يمكنك تخزين المزيد من التجميدات"
   },
   "names": {
     "Языки": "اللغات",

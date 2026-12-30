@@ -5,6 +5,7 @@ import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { LessonSections } from '@/components/course/LessonSections';
 import { NextSection } from '@/components/course/NextSection';
 import { StartPicker } from '@/components/course/StartPicker';
+import { StreakCard } from '@/components/streak/StreakCard';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -44,7 +45,7 @@ export function LearnView() {
   );
 }
 
-// Лестница уроков, а сбоку задания дня и место в топе
+// Лестница уроков, а сбоку серия, задания дня и место в топе
 function Study({ current }) {
   const { ui } = useLocale();
   const t = ui.cabinet.learn;
@@ -61,6 +62,7 @@ function Study({ current }) {
         )}
       </div>
       <aside>
+        <StreakCard />
         <Panel title={ui.cabinet.nav.tasks}>
           <TaskList />
         </Panel>
