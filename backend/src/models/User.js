@@ -28,6 +28,24 @@ const blockSchema = new Schema(
   { _id: false },
 );
 
+// Серия дней. Меняет её только streakService, правила лежат в utils/streak.js.
+// Дни — даты по часам ученика, например 2026-12-18
+const streakSchema = new Schema(
+  {
+    current: { type: Number, default: 0 },
+    best: { type: Number, default: 0 },
+    startedDay: { type: String, default: null }, // первый день этой серии
+    lastDay: { type: String, default: null }, // последний засчитанный день
+    coveredDay: { type: String, default: null }, // последний день, который засчитан или спасён заморозкой
+    freezes: { type: Number, default: 0, min: 0 }, // заморозки в запасе
+    // Отметки за последние дни, для карточки серии
+    days: { type: [String], default: [] },
+    frozenDays: { type: [String], default: [] },
+    timeZone: { type: String, default: 'UTC' }, // последний пояс, который прислал браузер
+  },
+  { _id: false },
+);
+
 const userSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -59,6 +77,9 @@ const userSchema = new Schema(
       ]),
     ),
 
+    // У тех, кто зарегистрировался раньше, поля в базе нет: серия начнётся с 0
+    streak: { type: streakSchema, default: () => ({}) },
+
     block: { type: blockSchema, default: null },
 
     lastSeenAt: { type: Date, default: null }, // последний сигнал с сайта, ставит activityService
@@ -82,6 +103,7 @@ const userSchema = new Schema(
         // Это видят только админы, через adminUserService
         delete json.block;
         delete json.lastSeenAt;
+        delete json.streak; // пропущенные дни здесь не учтены, серию отдаёт streakService
         return json;
       },
     },

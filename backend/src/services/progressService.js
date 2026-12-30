@@ -248,13 +248,13 @@ export async function completeLesson(progressId, lessonId) {
 
   // Урок ещё не отмечен — условие запроса, поэтому из двух одновременных нажатий
   // в журнал учёбы попадёт только одно
-  await runInTransaction(async () => {
+  await runInTransaction(async (session) => {
     const progress = await Progress.findOneAndUpdate(
       { _id: progressId, completedLessons: mongoose.trusted({ $ne: lessonId }) },
       { $push: { completedLessons: lessonId } },
     );
     if (progress) {
-      await recordStudy({ userId: progress.userId, lessonId, isNew: true });
+      await recordStudy({ userId: progress.userId, lessonId, isNew: true }, session);
     }
   });
   return withPercent(await Progress.findById(progressId));

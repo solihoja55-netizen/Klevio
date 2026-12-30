@@ -1416,6 +1416,33 @@
       "lessonsIt": "Ukończ lekcje programowania i IT: {count}"
     }
   },
+  "streak": {
+    "title": "Seria dni",
+    "dayCount": {
+      "one": "{count} dzień",
+      "few": "{count} dni",
+      "many": "{count} dni"
+    },
+    "best": "Najlepsza seria: {days}",
+    "doneToday": "Dzisiejszy dzień zaliczony",
+    "goOn": "Ukończ lekcję lub test, aby przedłużyć serię",
+    "start": "Ukończ lekcję lub test, aby rozpocząć serię",
+    "week": "Ostatnie 7 dni",
+    "states": {
+      "done": "zaliczony",
+      "frozen": "uratowany zamrożeniem",
+      "empty": "niezaliczony"
+    },
+    "freezes": "Zamrożenia: {count} z {max}",
+    "freezeText": "Zamrożenie samo uratuje serię, jeśli opuścisz dzień.",
+    "buy": "Kup za {diamonds}",
+    "bought": "Kupiono zamrożenie",
+    "full": "Zapas jest pełny.",
+    "next": "Następna nagroda: {days} z rzędu, +{diamonds}",
+    "allDone": "Wszystkie nagrody tej serii odebrane!",
+    "toast": "Seria: {days}!",
+    "toastReward": "Seria: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Razem zdobyto: {count}",
@@ -1438,7 +1465,9 @@
       "trainer": "Thinking trainer",
       "quest": "Zadanie dnia",
       "courseQuest": "Zadanie kursu",
-      "questBonus": "Bonus za wszystkie zadania dnia"
+      "questBonus": "Bonus za wszystkie zadania dnia",
+      "streak": "Nagroda za serię dni",
+      "streakFreeze": "Zamrożenie serii"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1570,7 +1599,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Ta gra już się skończyła lub trwała ponad 30 minut. Zacznij nową."
+    "GAME_NOT_ACTIVE": "Ta gra już się skończyła lub trwała ponad 30 minut. Zacznij nową.",
+    "STREAK_FREEZE_LIMIT": "Nie można mieć więcej zamrożeń w zapasie"
   },
   "names": {
     "Языки": "Języki",

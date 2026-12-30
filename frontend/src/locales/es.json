@@ -1411,6 +1411,32 @@
       "lessonsIt": "Completa lecciones de programación e informática: {count}"
     }
   },
+  "streak": {
+    "title": "Racha de días",
+    "dayCount": {
+      "one": "{count} día",
+      "other": "{count} días"
+    },
+    "best": "Mejor racha: {days}",
+    "doneToday": "El día de hoy ya cuenta",
+    "goOn": "Completa una lección o un test para continuar la racha",
+    "start": "Completa una lección o un test para empezar una racha",
+    "week": "Últimos 7 días",
+    "states": {
+      "done": "cuenta",
+      "frozen": "salvado por un congelador",
+      "empty": "no cuenta"
+    },
+    "freezes": "Congeladores: {count} de {max}",
+    "freezeText": "El congelador salva tu racha automáticamente si pierdes un día.",
+    "buy": "Comprar por {diamonds}",
+    "bought": "Congelador comprado",
+    "full": "Ya tienes el máximo.",
+    "next": "Próxima recompensa: {days} seguidos, +{diamonds}",
+    "allDone": "¡Ya tienes todas las recompensas de esta racha!",
+    "toast": "¡Racha: {days}!",
+    "toastReward": "¡Racha: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Ganados en total: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Tarea del día",
       "courseQuest": "Misión del curso",
-      "questBonus": "Bono por todas las tareas del día"
+      "questBonus": "Bono por todas las tareas del día",
+      "streak": "Recompensa por la racha",
+      "streakFreeze": "Congelador de racha"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Esta partida ya terminó o duró más de 30 minutos. Empieza una nueva."
+    "GAME_NOT_ACTIVE": "Esta partida ya terminó o duró más de 30 minutos. Empieza una nueva.",
+    "STREAK_FREEZE_LIMIT": "No puedes guardar más congeladores"
   },
   "names": {
     "Языки": "Idiomas",

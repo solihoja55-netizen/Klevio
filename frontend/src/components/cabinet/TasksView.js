@@ -1,5 +1,6 @@
 'use client';
 
+import { StreakCard } from '@/components/streak/StreakCard';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import styles from './Cards.module.css';
@@ -17,6 +18,7 @@ export function TasksView() {
       <h1>{ui.cabinet.nav.tasks}</h1>
       <p className={styles.place}>{t.text}</p>
       <div className={styles.cards}>
+        <StreakCard />
         <Panel>
           <TaskList />
         </Panel>

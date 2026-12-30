@@ -4,6 +4,7 @@ import { EyeTracker } from '@/components/character/EyeTracker';
 import { AuthProvider } from '@/context/AuthContext';
 import { LocaleChoiceProvider } from '@/context/LocaleChoiceContext';
 import { LocaleProvider } from '@/context/LocaleContext';
+import { StreakProvider } from '@/context/StreakContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { getDictionary, getLocale } from '@/lib/dictionary';
 import { getDirection } from '@/lib/locales';
@@ -57,7 +58,7 @@ export default async function RootLayout({ children }) {
           <ThemeProvider>
             <AuthProvider>
               <LocaleChoiceProvider browser={browser} isChosen={isChosen}>
-                {children}
+                <StreakProvider>{children}</StreakProvider>
               </LocaleChoiceProvider>
               <ActivitySignal />
             </AuthProvider>

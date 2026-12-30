@@ -1411,6 +1411,32 @@
       "lessonsIt": "Complete programming and IT lessons: {count}"
     }
   },
+  "streak": {
+    "title": "Day streak",
+    "dayCount": {
+      "one": "{count} day",
+      "other": "{count} days"
+    },
+    "best": "Best streak: {days}",
+    "doneToday": "Today is counted",
+    "goOn": "Complete a lesson or a test to extend your streak",
+    "start": "Complete a lesson or a test to start a streak",
+    "week": "Last 7 days",
+    "states": {
+      "done": "counted",
+      "frozen": "saved by a freeze",
+      "empty": "not counted"
+    },
+    "freezes": "Freezes: {count} of {max}",
+    "freezeText": "A freeze saves your streak automatically if you miss a day.",
+    "buy": "Buy for {diamonds}",
+    "bought": "Freeze bought",
+    "full": "You have the maximum.",
+    "next": "Next reward: {days} in a row, +{diamonds}",
+    "allDone": "You have received every reward for this streak!",
+    "toast": "Streak: {days}!",
+    "toastReward": "Streak: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Balance: {count}",
     "earned": "Earned in total: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Daily quest",
       "courseQuest": "Course quest",
-      "questBonus": "Bonus for all daily quests"
+      "questBonus": "Bonus for all daily quests",
+      "streak": "Streak reward",
+      "streakFreeze": "Streak freeze"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "This game is over or lasted more than 30 minutes. Start a new one."
+    "GAME_NOT_ACTIVE": "This game is over or lasted more than 30 minutes. Start a new one.",
+    "STREAK_FREEZE_LIMIT": "You cannot store any more freezes"
   },
   "names": {
     "Языки": "Languages",

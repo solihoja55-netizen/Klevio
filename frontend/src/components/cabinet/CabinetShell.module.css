@@ -48,9 +48,13 @@
   cursor: pointer;
 }
 
-.diamonds {
+.streak {
   flex: none;
   margin-inline-start: auto;
+}
+
+.diamonds {
+  flex: none;
   padding: 7px 14px;
   border-radius: 14px;
   background: var(--tint);
@@ -82,6 +86,23 @@
   background: #16294d;
   color: #fff;
   font-weight: 700;
+}
+
+/* На узком экране всё стоит плотнее: иначе не остаётся места названию курса */
+@media (max-width: 480px) {
+  .bar {
+    gap: 7px;
+  }
+
+  .diamonds {
+    padding: 0;
+    background: none;
+    font-size: 17px;
+  }
+
+  .me {
+    width: 44px;
+  }
 }
 
 @media (min-width: 821px) {

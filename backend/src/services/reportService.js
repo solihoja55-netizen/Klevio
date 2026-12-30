@@ -159,7 +159,9 @@ async function getDiamonds() {
       {
         $group: {
           _id: '$userId',
-          spent: { $sum: { $cond: [{ $eq: ['$reason', 'purchase'] }, '$amount', 0] } },
+          spent: {
+            $sum: { $cond: [{ $in: ['$reason', ['purchase', 'streakFreeze']] }, '$amount', 0] },
+          },
           corrected: { $sum: { $cond: [{ $eq: ['$reason', 'admin'] }, '$amount', 0] } },
         },
       },

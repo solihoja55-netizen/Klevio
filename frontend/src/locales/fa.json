@@ -1411,6 +1411,32 @@
       "lessonsIt": "درس‌های برنامه‌نویسی و فناوری اطلاعات را بگذرانید: {count}"
     }
   },
+  "streak": {
+    "title": "زنجیرهٔ روزها",
+    "dayCount": {
+      "one": "{count} روز",
+      "other": "{count} روز"
+    },
+    "best": "بهترین زنجیره: {days}",
+    "doneToday": "امروز حساب شد",
+    "goOn": "برای ادامهٔ زنجیره یک درس یا آزمون را بگذرانید",
+    "start": "یک درس یا آزمون را بگذرانید تا زنجیره شروع شود",
+    "week": "۷ روز گذشته",
+    "states": {
+      "done": "حساب شده",
+      "frozen": "با انجماد حفظ شده",
+      "empty": "حساب نشده"
+    },
+    "freezes": "انجمادها: {count} از {max}",
+    "freezeText": "اگر یک روز را از دست بدهید، انجماد زنجیره را خودکار حفظ می‌کند.",
+    "buy": "خرید با {diamonds}",
+    "bought": "انجماد خریده شد",
+    "full": "ذخیره پر است.",
+    "next": "جایزهٔ بعدی: {days} پشت سر هم، +{diamonds}",
+    "allDone": "همهٔ جایزه‌های این زنجیره را گرفته‌اید!",
+    "toast": "زنجیره: {days}!",
+    "toastReward": "زنجیره: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "موجودی: {count}",
     "earned": "در مجموع به دست آمده: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "تکلیف روز",
       "courseQuest": "مأموریت دوره",
-      "questBonus": "پاداش همهٔ تکلیف‌های روز"
+      "questBonus": "پاداش همهٔ تکلیف‌های روز",
+      "streak": "جایزهٔ زنجیرهٔ روزها",
+      "streakFreeze": "انجماد زنجیره"
     },
     "reasonsWithTitle": {
       "test": "آزمون: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "این بازی تمام شده یا بیش از ۳۰ دقیقه طول کشیده است. بازی جدیدی شروع کنید."
+    "GAME_NOT_ACTIVE": "این بازی تمام شده یا بیش از ۳۰ دقیقه طول کشیده است. بازی جدیدی شروع کنید.",
+    "STREAK_FREEZE_LIMIT": "نمی‌توانید انجماد بیشتری ذخیره کنید"
   },
   "names": {
     "Языки": "زبان‌ها",

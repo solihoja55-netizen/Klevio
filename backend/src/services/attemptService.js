@@ -74,12 +74,15 @@ async function saveResult(attemptId, { giveUp = false } = {}) {
         { $addToSet: { completedLessons: attempt.lessonId } },
         { session },
       );
-      await recordStudy({
-        userId: attempt.userId,
-        lessonId: attempt.lessonId,
-        isNew: modifiedCount > 0,
-        attempt,
-      });
+      await recordStudy(
+        {
+          userId: attempt.userId,
+          lessonId: attempt.lessonId,
+          isNew: modifiedCount > 0,
+          attempt,
+        },
+        session,
+      );
     }
 
     // Если попытку одновременно завершает второй запрос, база найдёт конфликт,

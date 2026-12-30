@@ -1406,6 +1406,31 @@
       "lessonsIt": "Selesaikan pelajaran pemrograman dan TI: {count}"
     }
   },
+  "streak": {
+    "title": "Rentetan hari",
+    "dayCount": {
+      "other": "{count} hari"
+    },
+    "best": "Rentetan terbaik: {days}",
+    "doneToday": "Hari ini sudah dihitung",
+    "goOn": "Selesaikan pelajaran atau tes untuk melanjutkan rentetan",
+    "start": "Selesaikan pelajaran atau tes untuk memulai rentetan",
+    "week": "7 hari terakhir",
+    "states": {
+      "done": "dihitung",
+      "frozen": "diselamatkan pembekuan",
+      "empty": "tidak dihitung"
+    },
+    "freezes": "Pembekuan: {count} dari {max}",
+    "freezeText": "Pembekuan otomatis menyelamatkan rentetan jika Anda melewatkan satu hari.",
+    "buy": "Beli seharga {diamonds}",
+    "bought": "Pembekuan dibeli",
+    "full": "Persediaan penuh.",
+    "next": "Hadiah berikutnya: {days} berturut-turut, +{diamonds}",
+    "allDone": "Semua hadiah rentetan ini sudah diterima!",
+    "toast": "Rentetan: {days}!",
+    "toastReward": "Rentetan: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Total didapat: {count}",
@@ -1428,7 +1453,9 @@
       "trainer": "Thinking trainer",
       "quest": "Tugas harian",
       "courseQuest": "Misi kursus",
-      "questBonus": "Bonus untuk semua tugas harian"
+      "questBonus": "Bonus untuk semua tugas harian",
+      "streak": "Hadiah rentetan hari",
+      "streakFreeze": "Pembekuan rentetan"
     },
     "reasonsWithTitle": {
       "test": "Tes: {title}",
@@ -1554,7 +1581,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Permainan ini sudah selesai atau berlangsung lebih dari 30 menit. Mulai yang baru."
+    "GAME_NOT_ACTIVE": "Permainan ini sudah selesai atau berlangsung lebih dari 30 menit. Mulai yang baru.",
+    "STREAK_FREEZE_LIMIT": "Tidak bisa menyimpan pembekuan lebih banyak"
   },
   "names": {
     "Языки": "Bahasa",

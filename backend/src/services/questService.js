@@ -28,7 +28,8 @@ import { addDays, localDay, startOfLocalDay } from '../utils/timeZone.js';
 import { onlyStudentCourses } from './courseService.js';
 import { changeDiamonds } from './diamondService.js';
 import { findOpenLessons, getCourseProgress, isLessonCompleted } from './progressService.js';
-import { getStreakBefore, isControlLesson } from './studyService.js';
+import { getStreakOn } from './streakService.js';
+import { isControlLesson } from './studyService.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEK_MS = 7 * DAY_MS;
@@ -114,7 +115,10 @@ const baseOf = ({ kind }) => COURSE_BASE[kind] ?? kind;
 function makeDailyQuest(template, { courses, streak, hasNewCategory, knownCategories }) {
   const { kind, target } = template;
   if (kind === 'streak') {
-    return streak > 0 ? { ...template, target: streak + 1 } : null;
+    // Сегодня уже засчитан — продлевать нечего
+    return streak.current > 0 && !streak.isClosed
+      ? { ...template, target: streak.current + 1 }
+      : null;
   }
   if (kind === 'newCategory') {
     return hasNewCategory ? { ...template, knownCategories } : null;
@@ -136,11 +140,11 @@ function makeDailyQuest(template, { courses, streak, hasNewCategory, knownCatego
   return pools.some((item) => isPossible(template, item)) ? template : null;
 }
 
-async function chooseDailyQuests(userId, day, timeZone, recent) {
+async function chooseDailyQuests(userId, day, recent) {
   const [courses, level, streak, knownCategories] = await Promise.all([
     loadCourses(userId),
     getLevel(userId),
-    getStreakBefore(userId, day, timeZone),
+    getStreakOn(userId, day),
     findKnownCategories(userId),
   ]);
   const hasNewCategory = Boolean(
@@ -221,7 +225,7 @@ async function getSet(userId, courseId, timeZone) {
   const midnight = startOfLocalDay(today, timeZone);
   const quests = courseId
     ? await chooseCourseQuest(userId, courseId, recent)
-    : await chooseDailyQuests(userId, today, timeZone, recent);
+    : await chooseDailyQuests(userId, today, recent);
   if (quests.length === 0) {
     return null;
   }
@@ -244,23 +248,28 @@ async function getSet(userId, courseId, timeZone) {
   }
 }
 
-function findEvents(set) {
-  return StudyEvent.find({
-    userId: set.userId,
-    at: mongoose.trusted({ $gte: set.startsAt, $lt: set.endsAt }),
-  });
+// Что ученик сделал за день этого набора: занятия из журнала и засчитан ли день в серию
+async function findStudy(set) {
+  const [events, { isCounted }] = await Promise.all([
+    StudyEvent.find({
+      userId: set.userId,
+      at: mongoose.trusted({ $gte: set.startsAt, $lt: set.endsAt }),
+    }),
+    getStreakOn(set.userId, set.day),
+  ]);
+  return { events, isDayCounted: isCounted };
 }
 
-function hasUnpaid(set, events) {
-  const isReady = (quest) => !quest.rewardedAt && countQuest(quest, events) >= quest.target;
+function hasUnpaid(set, study) {
+  const isReady = (quest) => !quest.rewardedAt && countQuest(quest, study) >= quest.target;
   return set.quests.some(isReady);
 }
 
 // Начисляет алмазы за выполненные задания. Два одновременных запроса меняют одну запись,
 // поэтому база пропустит только один, а второй повторит транзакцию и увидит rewardedAt.
 // Уникальный key в истории алмазов — вторая защита
-async function payRewards(set, events) {
-  if (!hasUnpaid(set, events)) {
+async function payRewards(set, study) {
+  if (!hasUnpaid(set, study)) {
     return set;
   }
   return runInTransaction(async (session) => {
@@ -268,7 +277,7 @@ async function payRewards(set, events) {
     const fresh = await QuestSet.findById(set._id).session(session);
     const now = new Date();
     for (const quest of fresh.quests) {
-      if (!quest.rewardedAt && countQuest(quest, events) >= quest.target) {
+      if (!quest.rewardedAt && countQuest(quest, study) >= quest.target) {
         quest.rewardedAt = now;
         await changeDiamonds(
           {
@@ -303,7 +312,7 @@ export async function payQuests(userId) {
       endsAt: mongoose.trusted({ $gt: new Date(Date.now() - DAY_MS) }),
     });
     for (const set of sets) {
-      await payRewards(set, await findEvents(set));
+      await payRewards(set, await findStudy(set));
     }
   } catch (error) {
     console.error('Не удалось начислить награду за задания:', error.message);
@@ -312,7 +321,7 @@ export async function payQuests(userId) {
 
 // ——— Что видит ученик ———
 
-async function toResponse(set, events) {
+async function toResponse(set, study) {
   const idsOf = (field) => set.quests.map((quest) => quest[field]).filter(Boolean);
   const [courses, categories] = await Promise.all([
     Course.find({ _id: mongoose.trusted({ $in: idsOf('courseId') }) }).select('title'),
@@ -323,7 +332,7 @@ async function toResponse(set, events) {
       _id: quest._id,
       text: quest.text,
       target: quest.target,
-      done: quest.rewardedAt ? quest.target : Math.min(quest.target, countQuest(quest, events)),
+      done: quest.rewardedAt ? quest.target : Math.min(quest.target, countQuest(quest, study)),
       reward: quest.reward,
       isDone: Boolean(quest.rewardedAt),
       // Где выполнять. null: в любом курсе
@@ -351,8 +360,8 @@ async function openSet(userId, courseId, timeZone) {
   if (!set) {
     return null;
   }
-  const events = await findEvents(set);
-  return toResponse(await payRewards(set, events), events);
+  const study = await findStudy(set);
+  return toResponse(await payRewards(set, study), study);
 }
 
 export function getDailyQuests(userId, timeZone) {

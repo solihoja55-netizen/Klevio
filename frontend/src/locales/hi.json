@@ -1411,6 +1411,32 @@
       "lessonsIt": "प्रोग्रामिंग और IT के पाठ पूरे करें: {count}"
     }
   },
+  "streak": {
+    "title": "दिनों का सिलसिला",
+    "dayCount": {
+      "one": "{count} दिन",
+      "other": "{count} दिन"
+    },
+    "best": "सबसे अच्छा सिलसिला: {days}",
+    "doneToday": "आज का दिन गिना गया",
+    "goOn": "सिलसिला जारी रखने के लिए कोई पाठ या टेस्ट पूरा करें",
+    "start": "सिलसिला शुरू करने के लिए कोई पाठ या टेस्ट पूरा करें",
+    "week": "पिछले 7 दिन",
+    "states": {
+      "done": "गिना गया",
+      "frozen": "फ़्रीज़ ने बचाया",
+      "empty": "नहीं गिना गया"
+    },
+    "freezes": "फ़्रीज़: {max} में से {count}",
+    "freezeText": "कोई दिन छूट जाए, तो फ़्रीज़ सिलसिले को अपने आप बचा लेता है।",
+    "buy": "{diamonds} में ख़रीदें",
+    "bought": "फ़्रीज़ ख़रीद लिया गया",
+    "full": "भंडार भरा है।",
+    "next": "अगला इनाम: लगातार {days}, +{diamonds}",
+    "allDone": "इस सिलसिले के सभी इनाम मिल चुके हैं!",
+    "toast": "सिलसिला: {days}!",
+    "toastReward": "सिलसिला: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "बैलेंस: {count}",
     "earned": "कुल कमाए: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "दिन का कार्य",
       "courseQuest": "कोर्स का कार्य",
-      "questBonus": "दिन के सभी कार्यों का बोनस"
+      "questBonus": "दिन के सभी कार्यों का बोनस",
+      "streak": "दिनों के सिलसिले का इनाम",
+      "streakFreeze": "सिलसिला फ़्रीज़"
     },
     "reasonsWithTitle": {
       "test": "टेस्ट: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "यह खेल खत्म हो चुका है या 30 मिनट से ज़्यादा चला। नया खेल शुरू करें।"
+    "GAME_NOT_ACTIVE": "यह खेल खत्म हो चुका है या 30 मिनट से ज़्यादा चला। नया खेल शुरू करें।",
+    "STREAK_FREEZE_LIMIT": "इससे ज़्यादा फ़्रीज़ नहीं रखे जा सकते"
   },
   "names": {
     "Языки": "भाषाएँ",

@@ -1406,6 +1406,31 @@
       "lessonsIt": "프로그래밍과 IT 수업 끝내기: {count}"
     }
   },
+  "streak": {
+    "title": "연속 학습",
+    "dayCount": {
+      "other": "{count}일"
+    },
+    "best": "최고 기록: {days}",
+    "doneToday": "오늘은 완료했습니다",
+    "goOn": "수업이나 테스트를 마치고 연속 학습을 이어 가세요",
+    "start": "수업이나 테스트를 마치면 연속 학습이 시작됩니다",
+    "week": "최근 7일",
+    "states": {
+      "done": "완료",
+      "frozen": "얼리기로 유지",
+      "empty": "미완료"
+    },
+    "freezes": "연속 학습 얼리기: {count}/{max}",
+    "freezeText": "하루를 놓쳐도 얼리기가 연속 학습을 자동으로 지켜 줍니다.",
+    "buy": "{diamonds}로 사기",
+    "bought": "얼리기를 샀습니다",
+    "full": "더 보관할 수 없습니다.",
+    "next": "다음 보상: {days} 연속, +{diamonds}",
+    "allDone": "이번 연속 학습의 보상을 모두 받았습니다!",
+    "toast": "연속 학습: {days}!",
+    "toastReward": "연속 학습: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "잔액: {count}",
     "earned": "모은 다이아: {count}",
@@ -1428,7 +1453,9 @@
       "trainer": "Thinking trainer",
       "quest": "오늘의 과제",
       "courseQuest": "강좌 과제",
-      "questBonus": "오늘의 과제를 모두 끝낸 보너스"
+      "questBonus": "오늘의 과제를 모두 끝낸 보너스",
+      "streak": "연속 학습 보상",
+      "streakFreeze": "연속 학습 얼리기"
     },
     "reasonsWithTitle": {
       "test": "테스트: {title}",
@@ -1554,7 +1581,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "이 게임은 이미 끝났거나 30분을 넘었습니다. 새로 시작하세요."
+    "GAME_NOT_ACTIVE": "이 게임은 이미 끝났거나 30분을 넘었습니다. 새로 시작하세요.",
+    "STREAK_FREEZE_LIMIT": "얼리기를 더 보관할 수 없습니다"
   },
   "names": {
     "Языки": "언어",

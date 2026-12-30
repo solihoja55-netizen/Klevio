@@ -1406,6 +1406,31 @@
       "lessonsIt": "プログラミングとITのレッスンを終える：{count}"
     }
   },
+  "streak": {
+    "title": "連続学習",
+    "dayCount": {
+      "other": "{count}日"
+    },
+    "best": "最長記録：{days}",
+    "doneToday": "今日の分は達成済みです",
+    "goOn": "レッスンかテストを終えて、連続記録を伸ばしましょう",
+    "start": "レッスンかテストを終えると、連続記録が始まります",
+    "week": "直近の7日間",
+    "states": {
+      "done": "達成",
+      "frozen": "フリーズで維持",
+      "empty": "未達成"
+    },
+    "freezes": "フリーズ：{count}/{max}",
+    "freezeText": "1日休んでも、フリーズが自動で連続記録を守ります。",
+    "buy": "{diamonds}で買う",
+    "bought": "フリーズを買いました",
+    "full": "これ以上は持てません。",
+    "next": "次のごほうび：{days}連続で+{diamonds}",
+    "allDone": "この連続記録のごほうびはすべて受け取りました！",
+    "toast": "連続記録：{days}！",
+    "toastReward": "連続記録：{days}！+{diamonds}"
+  },
   "profile": {
     "balance": "残高：{count}",
     "earned": "合計獲得：{count}",
@@ -1428,7 +1453,9 @@
       "trainer": "Thinking trainer",
       "quest": "今日の課題",
       "courseQuest": "コースの課題",
-      "questBonus": "今日の課題をすべて終えたボーナス"
+      "questBonus": "今日の課題をすべて終えたボーナス",
+      "streak": "連続学習のごほうび",
+      "streakFreeze": "連続記録のフリーズ"
     },
     "reasonsWithTitle": {
       "test": "テスト：{title}",
@@ -1554,7 +1581,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "このゲームは終了したか、30分を超えました。新しく始めてください。"
+    "GAME_NOT_ACTIVE": "このゲームは終了したか、30分を超えました。新しく始めてください。",
+    "STREAK_FREEZE_LIMIT": "フリーズはこれ以上持てません"
   },
   "names": {
     "Языки": "語学",

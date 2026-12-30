@@ -1411,6 +1411,32 @@
       "lessonsIt": "Dasturlash va IT darslarini o‘ting: {count}"
     }
   },
+  "streak": {
+    "title": "Kunlar seriyasi",
+    "dayCount": {
+      "one": "{count} kun",
+      "other": "{count} kun"
+    },
+    "best": "Eng yaxshi seriya: {days}",
+    "doneToday": "Bugun hisobga olindi",
+    "goOn": "Seriyani davom ettirish uchun dars yoki testdan o‘ting",
+    "start": "Dars yoki testdan o‘ting va seriya boshlanadi",
+    "week": "Oxirgi 7 kun",
+    "states": {
+      "done": "hisobga olingan",
+      "frozen": "muzlatish saqlab qolgan",
+      "empty": "hisobga olinmagan"
+    },
+    "freezes": "Muzlatishlar: {count}/{max}",
+    "freezeText": "Bir kunni o‘tkazib yuborsangiz, muzlatish seriyani o‘zi saqlab qoladi.",
+    "buy": "{diamonds}ga sotib olish",
+    "bought": "Muzlatish sotib olindi",
+    "full": "Zaxira to‘la.",
+    "next": "Keyingi mukofot: ketma-ket {days}, +{diamonds}",
+    "allDone": "Bu seriyaning barcha mukofotlari olindi!",
+    "toast": "Seriya: {days}!",
+    "toastReward": "Seriya: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Balansda {count}",
     "earned": "Jami ishlab topilgan: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Fikrlash trenajyori",
       "quest": "Kun topshirig‘i",
       "courseQuest": "Kurs kvesti",
-      "questBonus": "Kunning barcha topshiriqlari uchun bonus"
+      "questBonus": "Kunning barcha topshiriqlari uchun bonus",
+      "streak": "Kunlar seriyasi uchun mukofot",
+      "streakFreeze": "Seriyani muzlatish"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "Bunday variant yo‘q",
     "NOT_ZERO": "Son 0 bo‘lishi mumkin emas",
     "IMPOSSIBLE_RESULT": "Bunday natija bo'lishi mumkin emas. Trenajyorni qaytadan o'tib ko'ring.",
-    "GAME_NOT_ACTIVE": "Bu o'yin tugagan yoki 30 daqiqadan oshgan. Yangisini boshlang."
+    "GAME_NOT_ACTIVE": "Bu o'yin tugagan yoki 30 daqiqadan oshgan. Yangisini boshlang.",
+    "STREAK_FREEZE_LIMIT": "Zaxiraga boshqa muzlatish olib bo‘lmaydi"
   },
   "names": {
     "Языки": "Tillar",

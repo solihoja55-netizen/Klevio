@@ -1416,6 +1416,33 @@
       "lessonsIt": "Пройти уроки програмування та IT: {count}"
     }
   },
+  "streak": {
+    "title": "Серія днів",
+    "dayCount": {
+      "one": "{count} день",
+      "few": "{count} дні",
+      "many": "{count} днів"
+    },
+    "best": "Найкраща серія: {days}",
+    "doneToday": "Сьогодні зараховано",
+    "goOn": "Пройдіть урок або тест, щоб продовжити серію",
+    "start": "Пройдіть урок або тест, і серія почнеться",
+    "week": "Останні 7 днів",
+    "states": {
+      "done": "зараховано",
+      "frozen": "врятовано заморозкою",
+      "empty": "не зараховано"
+    },
+    "freezes": "Заморозки: {count} з {max}",
+    "freezeText": "Заморозка сама врятує серію, якщо ви пропустите день.",
+    "buy": "Купити за {diamonds}",
+    "bought": "Заморозку куплено",
+    "full": "Запас повний.",
+    "next": "Наступна нагорода: {days} поспіль, +{diamonds}",
+    "allDone": "Усі нагороди цієї серії отримано!",
+    "toast": "Серія: {days}!",
+    "toastReward": "Серія: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "На балансі {count}",
     "earned": "Усього зароблено {count}",
@@ -1438,7 +1465,9 @@
       "trainer": "Thinking trainer",
       "quest": "Завдання дня",
       "courseQuest": "Квест курсу",
-      "questBonus": "Бонус за всі завдання дня"
+      "questBonus": "Бонус за всі завдання дня",
+      "streak": "Нагорода за серію днів",
+      "streakFreeze": "Заморозка серії"
     },
     "reasonsWithTitle": {
       "test": "Тест: {title}",
@@ -1570,7 +1599,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Ця гра вже закінчена або тривала понад 30 хвилин. Почніть нову."
+    "GAME_NOT_ACTIVE": "Ця гра вже закінчена або тривала понад 30 хвилин. Почніть нову.",
+    "STREAK_FREEZE_LIMIT": "Більше заморозок у запас не взяти"
   },
   "names": {
     "Языки": "Мови",

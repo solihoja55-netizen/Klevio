@@ -1411,6 +1411,32 @@
       "lessonsIt": "Lektionen zu Programmierung und IT abschließen: {count}"
     }
   },
+  "streak": {
+    "title": "Tagesserie",
+    "dayCount": {
+      "one": "{count} Tag",
+      "other": "{count} Tage"
+    },
+    "best": "Beste Serie: {days}",
+    "doneToday": "Heute ist gezählt",
+    "goOn": "Schließen Sie eine Lektion oder einen Test ab, um die Serie fortzusetzen",
+    "start": "Schließen Sie eine Lektion oder einen Test ab, um eine Serie zu starten",
+    "week": "Letzte 7 Tage",
+    "states": {
+      "done": "gezählt",
+      "frozen": "durch Einfrieren gerettet",
+      "empty": "nicht gezählt"
+    },
+    "freezes": "Serienschutz: {count} von {max}",
+    "freezeText": "Der Serienschutz rettet die Serie automatisch, wenn Sie einen Tag verpassen.",
+    "buy": "Für {diamonds} kaufen",
+    "bought": "Serienschutz gekauft",
+    "full": "Der Vorrat ist voll.",
+    "next": "Nächste Belohnung: {days} in Folge, +{diamonds}",
+    "allDone": "Alle Belohnungen dieser Serie sind erhalten!",
+    "toast": "Serie: {days}!",
+    "toastReward": "Serie: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Guthaben: {count}",
     "earned": "Insgesamt verdient: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Tagesaufgabe",
       "courseQuest": "Kursaufgabe",
-      "questBonus": "Bonus für alle Tagesaufgaben"
+      "questBonus": "Bonus für alle Tagesaufgaben",
+      "streak": "Belohnung für die Tagesserie",
+      "streakFreeze": "Serienschutz"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Dieses Spiel ist schon beendet oder dauerte länger als 30 Minuten. Starte ein neues."
+    "GAME_NOT_ACTIVE": "Dieses Spiel ist schon beendet oder dauerte länger als 30 Minuten. Starte ein neues.",
+    "STREAK_FREEZE_LIMIT": "Mehr Serienschutz lässt sich nicht aufbewahren"
   },
   "names": {
     "Языки": "Sprachen",

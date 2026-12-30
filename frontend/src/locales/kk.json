@@ -1411,6 +1411,32 @@
       "lessonsIt": "Бағдарламалау және IT сабақтарын өтіңіз: {count}"
     }
   },
+  "streak": {
+    "title": "Күндер сериясы",
+    "dayCount": {
+      "one": "{count} күн",
+      "other": "{count} күн"
+    },
+    "best": "Ең үздік серия: {days}",
+    "doneToday": "Бүгін есептелді",
+    "goOn": "Серияны жалғастыру үшін сабақ не тест өтіңіз",
+    "start": "Сабақ не тест өтіңіз, сонда серия басталады",
+    "week": "Соңғы 7 күн",
+    "states": {
+      "done": "есептелді",
+      "frozen": "мұздату сақтап қалды",
+      "empty": "есептелмеді"
+    },
+    "freezes": "Мұздатулар: {count}/{max}",
+    "freezeText": "Бір күнді өткізіп алсаңыз, мұздату серияны өзі сақтап қалады.",
+    "buy": "Сатып алу: {diamonds}",
+    "bought": "Мұздату сатып алынды",
+    "full": "Қор толы.",
+    "next": "Келесі сыйлық: қатарынан {days}, +{diamonds}",
+    "allDone": "Бұл серияның барлық сыйлығы алынды!",
+    "toast": "Серия: {days}!",
+    "toastReward": "Серия: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Баланс: {count}",
     "earned": "Барлығы жиналды: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Күн тапсырмасы",
       "courseQuest": "Курс квесті",
-      "questBonus": "Күннің барлық тапсырмасы үшін бонус"
+      "questBonus": "Күннің барлық тапсырмасы үшін бонус",
+      "streak": "Күндер сериясы үшін сыйлық",
+      "streakFreeze": "Серияны мұздату"
     },
     "reasonsWithTitle": {
       "test": "Тест: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Бұл ойын аяқталған немесе 30 минуттан ұзаққа созылған. Жаңасын бастаңыз."
+    "GAME_NOT_ACTIVE": "Бұл ойын аяқталған немесе 30 минуттан ұзаққа созылған. Жаңасын бастаңыз.",
+    "STREAK_FREEZE_LIMIT": "Қорға бұдан көп мұздату алуға болмайды"
   },
   "names": {
     "Языки": "Тілдер",

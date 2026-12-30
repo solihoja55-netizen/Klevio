@@ -1411,6 +1411,32 @@
       "lessonsIt": "Programlama ve BT derslerini tamamlayın: {count}"
     }
   },
+  "streak": {
+    "title": "Gün serisi",
+    "dayCount": {
+      "one": "{count} gün",
+      "other": "{count} gün"
+    },
+    "best": "En iyi seri: {days}",
+    "doneToday": "Bugün sayıldı",
+    "goOn": "Seriyi sürdürmek için bir ders veya test tamamlayın",
+    "start": "Seri başlatmak için bir ders veya test tamamlayın",
+    "week": "Son 7 gün",
+    "states": {
+      "done": "sayıldı",
+      "frozen": "dondurma ile kurtarıldı",
+      "empty": "sayılmadı"
+    },
+    "freezes": "Dondurma hakkı: {count}/{max}",
+    "freezeText": "Bir gün kaçırırsanız dondurma hakkı seriyi kendiliğinden kurtarır.",
+    "buy": "Satın al: {diamonds}",
+    "bought": "Dondurma hakkı satın alındı",
+    "full": "Stok dolu.",
+    "next": "Sıradaki ödül: art arda {days}, +{diamonds}",
+    "allDone": "Bu serinin tüm ödüllerini aldınız!",
+    "toast": "Seri: {days}!",
+    "toastReward": "Seri: {days}! +{diamonds}"
+  },
   "profile": {
     "balance": "Bakiye: {count}",
     "earned": "Toplam kazanılan: {count}",
@@ -1433,7 +1459,9 @@
       "trainer": "Thinking trainer",
       "quest": "Günün görevi",
       "courseQuest": "Kurs görevi",
-      "questBonus": "Günün tüm görevleri için bonus"
+      "questBonus": "Günün tüm görevleri için bonus",
+      "streak": "Gün serisi ödülü",
+      "streakFreeze": "Seri dondurma"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1562,7 +1590,8 @@
     "NO_SUCH_OPTION": "There is no such option",
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
-    "GAME_NOT_ACTIVE": "Bu oyun bitti veya 30 dakikadan uzun sürdü. Yeni bir oyun başlatın."
+    "GAME_NOT_ACTIVE": "Bu oyun bitti veya 30 dakikadan uzun sürdü. Yeni bir oyun başlatın.",
+    "STREAK_FREEZE_LIMIT": "Daha fazla dondurma hakkı biriktirilemez"
   },
   "names": {
     "Языки": "Diller",
