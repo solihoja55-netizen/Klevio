@@ -15,6 +15,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { saveCurrentCourse } from '@/lib/currentCourse';
 import { isLastLessonDone } from '@/lib/progress';
 import { CourseQuest } from '@/components/cabinet/CourseQuest';
+import { ReviewPanel } from '@/components/cabinet/review/ReviewPanel';
 import { GuestSteps } from '@/components/layout/GuestSteps';
 import { BackLink } from './BackLink';
 import { getCategoryHero } from './categoryHeroes';
@@ -137,6 +138,11 @@ function CourseContent({ course }) {
           </div>
           {enrollment.stage === 'started' && (
             <div className={styles.action}>
+              {/* Повторение открывается в кабинете, поэтому выбираем там этот курс */}
+              <ReviewPanel
+                courseId={course._id}
+                onOpen={() => saveCurrentCourse(user._id, course._id)}
+              />
               <CourseQuest courseId={course._id} />
             </div>
           )}

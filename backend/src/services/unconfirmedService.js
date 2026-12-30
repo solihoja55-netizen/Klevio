@@ -9,12 +9,14 @@ import { Progress } from '../models/Progress.js';
 import { Purchase } from '../models/Purchase.js';
 import { QuestSet } from '../models/QuestSet.js';
 import { RefreshToken } from '../models/RefreshToken.js';
+import { ReviewSession } from '../models/ReviewSession.js';
 import { StudyEvent } from '../models/StudyEvent.js';
 import { Submission } from '../models/Submission.js';
 import { TestAttempt } from '../models/TestAttempt.js';
 import { TrainerRecord } from '../models/TrainerRecord.js';
 import { TrainerSession } from '../models/TrainerSession.js';
 import { User } from '../models/User.js';
+import { WordCard } from '../models/WordCard.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -30,8 +32,10 @@ const EXTRA = [
   Progress,
   QuestSet,
   RefreshToken,
+  ReviewSession,
   TrainerRecord,
   TrainerSession,
+  WordCard,
 ];
 
 function unconfirmed() {

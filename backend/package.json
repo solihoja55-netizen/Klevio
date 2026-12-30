@@ -12,6 +12,7 @@
     "import-lessons": "node --env-file-if-exists=.env src/scripts/importLessons.js",
     "import-translations": "node --env-file-if-exists=.env src/scripts/importTranslations.js",
     "delete-unconfirmed": "node --env-file-if-exists=.env src/scripts/deleteUnconfirmed.js",
+    "fill-word-decks": "node --env-file-if-exists=.env src/scripts/fillWordDecks.js",
     "update-lessons": "node --env-file-if-exists=.env src/scripts/updateLessons.js",
     "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
     "seed:test-lesson": "node --env-file-if-exists=.env src/scripts/seedTestLesson.js"

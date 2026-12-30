@@ -1459,6 +1459,22 @@
     "toast": "連続記録：{days}！",
     "toastReward": "連続記録：{days}！+{diamonds}"
   },
+  "review": {
+    "title": "単語の復習",
+    "due": "復習する単語：{count}",
+    "done": "すべて復習しました。また明日！",
+    "empty": "レッスンを終えると、その単語がここに表示されます。",
+    "start": "復習する",
+    "rules": "1回に最大{count}語。正解した単語は後日、間違えた単語は明日また出ます。",
+    "reward": "練習1回につき：+{diamonds}",
+    "toTranslation": "どういう意味ですか？",
+    "toWord": "どの単語ですか？",
+    "wrong": "不正解です。正しい答え：{answer}",
+    "score": "{total}問中{correct}問正解",
+    "learned": "覚えた単語の合計：{count}",
+    "noReward": "今日の報酬は受け取り済みですが、復習は続けられます。",
+    "again": "もっと復習する"
+  },
   "profile": {
     "balance": "残高：{count}",
     "earned": "合計獲得：{count}",
@@ -1483,7 +1499,8 @@
       "courseQuest": "コースの課題",
       "questBonus": "今日の課題をすべて終えたボーナス",
       "streak": "連続学習のごほうび",
-      "streakFreeze": "連続記録のフリーズ"
+      "streakFreeze": "連続記録のフリーズ",
+      "review": "単語の復習"
     },
     "reasonsWithTitle": {
       "test": "テスト：{title}",
@@ -1616,7 +1633,9 @@
     "EMAIL_CODE_TOO_SOON": "新しいコードは1分後に取得できます",
     "EMAIL_CODE_LIMIT": "メールが多すぎます。1時間後にお試しください",
     "EMAIL_NOT_SENT": "メールを送れませんでした。後でもう一度お試しください",
-    "RESET_LINK_INVALID": "リンクは使用済みか期限切れです。もう一度取得してください"
+    "RESET_LINK_INVALID": "リンクは使用済みか期限切れです。もう一度取得してください",
+    "REVIEW_NOT_FOUND": "練習が見つかりません。新しく始めてください",
+    "NOTHING_TO_REVIEW": "すべての単語を復習しました。また明日お越しください"
   },
   "names": {
     "Языки": "語学",

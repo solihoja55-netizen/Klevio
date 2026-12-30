@@ -1465,6 +1465,22 @@
     "toast": "Streak: {days}!",
     "toastReward": "Streak: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Review words",
+    "due": "Words to review: {count}",
+    "done": "All reviewed, come back tomorrow!",
+    "empty": "Finish a lesson and its words will appear here.",
+    "start": "Review",
+    "rules": "Up to {count} words at a time. Answer correctly and the word comes back later; make a mistake and you will see it tomorrow.",
+    "reward": "For a session: +{diamonds}",
+    "toTranslation": "What does it mean?",
+    "toWord": "Which word is it?",
+    "wrong": "Wrong. The correct answer is: {answer}",
+    "score": "{correct} of {total} correct",
+    "learned": "Words learned in total: {count}",
+    "noReward": "You already have today’s rewards, but you can keep reviewing.",
+    "again": "Review more"
+  },
   "profile": {
     "balance": "Balance: {count}",
     "earned": "Earned in total: {count}",
@@ -1489,7 +1505,8 @@
       "courseQuest": "Course quest",
       "questBonus": "Bonus for all daily quests",
       "streak": "Streak reward",
-      "streakFreeze": "Streak freeze"
+      "streakFreeze": "Streak freeze",
+      "review": "Word review"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1625,7 +1642,9 @@
     "EMAIL_CODE_TOO_SOON": "You can request a new code in a minute",
     "EMAIL_CODE_LIMIT": "Too many emails, please try again in an hour",
     "EMAIL_NOT_SENT": "The email was not sent, please try again later",
-    "RESET_LINK_INVALID": "This link has already been used or has expired, request a new one"
+    "RESET_LINK_INVALID": "This link has already been used or has expired, request a new one",
+    "REVIEW_NOT_FOUND": "Session not found, start a new one",
+    "NOTHING_TO_REVIEW": "All words are reviewed, come back tomorrow"
   },
   "names": {
     "Языки": "Languages",

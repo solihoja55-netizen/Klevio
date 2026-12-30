@@ -9,7 +9,7 @@ const diamondTransactionSchema = new Schema(
     amount: { type: Number, required: true }, // больше 0 начисление, меньше 0 трата
     // trainer — тренажёр мышления, quest — задание дня, courseQuest — квест курса,
     // questBonus — выполнены все задания дня, streak — награда за серию дней,
-    // streakFreeze — покупка заморозки, admin — баланс исправил superAdmin
+    // streakFreeze — покупка заморозки, review — повторение слов, admin — баланс исправил superAdmin
     reason: {
       type: String,
       enum: [
@@ -22,6 +22,7 @@ const diamondTransactionSchema = new Schema(
         'questBonus',
         'streak',
         'streakFreeze',
+        'review',
         'purchase',
         'admin',
       ],

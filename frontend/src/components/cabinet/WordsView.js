@@ -9,6 +9,7 @@ import { useApi } from '@/hooks/useApi';
 import { canSpeak } from '@/lib/speech';
 import { CourseGate } from './CourseGate';
 import { PageState } from './PageState';
+import { ReviewPanel } from './review/ReviewPanel';
 import styles from './WordsView.module.css';
 
 export function WordsView() {
@@ -22,6 +23,7 @@ export function WordsView() {
           <p className={styles.soft}>
             {fill(canSpeak(course.track) ? t.hintSpeak : t.hint, { course: getName(course.title) })}
           </p>
+          <ReviewPanel courseId={course._id} />
           <Words key={course._id} course={course} />
         </>
       )}

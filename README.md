@@ -244,6 +244,15 @@ npm run check-puzzles
 npm run seed:test-lesson
 ```
 
+## Повторение слов
+
+Слова пройденного урока сами попадают в колоду повторения. Интервалы и награда лежат в `backend/src/config/review.js`. Слова уроков, пройденных до появления повторения, добавляет скрипт (в папке `backend`):
+
+```bash
+npm run fill-word-decks           # только показать план
+npm run fill-word-decks -- --yes  # записать
+```
+
 ## Письма: подтверждение почты и сброс пароля
 
 Письма отправляет [Brevo](https://www.brevo.com) через HTTPS: бесплатный Render закрывает порты SMTP.

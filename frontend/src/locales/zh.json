@@ -1459,6 +1459,22 @@
     "toast": "连续学习：{days}！",
     "toastReward": "连续学习：{days}！+{diamonds}"
   },
+  "review": {
+    "title": "复习单词",
+    "due": "待复习的词：{count}",
+    "done": "全部复习完了，明天再来吧！",
+    "empty": "完成一节课后，课里的词会出现在这里。",
+    "start": "复习",
+    "rules": "每次最多{count}个词。答对了，这个词以后再出现；答错了，明天就会出现。",
+    "reward": "每次练习：+{diamonds}",
+    "toTranslation": "这是什么意思？",
+    "toWord": "这是哪个词？",
+    "wrong": "不对。正确答案：{answer}",
+    "score": "{total}题答对{correct}题",
+    "learned": "已学会的词总数：{count}",
+    "noReward": "今天的奖励已领完，但仍可继续复习。",
+    "again": "继续复习"
+  },
   "profile": {
     "balance": "余额：{count}",
     "earned": "累计获得：{count}",
@@ -1483,7 +1499,8 @@
       "courseQuest": "课程任务",
       "questBonus": "完成今日全部任务的奖励",
       "streak": "连续学习奖励",
-      "streakFreeze": "连续学习冻结卡"
+      "streakFreeze": "连续学习冻结卡",
+      "review": "复习单词"
     },
     "reasonsWithTitle": {
       "test": "测验：{title}",
@@ -1616,7 +1633,9 @@
     "EMAIL_CODE_TOO_SOON": "一分钟后可获取新验证码",
     "EMAIL_CODE_LIMIT": "邮件过多，请一小时后再试",
     "EMAIL_NOT_SENT": "邮件未能发送，请稍后再试",
-    "RESET_LINK_INVALID": "链接已使用或已过期，请重新获取"
+    "RESET_LINK_INVALID": "链接已使用或已过期，请重新获取",
+    "REVIEW_NOT_FOUND": "找不到这次练习，请重新开始",
+    "NOTHING_TO_REVIEW": "所有词都复习完了，明天再来吧"
   },
   "names": {
     "Языки": "语言",

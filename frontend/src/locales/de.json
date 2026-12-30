@@ -1465,6 +1465,22 @@
     "toast": "Serie: {days}!",
     "toastReward": "Serie: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Wörter wiederholen",
+    "due": "Wörter zum Wiederholen: {count}",
+    "done": "Alles wiederholt, kommen Sie morgen wieder!",
+    "empty": "Schließen Sie eine Lektion ab, dann erscheinen ihre Wörter hier.",
+    "start": "Wiederholen",
+    "rules": "Höchstens {count} Wörter auf einmal. Bei richtiger Antwort kommt das Wort später wieder, bei einem Fehler schon morgen.",
+    "reward": "Pro Übung: +{diamonds}",
+    "toTranslation": "Was bedeutet das?",
+    "toWord": "Welches Wort ist das?",
+    "wrong": "Falsch. Die richtige Antwort: {answer}",
+    "score": "{correct} von {total} richtig",
+    "learned": "Insgesamt gelernte Wörter: {count}",
+    "noReward": "Die Belohnungen für heute haben Sie schon, wiederholen können Sie weiter.",
+    "again": "Weiter wiederholen"
+  },
   "profile": {
     "balance": "Guthaben: {count}",
     "earned": "Insgesamt verdient: {count}",
@@ -1489,7 +1505,8 @@
       "courseQuest": "Kursaufgabe",
       "questBonus": "Bonus für alle Tagesaufgaben",
       "streak": "Belohnung für die Tagesserie",
-      "streakFreeze": "Serienschutz"
+      "streakFreeze": "Serienschutz",
+      "review": "Wörter wiederholt"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1625,7 +1642,9 @@
     "EMAIL_CODE_TOO_SOON": "Einen neuen Code können Sie in einer Minute anfordern",
     "EMAIL_CODE_LIMIT": "Zu viele E-Mails, versuchen Sie es in einer Stunde",
     "EMAIL_NOT_SENT": "Die E-Mail wurde nicht gesendet, versuchen Sie es später",
-    "RESET_LINK_INVALID": "Der Link wurde schon benutzt oder ist abgelaufen, fordern Sie einen neuen an"
+    "RESET_LINK_INVALID": "Der Link wurde schon benutzt oder ist abgelaufen, fordern Sie einen neuen an",
+    "REVIEW_NOT_FOUND": "Übung nicht gefunden, starten Sie eine neue",
+    "NOTHING_TO_REVIEW": "Alle Wörter sind wiederholt, kommen Sie morgen wieder"
   },
   "names": {
     "Языки": "Sprachen",

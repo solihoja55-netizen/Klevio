@@ -2,6 +2,7 @@ import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { StudyEvent } from '../models/StudyEvent.js';
 import { addStudyDay } from './streakService.js';
+import { addLessonWords } from './wordDeckService.js';
 
 // Контрольную узнаём по названию урока: так они названы во всех курсах, в русском — по-узбекски
 export function isControlLesson({ title }) {
@@ -18,7 +19,7 @@ function longestRow(answers) {
   return best;
 }
 
-// Записывает занятие и засчитывает день в серию. Вызывать внутри транзакции, вместе с самим действием.
+// Записывает занятие, засчитывает день в серию и кладёт слова урока в колоду повторения. Вызывать внутри транзакции, вместе с самим действием.
 // attempt — сданный тест, без него урок отметили кнопкой
 export async function recordStudy({ userId, lessonId, isNew, attempt }, session) {
   const lesson = await Lesson.findById(lessonId).select('title courseId words.word');
@@ -45,4 +46,5 @@ export async function recordStudy({ userId, lessonId, isNew, attempt }, session)
   });
   await event.save({ session });
   await addStudyDay(userId, event.at, session);
+  await addLessonWords(userId, lesson, event.at, session);
 }

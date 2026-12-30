@@ -1465,6 +1465,22 @@
     "toast": "¡Racha: {days}!",
     "toastReward": "¡Racha: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Repasar palabras",
+    "due": "Palabras para repasar: {count}",
+    "done": "¡Todo repasado, vuelve mañana!",
+    "empty": "Completa una lección y sus palabras aparecerán aquí.",
+    "start": "Repasar",
+    "rules": "Hasta {count} palabras cada vez. Si aciertas, la palabra volverá más tarde; si fallas, mañana mismo.",
+    "reward": "Por el repaso: +{diamonds}",
+    "toTranslation": "¿Qué significa?",
+    "toWord": "¿Qué palabra es?",
+    "wrong": "Incorrecto. La respuesta correcta: {answer}",
+    "score": "{correct} de {total} correctas",
+    "learned": "Palabras aprendidas en total: {count}",
+    "noReward": "Ya tienes las recompensas de hoy, pero puedes seguir repasando.",
+    "again": "Repasar más"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Ganados en total: {count}",
@@ -1489,7 +1505,8 @@
       "courseQuest": "Misión del curso",
       "questBonus": "Bono por todas las tareas del día",
       "streak": "Recompensa por la racha",
-      "streakFreeze": "Congelador de racha"
+      "streakFreeze": "Congelador de racha",
+      "review": "Repaso de palabras"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1625,7 +1642,9 @@
     "EMAIL_CODE_TOO_SOON": "Podrás pedir un código nuevo en un minuto",
     "EMAIL_CODE_LIMIT": "Demasiados correos, inténtalo dentro de una hora",
     "EMAIL_NOT_SENT": "El correo no se envió, inténtalo más tarde",
-    "RESET_LINK_INVALID": "El enlace ya se usó o caducó, pide uno nuevo"
+    "RESET_LINK_INVALID": "El enlace ya se usó o caducó, pide uno nuevo",
+    "REVIEW_NOT_FOUND": "No se encontró el repaso, empieza uno nuevo",
+    "NOTHING_TO_REVIEW": "Todas las palabras están repasadas, vuelve mañana"
   },
   "names": {
     "Языки": "Idiomas",

@@ -1459,6 +1459,22 @@
     "toast": "Chuỗi: {days}!",
     "toastReward": "Chuỗi: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Ôn từ",
+    "due": "Số từ cần ôn: {count}",
+    "done": "Đã ôn hết, mai quay lại nhé!",
+    "empty": "Hãy hoàn thành một bài học, các từ của bài sẽ xuất hiện ở đây.",
+    "start": "Ôn tập",
+    "rules": "Mỗi lần tối đa {count} từ. Trả lời đúng thì từ sẽ quay lại sau, sai thì ngay ngày mai.",
+    "reward": "Cho mỗi lượt ôn: +{diamonds}",
+    "toTranslation": "Từ này nghĩa là gì?",
+    "toWord": "Đây là từ nào?",
+    "wrong": "Sai. Đáp án đúng: {answer}",
+    "score": "Đúng {correct} trên {total}",
+    "learned": "Tổng số từ đã thuộc: {count}",
+    "noReward": "Bạn đã nhận hết phần thưởng hôm nay, nhưng vẫn có thể ôn tiếp.",
+    "again": "Ôn thêm"
+  },
   "profile": {
     "balance": "Số dư: {count}",
     "earned": "Tổng đã kiếm: {count}",
@@ -1483,7 +1499,8 @@
       "courseQuest": "Nhiệm vụ của khóa học",
       "questBonus": "Thưởng khi xong mọi nhiệm vụ trong ngày",
       "streak": "Thưởng chuỗi ngày học",
-      "streakFreeze": "Đóng băng chuỗi"
+      "streakFreeze": "Đóng băng chuỗi",
+      "review": "Ôn từ"
     },
     "reasonsWithTitle": {
       "test": "Bài kiểm tra: {title}",
@@ -1616,7 +1633,9 @@
     "EMAIL_CODE_TOO_SOON": "Bạn có thể yêu cầu mã mới sau một phút",
     "EMAIL_CODE_LIMIT": "Quá nhiều email, hãy thử lại sau một giờ",
     "EMAIL_NOT_SENT": "Chưa gửi được email, hãy thử lại sau",
-    "RESET_LINK_INVALID": "Liên kết đã dùng hoặc hết hạn, hãy yêu cầu liên kết mới"
+    "RESET_LINK_INVALID": "Liên kết đã dùng hoặc hết hạn, hãy yêu cầu liên kết mới",
+    "REVIEW_NOT_FOUND": "Không tìm thấy lượt ôn, hãy bắt đầu lượt mới",
+    "NOTHING_TO_REVIEW": "Đã ôn hết các từ, mai quay lại nhé"
   },
   "names": {
     "Языки": "Ngoại ngữ",
