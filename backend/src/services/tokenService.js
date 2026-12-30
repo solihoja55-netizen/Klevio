@@ -15,23 +15,29 @@ const REUSE_GRACE_MS = 10 * 1000;
 
 // Токен случайный и длинный, подобрать его нельзя.
 // Поэтому хватает быстрого SHA-256, медленный argon2 нужен только для паролей.
-function hashToken(token) {
+export function hashToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
-export function createAccessToken(userId) {
-  return jwt.sign({}, env.jwtAccessSecret, {
+// Версия пароля лежит в токене. Пароль сбросили — версия другая, и старый токен не подойдёт
+export function getPasswordVersion({ passwordChangedAt }) {
+  return passwordChangedAt?.getTime() ?? 0;
+}
+
+export function createAccessToken(user) {
+  return jwt.sign({ pv: getPasswordVersion(user) }, env.jwtAccessSecret, {
     algorithm: JWT_ALGORITHM,
-    subject: String(userId), // поле sub: кому выдан токен
+    subject: String(user._id), // поле sub: кому выдан токен
     expiresIn: '15m',
   });
 }
 
-// Возвращает id пользователя или бросает ошибку 401
+// Возвращает { userId, passwordVersion } или бросает ошибку 401
 export function verifyAccessToken(token) {
   try {
     const payload = jwt.verify(token, env.jwtAccessSecret, { algorithms: [JWT_ALGORITHM] });
-    return payload.sub;
+    // У токенов, выданных до появления сброса пароля, версии нет
+    return { userId: payload.sub, passwordVersion: payload.pv ?? 0 };
   } catch {
     throw new AppError(401, 'INVALID_TOKEN', 'Токен недействителен или истёк');
   }

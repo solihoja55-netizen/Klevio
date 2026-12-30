@@ -63,7 +63,8 @@
       "submit": "ログイン",
       "sending": "ログイン中…",
       "noAccount": "アカウントをお持ちでないですか？",
-      "toRegister": "登録する"
+      "toRegister": "登録する",
+      "forgot": "パスワードを忘れましたか？"
     },
     "register": {
       "title": "コースを保存します",
@@ -86,6 +87,33 @@
       "text": "レッスンは無料です。アカウントだけ必要です。ログイン後、ここに戻ります。",
       "login": "ログイン",
       "choose": "コースを選ぶ"
+    },
+    "spam": "メールが届きませんか？迷惑メールフォルダを確認してください。",
+    "confirm": {
+      "title": "メールアドレスを確認してください",
+      "text": "{email}にコードを送りました。",
+      "code": "メールのコード",
+      "submit": "確認する",
+      "resend": "コードを再送する",
+      "resendIn": "{seconds}秒後に再送できます",
+      "sent": "新しいコードを送りました",
+      "done": "メールアドレスを確認しました！"
+    },
+    "forgot": {
+      "title": "パスワードを忘れましたか？",
+      "text": "登録したメールアドレスを入力してください。新しいパスワードを設定するリンクを送ります。",
+      "submit": "リンクを送る",
+      "sending": "送信中…",
+      "done": "このメールアドレスが登録されていれば、メールを送りました",
+      "remembered": "パスワードを思い出しましたか？"
+    },
+    "reset": {
+      "title": "新しいパスワード",
+      "text": "変更後は、すべての端末でもう一度ログインが必要です。",
+      "password": "新しいパスワード",
+      "submit": "パスワードを変更",
+      "sending": "変更中…",
+      "done": "パスワードを変更しました。新しいパスワードでログインしてください。"
     }
   },
   "home": {
@@ -1582,7 +1610,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "このゲームは終了したか、30分を超えました。新しく始めてください。",
-    "STREAK_FREEZE_LIMIT": "フリーズはこれ以上持てません"
+    "STREAK_FREEZE_LIMIT": "フリーズはこれ以上持てません",
+    "EMAIL_CODE_WRONG": "コードが違います",
+    "EMAIL_CODE_EXPIRED": "このコードはもう使えません。新しいコードを取得してください",
+    "EMAIL_CODE_TOO_SOON": "新しいコードは1分後に取得できます",
+    "EMAIL_CODE_LIMIT": "メールが多すぎます。1時間後にお試しください",
+    "EMAIL_NOT_SENT": "メールを送れませんでした。後でもう一度お試しください",
+    "RESET_LINK_INVALID": "リンクは使用済みか期限切れです。もう一度取得してください"
   },
   "names": {
     "Языки": "語学",

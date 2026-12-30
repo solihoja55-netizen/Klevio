@@ -1,10 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
 import { useAuth } from '@/context/AuthContext';
 import { useLocale } from '@/context/LocaleContext';
 import { withCourse, withNext } from '@/lib/safePath';
 import { AuthLayout } from './AuthLayout';
+import styles from './AuthLayout.module.css';
 import { useAuthForm } from './useAuthForm';
 
 export function LoginForm({ nextPath, courseId, startLesson }) {
@@ -40,6 +42,9 @@ export function LoginForm({ nextPath, courseId, startLesson }) {
         autoComplete="current-password"
         error={errors.password}
       />
+      <p className={styles.forgot}>
+        <Link href="/forgot-password">{t.forgot}</Link>
+      </p>
     </AuthLayout>
   );
 }

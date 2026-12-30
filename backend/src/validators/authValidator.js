@@ -22,16 +22,18 @@ export const region = z
   .max(50, 'Выберите область из списка')
   .nullable();
 
+const newPassword = z
+  .string('Укажите пароль')
+  .min(8, 'Пароль должен быть не короче 8 символов')
+  .max(72, 'Пароль должен быть не длиннее 72 символов');
+
 // z.object оставляет только описанные поля.
 // Поэтому role или diamonds из запроса просто отбрасываются.
 export const registerSchema = z.object(
   {
     name: userName,
     email,
-    password: z
-      .string('Укажите пароль')
-      .min(8, 'Пароль должен быть не короче 8 символов')
-      .max(72, 'Пароль должен быть не длиннее 72 символов'),
+    password: newPassword,
     country: country.optional(),
     region: region.optional(),
   },
@@ -41,5 +43,20 @@ export const registerSchema = z.object(
 // При входе длину пароля не проверяем: он либо подходит, либо нет
 export const loginSchema = z.object(
   { email, password: z.string('Укажите пароль').min(1, 'Укажите пароль') },
+  NOT_JSON,
+);
+
+export const emailCodeSchema = z.object(
+  { code: z.string('Введите код').trim().regex(/^\d{6}$/, 'Код состоит из 6 цифр') },
+  NOT_JSON,
+);
+
+export const forgotSchema = z.object({ email }, NOT_JSON);
+
+export const resetSchema = z.object(
+  {
+    token: z.string('Нет токена').min(1, 'Нет токена').max(100, 'Неверный токен'),
+    password: newPassword,
+  },
   NOT_JSON,
 );

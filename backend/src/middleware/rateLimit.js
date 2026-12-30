@@ -44,6 +44,19 @@ export const loginLimiters = [
 // 40, а не меньше: класс может регистрироваться из одной школьной сети
 export const registerLimiter = createLimiter({ windowMs: 60 * MINUTE, limit: 40 });
 
+// Письма для сброса пароля: 5 в час на одну почту с любых адресов, чтобы её не завалили письмами,
+// и 40 на один IP. Есть ли такая почта, лимит не знает, поэтому и по нему этого не понять
+export const forgotLimiters = [
+  createLimiter({
+    windowMs: 60 * MINUTE,
+    limit: 5,
+    keyGenerator: (req) => `email:${req.body.email}`,
+  }),
+  createLimiter({ windowMs: 60 * MINUTE, limit: 40 }),
+];
+
+export const resetLimiter = createLimiter({ windowMs: 60 * MINUTE, limit: 40 });
+
 // Общий лимит на весь API. Вошедших считаем по id, гостей по IP.
 // У гостей лимит выше, потому что за одним IP может быть целый класс
 export const apiLimiter = createLimiter({

@@ -11,8 +11,22 @@ import styles from './AuthLayout.module.css';
 const MOODS = { idle: 'idle', sending: 'talking', error: 'sad', success: 'win' };
 
 // Герой слева, форма справа. Вход и регистрация отличаются только полями и текстами.
-// top — что показать над формой, card — карточка вместо площадки с героем
-export function AuthLayout({ hero, top, card, texts, form, onSubmit, linkText, linkHref, question, children }) {
+// top — что показать над формой, card — карточка вместо площадки с героем,
+// note — подсказка под формой, result — что показать вместо формы, когда всё получилось
+export function AuthLayout({
+  hero,
+  top,
+  card,
+  texts,
+  form,
+  onSubmit,
+  note,
+  result,
+  linkText,
+  linkHref,
+  question,
+  children,
+}) {
   const { ui, getErrorText } = useLocale();
   const { stage, errors, formRef, handleChange, isChecking } = form;
 
@@ -37,26 +51,35 @@ export function AuthLayout({ hero, top, card, texts, form, onSubmit, linkText, l
         )}
         <div>
           <h1 className={styles.title}>{texts.title}</h1>
-          <p className={styles.text}>{texts.text}</p>
-          {/* method="post": если JavaScript не успел загрузиться, пароль не попадёт в адрес страницы */}
-          <form ref={formRef} method="post" noValidate onSubmit={onSubmit} onChange={handleChange}>
-            <fieldset className={styles.fields} disabled={isBusy}>
-              {children}
-              {errors.form && (
-                <p className={styles.error} role="alert">
-                  {getErrorText(errors.form)}
+          {result ? (
+            <div role="status">{result}</div>
+          ) : (
+            <>
+              <p className={styles.text}>{texts.text}</p>
+              {/* method="post": если JavaScript не успел загрузиться, пароль не попадёт в адрес страницы */}
+              <form ref={formRef} method="post" noValidate onSubmit={onSubmit} onChange={handleChange}>
+                <fieldset className={styles.fields} disabled={isBusy}>
+                  {children}
+                  {errors.form && (
+                    <p className={styles.error} role="alert">
+                      {getErrorText(errors.form)}
+                    </p>
+                  )}
+                  <Button type="submit">{stage === 'sending' ? texts.sending : texts.submit}</Button>
+                </fieldset>
+                <p className={styles.status} role="status">
+                  {stage === 'success' && <strong className={styles.success}>{ui.auth.success}</strong>}
+                  <SlowNote isWaiting={stage === 'sending'} />
                 </p>
-              )}
-              <Button type="submit">{stage === 'sending' ? texts.sending : texts.submit}</Button>
-            </fieldset>
-            <p className={styles.status} role="status">
-              {stage === 'success' && <strong className={styles.success}>{ui.auth.success}</strong>}
-              <SlowNote isWaiting={stage === 'sending'} />
+              </form>
+              {note && <p className={styles.note}>{note}</p>}
+            </>
+          )}
+          {linkText && (
+            <p className={styles.other}>
+              {question} <Link href={linkHref}>{linkText}</Link>
             </p>
-          </form>
-          <p className={styles.other}>
-            {question} <Link href={linkHref}>{linkText}</Link>
-          </p>
+          )}
         </div>
       </div>
     </Section>

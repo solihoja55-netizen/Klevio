@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { EmailBanner } from '@/components/auth/EmailBanner';
 import { GuestNotice } from '@/components/auth/GuestNotice';
 import { UserAvatar } from '@/components/character/UserAvatar';
 import { LocaleButton } from '@/components/layout/LocaleButton';
@@ -55,6 +56,7 @@ function Shell({ children }) {
       <CabinetNav />
       <main className={styles.main}>
         <TopBar />
+        <EmailBanner />
         {children}
       </main>
       {dialog && <CourseDialog />}

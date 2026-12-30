@@ -9,6 +9,7 @@ import { DEFAULT_LOCALE, LOCALES } from '../src/lib/locales.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 const BACKEND = join(ROOT, '..', 'backend', 'src');
+const EMAILS = join(BACKEND, 'emails');
 const DICTIONARIES = join(SRC, 'locales');
 const PLURAL_FORMS = ['zero', 'one', 'two', 'few', 'many', 'other'];
 
@@ -72,11 +73,11 @@ function checkForms(name, code, path, forms, sample) {
 
 // Сравниваем каждый словарь с английским: из него сайт берёт то, чего нет в переводе
 function checkFolder(folder, isRequired) {
-  const sample = flatten(readJson(join(DICTIONARIES, folder, `${DEFAULT_LOCALE}.json`)));
+  const sample = flatten(readJson(join(folder, `${DEFAULT_LOCALE}.json`)));
 
   for (const { code } of LOCALES) {
-    const name = `locales/${folder ? `${folder}/` : ''}${code}.json`;
-    const path = join(DICTIONARIES, folder, `${code}.json`);
+    const path = join(folder, `${code}.json`);
+    const name = relative(ROOT, path);
     if (!existsSync(path)) {
       if (isRequired) {
         problems.push(`${name}: файла нет, хотя язык есть в списке`);
@@ -147,8 +148,11 @@ function checkErrors() {
   }
 }
 
-checkFolder('', true);
-checkFolder('admin', false);
+checkFolder(DICTIONARIES, true);
+checkFolder(join(DICTIONARIES, 'admin'), false);
+if (existsSync(EMAILS)) {
+  checkFolder(EMAILS, true); // письма отправляет сервер, поэтому их тексты лежат у него
+}
 checkCode();
 checkErrors();
 

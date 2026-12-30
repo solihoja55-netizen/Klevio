@@ -20,6 +20,9 @@ const envSchema = z.object({
   ),
   // Секрет, по которому узнаём запросы от нашего Next.js. Не задан — заголовку с IP не верим
   PROXY_SECRET: optional(z.string().min(32, 'должна быть не короче 32 символов').optional()),
+  // Письма. Нет ключа — на компьютере письмо выводится в консоль
+  BREVO_API_KEY: optional(z.string().optional()),
+  MAIL_FROM: optional(z.email('должна быть адресом почты').optional()),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -41,4 +44,8 @@ export const env = {
   clientUrl: new URL(result.data.CLIENT_URL).origin,
   trustProxyHops: result.data.TRUST_PROXY_HOPS,
   proxySecret: result.data.PROXY_SECRET,
+  brevoApiKey: result.data.BREVO_API_KEY,
+  mailFrom: result.data.MAIL_FROM,
+  // RENDER ставит сам хостинг
+  isProduction: Boolean(process.env.RENDER) || process.env.NODE_ENV === 'production',
 };

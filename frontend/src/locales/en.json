@@ -63,7 +63,8 @@
       "submit": "Log in",
       "sending": "Logging in…",
       "noAccount": "No account yet?",
-      "toRegister": "Sign up"
+      "toRegister": "Sign up",
+      "forgot": "Forgot your password?"
     },
     "register": {
       "title": "Let’s save your course",
@@ -86,6 +87,33 @@
       "text": "Lessons are free, you only need an account. After you log in, you will come back here.",
       "login": "Log in",
       "choose": "Choose a course"
+    },
+    "spam": "Didn’t get the email? Check your Spam folder.",
+    "confirm": {
+      "title": "Confirm your email",
+      "text": "We sent a code to {email}.",
+      "code": "Code from the email",
+      "submit": "Confirm",
+      "resend": "Send the code again",
+      "resendIn": "Send again in {seconds} s",
+      "sent": "A new code has been sent",
+      "done": "Email confirmed!"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "text": "Enter the email you signed up with. We will send you a link to set a new password.",
+      "submit": "Send the link",
+      "sending": "Sending…",
+      "done": "If this email exists, we have sent a message",
+      "remembered": "Remembered your password?"
+    },
+    "reset": {
+      "title": "New password",
+      "text": "After you change your password, you will need to log in again on all devices.",
+      "password": "New password",
+      "submit": "Change password",
+      "sending": "Changing…",
+      "done": "Your password has been changed. Now log in with it."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "This game is over or lasted more than 30 minutes. Start a new one.",
-    "STREAK_FREEZE_LIMIT": "You cannot store any more freezes"
+    "STREAK_FREEZE_LIMIT": "You cannot store any more freezes",
+    "EMAIL_CODE_WRONG": "Wrong code",
+    "EMAIL_CODE_EXPIRED": "This code no longer works, request a new one",
+    "EMAIL_CODE_TOO_SOON": "You can request a new code in a minute",
+    "EMAIL_CODE_LIMIT": "Too many emails, please try again in an hour",
+    "EMAIL_NOT_SENT": "The email was not sent, please try again later",
+    "RESET_LINK_INVALID": "This link has already been used or has expired, request a new one"
   },
   "names": {
     "Языки": "Languages",

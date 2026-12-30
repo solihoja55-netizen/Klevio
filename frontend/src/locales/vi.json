@@ -63,7 +63,8 @@
       "submit": "Đăng nhập",
       "sending": "Đang đăng nhập…",
       "noAccount": "Chưa có tài khoản?",
-      "toRegister": "Đăng ký"
+      "toRegister": "Đăng ký",
+      "forgot": "Quên mật khẩu?"
     },
     "register": {
       "title": "Chúng tôi sẽ lưu khóa học của bạn",
@@ -86,6 +87,33 @@
       "text": "Bài học miễn phí, chỉ cần tài khoản. Sau khi đăng nhập, bạn sẽ quay lại đây.",
       "login": "Đăng nhập",
       "choose": "Chọn khóa học"
+    },
+    "spam": "Chưa nhận được email? Hãy kiểm tra thư mục Spam.",
+    "confirm": {
+      "title": "Xác nhận email của bạn",
+      "text": "Chúng tôi đã gửi mã đến {email}.",
+      "code": "Mã trong email",
+      "submit": "Xác nhận",
+      "resend": "Gửi lại mã",
+      "resendIn": "Gửi lại sau {seconds} giây",
+      "sent": "Đã gửi mã mới",
+      "done": "Email đã được xác nhận!"
+    },
+    "forgot": {
+      "title": "Quên mật khẩu?",
+      "text": "Nhập email bạn đã dùng để đăng ký. Chúng tôi sẽ gửi liên kết để đặt mật khẩu mới.",
+      "submit": "Gửi liên kết",
+      "sending": "Đang gửi…",
+      "done": "Nếu email này tồn tại, chúng tôi đã gửi thư",
+      "remembered": "Đã nhớ ra mật khẩu?"
+    },
+    "reset": {
+      "title": "Mật khẩu mới",
+      "text": "Sau khi đổi mật khẩu, bạn cần đăng nhập lại trên mọi thiết bị.",
+      "password": "Mật khẩu mới",
+      "submit": "Đổi mật khẩu",
+      "sending": "Đang đổi…",
+      "done": "Mật khẩu đã được đổi. Hãy đăng nhập bằng mật khẩu mới."
     }
   },
   "home": {
@@ -1582,7 +1610,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Lượt chơi này đã kết thúc hoặc kéo dài hơn 30 phút. Hãy bắt đầu lượt mới.",
-    "STREAK_FREEZE_LIMIT": "Không thể trữ thêm lượt đóng băng"
+    "STREAK_FREEZE_LIMIT": "Không thể trữ thêm lượt đóng băng",
+    "EMAIL_CODE_WRONG": "Mã không đúng",
+    "EMAIL_CODE_EXPIRED": "Mã không còn hiệu lực, hãy yêu cầu mã mới",
+    "EMAIL_CODE_TOO_SOON": "Bạn có thể yêu cầu mã mới sau một phút",
+    "EMAIL_CODE_LIMIT": "Quá nhiều email, hãy thử lại sau một giờ",
+    "EMAIL_NOT_SENT": "Chưa gửi được email, hãy thử lại sau",
+    "RESET_LINK_INVALID": "Liên kết đã dùng hoặc hết hạn, hãy yêu cầu liên kết mới"
   },
   "names": {
     "Языки": "Ngoại ngữ",

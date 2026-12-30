@@ -63,7 +63,8 @@
       "submit": "Anmelden",
       "sending": "Anmeldung…",
       "noAccount": "Noch kein Konto?",
-      "toRegister": "Registrieren"
+      "toRegister": "Registrieren",
+      "forgot": "Passwort vergessen?"
     },
     "register": {
       "title": "Wir speichern deinen Kurs",
@@ -86,6 +87,33 @@
       "text": "Die Lektionen sind kostenlos, du brauchst nur ein Konto. Nach der Anmeldung kommst du hierher zurück.",
       "login": "Anmelden",
       "choose": "Kurs wählen"
+    },
+    "spam": "Keine E-Mail bekommen? Sehen Sie im Spam-Ordner nach.",
+    "confirm": {
+      "title": "Bestätigen Sie Ihre E-Mail",
+      "text": "Wir haben einen Code an {email} gesendet.",
+      "code": "Code aus der E-Mail",
+      "submit": "Bestätigen",
+      "resend": "Code erneut senden",
+      "resendIn": "Erneut senden in {seconds} s",
+      "sent": "Ein neuer Code wurde gesendet",
+      "done": "E-Mail bestätigt!"
+    },
+    "forgot": {
+      "title": "Passwort vergessen?",
+      "text": "Geben Sie die E-Mail an, mit der Sie sich registriert haben. Wir senden Ihnen einen Link für ein neues Passwort.",
+      "submit": "Link senden",
+      "sending": "Wird gesendet…",
+      "done": "Wenn es diese E-Mail gibt, haben wir eine Nachricht gesendet",
+      "remembered": "Passwort wieder eingefallen?"
+    },
+    "reset": {
+      "title": "Neues Passwort",
+      "text": "Nach der Änderung müssen Sie sich auf allen Geräten neu anmelden.",
+      "password": "Neues Passwort",
+      "submit": "Passwort ändern",
+      "sending": "Wird geändert…",
+      "done": "Das Passwort wurde geändert. Melden Sie sich jetzt damit an."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Dieses Spiel ist schon beendet oder dauerte länger als 30 Minuten. Starte ein neues.",
-    "STREAK_FREEZE_LIMIT": "Mehr Serienschutz lässt sich nicht aufbewahren"
+    "STREAK_FREEZE_LIMIT": "Mehr Serienschutz lässt sich nicht aufbewahren",
+    "EMAIL_CODE_WRONG": "Falscher Code",
+    "EMAIL_CODE_EXPIRED": "Der Code gilt nicht mehr, fordern Sie einen neuen an",
+    "EMAIL_CODE_TOO_SOON": "Einen neuen Code können Sie in einer Minute anfordern",
+    "EMAIL_CODE_LIMIT": "Zu viele E-Mails, versuchen Sie es in einer Stunde",
+    "EMAIL_NOT_SENT": "Die E-Mail wurde nicht gesendet, versuchen Sie es später",
+    "RESET_LINK_INVALID": "Der Link wurde schon benutzt oder ist abgelaufen, fordern Sie einen neuen an"
   },
   "names": {
     "Языки": "Sprachen",

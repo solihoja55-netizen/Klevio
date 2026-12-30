@@ -63,7 +63,8 @@
       "submit": "Kirish",
       "sending": "Kiryapmiz…",
       "noAccount": "Akkauntingiz yo‘qmi?",
-      "toRegister": "Ro‘yxatdan o‘tish"
+      "toRegister": "Ro‘yxatdan o‘tish",
+      "forgot": "Parolni unutdingizmi?"
     },
     "register": {
       "title": "Kursingizni saqlab qo‘yamiz",
@@ -86,6 +87,33 @@
       "text": "Darslar bepul, faqat akkaunt kerak. Kirganingizdan keyin shu yerga qaytasiz.",
       "login": "Kirish",
       "choose": "Kurs tanlash"
+    },
+    "spam": "Xat kelmadimi? «Spam» papkasini tekshiring.",
+    "confirm": {
+      "title": "Pochtangizni tasdiqlang",
+      "text": "{email} manziliga kod yubordik.",
+      "code": "Xatdagi kod",
+      "submit": "Tasdiqlash",
+      "resend": "Kodni qayta yuborish",
+      "resendIn": "{seconds} soniyadan keyin qayta yuborish",
+      "sent": "Yangi kod yuborildi",
+      "done": "Pochta tasdiqlandi!"
+    },
+    "forgot": {
+      "title": "Parolni unutdingizmi?",
+      "text": "Ro‘yxatdan o‘tgan pochtangizni kiriting. Yangi parol uchun havola yuboramiz.",
+      "submit": "Havolani yuborish",
+      "sending": "Yuborilmoqda…",
+      "done": "Agar bunday pochta bo‘lsa, xat yubordik",
+      "remembered": "Parol esingizga tushdimi?"
+    },
+    "reset": {
+      "title": "Yangi parol",
+      "text": "Parol o‘zgargach, barcha qurilmalarda qaytadan kirish kerak bo‘ladi.",
+      "password": "Yangi parol",
+      "submit": "Parolni o‘zgartirish",
+      "sending": "O‘zgartirilmoqda…",
+      "done": "Parol o‘zgardi. Endi u bilan kiring."
     }
   },
   "home": {
@@ -1591,7 +1619,13 @@
     "NOT_ZERO": "Son 0 bo‘lishi mumkin emas",
     "IMPOSSIBLE_RESULT": "Bunday natija bo'lishi mumkin emas. Trenajyorni qaytadan o'tib ko'ring.",
     "GAME_NOT_ACTIVE": "Bu o'yin tugagan yoki 30 daqiqadan oshgan. Yangisini boshlang.",
-    "STREAK_FREEZE_LIMIT": "Zaxiraga boshqa muzlatish olib bo‘lmaydi"
+    "STREAK_FREEZE_LIMIT": "Zaxiraga boshqa muzlatish olib bo‘lmaydi",
+    "EMAIL_CODE_WRONG": "Kod noto‘g‘ri",
+    "EMAIL_CODE_EXPIRED": "Kod endi ishlamaydi, yangisini so‘rang",
+    "EMAIL_CODE_TOO_SOON": "Yangi kodni bir daqiqadan keyin so‘rash mumkin",
+    "EMAIL_CODE_LIMIT": "Xatlar juda ko‘p, bir soatdan keyin urinib ko‘ring",
+    "EMAIL_NOT_SENT": "Xat yuborilmadi, keyinroq urinib ko‘ring",
+    "RESET_LINK_INVALID": "Havola ishlatilgan yoki eskirgan, yangisini so‘rang"
   },
   "names": {
     "Языки": "Tillar",

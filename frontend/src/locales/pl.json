@@ -63,7 +63,8 @@
       "submit": "Zaloguj się",
       "sending": "Logowanie…",
       "noAccount": "Nie masz jeszcze konta?",
-      "toRegister": "Zarejestruj się"
+      "toRegister": "Zarejestruj się",
+      "forgot": "Nie pamiętasz hasła?"
     },
     "register": {
       "title": "Zapiszemy Twój kurs",
@@ -86,6 +87,33 @@
       "text": "Lekcje są bezpłatne, potrzebne jest tylko konto. Po zalogowaniu wrócisz tutaj.",
       "login": "Zaloguj się",
       "choose": "Wybierz kurs"
+    },
+    "spam": "Wiadomość nie dotarła? Sprawdź folder Spam.",
+    "confirm": {
+      "title": "Potwierdź e-mail",
+      "text": "Wysłaliśmy kod na {email}.",
+      "code": "Kod z wiadomości",
+      "submit": "Potwierdź",
+      "resend": "Wyślij kod ponownie",
+      "resendIn": "Wyślij ponownie za {seconds} s",
+      "sent": "Wysłano nowy kod",
+      "done": "E-mail potwierdzony!"
+    },
+    "forgot": {
+      "title": "Nie pamiętasz hasła?",
+      "text": "Podaj e-mail użyty przy rejestracji. Wyślemy link do ustawienia nowego hasła.",
+      "submit": "Wyślij link",
+      "sending": "Wysyłanie…",
+      "done": "Jeśli taki e-mail istnieje, wysłaliśmy wiadomość",
+      "remembered": "Pamiętasz już hasło?"
+    },
+    "reset": {
+      "title": "Nowe hasło",
+      "text": "Po zmianie hasła trzeba będzie zalogować się ponownie na wszystkich urządzeniach.",
+      "password": "Nowe hasło",
+      "submit": "Zmień hasło",
+      "sending": "Zmieniamy…",
+      "done": "Hasło zostało zmienione. Teraz się nim zaloguj."
     }
   },
   "home": {
@@ -1600,7 +1628,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Ta gra już się skończyła lub trwała ponad 30 minut. Zacznij nową.",
-    "STREAK_FREEZE_LIMIT": "Nie można mieć więcej zamrożeń w zapasie"
+    "STREAK_FREEZE_LIMIT": "Nie można mieć więcej zamrożeń w zapasie",
+    "EMAIL_CODE_WRONG": "Nieprawidłowy kod",
+    "EMAIL_CODE_EXPIRED": "Kod już nie działa, poproś o nowy",
+    "EMAIL_CODE_TOO_SOON": "O nowy kod możesz poprosić za minutę",
+    "EMAIL_CODE_LIMIT": "Za dużo wiadomości, spróbuj za godzinę",
+    "EMAIL_NOT_SENT": "Wiadomość nie została wysłana, spróbuj później",
+    "RESET_LINK_INVALID": "Link został już użyty lub wygasł, poproś o nowy"
   },
   "names": {
     "Языки": "Języki",

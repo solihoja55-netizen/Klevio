@@ -63,7 +63,8 @@
       "submit": "登录",
       "sending": "正在登录…",
       "noAccount": "还没有账号？",
-      "toRegister": "注册"
+      "toRegister": "注册",
+      "forgot": "忘记密码？"
     },
     "register": {
       "title": "为你保存课程",
@@ -86,6 +87,33 @@
       "text": "课程免费，只需要一个账号。登录后会回到这里。",
       "login": "登录",
       "choose": "选择课程"
+    },
+    "spam": "没收到邮件？请查看垃圾邮件文件夹。",
+    "confirm": {
+      "title": "请确认您的邮箱",
+      "text": "我们已将验证码发送到{email}。",
+      "code": "邮件中的验证码",
+      "submit": "确认",
+      "resend": "重新发送验证码",
+      "resendIn": "{seconds}秒后可重新发送",
+      "sent": "新验证码已发送",
+      "done": "邮箱已确认！"
+    },
+    "forgot": {
+      "title": "忘记密码？",
+      "text": "请输入注册时使用的邮箱，我们会发送设置新密码的链接。",
+      "submit": "发送链接",
+      "sending": "正在发送…",
+      "done": "如果该邮箱存在，我们已发送邮件",
+      "remembered": "想起密码了？"
+    },
+    "reset": {
+      "title": "新密码",
+      "text": "更改密码后，您需要在所有设备上重新登录。",
+      "password": "新密码",
+      "submit": "更改密码",
+      "sending": "正在更改…",
+      "done": "密码已更改，请用新密码登录。"
     }
   },
   "home": {
@@ -1582,7 +1610,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "这局游戏已结束或超过了 30 分钟。请重新开始。",
-    "STREAK_FREEZE_LIMIT": "无法再存放更多冻结卡"
+    "STREAK_FREEZE_LIMIT": "无法再存放更多冻结卡",
+    "EMAIL_CODE_WRONG": "验证码错误",
+    "EMAIL_CODE_EXPIRED": "验证码已失效，请重新获取",
+    "EMAIL_CODE_TOO_SOON": "一分钟后可获取新验证码",
+    "EMAIL_CODE_LIMIT": "邮件过多，请一小时后再试",
+    "EMAIL_NOT_SENT": "邮件未能发送，请稍后再试",
+    "RESET_LINK_INVALID": "链接已使用或已过期，请重新获取"
   },
   "names": {
     "Языки": "语言",

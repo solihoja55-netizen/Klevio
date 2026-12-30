@@ -63,7 +63,8 @@
       "submit": "Masuk",
       "sending": "Sedang masuk…",
       "noAccount": "Belum punya akun?",
-      "toRegister": "Daftar"
+      "toRegister": "Daftar",
+      "forgot": "Lupa kata sandi?"
     },
     "register": {
       "title": "Kami simpan kursusmu",
@@ -86,6 +87,33 @@
       "text": "Pelajarannya gratis, hanya perlu akun. Setelah masuk, kamu kembali ke sini.",
       "login": "Masuk",
       "choose": "Pilih kursus"
+    },
+    "spam": "Email belum masuk? Periksa folder Spam.",
+    "confirm": {
+      "title": "Konfirmasi email Anda",
+      "text": "Kami mengirim kode ke {email}.",
+      "code": "Kode dari email",
+      "submit": "Konfirmasi",
+      "resend": "Kirim ulang kode",
+      "resendIn": "Kirim ulang dalam {seconds} dtk",
+      "sent": "Kode baru sudah dikirim",
+      "done": "Email dikonfirmasi!"
+    },
+    "forgot": {
+      "title": "Lupa kata sandi?",
+      "text": "Masukkan email yang Anda pakai saat mendaftar. Kami akan mengirim tautan untuk kata sandi baru.",
+      "submit": "Kirim tautan",
+      "sending": "Mengirim…",
+      "done": "Jika email itu ada, kami sudah mengirim pesan",
+      "remembered": "Sudah ingat kata sandi?"
+    },
+    "reset": {
+      "title": "Kata sandi baru",
+      "text": "Setelah kata sandi diganti, Anda harus masuk lagi di semua perangkat.",
+      "password": "Kata sandi baru",
+      "submit": "Ganti kata sandi",
+      "sending": "Mengganti…",
+      "done": "Kata sandi sudah diganti. Sekarang masuk dengan kata sandi itu."
     }
   },
   "home": {
@@ -1582,7 +1610,13 @@
     "NOT_ZERO": "The number cannot be 0",
     "IMPOSSIBLE_RESULT": "This result is not possible. Please try the trainer again.",
     "GAME_NOT_ACTIVE": "Permainan ini sudah selesai atau berlangsung lebih dari 30 menit. Mulai yang baru.",
-    "STREAK_FREEZE_LIMIT": "Tidak bisa menyimpan pembekuan lebih banyak"
+    "STREAK_FREEZE_LIMIT": "Tidak bisa menyimpan pembekuan lebih banyak",
+    "EMAIL_CODE_WRONG": "Kode salah",
+    "EMAIL_CODE_EXPIRED": "Kode sudah tidak berlaku, minta yang baru",
+    "EMAIL_CODE_TOO_SOON": "Kode baru bisa diminta satu menit lagi",
+    "EMAIL_CODE_LIMIT": "Terlalu banyak email, coba lagi satu jam lagi",
+    "EMAIL_NOT_SENT": "Email tidak terkirim, coba lagi nanti",
+    "RESET_LINK_INVALID": "Tautan sudah dipakai atau kedaluwarsa, minta yang baru"
   },
   "names": {
     "Языки": "Bahasa",

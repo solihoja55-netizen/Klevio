@@ -35,7 +35,7 @@ klevio/
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
-│   │   ├── config/            # env, baza ulanishi
+│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari
 │   │   ├── models/            # Mongoose modellari
 │   │   ├── routes/            # faqat yo'llar
 │   │   ├── controllers/       # so'rov va javob
@@ -44,7 +44,8 @@ klevio/
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi)
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar)
+│   │   ├── emails/            # xatlar matni, har bir til uchun bitta fayl: ru.json, uz.json…
 │   └── tests/
 └── frontend/
     ├── .env.example
@@ -60,6 +61,8 @@ klevio/
         │   │   ├── page.js                  # bosh sahifa, kirganlar uchun ham ochiq
         │   │   ├── login/page.js            # ?course=ID: kirgach kurs o'zi boshlanadi
         │   │   ├── register/page.js         # ?course=ID bo'lmasa, avval kurs tanlash so'raladi
+        │   │   ├── forgot-password/page.js  # parolni tiklash: xat so'rash
+        │   │   ├── reset-password/page.js   # ?token=: yangi parol
         │   │   ├── courses/page.js          # katalog: 10 bo'lim va qidiruv
         │   │   ├── categories/[slug]/page.js # bo'lim: kurslar yoki darajalar zinasi
         │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
@@ -85,7 +88,7 @@ klevio/
         │   ├── ui/            # Button, Input, Modal, Loader, EmptyState
         │   ├── layout/        # Header, AccountMenu (qahramon va ism kabinetga olib boradi), LocaleButton va LocaleDialog (interfeys tili), Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
-        │   ├── auth/          # kirish va ro'yxatdan o'tish formalari
+        │   ├── auth/          # kirish, ro'yxatdan o'tish va parolni tiklash formalari, EmailBanner («Подтвердите почту» yo'lagi)
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar
@@ -116,9 +119,11 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, streak { current, best, startedDay, lastDay, coveredDay, freezes, days, frozenDays, timeZone }, block { reason, until, at, by }, lastSeenAt, theme, language, telegramId |
+| users | name, email (unique), passwordHash, passwordChangedAt, emailUnconfirmedSince (yoki `null`), role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, streak { current, best, startedDay, lastDay, coveredDay, freezes, days, frozenDays, timeZone }, block { reason, until, at, by }, lastSeenAt, theme, language, telegramId |
 | activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
+| emailCodes | userId (unique), codeHash, expiresAt, attempts, sentAt [Date] |
+| passwordResets | userId, tokenHash (unique), expiresAt (TTL indeks) |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, icon, subject, track, level, status, country, flag, startPoints [{ label, lesson }] |
 | lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, order, version, isArchived, importHash |
@@ -248,6 +253,9 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | --- | --- |
 | POST /auth/register, /auth/login | hamma |
 | POST /auth/refresh, /auth/logout | refresh-cookie |
+| POST /auth/email/confirm, /auth/email/code | kirgan: `{ code }` bilan tasdiqlash, kodni qayta yuborish |
+| POST /auth/forgot-password | hamma, javob doim bir xil (202) |
+| POST /auth/reset-password | xatdagi token, `{ token, password }`, javob 204 |
 | GET, PATCH /users/me | kirgan |
 | GET /users/me/stats | kirgan |
 | POST /users/me/activity | kirgan, javob 204 |
@@ -311,6 +319,10 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 - Parol: argon2 yoki bcrypt. `passwordHash` hech qachon javobda qaytmaydi.
 - Access Token: JWT, 15 daqiqa, frontendda faqat xotirada. `localStorage` ishlatilmaydi.
 - Refresh Token: 7 kun, `HttpOnly`, `Secure`, `SameSite=Lax` cookie. Bazada faqat xeshi. Har yangilashda almashtiriladi; eski token qayta kelsa, foydalanuvchining barcha sessiyalari bekor qilinadi.
+- Pochtani tasdiqlash (`emailCodeService.js`): 6 xonali kod, 15 daqiqa, 5 ta xato urinish. Bazada faqat HMAC xeshi. Xat daqiqada 1 ta, soatiga 5 ta, hisob bazada. `emailUnconfirmedSince` faqat ro'yxatdan o'tganda yoziladi: bo'sh bo'lsa, pochta tasdiqlangan (eski o'quvchilar ham). Tasdiqlanmagan pochta o'qishga xalaqit bermaydi. Raqamlar `config/emailRules.js` da.
+- Parolni tiklash (`passwordResetService.js`): havola 30 daqiqa va bir marta ishlaydi, bazada faqat xeshi. Server xatni kutmaydi va pochta bor-yo'qligini aytmaydi. Yangi paroldan keyin barcha refresh-tokenlar o'chadi, eski access-token ham ishlamaydi: tokendagi `pv` `passwordChangedAt` ga teng bo'lishi shart.
+- Xatlar (`mailService.js`): Brevo HTTPS API, SMTP emas (bepul Render uni yopadi). Kalit yo'q bo'lsa: kompyuterda xat konsolga chiqadi, Render'da yuborilmaydi, jurnalga kod va havola yozilmaydi. Xatda o'quvchi ismi yo'q: aks holda begona pochtaga istalgan matnni yuborish mumkin bo'lardi.
+- `npm run delete-unconfirmed`: 7 kun tasdiqlanmagan va hech narsa o'qimagan `user` larni o'chiradi, `--yes` siz faqat reja.
 - Brauzer `/api` ga Vercel domeni orqali murojaat qiladi, Next.js so'rovni Express'ga uzatadi (`Set-Cookie` o'zgarmaydi). Foydalanuvchi IP'si faqat Vercel qo'ygan sarlavhadan olinadi. Backend 5 soniya javob bermasa, «Сервер просыпается, подождите» chiqadi. GET o'zi qaytariladi, POST hech qachon. Express'da `trust proxy` hostingga mos sozlanadi.
 - Har bir body, params va query Zod bilan tekshiriladi. Mongoose'da `sanitizeFilter` yoqiladi.
 - Rol va egalik backendda tekshiriladi. Frontenddagi tekshiruv yetarli emas.
