@@ -132,7 +132,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | assignments | lessonId, title, description, maxScore |
 | submissions | assignmentId + userId (unique), text, url, status, score, feedback, version |
 | progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt, removedAt (yoki `null`) |
-| wordCards | userId + courseId + word (unique), lessonId, stage (1–5), dueDay (`2026-12-31`, `null` — yodlangan) |
+| wordCards | userId + courseId + word (unique), lessonId, stage (1–5), dueDay (`2026-12-31`, `null` — yodlangan), reviewedAt |
 | reviewSessions | userId, courseId, questions [{ cardId, kind, text, picture, options, correct, answer }], isActive, learned, diamonds, startedAt (TTL indeks, 7 kun) |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
@@ -218,7 +218,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 
 - Qayta topshirganda faqat eng yaxshi natijadan farqi qo'shiladi. Bitta testdan ko'pi bilan 5 olmos.
 - Kunlik mukofot: kuniga bir marta 3 olmos. Kun 00:00 UTC da boshlanadi.
-- Kun topshiriqlari (`questService.js`): har kuni 3 ta, 58 ta shablondan (`utils/questTemplates.js`) server tanlaydi va `questSets` ga yozadi. Sahifa yangilansa, ular o'zgarmaydi. Bajarib bo'lmaydigan topshiriq berilmaydi, oxirgi 3 kundagisi boshqasi bo'lsa takrorlanmaydi. Qiyinligi haftada topshirilgan testlar soniga bog'liq.
+- Kun topshiriqlari (`questService.js`): har kuni 3 ta, 61 ta shablondan (`utils/questTemplates.js`) server tanlaydi va `questSets` ga yozadi. Sahifa yangilansa, ular o'zgarmaydi. Bajarib bo'lmaydigan topshiriq berilmaydi, oxirgi 3 kundagisi boshqasi bo'lsa takrorlanmaydi. Qiyinligi haftada topshirilgan testlar soniga bog'liq.
 - Kunlar seriyasi (`streakService.js`, qoidalari `utils/streak.js` da, bazasiz): kun `studyEvents` ga yozuv tushganda o'sha tranzaksiyada sanaladi, bitta sana bir marta. Kun o'quvchining oxirgi soat mintaqasi bo'yicha (`streak.timeZone`, uni `GET /users/me/streak` yozadi). Seriya faqat `users.streak` da, boshqa joyda qayta hisoblanmaydi, `streak` topshirig'i ham shundan oladi. Eski o'quvchilarda 0 dan boshlanadi.
 - O'tkazib yuborilgan har bir kunga bitta muzlatish o'zi sarflanadi, yetmasa seriya 0. Muzlatilgan kun seriyani saqlaydi, lekin oshirmaydi. Seriyani orqaga qaytarib sotib olib bo'lmaydi. Ko'rish (`GET`) o'tkazib yuborilgan kunlarni faqat hisoblaydi, bazaga ularni keyingi mashg'ulot yoki xarid yozadi.
 - Muzlatish narxi va soni, 7, 30 va 100 kun mukofotlari faqat `config/streak.js` da. Mukofot o'zi beriladi, bir seriyada bir marta (`key` da seriya boshlangan sana bor).
@@ -227,6 +227,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - So'zlarni takrorlash (`reviewService.js`, `wordDeckService.js`): dars o'tilganda uning so'zlari o'sha tranzaksiyada `wordCards` ga tushadi (`recordStudy`). To'g'ri javob — keyingi bosqich, xato — 1-bosqich, oxirgi bosqichdan keyin so'z yodlangan. Intervallar (1, 3, 7, 14, 30 kun), so'zlar soni, mukofot va uning kunlik chegarasi faqat `config/review.js` da.
 - Tarjima va rasm kartochkada emas, darsda turadi. Darsdan olib tashlangan so'z so'ralmaydi. Sana o'quvchi soat mintaqasi bo'yicha (`streak.timeZone`), mukofot kuni esa UTC bo'yicha.
 - Takrorlash har bir kursda alohida. Savol va to'g'ri javoblar serverda, javob bergandan keyingina qaytadi. Savolga bir marta javob beriladi. Tugagan mashg'ulot kunni seriyaga qo'shadi, lekin `studyEvents` ga yozilmaydi: «yangi so'zlar» topshiriqlariga ta'sir qilmaydi.
+- `review` topshirig'i (5, 10, 20 so'z) `wordCards.reviewedAt` dan hisoblanadi, faqat shuncha so'z takrorlashni kutayotgan bo'lsa beriladi. Kun topshirig'ida hamma kurslar so'zlari, kurs kvestida (`reviewCourse`) faqat shu kursniki.
 - `npm run fill-word-decks`: oldin o'tilgan darslar so'zlarini qo'shadi, kuniga 20 tadan taqsimlaydi. `--yes` siz faqat reja, takror ishga tushirish xavfsiz.
 - Topshiriqlar kuni o'quvchi soat mintaqasi bo'yicha (`?tz=Asia/Tashkent`, brauzer yuboradi). Joriy to'plam tugamaguncha yangisi yaratilmaydi, shuning uchun mintaqani almashtirish ortiqcha mukofot bermaydi. Kunlik mukofot va shaxmat masalasi avvalgidek UTC bo'yicha.
 - Kurs kvesti: har bir boshlangan kursda kuniga bitta, turlari bo'lim `slug` iga bog'liq (`COURSE_KINDS`), yangi bo'lim uchun `any`. Boshqa kursdagi mashg'ulot hisoblanmaydi. Nazorat darsi nomidan aniqlanadi (`isControlLesson`).

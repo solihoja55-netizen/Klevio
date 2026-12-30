@@ -7,7 +7,7 @@ import styles from './QuestItem.module.css';
 
 // Значок по виду задания: слова, уроки, остальное — тесты
 function getIcon(text) {
-  if (['words', 'correctLanguage'].includes(text)) {
+  if (['words', 'correctLanguage', 'review', 'reviewCourse'].includes(text)) {
     return 'words';
   }
   const isLesson = ['lessons', 'lessonsIt', 'courses', 'newCategory', 'streak'].includes(text);

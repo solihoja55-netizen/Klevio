@@ -209,7 +209,7 @@ export async function answerReview(userId, reviewId, { questionId, option }) {
     const card = await WordCard.findById(question.cardId).session(session);
     if (card) {
       const today = await getStudentDay(userId, now, session);
-      card.set(moveCard(card.stage, option === question.correct, today));
+      card.set({ ...moveCard(card.stage, option === question.correct, today), reviewedAt: now });
       await card.save({ session });
       found.learned += card.dueDay === null ? 1 : 0;
     }
@@ -222,7 +222,7 @@ export async function answerReview(userId, reviewId, { questionId, option }) {
   });
 
   if (isFinishedNow) {
-    await payQuests(userId); // день засчитан: могло выполниться задание «продлить серию»
+    await payQuests(userId); // могли выполниться задания «повторить слова» и «продлить серию»
   }
   return toResponse(review);
 }

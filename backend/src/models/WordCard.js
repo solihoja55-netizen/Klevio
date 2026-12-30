@@ -12,6 +12,7 @@ const wordCardSchema = new Schema({
   stage: { type: Number, default: 1 }, // этап, считая с 1 (config/review.js)
   // Когда спросить снова: дата по часам ученика, 2026-12-31. null — слово выучено
   dueDay: { type: String, default: null },
+  reviewedAt: { type: Date, default: null }, // последний ответ. По нему считаем задания «повторить слова»
 });
 
 // Слово встречается в нескольких уроках курса, а карточка у него одна

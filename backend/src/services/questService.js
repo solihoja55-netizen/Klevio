@@ -14,6 +14,7 @@ import { QuestSet } from '../models/QuestSet.js';
 import { StudyEvent } from '../models/StudyEvent.js';
 import { Test } from '../models/Test.js';
 import { TestAttempt } from '../models/TestAttempt.js';
+import { WordCard } from '../models/WordCard.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import {
   countQuest,
@@ -30,6 +31,7 @@ import { changeDiamonds } from './diamondService.js';
 import { findOpenLessons, getCourseProgress, isLessonCompleted } from './progressService.js';
 import { getStreakOn } from './streakService.js';
 import { isControlLesson } from './studyService.js';
+import { getStudentDay } from './wordDeckService.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEK_MS = 7 * DAY_MS;
@@ -41,11 +43,12 @@ const FIRST_LESSON = { upcoming: [{ questions: 5, words: 0, isControl: false }],
 // ——— Из чего выбираем ———
 
 // Начатые курсы и их настоящие уроки. courseId: только этот курс.
-// Возвращает [{ course, upcoming, done }], уроки описаны в utils/questTemplates.js
+// Возвращает [{ course, upcoming, done, dueWords }], уроки описаны в utils/questTemplates.js
 async function loadCourses(userId, courseId) {
   const progresses = await Progress.find({ userId, removedAt: null, ...(courseId && { courseId }) });
   const ids = progresses.map((progress) => progress.courseId);
-  const [courses, lessons, best] = await Promise.all([
+  const today = await getStudentDay(userId, new Date());
+  const [courses, lessons, best, dueCards] = await Promise.all([
     Course.find({
       _id: mongoose.trusted({ $in: ids }),
       status: 'published',
@@ -58,6 +61,11 @@ async function loadCourses(userId, courseId) {
       { $match: { userId, status: 'passed' } },
       { $group: { _id: '$lessonId', diamonds: { $max: '$diamonds' } } },
     ]),
+    WordCard.find({
+      userId,
+      courseId: mongoose.trusted({ $in: ids }),
+      dueDay: mongoose.trusted({ $ne: null, $lte: today }),
+    }).select('courseId word'),
   ]);
   const tests = await Test.aggregate([
     { $match: { lessonId: { $in: lessons.map(({ _id }) => _id) } } },
@@ -78,12 +86,15 @@ async function loadCourses(userId, courseId) {
     const own = lessons.filter((lesson) => lesson.courseId.equals(course._id));
     const { current, next } = findOpenLessons(progress, own);
     const isDone = (lesson) => isLessonCompleted(progress, lesson._id);
+    // Слово могли убрать из урока: такое не спросим
+    const words = new Set(current.flatMap((lesson) => lesson.words.map(({ word }) => word)));
     return {
       course,
       upcoming: next
         ? current.slice(current.indexOf(next)).filter((lesson) => !isDone(lesson)).map(describe)
         : [],
       done: current.filter(isDone).map(describe),
+      dueWords: dueCards.filter((card) => card.courseId.equals(course._id) && words.has(card.word)).length,
     };
   });
 }
@@ -125,6 +136,11 @@ function makeDailyQuest(template, { courses, streak, hasNewCategory, knownCatego
   }
   if (kind === 'courses') {
     return courses.filter(({ upcoming }) => upcoming.length > 0).length >= target ? template : null;
+  }
+  if (kind === 'review') {
+    // Слова всех курсов вместе: повторять можно в любом
+    const dueWords = courses.reduce((total, item) => total + item.dueWords, 0);
+    return dueWords >= target ? template : null;
   }
   const base = COURSE_BASE[kind];
   if (base) {
@@ -248,16 +264,16 @@ async function getSet(userId, courseId, timeZone) {
   }
 }
 
-// Что ученик сделал за день этого набора: занятия из журнала и засчитан ли день в серию
+// Что ученик сделал за день этого набора: занятия из журнала, повторённые слова
+// и засчитан ли день в серию
 async function findStudy(set) {
-  const [events, { isCounted }] = await Promise.all([
-    StudyEvent.find({
-      userId: set.userId,
-      at: mongoose.trusted({ $gte: set.startsAt, $lt: set.endsAt }),
-    }),
+  const inDay = mongoose.trusted({ $gte: set.startsAt, $lt: set.endsAt });
+  const [events, { isCounted }, reviewed] = await Promise.all([
+    StudyEvent.find({ userId: set.userId, at: inDay }),
     getStreakOn(set.userId, set.day),
+    WordCard.find({ userId: set.userId, reviewedAt: inDay }).select('courseId'),
   ]);
-  return { events, isDayCounted: isCounted };
+  return { events, isDayCounted: isCounted, reviewed };
 }
 
 function hasUnpaid(set, study) {
