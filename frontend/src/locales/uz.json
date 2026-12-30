@@ -1465,6 +1465,22 @@
     "toast": "Seriya: {days}!",
     "toastReward": "Seriya: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "So‘zlarni takrorlash",
+    "due": "Takrorlanadigan so‘zlar: {count}",
+    "done": "Hammasi takrorlandi, ertaga keling!",
+    "empty": "Darsni o‘ting, uning so‘zlari shu yerda chiqadi.",
+    "start": "Takrorlash",
+    "rules": "Bir martada ko‘pi bilan {count} ta so‘z. To‘g‘ri javob bersangiz, so‘z keyinroq qaytadi, xato qilsangiz — ertagayoq.",
+    "reward": "Mashg‘ulot uchun: +{diamonds}",
+    "toTranslation": "Bu nimani anglatadi?",
+    "toWord": "Bu qaysi so‘z?",
+    "wrong": "Noto‘g‘ri. To‘g‘ri javob: {answer}",
+    "score": "{total} tadan {correct} tasi to‘g‘ri",
+    "learned": "Jami yodlangan so‘zlar: {count}",
+    "noReward": "Bugungi mukofotlar olingan, lekin takrorlash mumkin.",
+    "again": "Yana takrorlash"
+  },
   "profile": {
     "balance": "Balansda {count}",
     "earned": "Jami ishlab topilgan: {count}",
@@ -1489,7 +1505,8 @@
       "courseQuest": "Kurs kvesti",
       "questBonus": "Kunning barcha topshiriqlari uchun bonus",
       "streak": "Kunlar seriyasi uchun mukofot",
-      "streakFreeze": "Seriyani muzlatish"
+      "streakFreeze": "Seriyani muzlatish",
+      "review": "So‘zlarni takrorlash"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1625,7 +1642,9 @@
     "EMAIL_CODE_TOO_SOON": "Yangi kodni bir daqiqadan keyin so‘rash mumkin",
     "EMAIL_CODE_LIMIT": "Xatlar juda ko‘p, bir soatdan keyin urinib ko‘ring",
     "EMAIL_NOT_SENT": "Xat yuborilmadi, keyinroq urinib ko‘ring",
-    "RESET_LINK_INVALID": "Havola ishlatilgan yoki eskirgan, yangisini so‘rang"
+    "RESET_LINK_INVALID": "Havola ishlatilgan yoki eskirgan, yangisini so‘rang",
+    "REVIEW_NOT_FOUND": "Mashg‘ulot topilmadi, yangisini boshlang",
+    "NOTHING_TO_REVIEW": "Hamma so‘zlar takrorlandi, ertaga keling"
   },
   "names": {
     "Языки": "Tillar",

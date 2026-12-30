@@ -27,6 +27,7 @@ import styles from './LearnView.module.css';
 import { LessonStairs } from './LessonStairs';
 import { MyPlace } from './MyPlace';
 import { Panel } from './Panel';
+import { ReviewPanel } from './review/ReviewPanel';
 import { TaskList } from './TaskList';
 
 export function LearnView() {
@@ -55,6 +56,8 @@ function Study({ current }) {
     <div className={styles.layout}>
       <div>
         <CourseBanner current={current} />
+        {/* Не сбоку: на телефоне боковые блоки стоят под всеми уроками */}
+        <ReviewPanel courseId={current.course._id} />
         {current.course.status === 'published' ? (
           <CourseLessons key={current.course._id} current={current} />
         ) : (

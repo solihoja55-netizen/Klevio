@@ -1471,6 +1471,22 @@
     "toast": "Seria: {days}!",
     "toastReward": "Seria: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Powtórz słowa",
+    "due": "Słowa do powtórki: {count}",
+    "done": "Wszystko powtórzone, wróć jutro!",
+    "empty": "Ukończ lekcję, a jej słowa pojawią się tutaj.",
+    "start": "Powtórz",
+    "rules": "Najwyżej {count} słów naraz. Dobra odpowiedź — słowo wróci później, błąd — już jutro.",
+    "reward": "Za trening: +{diamonds}",
+    "toTranslation": "Co to znaczy?",
+    "toWord": "Jakie to słowo?",
+    "wrong": "Źle. Poprawna odpowiedź: {answer}",
+    "score": "Dobrze: {correct} z {total}",
+    "learned": "Wszystkich wyuczonych słów: {count}",
+    "noReward": "Dzisiejsze nagrody już odebrane, ale możesz powtarzać dalej.",
+    "again": "Powtórz jeszcze"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Razem zdobyto: {count}",
@@ -1495,7 +1511,8 @@
       "courseQuest": "Zadanie kursu",
       "questBonus": "Bonus za wszystkie zadania dnia",
       "streak": "Nagroda za serię dni",
-      "streakFreeze": "Zamrożenie serii"
+      "streakFreeze": "Zamrożenie serii",
+      "review": "Powtórka słów"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1634,7 +1651,9 @@
     "EMAIL_CODE_TOO_SOON": "O nowy kod możesz poprosić za minutę",
     "EMAIL_CODE_LIMIT": "Za dużo wiadomości, spróbuj za godzinę",
     "EMAIL_NOT_SENT": "Wiadomość nie została wysłana, spróbuj później",
-    "RESET_LINK_INVALID": "Link został już użyty lub wygasł, poproś o nowy"
+    "RESET_LINK_INVALID": "Link został już użyty lub wygasł, poproś o nowy",
+    "REVIEW_NOT_FOUND": "Nie znaleziono treningu, zacznij nowy",
+    "NOTHING_TO_REVIEW": "Wszystkie słowa powtórzone, wróć jutro"
   },
   "names": {
     "Языки": "Języki",

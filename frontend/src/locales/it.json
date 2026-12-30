@@ -1465,6 +1465,22 @@
     "toast": "Serie: {days}!",
     "toastReward": "Serie: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Ripassa le parole",
+    "due": "Parole da ripassare: {count}",
+    "done": "Tutto ripassato, torna domani!",
+    "empty": "Completa una lezione e le sue parole appariranno qui.",
+    "start": "Ripassa",
+    "rules": "Fino a {count} parole alla volta. Se rispondi bene, la parola torna più avanti; se sbagli, già domani.",
+    "reward": "Per ogni ripasso: +{diamonds}",
+    "toTranslation": "Che cosa significa?",
+    "toWord": "Che parola è?",
+    "wrong": "Sbagliato. La risposta corretta: {answer}",
+    "score": "{correct} su {total} corrette",
+    "learned": "Parole imparate in totale: {count}",
+    "noReward": "Hai già i premi di oggi, ma puoi continuare a ripassare.",
+    "again": "Ripassa ancora"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Guadagnati in tutto: {count}",
@@ -1489,7 +1505,8 @@
       "courseQuest": "Missione del corso",
       "questBonus": "Bonus per tutti i compiti del giorno",
       "streak": "Premio per la serie di giorni",
-      "streakFreeze": "Congelamento della serie"
+      "streakFreeze": "Congelamento della serie",
+      "review": "Ripasso delle parole"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1625,7 +1642,9 @@
     "EMAIL_CODE_TOO_SOON": "Potrai richiedere un nuovo codice tra un minuto",
     "EMAIL_CODE_LIMIT": "Troppe email, riprova tra un’ora",
     "EMAIL_NOT_SENT": "L’email non è stata inviata, riprova più tardi",
-    "RESET_LINK_INVALID": "Il link è già stato usato o è scaduto, richiedine uno nuovo"
+    "RESET_LINK_INVALID": "Il link è già stato usato o è scaduto, richiedine uno nuovo",
+    "REVIEW_NOT_FOUND": "Ripasso non trovato, iniziane uno nuovo",
+    "NOTHING_TO_REVIEW": "Tutte le parole sono ripassate, torna domani"
   },
   "names": {
     "Языки": "Lingue",

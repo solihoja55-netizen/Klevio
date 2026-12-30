@@ -44,7 +44,7 @@ klevio/
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar)
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish)
 │   │   ├── emails/            # xatlar matni, har bir til uchun bitta fayl: ru.json, uz.json…
 │   └── tests/
 └── frontend/
@@ -68,7 +68,7 @@ klevio/
         │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
         │   ├── (cabinet)/                   # o'quvchi kabineti: menyu chapda, telefonda pastda
         │   │   ├── learn/page.js            # darslar zinasi; shaxmat kursida ?tab=bot|friend|puzzles
-        │   │   ├── learn/…/page.js          # words, tasks, homework, chess, top, shop, favorites, notes, profile
+        │   │   ├── learn/…/page.js          # words, review, tasks, homework, chess, top, shop, favorites, notes, profile
         │   │   ├── lessons/[id]/page.js     # dars
         │   │   ├── tests/[id]/page.js       # test
         │   │   └── attempts/[id]/page.js    # natija va xatolar tahlili
@@ -91,7 +91,7 @@ klevio/
         │   ├── auth/          # kirish, ro'yxatdan o'tish va parolni tiklash formalari, EmailBanner («Подтвердите почту» yo'lagi)
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
-        │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar
+        │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar. review/ — so'zlarni takrorlash
         │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
@@ -132,9 +132,11 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | assignments | lessonId, title, description, maxScore |
 | submissions | assignmentId + userId (unique), text, url, status, score, feedback, version |
 | progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt, removedAt (yoki `null`) |
+| wordCards | userId + courseId + word (unique), lessonId, stage (1–5), dueDay (`2026-12-31`, `null` — yodlangan) |
+| reviewSessions | userId, courseId, questions [{ cardId, kind, text, picture, options, correct, answer }], isActive, learned, diamonds, startedAt (TTL indeks, 7 kun) |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review), sourceId, comment, key (unique) |
 | studyEvents | userId, courseId, categoryId, lessonId, at, isNew, isControl, words, questions, correct, mistakes, row, diamonds |
 | questSets | userId + courseId (kun topshiriqlarida `null`) + day (unique, o'quvchi soati bo'yicha), startsAt, endsAt, quests [{ template, kind, text, difficulty, target, reward, courseId, categoryId, knownCategories, rewardedAt }], bonus, bonusAt |
 | trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
@@ -222,6 +224,10 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Muzlatish narxi va soni, 7, 30 va 100 kun mukofotlari faqat `config/streak.js` da. Mukofot o'zi beriladi, bir seriyada bir marta (`key` da seriya boshlangan sana bor).
 - Topshiriq mukofoti, bonus, kurs kvesti mukofoti va daraja chegaralari faqat `config/quests.js` da. Mukofot o'zi beriladi, «olish» so'rovi yo'q.
 - Topshiriq jarayoni `studyEvents` dan hisoblanadi: uni server test topshirilganda yoki dars o'tilganda o'sha tranzaksiyada yozadi. Bitta testni bir kunda qayta topshirish bitta mashg'ulot hisoblanadi.
+- So'zlarni takrorlash (`reviewService.js`, `wordDeckService.js`): dars o'tilganda uning so'zlari o'sha tranzaksiyada `wordCards` ga tushadi (`recordStudy`). To'g'ri javob — keyingi bosqich, xato — 1-bosqich, oxirgi bosqichdan keyin so'z yodlangan. Intervallar (1, 3, 7, 14, 30 kun), so'zlar soni, mukofot va uning kunlik chegarasi faqat `config/review.js` da.
+- Tarjima va rasm kartochkada emas, darsda turadi. Darsdan olib tashlangan so'z so'ralmaydi. Sana o'quvchi soat mintaqasi bo'yicha (`streak.timeZone`), mukofot kuni esa UTC bo'yicha.
+- Takrorlash har bir kursda alohida. Savol va to'g'ri javoblar serverda, javob bergandan keyingina qaytadi. Savolga bir marta javob beriladi. Tugagan mashg'ulot kunni seriyaga qo'shadi, lekin `studyEvents` ga yozilmaydi: «yangi so'zlar» topshiriqlariga ta'sir qilmaydi.
+- `npm run fill-word-decks`: oldin o'tilgan darslar so'zlarini qo'shadi, kuniga 20 tadan taqsimlaydi. `--yes` siz faqat reja, takror ishga tushirish xavfsiz.
 - Topshiriqlar kuni o'quvchi soat mintaqasi bo'yicha (`?tz=Asia/Tashkent`, brauzer yuboradi). Joriy to'plam tugamaguncha yangisi yaratilmaydi, shuning uchun mintaqani almashtirish ortiqcha mukofot bermaydi. Kunlik mukofot va shaxmat masalasi avvalgidek UTC bo'yicha.
 - Kurs kvesti: har bir boshlangan kursda kuniga bitta, turlari bo'lim `slug` iga bog'liq (`COURSE_KINDS`), yangi bo'lim uchun `any`. Boshqa kursdagi mashg'ulot hisoblanmaydi. Nazorat darsi nomidan aniqlanadi (`isControlLesson`).
 - Yangi topshiriq turi qo'shilsa: shablon, `countQuest`, `isPossible` va hamma lug'atda `quests.texts`.
@@ -274,6 +280,8 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /courses/:id/enroll | kirgan, `{ startLesson }` majburiy emas: dars raqami |
 | DELETE /courses/:id/enroll | kirgan: kursni ro'yxatdan olib tashlaydi, javob 204 |
 | GET /courses/:id/progress, /courses/:id/words | kursni boshlagan |
+| GET, POST /courses/:id/review | kursni boshlagan: nechta so'z kutmoqda; mashg'ulotni boshlash yoki davom ettirish |
+| POST /reviews/:id/answer | mashg'ulot egasi, `{ questionId, option }` |
 | PUT, DELETE /courses/:id/favorite | kirgan |
 | GET /lessons/:id | kursni boshlagan |
 | PUT /lessons/:id/complete | kursni boshlagan |

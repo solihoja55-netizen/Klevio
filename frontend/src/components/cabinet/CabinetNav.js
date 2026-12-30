@@ -22,10 +22,14 @@ const ITEMS = [
   { name: 'profile', href: '/learn/profile' },
 ];
 
-// Урок, тест и результат относятся к пункту «Учёба», а шахматная задача — к заданиям дня
+// Урок, тест и результат относятся к пункту «Учёба», шахматная задача — к заданиям дня,
+// повторение — к словам
 function findActive(pathname) {
   if (pathname === '/learn/chess') {
     return 'tasks';
+  }
+  if (pathname === '/learn/review') {
+    return 'words';
   }
   return ITEMS.find(({ href }) => href === pathname)?.name ?? 'learn';
 }

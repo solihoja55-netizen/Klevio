@@ -2,6 +2,7 @@ import { Router } from 'express';
 import * as courseController from '../controllers/courseController.js';
 import * as favoriteController from '../controllers/favoriteController.js';
 import * as progressController from '../controllers/progressController.js';
+import * as reviewController from '../controllers/reviewController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate.js';
 import { idParamsSchema, timeZoneSchema } from '../validators/commonValidator.js';
@@ -29,6 +30,9 @@ router.get(
   validateQuery(timeZoneSchema),
   progressController.getCourseQuest,
 );
+// Повторение слов: сколько слов ждёт и новая тренировка
+router.get('/:id/review', requireAuth, checkId, reviewController.getReview);
+router.post('/:id/review', requireAuth, checkId, reviewController.startReview);
 router.put('/:id/favorite', requireAuth, checkId, favoriteController.add);
 router.delete('/:id/favorite', requireAuth, checkId, favoriteController.remove);
 

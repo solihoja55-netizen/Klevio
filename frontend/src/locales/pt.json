@@ -1465,6 +1465,22 @@
     "toast": "Sequência: {days}!",
     "toastReward": "Sequência: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Revisar palavras",
+    "due": "Palavras para revisar: {count}",
+    "done": "Tudo revisado, volte amanhã!",
+    "empty": "Conclua uma lição e as palavras dela aparecerão aqui.",
+    "start": "Revisar",
+    "rules": "Até {count} palavras por vez. Se acertar, a palavra volta mais tarde; se errar, já amanhã.",
+    "reward": "Por treino: +{diamonds}",
+    "toTranslation": "O que isso significa?",
+    "toWord": "Que palavra é esta?",
+    "wrong": "Errado. A resposta certa: {answer}",
+    "score": "{correct} de {total} certas",
+    "learned": "Total de palavras aprendidas: {count}",
+    "noReward": "Você já recebeu as recompensas de hoje, mas pode continuar revisando.",
+    "again": "Revisar mais"
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Ganhos ao todo: {count}",
@@ -1489,7 +1505,8 @@
       "courseQuest": "Missão do curso",
       "questBonus": "Bônus por todas as tarefas do dia",
       "streak": "Prêmio pela sequência de dias",
-      "streakFreeze": "Congelamento da sequência"
+      "streakFreeze": "Congelamento da sequência",
+      "review": "Revisão de palavras"
     },
     "reasonsWithTitle": {
       "test": "Teste: {title}",
@@ -1625,7 +1642,9 @@
     "EMAIL_CODE_TOO_SOON": "Você poderá pedir um novo código em um minuto",
     "EMAIL_CODE_LIMIT": "E-mails demais, tente de novo em uma hora",
     "EMAIL_NOT_SENT": "O e-mail não foi enviado, tente mais tarde",
-    "RESET_LINK_INVALID": "O link já foi usado ou expirou, peça um novo"
+    "RESET_LINK_INVALID": "O link já foi usado ou expirou, peça um novo",
+    "REVIEW_NOT_FOUND": "Treino não encontrado, comece um novo",
+    "NOTHING_TO_REVIEW": "Todas as palavras foram revisadas, volte amanhã"
   },
   "names": {
     "Языки": "Idiomas",

@@ -1465,6 +1465,22 @@
     "toast": "Seri: {days}!",
     "toastReward": "Seri: {days}! +{diamonds}"
   },
+  "review": {
+    "title": "Kelimeleri tekrarla",
+    "due": "Tekrarlanacak kelime: {count}",
+    "done": "Hepsi tekrarlandı, yarın gelin!",
+    "empty": "Bir dersi bitirin, kelimeleri burada görünecek.",
+    "start": "Tekrarla",
+    "rules": "Bir seferde en fazla {count} kelime. Doğru bilirseniz kelime daha sonra döner, yanılırsanız hemen yarın.",
+    "reward": "Her çalışma için: +{diamonds}",
+    "toTranslation": "Bu ne demek?",
+    "toWord": "Bu hangi kelime?",
+    "wrong": "Yanlış. Doğru cevap: {answer}",
+    "score": "{total} sorudan {correct} doğru",
+    "learned": "Toplam öğrenilen kelime: {count}",
+    "noReward": "Bugünün ödüllerini aldınız, ama tekrara devam edebilirsiniz.",
+    "again": "Biraz daha tekrarla"
+  },
   "profile": {
     "balance": "Bakiye: {count}",
     "earned": "Toplam kazanılan: {count}",
@@ -1489,7 +1505,8 @@
       "courseQuest": "Kurs görevi",
       "questBonus": "Günün tüm görevleri için bonus",
       "streak": "Gün serisi ödülü",
-      "streakFreeze": "Seri dondurma"
+      "streakFreeze": "Seri dondurma",
+      "review": "Kelime tekrarı"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
@@ -1625,7 +1642,9 @@
     "EMAIL_CODE_TOO_SOON": "Bir dakika sonra yeni kod isteyebilirsiniz",
     "EMAIL_CODE_LIMIT": "Çok fazla e-posta, bir saat sonra deneyin",
     "EMAIL_NOT_SENT": "E-posta gönderilemedi, daha sonra deneyin",
-    "RESET_LINK_INVALID": "Bağlantı kullanılmış veya süresi dolmuş, yenisini isteyin"
+    "RESET_LINK_INVALID": "Bağlantı kullanılmış veya süresi dolmuş, yenisini isteyin",
+    "REVIEW_NOT_FOUND": "Çalışma bulunamadı, yenisini başlatın",
+    "NOTHING_TO_REVIEW": "Tüm kelimeler tekrarlandı, yarın gelin"
   },
   "names": {
     "Языки": "Diller",
