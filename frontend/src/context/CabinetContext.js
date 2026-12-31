@@ -61,11 +61,17 @@ export function CabinetProvider({ user, children }) {
     [selectCourse, refreshCourses],
   );
 
-  // После теста, урока или награды меняются и прогресс, и задания, и серия, и алмазы, и достижения
-  const refresh = useCallback(() => {
+  // Только награды: алмазы, задания, серия и достижения. Прогресс курсов не изменился
+  const refreshRewards = useCallback(() => {
     checkAchievements(); // сервер выдаёт их в фоне, уже после ответа, поэтому спросим чуть позже
-    return Promise.all([refreshCourses(), refreshTasks(), refreshStreak(), refreshUser()]);
-  }, [refreshCourses, refreshTasks, refreshStreak, checkAchievements, refreshUser]);
+    return Promise.all([refreshTasks(), refreshStreak(), refreshUser()]);
+  }, [refreshTasks, refreshStreak, checkAchievements, refreshUser]);
+
+  // После теста, урока или награды меняются и прогресс, и задания, и серия, и алмазы, и достижения
+  const refresh = useCallback(
+    () => Promise.all([refreshCourses(), refreshRewards()]),
+    [refreshCourses, refreshRewards],
+  );
 
   // Сервер прогресс не удаляет. Вместе с курсом из кабинета уходят его слова и домашние работы
   const removeCourse = useCallback(
@@ -92,7 +98,7 @@ export function CabinetProvider({ user, children }) {
 
   return (
     <CabinetContext
-      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, removeCourse, refresh, dialog, setDialog, toast, showToast, freshAchievements: fresh.data }}
+      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, removeCourse, refresh, refreshRewards, dialog, setDialog, toast, showToast, freshAchievements: fresh.data }}
     >
       {children}
     </CabinetContext>
