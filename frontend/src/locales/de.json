@@ -1199,6 +1199,7 @@
       "words": "Wörter",
       "tasks": "Tagesaufgaben",
       "homework": "Hausaufgaben",
+      "achievements": "Erfolge",
       "chess": "Schach",
       "top": "Rangliste",
       "shop": "Shop",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Lernen Sie weiter: Die Abzeichen kommen von selbst, zusammen mit Diamanten.",
+    "received": "{count} von {total} erhalten",
+    "empty": "Hier erscheinen Ihre Abzeichen. Das erste gibt es schon für eine Lektion.",
+    "all": "Alle Erfolge",
+    "new": "Neuer Erfolg!",
+    "date": "Erhalten am {date}",
+    "progress": "{done} von {total}",
+    "metals": {
+      "bronze": "Bronze",
+      "silver": "Silber",
+      "gold": "Gold"
+    },
+    "groups": {
+      "lessons": "Lektionen",
+      "courses": "Kurse",
+      "streak": "Tagesserie",
+      "perfect": "Fehlerfreie Tests",
+      "words": "Wörter",
+      "practice": "Rechenaufgaben",
+      "quests": "Tagesaufgaben und Quests",
+      "control": "Kontrolltests",
+      "categories": "Verschiedene Bereiche",
+      "language": "Sprachen"
+    },
+    "texts": {
+      "lessons": "Lektionen abschließen: {count}",
+      "courses": "Ganze Kurse abschließen: {count}",
+      "streak": "Tage in Folge lernen: {count}",
+      "perfect": "Verschiedene Tests ohne einen Fehler bestehen: {count}",
+      "words": "Wörter beim Wiederholen lernen: {count}",
+      "practice": "Aufgaben im Trainer richtig lösen: {count}",
+      "quests": "Tagesaufgaben und Kursquests erledigen: {count}",
+      "control": "Kontroll- und Abschlusstests bestehen: {count}",
+      "categories": "Lektionen in verschiedenen Katalogbereichen abschließen: {count}",
+      "language": "Einen ganzen Sprachkurs abschließen: „{level}“"
+    }
+  },
   "profile": {
     "balance": "Guthaben: {count}",
     "earned": "Insgesamt verdient: {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Belohnung für die Tagesserie",
       "streakFreeze": "Serienschutz",
       "review": "Wörter wiederholt",
-      "practice": "Aufgaben lösen"
+      "practice": "Aufgaben lösen",
+      "achievement": "Erfolg"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

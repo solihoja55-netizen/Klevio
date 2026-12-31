@@ -1195,6 +1195,7 @@
       "words": "単語",
       "tasks": "今日の課題",
       "homework": "宿題",
+      "achievements": "実績",
       "chess": "チェス",
       "top": "ランキング",
       "shop": "ショップ",
@@ -1675,6 +1676,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "学習を続けると、バッジがダイヤと一緒に自動で届きます。",
+    "received": "獲得：{count}/{total}",
+    "empty": "あなたのバッジはここに表示されます。最初の1つはレッスン1回でもらえます。",
+    "all": "すべての実績",
+    "new": "新しい実績！",
+    "date": "獲得日：{date}",
+    "progress": "{done}/{total}",
+    "metals": {
+      "bronze": "ブロンズ",
+      "silver": "シルバー",
+      "gold": "ゴールド"
+    },
+    "groups": {
+      "lessons": "レッスン",
+      "courses": "コース",
+      "streak": "連続日数",
+      "perfect": "ミスなしのテスト",
+      "words": "単語",
+      "practice": "問題",
+      "quests": "課題とクエスト",
+      "control": "確認テスト",
+      "categories": "いろいろな分野",
+      "language": "言語"
+    },
+    "texts": {
+      "lessons": "レッスンを終える：{count}",
+      "courses": "コースを最後まで終える：{count}",
+      "streak": "続けて学習した日数：{count}",
+      "perfect": "いろいろなテストにミスなしで合格する：{count}",
+      "words": "復習で単語を覚える：{count}",
+      "practice": "練習問題に正解する：{count}",
+      "quests": "今日の課題とコースのクエストを達成する：{count}",
+      "control": "確認テストと修了テストに合格する：{count}",
+      "categories": "いろいろな分野でレッスンを終える：{count}",
+      "language": "言語コースを最後まで終える：「{level}」"
+    }
+  },
   "profile": {
     "balance": "残高：{count}",
     "earned": "合計獲得：{count}",
@@ -1701,7 +1740,8 @@
       "streak": "連続学習のごほうび",
       "streakFreeze": "連続記録のフリーズ",
       "review": "単語の復習",
-      "practice": "問題を解く"
+      "practice": "問題を解く",
+      "achievement": "実績"
     },
     "reasonsWithTitle": {
       "test": "テスト：{title}",

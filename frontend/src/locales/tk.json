@@ -1199,6 +1199,7 @@
       "words": "Sözler",
       "tasks": "Günüň ýumuşlary",
       "homework": "Öý işleri",
+      "achievements": "Üstünlikler",
       "chess": "Küşt",
       "top": "Reýting",
       "shop": "Dükan",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Okaň, nyşanlar almazlar bilen bilelikde özi geler.",
+    "received": "Alyndy: {count} / {total}",
+    "empty": "Nyşanlaryňyz şu ýerde peýda bolar. Birinjisi bir sapak üçin berilýär.",
+    "all": "Ähli üstünlikler",
+    "new": "Täze üstünlik!",
+    "date": "Alnan senesi: {date}",
+    "progress": "{done} / {total}",
+    "metals": {
+      "bronze": "Bürünç",
+      "silver": "Kümüş",
+      "gold": "Altyn"
+    },
+    "groups": {
+      "lessons": "Sapaklar",
+      "courses": "Kurslar",
+      "streak": "Günler tapgyry",
+      "perfect": "Ýalňyşsyz testler",
+      "words": "Sözler",
+      "practice": "Meseleler",
+      "quests": "Ýumuşlar we kwestler",
+      "control": "Barlag işleri",
+      "categories": "Dürli bölümler",
+      "language": "Diller"
+    },
+    "texts": {
+      "lessons": "Sapaklary geçmek: {count}",
+      "courses": "Kurslary ahyryna çenli geçmek: {count}",
+      "streak": "Yzly-yzyna okalan gün: {count}",
+      "perfect": "Dürli testleri ýekeje-de ýalňyşsyz tabşyrmak: {count}",
+      "words": "Gaýtalamada sözleri öwrenmek: {count}",
+      "practice": "Türgenleşikde meseleleri dogry çözmek: {count}",
+      "quests": "Günüň ýumuşlaryny we kurs kwestlerini ýerine ýetirmek: {count}",
+      "control": "Barlag we jemleýji testleri tabşyrmak: {count}",
+      "categories": "Katalogyň dürli bölümlerinde sapak geçmek: {count}",
+      "language": "Dil kursuny doly geçmek: «{level}»"
+    }
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Jemi gazanyldy: {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Günler tapgyry üçin baýrak",
       "streakFreeze": "Tapgyry doňdurmak",
       "review": "Sözleri gaýtalamak",
-      "practice": "Mesele çözmek"
+      "practice": "Mesele çözmek",
+      "achievement": "Üstünlik"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

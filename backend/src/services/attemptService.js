@@ -6,10 +6,10 @@ import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { shuffle } from '../utils/shuffle.js';
 import { getStudentTitle, getTranslation } from '../utils/translations.js';
+import { giveRewards } from './achievementService.js';
 import { changeDiamonds } from './diamondService.js';
 import { getPublicCourse } from './courseService.js';
 import { getLessonForStudent } from './progressService.js';
-import { payQuests } from './questService.js';
 import { recordStudy } from './studyService.js';
 import { getTest } from './testService.js';
 
@@ -42,7 +42,7 @@ async function settleAttempt(attempt) {
 async function finishAttempt(attemptId, options) {
   const attempt = await saveResult(attemptId, options);
   if (attempt.status === 'passed') {
-    await payQuests(attempt.userId);
+    await giveRewards(attempt.userId, 'test');
   }
   return attempt;
 }

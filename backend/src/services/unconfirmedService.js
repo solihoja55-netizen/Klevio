@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { UNCONFIRMED_DAYS } from '../config/emailRules.js';
+import { Achievement } from '../models/Achievement.js';
 import { ActivityDay } from '../models/ActivityDay.js';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { EmailCode } from '../models/EmailCode.js';
@@ -27,6 +28,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const WORK = [StudyEvent, TestAttempt, Submission, Purchase, Note];
 // Остальное без ученика не нужно и удаляется вместе с ним
 const EXTRA = [
+  Achievement,
   ActivityDay,
   DiamondTransaction,
   EmailCode,

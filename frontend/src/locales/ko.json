@@ -1195,6 +1195,7 @@
       "words": "단어",
       "tasks": "오늘의 과제",
       "homework": "숙제",
+      "achievements": "업적",
       "chess": "체스",
       "top": "순위표",
       "shop": "상점",
@@ -1675,6 +1676,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "꾸준히 배우면 배지가 다이아몬드와 함께 저절로 도착합니다.",
+    "received": "획득: {count}/{total}",
+    "empty": "내 배지가 여기에 표시됩니다. 수업 하나만 마치면 첫 배지를 받아요.",
+    "all": "모든 업적",
+    "new": "새로운 업적!",
+    "date": "획득일: {date}",
+    "progress": "{done}/{total}",
+    "metals": {
+      "bronze": "브론즈",
+      "silver": "실버",
+      "gold": "골드"
+    },
+    "groups": {
+      "lessons": "수업",
+      "courses": "강좌",
+      "streak": "연속 학습",
+      "perfect": "실수 없는 시험",
+      "words": "단어",
+      "practice": "문제",
+      "quests": "과제와 퀘스트",
+      "control": "점검 시험",
+      "categories": "다양한 분야",
+      "language": "언어"
+    },
+    "texts": {
+      "lessons": "수업 마치기: {count}",
+      "courses": "강좌 끝까지 마치기: {count}",
+      "streak": "연속으로 학습한 날: {count}",
+      "perfect": "서로 다른 시험을 실수 없이 통과하기: {count}",
+      "words": "복습에서 단어 외우기: {count}",
+      "practice": "연습 문제 맞히기: {count}",
+      "quests": "오늘의 과제와 강좌 퀘스트 완료하기: {count}",
+      "control": "점검 시험과 최종 시험 통과하기: {count}",
+      "categories": "카탈로그의 여러 분야에서 수업 마치기: {count}",
+      "language": "언어 강좌 전체 마치기: ‘{level}’"
+    }
+  },
   "profile": {
     "balance": "잔액: {count}",
     "earned": "모은 다이아: {count}",
@@ -1701,7 +1740,8 @@
       "streak": "연속 학습 보상",
       "streakFreeze": "연속 학습 얼리기",
       "review": "단어 복습",
-      "practice": "문제 풀이"
+      "practice": "문제 풀이",
+      "achievement": "업적"
     },
     "reasonsWithTitle": {
       "test": "테스트: {title}",

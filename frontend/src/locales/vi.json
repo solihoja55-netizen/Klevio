@@ -1195,6 +1195,7 @@
       "words": "Từ vựng",
       "tasks": "Nhiệm vụ hôm nay",
       "homework": "Bài tập",
+      "achievements": "Thành tích",
       "chess": "Cờ vua",
       "top": "Xếp hạng",
       "shop": "Cửa hàng",
@@ -1675,6 +1676,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Hãy học đều, huy hiệu sẽ tự đến cùng với kim cương.",
+    "received": "Đã đạt {count} trên {total}",
+    "empty": "Huy hiệu của bạn sẽ hiện ở đây. Chỉ cần một bài học là có huy hiệu đầu tiên.",
+    "all": "Tất cả thành tích",
+    "new": "Thành tích mới!",
+    "date": "Đạt ngày {date}",
+    "progress": "{done} trên {total}",
+    "metals": {
+      "bronze": "Đồng",
+      "silver": "Bạc",
+      "gold": "Vàng"
+    },
+    "groups": {
+      "lessons": "Bài học",
+      "courses": "Khóa học",
+      "streak": "Chuỗi ngày",
+      "perfect": "Bài kiểm tra không lỗi",
+      "words": "Từ vựng",
+      "practice": "Bài tập",
+      "quests": "Nhiệm vụ",
+      "control": "Bài kiểm tra tổng hợp",
+      "categories": "Các mục khác nhau",
+      "language": "Ngôn ngữ"
+    },
+    "texts": {
+      "lessons": "Hoàn thành bài học: {count}",
+      "courses": "Học xong trọn khóa học: {count}",
+      "streak": "Số ngày học liên tiếp: {count}",
+      "perfect": "Đạt các bài kiểm tra khác nhau mà không sai câu nào: {count}",
+      "words": "Thuộc từ khi ôn tập: {count}",
+      "practice": "Giải đúng bài tập luyện: {count}",
+      "quests": "Hoàn thành nhiệm vụ ngày và nhiệm vụ khóa học: {count}",
+      "control": "Đạt bài kiểm tra tổng hợp và cuối khóa: {count}",
+      "categories": "Hoàn thành bài học ở các mục khác nhau của danh mục: {count}",
+      "language": "Học xong trọn một khóa ngôn ngữ: “{level}”"
+    }
+  },
   "profile": {
     "balance": "Số dư: {count}",
     "earned": "Tổng đã kiếm: {count}",
@@ -1701,7 +1740,8 @@
       "streak": "Thưởng chuỗi ngày học",
       "streakFreeze": "Đóng băng chuỗi",
       "review": "Ôn từ",
-      "practice": "Giải bài tập"
+      "practice": "Giải bài tập",
+      "achievement": "Thành tích"
     },
     "reasonsWithTitle": {
       "test": "Bài kiểm tra: {title}",

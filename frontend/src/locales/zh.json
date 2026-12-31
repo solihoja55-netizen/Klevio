@@ -1195,6 +1195,7 @@
       "words": "单词",
       "tasks": "每日任务",
       "homework": "作业",
+      "achievements": "成就",
       "chess": "国际象棋",
       "top": "排行榜",
       "shop": "商店",
@@ -1675,6 +1676,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "坚持学习，徽章会和钻石一起自动送达。",
+    "received": "已获得 {count}/{total}",
+    "empty": "你的徽章会显示在这里。学完一课就能得到第一枚。",
+    "all": "全部成就",
+    "new": "新成就！",
+    "date": "获得日期：{date}",
+    "progress": "{done}/{total}",
+    "metals": {
+      "bronze": "铜",
+      "silver": "银",
+      "gold": "金"
+    },
+    "groups": {
+      "lessons": "课程内容",
+      "courses": "课程",
+      "streak": "连续天数",
+      "perfect": "零错误测试",
+      "words": "单词",
+      "practice": "练习题",
+      "quests": "任务与挑战",
+      "control": "阶段测验",
+      "categories": "不同分类",
+      "language": "语言"
+    },
+    "texts": {
+      "lessons": "学完课时：{count}",
+      "courses": "完整学完课程：{count}",
+      "streak": "连续学习天数：{count}",
+      "perfect": "零错误通过不同的测试：{count}",
+      "words": "在复习中记住单词：{count}",
+      "practice": "在练习中答对题目：{count}",
+      "quests": "完成每日任务和课程任务：{count}",
+      "control": "通过阶段测验和期末测试：{count}",
+      "categories": "在不同分类中学完课时：{count}",
+      "language": "完整学完一门语言课程：“{level}”"
+    }
+  },
   "profile": {
     "balance": "余额：{count}",
     "earned": "累计获得：{count}",
@@ -1701,7 +1740,8 @@
       "streak": "连续学习奖励",
       "streakFreeze": "连续学习冻结卡",
       "review": "复习单词",
-      "practice": "做练习题"
+      "practice": "做练习题",
+      "achievement": "成就"
     },
     "reasonsWithTitle": {
       "test": "测验：{title}",

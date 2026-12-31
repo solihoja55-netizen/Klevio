@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { AchievementPopup } from '@/components/achievements/AchievementPopup';
 import { EmailBanner } from '@/components/auth/EmailBanner';
 import { GuestNotice } from '@/components/auth/GuestNotice';
 import { UserAvatar } from '@/components/character/UserAvatar';
@@ -64,6 +65,7 @@ function Shell({ children }) {
       <div className={styles.toast} role="status">
         {toast && <p>{toast.text}</p>}
       </div>
+      <AchievementPopup />
     </div>
   );
 }

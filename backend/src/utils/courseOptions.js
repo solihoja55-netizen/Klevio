@@ -16,3 +16,4 @@ export const TRACKS = {
   chess: { name: 'Шахматы', country: null, flag: null },
 };
 export const TRACK_CODES = Object.keys(TRACKS);
+export const LANGUAGE_TRACKS = TRACK_CODES.filter((code) => TRACKS[code].country);

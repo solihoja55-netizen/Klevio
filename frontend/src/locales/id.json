@@ -1195,6 +1195,7 @@
       "words": "Kata",
       "tasks": "Tugas harian",
       "homework": "Tugas rumah",
+      "achievements": "Pencapaian",
       "chess": "Catur",
       "top": "Peringkat",
       "shop": "Toko",
@@ -1675,6 +1676,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Teruslah belajar, lencana akan datang sendiri bersama berlian.",
+    "received": "Diraih {count} dari {total}",
+    "empty": "Lencana Anda akan muncul di sini. Yang pertama didapat hanya dengan satu pelajaran.",
+    "all": "Semua pencapaian",
+    "new": "Pencapaian baru!",
+    "date": "Diraih pada {date}",
+    "progress": "{done} dari {total}",
+    "metals": {
+      "bronze": "Perunggu",
+      "silver": "Perak",
+      "gold": "Emas"
+    },
+    "groups": {
+      "lessons": "Pelajaran",
+      "courses": "Kursus",
+      "streak": "Hari beruntun",
+      "perfect": "Tes tanpa kesalahan",
+      "words": "Kata",
+      "practice": "Soal",
+      "quests": "Tugas dan misi",
+      "control": "Tes kontrol",
+      "categories": "Bagian berbeda",
+      "language": "Bahasa"
+    },
+    "texts": {
+      "lessons": "Selesaikan pelajaran: {count}",
+      "courses": "Tamatkan kursus: {count}",
+      "streak": "Belajar hari berturut-turut: {count}",
+      "perfect": "Lulus tes berbeda tanpa satu kesalahan pun: {count}",
+      "words": "Hafalkan kata saat pengulangan: {count}",
+      "practice": "Kerjakan soal latihan dengan benar: {count}",
+      "quests": "Selesaikan tugas harian dan misi kursus: {count}",
+      "control": "Lulus tes kontrol dan tes akhir: {count}",
+      "categories": "Selesaikan pelajaran di bagian katalog yang berbeda: {count}",
+      "language": "Tamatkan satu kursus bahasa: “{level}”"
+    }
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Total didapat: {count}",
@@ -1701,7 +1740,8 @@
       "streak": "Hadiah rentetan hari",
       "streakFreeze": "Pembekuan rentetan",
       "review": "Pengulangan kata",
-      "practice": "Mengerjakan soal"
+      "practice": "Mengerjakan soal",
+      "achievement": "Pencapaian"
     },
     "reasonsWithTitle": {
       "test": "Tes: {title}",

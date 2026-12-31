@@ -1,8 +1,9 @@
 import { getPracticeTopics } from '../config/practice.js';
+import { giveRewards } from '../services/achievementService.js';
 import { listForStudent } from '../services/assignmentService.js';
 import { getPublicCourse } from '../services/courseService.js';
 import * as progressService from '../services/progressService.js';
-import { getCourseQuest as getQuest, payQuests } from '../services/questService.js';
+import { getCourseQuest as getQuest } from '../services/questService.js';
 import { getTestSummary } from '../services/testService.js';
 import { getStudentTitle, getTranslation, translate } from '../utils/translations.js';
 
@@ -51,7 +52,7 @@ export async function getLesson(req, res) {
 
 export async function completeLesson(req, res) {
   const progress = await progressService.completeLesson(req.progress._id, req.lesson._id);
-  await payQuests(req.user._id);
+  await giveRewards(req.user._id, 'lesson');
   res.json({ data: progress });
 }
 

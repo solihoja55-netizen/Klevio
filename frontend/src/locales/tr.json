@@ -1199,6 +1199,7 @@
       "words": "Kelimeler",
       "tasks": "Günün görevleri",
       "homework": "Ödevler",
+      "achievements": "Başarılar",
       "chess": "Satranç",
       "top": "Sıralama",
       "shop": "Mağaza",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Çalışın, rozetler elmaslarla birlikte kendiliğinden gelir.",
+    "received": "Kazanılan: {count} / {total}",
+    "empty": "Rozetleriniz burada görünecek. İlki tek bir ders için verilir.",
+    "all": "Tüm başarılar",
+    "new": "Yeni başarı!",
+    "date": "Kazanıldı: {date}",
+    "progress": "{done} / {total}",
+    "metals": {
+      "bronze": "Bronz",
+      "silver": "Gümüş",
+      "gold": "Altın"
+    },
+    "groups": {
+      "lessons": "Dersler",
+      "courses": "Kurslar",
+      "streak": "Gün serisi",
+      "perfect": "Hatasız testler",
+      "words": "Kelimeler",
+      "practice": "Problemler",
+      "quests": "Görevler",
+      "control": "Kontrol testleri",
+      "categories": "Farklı bölümler",
+      "language": "Diller"
+    },
+    "texts": {
+      "lessons": "Ders tamamlama: {count}",
+      "courses": "Kursu sonuna kadar bitirme: {count}",
+      "streak": "Art arda çalışılan gün: {count}",
+      "perfect": "Farklı testleri tek hata yapmadan geçme: {count}",
+      "words": "Tekrarda kelime öğrenme: {count}",
+      "practice": "Alıştırmada doğru çözülen problem: {count}",
+      "quests": "Günün görevlerini ve kurs görevlerini tamamlama: {count}",
+      "control": "Kontrol ve bitirme testlerini geçme: {count}",
+      "categories": "Kataloğun farklı bölümlerinde ders tamamlama: {count}",
+      "language": "Bir dil kursunu tamamen bitirme: “{level}”"
+    }
+  },
   "profile": {
     "balance": "Bakiye: {count}",
     "earned": "Toplam kazanılan: {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Gün serisi ödülü",
       "streakFreeze": "Seri dondurma",
       "review": "Kelime tekrarı",
-      "practice": "Soru çözme"
+      "practice": "Soru çözme",
+      "achievement": "Başarı"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

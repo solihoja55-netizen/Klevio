@@ -11,9 +11,9 @@ import { makeQuestion } from '../utils/reviewQuestions.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { shuffle } from '../utils/shuffle.js';
 import { getTranslation } from '../utils/translations.js';
+import { giveRewards } from './achievementService.js';
 import { changeDiamonds } from './diamondService.js';
 import { getCourseProgress } from './progressService.js';
-import { payQuests } from './questService.js';
 import { addStudyDay } from './streakService.js';
 import { getStudentDay, moveCard } from './wordDeckService.js';
 
@@ -222,7 +222,7 @@ export async function answerReview(userId, reviewId, { questionId, option }) {
   });
 
   if (isFinishedNow) {
-    await payQuests(userId); // могли выполниться задания «повторить слова» и «продлить серию»
+    await giveRewards(userId, 'review'); // могли выполниться задания «повторить слова» и «продлить серию»
   }
   return toResponse(review);
 }

@@ -1,0 +1,82 @@
+.lead {
+  color: var(--soft);
+}
+
+.total {
+  margin-bottom: 28px;
+}
+
+.total p {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.group {
+  margin-bottom: 30px;
+}
+
+.group h2 {
+  font-size: 24px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 14px;
+  max-width: 1040px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* На телефоне значок слева, текст справа: так помещаются длинные слова */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 22px;
+}
+
+.card svg {
+  flex: none;
+  width: 84px;
+}
+
+.received {
+  border-color: var(--gold);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.text h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.text p {
+  margin: 0 0 4px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.text p:last-child {
+  margin: 4px 0 0;
+}
+
+.text .metal {
+  font-weight: 700;
+}
+
+.text .date {
+  text-wrap: balance;
+  color: var(--ok);
+  font-weight: 700;
+}

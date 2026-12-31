@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { BestAchievements } from '@/components/achievements/BestAchievements';
 import { MyCourses } from '@/components/cabinet/CourseDialog';
 import { LocaleButton } from '@/components/layout/LocaleButton';
 import { Button } from '@/components/ui/Button';
@@ -38,6 +39,10 @@ export function ProfileView() {
       <section>
         <h2>{t.hero}</h2>
         <HeroPicker />
+      </section>
+      <section>
+        <h2>{ui.cabinet.nav.achievements}</h2>
+        <BestAchievements />
       </section>
       <section>
         <h2>{t.courses}</h2>
