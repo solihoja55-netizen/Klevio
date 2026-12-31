@@ -1199,6 +1199,7 @@
       "words": "So‘zlar",
       "tasks": "Kun topshiriqlari",
       "homework": "Uy vazifalari",
+      "achievements": "Yutuqlar",
       "chess": "Shaxmat",
       "top": "Top",
       "shop": "Do‘kon",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "O‘qing, nishonlar olmoslar bilan birga o‘zi keladi.",
+    "received": "Olindi: {count} / {total}",
+    "empty": "Nishonlaringiz shu yerda chiqadi. Birinchisi bitta dars uchun beriladi.",
+    "all": "Barcha yutuqlar",
+    "new": "Yangi yutuq!",
+    "date": "Olingan sana: {date}",
+    "progress": "{done} / {total}",
+    "metals": {
+      "bronze": "Bronza",
+      "silver": "Kumush",
+      "gold": "Oltin"
+    },
+    "groups": {
+      "lessons": "Darslar",
+      "courses": "Kurslar",
+      "streak": "Kunlar seriyasi",
+      "perfect": "Xatosiz testlar",
+      "words": "So‘zlar",
+      "practice": "Masalalar",
+      "quests": "Topshiriq va kvestlar",
+      "control": "Nazorat ishlari",
+      "categories": "Turli bo‘limlar",
+      "language": "Tillar"
+    },
+    "texts": {
+      "lessons": "Darslarni o‘tish: {count}",
+      "courses": "Kurslarni oxirigacha o‘tish: {count}",
+      "streak": "Ketma-ket shuncha kun o‘qish: {count}",
+      "perfect": "Turli testlarni bitta ham xatosiz topshirish: {count}",
+      "words": "Takrorlashda so‘zlarni yodlash: {count}",
+      "practice": "Trenajyorda masalalarni to‘g‘ri yechish: {count}",
+      "quests": "Kun topshiriqlari va kurs kvestlarini bajarish: {count}",
+      "control": "Nazorat va yakuniy testlarni topshirish: {count}",
+      "categories": "Katalogning turli bo‘limlarida dars o‘tish: {count}",
+      "language": "Til kursini to‘liq o‘tish: «{level}»"
+    }
+  },
   "profile": {
     "balance": "Balansda {count}",
     "earned": "Jami ishlab topilgan: {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Kunlar seriyasi uchun mukofot",
       "streakFreeze": "Seriyani muzlatish",
       "review": "So‘zlarni takrorlash",
-      "practice": "Masala yechish"
+      "practice": "Masala yechish",
+      "achievement": "Yutuq"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

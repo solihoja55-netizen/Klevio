@@ -1199,6 +1199,7 @@
       "words": "Sözlər",
       "tasks": "Günün tapşırıqları",
       "homework": "Ev tapşırıqları",
+      "achievements": "Nailiyyətlər",
       "chess": "Şahmat",
       "top": "Reytinq",
       "shop": "Mağaza",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Öyrənin, nişanlar almazlarla birlikdə özü gələcək.",
+    "received": "Alınıb: {count} / {total}",
+    "empty": "Nişanlarınız burada görünəcək. Birincisi bir dərsə görə verilir.",
+    "all": "Bütün nailiyyətlər",
+    "new": "Yeni nailiyyət!",
+    "date": "Alınma tarixi: {date}",
+    "progress": "{done} / {total}",
+    "metals": {
+      "bronze": "Bürünc",
+      "silver": "Gümüş",
+      "gold": "Qızıl"
+    },
+    "groups": {
+      "lessons": "Dərslər",
+      "courses": "Kurslar",
+      "streak": "Günlər seriyası",
+      "perfect": "Səhvsiz testlər",
+      "words": "Sözlər",
+      "practice": "Məsələlər",
+      "quests": "Tapşırıqlar və kvestlər",
+      "control": "Yoxlama işləri",
+      "categories": "Müxtəlif bölmələr",
+      "language": "Dillər"
+    },
+    "texts": {
+      "lessons": "Dərsləri keçmək: {count}",
+      "courses": "Kursları sona qədər keçmək: {count}",
+      "streak": "Ardıcıl günlər öyrənmək: {count}",
+      "perfect": "Müxtəlif testləri bir səhv də etmədən keçmək: {count}",
+      "words": "Təkrarda sözləri öyrənmək: {count}",
+      "practice": "Məşqdə məsələləri düzgün həll etmək: {count}",
+      "quests": "Günün tapşırıqlarını və kurs kvestlərini yerinə yetirmək: {count}",
+      "control": "Yoxlama və yekun testləri keçmək: {count}",
+      "categories": "Kataloqun müxtəlif bölmələrində dərs keçmək: {count}",
+      "language": "Dil kursunu tam keçmək: «{level}»"
+    }
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Cəmi qazanılıb: {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Günlər seriyasına görə mükafat",
       "streakFreeze": "Seriyanın dondurulması",
       "review": "Sözlərin təkrarı",
-      "practice": "Məsələ həlli"
+      "practice": "Məsələ həlli",
+      "achievement": "Nailiyyət"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

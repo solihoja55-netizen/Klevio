@@ -35,7 +35,7 @@ klevio/
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
-│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari. practice.js — «Ещё задачи»: mavzular va mukofot
+│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari. practice.js — «Ещё задачи»: mavzular va mukofot. achievements.js — yutuqlar
 │   │   ├── models/            # Mongoose modellari
 │   │   ├── routes/            # faqat yo'llar
 │   │   ├── controllers/       # so'rov va javob
@@ -44,7 +44,7 @@ klevio/
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/             # practice/ — masala generatorlari (arifmetika, algebra, geometriya, fizika)
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish)
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish), grantAchievements (eski o'quvchilarga yutuqlar, olmossiz)
 │   │   ├── emails/            # xatlar matni, har bir til uchun bitta fayl: ru.json, uz.json…
 │   └── tests/
 └── frontend/
@@ -68,7 +68,7 @@ klevio/
         │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
         │   ├── (cabinet)/                   # o'quvchi kabineti: menyu chapda, telefonda pastda
         │   │   ├── learn/page.js            # darslar zinasi; shaxmat kursida ?tab=bot|friend|puzzles
-        │   │   ├── learn/…/page.js          # words, review, tasks, homework, chess, top, shop, favorites, notes, profile
+        │   │   ├── learn/…/page.js          # words, review, tasks, homework, achievements, chess, top, shop, favorites, notes, profile
         │   │   ├── lessons/[id]/page.js     # dars
         │   │   ├── lessons/[id]/practice/page.js # «Ещё задачи»: masala trenajyori
         │   │   ├── tests/[id]/page.js       # test
@@ -93,6 +93,7 @@ klevio/
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar. review/ — so'zlarni takrorlash
+        │   ├── achievements/  # yutuqlar: AchievementBadge (SVG nishon, rasmlari badgeIcons.js da), sahifa, profildagi eng yaxshilari, «Новое достижение!» xabari
         │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
@@ -120,7 +121,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, passwordChangedAt, emailUnconfirmedSince (yoki `null`), role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, streak { current, best, startedDay, lastDay, coveredDay, freezes, days, frozenDays, timeZone }, block { reason, until, at, by }, lastSeenAt, theme, language, telegramId |
+| users | name, email (unique), passwordHash, passwordChangedAt, emailUnconfirmedSince (yoki `null`), role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, streak { current, best, startedDay, lastDay, coveredDay, freezes, days, frozenDays, timeZone }, block { reason, until, at, by }, achievementsSince (yoki `null`), solvedTasks (yoki `null`), lastSeenAt, theme, language, telegramId |
 | activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | emailCodes | userId (unique), codeHash, expiresAt, attempts, sentAt [Date] |
@@ -137,9 +138,10 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | reviewSessions | userId, courseId, questions [{ cardId, kind, text, picture, options, correct, answer }], isActive, learned, diamonds, startedAt (TTL indeks, 7 kun) |
 | practiceSessions | userId + lessonId (unique), level (1–3), row, taskId, task (javobi bilan), last (oxirgi javob natijasi) |
 | practiceAnswers | userId + day + number (unique), courseId, at (TTL indeks, 7 kun): har bir to'g'ri yechilgan masala |
+| achievements | userId + key (unique, `lessons-10`), at, diamonds (0 — eski xizmatlar uchun), seenAt (`null` — hali ko'rsatilmagan) |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice, achievement), sourceId, comment, key (unique) |
 | studyEvents | userId, courseId, categoryId, lessonId, at, isNew, isControl, words, questions, correct, mistakes, row, diamonds |
 | questSets | userId + courseId (kun topshiriqlarida `null`) + day (unique, o'quvchi soati bo'yicha), startsAt, endsAt, quests [{ template, kind, text, difficulty, target, reward, courseId, categoryId, knownCategories, rewardedAt }], bonus, bonusAt |
 | trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
@@ -239,6 +241,10 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Dars mavzulari: `lessons.practice` bo'lsa, shu (admin «Задачи» vkladkasida tanlaydi, bo'sh ro'yxat tugmani olib tashlaydi), bo'lmasa — `config/practice.js` dagi ro'yxat, u kurs va dars nomi bo'yicha. Mukofot, kunlik chegara va daraja oshishi ham shu faylda.
 - To'g'ri javob brauzerga faqat javob berilgandan keyin boradi. Bitta masala bir marta hisoblanadi: `taskId` eski bo'lsa, 409 `PRACTICE_TASK_CHANGED`. Qisqartirilmagan kasr xato emas, qayta javob so'raladi. Ketma-ket 3 ta to'g'ri javobdan keyin daraja oshadi.
 - Har 5 ta to'g'ri masala uchun 3 olmos, kuniga ko'pi bilan 3 marta (UTC). Shu 5 ta masala kunni seriyaga ham qo'shadi. `practice` topshirig'i (5, 10, 20 masala) faqat masalali darsi ochiq o'quvchiga beriladi.
+- Yutuqlar (`achievementService.js`): 30 ta nishon, ro'yxati, chegaralari va mukofoti faqat `config/achievements.js` da (bronza 5, kumush 15, oltin 40 olmos). `key` ni o'zgartirma: bazada shu yoziladi. Yangi tur qo'shilsa: `achievementCounts.js`, `badgeIcons.js` va hamma lug'atda `achievements.groups` hamda `achievements.texts`.
+- Yutuqlar har mashg'ulotdan keyin tekshiriladi (`giveRewards`: avval topshiriqlar, keyin yutuqlar). Sonlar har safar bazadagi yozuvlardan hisoblanadi. Takrordan `userId + key` indeksi va olmoslar tarixidagi `key` saqlaydi. Olingan nishon qaytarib olinmaydi.
+- Yutuqlar paydo bo'lishidan oldingi o'quvchida `achievementsSince: null`. Uning birinchi tekshiruvi eski xizmatlari uchun nishonlarni olmossiz va xabarsiz beradi: skript (`npm run grant-achievements`, `--yes` siz faqat reja) yoki saytga birinchi kirish.
+- «Ещё задачи» javoblari 7 kundan keyin o'chadi, shuning uchun hamma vaqtdagi soni `users.solvedTasks` da.
 - Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi. Masala `/learn/chess` da, shaxmat kursida esa «Задачи» vkladkasida ochiladi. Qolgan 29 tasi mashq uchun, olmossiz.
 - Trenajyorlar (`utils/trainers.js`, 11 ta): o'tilgan o'yin uchun 2 olmos, o'tilgan o'yindagi yangi rekord uchun yana 5 olmos. Har bir trenajyorda kuniga ko'pi bilan 3 ta o'yin va 3 ta rekord mukofoti. O'yin `pass` chegarasiga yetsa, o'tilgan hisoblanadi (`isPassed`). Kuchsiz natija `best` ga yoziladi, lekin mukofot berilmaydi.
 - Trenajyor vaqtini server hisoblaydi: o'yin boshida `POST /rewards/trainers/start` sessiya ochadi, natija `sessionId` bilan keladi. Sessiya o'ziniki, shu trenajyorniki, ishlatilmagan va 30 daqiqadan eski bo'lmasligi kerak, aks holda 409 `GAME_NOT_ACTIVE`. Bitta sessiya — bitta natija. O'yin `minTime` dan tez tugasa, 400 `IMPOSSIBLE_RESULT`. `schulte`, `stroop` va `magic` da serverdagi vaqt yuborilgan natijadan katta bo'lsa, serverniki yoziladi.
@@ -274,6 +280,8 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /users/me/stats | kirgan |
 | POST /users/me/activity | kirgan, javob 204 |
 | GET /users/me/streak?tz= | kirgan |
+| GET /users/me/achievements | kirgan: hamma nishonlar va jarayon |
+| GET /users/me/achievements/new, POST /users/me/achievements/seen | kirgan: hali ko'rsatilmagan yangilari; `{ keys }` — ko'rsatildi |
 | GET /users/me/courses | kirgan |
 | GET /users/me/favorites | kirgan |
 | GET /users/me/favorite-lessons, /users/me/notes, /users/me/assignments | kirgan |
@@ -463,7 +471,7 @@ Moderatorlar, o'quvchilarga xabarlar, darsga shikoyatlar, savat (o'chirilganini 
 
 ## Keyingi bosqichlar (hozir qilinmaydi)
 
-2. Challenge, kunlik topshiriqlar, yutuqlar, kurslarga sharhlar
+2. Challenge, kurslarga sharhlar
 3. Kartochkalar, kalendar, bildirishnomalar, kutubxona, sertifikatlar
 4. AI: vazifa tekshirish, konspekt, test yaratish, tarjimon, talaffuz, o'quv rejasi
 5. Do'stlar, WebSocket, duellar, jamoalar, turnirlar

@@ -9,6 +9,7 @@ import {
 import { Course } from '../models/Course.js';
 import { PracticeAnswer } from '../models/PracticeAnswer.js';
 import { PracticeSession } from '../models/PracticeSession.js';
+import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { dayKey } from '../utils/day.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
@@ -21,8 +22,9 @@ import {
   showAnswer,
 } from '../utils/practice/index.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
+import { readSolvedTasks } from './achievementCounts.js';
+import { giveRewards } from './achievementService.js';
 import { changeDiamonds } from './diamondService.js';
-import { payQuests } from './questService.js';
 import { addStudyDay } from './streakService.js';
 
 const MAX_TRIES = 3;
@@ -86,6 +88,8 @@ export async function openPractice(userId, lesson) {
 async function saveSolved(userId, lesson, now, session) {
   const day = dayKey(now);
   const solved = (await countSolved(userId, now, session)) + 1;
+  const total = (await readSolvedTasks(userId)) + 1; // для достижений, за всё время
+  await User.updateOne({ _id: userId }, { solvedTasks: total }, { session, timestamps: false });
   await PracticeAnswer.create([{ userId, courseId: lesson.courseId, day, number: solved, at: now }], { session });
   if (solved % PRACTICE_PACK !== 0) {
     return { solved, diamonds: 0 };
@@ -161,7 +165,7 @@ export async function answerPractice(userId, lesson, { taskId, answer }) {
     try {
       const { isRepeat, ...result } = await saveAnswer({ userId, lesson, topics, taskId, given });
       if (result.status === 'right' && !isRepeat) {
-        await payQuests(userId); // могло выполниться задание «решить задачи»
+        await giveRewards(userId); // могло выполниться задание «решить задачи»
       }
       return result;
     } catch (error) {

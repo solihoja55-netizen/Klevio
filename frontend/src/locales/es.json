@@ -1199,6 +1199,7 @@
       "words": "Palabras",
       "tasks": "Tareas del día",
       "homework": "Deberes",
+      "achievements": "Logros",
       "chess": "Ajedrez",
       "top": "Clasificación",
       "shop": "Tienda",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Sigue estudiando: las insignias llegan solas, junto con diamantes.",
+    "received": "Conseguidos: {count} de {total}",
+    "empty": "Aquí aparecerán tus insignias. La primera llega con una sola lección.",
+    "all": "Todos los logros",
+    "new": "¡Nuevo logro!",
+    "date": "Conseguido el {date}",
+    "progress": "{done} de {total}",
+    "metals": {
+      "bronze": "Bronce",
+      "silver": "Plata",
+      "gold": "Oro"
+    },
+    "groups": {
+      "lessons": "Lecciones",
+      "courses": "Cursos",
+      "streak": "Racha de días",
+      "perfect": "Tests sin errores",
+      "words": "Palabras",
+      "practice": "Problemas",
+      "quests": "Tareas y misiones",
+      "control": "Pruebas de control",
+      "categories": "Secciones distintas",
+      "language": "Idiomas"
+    },
+    "texts": {
+      "lessons": "Completar lecciones: {count}",
+      "courses": "Terminar cursos enteros: {count}",
+      "streak": "Estudiar días seguidos: {count}",
+      "perfect": "Aprobar tests distintos sin ningún error: {count}",
+      "words": "Aprender palabras en el repaso: {count}",
+      "practice": "Resolver bien problemas en la práctica: {count}",
+      "quests": "Completar tareas del día y misiones de curso: {count}",
+      "control": "Aprobar pruebas de control y tests finales: {count}",
+      "categories": "Completar lecciones en secciones distintas del catálogo: {count}",
+      "language": "Terminar un curso de idioma entero: «{level}»"
+    }
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Ganados en total: {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Recompensa por la racha",
       "streakFreeze": "Congelador de racha",
       "review": "Repaso de palabras",
-      "practice": "Resolver problemas"
+      "practice": "Resolver problemas",
+      "achievement": "Logro"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

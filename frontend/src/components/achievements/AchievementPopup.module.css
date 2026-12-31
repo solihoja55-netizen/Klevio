@@ -1,0 +1,102 @@
+/* Внизу, над меню телефона. Сверху место занимают короткие сообщения */
+.place {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Тёмная в обеих темах, как и короткие сообщения */
+.popup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 420px);
+  padding: 14px 44px 14px 14px;
+  border: 3px solid var(--gold);
+  border-radius: 22px;
+  background: #16294d;
+  box-shadow: 0 12px 32px #0006;
+  color: #fff;
+  pointer-events: auto;
+  animation: rise 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+[dir='rtl'] .popup {
+  padding: 14px 14px 14px 44px;
+}
+
+.badge {
+  flex: none;
+  width: 88px;
+  animation: pop 0.7s 0.15s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.text strong {
+  display: block;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.text p {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
+.text a {
+  display: inline-block;
+  padding: 8px 0 4px;
+  color: #a9cbff;
+}
+
+.close {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup :focus-visible {
+  outline-color: #fff;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-25deg);
+  }
+}
+
+@media (min-width: 821px) {
+  .place {
+    inset-inline: auto 24px;
+    bottom: 24px;
+  }
+
+  .popup {
+    width: 400px;
+  }
+}

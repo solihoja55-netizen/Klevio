@@ -18,6 +18,7 @@ export function CabinetProvider({ user, children }) {
   const { refreshUser } = useAuth();
   const courses = useApi('/users/me/courses');
   const tasks = useApi(withTimeZone('/users/me/tasks')); // задания дня и сколько ждёт домашних работ
+  const fresh = useApi('/users/me/achievements/new'); // новые достижения, о них ещё не сказали
   const [currentId, setCurrentId] = useState(() => readCurrentCourse(user._id));
   const [dialog, setDialog] = useState(null); // null, mine (мои курсы) или all (выбрать новый)
   const [toasts, setToasts] = useState([]); // первое на экране, остальные ждут
@@ -40,6 +41,7 @@ export function CabinetProvider({ user, children }) {
   const refreshCourses = courses.refresh;
   const refreshTasks = tasks.refresh;
   const refreshStreak = streak.refresh;
+  const refreshFresh = fresh.refresh;
 
   // Курс, который уже начат, сервер второй раз не создаёт и прогресс не меняет.
   // Возвращает прогресс: в нём урок, с которого продолжать.
@@ -58,10 +60,10 @@ export function CabinetProvider({ user, children }) {
     [selectCourse, refreshCourses],
   );
 
-  // После теста, урока или награды меняются и прогресс, и задания, и серия, и алмазы
+  // После теста, урока или награды меняются и прогресс, и задания, и серия, и алмазы, и достижения
   const refresh = useCallback(
-    () => Promise.all([refreshCourses(), refreshTasks(), refreshStreak(), refreshUser()]),
-    [refreshCourses, refreshTasks, refreshStreak, refreshUser],
+    () => Promise.all([refreshCourses(), refreshTasks(), refreshStreak(), refreshFresh(), refreshUser()]),
+    [refreshCourses, refreshTasks, refreshStreak, refreshFresh, refreshUser],
   );
 
   // Сервер прогресс не удаляет. Вместе с курсом из кабинета уходят его слова и домашние работы
@@ -89,7 +91,7 @@ export function CabinetProvider({ user, children }) {
 
   return (
     <CabinetContext
-      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, removeCourse, refresh, dialog, setDialog, toast, showToast }}
+      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, removeCourse, refresh, dialog, setDialog, toast, showToast, freshAchievements: fresh.data }}
     >
       {children}
     </CabinetContext>

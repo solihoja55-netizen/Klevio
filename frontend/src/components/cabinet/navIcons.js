@@ -60,6 +60,14 @@ export const NAV_ICONS = {
       <circle cx="26" cy="5" r="2" fill="#ffc83d" />
     </>
   ),
+  achievements: (
+    <>
+      <path d="M9 18l-4 11 5-1.500 3.500 3.500L17 20zM23 18l4 11-5-1.500-3.500 3.500L15 20z" fill="#ff5f4a" />
+      <circle cx="16" cy="12.500" r="10.500" fill="#ffc83d" />
+      <circle cx="16" cy="12.500" r="7.500" fill="#e39a12" />
+      <path d="M16 7l1.700 3.500 3.800.5-2.800 2.600.7 3.800-3.400-1.800-3.400 1.800.7-3.800-2.800-2.600 3.800-.5z" fill="#fff" />
+    </>
+  ),
   top: (
     <>
       <path d="M3 29V17h8v12z" fill="#cdd8ea" />

@@ -1199,6 +1199,7 @@
       "words": "Mots",
       "tasks": "Missions du jour",
       "homework": "Devoirs",
+      "achievements": "Succès",
       "chess": "Échecs",
       "top": "Classement",
       "shop": "Boutique",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Apprenez, et les badges arriveront tout seuls, avec des diamants.",
+    "received": "{count} obtenus sur {total}",
+    "empty": "Vos badges apparaîtront ici. Le premier arrive dès la première leçon.",
+    "all": "Tous les succès",
+    "new": "Nouveau succès !",
+    "date": "Obtenu le {date}",
+    "progress": "{done} sur {total}",
+    "metals": {
+      "bronze": "Bronze",
+      "silver": "Argent",
+      "gold": "Or"
+    },
+    "groups": {
+      "lessons": "Leçons",
+      "courses": "Cours",
+      "streak": "Série de jours",
+      "perfect": "Tests sans faute",
+      "words": "Mots",
+      "practice": "Exercices",
+      "quests": "Tâches et quêtes",
+      "control": "Contrôles",
+      "categories": "Rubriques différentes",
+      "language": "Langues"
+    },
+    "texts": {
+      "lessons": "Terminer des leçons : {count}",
+      "courses": "Terminer des cours entiers : {count}",
+      "streak": "Étudier plusieurs jours de suite : {count}",
+      "perfect": "Réussir des tests différents sans aucune faute : {count}",
+      "words": "Apprendre des mots en révision : {count}",
+      "practice": "Réussir des exercices dans l’entraîneur : {count}",
+      "quests": "Accomplir des tâches du jour et des quêtes de cours : {count}",
+      "control": "Réussir des contrôles et des tests finaux : {count}",
+      "categories": "Terminer des leçons dans différentes rubriques du catalogue : {count}",
+      "language": "Terminer un cours de langue entier : « {level} »"
+    }
+  },
   "profile": {
     "balance": "Solde : {count}",
     "earned": "Gagnés en tout : {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Récompense de série",
       "streakFreeze": "Gel de série",
       "review": "Révision des mots",
-      "practice": "Résolution d’exercices"
+      "practice": "Résolution d’exercices",
+      "achievement": "Succès"
     },
     "reasonsWithTitle": {
       "test": "Test : {title}",

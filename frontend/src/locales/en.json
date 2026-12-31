@@ -1199,6 +1199,7 @@
       "words": "Words",
       "tasks": "Daily tasks",
       "homework": "Homework",
+      "achievements": "Achievements",
       "chess": "Chess",
       "top": "Leaderboard",
       "shop": "Shop",
@@ -1681,6 +1682,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Keep learning, and badges will come on their own, together with diamonds.",
+    "received": "Earned {count} of {total}",
+    "empty": "Your badges will appear here. You get the first one after just one lesson.",
+    "all": "All achievements",
+    "new": "New achievement!",
+    "date": "Earned on {date}",
+    "progress": "{done} of {total}",
+    "metals": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold"
+    },
+    "groups": {
+      "lessons": "Lessons",
+      "courses": "Courses",
+      "streak": "Day streak",
+      "perfect": "Perfect tests",
+      "words": "Words",
+      "practice": "Problems",
+      "quests": "Tasks and quests",
+      "control": "Control tests",
+      "categories": "Different sections",
+      "language": "Languages"
+    },
+    "texts": {
+      "lessons": "Complete lessons: {count}",
+      "courses": "Finish whole courses: {count}",
+      "streak": "Study days in a row: {count}",
+      "perfect": "Pass different tests without a single mistake: {count}",
+      "words": "Learn words in review: {count}",
+      "practice": "Solve practice problems correctly: {count}",
+      "quests": "Complete daily tasks and course quests: {count}",
+      "control": "Pass control and final tests: {count}",
+      "categories": "Complete lessons in different catalog sections: {count}",
+      "language": "Finish a whole language course: “{level}”"
+    }
+  },
   "profile": {
     "balance": "Balance: {count}",
     "earned": "Earned in total: {count}",
@@ -1707,7 +1746,8 @@
       "streak": "Streak reward",
       "streakFreeze": "Streak freeze",
       "review": "Word review",
-      "practice": "Solving problems"
+      "practice": "Solving problems",
+      "achievement": "Achievement"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

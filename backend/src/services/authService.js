@@ -48,6 +48,7 @@ export async function registerUser({ name, email, password, country, region }, l
       country,
       region,
       emailUnconfirmedSince: new Date(),
+      achievementsSince: new Date(),
     });
   } catch (error) {
     if (isDuplicateKey(error, 'email')) {

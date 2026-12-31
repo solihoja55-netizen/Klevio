@@ -1203,6 +1203,7 @@
       "words": "Słowa",
       "tasks": "Zadania dnia",
       "homework": "Prace domowe",
+      "achievements": "Osiągnięcia",
       "chess": "Szachy",
       "top": "Ranking",
       "shop": "Sklep",
@@ -1687,6 +1688,44 @@
       "A": "A"
     }
   },
+  "achievements": {
+    "lead": "Ucz się, a odznaki przyjdą same, razem z diamentami.",
+    "received": "Zdobyto {count} z {total}",
+    "empty": "Tu pojawią się Twoje odznaki. Pierwsza już za jedną lekcję.",
+    "all": "Wszystkie osiągnięcia",
+    "new": "Nowe osiągnięcie!",
+    "date": "Zdobyto {date}",
+    "progress": "{done} z {total}",
+    "metals": {
+      "bronze": "Brąz",
+      "silver": "Srebro",
+      "gold": "Złoto"
+    },
+    "groups": {
+      "lessons": "Lekcje",
+      "courses": "Kursy",
+      "streak": "Seria dni",
+      "perfect": "Testy bez błędów",
+      "words": "Słowa",
+      "practice": "Zadania matematyczne i fizyczne",
+      "quests": "Zadania dnia i misje",
+      "control": "Sprawdziany",
+      "categories": "Różne działy",
+      "language": "Języki"
+    },
+    "texts": {
+      "lessons": "Ukończ lekcje: {count}",
+      "courses": "Ukończ całe kursy: {count}",
+      "streak": "Ucz się dni z rzędu: {count}",
+      "perfect": "Zdaj różne testy bez ani jednego błędu: {count}",
+      "words": "Naucz się słów w powtórkach: {count}",
+      "practice": "Rozwiąż poprawnie zadania w trenażerze: {count}",
+      "quests": "Wykonaj zadania dnia i misje kursów: {count}",
+      "control": "Zdaj sprawdziany i testy końcowe: {count}",
+      "categories": "Ukończ lekcje w różnych działach katalogu: {count}",
+      "language": "Ukończ cały kurs językowy: „{level}”"
+    }
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Razem zdobyto: {count}",
@@ -1713,7 +1752,8 @@
       "streak": "Nagroda za serię dni",
       "streakFreeze": "Zamrożenie serii",
       "review": "Powtórka słów",
-      "practice": "Rozwiązywanie zadań"
+      "practice": "Rozwiązywanie zadań",
+      "achievement": "Osiągnięcie"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
