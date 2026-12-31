@@ -8,6 +8,7 @@ import { lessonFigureSchema } from './lessonFigureValidator.js';
 import { lessonStudioSchema } from './lessonStudioValidator.js';
 import { lessonWorldSchema } from './lessonWorldValidator.js';
 import { createTestSchema } from './testValidator.js';
+import { PRACTICE_TOPICS } from '../utils/practice/index.js';
 import { TRAINER_KEYS } from '../utils/trainers.js';
 
 // Пример: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
@@ -129,6 +130,11 @@ export const createLessonSchema = z.object(
       .regex(FEN, 'Позиция должна быть в формате FEN')
       .nullable()
       .optional(),
+    // Темы тренажёра «Ещё задачи». []: в этом уроке его нет
+    practice: z
+      .array(z.enum(PRACTICE_TOPICS, 'Неизвестная тема задач'), 'practice должен быть списком')
+      .max(PRACTICE_TOPICS.length, `Не больше ${PRACTICE_TOPICS.length} тем`)
+      .optional(),
     order: z
       .int('order должен быть целым числом')
       .min(1, 'order не меньше 1')
@@ -151,6 +157,7 @@ export const lessonEditorSchema = z.object(
     ...lessonFields.shape,
     // Не прислали — оформление останется прежним. Убрать его можно только явно: visual: null
     visual: createLessonSchema.shape.visual,
+    practice: createLessonSchema.shape.practice, // не прислали — темы останутся прежними
     version: z.int('Укажите version урока').min(1, 'version не меньше 1'),
     test: createTestSchema.omit({ lessonId: true }).nullable(),
     assignments: z

@@ -33,6 +33,7 @@ export function toDraft(lesson) {
     fen: lesson.chessPosition ?? '',
     minutes: lesson.test ? String(lesson.test.timeLimit / 60) : DEFAULT_MINUTES,
     questions: lesson.test?.questions ?? [],
+    practice: lesson.practice,
     assignments: lesson.assignments.map(({ _id, title, description, maxScore }) => ({
       _id,
       title,
@@ -57,6 +58,7 @@ export function toBody(draft) {
     visual: draft.visual && trimAll(draft.visual),
     images: draft.images.map(({ url, alt }) => ({ url: url.trim(), alt: alt.trim() })),
     chessPosition: draft.fen.trim() || null,
+    practice: draft.practice,
     test:
       draft.questions.length === 0
         ? null

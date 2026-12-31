@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { getPracticeTopics } from '../config/practice.js';
 import {
   ALL_QUESTS_BONUS,
   COURSE_QUEST_REWARD,
@@ -9,6 +10,7 @@ import {
 import { Category } from '../models/Category.js';
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
+import { PracticeAnswer } from '../models/PracticeAnswer.js';
 import { Progress } from '../models/Progress.js';
 import { QuestSet } from '../models/QuestSet.js';
 import { StudyEvent } from '../models/StudyEvent.js';
@@ -43,7 +45,7 @@ const FIRST_LESSON = { upcoming: [{ questions: 5, words: 0, isControl: false }],
 // ——— Из чего выбираем ———
 
 // Начатые курсы и их настоящие уроки. courseId: только этот курс.
-// Возвращает [{ course, upcoming, done, dueWords }], уроки описаны в utils/questTemplates.js
+// Возвращает [{ course, upcoming, done, dueWords, hasPractice }], уроки описаны в utils/questTemplates.js
 async function loadCourses(userId, courseId) {
   const progresses = await Progress.find({ userId, removedAt: null, ...(courseId && { courseId }) });
   const ids = progresses.map((progress) => progress.courseId);
@@ -53,9 +55,9 @@ async function loadCourses(userId, courseId) {
       _id: mongoose.trusted({ $in: ids }),
       status: 'published',
       ...onlyStudentCourses(),
-    }).select('categoryId'),
+    }).select('categoryId title'),
     Lesson.find({ courseId: mongoose.trusted({ $in: ids }) })
-      .select('courseId title isArchived words.word')
+      .select('courseId title isArchived practice words.word')
       .sort({ order: 1, _id: 1 }),
     TestAttempt.aggregate([
       { $match: { userId, status: 'passed' } },
@@ -84,7 +86,7 @@ async function loadCourses(userId, courseId) {
   return courses.map((course) => {
     const progress = progresses.find((item) => item.courseId.equals(course._id));
     const own = lessons.filter((lesson) => lesson.courseId.equals(course._id));
-    const { current, next } = findOpenLessons(progress, own);
+    const { current, next, open } = findOpenLessons(progress, own);
     const isDone = (lesson) => isLessonCompleted(progress, lesson._id);
     // Слово могли убрать из урока: такое не спросим
     const words = new Set(current.flatMap((lesson) => lesson.words.map(({ word }) => word)));
@@ -95,6 +97,7 @@ async function loadCourses(userId, courseId) {
         : [],
       done: current.filter(isDone).map(describe),
       dueWords: dueCards.filter((card) => card.courseId.equals(course._id) && words.has(card.word)).length,
+      hasPractice: open.some((lesson) => getPracticeTopics(lesson, course).length > 0),
     };
   });
 }
@@ -264,16 +267,17 @@ async function getSet(userId, courseId, timeZone) {
   }
 }
 
-// Что ученик сделал за день этого набора: занятия из журнала, повторённые слова
-// и засчитан ли день в серию
+// Что ученик сделал за день этого набора: занятия из журнала, повторённые слова,
+// решённые задачи и засчитан ли день в серию
 async function findStudy(set) {
   const inDay = mongoose.trusted({ $gte: set.startsAt, $lt: set.endsAt });
-  const [events, { isCounted }, reviewed] = await Promise.all([
+  const [events, { isCounted }, reviewed, solved] = await Promise.all([
     StudyEvent.find({ userId: set.userId, at: inDay }),
     getStreakOn(set.userId, set.day),
     WordCard.find({ userId: set.userId, reviewedAt: inDay }).select('courseId'),
+    PracticeAnswer.find({ userId: set.userId, at: inDay }).select('courseId'),
   ]);
-  return { events, isDayCounted: isCounted, reviewed };
+  return { events, isDayCounted: isCounted, reviewed, solved };
 }
 
 function hasUnpaid(set, study) {

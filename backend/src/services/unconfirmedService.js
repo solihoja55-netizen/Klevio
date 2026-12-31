@@ -5,6 +5,8 @@ import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { EmailCode } from '../models/EmailCode.js';
 import { Note } from '../models/Note.js';
 import { PasswordReset } from '../models/PasswordReset.js';
+import { PracticeAnswer } from '../models/PracticeAnswer.js';
+import { PracticeSession } from '../models/PracticeSession.js';
 import { Progress } from '../models/Progress.js';
 import { Purchase } from '../models/Purchase.js';
 import { QuestSet } from '../models/QuestSet.js';
@@ -35,6 +37,8 @@ const EXTRA = [
   ReviewSession,
   TrainerRecord,
   TrainerSession,
+  PracticeSession,
+  PracticeAnswer,
   WordCard,
 ];
 
@@ -53,6 +57,10 @@ async function hasWork(userId) {
     if (await model.exists({ userId })) {
       return true;
     }
+  }
+  // Решал задачи в тренажёре
+  if (await PracticeSession.exists({ userId, last: mongoose.trusted({ $ne: null }) })) {
+    return true;
   }
   // Уроки, пройденные до появления журнала учёбы
   return Boolean(await Progress.exists({ userId, 'completedLessons.0': mongoose.trusted({ $exists: true }) }));

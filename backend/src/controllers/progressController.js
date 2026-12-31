@@ -1,3 +1,4 @@
+import { getPracticeTopics } from '../config/practice.js';
 import { listForStudent } from '../services/assignmentService.js';
 import { getPublicCourse } from '../services/courseService.js';
 import * as progressService from '../services/progressService.js';
@@ -42,6 +43,8 @@ export async function getLesson(req, res) {
       course,
       test,
       assignments,
+      practice: undefined, // темы нужны только серверу
+      hasPractice: getPracticeTopics(req.lesson, course).length > 0,
     },
   });
 }

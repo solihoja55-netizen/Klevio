@@ -5,7 +5,7 @@ import { useLocale } from '@/context/LocaleContext';
 import { NavIcon } from './navIcons';
 import styles from './QuestItem.module.css';
 
-// Значок по виду задания: слова, уроки, остальное — тесты
+// Значок по виду задания: слова, уроки, остальное — тесты и задачи
 function getIcon(text) {
   if (['words', 'correctLanguage', 'review', 'reviewCourse'].includes(text)) {
     return 'words';

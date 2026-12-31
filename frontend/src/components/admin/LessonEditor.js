@@ -15,6 +15,7 @@ import styles from './Admin.module.css';
 import { ErrorText, useConfirm } from './ConfirmDialog';
 import editorStyles from './LessonEditor.module.css';
 import { BoardTab, HomeworkTab, ImagesTab, TextTab, WordsTab } from './LessonTabs';
+import { PracticeTab } from './PracticeTab';
 import { Tabs } from './Tabs';
 import { TestTab } from './TestTab';
 import { OriginalNote, TranslationNotice } from './TranslationNotice';
@@ -27,6 +28,7 @@ const TABS = {
   images: ImagesTab,
   board: BoardTab,
   test: TestTab,
+  practice: PracticeTab,
   homework: HomeworkTab,
 };
 
@@ -42,13 +44,14 @@ export function LessonEditor({ id }) {
 }
 
 // Число рядом с вкладкой: сколько внутри слов, картинок, вопросов
-function getTabs({ words, images, questions, assignments, fen }, course, locale) {
+function getTabs({ words, images, questions, practice, assignments, fen }, course, locale) {
   const { ui } = locale;
   const t = ui.admin.lesson;
   const counts = {
     words: words.length,
     images: images.length,
     test: questions.length,
+    practice: practice.length,
     homework: assignments.length,
   };
   // Доска нужна шахматам. В другом курсе показываем её, только если позиция уже есть
@@ -94,7 +97,7 @@ function Editor({ editor }) {
       <Tabs label={t.tabsLabel} tabs={getTabs(draft, lesson.course, locale)} value={tab} onChange={setTab} />
       {/* disabled выключает сразу все поля, пока урок сохраняется */}
       <fieldset className={editorStyles.fields} disabled={isSending}>
-        <Tab draft={draft} change={change} course={lesson.course} />
+        <Tab draft={draft} change={change} course={lesson.course} topics={lesson.practiceTopics} />
       </fieldset>
       <div ref={errorsRef} className={styles.error} role="alert">
         {errors.map(({ name, n, count }) => (
