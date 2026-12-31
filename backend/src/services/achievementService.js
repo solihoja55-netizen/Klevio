@@ -4,11 +4,20 @@ import { Achievement } from '../models/Achievement.js';
 import { User } from '../models/User.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
-import { countAchievements, getDone, readSolvedTasks } from './achievementCounts.js';
+import { countAchievements, getDone, LESSON_KINDS, readSolvedTasks } from './achievementCounts.js';
 import { changeDiamonds } from './diamondService.js';
 import { payQuests } from './questService.js';
 
 const MAX_TRIES = 3;
+export const ALL_KINDS = [...new Set(ACHIEVEMENTS.map(({ kind }) => kind))];
+
+// Какие группы могло сдвинуть занятие. Любое засчитывает день в серию и может выполнить задание
+const EVENT_KINDS = {
+  lesson: [...LESSON_KINDS, 'streak', 'quests'],
+  test: [...LESSON_KINDS, 'perfect', 'streak', 'quests'],
+  practice: ['practice', 'streak', 'quests'],
+  review: ['words', 'streak', 'quests'],
+};
 
 // Какие значки ученик заслужил, но ещё не получил
 export async function findMissing(userId, counts) {
@@ -47,15 +56,19 @@ async function saveMissing(userId, counts) {
   });
 }
 
-// Выдаёт всё, что заслужено к этой минуте. Возвращает { counts, added }
-export async function syncAchievements(userId) {
+// Выдаёт всё, что заслужено к этой минуте. kinds — какие группы проверить.
+// Группы, где все значки уже получены, не считаем. Возвращает { counts, added }
+export async function syncAchievements(userId, kinds = ALL_KINDS) {
   for (let i = 1; ; i += 1) {
-    const counts = await countAchievements(userId);
-    const [missing, isNew] = await Promise.all([
-      findMissing(userId, counts),
+    const [owned, isNew] = await Promise.all([
+      Achievement.distinct('key', { userId }),
       User.exists({ _id: userId, achievementsSince: null }),
     ]);
-    if (missing.length === 0 && !isNew) {
+    // Первая проверка старого ученика всегда полная: потом за прошлое уже начислялись бы алмазы
+    const checked = isNew ? ALL_KINDS : kinds;
+    const waiting = ACHIEVEMENTS.filter(({ key, kind }) => !owned.includes(key) && checked.includes(kind));
+    const counts = await countAchievements(userId, [...new Set(waiting.map(({ kind }) => kind))]);
+    if (!isNew && !waiting.some((item) => getDone(item, counts) >= item.target)) {
       return { counts, added: [] };
     }
     try {
@@ -69,15 +82,15 @@ export async function syncAchievements(userId) {
   }
 }
 
-// Вызывать после каждого занятия: сначала награды за задания, они сами считаются достижением.
-// Ошибка здесь не должна испортить сам тест: значок выдаст следующее занятие или страница достижений
-export async function giveRewards(userId) {
+// Вызывать после каждого занятия. event — ключ EVENT_KINDS.
+// Сначала награды за задания: они сами считаются достижением. Достижения проверяем в фоне, без await:
+// ученик получает ответ сразу. Ошибка попадёт только в лог, а значок выдаст следующее занятие
+// или страница достижений
+export async function giveRewards(userId, event) {
   await payQuests(userId);
-  try {
-    await syncAchievements(userId);
-  } catch (error) {
+  syncAchievements(userId, EVENT_KINDS[event]).catch((error) => {
     console.error('Не удалось выдать достижения:', error.message);
-  }
+  });
 }
 
 // ——— Что видит ученик ———

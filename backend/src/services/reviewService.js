@@ -222,7 +222,7 @@ export async function answerReview(userId, reviewId, { questionId, option }) {
   });
 
   if (isFinishedNow) {
-    await giveRewards(userId); // могли выполниться задания «повторить слова» и «продлить серию»
+    await giveRewards(userId, 'review'); // могли выполниться задания «повторить слова» и «продлить серию»
   }
   return toResponse(review);
 }

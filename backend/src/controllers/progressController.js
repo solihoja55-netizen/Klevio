@@ -52,7 +52,7 @@ export async function getLesson(req, res) {
 
 export async function completeLesson(req, res) {
   const progress = await progressService.completeLesson(req.progress._id, req.lesson._id);
-  await giveRewards(req.user._id);
+  await giveRewards(req.user._id, 'lesson');
   res.json({ data: progress });
 }
 

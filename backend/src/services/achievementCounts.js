@@ -54,29 +54,41 @@ export async function readSolvedTasks(userId) {
   return user.solvedTasks ?? PracticeAnswer.countDocuments({ userId });
 }
 
-// Сколько ученик сделал к этой минуте. Всё берём из записей, которые уже есть в базе.
-// Пример: { lessons: 12, courses: 1, …, language: { A1: 40 } }
-export async function countAchievements(userId) {
-  const [byLessons, user, practice, perfect, words, quests] = await Promise.all([
-    countLessons(userId),
-    User.findById(userId).select('streak.best'),
-    readSolvedTasks(userId),
-    // Один и тот же тест считаем один раз: иначе хватило бы пересдавать самый лёгкий
-    TestAttempt.distinct('testId', { userId, status: 'passed', mistakes: 0 }),
-    WordCard.countDocuments({ userId, dueDay: null }),
-    DiamondTransaction.countDocuments({ userId, reason: inList(['quest', 'courseQuest']) }),
-  ]);
-  return {
-    ...byLessons,
-    streak: user.streak.best,
-    practice,
-    perfect: perfect.length,
-    words,
-    quests,
-  };
+async function readBestStreak(userId) {
+  const user = await User.findById(userId).select('streak.best');
+  return user.streak.best;
 }
 
-// Сколько сделано для этого значка
+// Один и тот же тест считаем один раз: иначе хватило бы пересдавать самый лёгкий
+async function countPerfect(userId) {
+  const tests = await TestAttempt.distinct('testId', { userId, status: 'passed', mistakes: 0 });
+  return tests.length;
+}
+
+// Эти группы считаем вместе: им нужны одни и те же уроки
+export const LESSON_KINDS = ['lessons', 'courses', 'control', 'categories', 'language'];
+
+const COUNTERS = {
+  streak: readBestStreak,
+  practice: readSolvedTasks,
+  perfect: countPerfect,
+  words: (userId) => WordCard.countDocuments({ userId, dueDay: null }),
+  quests: (userId) =>
+    DiamondTransaction.countDocuments({ userId, reason: inList(['quest', 'courseQuest']) }),
+};
+
+// Сколько ученик сделал к этой минуте. kinds — какие группы нужны, остальные базу не трогают.
+// Пример: { lessons: 12, courses: 1, …, language: { A1: 40 } }
+export async function countAchievements(userId, kinds) {
+  const others = kinds.filter((kind) => COUNTERS[kind]);
+  const [byLessons, ...values] = await Promise.all([
+    kinds.some((kind) => LESSON_KINDS.includes(kind)) ? countLessons(userId) : {},
+    ...others.map((kind) => COUNTERS[kind](userId)),
+  ]);
+  return { ...byLessons, ...Object.fromEntries(others.map((kind, i) => [kind, values[i]])) };
+}
+
+// Сколько сделано для этого значка. 0 — группу не считали
 export function getDone({ kind, level }, counts) {
-  return level ? (counts.language[level] ?? 0) : counts[kind];
+  return (level ? counts.language?.[level] : counts[kind]) ?? 0;
 }

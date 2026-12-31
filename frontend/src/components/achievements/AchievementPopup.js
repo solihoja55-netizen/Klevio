@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { useAuth } from '@/context/AuthContext';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
@@ -13,6 +14,7 @@ const SHOW_MS = 9000;
 export function AchievementPopup() {
   const { ui } = useLocale();
   const { freshAchievements } = useCabinet();
+  const { refreshUser } = useAuth();
   const [queue, setQueue] = useState([]);
   const known = useRef(new Set()); // уже стояли в очереди: сервер мог ещё не узнать, что их показали
   const [item = null] = queue;
@@ -22,8 +24,9 @@ export function AchievementPopup() {
     if (added.length > 0) {
       added.forEach(({ key }) => known.current.add(key));
       setQueue((old) => [...old, ...added]);
+      refreshUser(); // за значок пришли алмазы
     }
-  }, [freshAchievements]);
+  }, [freshAchievements, refreshUser]);
 
   const showNext = () => setQueue(([, ...rest]) => rest);
   useEffect(() => {

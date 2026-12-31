@@ -42,7 +42,7 @@ async function settleAttempt(attempt) {
 async function finishAttempt(attemptId, options) {
   const attempt = await saveResult(attemptId, options);
   if (attempt.status === 'passed') {
-    await giveRewards(attempt.userId);
+    await giveRewards(attempt.userId, 'test');
   }
   return attempt;
 }

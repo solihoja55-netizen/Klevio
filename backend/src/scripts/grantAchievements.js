@@ -7,7 +7,7 @@ import { ACHIEVEMENTS } from '../config/achievements.js';
 import { connectDB } from '../config/db.js';
 import { User } from '../models/User.js';
 import { countAchievements } from '../services/achievementCounts.js';
-import { findMissing, syncAchievements } from '../services/achievementService.js';
+import { ALL_KINDS, findMissing, syncAchievements } from '../services/achievementService.js';
 
 try {
   const isDryRun = !process.argv.includes('--yes');
@@ -19,7 +19,7 @@ try {
   let students = 0;
   for (const { _id } of users) {
     const missing = isDryRun
-      ? await findMissing(_id, await countAchievements(_id))
+      ? await findMissing(_id, await countAchievements(_id, ALL_KINDS))
       : (await syncAchievements(_id)).added;
     students += missing.length > 0 ? 1 : 0;
     for (const { key } of missing) {

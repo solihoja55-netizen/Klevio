@@ -12,6 +12,7 @@ import { withTimeZone } from '@/lib/timeZone';
 
 const CabinetContext = createContext(null);
 const TOAST_MS = 3500;
+const ACHIEVEMENTS_AFTER_MS = 3000;
 
 // Общее для всех страниц кабинета: ученик, его курсы, выбранный курс, окно и короткие сообщения
 export function CabinetProvider({ user, children }) {
@@ -41,7 +42,7 @@ export function CabinetProvider({ user, children }) {
   const refreshCourses = courses.refresh;
   const refreshTasks = tasks.refresh;
   const refreshStreak = streak.refresh;
-  const refreshFresh = fresh.refresh;
+  const checkAchievements = useLater(fresh.refresh, ACHIEVEMENTS_AFTER_MS);
 
   // Курс, который уже начат, сервер второй раз не создаёт и прогресс не меняет.
   // Возвращает прогресс: в нём урок, с которого продолжать.
@@ -61,10 +62,10 @@ export function CabinetProvider({ user, children }) {
   );
 
   // После теста, урока или награды меняются и прогресс, и задания, и серия, и алмазы, и достижения
-  const refresh = useCallback(
-    () => Promise.all([refreshCourses(), refreshTasks(), refreshStreak(), refreshFresh(), refreshUser()]),
-    [refreshCourses, refreshTasks, refreshStreak, refreshFresh, refreshUser],
-  );
+  const refresh = useCallback(() => {
+    checkAchievements(); // сервер выдаёт их в фоне, уже после ответа, поэтому спросим чуть позже
+    return Promise.all([refreshCourses(), refreshTasks(), refreshStreak(), refreshUser()]);
+  }, [refreshCourses, refreshTasks, refreshStreak, checkAchievements, refreshUser]);
 
   // Сервер прогресс не удаляет. Вместе с курсом из кабинета уходят его слова и домашние работы
   const removeCourse = useCallback(
@@ -96,6 +97,16 @@ export function CabinetProvider({ user, children }) {
       {children}
     </CabinetContext>
   );
+}
+
+// Выполнит work через ms. Новый вызов отменяет прошлый: пять задач подряд — один запрос
+function useLater(work, ms) {
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  return useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(work, ms);
+  }, [work, ms]);
 }
 
 // Задание было не выполнено, а теперь выполнено: сообщаем о награде

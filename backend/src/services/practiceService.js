@@ -165,7 +165,7 @@ export async function answerPractice(userId, lesson, { taskId, answer }) {
     try {
       const { isRepeat, ...result } = await saveAnswer({ userId, lesson, topics, taskId, given });
       if (result.status === 'right' && !isRepeat) {
-        await giveRewards(userId); // могло выполниться задание «решить задачи»
+        await giveRewards(userId, 'practice'); // могло выполниться задание «решить задачи»
       }
       return result;
     } catch (error) {
