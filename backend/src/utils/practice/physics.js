@@ -27,7 +27,8 @@ const speed = {
     };
   },
   'to-kmh'(level) {
-    const v = level === 1 ? int(1, 5) * 5 : int(2, 10 + level * 10);
+    // Сначала числа кратны 5: ответ всегда целый. От 5 до 150 м/с, это 30 разных задач
+    const v = level === 1 ? int(1, 30) * 5 : int(2, 10 + level * 10);
     return {
       ask: 'convert', params: { unit: 'kmh' }, expr: `${v} {ms}`, format: 'decimal', answer: clean(v * 3.6), unit: 'kmh',
       steps: [['result', `${v} · 3.6 = ${num(v * 3.6)} {kmh}`]],
