@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackLink } from '@/components/course/BackLink';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { HeroStage } from '@/components/test/HeroStage';
@@ -20,11 +20,12 @@ const LOADING = { practice: null, error: null };
 // Тренажёр «Ещё задачи». Задачи придумывает и проверяет сервер
 export function PracticeView({ id }) {
   const { ui, getErrorText } = useLocale();
-  const { selectCourse, refresh, showToast } = useCabinet();
+  const { selectCourse, refreshRewards, showToast } = useCabinet();
   const path = `/lessons/${encodeURIComponent(id)}`;
   const { data: lesson, error: lessonError, reload } = useApi(path);
   const [state, setState] = useState(LOADING);
   const [result, setResult] = useState(null); // ответ сервера на решённую задачу
+  const isStale = useRef(false); // есть решённые задачи, о которых кабинет ещё не знает
   const isReady = Boolean(lesson);
 
   const open = useCallback(async () => {
@@ -52,12 +53,30 @@ export function PracticeView({ id }) {
     }
   }, [courseId, selectCourse]);
 
+  // Кабинет обновляем не после каждой задачи, иначе быстрый ученик упрётся в лимит запросов.
+  // Хватает конца пачки, когда приходят алмазы, и ухода со страницы
   function handleResult(data) {
     setResult(data);
-    if (data.status === 'right') {
-      refresh(); // алмазы, серия и задания
+    if (data.status !== 'right') {
+      return;
+    }
+    const isPackDone = data.next.pack.done === 0;
+    isStale.current = !isPackDone;
+    if (isPackDone) {
+      refreshRewards();
     }
   }
+
+  const refreshLatest = useRef(refreshRewards);
+  refreshLatest.current = refreshRewards;
+  useEffect(
+    () => () => {
+      if (isStale.current) {
+        refreshLatest.current();
+      }
+    },
+    [],
+  );
 
   // Задачу уже решили в другой вкладке: берём новую
   function handleLost(error) {
