@@ -6,6 +6,7 @@ import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { useLocale } from '@/context/LocaleContext';
 import { useCabinet } from '@/context/CabinetContext';
+import { isChess } from '@/lib/chess/isChess';
 import { isMatchPath } from '@/lib/safePath';
 import styles from './CabinetNav.module.css';
 import { NavIcon } from './navIcons';
@@ -51,7 +52,11 @@ export function CabinetNav() {
   const { ui } = useLocale();
   const t = ui.cabinet;
   const active = findActive(usePathname());
-  const { user, tasks } = useCabinet();
+  const { user, tasks, current } = useCabinet();
+  // «Шахматы» — только в курсе шахмат. В другом курсе сама страница по ссылке всё равно открывается,
+  // тогда в меню просто ничего не выделено
+  const hasChess = isChess(current?.course);
+  const items = ITEMS.filter(({ name }) => name !== 'chess' || hasChess);
   const counts = getCounts(tasks.data);
   const navRef = useRef(null);
 
@@ -60,7 +65,7 @@ export function CabinetNav() {
     navRef.current
       .querySelector('[aria-current]')
       ?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }, [active]);
+  }, [active, hasChess]);
 
   return (
     <nav ref={navRef} className={styles.nav} aria-label={t.menu}>
@@ -75,7 +80,7 @@ export function CabinetNav() {
           {t.toAdmin}
         </Link>
       )}
-      {ITEMS.map(({ name, href }) => (
+      {items.map(({ name, href }) => (
         <Link
           key={name}
           href={href}
