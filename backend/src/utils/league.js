@@ -1,9 +1,11 @@
 // Правила лиг без базы: неделя, места, кто поднимется и кто опустится
 import {
-  LEAGUE_DOWN,
+  LEAGUE_DOWN_PERCENT,
+  LEAGUE_REWARD_MIN_SIZE,
   LEAGUE_REWARDS,
+  LEAGUE_STARTED_AT,
   LEAGUE_TIME_ZONE,
-  LEAGUE_UP,
+  LEAGUE_UP_PERCENT,
   LEAGUES,
 } from '../config/leagues.js';
 import { addDays, localDay, startOfLocalDay } from './timeZone.js';
@@ -15,10 +17,13 @@ export function getWeek(date = new Date()) {
   return weekOf(addDays(today, -sinceMonday));
 }
 
+// startsAt — с какого времени считаем очки. Самая первая неделя короче: она идёт с запуска лиг
 export function weekOf(key) {
+  const monday = startOfLocalDay(key, LEAGUE_TIME_ZONE);
+  const launch = new Date(LEAGUE_STARTED_AT);
   return {
     key,
-    startsAt: startOfLocalDay(key, LEAGUE_TIME_ZONE),
+    startsAt: monday > launch ? monday : launch,
     endsAt: startOfLocalDay(addDays(key, 7), LEAGUE_TIME_ZONE),
   };
 }
@@ -39,19 +44,23 @@ export function moveLeague(key, result) {
   return LEAGUES[getIndex(key) + STEPS[result]].key;
 }
 
-// У первых лига растёт, но только если есть очки. Последние опускаются, кроме тех, кто попал
-// в первые места: в маленькой группе эти зоны иначе наложились бы друг на друга
+function shareOf(size, percent) {
+  return Math.floor((size * percent) / 100);
+}
+
+// У первых лига растёт, но только если есть очки. Последние опускаются
 function getResult({ place, points }, size, league) {
   const index = getIndex(league);
-  if (place <= LEAGUE_UP) {
+  if (place <= shareOf(size, LEAGUE_UP_PERCENT)) {
     return points > 0 && index < LEAGUES.length - 1 ? 'up' : 'stay';
   }
-  return place > size - LEAGUE_DOWN && index > 0 ? 'down' : 'stay';
+  return place > size - shareOf(size, LEAGUE_DOWN_PERCENT) && index > 0 ? 'down' : 'stay';
 }
 
 // Расставляет группу по местам. members: [{ points, reachedAt, … }].
 // При равных очках выше тот, кто набрал их раньше, поэтому одинаковых мест нет
 export function rankMembers(members, league) {
+  const hasRewards = members.length >= LEAGUE_REWARD_MIN_SIZE;
   return members
     .toSorted((a, b) => b.points - a.points || a.reachedAt - b.reachedAt)
     .map((member, i) => {
@@ -60,7 +69,7 @@ export function rankMembers(members, league) {
         ...member,
         place,
         result: getResult({ place, points: member.points }, members.length, league),
-        reward: member.points > 0 ? (LEAGUE_REWARDS[i] ?? 0) : 0,
+        reward: hasRewards && member.points > 0 ? (LEAGUE_REWARDS[i] ?? 0) : 0,
       };
     });
 }

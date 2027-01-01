@@ -1,10 +1,11 @@
 import mongoose from 'mongoose';
 import {
-  LEAGUE_DOWN,
+  LEAGUE_DOWN_PERCENT,
   LEAGUE_GROUP_SIZE,
   LEAGUE_IGNORED_REASONS,
+  LEAGUE_REWARD_MIN_SIZE,
   LEAGUE_REWARDS,
-  LEAGUE_UP,
+  LEAGUE_UP_PERCENT,
   LEAGUES,
 } from '../config/leagues.js';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
@@ -279,7 +280,12 @@ export async function getLeague({ _id: userId, role, isLeagueHidden }) {
     status,
     league: findLeague(league).key,
     leagues: LEAGUES,
-    rules: { up: LEAGUE_UP, down: LEAGUE_DOWN, rewards: LEAGUE_REWARDS },
+    rules: {
+      upPercent: LEAGUE_UP_PERCENT,
+      downPercent: LEAGUE_DOWN_PERCENT,
+      rewards: LEAGUE_REWARDS,
+      minSize: LEAGUE_REWARD_MIN_SIZE,
+    },
     endsAt: week.endsAt,
     lastWeek,
     rows: table?.rows.map((row) => toRow(row, userId)) ?? [],

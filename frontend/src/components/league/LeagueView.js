@@ -180,11 +180,13 @@ function Row({ row }) {
 }
 
 function Rules({ rules }) {
-  const { ui, fill, plural } = useLocale();
+  const { ui, fill, plural, formatPercent } = useLocale();
   const t = ui.league;
+  const up = formatPercent(rules.upPercent);
+  const down = formatPercent(rules.downPercent);
   return (
     <div className={styles.rules}>
-      <p>{fill(t.rules, { up: rules.up, down: rules.down })}</p>
+      <p>{fill(t.rules, { up, down })}</p>
       <ul>
         {rules.rewards.map((reward, i) => (
           <li key={i}>
@@ -192,6 +194,7 @@ function Rules({ rules }) {
           </li>
         ))}
       </ul>
+      <p>{fill(t.prizeMin, { count: rules.minSize })}</p>
       <p>{t.week}</p>
     </div>
   );
