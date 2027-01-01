@@ -912,6 +912,16 @@
       "marking": "Zaznaczanie…",
       "done": "Lekcja ukończona!"
     },
+    "boardSteps": {
+      "title": "Na szachownicy",
+      "position": "Zadanie {number} z {total}",
+      "wrong": "To nie ten ruch. Figura wróciła na miejsce, spróbuj jeszcze raz.",
+      "shown": "Spójrz na zielone pola: zagraj tak.",
+      "solved": "Dobrze!",
+      "next": "Następne zadanie",
+      "done": "Wszystkie zadania na szachownicy rozwiązane!",
+      "again": "Rozwiąż jeszcze raz"
+    },
     "homework": {
       "title": "Praca domowa",
       "afterTest": "Zadanie otworzy się po zdanym teście.",
@@ -1668,6 +1678,7 @@
   "chess": {
     "rating": "Ranking",
     "playBot": "Zagraj z komputerem",
+    "course": "Kurs szachowy",
     "stats": {
       "title": "Statystyki",
       "solved": "Rozwiązane zadania",
@@ -1910,6 +1921,9 @@
     "CHESS_NO_PUZZLES": "Nie ma jeszcze zadań szachowych",
     "CHESS_PUZZLE_CHANGED": "Zadanie się zmieniło, proszę odświeżyć stronę",
     "CHESS_GAME_WRONG": "Nie udało się zapisać partii: zawiera błąd",
+    "CHESS_STEPS_NOT_FOUND": "Ta lekcja nie ma zadań na szachownicy",
+    "CHESS_STEP_CHANGED": "Zadanie się zmieniło, oto nowe",
+    "CHESS_STEPS_FIRST": "Najpierw rozwiąż zadania na szachownicy.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Dzisiejsza nagroda jest już odebrana",

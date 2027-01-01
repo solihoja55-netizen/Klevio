@@ -5,6 +5,7 @@ import { createAssignmentSchema } from './assignmentValidator.js';
 import { httpsUrl, makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
 import { lessonCalculatorSchema } from './lessonCalcValidator.js';
 import { lessonFigureSchema } from './lessonFigureValidator.js';
+import { lessonStepsSchema } from './lessonStepValidator.js';
 import { lessonStudioSchema } from './lessonStudioValidator.js';
 import { lessonWorldSchema } from './lessonWorldValidator.js';
 import { createTestSchema } from './testValidator.js';
@@ -130,6 +131,8 @@ export const createLessonSchema = z.object(
       .regex(FEN, 'Позиция должна быть в формате FEN')
       .nullable()
       .optional(),
+    steps: lessonStepsSchema.optional(), // шаги на доске, есть только в курсе шахмат
+    section: line('Раздел', 60).optional(),
     // Темы тренажёра «Ещё задачи». []: в этом уроке его нет
     practice: z
       .array(z.enum(PRACTICE_TOPICS, 'Неизвестная тема задач'), 'practice должен быть списком')
@@ -158,6 +161,8 @@ export const lessonEditorSchema = z.object(
     // Не прислали — оформление останется прежним. Убрать его можно только явно: visual: null
     visual: createLessonSchema.shape.visual,
     practice: createLessonSchema.shape.practice, // не прислали — темы останутся прежними
+    steps: createLessonSchema.shape.steps,
+    section: createLessonSchema.shape.section,
     version: z.int('Укажите version урока').min(1, 'version не меньше 1'),
     test: createTestSchema.omit({ lessonId: true }).nullable(),
     assignments: z

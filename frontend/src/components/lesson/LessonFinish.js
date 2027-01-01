@@ -5,8 +5,9 @@ import { useLocale } from '@/context/LocaleContext';
 import { formatTime } from '@/lib/text';
 import styles from './LessonFinish.module.css';
 
-// Конец урока: тест, а если его нет, отметка «Урок пройден»
-export function LessonFinish({ test, isCompleted, onComplete }) {
+// Конец урока: тест, а если его нет, отметка «Урок пройден».
+// isLocked — в уроке шахмат сначала решают задания на доске
+export function LessonFinish({ test, isCompleted, isLocked, onComplete }) {
   const { ui } = useLocale();
   const t = ui.lesson.finish;
   return (
@@ -17,8 +18,9 @@ export function LessonFinish({ test, isCompleted, onComplete }) {
           <span aria-hidden="true">✓</span> {t.done}
         </p>
       )}
-      {test && <TestInvitation test={test} isCompleted={isCompleted} />}
-      {!test && !isCompleted && <MarkButton onComplete={onComplete} />}
+      {isLocked && <p>{ui.errors.CHESS_STEPS_FIRST}</p>}
+      {!isLocked && test && <TestInvitation test={test} isCompleted={isCompleted} />}
+      {!isLocked && !test && !isCompleted && <MarkButton onComplete={onComplete} />}
     </div>
   );
 }

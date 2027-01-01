@@ -32,7 +32,7 @@ export function WordPicture({ picture }) {
 }
 
 // Слова с картинками. Перевод можно скрыть и проверить себя: нажатие открывает его у одного слова
-export function WordsBlock({ words, lang, speech }) {
+export function WordsBlock({ number = 3, words, lang, speech }) {
   const { ui } = useLocale();
   const t = ui.lesson.visual;
   const [isHidden, setIsHidden] = useState(false);
@@ -52,7 +52,7 @@ export function WordsBlock({ words, lang, speech }) {
 
   return (
     <Block
-      number={3}
+      number={number}
       title={lang ? ui.lesson.words : ui.lesson.terms}
       action={
         <button type="button" className={styles.toggle} onClick={toggle}>

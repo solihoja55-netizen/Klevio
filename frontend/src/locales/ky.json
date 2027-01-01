@@ -909,6 +909,16 @@
       "marking": "Белгиленүүдө…",
       "done": "Сабак өтүлдү!"
     },
+    "boardSteps": {
+      "title": "Тактада",
+      "position": "Тапшырма {number} / {total}",
+      "wrong": "Бул жүрүш эмес. Фигура ордуна кайтты, дагы аракет кылыңыз.",
+      "shown": "Жашыл чарчыларды караңыз: ушундай жүрүңүз.",
+      "solved": "Туура!",
+      "next": "Кийинки тапшырма",
+      "done": "Тактадагы бардык тапшырмалар чечилди!",
+      "again": "Кайра чечүү"
+    },
     "homework": {
       "title": "Үй тапшырмасы",
       "afterTest": "Тапшырма тесттен ийгиликтүү өткөндөн кийин ачылат.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "Рейтинг",
     "playBot": "Компьютер менен ойноо",
+    "course": "Шахмат курсу",
     "stats": {
       "title": "Статистика",
       "solved": "Чечилген маселелер",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "Азырынча шахмат маселелери жок",
     "CHESS_PUZZLE_CHANGED": "Маселе алмашып калды, баракты жаңыртыңыз",
     "CHESS_GAME_WRONG": "Партияны сактоо мүмкүн болбоду: анда ката бар",
+    "CHESS_STEPS_NOT_FOUND": "Бул сабакта тактадагы тапшырмалар жок",
+    "CHESS_STEP_CHANGED": "Тапшырма алмашып калды, мына жаңысы",
+    "CHESS_STEPS_FIRST": "Адегенде тактадагы тапшырмаларды чечиңиз.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Бүгүнкү сыйлык алынган",

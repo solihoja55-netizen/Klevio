@@ -58,6 +58,10 @@ const lessonSchema = new Schema(
     words: [wordSchema],
     visual: { type: visualSchema, default: null }, // null: урок показываем обычным текстом
     chessPosition: { type: String, default: null }, // расстановка фигур в формате FEN
+    // Шаги на доске в уроке шахмат: позиция, задание и верные ходы (utils/chessSteps.js).
+    // Их проверяет lessonStepValidator
+    steps: { type: [Schema.Types.Mixed], default: undefined },
+    section: String, // раздел курса, например «Тактика». Уроки с одним разделом идут подряд
     order: { type: Number, required: true }, // номер урока в курсе
     // Темы тренажёра «Ещё задачи», их выбрал админ. Поля нет — темы из config/practice.js, [] — тренажёр выключен
     practice: { type: [String], default: undefined },

@@ -1,5 +1,18 @@
+import { Chess } from 'chess.js';
 import { z } from 'zod';
 import { makeUpdateSchema, NOT_JSON, objectId, pagination } from './commonValidator.js';
+
+// Доска к вопросу. Позиция должна быть возможной по правилам
+const fen = z
+  .string('Позиция должна быть строкой')
+  .max(100, 'Позиция должна быть в формате FEN')
+  .refine((value) => {
+    try {
+      return Boolean(new Chess(value));
+    } catch {
+      return false;
+    }
+  }, 'Позиция должна быть в формате FEN');
 
 const question = z
   .object(
@@ -9,6 +22,7 @@ const question = z
         .trim()
         .min(1, 'Укажите вопрос')
         .max(500, 'Вопрос не длиннее 500 символов'),
+      fen: fen.optional(),
       options: z
         .array(
           z

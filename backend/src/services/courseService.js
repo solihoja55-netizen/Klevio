@@ -206,7 +206,7 @@ export async function getPublicCourse(id, locale) {
   const [category, lessons] = await Promise.all([
     Category.findById(course.categoryId).select('name slug'),
     Lesson.find({ courseId: id, ...notArchived() })
-      .select(`order ${titleFields(locale)}`)
+      .select(`order section ${titleFields(locale)}`)
       .sort({ order: 1, _id: 1 }),
   ]);
   return {
@@ -218,6 +218,7 @@ export async function getPublicCourse(id, locale) {
       _id: lesson._id,
       title: getStudentTitle(lesson, locale),
       order: lesson.order,
+      section: lesson.section,
     })),
   };
 }

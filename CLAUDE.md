@@ -31,7 +31,7 @@ klevio/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
-│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json … spanish-c1.json, french-a0.json … french-c1.json. german-… va russian-… ham shu yerda. courses/ — oddiy kurslar: arithmetic.json. chess-puzzles.csv — 4000 ta shaxmat masalasi (Lichess, CC0). translations/ — tarjimalar: english-a0.uz.json
+│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json … spanish-c1.json, french-a0.json … french-c1.json. german-… va russian-… ham shu yerda. courses/ — oddiy kurslar: arithmetic.json. chess-a0.json — shaxmat kursi (40 dars, 5 bo'lim). chess-puzzles.csv — 4000 ta shaxmat masalasi (Lichess, CC0). translations/ — tarjimalar: english-a0.uz.json
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
@@ -44,7 +44,7 @@ klevio/
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/             # practice/ — masala generatorlari (arifmetika, algebra, geometriya, fizika)
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish), grantAchievements (eski o'quvchilarga yutuqlar, olmossiz), closeLeagues (o'tgan hafta ligalarini yakunlash), importPuzzles (shaxmat masalalarini yuklash)
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish), grantAchievements (eski o'quvchilarga yutuqlar, olmossiz), closeLeagues (o'tgan hafta ligalarini yakunlash), importPuzzles (shaxmat masalalarini yuklash), checkChessLessons (shaxmat kursidagi har bir pozitsiya va yurishni tekshirish)
 │   │   ├── emails/            # xatlar matni, har bir til uchun bitta fayl: ru.json, uz.json…
 │   └── tests/
 └── frontend/
@@ -91,7 +91,7 @@ klevio/
         │   ├── layout/        # Header, AccountMenu (qahramon va ism kabinetga olib boradi), LocaleButton va LocaleDialog (interfeys tili), Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
         │   ├── auth/          # kirish, ro'yxatdan o'tish va parolni tiklash formalari, EmailBanner («Подтвердите почту» yo'lagi)
-        │   ├── chess/         # PlayBoard: yuriladigan taxta (bosish va sudrash), ChessPiece: o'z SVG donalarimiz, PromotionDialog
+        │   ├── chess/         # PlayBoard: yuriladigan taxta (bosish va sudrash, kursda ham, masalada ham, o'yinda ham shu), ChessPiece: o'z SVG donalarimiz, PromotionDialog
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — «Шахматы» sahifasi: o'yin, masalalar, partiyalar tarixi. review/ — so'zlarni takrorlash
@@ -100,7 +100,7 @@ klevio/
         │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
-        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. practice/ — «Ещё задачи». trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). calc/ — biznes kalkulyatori (CalcBlock.js, valyutalar currencies.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
+        │   ├── lesson/        # CodeBlock, NoteEditor, AiChat, ChessBoard. chess/ — ChessSteps: darsdagi taxta topshiriqlari. practice/ — «Ещё задачи». trainer/ — tafakkur trenajyorlari (engine.js, matnlari texts.json da). calc/ — biznes kalkulyatori (CalcBlock.js, valyutalar currencies.json da). visual/ — bezakli dars (5 blok), scenes/ — 22 ta sahna, scenes/es/ va scenes/fr/ — ispancha va fransuzcha fonlar
         │   ├── test/          # Question, Lives, Timer
         │   └── profile/
         ├── hooks/
@@ -131,8 +131,8 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | passwordResets | userId, tokenHash (unique), expiresAt (TTL indeks) |
 | categories | name, slug (unique), icon, order |
 | courses | categoryId, title, description, icon, subject, track, level, status, country, flag, startPoints [{ label, lesson }] |
-| lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, practice [mavzu] (majburiy emas), order, version, isArchived, importHash |
-| tests | lessonId (unique), timeLimit (soniya), questions [{ text, options, correct, explanation }] |
+| lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, practice [mavzu] (majburiy emas), steps [{ fen, goal, task, line [{ moves, reply }], hint, explanation }] (faqat shaxmatda), section (bo'lim nomi, majburiy emas), order, version, isArchived, importHash |
+| tests | lessonId (unique), timeLimit (soniya), questions [{ text, fen (majburiy emas: savoldagi taxta), options, correct, explanation }] |
 | testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
 | submissions | assignmentId + userId (unique), text, url, status, score, feedback, version |
@@ -146,6 +146,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | leagueMembers | userId + week (unique), groupId, joinedAt, result (`up \| stay \| down \| hidden`, hafta tugaguncha `null`), place, points, reward, newLeague |
 | chessPuzzles | _id (Lichess raqami), fen, moves (birinchisi raqibniki), rating, themes, isDaily |
 | chessProfiles | userId (unique), rating, best, tried, solved, games, wins, bestLevel, day, solvedToday, paidWinsToday, puzzleId, played, last (oxirgi yurish natijasi) |
+| chessStepSessions | userId + lessonId (unique), step, fen, moves, mistakes, isDone, last (oxirgi to'g'ri yurish javobi) |
 | chessAttempts | userId + puzzleId (unique), isSolved, rating, at |
 | chessGames | userId + gameId (unique), level (1–5), color, moves, outcome (`win \| loss \| draw`), reason, diamonds, at |
 | notes | userId + lessonId (unique), text |
@@ -182,6 +183,11 @@ Kurs qoidalari:
 - Shaxmat masalalari (`chessPuzzleService.js`): reyting Elo bo'yicha (`utils/chessRating.js`), 800 dan boshlanadi, masala shu reytingga yaqin tanlanadi va takrorlanmaydi. Har bir yurishni server tekshiradi, yechim faqat oxirida boradi. Birinchi xato masalani tugatadi. Boshqa mot ham to'g'ri. `played` — taxtadagi yurishlar soni, takroriy so'rov `last` dagi javobni oladi.
 - Har 5 ta yechilgan shaxmat masalasi: 3 olmos (kuniga 3 marta) va seriya kuni. `chess` topshirig'i faqat masala yechib ko'rgan yoki shaxmat kursi bor o'quvchiga beriladi. Hamma sonlar `config/chess.js` da.
 - `npm run import-puzzles`: masalalarni `content/chess-puzzles.csv` dan yuklaydi, `--yes` siz faqat reja, hech narsani o'chirmaydi. Masalalar yuklanmagan bo'lsa, sayt ishlaydi, faqat masalalar va kun masalasi ko'rinmaydi. Yangi mavzu qo'shilsa: `CHESS_THEMES` va hamma lug'atda `chess.themes`.
+- Shaxmat kursi (`content/chess-a0.json`) — oddiy kurs: progress, olmos, seriya, topshiriqlar va so'z takrorlash o'zi ishlaydi. Yangisi — darsdagi taxta topshiriqlari (`lessons.steps`, `chessStepService.js`, qoidalari bazasiz `utils/chessSteps.js` da). `line` — navbatma-navbat yurishlar: `moves` — hamma to'g'ri yurishlar, `reply` — raqib javobi (oxirgisida yo'q). `goal` — maqsad turi (`STEP_GOALS`), fayl yuklanayotganda shu bo'yicha tekshiriladi: yurish qoidaga mosmi, mot haqiqatan motmi. Xatosi bor fayl yuklanmaydi.
+- Yurishni faqat server tekshiradi, to'g'ri yurish va tushuntirish brauzerga oldindan bormaydi: `steps` o'quvchi javobida yo'q, faqat `board { total, isDone }`. `mate` da oxirgi yurishda istalgan mot to'g'ri. Xato hech narsani olmaydi, 3-xatodan keyin to'g'ri yurish ko'rsatiladi (`CHESS_STEP_MISTAKES`). Qaysi topshiriqda to'xtagani bazada, takroriy so'rov `last` dagi javobni oladi.
+- Dars testi taxta topshiriqlaridan keyin ochiladi: 409 `CHESS_STEPS_FIRST`. O'tilgan dars testini ularsiz ham qayta topshirsa bo'ladi.
+- `lessons.section` — bo'lim nomi: `startPoints` bo'sh bo'lsa, darslar yo'li shu bo'yicha bo'linadi (`lib/sections.js`). Shaxmat kursiga `startPoints` yozma: «С какого класса начать?» chiqib qoladi.
+- Admin muharriri `steps` va `section` ni ko'rsatmaydi va o'zgartirmaydi, savoldagi `fen` ni saqlab qoladi. Ularni fayl orqali o'zgartir: `npm run check-chess-lessons`, keyin `npm run update-lessons -- chess-a0` (`--yes` siz faqat reja).
 - `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi. `spanish-all`, `french-all`, `german-all` va `russian-all` ham bor: guruh faqat hozir bor fayllarni yuklaydi, fayl bo'lmasa, skript buni yozadi va bazaga ulanmaydi.
 - `npm run update-lessons -- english-a0` darslari bor kursni faylga moslaydi (`lessonUpdateService.js`). `--yes` bo'lmasa, faqat reja chiqadi. `--yes` bilan har bir kurs bitta tranzaksiyada yoziladi. Dars nomi bo'yicha topiladi, `_id` o'zgarmaydi. Faylda yo'q dars: hech kim ishlatmagan bo'lsa o'chadi, aks holda `isArchived: true`. Admin o'zgartirgan dars (`importHash` mos emas) `--force` siz qayta yozilmaydi.
 - `--by-order` darslarni nomi emas, raqami bo'yicha moslaydi, soni teng bo'lishi shart. `--append` ham raqam bo'yicha moslaydi va fayldagi ortiqcha darslarni kurs oxiriga qo'shadi (30 dan 60 ga o'sganda). Faylda dars kamroq bo'lsa, kurs o'zgarmaydi.
@@ -325,6 +331,8 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET, PUT /lessons/:id/note | kursni boshlagan |
 | POST /lessons/:id/practice | kursni boshlagan: joriy masala yoki yangisi |
 | POST /lessons/:id/practice/answer | kursni boshlagan, `{ taskId, answer }` |
+| POST /lessons/:id/steps | kursni boshlagan: joriy taxta topshirig'i; `{ isRestart }` — hammasini qaytadan |
+| POST /lessons/:id/steps/move | kursni boshlagan, `{ step, played, from, to, promotion }` |
 | GET, POST /lessons/:id/ai | kursni boshlagan |
 | GET /tests/:id | kursni boshlagan, savollarsiz |
 | POST /tests/:id/attempts | kursni boshlagan |

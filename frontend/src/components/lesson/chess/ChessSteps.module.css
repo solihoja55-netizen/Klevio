@@ -1,0 +1,35 @@
+.position {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.task {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.talk {
+  margin-top: 10px;
+}
+
+.talk p {
+  margin: 0 0 10px;
+}
+
+.good {
+  color: var(--ok);
+  font-weight: 900;
+}
+
+.bad {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.steps {
+  --board-gap: 0;
+}

@@ -909,6 +909,16 @@
       "marking": "Қайд мекунем…",
       "done": "Дарс гузашта шуд!"
     },
+    "boardSteps": {
+      "title": "Дар тахта",
+      "position": "Супориш {number} аз {total}",
+      "wrong": "Ин гашт нест. Мӯҳра ба ҷояш баргашт, боз кӯшиш кунед.",
+      "shown": "Ба хонаҳои сабз нигаред: ҳамин тавр гардед.",
+      "solved": "Дуруст!",
+      "next": "Супориши навбатӣ",
+      "done": "Ҳамаи супоришҳои рӯи тахта ҳал шуданд!",
+      "again": "Боз ҳал кардан"
+    },
     "homework": {
       "title": "Вазифаи хонагӣ",
       "afterTest": "Вазифа баъди супоридани тест кушода мешавад.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "Рейтинг",
     "playBot": "Бозӣ бо компютер",
+    "course": "Курси шоҳмот",
     "stats": {
       "title": "Омор",
       "solved": "Масъалаҳои ҳалшуда",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "Ҳоло масъалаҳои шоҳмот нестанд",
     "CHESS_PUZZLE_CHANGED": "Масъала иваз шуд, саҳифаро нав кунед",
     "CHESS_GAME_WRONG": "Бозиро захира карда нашуд: дар он хато ҳаст",
+    "CHESS_STEPS_NOT_FOUND": "Дар ин дарс супоришҳои рӯи тахта нестанд",
+    "CHESS_STEP_CHANGED": "Супориш иваз шуд, инак нав",
+    "CHESS_STEPS_FIRST": "Аввал супоришҳои рӯи тахтаро ҳал кунед.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Мукофоти имрӯза аллакай гирифта шудааст",

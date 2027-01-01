@@ -64,8 +64,9 @@ export function toBody(draft) {
         ? null
         : {
             timeLimit: Math.round(Number(draft.minutes) * 60),
-            questions: draft.questions.map(({ text, options, correct, explanation }) => ({
+            questions: draft.questions.map(({ text, fen, options, correct, explanation }) => ({
               text: text.trim(),
+              fen, // позиция на доске есть только в вопросах из файла шахмат
               options: options.map((option) => option.trim()),
               correct,
               explanation: explanation.trim(),

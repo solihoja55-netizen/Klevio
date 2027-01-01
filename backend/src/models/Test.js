@@ -6,6 +6,7 @@ const { Schema } = mongoose;
 const questionSchema = new Schema(
   {
     text: { type: String, required: true },
+    fen: String, // позиция на доске к вопросу. Есть только в шахматах
     options: { type: [String], required: true },
     correct: { type: Number, required: true }, // номер правильного варианта, считая с 0
     explanation: { type: String, default: '' },

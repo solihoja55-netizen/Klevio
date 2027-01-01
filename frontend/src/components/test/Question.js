@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ChessBoard } from '@/components/lesson/ChessBoard';
 import { Button } from '@/components/ui/Button';
 import { OptionButton } from '@/components/ui/OptionButton';
 import { SlowNote } from '@/components/ui/SlowNote';
@@ -40,6 +41,11 @@ export function Question({
       <h1 ref={titleRef} tabIndex={-1} className={styles.title} dir="auto">
         {question.text}
       </h1>
+      {question.fen && (
+        <div className={styles.board}>
+          <ChessBoard fen={question.fen} />
+        </div>
+      )}
       {question.options.map((option, i) => (
         <OptionButton
           key={i}

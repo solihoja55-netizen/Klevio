@@ -1,6 +1,7 @@
 import { getPracticeTopics } from '../config/practice.js';
 import { giveRewards } from '../services/achievementService.js';
 import { listForStudent } from '../services/assignmentService.js';
+import { checkStepsDone, getStepSummary } from '../services/chessStepService.js';
 import { getPublicCourse } from '../services/courseService.js';
 import * as progressService from '../services/progressService.js';
 import { getCourseQuest as getQuest } from '../services/questService.js';
@@ -24,13 +25,14 @@ export async function removeMyCourse(req, res) {
 // req.lesson и req.progress уже загрузил middleware requireLessonAccess
 export async function getLesson(req, res) {
   const isCompleted = progressService.isLessonCompleted(req.progress, req.lesson._id);
-  const [course, test, assignments] = await Promise.all([
+  const [course, test, assignments, board] = await Promise.all([
     getPublicCourse(req.lesson.courseId, req.locale), // герой раздела, прошлый и следующий урок
     getTestSummary(req.lesson._id),
     listForStudent(req.user._id, req.lesson._id, {
       isOpen: isCompleted,
       locale: req.locale,
     }),
+    getStepSummary(req.user._id, req.lesson),
   ]);
   const isFavorite = req.user.favoriteLessons.some((id) => id.equals(req.lesson._id));
   res.json({
@@ -45,12 +47,16 @@ export async function getLesson(req, res) {
       test,
       assignments,
       practice: undefined, // темы нужны только серверу
+      steps: undefined, // здесь верные ходы
+      board, // шаги на доске: { total, isDone }
       hasPractice: getPracticeTopics(req.lesson, course).length > 0,
     },
   });
 }
 
 export async function completeLesson(req, res) {
+  const isCompleted = progressService.isLessonCompleted(req.progress, req.lesson._id);
+  await checkStepsDone(req.user._id, req.lesson, isCompleted);
   const progress = await progressService.completeLesson(req.progress._id, req.lesson._id);
   await giveRewards(req.user._id, 'lesson');
   res.json({ data: progress });

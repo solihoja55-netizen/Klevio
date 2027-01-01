@@ -21,6 +21,9 @@ export const CHESS_PACKS_PER_DAY = 3;
 export const CHESS_WIN_REWARDS = [1, 2, 3, 4, 5];
 export const CHESS_WINS_PER_DAY = 3;
 
+// Шаги на доске в уроке: после скольких ошибок подряд показать верный ход
+export const CHESS_STEP_MISTAKES = 3;
+
 // Сколько последних партий хранить у ученика
 export const CHESS_GAMES_KEPT = 20;
 

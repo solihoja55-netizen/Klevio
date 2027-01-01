@@ -12,8 +12,9 @@ export function getLessonTexts(
     images,
     words,
     visual,
-    questions: test?.questions.map(({ text, options, correct, explanation = '' }) => ({
+    questions: test?.questions.map(({ text, fen, options, correct, explanation = '' }) => ({
       text,
+      fen,
       options,
       correct,
       explanation,
@@ -43,6 +44,9 @@ export function getLessonHash(lesson, test, assignments) {
   const all = {
     ...getLessonTexts(lesson, test, assignments),
     chessPosition: lesson.chessPosition ?? null,
+    // У обычных уроков этих полей нет, и их отпечаток остаётся прежним
+    steps: lesson.steps?.length ? JSON.parse(JSON.stringify(lesson.steps)) : undefined,
+    section: lesson.section,
     timeLimit: test?.timeLimit ?? null,
     maxScores: assignments.map(({ maxScore }) => maxScore),
   };

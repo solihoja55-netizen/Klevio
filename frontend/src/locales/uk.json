@@ -912,6 +912,16 @@
       "marking": "Позначаємо…",
       "done": "Урок пройдено!"
     },
+    "boardSteps": {
+      "title": "На дошці",
+      "position": "Завдання {number} з {total}",
+      "wrong": "Не той хід. Фігура повернулася, спробуйте ще раз.",
+      "shown": "Подивіться на зелені поля: ходіть так.",
+      "solved": "Правильно!",
+      "next": "Наступне завдання",
+      "done": "Усі завдання на дошці розв’язано!",
+      "again": "Розв’язати ще раз"
+    },
     "homework": {
       "title": "Домашнє завдання",
       "afterTest": "Завдання відкриється після успішного тесту.",
@@ -1668,6 +1678,7 @@
   "chess": {
     "rating": "Рейтинг",
     "playBot": "Грати з комп’ютером",
+    "course": "Курс шахів",
     "stats": {
       "title": "Статистика",
       "solved": "Розв’язано задач",
@@ -1910,6 +1921,9 @@
     "CHESS_NO_PUZZLES": "Шахових задач поки немає",
     "CHESS_PUZZLE_CHANGED": "Задача вже змінилася, оновіть сторінку",
     "CHESS_GAME_WRONG": "Партію не вдалося зберегти: у ній помилка",
+    "CHESS_STEPS_NOT_FOUND": "У цьому уроці немає завдань на дошці",
+    "CHESS_STEP_CHANGED": "Завдання вже змінилося, ось нове",
+    "CHESS_STEPS_FIRST": "Спочатку розв’яжіть завдання на дошці.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Сьогодні нагороду вже отримано",
