@@ -1,0 +1,32 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  border-radius: 17px;
+  background: #6a3fd0;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Своя светлая плитка: фиолетовый герой не сливается с фоном */
+.banner .hero {
+  flex: none;
+  width: 34px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.text strong,
+.text small {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}

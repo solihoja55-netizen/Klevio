@@ -18,6 +18,7 @@ import { CabinetProvider, useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { useTheme } from '@/context/ThemeContext';
 import { CabinetNav } from './CabinetNav';
+import { MatchBanner } from './chess/match/MatchBanner';
 import styles from './CabinetShell.module.css';
 import { CourseDialog } from './CourseDialog';
 import { QuestExample } from './QuestExample';
@@ -59,6 +60,7 @@ function Shell({ children }) {
       <main className={styles.main}>
         <TopBar />
         <EmailBanner />
+        <MatchBanner />
         {children}
       </main>
       {dialog && <CourseDialog />}
