@@ -48,3 +48,31 @@ export const CHESS_THEMES = [
 
 // Задача дня — мат в один ход за белых не труднее этого рейтинга
 export const DAILY_PUZZLE_MAX_RATING = 1000;
+
+// ——— Партия с другом по ссылке ———
+
+const MINUTE_MS = 60 * 1000;
+const HOUR_MS = 60 * MINUTE_MS;
+
+// Контроль времени: сколько у каждого на партию и сколько добавляется за ход. null — без часов
+export const MATCH_TIMES = {
+  none: null,
+  10: { start: 10 * MINUTE_MS, bonus: 0 },
+  5: { start: 5 * MINUTE_MS, bonus: 0 },
+  '3+2': { start: 3 * MINUTE_MS, bonus: 2000 },
+};
+// Сайт узнаёт о ходе соперника опросом раз в секунду, поэтому первая секунда каждого хода бесплатная
+export const MATCH_FREE_MS = 1000;
+
+export const MATCH_INVITE_MS = 24 * HOUR_MS; // сколько живёт приглашение
+export const MATCH_MAX_INVITES = 10; // открытых приглашений у одного ученика
+export const MATCH_MAX_ACTIVE = 20; // начатых партий у одного ученика
+
+// Соперник не ходит столько времени — можно забрать победу
+export const MATCH_AWAY_MS = 3 * MINUTE_MS;
+export const MATCH_AWAY_SLOW_MS = 24 * HOUR_MS; // в партии без часов
+
+// Потом MongoDB сама удалит запись. Законченные партии к этому времени уже лежат в истории
+export const MATCH_KEEP_INVITE_MS = 7 * 24 * HOUR_MS;
+export const MATCH_KEEP_MS = 30 * 24 * HOUR_MS; // после последнего хода
+export const MATCH_REMATCH_MS = 24 * HOUR_MS; // сколько после партии можно звать на реванш

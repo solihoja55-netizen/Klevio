@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { CHESS_WIN_REWARDS } from '../config/chess.js';
+import { CHESS_WIN_REWARDS, MATCH_TIMES } from '../config/chess.js';
+import { MATCH_ACTIONS } from '../utils/chessMatch.js';
 import { NOT_JSON } from './commonValidator.js';
 
 const MAX_MOVES = 600; // обе стороны вместе. Самые длинные партии людей короче
@@ -51,5 +52,32 @@ export const gameSchema = z.object(
       .nullable()
       .default(null),
   },
+  NOT_JSON,
+);
+
+// ——— Партия с другом ———
+
+export const matchSchema = z.object(
+  {
+    side: z.enum(['w', 'b', 'random'], 'Цвет: w, b или random'),
+    time: z.enum(Object.keys(MATCH_TIMES), 'Выберите контроль времени'),
+  },
+  NOT_JSON,
+);
+
+export const matchParamsSchema = z.object({
+  code: z.string().regex(/^[\w-]{12}$/, 'Некорректная ссылка на партию'),
+});
+
+// version — какая версия партии уже есть у страницы
+export const matchQuerySchema = z.object({ version: z.coerce.number().int().min(0).default(0) });
+
+export const matchMoveSchema = z.object(
+  { played: z.int('Укажите номер хода').min(0).max(10000), ...move },
+  NOT_JSON,
+);
+
+export const matchActionSchema = z.object(
+  { action: z.enum([...MATCH_ACTIONS, 'rematch'], 'Неизвестное действие') },
   NOT_JSON,
 );

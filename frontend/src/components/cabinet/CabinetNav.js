@@ -6,6 +6,7 @@ import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { useLocale } from '@/context/LocaleContext';
 import { useCabinet } from '@/context/CabinetContext';
+import { isMatchPath } from '@/lib/safePath';
 import styles from './CabinetNav.module.css';
 import { NavIcon } from './navIcons';
 
@@ -28,6 +29,9 @@ const ITEMS = [
 function findActive(pathname) {
   if (pathname === '/learn/review') {
     return 'words';
+  }
+  if (isMatchPath(pathname)) {
+    return 'chess';
   }
   return ITEMS.find(({ href }) => href === pathname)?.name ?? 'learn';
 }

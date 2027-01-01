@@ -9,19 +9,21 @@ import { useAuth } from '@/context/AuthContext';
 import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
-import { withCourse } from '@/lib/safePath';
+import { withCourse, withNext } from '@/lib/safePath';
 import { AuthLayout } from './AuthLayout';
 import { LocationFields } from './LocationFields';
 import { useAuthForm } from './useAuthForm';
 
-// Регистрация после «Начать учиться». Курс начнётся сам, а его герой станет героем ученика
-export function RegisterForm({ courseId, startLesson }) {
+// Регистрация после «Начать учиться». Курс начнётся сам, а его герой станет героем ученика.
+// Без курса сюда приходят только по приглашению на партию: nextPath — её адрес
+export function RegisterForm({ courseId, startLesson, nextPath }) {
   const { ui, fill, getName } = useLocale();
   const t = ui.auth.register;
   const { register, updateUser } = useAuth();
-  const { data: course } = useApi(`/courses/${courseId}`); // не загрузился — форма работает и без него
-  const hero = getCategoryHero(course?.category?.slug);
-  const form = useAuthForm({ send, courseId, startLesson });
+  const { data: course } = useApi(courseId ? `/courses/${courseId}` : null); // не загрузился — форма работает и без него
+  const hero = courseId ? getCategoryHero(course?.category?.slug) : 'queen';
+  const texts = courseId ? t : { ...t, title: ui.chess.match.call, text: ui.auth.only.text };
+  const form = useAuthForm({ send, nextPath, courseId, startLesson });
   const { errors } = form;
   const firstLesson = course?.lessons[(startLesson ?? 1) - 1];
 
@@ -68,7 +70,7 @@ export function RegisterForm({ courseId, startLesson }) {
   return (
     <AuthLayout
       hero={hero}
-      top={<GuestSteps step={3} />}
+      top={courseId && <GuestSteps step={3} />}
       card={
         course && (
           <CourseCardBig hero={hero} heroState="win" title={getName(course.title)}>
@@ -76,12 +78,12 @@ export function RegisterForm({ courseId, startLesson }) {
           </CourseCardBig>
         )
       }
-      texts={t}
+      texts={texts}
       form={form}
       onSubmit={handleSubmit}
       question={t.hasAccount}
       linkText={t.toLogin}
-      linkHref={withCourse('/login', courseId, startLesson)}
+      linkHref={courseId ? withCourse('/login', courseId, startLesson) : withNext('/login', nextPath)}
     >
       <Input label={t.name} name="name" autoComplete="name" hint={t.nameHint} error={errors.name} />
       <Input label={ui.auth.email} name="email" type="email" autoComplete="email" error={errors.email} />

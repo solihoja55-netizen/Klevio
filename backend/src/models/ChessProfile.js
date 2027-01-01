@@ -16,6 +16,11 @@ const chessProfileSchema = new Schema({
   wins: { type: Number, default: 0 },
   bestLevel: { type: Number, default: 0 }, // самый сильный побеждённый уровень, 0 — побед ещё нет
 
+  // Партии с другими учениками. Они ни на что не влияют, поэтому считаются отдельно
+  friendGames: { type: Number, default: 0 },
+  friendWins: { type: Number, default: 0 },
+  matchAt: { type: Date, default: null }, // последняя проверка лимита партий
+
   // Сколько сделано за день (UTC): от этого зависят награды
   day: { type: String, default: null },
   solvedToday: { type: Number, default: 0 },

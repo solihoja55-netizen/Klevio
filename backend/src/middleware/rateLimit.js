@@ -8,6 +8,11 @@ function ipKey(req) {
   return `ip:${ipKeyGenerator(req.clientIp)}`;
 }
 
+// Вошедшего считаем по id, гостя по IP
+function userKey(req) {
+  return req.limiterUserId ? `user:${req.limiterUserId}` : ipKey(req);
+}
+
 // Счётчики хранятся в памяти и сбрасываются при перезапуске.
 // req.clientIp и req.limiterUserId заранее ставит identifyClient
 function createLimiter(options) {
@@ -57,10 +62,23 @@ export const forgotLimiters = [
 
 export const resetLimiter = createLimiter({ windowMs: 60 * MINUTE, limit: 40 });
 
+// Страница партии с другом спрашивает сервер раз в секунду: это 900 запросов за 15 минут.
+// Общий лимит они не тратят, у них свой, с запасом на ходы и вторую вкладку
+const MATCHES = /^\/api\/v1\/chess\/matches(\/|\?|$)/;
+const isMatch = (req) => MATCHES.test(req.originalUrl);
+
 // Общий лимит на весь API. Вошедших считаем по id, гостей по IP.
 // У гостей лимит выше, потому что за одним IP может быть целый класс
 export const apiLimiter = createLimiter({
+  skip: isMatch,
   windowMs: 15 * MINUTE,
   limit: (req) => (req.limiterUserId ? 300 : 1000),
-  keyGenerator: (req) => (req.limiterUserId ? `user:${req.limiterUserId}` : ipKey(req)),
+  keyGenerator: userKey,
+});
+
+export const matchLimiter = createLimiter({
+  windowMs: 15 * MINUTE,
+  limit: 2500,
+  skip: (req) => !isMatch(req),
+  keyGenerator: userKey,
 });

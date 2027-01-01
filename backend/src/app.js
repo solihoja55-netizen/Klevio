@@ -6,7 +6,7 @@ import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { identifyClient } from './middleware/identifyClient.js';
 import { notFound } from './middleware/notFound.js';
-import { apiLimiter } from './middleware/rateLimit.js';
+import { apiLimiter, matchLimiter } from './middleware/rateLimit.js';
 import { requireDatabase } from './middleware/requireDatabase.js';
 import { setLocale } from './middleware/setLocale.js';
 import adminRoutes from './routes/adminRoutes.js';
@@ -43,7 +43,7 @@ app.get('/health', (req, res) => {
 });
 
 // Общий лимит. Стоит до разбора тела, чтобы лишний запрос не тратил ресурсы
-app.use('/api', identifyClient, apiLimiter, requireDatabase, setLocale);
+app.use('/api', identifyClient, apiLimiter, matchLimiter, requireDatabase, setLocale);
 
 // Стоит до общего express.json(): у админов свой лимит размера
 app.use('/api/v1/admin', adminRoutes);

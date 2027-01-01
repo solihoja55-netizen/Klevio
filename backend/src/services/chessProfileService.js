@@ -36,7 +36,7 @@ export async function getOverview(userId) {
   ]);
   const profile = found ?? new ChessProfile({ userId });
   startDay(profile, new Date());
-  const { rating, best, tried, solved, games, wins } = profile;
+  const { rating, best, tried, solved, games, wins, friendGames, friendWins } = profile;
   return {
     rating,
     best,
@@ -45,6 +45,8 @@ export async function getOverview(userId) {
     accuracy: tried > 0 ? Math.round((solved / tried) * 100) : null,
     games,
     wins,
+    friendGames,
+    friendWins,
     hasPuzzles: Boolean(hasPuzzles),
     winRewards: CHESS_WIN_REWARDS,
     paidWinsLeft: Math.max(0, CHESS_WINS_PER_DAY - profile.paidWinsToday),

@@ -26,6 +26,12 @@ export function getSafePath(value) {
   return isForeign || isUseless ? null : url.pathname + url.search + url.hash;
 }
 
+// Приглашение на партию в шахматы. Друг может прийти по нему без курса, поэтому вход и регистрация
+// ведут обратно к партии и курс выбрать не просят
+export function isMatchPath(path) {
+  return /^\/learn\/chess\/play\/[\w-]+$/.test(path ?? '');
+}
+
 // id курса из ссылки ?course=... Всё, что не похоже на id, отбрасываем
 export function getCourseId(value) {
   return /^[0-9a-f]{24}$/i.test(value) ? value : null;

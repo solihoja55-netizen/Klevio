@@ -60,6 +60,11 @@
   border-radius: 18px;
 }
 
+/* Плиток пять: на телефоне последняя занимает весь ряд */
+.stats div:last-child {
+  grid-column: 1 / -1;
+}
+
 .stats dt {
   color: var(--soft);
   font-size: 15px;
@@ -90,6 +95,7 @@
   background: var(--bg);
   color: var(--ink);
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -109,6 +115,11 @@
 
 .face svg {
   width: 32px;
+}
+
+.portrait {
+  flex: none;
+  width: 44px;
 }
 
 .who {
@@ -152,6 +163,10 @@
   }
 
   .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .stats div:last-child {
+    grid-column: auto;
   }
 }

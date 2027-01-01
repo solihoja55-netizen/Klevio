@@ -8,6 +8,7 @@ import { runInTransaction } from '../utils/runInTransaction.js';
 import { giveRewards } from './achievementService.js';
 import { ensureProfile, startDay } from './chessProfileService.js';
 import { changeDiamonds } from './diamondService.js';
+import { EQUIPPED_ITEMS } from './equipmentService.js';
 
 // Итог считаем сами, по ходам. stopped — кто сдался или не уложился во время: по доске этого не узнать.
 // Ходы компьютера делает браузер, поэтому проверить, что они его, нельзя: от накрутки
@@ -46,7 +47,7 @@ async function payWin(profile, { level, outcome, reason }, now, session) {
   return amount;
 }
 
-async function deleteOldGames(userId, session) {
+export async function deleteOldGames(userId, session) {
   const old = await ChessGame.find({ userId })
     .sort({ at: -1, _id: -1 })
     .skip(CHESS_GAMES_KEPT)
@@ -58,8 +59,10 @@ async function deleteOldGames(userId, session) {
   }
 }
 
-function toResponse({ _id, level, color, moves, outcome, reason, diamonds, at }) {
-  return { _id, level, color, moves, outcome, reason, diamonds, at };
+// opponent — имя и герой ученика, null — играл с компьютером
+function toResponse({ _id, level, opponentId, color, moves, outcome, reason, diamonds, at }) {
+  const opponent = opponentId && { name: opponentId.name, hero: opponentId.hero, equipped: opponentId.equipped };
+  return { _id, level, opponent, color, moves, outcome, reason, diamonds, at };
 }
 
 // Сохраняет законченную партию. Повтор с тем же gameId вернёт уже сохранённую:
@@ -98,6 +101,9 @@ export async function saveGame(userId, { gameId, level, color, moves, stopped })
 
 // Новые первыми
 export async function listGames(userId) {
-  const games = await ChessGame.find({ userId }).sort({ at: -1, _id: -1 }).limit(CHESS_GAMES_KEPT);
+  const games = await ChessGame.find({ userId })
+    .sort({ at: -1, _id: -1 })
+    .limit(CHESS_GAMES_KEPT)
+    .populate({ path: 'opponentId', select: 'name hero equipped', populate: EQUIPPED_ITEMS });
   return games.map(toResponse);
 }

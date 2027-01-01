@@ -175,7 +175,7 @@ async function hasStudied(userId, { startsAt }) {
     PracticeAnswer.exists({ userId, at: since }),
     WordCard.exists({ userId, reviewedAt: since }),
     ChessAttempt.exists({ userId, isSolved: true, at: since }),
-    ChessGame.exists({ userId, outcome: 'win', at: since }),
+    ChessGame.exists({ userId, outcome: 'win', opponentId: null, at: since }),
   ]);
   return found.some(Boolean);
 }
