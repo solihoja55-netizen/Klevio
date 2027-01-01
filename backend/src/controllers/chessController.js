@@ -30,6 +30,10 @@ export async function moveStep(req, res) {
   res.json({ data: await chessStepService.moveStep(req.user._id, req.lesson, req.body) });
 }
 
+export async function answerStep(req, res) {
+  res.json({ data: await chessStepService.answerStep(req.user._id, req.lesson, req.body) });
+}
+
 export async function listGames(req, res) {
   res.json({ data: await chessGameService.listGames(req.user._id) });
 }

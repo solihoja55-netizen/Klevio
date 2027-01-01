@@ -2,7 +2,7 @@ import { CHESS_STEP_MISTAKES } from '../config/chess.js';
 import { ChessStepSession } from '../models/ChessStepSession.js';
 import { AppError } from '../utils/AppError.js';
 import { fromUci, toUci, tryMove } from '../utils/chessMoves.js';
-import { getStepBoard, isStepMove } from '../utils/chessSteps.js';
+import { getStepBoard, isQuizAnswer, isStepMove } from '../utils/chessSteps.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 
@@ -16,15 +16,39 @@ function checkSteps(lesson) {
   }
 }
 
-// Урок могли изменить, пока ученик его проходил: тогда начинаем этот шаг заново
+// Урок могли изменить, пока ученик его проходил: тогда на этом месте уже другой шаг,
+// и начинаем сначала. Тест, если он был открыт, открытым и останется (isDone)
 function fitToLesson(session, { steps }) {
-  if (session.step > steps.length) {
-    session.step = steps.length;
-  }
   const fen = steps[session.step]?.fen ?? null;
-  if (session.fen !== fen) {
-    session.set({ fen, moves: [], mistakes: 0 });
+  if (session.step > steps.length || session.fen !== fen) {
+    session.set({ step: 0, fen: steps[0].fen, moves: [], mistakes: 0, last: null });
   }
+}
+
+function goNext(session, { steps }) {
+  session.step += 1;
+  session.isDone ||= session.step >= steps.length;
+  session.set({ fen: steps[session.step]?.fen ?? null, moves: [], mistakes: 0 });
+}
+
+// Верные ходы и ответы здесь не отправляем
+function showStep(step, moves) {
+  const { kind = 'play', fen, text, task, hint, marks = [] } = step;
+  if (kind === 'watch') {
+    return { kind, fen, text, marks, moves: (step.moves ?? []).map(fromUci), show: step.show ?? null };
+  }
+  if (kind === 'quiz') {
+    return { kind, fen, text, hint, marks, options: step.options ?? null, played: 0 };
+  }
+  return {
+    kind,
+    fen: getStepBoard(step, moves).fen(),
+    text: task,
+    hint,
+    marks,
+    played: moves.length,
+    lastMove: moves.length > 0 ? fromUci(moves.at(-1)) : null,
+  };
 }
 
 // Что видит ученик. Верные ходы и объяснение остаются на сервере. step: null — все шаги решены
@@ -35,15 +59,7 @@ function toResponse(session, { steps }) {
     number: session.step,
     total: steps.length,
     isDone: session.isDone,
-    step: step
-      ? {
-          fen: getStepBoard(step, moves).fen(),
-          task: step.task,
-          hint: step.hint,
-          played: moves.length,
-          lastMove: moves.length > 0 ? fromUci(moves.at(-1)) : null,
-        }
-      : null,
+    step: step ? showStep(step, moves) : null,
   };
 }
 
@@ -91,53 +107,83 @@ export async function openSteps(userId, lesson, isRestart) {
   return toResponse(session, lesson);
 }
 
-// Один ход ученика. Ошибка ничего не отнимает: фигура возвращается, можно пробовать ещё.
+// Меняет шаг ученика. work(session, step) возвращает ответ сайту.
 // Две отправки сразу меняют одну запись: вторая повторит транзакцию и получит ответ из last
-export async function moveStep(userId, lesson, { step: number, played, ...move }) {
+function changeStep(userId, lesson, { number, played }, work) {
   checkSteps(lesson);
   return runInTransaction(async (dbSession) => {
     const session = await ChessStepSession.findOne({ userId, lessonId: lesson._id }).session(dbSession);
-    if (session?.last?.step === number && session.last.played === played) {
-      return session.last.result;
-    }
     if (session) {
       fitToLesson(session, lesson);
     }
+    if (session?.last?.step === number && session.last.played === played) {
+      return session.last.result;
+    }
     const step = lesson.steps[number];
     if (!session || !step || session.step !== number || session.moves.length !== played) {
-      throw new AppError(409, 'CHESS_STEP_CHANGED', 'Задание уже сменилось, обновите страницу');
+      throw changed();
     }
+    const result = work(session, step);
+    if (['right', 'solved'].includes(result.status)) {
+      session.last = { step: number, played, result };
+    }
+    await session.save({ session: dbSession });
+    return result;
+  });
+}
 
+function changed() {
+  return new AppError(409, 'CHESS_STEP_CHANGED', 'Задание уже сменилось, обновите страницу');
+}
+
+// Ошибка ничего не отнимает, можно пробовать ещё.
+// Не получается несколько раз подряд — показываем верный ответ
+function countMistake(session, status, answer) {
+  session.mistakes += 1;
+  return { status, answer: session.mistakes >= CHESS_STEP_MISTAKES ? answer : null };
+}
+
+function solve(session, step, lesson) {
+  goNext(session, lesson);
+  return { status: 'solved', explanation: step.explanation ?? null, next: toResponse(session, lesson) };
+}
+
+// Один ход ученика
+export async function moveStep(userId, lesson, { step: number, played, ...move }) {
+  return changeStep(userId, lesson, { number, played }, (session, step) => {
+    if (step.kind) {
+      throw changed(); // здесь не ходят, а отвечают
+    }
+    const turn = played / 2;
+    const { moves, reply } = step.line[turn];
     const chess = getStepBoard(step, session.moves);
     const made = tryMove(chess, move);
     if (!made) {
-      return { status: 'illegal' };
+      return countMistake(session, 'illegal', fromUci(moves[0]));
     }
     const uci = toUci(made);
-    const turn = played / 2;
     if (!isStepMove(step, turn, uci, chess)) {
-      session.mistakes += 1;
-      await session.save({ session: dbSession });
-      // Не получается несколько раз подряд — показываем, откуда и куда ходить
-      const isHard = session.mistakes >= CHESS_STEP_MISTAKES;
-      return { status: 'wrong', answer: isHard ? fromUci(step.line[turn].moves[0]) : null };
+      return countMistake(session, 'wrong', fromUci(moves[0]));
     }
-
-    const { reply } = step.line[turn];
-    let result;
     if (reply && turn < step.line.length - 1) {
       session.moves.push(uci, reply);
       session.mistakes = 0;
-      result = { status: 'right', reply: fromUci(reply), played: session.moves.length };
-    } else {
-      session.step += 1;
-      session.isDone ||= session.step >= lesson.steps.length;
-      fitToLesson(session, lesson);
-      session.set({ moves: [], mistakes: 0 });
-      result = { status: 'solved', explanation: step.explanation, next: toResponse(session, lesson) };
+      return { status: 'right', reply: fromUci(reply), played: session.moves.length };
     }
-    session.last = { step: number, played, result };
-    await session.save({ session: dbSession });
-    return result;
+    return solve(session, step, lesson);
+  });
+}
+
+// «Дальше» в шаге «Смотри» или ответ в «Проверь себя»: option — номер варианта, square — поле
+export async function answerStep(userId, lesson, { step: number, option, square }) {
+  return changeStep(userId, lesson, { number, played: 0 }, (session, step) => {
+    if (!step.kind) {
+      throw changed(); // здесь нужно сходить
+    }
+    if (step.kind === 'quiz' && !isQuizAnswer(step, { option, square })) {
+      const { correct = null, squares = [] } = step;
+      return countMistake(session, 'wrong', { option: correct, squares });
+    }
+    return solve(session, step, lesson);
   });
 }

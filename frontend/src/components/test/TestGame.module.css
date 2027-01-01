@@ -6,6 +6,13 @@
   margin: auto;
 }
 
+/* На телефоне вместо героя — доска: вопрос и фигуры должны быть видны вместе */
+@media (max-width: 800px) {
+  .withBoard > :first-child {
+    display: none;
+  }
+}
+
 @media (min-width: 801px) {
   .grid {
     grid-template-columns: minmax(0, 270px) minmax(0, 1fr);

@@ -1,35 +1,191 @@
-.position {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 18px;
+.lesson {
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   color: var(--soft);
-  font-weight: 700;
+  font-size: 15px;
 }
 
-.task {
-  margin: 0 0 14px;
-  font-size: 19px;
-  font-weight: 900;
+.head > * {
+  margin: 0;
 }
 
-.talk {
-  margin-top: 10px;
+.title {
+  margin: 0 0 8px;
+  font-size: 21px;
 }
 
-.talk p {
-  margin: 0 0 10px;
-}
-
-.good {
-  color: var(--ok);
-  font-weight: 900;
-}
-
-.bad {
-  color: var(--bad);
-  font-weight: 700;
+.extra {
+  margin-top: 30px;
 }
 
 .steps {
   --board-gap: 0;
+  --board-size: 460px;
+}
+
+/* На низком экране доска меньше: задание, доска, ответ и кнопка видны вместе.
+   Вычитаем шапку, полоску прогресса, текст, ответ и нижнее меню */
+.watchStep {
+  --board-size: min(460px, 100dvh - 343px);
+}
+
+.playStep {
+  --board-size: min(460px, 100dvh - 400px);
+}
+
+.quizStep {
+  --board-size: min(460px, 100dvh - 425px);
+}
+
+/* Полоска прогресса всегда видна: при прокрутке встаёт под шапку кабинета */
+.position {
+  position: sticky;
+  z-index: 2;
+  top: 68px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding-block: 4px;
+  background: var(--bg);
+  color: var(--soft);
+  font-weight: 900;
+}
+
+.kind {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 12px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.watch {
+  background: #6a3fd0;
+}
+
+.play {
+  background: #1a7f46;
+}
+
+.quiz {
+  background: #b04a00;
+}
+
+/* Место под две строки: доска не прыгает от шага к шагу */
+.text {
+  min-height: 2.6em;
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.board {
+  max-width: var(--board-size);
+  margin-inline: auto;
+}
+
+/* Отступ для прокрутки: высота нижнего меню на телефоне */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  scroll-margin-bottom: 92px;
+  gap: 10px;
+  max-width: 460px;
+  margin: 10px auto 0;
+}
+
+.bottom > [role='status']:empty {
+  position: absolute; /* пустой блок не оставляет отступа */
+}
+
+/* «Дальше» встаёт справа от ответа, так под доской нужно меньше места */
+.bottom > [role='status'] {
+  flex: 1 1 200px;
+}
+
+.options {
+  width: 100%;
+}
+
+/* Короткие варианты в ряд: вопрос, доска и ответы видны на телефоне вместе */
+.inRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.inRow > button {
+  margin: 0;
+  padding-inline: 6px;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.good,
+.bad {
+  padding: 10px 16px;
+  border-radius: 15px;
+}
+
+.good {
+  background: var(--ok-bg);
+}
+
+.bad {
+  background: var(--bad-bg);
+}
+
+.good strong,
+.bad strong {
+  font-size: 18px;
+}
+
+.good strong {
+  color: var(--ok);
+}
+
+.bad strong {
+  color: var(--bad);
+}
+
+.good p,
+.bad p {
+  margin: 0;
+}
+
+.finish {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.finish .hero {
+  width: 130px;
+}
+
+.finish .text {
+  min-height: 0;
+  margin: 0;
+  font-size: 22px;
 }

@@ -908,13 +908,20 @@
     },
     "boardSteps": {
       "title": "Di papan",
-      "position": "Tugas {number} dari {total}",
-      "wrong": "Bukan langkah itu. Bidak sudah kembali, coba lagi.",
-      "shown": "Lihat petak hijau: jalankan seperti ini.",
+      "position": "Langkah {number} dari {total}",
+      "kinds": {
+        "watch": "Lihat",
+        "play": "Sekarang giliranmu",
+        "quiz": "Uji dirimu"
+      },
       "solved": "Benar!",
-      "next": "Tugas berikutnya",
-      "done": "Semua tugas di papan selesai!",
-      "again": "Kerjakan lagi"
+      "wrong": "Coba lagi",
+      "shown": "Jalankan seperti yang ditunjukkan panah.",
+      "shownAnswer": "Jawaban yang benar berwarna hijau. Pilih itu.",
+      "next": "Lanjut",
+      "replay": "Tampilkan lagi",
+      "done": "Semua langkah selesai!",
+      "again": "Ulangi"
     },
     "homework": {
       "title": "Tugas rumah",
@@ -1120,7 +1127,8 @@
     "diamondCount": {
       "other": "{count} berlian"
     },
-    "progress": "Terjawab: {done} dari {total}"
+    "progress": "Terjawab: {done} dari {total}",
+    "onBoard": "Ketuk petak yang dilingkari."
   },
   "result": {
     "pageTitle": "Hasil tes",

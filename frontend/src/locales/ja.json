@@ -908,13 +908,20 @@
     },
     "boardSteps": {
       "title": "盤上で",
-      "position": "問題 {number} / {total}",
-      "wrong": "その手ではありません。駒は元に戻りました。もう一度試してください。",
-      "shown": "緑のマスを見てください。このように動かします。",
+      "position": "ステップ {number} / {total}",
+      "kinds": {
+        "watch": "見てみよう",
+        "play": "やってみよう",
+        "quiz": "たしかめよう"
+      },
       "solved": "正解！",
-      "next": "次の問題",
-      "done": "盤上の問題をすべて解きました！",
-      "again": "もう一度解く"
+      "wrong": "もう一度やってみよう",
+      "shown": "矢印のとおりに動かそう。",
+      "shownAnswer": "正しい答えは緑色です。それを選ぼう。",
+      "next": "次へ",
+      "replay": "もう一度見る",
+      "done": "すべてのステップが終わりました！",
+      "again": "もう一度やる"
     },
     "homework": {
       "title": "宿題",
@@ -1120,7 +1127,8 @@
     "diamondCount": {
       "other": "{count}ダイヤ"
     },
-    "progress": "回答済み：{done}/{total}"
+    "progress": "回答済み：{done}/{total}",
+    "onBoard": "丸で囲まれたマスを押してください。"
   },
   "result": {
     "pageTitle": "テストの結果",

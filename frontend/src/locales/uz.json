@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "Doskada",
-      "position": "Topshiriq {number} / {total}",
-      "wrong": "Bu yurish emas. Dona joyiga qaytdi, yana urinib ko‘ring.",
-      "shown": "Yashil kataklarga qarang: shunday yuring.",
+      "position": "{number}-qadam, jami {total}",
+      "kinds": {
+        "watch": "Qara",
+        "play": "Endi sen",
+        "quiz": "O‘zingni sina"
+      },
       "solved": "To‘g‘ri!",
-      "next": "Keyingi topshiriq",
-      "done": "Doskadagi hamma topshiriqlar yechildi!",
-      "again": "Yana yechish"
+      "wrong": "Yana urinib ko‘r",
+      "shown": "Strelka ko‘rsatganidek yur.",
+      "shownAnswer": "To‘g‘ri javob yashil rangda. Uni tanla.",
+      "next": "Keyingisi",
+      "replay": "Yana ko‘rsatish",
+      "done": "Hamma qadamlar o‘tildi!",
+      "again": "Yana o‘tish"
     },
     "homework": {
       "title": "Uy vazifasi",
@@ -1124,7 +1131,8 @@
       "one": "{count} ta olmos",
       "other": "{count} ta olmos"
     },
-    "progress": "Javob berildi: {total} tadan {done} tasi"
+    "progress": "Javob berildi: {total} tadan {done} tasi",
+    "onBoard": "Doirachadagi katakni bosing."
   },
   "result": {
     "pageTitle": "Test natijasi",

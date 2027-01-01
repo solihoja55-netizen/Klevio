@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "Lövhədə",
-      "position": "Tapşırıq {number} / {total}",
-      "wrong": "Bu gediş deyil. Fiqur geri qayıtdı, yenidən cəhd edin.",
-      "shown": "Yaşıl xanalara baxın: belə gedin.",
-      "solved": "Düzdür!",
-      "next": "Növbəti tapşırıq",
-      "done": "Lövhədəki bütün tapşırıqlar həll olundu!",
-      "again": "Yenidən həll et"
+      "position": "Addım {number} / {total}",
+      "kinds": {
+        "watch": "Bax",
+        "play": "İndi sən",
+        "quiz": "Özünü yoxla"
+      },
+      "solved": "Doğrudur!",
+      "wrong": "Yenə cəhd et",
+      "shown": "Oxun göstərdiyi kimi get.",
+      "shownAnswer": "Düzgün cavab yaşıl rəngdədir. Onu seç.",
+      "next": "Növbəti",
+      "replay": "Yenidən göstər",
+      "done": "Bütün addımlar tamamlandı!",
+      "again": "Yenidən keç"
     },
     "homework": {
       "title": "Ev tapşırığı",
@@ -1124,7 +1131,8 @@
       "one": "{count} almaz",
       "other": "{count} almaz"
     },
-    "progress": "Cavab verilib: {done} / {total}"
+    "progress": "Cavab verilib: {done} / {total}",
+    "onBoard": "Dairədəki xanaya toxunun."
   },
   "result": {
     "pageTitle": "Testin nəticəsi",

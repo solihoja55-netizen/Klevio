@@ -7,7 +7,7 @@ import * as progressController from '../controllers/progressController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireLessonAccess } from '../middleware/requireLessonAccess.js';
 import { validateBody, validateParams } from '../middleware/validate.js';
-import { openStepsSchema, stepMoveSchema } from '../validators/chessValidator.js';
+import { openStepsSchema, stepAnswerSchema, stepMoveSchema } from '../validators/chessValidator.js';
 import { idParamsSchema } from '../validators/commonValidator.js';
 import { noteSchema } from '../validators/noteValidator.js';
 import { practiceAnswerSchema } from '../validators/practiceValidator.js';
@@ -27,6 +27,7 @@ router.post('/:id/practice/answer', lessonAccess, validateBody(practiceAnswerSch
 // Шаги на доске в уроке шахмат
 router.post('/:id/steps', lessonAccess, validateBody(openStepsSchema), chessController.openSteps);
 router.post('/:id/steps/move', lessonAccess, validateBody(stepMoveSchema), chessController.moveStep);
+router.post('/:id/steps/answer', lessonAccess, validateBody(stepAnswerSchema), chessController.answerStep);
 router.put('/:id/favorite', lessonAccess, favoriteController.addLesson);
 // Убрать можно и урок, который успели закрыть
 router.delete('/:id/favorite', requireAuth, validateParams(idParamsSchema), favoriteController.removeLesson);

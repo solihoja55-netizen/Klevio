@@ -6,6 +6,11 @@ import { SlowNote } from '@/components/ui/SlowNote';
 import { useLocale } from '@/context/LocaleContext';
 import styles from './Question.module.css';
 
+// Варианты — поля доски: отвечают нажатием на кружок, а не кнопкой
+function isSquareQuestion({ fen, options }) {
+  return Boolean(fen) && options.every((option) => /^[a-h][1-8]$/.test(option));
+}
+
 // Один вопрос. chosen: вариант, который проверяет сервер. question.answer: уже проверенный ответ
 export function Question({
   question,
@@ -21,7 +26,9 @@ export function Question({
   const { ui, fill, plural, getErrorText } = useLocale();
   const t = ui.test;
   const titleRef = useRef(null);
-  const { answer } = question;
+  const { answer, fen, options } = question;
+  const isOnBoard = isSquareQuestion(question);
+  const isOpen = !answer && chosen === null; // ещё не ответили
 
   // Новый вопрос: программа чтения экрана читает его, а с клавиатуры удобно идти к вариантам
   useEffect(() => {
@@ -41,16 +48,26 @@ export function Question({
       <h1 ref={titleRef} tabIndex={-1} className={styles.title} dir="auto">
         {question.text}
       </h1>
-      {question.fen && (
+      {fen && (
         <div className={styles.board}>
-          <ChessBoard fen={question.fen} />
+          <ChessBoard
+            fen={fen}
+            {...(isOnBoard && {
+              circles: options,
+              marked: chosen === null ? [] : [options[chosen]],
+              hinted: answer?.isCorrect ? [options[answer.option]] : [],
+              checked: answer && !answer.isCorrect ? options[answer.option] : undefined,
+              onSquare: ({ name }) => isOpen && options.includes(name) && onAnswer(options.indexOf(name)),
+            })}
+          />
         </div>
       )}
-      {question.options.map((option, i) => (
+      {isOnBoard && isOpen && <p>{t.onBoard}</p>}
+      {!isOnBoard && options.map((option, i) => (
         <OptionButton
           key={i}
           state={getState(i)}
-          disabled={Boolean(answer) || chosen !== null}
+          disabled={!isOpen}
           onClick={() => onAnswer(i)}
         >
           <span dir="auto">{option}</span>

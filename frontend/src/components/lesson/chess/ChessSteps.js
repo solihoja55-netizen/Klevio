@@ -1,28 +1,23 @@
-import { Chess } from 'chess.js';
 import { useCallback, useEffect, useState } from 'react';
 import { PageState } from '@/components/cabinet/PageState';
-import { PuzzleLayout } from '@/components/cabinet/PuzzleLayout';
-import { PlayBoard } from '@/components/chess/PlayBoard';
+import { Character } from '@/components/character/Character';
 import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { SlowNote } from '@/components/ui/SlowNote';
 import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
 import styles from './ChessSteps.module.css';
+import { PlayStep } from './PlayStep';
+import { QuizStep } from './QuizStep';
+import { WatchStep } from './WatchStep';
 
-const REPLY_MS = 700; // пауза перед ответом соперника
+const VIEWS = { watch: WatchStep, play: PlayStep, quiz: QuizStep };
 
-function makeMove(fen, move) {
-  const chess = new Chess(fen);
-  chess.move(move);
-  return chess.fen();
-}
-
-// Задания на доске в уроке шахмат. Какой ход верный, знает только сервер, он же помнит,
-// на каком задании ученик остановился. onDone — решены все: тест урока открыт
+// Урок шахмат — лента маленьких шагов. Какой ответ верный, знает только сервер, он же помнит,
+// на каком шаге ученик остановился. onDone — пройдены все: тест урока открыт
 export function ChessSteps({ lessonId, onDone }) {
+  const { getErrorText } = useLocale();
   const [state, setState] = useState({ data: null, error: null });
-  const [notice, setNotice] = useState(null); // почему задания загрузились заново
+  const [notice, setNotice] = useState(null); // почему шаги загрузились заново
 
   const open = useCallback(
     async (isRestart = false) => {
@@ -48,188 +43,64 @@ export function ChessSteps({ lessonId, onDone }) {
 
   return (
     <PageState state={{ ...state, reload: () => open() }}>
-      {(data) =>
-        data.step ? (
-          <Step
-            key={data.number}
-            lessonId={lessonId}
-            data={data}
-            notice={notice}
-            onDone={onDone}
-            onNext={handleNext}
-            onLost={(error) => {
-              setNotice(error); // это задание уже решили в другой вкладке
-              open();
-            }}
-          />
-        ) : (
-          <AllSolved total={data.total} onRestart={() => open(true)} />
-        )
-      }
+      {(data) => {
+        const { step, number, total } = data;
+        if (!step) {
+          return <AllDone total={total} onRestart={() => open(true)} />;
+        }
+        const View = VIEWS[step.kind];
+        return (
+          <div className={styles.steps}>
+            <Position number={number} total={total} />
+            {notice && <p role="status">{getErrorText(notice)}</p>}
+            <View
+              key={number}
+              lessonId={lessonId}
+              number={number}
+              step={step}
+              onDone={onDone}
+              onNext={handleNext}
+              onLost={(error) => {
+                setNotice(error); // этот шаг уже прошли в другой вкладке
+                open();
+              }}
+            />
+          </div>
+        );
+      }}
     </PageState>
   );
 }
 
-// Одно задание. reply — ход соперника, который доска покажет после паузы
-function Step({ lessonId, data, notice, onDone, onNext, onLost }) {
-  const { ui, fill, getErrorText } = useLocale();
-  const t = ui.lesson.boardSteps;
-  const { step, number, total } = data;
-  const [me] = useState(() => new Chess(step.fen).turn());
-  const [board, setBoard] = useState({ fen: step.fen, lastMove: step.lastMove });
-  const [reply, setReply] = useState(null);
-  const [played, setPlayed] = useState(step.played);
-  const [sent, setSent] = useState(null); // ход, который проверяет сервер: { move, before }
-  const [status, setStatus] = useState(null); // ответ сервера на последний ход
-  const [answer, setAnswer] = useState(null); // верный ход, если долго не получается
-  const [hasHint, setHasHint] = useState(false);
-  const [error, setError] = useState(null);
-  const [result, setResult] = useState(null);
-
-  useEffect(() => {
-    if (!reply) {
-      return undefined;
-    }
-    const timer = setTimeout(() => {
-      setBoard(({ fen }) => ({ fen: makeMove(fen, reply), lastMove: reply }));
-      setReply(null);
-    }, REPLY_MS);
-    return () => clearTimeout(timer);
-  }, [reply]);
-
-  // Свой ход показываем сразу, не дожидаясь ответа
-  function handleMove(move) {
-    const before = board;
-    setBoard({ fen: makeMove(board.fen, move), lastMove: move });
-    send({ move, before });
-  }
-
-  // Ответ не пришёл — отправим тот же ход ещё раз: верный сервер дважды не засчитает
-  async function send(attempt) {
-    setError(null);
-    setSent(attempt);
-    try {
-      const { data: response } = await api('POST', `/lessons/${lessonId}/steps/move`, {
-        step: number,
-        played,
-        ...attempt.move,
-      });
-      setSent(null);
-      handleResponse(response, attempt.before);
-    } catch (failure) {
-      if (failure.code === 'CHESS_STEP_CHANGED') {
-        onLost(failure);
-        return;
-      }
-      setError(failure);
-    }
-  }
-
-  function handleResponse(response, before) {
-    setStatus(response.status);
-    setAnswer(response.answer ?? null);
-    if (response.status === 'solved') {
-      setResult(response);
-      if (!response.next.step) {
-        onDone();
-      }
-    } else if (response.status === 'right') {
-      setPlayed(response.played);
-      setReply(response.reply);
-    } else {
-      setBoard(before); // фигура возвращается на место
-    }
-  }
-
-  const isMyMove = !sent && !result && !reply;
-  const isLast = number === total - 1;
-  const messages = {
-    wrong: answer ? t.shown : t.wrong,
-    illegal: ui.cabinet.chess.illegal,
-    right: ui.chess.right,
-    solved: isLast ? t.done : t.solved,
-  };
-  const position = fill(t.position, { number: number + 1, total });
-  return (
-    <div className={styles.steps}>
-      <Position text={position} percent={((number + (result ? 1 : 0)) / total) * 100} />
-      {/* Задание над доской: на телефоне его видно вместе с фигурами */}
-      <p className={styles.task} dir="auto">
-        {step.task}
-      </p>
-      <PuzzleLayout
-        state={(result && 'win') || (status === 'wrong' && !sent && 'sad')}
-        message={
-          status && !sent ? (
-            <span className={status === 'wrong' ? styles.bad : styles.good}>{messages[status]}</span>
-          ) : (
-            ui.lesson.turn[me]
-          )
-        }
-        board={
-          <PlayBoard
-            chess={new Chess(board.fen)}
-            color={isMyMove ? me : null}
-            lastMove={board.lastMove}
-            hinted={answer && isMyMove ? [answer.from, answer.to] : undefined}
-            isFlipped={me === 'b'}
-            onMove={handleMove}
-          />
-        }
-      >
-        <div className={styles.talk}>
-          <div role="status">
-            {notice && !status && <p>{getErrorText(notice)}</p>}
-            {result && <p dir="auto">{result.explanation}</p>}
-            {hasHint && !result && <p dir="auto">{step.hint}</p>}
-          </div>
-          <SlowNote isWaiting={Boolean(sent) && !error} />
-          {error && (
-            <>
-              <p className={styles.bad} role="alert">
-                {getErrorText(error)}
-              </p>
-              <Button variant="plain" onClick={() => send(sent)}>
-                {ui.common.retry}
-              </Button>
-            </>
-          )}
-          {!hasHint && !result && !error && (
-            <Button variant="plain" onClick={() => setHasHint(true)}>
-              {ui.cabinet.chessRoom.hint}
-            </Button>
-          )}
-          {result && !isLast && (
-            <Button onClick={() => onNext(result.next)} autoFocus>
-              {t.next}
-            </Button>
-          )}
-        </div>
-      </PuzzleLayout>
-    </div>
-  );
-}
-
-function Position({ text, percent }) {
+// number — сколько шагов уже пройдено
+function Position({ number, total }) {
+  const { ui, fill } = useLocale();
+  const text = fill(ui.lesson.boardSteps.position, { number: Math.min(number + 1, total), total });
   return (
     <div className={styles.position}>
-      <span>{text}</span>
-      <ProgressBar percent={percent} label={text} />
+      <ProgressBar percent={Math.round((number / total) * 100)} label={text} />
+      <span aria-hidden="true">
+        {number}/{total}
+      </span>
     </div>
   );
 }
 
-// Ученик вернулся в урок, где всё уже решено
-function AllSolved({ total, onRestart }) {
-  const { ui, fill } = useLocale();
+function AllDone({ total, onRestart }) {
+  const { ui } = useLocale();
   const t = ui.lesson.boardSteps;
   return (
-    <>
-      <Position text={fill(t.position, { number: total, total })} percent={100} />
-      <p className={styles.good}>{t.done}</p>
-      <Button variant="plain" onClick={onRestart}>
-        {t.again}
-      </Button>
-    </>
+    <div className={styles.steps}>
+      <Position number={total} total={total} />
+      <div className={styles.finish}>
+        <Character hero="queen" state="win" className={styles.hero} decorative />
+        <p className={styles.text} role="status">
+          {t.done}
+        </p>
+        <Button variant="plain" onClick={onRestart}>
+          {t.again}
+        </Button>
+      </div>
+    </div>
   );
 }

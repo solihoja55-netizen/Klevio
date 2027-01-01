@@ -1,8 +1,13 @@
 import { Chess } from 'chess.js';
-import { playMoves, toUci } from './chessMoves.js';
+import { fromUci, playMoves, toUci } from './chessMoves.js';
 
-// Шаг на доске в уроке шахмат:
-// { fen, goal, task, line: [{ moves, reply }], hint, explanation }.
+// Шаг на доске в уроке шахмат. Вид шага — kind:
+// watch («Смотри») — { kind, fen, text, moves, show }: доска сама показывает ходы moves,
+//   show — поле фигуры, у которой видны все ходы;
+// quiz («Проверь себя») — { kind, fen, text, options, correct } или { …, squares, from }, hint, explanation:
+//   выбрать вариант или нажать на поле. from — фигура: тогда squares — это все её ходы;
+// без kind («Теперь ты») — { fen, goal, task, line: [{ moves, reply }], hint, explanation }: сходить самому.
+// marks — поля, которые обведены кружком. Ученик видит их сразу.
 // line — ходы по очереди: moves — все верные ходы ученика (e2e4), reply — ответ соперника.
 // После последнего хода ответа нет
 
@@ -122,12 +127,67 @@ function readPath(fen, moves) {
   return path;
 }
 
+// Ставит ход той стороне, чья фигура стоит на поле square. В «Смотри» белые могут сходить
+// несколько раз подряд: соперник там только мешал бы
+function giveTurn(fen, square) {
+  const color = new Chess(fen).get(square)?.color;
+  const parts = fen.split(' ');
+  if (!color || parts[1] === color) {
+    return new Chess(fen);
+  }
+  parts[1] = color;
+  parts[3] = '-'; // взятие на проходе было возможно только для другой стороны
+  return new Chess(parts.join(' '));
+}
+
+// Ход в «Смотри»: ходит та сторона, чья фигура стоит на поле
+export function playAnyone(chess, move) {
+  const next = giveTurn(chess.fen(), move.slice(0, 2));
+  next.move(fromUci(move));
+  return next;
+}
+
+function findWatchProblems({ fen, moves = [], show }) {
+  const problems = [];
+  let chess = new Chess(fen);
+  for (const move of moves) {
+    try {
+      chess = playAnyone(chess, move);
+    } catch (error) {
+      return [`ход ${move}: ${error.message}`];
+    }
+  }
+  if (show && giveTurn(fen, show).moves({ square: show }).length === 0) {
+    problems.push(`на поле ${show} нет фигуры, которой можно ходить`);
+  }
+  return problems;
+}
+
+function findQuizProblems({ fen, options, correct, squares, from }) {
+  if (Boolean(options) === Boolean(squares)) {
+    return ['нужны либо варианты options, либо поля squares'];
+  }
+  if (options) {
+    return correct < options.length ? [] : ['correct: такого варианта нет'];
+  }
+  if (!from) {
+    return [];
+  }
+  const all = giveTurn(fen, from).moves({ square: from, verbose: true });
+  const isSame = String(all.map(({ to }) => to).sort()) === String([...squares].sort());
+  return isSame ? [] : [`ходы фигуры с ${from}: ${all.map(({ to }) => to).join(' ')}, а указаны ${squares.join(' ')}`];
+}
+
 // Проверяет шаг по правилам шахмат. Возвращает список ошибок, пустой — всё верно
-export function findStepProblems({ fen, goal, line }) {
+export function findStepProblems(step) {
+  const { kind, fen, goal, line } = step;
   try {
     new Chess(fen);
   } catch (error) {
     return [`позиция неверная: ${error.message}`];
+  }
+  if (kind) {
+    return kind === 'watch' ? findWatchProblems(step) : findQuizProblems(step);
   }
   if (line.slice(0, -1).some(({ reply }) => !reply) || line.at(-1).reply) {
     return ['ответ соперника нужен после каждого хода, кроме последнего'];
@@ -159,6 +219,11 @@ export function findStepProblems({ fen, goal, line }) {
 export function isStepMove({ goal, line }, turn, move, chess) {
   const isLast = turn === line.length - 1;
   return line[turn].moves.includes(move) || (goal === 'mate' && isLast && chess.isCheckmate());
+}
+
+// Верный ли ответ на «Проверь себя»
+export function isQuizAnswer({ options, correct, squares }, { option, square }) {
+  return options ? option === correct : squares.includes(square);
 }
 
 // Позиция шага после сделанных ходов

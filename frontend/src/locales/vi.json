@@ -908,13 +908,20 @@
     },
     "boardSteps": {
       "title": "Trên bàn cờ",
-      "position": "Bài {number} / {total}",
-      "wrong": "Không phải nước này. Quân cờ đã về chỗ cũ, hãy thử lại.",
-      "shown": "Hãy nhìn các ô xanh lá: đi như vậy.",
-      "solved": "Đúng!",
-      "next": "Bài tiếp theo",
-      "done": "Đã giải xong mọi bài trên bàn cờ!",
-      "again": "Giải lại"
+      "position": "Bước {number} / {total}",
+      "kinds": {
+        "watch": "Xem nhé",
+        "play": "Đến lượt em",
+        "quiz": "Tự kiểm tra"
+      },
+      "solved": "Đúng rồi!",
+      "wrong": "Thử lại nhé",
+      "shown": "Hãy đi theo mũi tên.",
+      "shownAnswer": "Đáp án đúng có màu xanh lá. Hãy chọn nó.",
+      "next": "Tiếp theo",
+      "replay": "Xem lại",
+      "done": "Đã hoàn thành mọi bước!",
+      "again": "Làm lại"
     },
     "homework": {
       "title": "Bài tập về nhà",
@@ -1120,7 +1127,8 @@
     "diamondCount": {
       "other": "{count} kim cương"
     },
-    "progress": "Đã trả lời: {done} trên {total}"
+    "progress": "Đã trả lời: {done} trên {total}",
+    "onBoard": "Hãy chạm vào ô được khoanh tròn."
   },
   "result": {
     "pageTitle": "Kết quả bài kiểm tra",

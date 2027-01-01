@@ -908,13 +908,20 @@
     },
     "boardSteps": {
       "title": "체스판에서",
-      "position": "과제 {number} / {total}",
-      "wrong": "이 수가 아닙니다. 기물이 제자리로 돌아왔으니 다시 해 보세요.",
-      "shown": "초록색 칸을 보세요. 이렇게 두면 됩니다.",
-      "solved": "정답입니다!",
-      "next": "다음 과제",
-      "done": "체스판 과제를 모두 풀었습니다!",
-      "again": "다시 풀기"
+      "position": "{total}단계 중 {number}단계",
+      "kinds": {
+        "watch": "잘 봐",
+        "play": "이제 네 차례",
+        "quiz": "확인해 보자"
+      },
+      "solved": "정답!",
+      "wrong": "다시 해 봐",
+      "shown": "화살표대로 움직여 봐.",
+      "shownAnswer": "정답은 초록색이야. 그것을 골라 봐.",
+      "next": "다음",
+      "replay": "다시 보기",
+      "done": "모든 단계를 마쳤어요!",
+      "again": "다시 하기"
     },
     "homework": {
       "title": "숙제",
@@ -1120,7 +1127,8 @@
     "diamondCount": {
       "other": "다이아 {count}개"
     },
-    "progress": "답한 문제: {done}/{total}"
+    "progress": "답한 문제: {done}/{total}",
+    "onBoard": "동그라미 친 칸을 누르세요."
   },
   "result": {
     "pageTitle": "테스트 결과",

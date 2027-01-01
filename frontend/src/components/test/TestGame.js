@@ -161,7 +161,7 @@ export function TestGame({ initialAttempt, course }) {
   return (
     <Section>
       <TestHud attempt={attempt} secondsLeft={secondsLeft} loss={loss} />
-      <div className={styles.grid}>
+      <div className={`${styles.grid} ${question.fen ? styles.withBoard : ''}`}>
         {/* key: у нового вопроса герой и варианты начинают сначала. Ключи соседей должны различаться */}
         <HeroStage
           key={`hero-${questionId}`}

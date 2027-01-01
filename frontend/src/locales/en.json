@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "On the board",
-      "position": "Task {number} of {total}",
-      "wrong": "Not that move. The piece is back, try again.",
-      "shown": "Look at the green squares: move like this.",
+      "position": "Step {number} of {total}",
+      "kinds": {
+        "watch": "Watch",
+        "play": "Your turn",
+        "quiz": "Check yourself"
+      },
       "solved": "Correct!",
-      "next": "Next task",
-      "done": "All board tasks are solved!",
-      "again": "Solve again"
+      "wrong": "Try again",
+      "shown": "Move the way the arrow shows.",
+      "shownAnswer": "The right answer is green. Choose it.",
+      "next": "Next",
+      "replay": "Show again",
+      "done": "All steps are done!",
+      "again": "Go through again"
     },
     "homework": {
       "title": "Homework",
@@ -1124,7 +1131,8 @@
       "one": "{count} diamond",
       "other": "{count} diamonds"
     },
-    "progress": "Answered: {done} of {total}"
+    "progress": "Answered: {done} of {total}",
+    "onBoard": "Tap a circled square."
   },
   "result": {
     "pageTitle": "Test result",
