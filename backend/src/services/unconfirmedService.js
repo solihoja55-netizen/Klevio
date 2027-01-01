@@ -4,6 +4,7 @@ import { Achievement } from '../models/Achievement.js';
 import { ActivityDay } from '../models/ActivityDay.js';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { EmailCode } from '../models/EmailCode.js';
+import { LeagueMember } from '../models/LeagueMember.js';
 import { Note } from '../models/Note.js';
 import { PasswordReset } from '../models/PasswordReset.js';
 import { PracticeAnswer } from '../models/PracticeAnswer.js';
@@ -32,6 +33,7 @@ const EXTRA = [
   ActivityDay,
   DiamondTransaction,
   EmailCode,
+  LeagueMember,
   PasswordReset,
   Progress,
   QuestSet,

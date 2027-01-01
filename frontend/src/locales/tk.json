@@ -1200,6 +1200,7 @@
       "tasks": "Günüň ýumuşlary",
       "homework": "Öý işleri",
       "achievements": "Üstünlikler",
+      "league": "Liga",
       "chess": "Küşt",
       "top": "Reýting",
       "shop": "Dükan",
@@ -1720,6 +1721,37 @@
       "language": "Dil kursuny doly geçmek: «{level}»"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bürünç",
+      "silver": "Kümüş",
+      "gold": "Altyn",
+      "sapphire": "Sapfir",
+      "ruby": "Ýakut",
+      "emerald": "Zümerret",
+      "diamond": "Almaz"
+    },
+    "current": "Liga: {name}",
+    "lead": "Hepdäniň dowamynda almaz gazanyň we ýokarky liga çykyň.",
+    "leftDays": "Hepdäniň soňuna çenli: {days} gün {hours} sagat",
+    "leftHours": "Hepdäniň soňuna çenli: {hours} sagat {minutes} minut",
+    "week": "Täze hepde duşenbe güni Daşkent wagty bilen 00:00-da başlanýar.",
+    "up": "Ýokarky liga geçýär",
+    "stay": "Ligada galýar",
+    "down": "Aşaky liga düşýär",
+    "rules": "Ilkinji {up} okuwçy ýokary çykýar, soňky {down} okuwçy aşak düşýär.",
+    "prize": "Orun {place}: {diamonds}",
+    "waitingTitle": "Bu hepde siz entek toparda däl",
+    "waitingText": "Sapak ýa-da test geçiň, mesele çözüň ýa-da sözleri gaýtalaň, şonda tablisa girersiňiz.",
+    "last": "Geçen hepde: orun {place}",
+    "lastUp": "Siz ýokary çykdyňyz! Ligaňyz: {name}",
+    "lastStay": "Siz ligaňyzda galdyňyz: {name}",
+    "lastDown": "Siz aşak düşdüňiz. Ligaňyz: {name}",
+    "hidden": "Siz ligalara gatnaşmaýarsyňyz. Profilden gaýdyp gelip bolýar.",
+    "staff": "Ligalara diňe okuwçylar gatnaşýar.",
+    "hide": "Ligalara gatnaşmazlyk",
+    "hideText": "Siz tablisada görünmeýärsiňiz, ligaňyz bolsa saklanýar."
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Jemi gazanyldy: {count}",
@@ -1747,7 +1779,8 @@
       "streakFreeze": "Tapgyry doňdurmak",
       "review": "Sözleri gaýtalamak",
       "practice": "Mesele çözmek",
-      "achievement": "Üstünlik"
+      "achievement": "Üstünlik",
+      "league": "Ligadaky baýrak"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

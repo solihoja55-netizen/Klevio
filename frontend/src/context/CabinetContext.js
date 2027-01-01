@@ -12,7 +12,7 @@ import { withTimeZone } from '@/lib/timeZone';
 
 const CabinetContext = createContext(null);
 const TOAST_MS = 3500;
-const ACHIEVEMENTS_AFTER_MS = 3000;
+const BACKGROUND_MS = 3000;
 
 // Общее для всех страниц кабинета: ученик, его курсы, выбранный курс, окно и короткие сообщения
 export function CabinetProvider({ user, children }) {
@@ -20,6 +20,7 @@ export function CabinetProvider({ user, children }) {
   const courses = useApi('/users/me/courses');
   const tasks = useApi(withTimeZone('/users/me/tasks')); // задания дня и сколько ждёт домашних работ
   const fresh = useApi('/users/me/achievements/new'); // новые достижения, о них ещё не сказали
+  const league = useApi('/users/me/league'); // недельная лига: значок в шапке и страница «Лига»
   const [currentId, setCurrentId] = useState(() => readCurrentCourse(user._id));
   const [dialog, setDialog] = useState(null); // null, mine (мои курсы) или all (выбрать новый)
   const [toasts, setToasts] = useState([]); // первое на экране, остальные ждут
@@ -42,7 +43,21 @@ export function CabinetProvider({ user, children }) {
   const refreshCourses = courses.refresh;
   const refreshTasks = tasks.refresh;
   const refreshStreak = streak.refresh;
-  const checkAchievements = useLater(fresh.refresh, ACHIEVEMENTS_AFTER_MS);
+  const refreshFresh = fresh.refresh;
+  const refreshLeague = league.refresh;
+  // Достижения и место в лиге сервер проверяет в фоне, уже после ответа, поэтому спросим чуть позже
+  const refreshLater = useLater(
+    useCallback(() => Promise.all([refreshFresh(), refreshLeague()]), [refreshFresh, refreshLeague]),
+    BACKGROUND_MS,
+  );
+
+  // Итоги недели могли подвести только что: награда уже пришла, а в шапке ещё прежние алмазы
+  const leagueReward = league.data?.lastWeek?.reward ?? 0;
+  useEffect(() => {
+    if (leagueReward > 0) {
+      refreshUser();
+    }
+  }, [leagueReward, refreshUser]);
 
   // Курс, который уже начат, сервер второй раз не создаёт и прогресс не меняет.
   // Возвращает прогресс: в нём урок, с которого продолжать.
@@ -61,11 +76,11 @@ export function CabinetProvider({ user, children }) {
     [selectCourse, refreshCourses],
   );
 
-  // Только награды: алмазы, задания, серия и достижения. Прогресс курсов не изменился
+  // Только награды: алмазы, задания, серия, достижения и лига. Прогресс курсов не изменился
   const refreshRewards = useCallback(() => {
-    checkAchievements(); // сервер выдаёт их в фоне, уже после ответа, поэтому спросим чуть позже
+    refreshLater();
     return Promise.all([refreshTasks(), refreshStreak(), refreshUser()]);
-  }, [refreshTasks, refreshStreak, checkAchievements, refreshUser]);
+  }, [refreshTasks, refreshStreak, refreshLater, refreshUser]);
 
   // После теста, урока или награды меняются и прогресс, и задания, и серия, и алмазы, и достижения
   const refresh = useCallback(
@@ -98,7 +113,7 @@ export function CabinetProvider({ user, children }) {
 
   return (
     <CabinetContext
-      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, removeCourse, refresh, refreshRewards, dialog, setDialog, toast, showToast, freshAchievements: fresh.data }}
+      value={{ user, courses, tasks, current, nextLevel, selectCourse, startCourse, removeCourse, refresh, refreshRewards, dialog, setDialog, toast, showToast, freshAchievements: fresh.data, league }}
     >
       {children}
     </CabinetContext>

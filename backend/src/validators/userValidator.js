@@ -15,6 +15,7 @@ export const updateProfileSchema = makeUpdateSchema(
       hero: z.enum(HEROES, `hero: ${HEROES.join(', ')}`),
       country,
       region,
+      isLeagueHidden: z.boolean('isLeagueHidden: true, false'),
       theme: z.enum(['light', 'dark'], 'theme: light, dark'),
       // Список языков знает фронтенд: новый язык не должен требовать правок на сервере
       language: z.string('Укажите код языка').regex(/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/, 'language: код, например uz'),

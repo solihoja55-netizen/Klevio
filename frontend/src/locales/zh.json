@@ -1196,6 +1196,7 @@
       "tasks": "每日任务",
       "homework": "作业",
       "achievements": "成就",
+      "league": "联赛",
       "chess": "国际象棋",
       "top": "排行榜",
       "shop": "商店",
@@ -1714,6 +1715,37 @@
       "language": "完整学完一门语言课程：“{level}”"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "青铜",
+      "silver": "白银",
+      "gold": "黄金",
+      "sapphire": "蓝宝石",
+      "ruby": "红宝石",
+      "emerald": "祖母绿",
+      "diamond": "钻石"
+    },
+    "current": "联赛：{name}",
+    "lead": "整周都来赚钻石，升入更高的联赛。",
+    "leftDays": "本周还剩 {days} 天 {hours} 小时",
+    "leftHours": "本周还剩 {hours} 小时 {minutes} 分钟",
+    "week": "新的一周从塔什干时间周一 00:00 开始。",
+    "up": "升级区",
+    "stay": "留在本联赛",
+    "down": "降级区",
+    "rules": "前 {up} 名升级，最后 {down} 名降级。",
+    "prize": "第{place}名：{diamonds}",
+    "waitingTitle": "本周你还没有进入小组",
+    "waitingText": "完成一节课或一次测验、解一道题或复习单词，就能进入榜单。",
+    "last": "上周：第{place}名",
+    "lastUp": "你升级了！你的联赛：{name}",
+    "lastStay": "你留在了原联赛：{name}",
+    "lastDown": "你降级了。你的联赛：{name}",
+    "hidden": "你没有参加联赛。可以在个人资料中重新加入。",
+    "staff": "只有学员可以参加联赛。",
+    "hide": "不参加联赛",
+    "hideText": "你不会出现在榜单中，你的联赛会保留。"
+  },
   "profile": {
     "balance": "余额：{count}",
     "earned": "累计获得：{count}",
@@ -1741,7 +1773,8 @@
       "streakFreeze": "连续学习冻结卡",
       "review": "复习单词",
       "practice": "做练习题",
-      "achievement": "成就"
+      "achievement": "成就",
+      "league": "联赛奖励"
     },
     "reasonsWithTitle": {
       "test": "测验：{title}",

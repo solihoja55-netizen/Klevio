@@ -1204,6 +1204,7 @@
       "tasks": "Zadania dnia",
       "homework": "Prace domowe",
       "achievements": "Osiągnięcia",
+      "league": "Liga",
       "chess": "Szachy",
       "top": "Ranking",
       "shop": "Sklep",
@@ -1726,6 +1727,37 @@
       "language": "Ukończ cały kurs językowy: „{level}”"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Brąz",
+      "silver": "Srebro",
+      "gold": "Złoto",
+      "sapphire": "Szafir",
+      "ruby": "Rubin",
+      "emerald": "Szmaragd",
+      "diamond": "Diament"
+    },
+    "current": "Liga: {name}",
+    "lead": "Zdobywaj diamenty przez cały tydzień i awansuj do wyższej ligi.",
+    "leftDays": "Do końca tygodnia: {days} d. {hours} godz.",
+    "leftHours": "Do końca tygodnia: {hours} godz. {minutes} min",
+    "week": "Nowy tydzień zaczyna się w poniedziałek o 00:00 czasu taszkenckiego.",
+    "up": "Awansują",
+    "stay": "Zostają w lidze",
+    "down": "Spadają",
+    "rules": "Awansuje pierwszych {up}, spada ostatnich {down}.",
+    "prize": "Miejsce {place}: {diamonds}",
+    "waitingTitle": "W tym tygodniu nie masz jeszcze grupy",
+    "waitingText": "Ukończ lekcję lub test, rozwiąż zadanie albo powtórz słowa, a trafisz do tabeli.",
+    "last": "Poprzedni tydzień: miejsce {place}",
+    "lastUp": "Awans! Twoja liga: {name}",
+    "lastStay": "Zostajesz w swojej lidze: {name}",
+    "lastDown": "Spadek. Twoja liga: {name}",
+    "hidden": "Nie bierzesz udziału w ligach. Wrócić możesz w profilu.",
+    "staff": "W ligach biorą udział tylko uczniowie.",
+    "hide": "Nie brać udziału w ligach",
+    "hideText": "Nie będzie cię w tabeli, a twoja liga zostanie zachowana."
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Razem zdobyto: {count}",
@@ -1753,7 +1785,8 @@
       "streakFreeze": "Zamrożenie serii",
       "review": "Powtórka słów",
       "practice": "Rozwiązywanie zadań",
-      "achievement": "Osiągnięcie"
+      "achievement": "Osiągnięcie",
+      "league": "Nagroda w lidze"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

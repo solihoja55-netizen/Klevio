@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { BestAchievements } from '@/components/achievements/BestAchievements';
 import { MyCourses } from '@/components/cabinet/CourseDialog';
 import { LocaleButton } from '@/components/layout/LocaleButton';
+import { LeagueToggle } from '@/components/league/LeagueToggle';
 import { Button } from '@/components/ui/Button';
 import { Diamond } from '@/components/ui/Diamond';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -52,6 +53,12 @@ export function ProfileView() {
         <h2>{t.data}</h2>
         <ProfileForm />
       </section>
+      {user.role === 'user' && (
+        <section>
+          <h2>{ui.cabinet.nav.league}</h2>
+          <LeagueToggle />
+        </section>
+      )}
       <section>
         <h2>{t.history}</h2>
         {/* key: алмазов стало больше или меньше, значит, в истории новая строка */}

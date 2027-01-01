@@ -1200,6 +1200,7 @@
       "tasks": "Günün görevleri",
       "homework": "Ödevler",
       "achievements": "Başarılar",
+      "league": "Lig",
       "chess": "Satranç",
       "top": "Sıralama",
       "shop": "Mağaza",
@@ -1720,6 +1721,37 @@
       "language": "Bir dil kursunu tamamen bitirme: “{level}”"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bronz",
+      "silver": "Gümüş",
+      "gold": "Altın",
+      "sapphire": "Safir",
+      "ruby": "Yakut",
+      "emerald": "Zümrüt",
+      "diamond": "Elmas"
+    },
+    "current": "Lig: {name}",
+    "lead": "Hafta boyunca elmas kazanın ve daha üst bir lige çıkın.",
+    "leftDays": "Haftanın bitmesine {days} gün {hours} sa",
+    "leftHours": "Haftanın bitmesine {hours} sa {minutes} dk",
+    "week": "Yeni hafta pazartesi günü Taşkent saatiyle 00:00’da başlar.",
+    "up": "Üst lige çıkanlar",
+    "stay": "Ligde kalanlar",
+    "down": "Alt lige düşenler",
+    "rules": "İlk {up} kişi yükselir, son {down} kişi düşer.",
+    "prize": "{place}. sıra: {diamonds}",
+    "waitingTitle": "Bu hafta henüz bir grupta değilsiniz",
+    "waitingText": "Bir ders veya test tamamlayın, soru çözün ya da kelimeleri tekrarlayın; tabloya girersiniz.",
+    "last": "Geçen hafta: {place}. sıra",
+    "lastUp": "Yükseldiniz! Liginiz: {name}",
+    "lastStay": "Liginizde kaldınız: {name}",
+    "lastDown": "Düştünüz. Liginiz: {name}",
+    "hidden": "Liglere katılmıyorsunuz. Profilden geri dönebilirsiniz.",
+    "staff": "Liglere yalnızca öğrenciler katılır.",
+    "hide": "Liglere katılma",
+    "hideText": "Tabloda görünmezsiniz, liginiz ise korunur."
+  },
   "profile": {
     "balance": "Bakiye: {count}",
     "earned": "Toplam kazanılan: {count}",
@@ -1747,7 +1779,8 @@
       "streakFreeze": "Seri dondurma",
       "review": "Kelime tekrarı",
       "practice": "Soru çözme",
-      "achievement": "Başarı"
+      "achievement": "Başarı",
+      "league": "Lig ödülü"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

@@ -1200,6 +1200,7 @@
       "tasks": "Tareas del día",
       "homework": "Deberes",
       "achievements": "Logros",
+      "league": "Liga",
       "chess": "Ajedrez",
       "top": "Clasificación",
       "shop": "Tienda",
@@ -1720,6 +1721,37 @@
       "language": "Terminar un curso de idioma entero: «{level}»"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bronce",
+      "silver": "Plata",
+      "gold": "Oro",
+      "sapphire": "Zafiro",
+      "ruby": "Rubí",
+      "emerald": "Esmeralda",
+      "diamond": "Diamante"
+    },
+    "current": "Liga: {name}",
+    "lead": "Gana diamantes toda la semana y sube a una liga superior.",
+    "leftDays": "La semana termina en {days} d {hours} h",
+    "leftHours": "La semana termina en {hours} h {minutes} min",
+    "week": "La nueva semana empieza el lunes a las 00:00, hora de Taskent.",
+    "up": "Suben de liga",
+    "stay": "Se quedan en la liga",
+    "down": "Bajan de liga",
+    "rules": "Suben los {up} primeros, bajan los {down} últimos.",
+    "prize": "Puesto {place}: {diamonds}",
+    "waitingTitle": "Esta semana aún no estás en un grupo",
+    "waitingText": "Completa una lección o un test, resuelve un problema o repasa palabras y entrarás en la tabla.",
+    "last": "La semana pasada: puesto {place}",
+    "lastUp": "¡Has subido! Tu liga: {name}",
+    "lastStay": "Sigues en tu liga: {name}",
+    "lastDown": "Has bajado. Tu liga: {name}",
+    "hidden": "No participas en las ligas. Puedes volver desde tu perfil.",
+    "staff": "En las ligas solo participan los alumnos.",
+    "hide": "No participar en las ligas",
+    "hideText": "No aparecerás en la tabla y tu liga se conservará."
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Ganados en total: {count}",
@@ -1747,7 +1779,8 @@
       "streakFreeze": "Congelador de racha",
       "review": "Repaso de palabras",
       "practice": "Resolver problemas",
-      "achievement": "Logro"
+      "achievement": "Logro",
+      "league": "Premio de la liga"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

@@ -3,6 +3,7 @@ import * as achievementController from '../controllers/achievementController.js'
 import * as activityController from '../controllers/activityController.js';
 import * as assignmentController from '../controllers/assignmentController.js';
 import * as favoriteController from '../controllers/favoriteController.js';
+import * as leagueController from '../controllers/leagueController.js';
 import * as noteController from '../controllers/noteController.js';
 import * as progressController from '../controllers/progressController.js';
 import * as rewardController from '../controllers/rewardController.js';
@@ -35,6 +36,7 @@ router.get('/me/achievements', requireAuth, achievementController.list);
 // Новые, о которых сайт ещё не сообщил
 router.get('/me/achievements/new', requireAuth, achievementController.listUnseen);
 router.post('/me/achievements/seen', requireAuth, validateBody(seenSchema), achievementController.markSeen);
+router.get('/me/league', requireAuth, leagueController.getMine);
 // Сигнал «вкладка открыта», раз в минуту
 router.post('/me/activity', requireAuth, activityController.signal);
 

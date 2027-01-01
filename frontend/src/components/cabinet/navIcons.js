@@ -68,6 +68,14 @@ export const NAV_ICONS = {
       <path d="M16 7l1.700 3.500 3.800.5-2.800 2.600.7 3.800-3.400-1.800-3.400 1.800.7-3.800-2.800-2.600 3.800-.5z" fill="#fff" />
     </>
   ),
+  league: (
+    <>
+      <path d="M16 2l12 4v10c0 8-5 12-12 15C9 28 4 24 4 16V6z" fill="#35bfe6" />
+      <path d="M16 2l12 4v10c0 8-5 12-12 15z" fill="#1f9cc4" />
+      <path d="M11 10h10l4 5-9 10-9-10z" fill="#fff" />
+      <path d="M7 15h18l-9 10z" fill="#bfeefb" />
+    </>
+  ),
   top: (
     <>
       <path d="M3 29V17h8v12z" fill="#cdd8ea" />

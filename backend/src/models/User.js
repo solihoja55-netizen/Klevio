@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { LEAGUES } from '../config/leagues.js';
 import { ITEM_TYPES } from './ShopItem.js';
 
 const { Schema } = mongoose;
@@ -93,6 +94,10 @@ const userSchema = new Schema(
     // null — ещё не считали
     solvedTasks: { type: Number, default: null },
 
+    // Недельная лига, ключ из config/leagues.js. Меняет её только leagueService по итогам недели
+    league: { type: String, default: LEAGUES[0].key },
+    isLeagueHidden: { type: Boolean, default: false }, // ученик не участвует в лигах
+
     lastSeenAt: { type: Date, default: null }, // последний сигнал с сайта, ставит activityService
 
     theme: { type: String, enum: ['light', 'dark'], default: 'light' },
@@ -117,6 +122,7 @@ const userSchema = new Schema(
         delete json.lastSeenAt;
         delete json.achievementsSince;
         delete json.solvedTasks;
+        delete json.league; // итоги недели могли ещё не подвести, лигу отдаёт leagueService
         delete json.streak; // пропущенные дни здесь не учтены, серию отдаёт streakService
         return json;
       },

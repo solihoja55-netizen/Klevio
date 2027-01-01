@@ -1200,6 +1200,7 @@
       "tasks": "Attività del giorno",
       "homework": "Compiti",
       "achievements": "Traguardi",
+      "league": "Lega",
       "chess": "Scacchi",
       "top": "Classifica",
       "shop": "Negozio",
@@ -1720,6 +1721,37 @@
       "language": "Finire un intero corso di lingua: «{level}»"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bronzo",
+      "silver": "Argento",
+      "gold": "Oro",
+      "sapphire": "Zaffiro",
+      "ruby": "Rubino",
+      "emerald": "Smeraldo",
+      "diamond": "Diamante"
+    },
+    "current": "Lega: {name}",
+    "lead": "Guadagna diamanti tutta la settimana e sali in una lega superiore.",
+    "leftDays": "La settimana finisce tra {days} g {hours} h",
+    "leftHours": "La settimana finisce tra {hours} h {minutes} min",
+    "week": "La nuova settimana inizia lunedì alle 00:00, ora di Tashkent.",
+    "up": "Salgono di lega",
+    "stay": "Restano nella lega",
+    "down": "Scendono di lega",
+    "rules": "Salgono i primi {up}, scendono gli ultimi {down}.",
+    "prize": "Posto {place}: {diamonds}",
+    "waitingTitle": "Questa settimana non sei ancora in un gruppo",
+    "waitingText": "Completa una lezione o un test, risolvi un problema o ripassa le parole ed entrerai nella tabella.",
+    "last": "Settimana scorsa: posto {place}",
+    "lastUp": "Sei in una lega superiore! La tua lega: {name}",
+    "lastStay": "Resti nella tua lega: {name}",
+    "lastDown": "Sei in una lega inferiore. La tua lega: {name}",
+    "hidden": "Non partecipi alle leghe. Puoi tornare dal profilo.",
+    "staff": "Alle leghe partecipano solo gli studenti.",
+    "hide": "Non partecipare alle leghe",
+    "hideText": "Non sarai nella tabella e la tua lega verrà conservata."
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Guadagnati in tutto: {count}",
@@ -1747,7 +1779,8 @@
       "streakFreeze": "Congelamento della serie",
       "review": "Ripasso delle parole",
       "practice": "Soluzione di problemi",
-      "achievement": "Traguardo"
+      "achievement": "Traguardo",
+      "league": "Premio della lega"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

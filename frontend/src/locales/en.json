@@ -1200,6 +1200,7 @@
       "tasks": "Daily tasks",
       "homework": "Homework",
       "achievements": "Achievements",
+      "league": "League",
       "chess": "Chess",
       "top": "Leaderboard",
       "shop": "Shop",
@@ -1720,6 +1721,37 @@
       "language": "Finish a whole language course: “{level}”"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold",
+      "sapphire": "Sapphire",
+      "ruby": "Ruby",
+      "emerald": "Emerald",
+      "diamond": "Diamond"
+    },
+    "current": "League: {name}",
+    "lead": "Earn diamonds all week and climb to a higher league.",
+    "leftDays": "Week ends in {days} d {hours} h",
+    "leftHours": "Week ends in {hours} h {minutes} min",
+    "week": "A new week starts on Monday at 00:00 Tashkent time.",
+    "up": "Moving up",
+    "stay": "Staying",
+    "down": "Moving down",
+    "rules": "The top {up} move up, the bottom {down} move down.",
+    "prize": "Place {place}: {diamonds}",
+    "waitingTitle": "You are not in a group this week yet",
+    "waitingText": "Complete a lesson or a test, solve a problem or review words to join the table.",
+    "last": "Last week: place {place}",
+    "lastUp": "You moved up! Your league: {name}",
+    "lastStay": "You stayed in your league: {name}",
+    "lastDown": "You moved down. Your league: {name}",
+    "hidden": "You are not taking part in leagues. You can come back in your profile.",
+    "staff": "Only students take part in leagues.",
+    "hide": "Do not take part in leagues",
+    "hideText": "You will not be in the table, and your league will be kept."
+  },
   "profile": {
     "balance": "Balance: {count}",
     "earned": "Earned in total: {count}",
@@ -1747,7 +1779,8 @@
       "streakFreeze": "Streak freeze",
       "review": "Word review",
       "practice": "Solving problems",
-      "achievement": "Achievement"
+      "achievement": "Achievement",
+      "league": "League prize"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
