@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Skakmat dalam satu langkah",
-      "text": "Giliran putih. Benteng sudah dipilih, tekan kotak tujuannya.",
-      "board": "Papan catur",
-      "hint": "Petunjuk: raja hitam terhalang pionnya sendiri.",
-      "mate": "Skakmat! Raja tidak bisa kabur: pionnya sendiri menutup jalan.",
-      "rook": "Ini bentengmu. Sekarang tekan kotak tujuannya.",
-      "notMate": "Langkah itu bisa, tetapi bukan skakmat.",
-      "blocked": "Jalan benteng tertutup rajamu sendiri.",
-      "notStraight": "Benteng hanya berjalan lurus.",
-      "pieces": {
-        "whiteKing": "raja putih",
-        "whiteRook": "benteng putih",
-        "whitePawn": "pion putih",
-        "blackKing": "raja hitam",
-        "blackPawn": "pion hitam"
-      }
+      "title": "Skakmat dalam satu langkah"
     },
     "tryOn": {
       "title": "Coba bingkai dan latar",
@@ -1317,12 +1302,6 @@
     },
     "toAdmin": "Panel admin",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Pelajaran",
-        "bot": "Lawan komputer",
-        "friend": "Berdua",
-        "puzzles": "Soal"
-      },
       "titles": {
         "bot": "Main lawan komputer",
         "friend": "Main berdua",
@@ -1333,7 +1312,8 @@
         "Untuk pemula",
         "Mudah",
         "Sedang",
-        "Sulit"
+        "Sulit",
+        "Sangat sulit"
       ],
       "side": "Kamu bermain",
       "sides": {
@@ -1397,12 +1377,7 @@
       "resignTitle": "Menyerah?",
       "resignText": "Permainan akan berakhir dengan kekalahan.",
       "newGame": "Permainan baru",
-      "promotion": "Pion diubah menjadi apa?",
-      "puzzle": "Soal {number} dari {total}",
-      "nextPuzzle": "Soal berikutnya",
-      "training": "Latihan tanpa berlian. Putih skakmat dalam satu langkah.",
-      "puzzleSolved": "Skakmat! Langkah hebat.",
-      "puzzleHint": "Bidak yang melangkah: {piece}."
+      "promotion": "Pion diubah menjadi apa?"
     }
   },
   "quests": {
@@ -1436,7 +1411,8 @@
       "lessonsIt": "Selesaikan pelajaran pemrograman dan TI: {count}",
       "review": "Ulangi kata: {count}",
       "reviewCourse": "Ulangi kata dari kursus ini: {count}",
-      "practice": "Jawab soal dengan benar di “Soal lagi”: {count}"
+      "practice": "Jawab soal dengan benar di “Soal lagi”: {count}",
+      "chess": "Pecahkan soal catur: {count}"
     }
   },
   "streak": {
@@ -1677,6 +1653,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Rating",
+    "playBot": "Main melawan komputer",
+    "stats": {
+      "title": "Statistik",
+      "solved": "Soal terpecahkan",
+      "accuracy": "Akurasi",
+      "best": "Rating terbaik",
+      "wins": "Kemenangan"
+    },
+    "winsLeft": "Sisa kemenangan berhadiah berlian hari ini: {count}",
+    "history": "Partai terakhir",
+    "noGames": "Partai Anda melawan komputer akan muncul di sini.",
+    "outcomes": {
+      "win": "Menang",
+      "loss": "Kalah",
+      "draw": "Remis"
+    },
+    "find": "Temukan langkah terbaik.",
+    "right": "Benar! Lanjutkan.",
+    "solved": "Soal terpecahkan!",
+    "wrong": "Salah. Lihat solusi yang benar.",
+    "taskRating": "Rating soal: {rating}",
+    "saving": "Menyimpan partai…",
+    "saved": "Partai tersimpan.",
+    "themes": {
+      "mateIn1": "Mat dalam 1 langkah",
+      "mateIn2": "Mat dalam 2 langkah",
+      "mateIn3": "Mat dalam 3 langkah",
+      "backRankMate": "Mat baris belakang",
+      "smotheredMate": "Mat tercekik",
+      "fork": "Garpu",
+      "pin": "Ikatan",
+      "skewer": "Tusuk sate",
+      "discoveredAttack": "Serangan terbuka",
+      "deflection": "Pengalihan",
+      "attraction": "Pemikatan",
+      "sacrifice": "Pengorbanan",
+      "hangingPiece": "Bidak tanpa pelindung",
+      "trappedPiece": "Bidak terperangkap",
+      "promotion": "Promosi pion"
+    }
+  },
   "achievements": {
     "lead": "Teruslah belajar, lencana akan datang sendiri bersama berlian.",
     "received": "Diraih {count} dari {total}",
@@ -1699,6 +1718,9 @@
       "practice": "Soal",
       "quests": "Tugas dan misi",
       "control": "Tes kontrol",
+      "chessWins": "Kemenangan catur",
+      "chessLevel": "Lawan kuat",
+      "chessRating": "Rating catur",
       "categories": "Bagian berbeda",
       "language": "Bahasa"
     },
@@ -1711,6 +1733,9 @@
       "practice": "Kerjakan soal latihan dengan benar: {count}",
       "quests": "Selesaikan tugas harian dan misi kursus: {count}",
       "control": "Lulus tes kontrol dan tes akhir: {count}",
+      "chessWins": "Kalahkan komputer dalam catur: {count}",
+      "chessLevel": "Kalahkan komputer level {count} dalam catur",
+      "chessRating": "Capai rating soal catur sebesar {count}",
       "categories": "Selesaikan pelajaran di bagian katalog yang berbeda: {count}",
       "language": "Tamatkan satu kursus bahasa: “{level}”"
     }
@@ -1774,6 +1799,8 @@
       "streakFreeze": "Pembekuan rentetan",
       "review": "Pengulangan kata",
       "practice": "Mengerjakan soal",
+      "chess": "Soal catur",
+      "chessWin": "Kemenangan catur atas komputer",
       "achievement": "Pencapaian",
       "league": "Hadiah liga"
     },
@@ -1866,6 +1893,9 @@
     "TEST_REQUIRED": "Untuk menyelesaikan pelajaran ini, luluskan tesnya",
     "PUZZLE_CHANGED": "Hari baru dimulai dan soalnya berganti",
     "PUZZLE_ALREADY_SOLVED": "Kamu sudah memecahkan soal hari ini",
+    "CHESS_NO_PUZZLES": "Belum ada soal catur",
+    "CHESS_PUZZLE_CHANGED": "Soal sudah berganti, muat ulang halaman",
+    "CHESS_GAME_WRONG": "Partai tidak dapat disimpan: ada kesalahan di dalamnya",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Hadiah hari ini sudah diambil",

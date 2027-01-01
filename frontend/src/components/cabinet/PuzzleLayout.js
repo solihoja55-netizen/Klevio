@@ -1,15 +1,16 @@
 import { Character } from '@/components/character/Character';
 import styles from './ChessView.module.css';
 
-// Доска, а рядом Гамбит с пояснением. children — что показать под его словами
-export function PuzzleLayout({ board, isSolved, message, children }) {
+// Доска, а рядом Гамбит с пояснением. children — что показать под его словами,
+// state — настроение: win, sad. Без него он спокоен
+export function PuzzleLayout({ board, state, message, children }) {
   return (
     <div className={styles.columns}>
       {board}
       <div className={styles.side}>
         <Character
           hero="queen"
-          state={isSolved ? 'win' : 'idle'}
+          state={state || 'idle'}
           className={styles.hero}
           decorative
         />

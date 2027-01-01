@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Dai matto in una mossa",
-      "text": "Muove il bianco. La torre è già scelta: premi la casella in cui andrà.",
-      "board": "Scacchiera",
-      "hint": "Suggerimento: il re nero è ostacolato dai suoi stessi pedoni.",
-      "mate": "Matto! Il re non può scappare: i suoi pedoni gli chiudono la strada.",
-      "rook": "Questa è la tua torre. Ora premi la casella di arrivo.",
-      "notMate": "Questa mossa è possibile, ma non è matto.",
-      "blocked": "Il tuo re chiude la strada alla torre.",
-      "notStraight": "La torre si muove solo in linea retta.",
-      "pieces": {
-        "whiteKing": "re bianco",
-        "whiteRook": "torre bianca",
-        "whitePawn": "pedone bianco",
-        "blackKing": "re nero",
-        "blackPawn": "pedone nero"
-      }
+      "title": "Dai matto in una mossa"
     },
     "tryOn": {
       "title": "Prova una cornice e uno sfondo",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Pannello di amministrazione",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Lezioni",
-        "bot": "Contro il computer",
-        "friend": "In due",
-        "puzzles": "Problemi"
-      },
       "titles": {
         "bot": "Partita contro il computer",
         "friend": "Partita in due",
@@ -1338,7 +1317,8 @@
         "Per principianti",
         "Facile",
         "Medio",
-        "Difficile"
+        "Difficile",
+        "Molto difficile"
       ],
       "side": "Giochi con",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Abbandonare?",
       "resignText": "La partita finirà con una sconfitta.",
       "newGame": "Nuova partita",
-      "promotion": "In quale pezzo trasformare il pedone?",
-      "puzzle": "Problema {number} di {total}",
-      "nextPuzzle": "Problema successivo",
-      "training": "Allenamento senza diamanti. Il bianco dà matto in una mossa.",
-      "puzzleSolved": "Matto! Ottima mossa.",
-      "puzzleHint": "Pezzo da muovere: {piece}."
+      "promotion": "In quale pezzo trasformare il pedone?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Completa lezioni di programmazione e informatica: {count}",
       "review": "Ripassare parole: {count}",
       "reviewCourse": "Ripassare parole di questo corso: {count}",
-      "practice": "Risolvere bene i problemi in «Altri problemi»: {count}"
+      "practice": "Risolvere bene i problemi in «Altri problemi»: {count}",
+      "chess": "Risolvere problemi di scacchi: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Punteggio",
+    "playBot": "Gioca contro il computer",
+    "stats": {
+      "title": "Statistiche",
+      "solved": "Problemi risolti",
+      "accuracy": "Precisione",
+      "best": "Miglior punteggio",
+      "wins": "Vittorie"
+    },
+    "winsLeft": "Vittorie con diamanti rimaste oggi: {count}",
+    "history": "Ultime partite",
+    "noGames": "Qui appariranno le sue partite contro il computer.",
+    "outcomes": {
+      "win": "Vittoria",
+      "loss": "Sconfitta",
+      "draw": "Patta"
+    },
+    "find": "Trovi la mossa migliore.",
+    "right": "Giusto! Continui.",
+    "solved": "Problema risolto!",
+    "wrong": "Sbagliato. Guardi la soluzione corretta.",
+    "taskRating": "Punteggio del problema: {rating}",
+    "saving": "Salvataggio della partita…",
+    "saved": "Partita salvata.",
+    "themes": {
+      "mateIn1": "Matto in 1",
+      "mateIn2": "Matto in 2",
+      "mateIn3": "Matto in 3",
+      "backRankMate": "Matto del corridoio",
+      "smotheredMate": "Matto affogato",
+      "fork": "Forchetta",
+      "pin": "Inchiodatura",
+      "skewer": "Infilata",
+      "discoveredAttack": "Attacco di scoperta",
+      "deflection": "Deviazione",
+      "attraction": "Adescamento",
+      "sacrifice": "Sacrificio",
+      "hangingPiece": "Pezzo indifeso",
+      "trappedPiece": "Pezzo intrappolato",
+      "promotion": "Promozione"
+    }
+  },
   "achievements": {
     "lead": "Studia, e i distintivi arriveranno da soli insieme ai diamanti.",
     "received": "Ottenuti {count} di {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Problemi",
       "quests": "Compiti e missioni",
       "control": "Verifiche",
+      "chessWins": "Vittorie a scacchi",
+      "chessLevel": "Avversario forte",
+      "chessRating": "Punteggio di scacchi",
       "categories": "Sezioni diverse",
       "language": "Lingue"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Risolvere bene problemi nell’allenamento: {count}",
       "quests": "Completare compiti del giorno e missioni dei corsi: {count}",
       "control": "Superare verifiche e test finali: {count}",
+      "chessWins": "Battere il computer a scacchi: {count}",
+      "chessLevel": "Battere a scacchi il computer di livello {count}",
+      "chessRating": "Raggiungere un punteggio nei problemi di scacchi di {count}",
       "categories": "Completare lezioni in sezioni diverse del catalogo: {count}",
       "language": "Finire un intero corso di lingua: «{level}»"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Congelamento della serie",
       "review": "Ripasso delle parole",
       "practice": "Soluzione di problemi",
+      "chess": "Problemi di scacchi",
+      "chessWin": "Vittoria a scacchi contro il computer",
       "achievement": "Traguardo",
       "league": "Premio della lega"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Per completare questa lezione, supera il test",
     "PUZZLE_CHANGED": "È iniziato un nuovo giorno e il problema è cambiato",
     "PUZZLE_ALREADY_SOLVED": "Oggi hai già risolto il problema",
+    "CHESS_NO_PUZZLES": "Non ci sono ancora problemi di scacchi",
+    "CHESS_PUZZLE_CHANGED": "Il problema è cambiato, aggiorni la pagina",
+    "CHESS_GAME_WRONG": "Impossibile salvare la partita: contiene un errore",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Oggi hai già ritirato il premio",

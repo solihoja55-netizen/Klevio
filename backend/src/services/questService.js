@@ -8,6 +8,9 @@ import {
   QUEST_REWARDS,
 } from '../config/quests.js';
 import { Category } from '../models/Category.js';
+import { ChessAttempt } from '../models/ChessAttempt.js';
+import { ChessProfile } from '../models/ChessProfile.js';
+import { ChessPuzzle } from '../models/ChessPuzzle.js';
 import { Course } from '../models/Course.js';
 import { Lesson } from '../models/Lesson.js';
 import { PracticeAnswer } from '../models/PracticeAnswer.js';
@@ -45,17 +48,17 @@ const FIRST_LESSON = { upcoming: [{ questions: 5, words: 0, isControl: false }],
 // ——— Из чего выбираем ———
 
 // Начатые курсы и их настоящие уроки. courseId: только этот курс.
-// Возвращает [{ course, upcoming, done, dueWords, hasPractice }], уроки описаны в utils/questTemplates.js
+// Возвращает [{ course, upcoming, done, dueWords, hasPractice, hasChess }], уроки описаны в utils/questTemplates.js
 async function loadCourses(userId, courseId) {
   const progresses = await Progress.find({ userId, removedAt: null, ...(courseId && { courseId }) });
   const ids = progresses.map((progress) => progress.courseId);
   const today = await getStudentDay(userId, new Date());
-  const [courses, lessons, best, dueCards] = await Promise.all([
+  const [courses, lessons, best, dueCards, hasPuzzles] = await Promise.all([
     Course.find({
       _id: mongoose.trusted({ $in: ids }),
       status: 'published',
       ...onlyStudentCourses(),
-    }).select('categoryId title'),
+    }).select('categoryId title track'),
     Lesson.find({ courseId: mongoose.trusted({ $in: ids }) })
       .select('courseId title isArchived practice words.word')
       .sort({ order: 1, _id: 1 }),
@@ -68,6 +71,7 @@ async function loadCourses(userId, courseId) {
       courseId: mongoose.trusted({ $in: ids }),
       dueDay: mongoose.trusted({ $ne: null, $lte: today }),
     }).select('courseId word'),
+    ChessPuzzle.exists({}),
   ]);
   const tests = await Test.aggregate([
     { $match: { lessonId: { $in: lessons.map(({ _id }) => _id) } } },
@@ -98,6 +102,7 @@ async function loadCourses(userId, courseId) {
       done: current.filter(isDone).map(describe),
       dueWords: dueCards.filter((card) => card.courseId.equals(course._id) && words.has(card.word)).length,
       hasPractice: open.some((lesson) => getPracticeTopics(lesson, course).length > 0),
+      hasChess: course.track === 'chess' && Boolean(hasPuzzles),
     };
   });
 }
@@ -126,7 +131,7 @@ const COURSE_BASE = {
 const baseOf = ({ kind }) => COURSE_BASE[kind] ?? kind;
 
 // Превращает шаблон в задание или возвращает null, если сегодня его не выполнить
-function makeDailyQuest(template, { courses, streak, hasNewCategory, knownCategories }) {
+function makeDailyQuest(template, { courses, streak, hasNewCategory, knownCategories, hasChess }) {
   const { kind, target } = template;
   if (kind === 'streak') {
     // Сегодня уже засчитан — продлевать нечего
@@ -145,6 +150,9 @@ function makeDailyQuest(template, { courses, streak, hasNewCategory, knownCatego
     const dueWords = courses.reduce((total, item) => total + item.dueWords, 0);
     return dueWords >= target ? template : null;
   }
+  if (kind === 'chess') {
+    return hasChess ? template : null;
+  }
   const base = COURSE_BASE[kind];
   if (base) {
     const found = shuffle(courses).find((item) => isPossible({ kind: base, target }, item));
@@ -160,11 +168,12 @@ function makeDailyQuest(template, { courses, streak, hasNewCategory, knownCatego
 }
 
 async function chooseDailyQuests(userId, day, recent) {
-  const [courses, level, streak, knownCategories] = await Promise.all([
+  const [courses, level, streak, knownCategories, isChessPlayer] = await Promise.all([
     loadCourses(userId),
     getLevel(userId),
     getStreakOn(userId, day),
     findKnownCategories(userId),
+    ChessProfile.exists({ userId, tried: mongoose.trusted({ $gt: 0 }) }),
   ]);
   const hasNewCategory = Boolean(
     await Course.exists({
@@ -173,7 +182,9 @@ async function chooseDailyQuests(userId, day, recent) {
       ...onlyStudentCourses(),
     }),
   );
-  const context = { courses, streak, hasNewCategory, knownCategories };
+  // Шахматы предлагаем только тем, кто уже решал задачи или учит шахматы
+  const hasChess = Boolean(isChessPlayer) || courses.some((item) => item.hasChess);
+  const context = { courses, streak, hasNewCategory, knownCategories, hasChess };
   let possible = DAILY_TEMPLATES.map((item) => makeDailyQuest(item, context)).filter(Boolean);
 
   const recentIds = recent.flatMap(({ quests }) => quests.map(({ template }) => template));
@@ -268,16 +279,17 @@ async function getSet(userId, courseId, timeZone) {
 }
 
 // Что ученик сделал за день этого набора: занятия из журнала, повторённые слова,
-// решённые задачи и засчитан ли день в серию
+// решённые задачи, в том числе шахматные, и засчитан ли день в серию
 async function findStudy(set) {
   const inDay = mongoose.trusted({ $gte: set.startsAt, $lt: set.endsAt });
-  const [events, { isCounted }, reviewed, solved] = await Promise.all([
+  const [events, { isCounted }, reviewed, solved, chessSolved] = await Promise.all([
     StudyEvent.find({ userId: set.userId, at: inDay }),
     getStreakOn(set.userId, set.day),
     WordCard.find({ userId: set.userId, reviewedAt: inDay }).select('courseId'),
     PracticeAnswer.find({ userId: set.userId, at: inDay }).select('courseId'),
+    ChessAttempt.countDocuments({ userId: set.userId, isSolved: true, at: inDay }),
   ]);
-  return { events, isDayCounted: isCounted, reviewed, solved };
+  return { events, isDayCounted: isCounted, reviewed, solved, chessSolved };
 }
 
 function hasUnpaid(set, study) {

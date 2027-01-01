@@ -12,12 +12,14 @@ import { payQuests } from './questService.js';
 const MAX_TRIES = 3;
 export const ALL_KINDS = [...new Set(ACHIEVEMENTS.map(({ kind }) => kind))];
 
-// Какие группы могло сдвинуть занятие. Любое засчитывает день в серию и может выполнить задание
+// Какие группы могло сдвинуть занятие. Почти любое засчитывает день в серию и может выполнить задание
 const EVENT_KINDS = {
   lesson: [...LESSON_KINDS, 'streak', 'quests'],
   test: [...LESSON_KINDS, 'perfect', 'streak', 'quests'],
   practice: ['practice', 'streak', 'quests'],
   review: ['words', 'streak', 'quests'],
+  chessPuzzle: ['chessRating', 'streak', 'quests'],
+  chessGame: ['chessWins', 'chessLevel'],
 };
 
 // Какие значки ученик заслужил, но ещё не получил

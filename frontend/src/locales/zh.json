@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "一步将死",
-      "text": "白方走。车已经选好，请点击它要去的格子。",
-      "board": "国际象棋棋盘",
-      "hint": "提示：黑王被自己的兵挡住了。",
-      "mate": "将死！王无路可逃：自己的兵堵住了去路。",
-      "rook": "这是你的车。现在点击要走到的格子。",
-      "notMate": "可以这样走，但这不是将死。",
-      "blocked": "你自己的王挡住了车的路。",
-      "notStraight": "车只能走直线。",
-      "pieces": {
-        "whiteKing": "白王",
-        "whiteRook": "白车",
-        "whitePawn": "白兵",
-        "blackKing": "黑王",
-        "blackPawn": "黑兵"
-      }
+      "title": "一步将死"
     },
     "tryOn": {
       "title": "试试头像框和背景",
@@ -1317,12 +1302,6 @@
     },
     "toAdmin": "管理后台",
     "chessRoom": {
-      "tabs": {
-        "lessons": "课时",
-        "bot": "人机对弈",
-        "friend": "双人对弈",
-        "puzzles": "棋题"
-      },
       "titles": {
         "bot": "与电脑对弈",
         "friend": "双人对弈",
@@ -1333,7 +1312,8 @@
         "新手",
         "简单",
         "中等",
-        "困难"
+        "困难",
+        "非常难"
       ],
       "side": "你执",
       "sides": {
@@ -1397,12 +1377,7 @@
       "resignTitle": "要认输吗？",
       "resignText": "本局将以失败结束。",
       "newGame": "新的一局",
-      "promotion": "兵要升变为什么棋子？",
-      "puzzle": "第{number}题，共{total}题",
-      "nextPuzzle": "下一题",
-      "training": "练习没有钻石奖励。白方一步将死。",
-      "puzzleSolved": "将死！走得漂亮。",
-      "puzzleHint": "要走的棋子：{piece}。"
+      "promotion": "兵要升变为什么棋子？"
     }
   },
   "quests": {
@@ -1436,7 +1411,8 @@
       "lessonsIt": "完成编程和 IT 课节：{count}",
       "review": "复习单词：{count}",
       "reviewCourse": "复习本课程的单词：{count}",
-      "practice": "在“更多练习题”中答对题目：{count}"
+      "practice": "在“更多练习题”中答对题目：{count}",
+      "chess": "解国际象棋题目：{count}"
     }
   },
   "streak": {
@@ -1677,6 +1653,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "等级分",
+    "playBot": "与电脑对弈",
+    "stats": {
+      "title": "统计",
+      "solved": "已解题目",
+      "accuracy": "准确率",
+      "best": "最高等级分",
+      "wins": "胜局"
+    },
+    "winsLeft": "今天还可获得钻石的胜局：{count}",
+    "history": "最近的对局",
+    "noGames": "您与电脑的对局将显示在这里。",
+    "outcomes": {
+      "win": "胜",
+      "loss": "负",
+      "draw": "和棋"
+    },
+    "find": "请找出最佳着法。",
+    "right": "正确！请继续。",
+    "solved": "题目已解开！",
+    "wrong": "不正确。请看正确解法。",
+    "taskRating": "题目等级分：{rating}",
+    "saving": "正在保存对局…",
+    "saved": "对局已保存。",
+    "themes": {
+      "mateIn1": "一步杀",
+      "mateIn2": "两步杀",
+      "mateIn3": "三步杀",
+      "backRankMate": "底线杀",
+      "smotheredMate": "闷杀",
+      "fork": "捉双",
+      "pin": "牵制",
+      "skewer": "串击",
+      "discoveredAttack": "闪击",
+      "deflection": "引离",
+      "attraction": "引入",
+      "sacrifice": "弃子",
+      "hangingPiece": "无保护的棋子",
+      "trappedPiece": "被困的棋子",
+      "promotion": "兵的升变"
+    }
+  },
   "achievements": {
     "lead": "坚持学习，徽章会和钻石一起自动送达。",
     "received": "已获得 {count}/{total}",
@@ -1699,6 +1718,9 @@
       "practice": "练习题",
       "quests": "任务与挑战",
       "control": "阶段测验",
+      "chessWins": "国际象棋胜局",
+      "chessLevel": "强劲对手",
+      "chessRating": "国际象棋等级分",
       "categories": "不同分类",
       "language": "语言"
     },
@@ -1711,6 +1733,9 @@
       "practice": "在练习中答对题目：{count}",
       "quests": "完成每日任务和课程任务：{count}",
       "control": "通过阶段测验和期末测试：{count}",
+      "chessWins": "在国际象棋中战胜电脑：{count}",
+      "chessLevel": "在国际象棋中战胜 {count} 级电脑",
+      "chessRating": "国际象棋题目等级分达到 {count}",
       "categories": "在不同分类中学完课时：{count}",
       "language": "完整学完一门语言课程：“{level}”"
     }
@@ -1774,6 +1799,8 @@
       "streakFreeze": "连续学习冻结卡",
       "review": "复习单词",
       "practice": "做练习题",
+      "chess": "国际象棋题目",
+      "chessWin": "国际象棋战胜电脑",
       "achievement": "成就",
       "league": "联赛奖励"
     },
@@ -1866,6 +1893,9 @@
     "TEST_REQUIRED": "要完成这一课，请通过测验",
     "PUZZLE_CHANGED": "新的一天开始了，棋题已更换",
     "PUZZLE_ALREADY_SOLVED": "你今天已经解出棋题",
+    "CHESS_NO_PUZZLES": "暂时没有国际象棋题目",
+    "CHESS_PUZZLE_CHANGED": "题目已更换，请刷新页面",
+    "CHESS_GAME_WRONG": "无法保存对局：其中有错误",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "今天的奖励已经领取",

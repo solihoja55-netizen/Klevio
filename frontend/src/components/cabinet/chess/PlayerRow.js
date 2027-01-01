@@ -1,6 +1,6 @@
 import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
-import { SIGNS } from '@/components/lesson/ChessBoard';
+import { ChessPiece } from '@/components/chess/ChessPiece';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { BOTS } from '@/lib/chess/bot';
@@ -53,8 +53,9 @@ export function PlayerRow({ color, mode, party }) {
         <strong>{name}</strong>
         <div className={styles.captured}>
           {names && <span className="visually-hidden">{`${t.took}: ${names}`}</span>}
-          {/* \uFE0E: показать буквой, а не цветным эмодзи */}
-          <span aria-hidden="true">{pieces.map((kind) => `${SIGNS[kind]}\uFE0E`)}</span>
+          {pieces.map((kind, i) => (
+            <ChessPiece key={i} kind={kind} className={color === 'w' ? 'blackPiece' : 'whitePiece'} />
+          ))}
           {lead > 0 && <b>+{lead}</b>}
         </div>
       </div>

@@ -1,45 +1,34 @@
+'use client';
+
 import { useSearchParams } from 'next/navigation';
+import { BackLink } from '@/components/course/BackLink';
 import { useLocale } from '@/context/LocaleContext';
-import { usePageTitle } from '@/hooks/usePageTitle';
-import styles from './Chess.module.css';
+import { DailyPuzzle } from '../DailyPuzzle';
 import { ChessGame } from './ChessGame';
-import { ChessPuzzles } from './ChessPuzzles';
+import { ChessHome } from './ChessHome';
+import { ChessTrainer } from './ChessTrainer';
 
-const TABS = ['lessons', 'bot', 'friend', 'puzzles'];
-
-// «Учёба» в курсе шахмат: уроки, игра и задачи. children — лестница уроков.
-// Партии хранятся отдельно от вкладок (useChessGame), поэтому не сбрасываются, когда их меняют
-export function ChessRoom({ children }) {
+// Страница «Шахматы». Что открыто, хранится в адресе: ?tab=bot. Оно останется после обновления страницы.
+// Партия хранится отдельно (useChessGame), поэтому не пропадёт, если уйти и вернуться
+export function ChessRoom() {
   const { ui } = useLocale();
-  const t = ui.cabinet.chessRoom;
-  usePageTitle(ui.cabinet.nav.chess);
-  // Вкладка хранится в адресе: ?tab=bot. Она останется после обновления страницы
-  const wanted = useSearchParams().get('tab');
-  const tab = TABS.includes(wanted) ? wanted : TABS[0];
-
+  const t = ui.cabinet;
+  const tab = useSearchParams().get('tab');
+  const tabs = {
+    bot: { title: t.chessRoom.titles.bot, view: <ChessGame key="bot" mode="bot" /> },
+    friend: { title: t.chessRoom.titles.friend, view: <ChessGame key="friend" mode="friend" /> },
+    puzzles: { title: t.chessRoom.titles.puzzles, view: <ChessTrainer /> },
+    daily: { title: t.chess.title, view: <DailyPuzzle /> },
+  };
+  const found = Object.hasOwn(tabs, tab ?? '') && tabs[tab];
+  if (!found) {
+    return <ChessHome />;
+  }
   return (
     <>
-      <div className={styles.tabs} role="group" aria-label={ui.cabinet.nav.chess}>
-        {TABS.map((name) => (
-          <button
-            key={name}
-            type="button"
-            className={styles.tab}
-            aria-pressed={name === tab}
-            onClick={() => window.history.replaceState(null, '', `?tab=${name}`)}
-          >
-            {t.tabs[name]}
-          </button>
-        ))}
-      </div>
-      {tab === 'lessons' ? (
-        children
-      ) : (
-        <>
-          <h1 className="visually-hidden">{t.titles[tab]}</h1>
-          {tab === 'puzzles' ? <ChessPuzzles /> : <ChessGame key={tab} mode={tab} />}
-        </>
-      )}
+      <BackLink href="/learn/chess" text={t.nav.chess} />
+      <h1>{found.title}</h1>
+      {found.view}
     </>
   );
 }

@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Daj mata w jednym ruchu",
-      "text": "Ruch białych. Wieża jest już wybrana, naciśnij pole, na które pójdzie.",
-      "board": "Szachownica",
-      "hint": "Podpowiedź: czarnemu królowi przeszkadzają jego własne pionki.",
-      "mate": "Mat! Król nie może uciec: własne pionki zamknęły mu drogę.",
-      "rook": "To Twoja wieża. Teraz naciśnij pole, na które ma pójść.",
-      "notMate": "Taki ruch jest możliwy, ale to nie mat.",
-      "blocked": "Drogę wieży zamyka Twój król.",
-      "notStraight": "Wieża chodzi tylko po linii prostej.",
-      "pieces": {
-        "whiteKing": "biały król",
-        "whiteRook": "biała wieża",
-        "whitePawn": "biały pionek",
-        "blackKing": "czarny król",
-        "blackPawn": "czarny pionek"
-      }
+      "title": "Daj mata w jednym ruchu"
     },
     "tryOn": {
       "title": "Przymierz ramkę i tło",
@@ -1327,12 +1312,6 @@
     },
     "toAdmin": "Panel administratora",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Lekcje",
-        "bot": "Z komputerem",
-        "friend": "We dwoje",
-        "puzzles": "Zadania"
-      },
       "titles": {
         "bot": "Gra z komputerem",
         "friend": "Gra we dwoje",
@@ -1343,7 +1322,8 @@
         "Dla początkujących",
         "Łatwy",
         "Średni",
-        "Trudny"
+        "Trudny",
+        "Bardzo trudny"
       ],
       "side": "Grasz",
       "sides": {
@@ -1407,12 +1387,7 @@
       "resignTitle": "Poddać partię?",
       "resignText": "Partia zakończy się przegraną.",
       "newGame": "Nowa partia",
-      "promotion": "W jaką figurę zamienić pionka?",
-      "puzzle": "Zadanie {number} z {total}",
-      "nextPuzzle": "Następne zadanie",
-      "training": "Trening bez diamentów. Białe dają mata w jednym ruchu.",
-      "puzzleSolved": "Mat! Świetny ruch.",
-      "puzzleHint": "Ruch wykonuje {piece}."
+      "promotion": "W jaką figurę zamienić pionka?"
     }
   },
   "quests": {
@@ -1446,7 +1421,8 @@
       "lessonsIt": "Ukończ lekcje programowania i IT: {count}",
       "review": "Powtórzyć słowa: {count}",
       "reviewCourse": "Powtórzyć słowa z tego kursu: {count}",
-      "practice": "Rozwiąż poprawnie zadania w „Więcej zadań”: {count}"
+      "practice": "Rozwiąż poprawnie zadania w „Więcej zadań”: {count}",
+      "chess": "Rozwiązać zadania szachowe: {count}"
     }
   },
   "streak": {
@@ -1689,6 +1665,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Ranking",
+    "playBot": "Zagraj z komputerem",
+    "stats": {
+      "title": "Statystyki",
+      "solved": "Rozwiązane zadania",
+      "accuracy": "Celność",
+      "best": "Najlepszy ranking",
+      "wins": "Wygrane"
+    },
+    "winsLeft": "Wygrane z diamentami pozostałe na dziś: {count}",
+    "history": "Ostatnie partie",
+    "noGames": "Tutaj pojawią się partie z komputerem.",
+    "outcomes": {
+      "win": "Wygrana",
+      "loss": "Przegrana",
+      "draw": "Remis"
+    },
+    "find": "Proszę znaleźć najlepszy ruch.",
+    "right": "Dobrze! Gramy dalej.",
+    "solved": "Zadanie rozwiązane!",
+    "wrong": "Źle. Oto prawidłowe rozwiązanie.",
+    "taskRating": "Ranking zadania: {rating}",
+    "saving": "Zapisujemy partię…",
+    "saved": "Partia zapisana.",
+    "themes": {
+      "mateIn1": "Mat w 1 ruchu",
+      "mateIn2": "Mat w 2 ruchach",
+      "mateIn3": "Mat w 3 ruchach",
+      "backRankMate": "Mat na ostatniej linii",
+      "smotheredMate": "Mat duszony",
+      "fork": "Widełki",
+      "pin": "Związanie",
+      "skewer": "Rożen",
+      "discoveredAttack": "Atak z odsłony",
+      "deflection": "Odciągnięcie",
+      "attraction": "Zaciągnięcie",
+      "sacrifice": "Poświęcenie",
+      "hangingPiece": "Niebroniona figura",
+      "trappedPiece": "Uwięziona figura",
+      "promotion": "Promocja pionka"
+    }
+  },
   "achievements": {
     "lead": "Ucz się, a odznaki przyjdą same, razem z diamentami.",
     "received": "Zdobyto {count} z {total}",
@@ -1711,6 +1730,9 @@
       "practice": "Zadania matematyczne i fizyczne",
       "quests": "Zadania dnia i misje",
       "control": "Sprawdziany",
+      "chessWins": "Wygrane w szachy",
+      "chessLevel": "Silny przeciwnik",
+      "chessRating": "Ranking szachowy",
       "categories": "Różne działy",
       "language": "Języki"
     },
@@ -1723,6 +1745,9 @@
       "practice": "Rozwiąż poprawnie zadania w trenażerze: {count}",
       "quests": "Wykonaj zadania dnia i misje kursów: {count}",
       "control": "Zdaj sprawdziany i testy końcowe: {count}",
+      "chessWins": "Pokonać komputer w szachy: {count}",
+      "chessLevel": "Pokonać w szachy komputer poziomu {count}",
+      "chessRating": "Zdobyć ranking w zadaniach szachowych: {count}",
       "categories": "Ukończ lekcje w różnych działach katalogu: {count}",
       "language": "Ukończ cały kurs językowy: „{level}”"
     }
@@ -1786,6 +1811,8 @@
       "streakFreeze": "Zamrożenie serii",
       "review": "Powtórka słów",
       "practice": "Rozwiązywanie zadań",
+      "chess": "Zadania szachowe",
+      "chessWin": "Wygrana z komputerem w szachy",
       "achievement": "Osiągnięcie",
       "league": "Nagroda w lidze"
     },
@@ -1880,6 +1907,9 @@
     "TEST_REQUIRED": "Aby ukończyć tę lekcję, zdaj test",
     "PUZZLE_CHANGED": "Zaczął się nowy dzień i zadanie się zmieniło",
     "PUZZLE_ALREADY_SOLVED": "Dzisiejsze zadanie jest już rozwiązane",
+    "CHESS_NO_PUZZLES": "Nie ma jeszcze zadań szachowych",
+    "CHESS_PUZZLE_CHANGED": "Zadanie się zmieniło, proszę odświeżyć stronę",
+    "CHESS_GAME_WRONG": "Nie udało się zapisać partii: zawiera błąd",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Dzisiejsza nagroda jest już odebrana",

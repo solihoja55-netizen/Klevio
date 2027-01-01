@@ -1,11 +1,8 @@
+import { ChessPiece } from '@/components/chess/ChessPiece';
 import { useLocale } from '@/context/LocaleContext';
 import styles from './ChessBoard.module.css';
 
 const FILES = 'abcdefgh';
-
-// Цвет задаёт CSS, поэтому символы одинаковые для белых и чёрных.
-// \uFE0E: показать буквой, а не цветным эмодзи
-export const SIGNS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 
 // FEN описывает доску сверху вниз: буква — фигура (большая у белых), цифра — сколько пустых полей.
 // Возвращает 64 поля или null, если в какой-то строке не 8 полей
@@ -46,14 +43,17 @@ function getSquareLabel({ name, kind, isWhite }, isTarget, locale) {
 }
 
 // Без onSquare доска просто показывает позицию. С onSquare каждое поле — кнопка.
-// marked: выделенные поля, например ['e1', 'e8']. targets: куда можно пойти, hinted: подсказка,
-// checked: король под шахом. isFlipped: чёрные внизу
+// marked: выделенные поля, например ['e1', 'e8'], last: прошлый ход. targets: куда можно пойти,
+// hinted: подсказка, checked: король под шахом, movable: чьи фигуры можно тащить (w или b).
+// isFlipped: чёрные внизу
 export function ChessBoard({
   fen,
   marked = [],
+  last = [],
   targets = [],
   hinted = [],
   checked,
+  movable,
   onSquare,
   hideTurn = false,
   isFlipped = false,
@@ -79,16 +79,18 @@ export function ChessBoard({
           const classes = [
             styles.square,
             isDark && styles.dark,
-            isWhite && styles.white,
+            last.includes(name) && styles.last,
             isMarked && styles.marked,
             targets.includes(name) && (kind ? styles.capture : styles.target),
             hinted.includes(name) && styles.hinted,
             name === checked && styles.checked,
+            kind && movable === (isWhite ? 'w' : 'b') && styles.movable,
           ];
           return (
             <Square
               key={name}
               className={classes.filter(Boolean).join(' ')}
+              data-square={name}
               {...(onSquare && {
                 type: 'button',
                 'aria-label': getSquareLabel(square, targets.includes(name), locale),
@@ -98,7 +100,7 @@ export function ChessBoard({
             >
               {i % 8 === 0 && <i className={styles.rank}>{name[1]}</i>}
               {i > 55 && <i className={styles.file}>{name[0]}</i>}
-              {kind && `${SIGNS[kind]}\uFE0E`}
+              {kind && <ChessPiece kind={kind} className={isWhite ? 'whitePiece' : 'blackPiece'} />}
             </Square>
           );
         })}

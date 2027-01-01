@@ -15,6 +15,9 @@ const GROUPS = [
   { kind: 'practice', icon: 'calc', levels: [[25, 'bronze'], [100, 'silver'], [500, 'gold']] },
   { kind: 'quests', icon: 'list', levels: [[10, 'bronze'], [50, 'silver']] },
   { kind: 'control', icon: 'paper', levels: [[1, 'bronze'], [10, 'silver'], [30, 'gold']] },
+  { kind: 'chessWins', icon: 'pawn', levels: [[1, 'bronze']] },
+  { kind: 'chessLevel', icon: 'crown', levels: [[5, 'gold']] }, // target — уровень компьютера
+  { kind: 'chessRating', icon: 'knight', levels: [[1200, 'silver'], [1600, 'gold']] },
   { kind: 'categories', icon: 'compass', levels: [[3, 'bronze'], [5, 'silver']] },
 ];
 

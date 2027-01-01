@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "한 수 만에 체크메이트",
-      "text": "백의 차례입니다. 룩은 이미 선택되었으니 이동할 칸을 누르세요.",
-      "board": "체스판",
-      "hint": "힌트: 흑 킹이 자기 폰에 막혀 있습니다.",
-      "mate": "체크메이트! 킹이 도망갈 수 없습니다. 자기 폰들이 길을 막았습니다.",
-      "rook": "이것이 당신의 룩입니다. 이제 이동할 칸을 누르세요.",
-      "notMate": "둘 수 있는 수지만 체크메이트는 아닙니다.",
-      "blocked": "내 킹이 룩의 길을 막고 있습니다.",
-      "notStraight": "룩은 직선으로만 움직입니다.",
-      "pieces": {
-        "whiteKing": "백 킹",
-        "whiteRook": "백 룩",
-        "whitePawn": "백 폰",
-        "blackKing": "흑 킹",
-        "blackPawn": "흑 폰"
-      }
+      "title": "한 수 만에 체크메이트"
     },
     "tryOn": {
       "title": "프레임과 배경을 써 보세요",
@@ -1317,12 +1302,6 @@
     },
     "toAdmin": "관리자 패널",
     "chessRoom": {
-      "tabs": {
-        "lessons": "수업",
-        "bot": "컴퓨터와",
-        "friend": "둘이서",
-        "puzzles": "문제"
-      },
       "titles": {
         "bot": "컴퓨터와 두기",
         "friend": "둘이서 두기",
@@ -1333,7 +1312,8 @@
         "입문",
         "쉬움",
         "보통",
-        "어려움"
+        "어려움",
+        "매우 어려움"
       ],
       "side": "내 색",
       "sides": {
@@ -1397,12 +1377,7 @@
       "resignTitle": "기권할까요?",
       "resignText": "이 판은 패배로 끝납니다.",
       "newGame": "새 판",
-      "promotion": "폰을 어떤 기물로 바꿀까요?",
-      "puzzle": "문제 {number}/{total}",
-      "nextPuzzle": "다음 문제",
-      "training": "다이아 없는 연습입니다. 백이 한 수 만에 체크메이트합니다.",
-      "puzzleSolved": "체크메이트! 멋진 수입니다.",
-      "puzzleHint": "움직일 기물: {piece}."
+      "promotion": "폰을 어떤 기물로 바꿀까요?"
     }
   },
   "quests": {
@@ -1436,7 +1411,8 @@
       "lessonsIt": "프로그래밍과 IT 수업 끝내기: {count}",
       "review": "단어 복습하기: {count}",
       "reviewCourse": "이 강좌의 단어 복습하기: {count}",
-      "practice": "‘문제 더 풀기’에서 문제 맞히기: {count}"
+      "practice": "‘문제 더 풀기’에서 문제 맞히기: {count}",
+      "chess": "체스 문제 풀기: {count}"
     }
   },
   "streak": {
@@ -1677,6 +1653,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "레이팅",
+    "playBot": "컴퓨터와 대국",
+    "stats": {
+      "title": "통계",
+      "solved": "푼 문제",
+      "accuracy": "정확도",
+      "best": "최고 레이팅",
+      "wins": "승리"
+    },
+    "winsLeft": "오늘 다이아몬드를 받을 수 있는 남은 승리: {count}",
+    "history": "최근 대국",
+    "noGames": "컴퓨터와의 대국이 여기에 표시됩니다.",
+    "outcomes": {
+      "win": "승리",
+      "loss": "패배",
+      "draw": "무승부"
+    },
+    "find": "가장 좋은 수를 찾으세요.",
+    "right": "맞았습니다! 계속하세요.",
+    "solved": "문제를 풀었습니다!",
+    "wrong": "틀렸습니다. 올바른 풀이를 보세요.",
+    "taskRating": "문제 레이팅: {rating}",
+    "saving": "대국을 저장하는 중…",
+    "saved": "대국이 저장되었습니다.",
+    "themes": {
+      "mateIn1": "1수 메이트",
+      "mateIn2": "2수 메이트",
+      "mateIn3": "3수 메이트",
+      "backRankMate": "백랭크 메이트",
+      "smotheredMate": "질식 메이트",
+      "fork": "포크",
+      "pin": "핀",
+      "skewer": "스큐어",
+      "discoveredAttack": "디스커버드 어택",
+      "deflection": "유인 이탈",
+      "attraction": "유인",
+      "sacrifice": "희생",
+      "hangingPiece": "보호받지 못하는 기물",
+      "trappedPiece": "갇힌 기물",
+      "promotion": "폰 승격"
+    }
+  },
   "achievements": {
     "lead": "꾸준히 배우면 배지가 다이아몬드와 함께 저절로 도착합니다.",
     "received": "획득: {count}/{total}",
@@ -1699,6 +1718,9 @@
       "practice": "문제",
       "quests": "과제와 퀘스트",
       "control": "점검 시험",
+      "chessWins": "체스 승리",
+      "chessLevel": "강한 상대",
+      "chessRating": "체스 레이팅",
       "categories": "다양한 분야",
       "language": "언어"
     },
@@ -1711,6 +1733,9 @@
       "practice": "연습 문제 맞히기: {count}",
       "quests": "오늘의 과제와 강좌 퀘스트 완료하기: {count}",
       "control": "점검 시험과 최종 시험 통과하기: {count}",
+      "chessWins": "체스에서 컴퓨터 이기기: {count}",
+      "chessLevel": "체스에서 레벨 {count} 컴퓨터 이기기",
+      "chessRating": "체스 문제 레이팅 {count} 달성하기",
       "categories": "카탈로그의 여러 분야에서 수업 마치기: {count}",
       "language": "언어 강좌 전체 마치기: ‘{level}’"
     }
@@ -1774,6 +1799,8 @@
       "streakFreeze": "연속 학습 얼리기",
       "review": "단어 복습",
       "practice": "문제 풀이",
+      "chess": "체스 문제",
+      "chessWin": "체스에서 컴퓨터에 승리",
       "achievement": "업적",
       "league": "리그 보상"
     },
@@ -1866,6 +1893,9 @@
     "TEST_REQUIRED": "이 수업을 완료하려면 테스트를 통과하세요",
     "PUZZLE_CHANGED": "새로운 날이 시작되어 문제가 바뀌었습니다",
     "PUZZLE_ALREADY_SOLVED": "오늘 문제는 이미 풀었습니다",
+    "CHESS_NO_PUZZLES": "아직 체스 문제가 없습니다",
+    "CHESS_PUZZLE_CHANGED": "문제가 바뀌었습니다. 페이지를 새로 고치세요",
+    "CHESS_GAME_WRONG": "대국을 저장하지 못했습니다: 오류가 있습니다",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "오늘 보상은 이미 받았습니다",

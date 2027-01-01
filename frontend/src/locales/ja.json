@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "1手でチェックメイト",
-      "text": "白の番です。ルークは選択済みです。動かす先のマスを押してください。",
-      "board": "チェス盤",
-      "hint": "ヒント：黒のキングは自分のポーンに邪魔されています。",
-      "mate": "チェックメイト！キングは逃げられません。自分のポーンが道をふさいでいます。",
-      "rook": "これはあなたのルークです。動かす先のマスを押してください。",
-      "notMate": "その手は指せますが、チェックメイトではありません。",
-      "blocked": "自分のキングがルークの道をふさいでいます。",
-      "notStraight": "ルークはまっすぐにしか動けません。",
-      "pieces": {
-        "whiteKing": "白のキング",
-        "whiteRook": "白のルーク",
-        "whitePawn": "白のポーン",
-        "blackKing": "黒のキング",
-        "blackPawn": "黒のポーン"
-      }
+      "title": "1手でチェックメイト"
     },
     "tryOn": {
       "title": "フレームと背景を試そう",
@@ -1317,12 +1302,6 @@
     },
     "toAdmin": "管理パネル",
     "chessRoom": {
-      "tabs": {
-        "lessons": "レッスン",
-        "bot": "コンピューター",
-        "friend": "2人で",
-        "puzzles": "問題"
-      },
       "titles": {
         "bot": "コンピューターと対戦",
         "friend": "2人で対戦",
@@ -1333,7 +1312,8 @@
         "初心者向け",
         "やさしい",
         "ふつう",
-        "むずかしい"
+        "むずかしい",
+        "とても難しい"
       ],
       "side": "あなたの色",
       "sides": {
@@ -1397,12 +1377,7 @@
       "resignTitle": "投了しますか？",
       "resignText": "この対局は負けになります。",
       "newGame": "新しい対局",
-      "promotion": "ポーンをどの駒に変えますか？",
-      "puzzle": "問題{number}/{total}",
-      "nextPuzzle": "次の問題",
-      "training": "ダイヤなしの練習です。白が1手でチェックメイトします。",
-      "puzzleSolved": "チェックメイト！すばらしい手です。",
-      "puzzleHint": "動かす駒：{piece}。"
+      "promotion": "ポーンをどの駒に変えますか？"
     }
   },
   "quests": {
@@ -1436,7 +1411,8 @@
       "lessonsIt": "プログラミングとITのレッスンを終える：{count}",
       "review": "単語を復習する：{count}",
       "reviewCourse": "このコースの単語を復習する：{count}",
-      "practice": "「もっと問題を解く」で正解する：{count}"
+      "practice": "「もっと問題を解く」で正解する：{count}",
+      "chess": "チェスの問題を解く：{count}"
     }
   },
   "streak": {
@@ -1677,6 +1653,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "レーティング",
+    "playBot": "コンピューターと対戦",
+    "stats": {
+      "title": "統計",
+      "solved": "解いた問題",
+      "accuracy": "正解率",
+      "best": "最高レーティング",
+      "wins": "勝利"
+    },
+    "winsLeft": "今日ダイヤがもらえる残りの勝利数：{count}",
+    "history": "最近の対局",
+    "noGames": "コンピューターとの対局がここに表示されます。",
+    "outcomes": {
+      "win": "勝ち",
+      "loss": "負け",
+      "draw": "引き分け"
+    },
+    "find": "最善手を見つけてください。",
+    "right": "正解です！続けてください。",
+    "solved": "問題が解けました！",
+    "wrong": "不正解です。正しい手順をご覧ください。",
+    "taskRating": "問題のレーティング：{rating}",
+    "saving": "対局を保存しています…",
+    "saved": "対局を保存しました。",
+    "themes": {
+      "mateIn1": "1手メイト",
+      "mateIn2": "2手メイト",
+      "mateIn3": "3手メイト",
+      "backRankMate": "バックランクメイト",
+      "smotheredMate": "スマザードメイト",
+      "fork": "フォーク",
+      "pin": "ピン",
+      "skewer": "スキュア",
+      "discoveredAttack": "ディスカバードアタック",
+      "deflection": "そらし",
+      "attraction": "おびき寄せ",
+      "sacrifice": "サクリファイス",
+      "hangingPiece": "守られていない駒",
+      "trappedPiece": "捕まった駒",
+      "promotion": "プロモーション"
+    }
+  },
   "achievements": {
     "lead": "学習を続けると、バッジがダイヤと一緒に自動で届きます。",
     "received": "獲得：{count}/{total}",
@@ -1699,6 +1718,9 @@
       "practice": "問題",
       "quests": "課題とクエスト",
       "control": "確認テスト",
+      "chessWins": "チェスの勝利",
+      "chessLevel": "強い相手",
+      "chessRating": "チェスのレーティング",
       "categories": "いろいろな分野",
       "language": "言語"
     },
@@ -1711,6 +1733,9 @@
       "practice": "練習問題に正解する：{count}",
       "quests": "今日の課題とコースのクエストを達成する：{count}",
       "control": "確認テストと修了テストに合格する：{count}",
+      "chessWins": "チェスでコンピューターに勝つ：{count}",
+      "chessLevel": "チェスでレベル{count}のコンピューターに勝つ",
+      "chessRating": "チェスの問題でレーティング{count}に到達する",
       "categories": "いろいろな分野でレッスンを終える：{count}",
       "language": "言語コースを最後まで終える：「{level}」"
     }
@@ -1774,6 +1799,8 @@
       "streakFreeze": "連続記録のフリーズ",
       "review": "単語の復習",
       "practice": "問題を解く",
+      "chess": "チェスの問題",
+      "chessWin": "チェスでコンピューターに勝利",
       "achievement": "実績",
       "league": "リーグの賞品"
     },
@@ -1866,6 +1893,9 @@
     "TEST_REQUIRED": "このレッスンを完了するには、テストに合格してください",
     "PUZZLE_CHANGED": "新しい日になり、問題が変わりました",
     "PUZZLE_ALREADY_SOLVED": "今日の問題はもう解きました",
+    "CHESS_NO_PUZZLES": "チェスの問題はまだありません",
+    "CHESS_PUZZLE_CHANGED": "問題が変わりました。ページを更新してください",
+    "CHESS_GAME_WRONG": "対局を保存できませんでした：誤りがあります",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "今日のごほうびはもう受け取りました",

@@ -9,6 +9,7 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "create-superadmin": "node --env-file-if-exists=.env src/scripts/createSuperAdmin.js",
     "check-puzzles": "node src/scripts/checkPuzzles.js",
+    "import-puzzles": "node --env-file-if-exists=.env src/scripts/importPuzzles.js",
     "import-lessons": "node --env-file-if-exists=.env src/scripts/importLessons.js",
     "import-translations": "node --env-file-if-exists=.env src/scripts/importTranslations.js",
     "delete-unconfirmed": "node --env-file-if-exists=.env src/scripts/deleteUnconfirmed.js",

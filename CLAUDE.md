@@ -31,11 +31,11 @@ klevio/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
-│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json … spanish-c1.json, french-a0.json … french-c1.json. german-… va russian-… ham shu yerda. courses/ — oddiy kurslar: arithmetic.json. translations/ — tarjimalar: english-a0.uz.json
+│   ├── content/               # tayyor darslar: english-a0.json … english-c1.json, spanish-a0.json … spanish-c1.json, french-a0.json … french-c1.json. german-… va russian-… ham shu yerda. courses/ — oddiy kurslar: arithmetic.json. chess-puzzles.csv — 4000 ta shaxmat masalasi (Lichess, CC0). translations/ — tarjimalar: english-a0.uz.json
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
-│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari. practice.js — «Ещё задачи»: mavzular va mukofot. achievements.js — yutuqlar. leagues.js — haftalik ligalar
+│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari. practice.js — «Ещё задачи»: mavzular va mukofot. achievements.js — yutuqlar. leagues.js — haftalik ligalar. chess.js — shaxmat: reyting, mukofotlar, mavzular
 │   │   ├── models/            # Mongoose modellari
 │   │   ├── routes/            # faqat yo'llar
 │   │   ├── controllers/       # so'rov va javob
@@ -44,7 +44,7 @@ klevio/
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/             # practice/ — masala generatorlari (arifmetika, algebra, geometriya, fizika)
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish), grantAchievements (eski o'quvchilarga yutuqlar, olmossiz), closeLeagues (o'tgan hafta ligalarini yakunlash)
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish), grantAchievements (eski o'quvchilarga yutuqlar, olmossiz), closeLeagues (o'tgan hafta ligalarini yakunlash), importPuzzles (shaxmat masalalarini yuklash)
 │   │   ├── emails/            # xatlar matni, har bir til uchun bitta fayl: ru.json, uz.json…
 │   └── tests/
 └── frontend/
@@ -67,8 +67,9 @@ klevio/
         │   │   ├── categories/[slug]/page.js # bo'lim: kurslar yoki darajalar zinasi
         │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
         │   ├── (cabinet)/                   # o'quvchi kabineti: menyu chapda, telefonda pastda
-        │   │   ├── learn/page.js            # darslar zinasi; shaxmat kursida ?tab=bot|friend|puzzles
-        │   │   ├── learn/…/page.js          # words, review, tasks, homework, achievements, league, chess, top, shop, favorites, notes, profile
+        │   │   ├── learn/page.js            # darslar zinasi
+        │   │   ├── learn/chess/page.js      # «Шахматы»: reyting, tarix; ?tab=bot|friend|puzzles|daily
+        │   │   ├── learn/…/page.js          # words, review, tasks, homework, achievements, league, top, shop, favorites, notes, profile
         │   │   ├── lessons/[id]/page.js     # dars
         │   │   ├── lessons/[id]/practice/page.js # «Ещё задачи»: masala trenajyori
         │   │   ├── tests/[id]/page.js       # test
@@ -90,9 +91,10 @@ klevio/
         │   ├── layout/        # Header, AccountMenu (qahramon va ism kabinetga olib boradi), LocaleButton va LocaleDialog (interfeys tili), Footer, AdminSidebar
         │   ├── home/          # bosh sahifa bo'limlari
         │   ├── auth/          # kirish, ro'yxatdan o'tish va parolni tiklash formalari, EmailBanner («Подтвердите почту» yo'lagi)
+        │   ├── chess/         # PlayBoard: yuriladigan taxta (bosish va sudrash), ChessPiece: o'z SVG donalarimiz, PromotionDialog
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
-        │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar. review/ — so'zlarni takrorlash
+        │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — «Шахматы» sahifasi: o'yin, masalalar, partiyalar tarixi. review/ — so'zlarni takrorlash
         │   ├── achievements/  # yutuqlar: AchievementBadge (SVG nishon, rasmlari badgeIcons.js da), sahifa, profildagi eng yaxshilari, «Новое достижение!» xabari
         │   ├── league/        # haftalik liga: LeagueIcon (SVG), LeagueBadge (sarlavhada), LeagueView (sahifa), LeagueToggle (profilda)
         │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
@@ -142,9 +144,13 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | achievements | userId + key (unique, `lessons-10`), at, diamonds (0 — eski xizmatlar uchun), seenAt (`null` — hali ko'rsatilmagan) |
 | leagueGroups | week + league + number (unique), week — dushanba sanasi (`2026-12-28`), count, closedAt (`null` — hafta hali hisoblanmagan) |
 | leagueMembers | userId + week (unique), groupId, joinedAt, result (`up \| stay \| down \| hidden`, hafta tugaguncha `null`), place, points, reward, newLeague |
+| chessPuzzles | _id (Lichess raqami), fen, moves (birinchisi raqibniki), rating, themes, isDaily |
+| chessProfiles | userId (unique), rating, best, tried, solved, games, wins, bestLevel, day, solvedToday, paidWinsToday, puzzleId, played, last (oxirgi yurish natijasi) |
+| chessAttempts | userId + puzzleId (unique), isSolved, rating, at |
+| chessGames | userId + gameId (unique), level (1–5), color, moves, outcome (`win \| loss \| draw`), reason, diamonds, at |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice, achievement, league), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice, achievement, league, chess, chessWin), sourceId, comment, key (unique) |
 | studyEvents | userId, courseId, categoryId, lessonId, at, isNew, isControl, words, questions, correct, mistakes, row, diamonds |
 | questSets | userId + courseId (kun topshiriqlarida `null`) + day (unique, o'quvchi soati bo'yicha), startsAt, endsAt, quests [{ template, kind, text, difficulty, target, reward, courseId, categoryId, knownCategories, rewardedAt }], bonus, bonusAt |
 | trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
@@ -170,7 +176,12 @@ Kurs qoidalari:
 - `lessons.visual` — dars sahifasining bezagi (namuna: `design/lesson.html`): `scene`, `hero`, `friend`, `bubble`, `lead`, `rule`, `note`, `examples`, `reading` (majburiy emas, bo'lmasa o'qish bloki chiqmaydi). `null` bo'lsa, dars oddiy matn ko'rinishida chiqadi. Sahnalar ro'yxati ikki joyda va bir xil bo'lishi kerak: `utils/visualOptions.js` va frontend'dagi `components/lesson/scenes/index.js`. Muharrir so'rovida `visual` kelmasa, bezak o'zgarmaydi; uni faqat `visual: null` olib tashlaydi.
 - Til kursining o'z fonlari bo'lishi mumkin: sahna nomi o'sha, rasm esa kurs `track` i bo'yicha tanlanadi (`TRACK_SCENES`, `scenes/index.js`). Hozir `es` va `fr` bor (15 tadan, namuna: `design/lesson-spain.html`, `design/lesson-france.html`). Til papkasida yo'q sahna umumiy ro'yxatdan olinadi. Yangi til uchun `scenes/de/` kabi papka va `TRACK_SCENES` ga bitta qator kifoya, baza va server o'zgarmaydi.
 - O'quvchi uchun shaxmat — darajasiz bitta kurs: `track: chess`, `level: A0` (`onlyStudentCourses`, `courseService.js`). Boshqa shaxmat darajalari bazada qoladi, ularni faqat admin ko'radi.
-- Shaxmat kursi tanlanganda menyuda «Учёба» o'rnida «Шахматы» turadi: Уроки, С компьютером, Вдвоём, Задачи. Partiya `sessionStorage` da saqlanadi (`hooks/useChessGame.js`), shuning uchun vkladka almashganda yo'qolmaydi. Kompyuter yurishini Web Worker hisoblaydi (`lib/chess/botWorker.js`). Partiya uchun olmos berilmaydi.
+- «Шахматы» menyuda hamma uchun alohida punkt (`/learn/chess`, `ChessRoom.js`), shaxmat kursida «Учёба» da faqat darslar. Tugamagan partiya `sessionStorage` da turadi (`hooks/useChessGame.js`), sahifa almashganda yo'qolmaydi.
+- Kompyuter raqib — o'zimizning minimaks (`lib/chess/bot.js`), Web Worker da ishlaydi, server yurish hisoblamaydi. 5 ta daraja: `BOTS`, tartibini o'zgartirma: bazada `level` raqami yoziladi, soni `CHESS_WIN_REWARDS` ga teng bo'lsin. Stockfish olinmagan: GPL. Partiyada 3 ta maslahat.
+- Tugagan partiyani sayt serverga yuboradi, server yurishlarni qayta o'ynab, natijani o'zi aniqlaydi (`chessGameService.js`). Kompyuter yurishlari brauzerdan kelgani uchun ularni tekshirib bo'lmaydi, aldashdan kunlik chegara saqlaydi: mot uchun olmos kuniga 3 marta. Oxirgi 20 partiya saqlanadi. Ikki kishilik o'yin saqlanmaydi va olmos bermaydi.
+- Shaxmat masalalari (`chessPuzzleService.js`): reyting Elo bo'yicha (`utils/chessRating.js`), 800 dan boshlanadi, masala shu reytingga yaqin tanlanadi va takrorlanmaydi. Har bir yurishni server tekshiradi, yechim faqat oxirida boradi. Birinchi xato masalani tugatadi. Boshqa mot ham to'g'ri. `played` — taxtadagi yurishlar soni, takroriy so'rov `last` dagi javobni oladi.
+- Har 5 ta yechilgan shaxmat masalasi: 3 olmos (kuniga 3 marta) va seriya kuni. `chess` topshirig'i faqat masala yechib ko'rgan yoki shaxmat kursi bor o'quvchiga beriladi. Hamma sonlar `config/chess.js` da.
+- `npm run import-puzzles`: masalalarni `content/chess-puzzles.csv` dan yuklaydi, `--yes` siz faqat reja, hech narsani o'chirmaydi. Masalalar yuklanmagan bo'lsa, sayt ishlaydi, faqat masalalar va kun masalasi ko'rinmaydi. Yangi mavzu qo'shilsa: `CHESS_THEMES` va hamma lug'atda `chess.themes`.
 - `npm run import-lessons -- english-a1` (yoki `english-all`) darslarni `backend/content` dan yuklaydi: avval butun fayl o'sha Zod sxemalari bilan tekshiriladi, keyin hammasi bitta tranzaksiyada yoziladi. Kursda bitta bo'lsa ham dars bor bo'lsa, hech narsa o'zgarmaydi. Kurs holati o'zgarmaydi, tavsif faqat bo'sh bo'lsa yoziladi. `spanish-all`, `french-all`, `german-all` va `russian-all` ham bor: guruh faqat hozir bor fayllarni yuklaydi, fayl bo'lmasa, skript buni yozadi va bazaga ulanmaydi.
 - `npm run update-lessons -- english-a0` darslari bor kursni faylga moslaydi (`lessonUpdateService.js`). `--yes` bo'lmasa, faqat reja chiqadi. `--yes` bilan har bir kurs bitta tranzaksiyada yoziladi. Dars nomi bo'yicha topiladi, `_id` o'zgarmaydi. Faylda yo'q dars: hech kim ishlatmagan bo'lsa o'chadi, aks holda `isArchived: true`. Admin o'zgartirgan dars (`importHash` mos emas) `--force` siz qayta yozilmaydi.
 - `--by-order` darslarni nomi emas, raqami bo'yicha moslaydi, soni teng bo'lishi shart. `--append` ham raqam bo'yicha moslaydi va fayldagi ortiqcha darslarni kurs oxiriga qo'shadi (30 dan 60 ga o'sganda). Faylda dars kamroq bo'lsa, kurs o'zgarmaydi.
@@ -244,7 +255,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Dars mavzulari: `lessons.practice` bo'lsa, shu (admin «Задачи» vkladkasida tanlaydi, bo'sh ro'yxat tugmani olib tashlaydi), bo'lmasa — `config/practice.js` dagi ro'yxat, u kurs va dars nomi bo'yicha. Mukofot, kunlik chegara va daraja oshishi ham shu faylda.
 - To'g'ri javob brauzerga faqat javob berilgandan keyin boradi. Bitta masala bir marta hisoblanadi: `taskId` eski bo'lsa, 409 `PRACTICE_TASK_CHANGED`. Qisqartirilmagan kasr xato emas, qayta javob so'raladi. Ketma-ket 3 ta to'g'ri javobdan keyin daraja oshadi.
 - Har 5 ta to'g'ri masala uchun 3 olmos, kuniga ko'pi bilan 3 marta (UTC). Shu 5 ta masala kunni seriyaga ham qo'shadi. Sayt kabinetni har masaladan keyin emas, 5 ta masaladan keyin va sahifadan chiqqanda yangilaydi (`refreshRewards`), aks holda so'rovlar limiti (15 daqiqada 300) tugaydi. `practice` topshirig'i (5, 10, 20 masala) faqat masalali darsi ochiq o'quvchiga beriladi.
-- Yutuqlar (`achievementService.js`): 30 ta nishon, ro'yxati, chegaralari va mukofoti faqat `config/achievements.js` da (bronza 5, kumush 15, oltin 40 olmos). `key` ni o'zgartirma: bazada shu yoziladi. Yangi tur qo'shilsa: `achievementCounts.js`, `badgeIcons.js` va hamma lug'atda `achievements.groups` hamda `achievements.texts`.
+- Yutuqlar (`achievementService.js`): 34 ta nishon, ro'yxati, chegaralari va mukofoti faqat `config/achievements.js` da (bronza 5, kumush 15, oltin 40 olmos). `key` ni o'zgartirma: bazada shu yoziladi. Yangi tur qo'shilsa: `achievementCounts.js`, `badgeIcons.js` va hamma lug'atda `achievements.groups` hamda `achievements.texts`.
 - Yutuqlar har mashg'ulotdan keyin fonda tekshiriladi, o'quvchi javobni kutmaydi (`giveRewards(userId, event)`: avval topshiriqlar, keyin `await` siz yutuqlar, xato faqat logda). Faqat shu mashg'ulotga tegishli guruhlar hisoblanadi (`EVENT_KINDS`), hamma nishoni olingan guruh o'tkazib yuboriladi. Sayt yangisini 3 soniyadan keyin so'raydi (`CabinetContext.js`). Takrordan `userId + key` indeksi va olmoslar tarixidagi `key` saqlaydi. Olingan nishon qaytarib olinmaydi.
 - Yutuqlar paydo bo'lishidan oldingi o'quvchida `achievementsSince: null`. Uning birinchi tekshiruvi eski xizmatlari uchun nishonlarni olmossiz va xabarsiz beradi: skript (`npm run grant-achievements`, `--yes` siz faqat reja) yoki saytga birinchi kirish.
 - Haftalik ligalar (`leagueService.js`, qoidalari bazasiz `utils/league.js` da): 7 ta liga, guruh hajmi, guruhning necha foizi yuqoriga (25%) va pastga (20%, pastga yaxlitlanadi) o'tishi, mukofotlar, ishga tushgan vaqt va hafta soat mintaqasi faqat `config/leagues.js` da. `key` ni o'zgartirma: bazada shu yoziladi. Yangi liga qo'shilsa, hamma lug'atda `league.names` ga ham yoz.
@@ -253,7 +264,7 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Haftani yangi haftada kabinetga birinchi kirgan odam yakunlaydi (`GET /users/me/league`), cron kerak emas: o'zining guruhi darhol, boshqalarniki fonda. Har bir guruh bitta tranzaksiyada yopiladi, takror hisoblash hech narsani o'zgartirmaydi. Zaxira: `npm run close-leagues`, `--yes` siz faqat reja.
 - Liga jadvalida faqat ism, avatar va ochko, `userId` ham yo'q. `isLeagueHidden` o'quvchi jadvalda ko'rinmaydi va o'rin olmaydi, ligasi saqlanadi.
 - «Ещё задачи» javoblari 7 kundan keyin o'chadi, shuning uchun hamma vaqtdagi soni `users.solvedTasks` da.
-- Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi. Masala `/learn/chess` da, shaxmat kursida esa «Задачи» vkladkasida ochiladi. Qolgan 29 tasi mashq uchun, olmossiz.
+- Kun shaxmat masalasi (`puzzleService.js`): «bir yurishda mot», kuniga bir marta 2 olmos, `chessPuzzles` dan (`isDaily`: oqlar, reytingi 1000 gacha, 132 ta). Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. `/learn/chess?tab=daily` da ochiladi. Bosh sahifadagi masala ham shu ro'yxatdan, lekin boshqa kunniki. `npm run check-puzzles` faylni chess.js bilan tekshiradi.
 - Trenajyorlar (`utils/trainers.js`, 11 ta): o'tilgan o'yin uchun 2 olmos, o'tilgan o'yindagi yangi rekord uchun yana 5 olmos. Har bir trenajyorda kuniga ko'pi bilan 3 ta o'yin va 3 ta rekord mukofoti. O'yin `pass` chegarasiga yetsa, o'tilgan hisoblanadi (`isPassed`). Kuchsiz natija `best` ga yoziladi, lekin mukofot berilmaydi.
 - Trenajyor vaqtini server hisoblaydi: o'yin boshida `POST /rewards/trainers/start` sessiya ochadi, natija `sessionId` bilan keladi. Sessiya o'ziniki, shu trenajyorniki, ishlatilmagan va 30 daqiqadan eski bo'lmasligi kerak, aks holda 409 `GAME_NOT_ACTIVE`. Bitta sessiya — bitta natija. O'yin `minTime` dan tez tugasa, 400 `IMPOSSIBLE_RESULT`. `schulte`, `stroop` va `magic` da serverdagi vaqt yuborilgan natijadan katta bo'lsa, serverniki yoziladi.
 - Trenajyordagi to'g'ri javoblar sonini brauzer yuboradi, server faqat chegaralar va vaqtni tekshiradi.
@@ -325,7 +336,11 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /rewards/quests/example | hamma, mehmon uchun namuna |
 | GET, POST /rewards/daily | kirgan |
 | GET, POST /rewards/puzzle | kirgan |
-| GET /rewards/puzzles | kirgan, mashq masalalari (bugungisiz) |
+| GET /chess | kirgan: reyting, statistika, bugun qolgan mukofotlar |
+| GET /chess/example | hamma: bosh sahifadagi «мат в один ход» |
+| POST /chess/puzzle | kirgan: joriy masala yoki yangisi |
+| POST /chess/puzzle/move | kirgan, `{ puzzleId, played, from, to, promotion }` |
+| GET, POST /chess/games | kirgan: oxirgi 20 partiya; `{ gameId, level, color, moves, stopped }` — tugagan partiyani saqlash |
 | POST /rewards/streak/freeze?tz= | kirgan, `{ requestId }`: muzlatish sotib olish |
 | GET /rewards/trainers | kirgan, rekordlar va bugun qolgan mukofotlar |
 | POST /rewards/trainers/start | kirgan, `{ trainer }` → `{ sessionId }` |

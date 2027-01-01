@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Dê mate em um lance",
-      "text": "As brancas jogam. A torre já está escolhida: toque na casa para onde ela vai.",
-      "board": "Tabuleiro de xadrez",
-      "hint": "Dica: os próprios peões atrapalham o rei preto.",
-      "mate": "Mate! O rei não pode fugir: seus próprios peões fecham o caminho.",
-      "rook": "Esta é a sua torre. Agora toque na casa de destino.",
-      "notMate": "Esse lance é possível, mas não é mate.",
-      "blocked": "Seu próprio rei fecha o caminho da torre.",
-      "notStraight": "A torre só anda em linha reta.",
-      "pieces": {
-        "whiteKing": "rei branco",
-        "whiteRook": "torre branca",
-        "whitePawn": "peão branco",
-        "blackKing": "rei preto",
-        "blackPawn": "peão preto"
-      }
+      "title": "Dê mate em um lance"
     },
     "tryOn": {
       "title": "Experimente uma moldura e um fundo",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Painel de administração",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Lições",
-        "bot": "Contra o computador",
-        "friend": "Em dupla",
-        "puzzles": "Problemas"
-      },
       "titles": {
         "bot": "Partida contra o computador",
         "friend": "Partida em dupla",
@@ -1338,7 +1317,8 @@
         "Para iniciantes",
         "Fácil",
         "Médio",
-        "Difícil"
+        "Difícil",
+        "Muito difícil"
       ],
       "side": "Você joga com",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Desistir?",
       "resignText": "A partida terminará em derrota.",
       "newGame": "Nova partida",
-      "promotion": "Em qual peça transformar o peão?",
-      "puzzle": "Problema {number} de {total}",
-      "nextPuzzle": "Próximo problema",
-      "training": "Treino sem diamantes. As brancas dão mate em um lance.",
-      "puzzleSolved": "Mate! Excelente lance.",
-      "puzzleHint": "Peça que joga: {piece}."
+      "promotion": "Em qual peça transformar o peão?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Conclua lições de programação e TI: {count}",
       "review": "Revisar palavras: {count}",
       "reviewCourse": "Revisar palavras deste curso: {count}",
-      "practice": "Resolver corretamente problemas em «Mais problemas»: {count}"
+      "practice": "Resolver corretamente problemas em «Mais problemas»: {count}",
+      "chess": "Resolver problemas de xadrez: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Pontuação",
+    "playBot": "Jogar contra o computador",
+    "stats": {
+      "title": "Estatísticas",
+      "solved": "Problemas resolvidos",
+      "accuracy": "Precisão",
+      "best": "Melhor pontuação",
+      "wins": "Vitórias"
+    },
+    "winsLeft": "Vitórias com diamantes restantes hoje: {count}",
+    "history": "Últimas partidas",
+    "noGames": "As suas partidas contra o computador aparecerão aqui.",
+    "outcomes": {
+      "win": "Vitória",
+      "loss": "Derrota",
+      "draw": "Empate"
+    },
+    "find": "Encontre o melhor lance.",
+    "right": "Certo! Continue.",
+    "solved": "Problema resolvido!",
+    "wrong": "Errado. Veja a solução correta.",
+    "taskRating": "Pontuação do problema: {rating}",
+    "saving": "Salvando a partida…",
+    "saved": "Partida salva.",
+    "themes": {
+      "mateIn1": "Mate em 1",
+      "mateIn2": "Mate em 2",
+      "mateIn3": "Mate em 3",
+      "backRankMate": "Mate do corredor",
+      "smotheredMate": "Mate sufocado",
+      "fork": "Garfo",
+      "pin": "Cravada",
+      "skewer": "Espeto",
+      "discoveredAttack": "Ataque descoberto",
+      "deflection": "Desvio",
+      "attraction": "Atração",
+      "sacrifice": "Sacrifício",
+      "hangingPiece": "Peça indefesa",
+      "trappedPiece": "Peça encurralada",
+      "promotion": "Promoção"
+    }
+  },
   "achievements": {
     "lead": "Estude, e as medalhas chegam sozinhas, junto com diamantes.",
     "received": "Obtidas {count} de {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Problemas",
       "quests": "Tarefas e missões",
       "control": "Provas de controle",
+      "chessWins": "Vitórias no xadrez",
+      "chessLevel": "Adversário forte",
+      "chessRating": "Pontuação no xadrez",
       "categories": "Seções diferentes",
       "language": "Idiomas"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Resolver problemas corretamente na prática: {count}",
       "quests": "Cumprir tarefas do dia e missões dos cursos: {count}",
       "control": "Passar em provas de controle e testes finais: {count}",
+      "chessWins": "Vencer o computador no xadrez: {count}",
+      "chessLevel": "Vencer no xadrez o computador de nível {count}",
+      "chessRating": "Alcançar a pontuação em problemas de xadrez de {count}",
       "categories": "Concluir lições em seções diferentes do catálogo: {count}",
       "language": "Terminar um curso de idioma inteiro: “{level}”"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Congelamento da sequência",
       "review": "Revisão de palavras",
       "practice": "Resolução de problemas",
+      "chess": "Problemas de xadrez",
+      "chessWin": "Vitória no xadrez contra o computador",
       "achievement": "Conquista",
       "league": "Prêmio da liga"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Para concluir esta lição, passe no teste",
     "PUZZLE_CHANGED": "Começou um novo dia e o problema mudou",
     "PUZZLE_ALREADY_SOLVED": "Você já resolveu o problema hoje",
+    "CHESS_NO_PUZZLES": "Ainda não há problemas de xadrez",
+    "CHESS_PUZZLE_CHANGED": "O problema mudou, atualize a página",
+    "CHESS_GAME_WRONG": "Não foi possível salvar a partida: ela contém um erro",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Você já recebeu o prêmio hoje",

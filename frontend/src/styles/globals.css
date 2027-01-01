@@ -156,3 +156,33 @@ textarea {
     transition: none !important;
   }
 }
+
+/* Шахматные фигуры (ChessPiece): на доске, у имени игрока и в окне превращения.
+   Цвета одинаковые в обеих темах, потому что и доска одинаковая */
+.whitePiece {
+  fill: #fff;
+  stroke: #16294d;
+}
+
+.blackPiece {
+  fill: #2a3f6b;
+  stroke: #0b1730;
+}
+
+.whitePiece .line {
+  fill: none;
+}
+
+.blackPiece .line {
+  fill: none;
+  stroke: #9db4e6;
+}
+
+.whitePiece .detail {
+  fill: #16294d;
+}
+
+.blackPiece .detail {
+  fill: #fff;
+  stroke: none;
+}

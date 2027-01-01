@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Da mate en una jugada",
-      "text": "Juegan las blancas. La torre ya está elegida: pulsa la casilla a la que irá.",
-      "board": "Tablero de ajedrez",
-      "hint": "Pista: al rey negro le estorban sus propios peones.",
-      "mate": "¡Mate! El rey no puede escapar: sus propios peones le cierran el paso.",
-      "rook": "Esta es tu torre. Ahora pulsa la casilla de destino.",
-      "notMate": "Esa jugada es posible, pero no es mate.",
-      "blocked": "Tu propio rey le cierra el paso a la torre.",
-      "notStraight": "La torre solo se mueve en línea recta.",
-      "pieces": {
-        "whiteKing": "rey blanco",
-        "whiteRook": "torre blanca",
-        "whitePawn": "peón blanco",
-        "blackKing": "rey negro",
-        "blackPawn": "peón negro"
-      }
+      "title": "Da mate en una jugada"
     },
     "tryOn": {
       "title": "Pruébate un marco y un fondo",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Panel de administración",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Lecciones",
-        "bot": "Contra el ordenador",
-        "friend": "Para dos",
-        "puzzles": "Problemas"
-      },
       "titles": {
         "bot": "Partida contra el ordenador",
         "friend": "Partida para dos",
@@ -1338,7 +1317,8 @@
         "Para principiantes",
         "Fácil",
         "Medio",
-        "Difícil"
+        "Difícil",
+        "Muy difícil"
       ],
       "side": "Juegas con",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "¿Rendirse?",
       "resignText": "La partida terminará en derrota.",
       "newGame": "Nueva partida",
-      "promotion": "¿En qué pieza convertir el peón?",
-      "puzzle": "Problema {number} de {total}",
-      "nextPuzzle": "Siguiente problema",
-      "training": "Entrenamiento sin diamantes. Las blancas dan mate en una jugada.",
-      "puzzleSolved": "¡Mate! Una jugada excelente.",
-      "puzzleHint": "Pieza que mueve: {piece}."
+      "promotion": "¿En qué pieza convertir el peón?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Completa lecciones de programación e informática: {count}",
       "review": "Repasar palabras: {count}",
       "reviewCourse": "Repasar palabras de este curso: {count}",
-      "practice": "Resolver bien problemas en «Más problemas»: {count}"
+      "practice": "Resolver bien problemas en «Más problemas»: {count}",
+      "chess": "Resolver problemas de ajedrez: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Puntuación",
+    "playBot": "Jugar contra el ordenador",
+    "stats": {
+      "title": "Estadísticas",
+      "solved": "Problemas resueltos",
+      "accuracy": "Precisión",
+      "best": "Mejor puntuación",
+      "wins": "Victorias"
+    },
+    "winsLeft": "Victorias con diamantes que quedan hoy: {count}",
+    "history": "Últimas partidas",
+    "noGames": "Aquí aparecerán sus partidas contra el ordenador.",
+    "outcomes": {
+      "win": "Victoria",
+      "loss": "Derrota",
+      "draw": "Tablas"
+    },
+    "find": "Encuentre la mejor jugada.",
+    "right": "¡Correcto! Continúe.",
+    "solved": "¡Problema resuelto!",
+    "wrong": "Incorrecto. Mire la solución correcta.",
+    "taskRating": "Puntuación del problema: {rating}",
+    "saving": "Guardando la partida…",
+    "saved": "Partida guardada.",
+    "themes": {
+      "mateIn1": "Mate en 1",
+      "mateIn2": "Mate en 2",
+      "mateIn3": "Mate en 3",
+      "backRankMate": "Mate del pasillo",
+      "smotheredMate": "Mate de la coz",
+      "fork": "Ataque doble",
+      "pin": "Clavada",
+      "skewer": "Enfilada",
+      "discoveredAttack": "Ataque a la descubierta",
+      "deflection": "Desviación",
+      "attraction": "Atracción",
+      "sacrifice": "Sacrificio",
+      "hangingPiece": "Pieza sin defensa",
+      "trappedPiece": "Pieza atrapada",
+      "promotion": "Coronación"
+    }
+  },
   "achievements": {
     "lead": "Sigue estudiando: las insignias llegan solas, junto con diamantes.",
     "received": "Conseguidos: {count} de {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Problemas",
       "quests": "Tareas y misiones",
       "control": "Pruebas de control",
+      "chessWins": "Victorias al ajedrez",
+      "chessLevel": "Rival fuerte",
+      "chessRating": "Puntuación de ajedrez",
       "categories": "Secciones distintas",
       "language": "Idiomas"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Resolver bien problemas en la práctica: {count}",
       "quests": "Completar tareas del día y misiones de curso: {count}",
       "control": "Aprobar pruebas de control y tests finales: {count}",
+      "chessWins": "Ganar al ordenador al ajedrez: {count}",
+      "chessLevel": "Ganar al ajedrez al ordenador de nivel {count}",
+      "chessRating": "Alcanzar una puntuación en problemas de ajedrez de {count}",
       "categories": "Completar lecciones en secciones distintas del catálogo: {count}",
       "language": "Terminar un curso de idioma entero: «{level}»"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Congelador de racha",
       "review": "Repaso de palabras",
       "practice": "Resolver problemas",
+      "chess": "Problemas de ajedrez",
+      "chessWin": "Victoria al ajedrez contra el ordenador",
       "achievement": "Logro",
       "league": "Premio de la liga"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Para completar esta lección, aprueba el test",
     "PUZZLE_CHANGED": "Ha empezado un nuevo día y el problema ha cambiado",
     "PUZZLE_ALREADY_SOLVED": "Hoy ya has resuelto el problema",
+    "CHESS_NO_PUZZLES": "Todavía no hay problemas de ajedrez",
+    "CHESS_PUZZLE_CHANGED": "El problema ha cambiado, actualice la página",
+    "CHESS_GAME_WRONG": "No se pudo guardar la partida: contiene un error",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Hoy ya has recogido la recompensa",

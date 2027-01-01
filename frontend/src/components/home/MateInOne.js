@@ -1,98 +1,65 @@
 'use client';
 
+import { Chess } from 'chess.js';
 import { useState } from 'react';
 import { Character } from '@/components/character/Character';
+import { PlayBoard } from '@/components/chess/PlayBoard';
 import { Section } from '@/components/ui/Section';
 import { useLocale } from '@/context/LocaleContext';
+import { useApi } from '@/hooks/useApi';
 import styles from './MateInOne.module.css';
 import { SectionTitle } from './SectionTitle';
 
-const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
-const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
-const ROOK_START = 'e1';
-const MATE = 'e8';
+// Эту позицию видно, пока сервер просыпается или если задач в базе ещё нет
+const FIRST_FEN = '6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1';
 
-// Все фигуры, кроме ладьи: она ходит
-const PIECES = {
-  g8: 'blackKing',
-  f7: 'blackPawn',
-  g7: 'blackPawn',
-  h7: 'blackPawn',
-  g1: 'whiteKing',
-  f2: 'whitePawn',
-  g2: 'whitePawn',
-  h2: 'whitePawn',
-};
-
-// Цвет задаёт CSS, поэтому символы одинаковые для белых и чёрных.
-// \uFE0E: показать буквой, а не цветным эмодзи
-const SIGNS = {
-  blackKing: '♚\uFE0E',
-  whiteKing: '♚\uFE0E',
-  whiteRook: '♜\uFE0E',
-  blackPawn: '♟\uFE0E',
-  whitePawn: '♟\uFE0E',
-};
-
-// Что сказать про поле, на которое нажали: имя текста в словаре. Вертикаль e свободна, а справа от ладьи стоит король
-function explainMove(square) {
-  const [file, rank] = square;
-
-  if (square === ROOK_START) {
-    return 'rook';
-  }
-  if (square === MATE) {
-    return 'mate';
-  }
-  if (square === 'g1' || square === 'h1') {
-    return 'blocked';
-  }
-  return file === 'e' || rank === '1' ? 'notMate' : 'notStraight';
-}
-
+// «Мат в один ход»: каждый день новая позиция из базы задач, без алмазов. Ходы проверяет браузер
 export function MateInOne() {
   const { ui } = useLocale();
-  const t = ui.home.chess;
-  const [message, setMessage] = useState('hint');
-  const isSolved = message === 'mate';
-  const pieces = { ...PIECES, [isSolved ? MATE : ROOK_START]: 'whiteRook' };
+  const t = ui.cabinet.chess;
+  const { data } = useApi('/chess/example');
+  const [started, setStarted] = useState(null); // позиция, которую уже начали решать: её не меняем
+  const [solution, setSolution] = useState(null); // { fen, move }
+  const [message, setMessage] = useState('start');
+  const fen = started ?? data?.fen ?? FIRST_FEN;
+
+  function handleNote(name) {
+    setStarted(fen);
+    setMessage(name);
+  }
+
+  function handleMove(move) {
+    const position = new Chess(fen);
+    position.move(move);
+    setStarted(fen);
+    if (position.isCheckmate()) {
+      setSolution({ fen: position.fen(), move });
+      setMessage('mate');
+    } else {
+      setMessage('notMate');
+    }
+  }
 
   return (
     <Section>
       <div className={styles.grid}>
-        <div className={styles.board} dir="ltr" role="group" aria-label={t.board}>
-          {RANKS.map((rank, y) =>
-            FILES.map((file, x) => {
-              const square = `${file}${rank}`;
-              const piece = pieces[square];
-              const classes = [styles.square];
-              if ((x + y) % 2 === 1) classes.push(styles.dark);
-              if (piece === 'whiteRook') classes.push(styles.rook);
-              if (piece?.startsWith('white')) classes.push(styles.white);
-
-              return (
-                <button
-                  key={square}
-                  type="button"
-                  className={classes.join(' ')}
-                  aria-label={piece ? `${square}, ${t.pieces[piece]}` : square}
-                  disabled={isSolved}
-                  onClick={() => setMessage(explainMove(square))}
-                >
-                  {SIGNS[piece]}
-                </button>
-              );
-            }),
-          )}
+        <div className={styles.board}>
+          <PlayBoard
+            chess={new Chess(solution?.fen ?? fen)}
+            color={solution ? null : 'w'}
+            lastMove={solution?.move}
+            onMove={handleMove}
+            onNote={handleNote}
+          />
         </div>
         <div>
           <Character
             hero="queen"
-            state={isSolved ? 'win' : 'idle'}
+            state={solution ? 'win' : 'idle'}
             className={styles.queen}
             decorative
           />
-          <SectionTitle title={t.title} text={t.text} />
+          <SectionTitle title={ui.home.chess.title} />
           <p className={styles.message} aria-live="polite">
             {t[message]}
           </p>

@@ -16,10 +16,8 @@ import { useLocale } from '@/context/LocaleContext';
 import { useAction } from '@/hooks/useAction';
 import { useApi } from '@/hooks/useApi';
 import { useOpenLevel } from '@/hooks/useOpenLevel';
-import { isChess } from '@/lib/chess/isChess';
 import { isFinished, isLastLessonDone } from '@/lib/progress';
 import { splitSections } from '@/lib/sections';
-import { ChessRoom } from './chess/ChessRoom';
 import { canContinue, ContinueButton } from './ContinueButton';
 import { CourseGate } from './CourseGate';
 import { CourseQuest } from './CourseQuest';
@@ -33,15 +31,7 @@ import { TaskList } from './TaskList';
 export function LearnView() {
   return (
     <CourseGate>
-      {(current) =>
-        isChess(current.course) ? (
-          <ChessRoom>
-            <Study current={current} />
-          </ChessRoom>
-        ) : (
-          <Study current={current} />
-        )
-      }
+      {(current) => <Study current={current} />}
     </CourseGate>
   );
 }

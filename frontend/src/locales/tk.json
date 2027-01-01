@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Bir göçümde mat goýuň",
-      "text": "Göçüm aklaryňky. Ruh eýýäm saýlanan, onuň barjak öýjügine basyň.",
-      "board": "Küşt tagtasy",
-      "hint": "Maslahat: gara şaha öz pyýadalary päsgel berýär.",
-      "mate": "Mat! Şa gaçyp bilmeýär: öz pyýadalary ýoluny ýapdy.",
-      "rook": "Bu siziň ruhuňyz. Indi barjak öýjügine basyň.",
-      "notMate": "Beýle göçüm bolýar, ýöne bu mat däl.",
-      "blocked": "Ruhuň ýoluny öz şaňyz ýapýar.",
-      "notStraight": "Ruh diňe göni ýöreýär.",
-      "pieces": {
-        "whiteKing": "ak şa",
-        "whiteRook": "ak ruh",
-        "whitePawn": "ak pyýada",
-        "blackKing": "gara şa",
-        "blackPawn": "gara pyýada"
-      }
+      "title": "Bir göçümde mat goýuň"
     },
     "tryOn": {
       "title": "Çarçuwany we fony synap görüň",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Admin paneli",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Sapaklar",
-        "bot": "Kompýuter bilen",
-        "friend": "Iki bolup",
-        "puzzles": "Meseleler"
-      },
       "titles": {
         "bot": "Kompýuter bilen oýun",
         "friend": "Iki adamlyk oýun",
@@ -1338,7 +1317,8 @@
         "Täze başlaýan",
         "Aňsat",
         "Orta",
-        "Kyn"
+        "Kyn",
+        "Örän kyn"
       ],
       "side": "Siziň reňkiňiz",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Boýun egýärsiňizmi?",
       "resignText": "Oýun ýeňliş bilen gutarar.",
       "newGame": "Täze oýun",
-      "promotion": "Pyýadany haýsy figura öwürmeli?",
-      "puzzle": "{number}-nji mesele, jemi {total}",
-      "nextPuzzle": "Indiki mesele",
-      "training": "Almazsyz türgenleşik. Aklar bir göçümde mat goýýar.",
-      "puzzleSolved": "Mat! Ajaýyp göçüm.",
-      "puzzleHint": "Göçýän figura: {piece}."
+      "promotion": "Pyýadany haýsy figura öwürmeli?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Programmirleme we IT sapaklaryny geçiň: {count}",
       "review": "Sözleri gaýtalamak: {count}",
       "reviewCourse": "Şu kursuň sözlerini gaýtalamak: {count}",
-      "practice": "«Ýene meseleler» bölüminde meseleleri dogry çözmek: {count}"
+      "practice": "«Ýene meseleler» bölüminde meseleleri dogry çözmek: {count}",
+      "chess": "Küşt meselelerini çözmek: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Reýting",
+    "playBot": "Kompýuter bilen oýnamak",
+    "stats": {
+      "title": "Statistika",
+      "solved": "Çözülen meseleler",
+      "accuracy": "Takyklyk",
+      "best": "Iň gowy reýting",
+      "wins": "Ýeňişler"
+    },
+    "winsLeft": "Şu güne galan almazly ýeňişler: {count}",
+    "history": "Soňky oýunlar",
+    "noGames": "Kompýuter bilen oýunlaryňyz şu ýerde görner.",
+    "outcomes": {
+      "win": "Ýeňiş",
+      "loss": "Ýeňliş",
+      "draw": "Deňlik"
+    },
+    "find": "Iň gowy göçümi tapyň.",
+    "right": "Dogry! Dowam ediň.",
+    "solved": "Mesele çözüldi!",
+    "wrong": "Nädogry. Dogry çözgüde serediň.",
+    "taskRating": "Meseläniň reýtingi: {rating}",
+    "saving": "Oýun saklanýar…",
+    "saved": "Oýun saklandy.",
+    "themes": {
+      "mateIn1": "1 göçümde mat",
+      "mateIn2": "2 göçümde mat",
+      "mateIn3": "3 göçümde mat",
+      "backRankMate": "Soňky hatardaky mat",
+      "smotheredMate": "Bogulan mat",
+      "fork": "Çarşak",
+      "pin": "Baglama",
+      "skewer": "Deşip geçýän urgy",
+      "discoveredAttack": "Açyk hüjüm",
+      "deflection": "Ünsüni sowma",
+      "attraction": "Özüne çekme",
+      "sacrifice": "Gurban",
+      "hangingPiece": "Goragsyz figura",
+      "trappedPiece": "Duzaga düşen figura",
+      "promotion": "Pyýadanyň öwrülmegi"
+    }
+  },
   "achievements": {
     "lead": "Okaň, nyşanlar almazlar bilen bilelikde özi geler.",
     "received": "Alyndy: {count} / {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Meseleler",
       "quests": "Ýumuşlar we kwestler",
       "control": "Barlag işleri",
+      "chessWins": "Küştdäki ýeňişler",
+      "chessLevel": "Güýçli garşydaş",
+      "chessRating": "Küşt reýtingi",
       "categories": "Dürli bölümler",
       "language": "Diller"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Türgenleşikde meseleleri dogry çözmek: {count}",
       "quests": "Günüň ýumuşlaryny we kurs kwestlerini ýerine ýetirmek: {count}",
       "control": "Barlag we jemleýji testleri tabşyrmak: {count}",
+      "chessWins": "Küştde kompýuteri ýeňmek: {count}",
+      "chessLevel": "Küştde {count}-nji derejeli kompýuteri ýeňmek",
+      "chessRating": "Küşt meselelerinde reýting toplamak: {count}",
       "categories": "Katalogyň dürli bölümlerinde sapak geçmek: {count}",
       "language": "Dil kursuny doly geçmek: «{level}»"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Tapgyry doňdurmak",
       "review": "Sözleri gaýtalamak",
       "practice": "Mesele çözmek",
+      "chess": "Küşt meseleleri",
+      "chessWin": "Küştde kompýuteri ýeňmek",
       "achievement": "Üstünlik",
       "league": "Ligadaky baýrak"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Bu sapagy geçmek üçin testi tabşyryň",
     "PUZZLE_CHANGED": "Täze gün başlandy we mesele çalyşdy",
     "PUZZLE_ALREADY_SOLVED": "Şu günki meseläni eýýäm çözdüňiz",
+    "CHESS_NO_PUZZLES": "Heniz küşt meseleleri ýok",
+    "CHESS_PUZZLE_CHANGED": "Mesele çalyşdy, sahypany täzeläň",
+    "CHESS_GAME_WRONG": "Oýny saklap bolmady: onda ýalňyşlyk bar",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Şu günki baýrak eýýäm alyndy",

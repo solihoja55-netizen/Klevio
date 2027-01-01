@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BackLink } from '@/components/course/BackLink';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { HeroStage } from '@/components/test/HeroStage';
@@ -10,6 +10,7 @@ import { Section } from '@/components/ui/Section';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
+import { usePackRefresh } from '@/hooks/usePackRefresh';
 import { api } from '@/lib/api';
 import { AccessError } from '../AccessError';
 import { PracticeTask } from './PracticeTask';
@@ -20,12 +21,12 @@ const LOADING = { practice: null, error: null };
 // Тренажёр «Ещё задачи». Задачи придумывает и проверяет сервер
 export function PracticeView({ id }) {
   const { ui, getErrorText } = useLocale();
-  const { selectCourse, refreshRewards, showToast } = useCabinet();
+  const { selectCourse, showToast } = useCabinet();
   const path = `/lessons/${encodeURIComponent(id)}`;
   const { data: lesson, error: lessonError, reload } = useApi(path);
   const [state, setState] = useState(LOADING);
   const [result, setResult] = useState(null); // ответ сервера на решённую задачу
-  const isStale = useRef(false); // есть решённые задачи, о которых кабинет ещё не знает
+  const onSolved = usePackRefresh();
   const isReady = Boolean(lesson);
 
   const open = useCallback(async () => {
@@ -53,30 +54,12 @@ export function PracticeView({ id }) {
     }
   }, [courseId, selectCourse]);
 
-  // Кабинет обновляем не после каждой задачи, иначе быстрый ученик упрётся в лимит запросов.
-  // Хватает конца пачки, когда приходят алмазы, и ухода со страницы
   function handleResult(data) {
     setResult(data);
-    if (data.status !== 'right') {
-      return;
-    }
-    const isPackDone = data.next.pack.done === 0;
-    isStale.current = !isPackDone;
-    if (isPackDone) {
-      refreshRewards();
+    if (data.status === 'right') {
+      onSolved(data.next.pack);
     }
   }
-
-  const refreshLatest = useRef(refreshRewards);
-  refreshLatest.current = refreshRewards;
-  useEffect(
-    () => () => {
-      if (isStale.current) {
-        refreshLatest.current();
-      }
-    },
-    [],
-  );
 
   // Задачу уже решили в другой вкладке: берём новую
   function handleLost(error) {

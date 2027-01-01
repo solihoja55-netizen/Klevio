@@ -5,13 +5,13 @@ import { Character } from '@/components/character/Character';
 import { HERO_THEMES } from '@/components/character/heroThemes';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { useLocale } from '@/context/LocaleContext';
-import { isChess } from '@/lib/chess/isChess';
 import { useCabinet } from '@/context/CabinetContext';
 import styles from './CabinetNav.module.css';
 import { NavIcon } from './navIcons';
 
 const ITEMS = [
   { name: 'learn', href: '/learn' },
+  { name: 'chess', href: '/learn/chess' },
   { name: 'words', href: '/learn/words' },
   { name: 'tasks', href: '/learn/tasks' },
   { name: 'homework', href: '/learn/homework' },
@@ -24,12 +24,8 @@ const ITEMS = [
   { name: 'profile', href: '/learn/profile' },
 ];
 
-// Урок, тест и результат относятся к пункту «Учёба», шахматная задача — к заданиям дня,
-// повторение — к словам
+// Урок, тест и результат относятся к пункту «Учёба», повторение — к словам
 function findActive(pathname) {
-  if (pathname === '/learn/chess') {
-    return 'tasks';
-  }
   if (pathname === '/learn/review') {
     return 'words';
   }
@@ -42,7 +38,7 @@ function getCounts(tasks) {
     return {};
   }
   const { quests, daily, puzzle, homework } = tasks;
-  const list = [...(quests?.quests ?? []), daily, puzzle];
+  const list = [...(quests?.quests ?? []), daily, puzzle].filter(Boolean); // задачи дня может не быть
   return { tasks: list.filter(({ isDone }) => !isDone).length, homework };
 }
 
@@ -51,7 +47,7 @@ export function CabinetNav() {
   const { ui } = useLocale();
   const t = ui.cabinet;
   const active = findActive(usePathname());
-  const { user, tasks, current } = useCabinet();
+  const { user, tasks } = useCabinet();
   const counts = getCounts(tasks.data);
   const navRef = useRef(null);
 
@@ -75,27 +71,23 @@ export function CabinetNav() {
           {t.toAdmin}
         </Link>
       )}
-      {ITEMS.map(({ name, href }) => {
-        // В курсе шахмат первый пункт называется «Шахматы»: там не только уроки, но и игра
-        const look = name === 'learn' && isChess(current?.course) ? 'chess' : name;
-        return (
-          <Link
-            key={name}
-            href={href}
-            className={styles.item}
-            aria-current={name === active ? 'page' : undefined}
-          >
-            <NavIcon name={look} className={styles.icon} />
-            {t.nav[look]}
-            {counts[name] > 0 && (
-              <span className={styles.count}>
-                {counts[name]}
-                <span className="visually-hidden"> {t.waiting}</span>
-              </span>
-            )}
-          </Link>
-        );
-      })}
+      {ITEMS.map(({ name, href }) => (
+        <Link
+          key={name}
+          href={href}
+          className={styles.item}
+          aria-current={name === active ? 'page' : undefined}
+        >
+          <NavIcon name={name} className={styles.icon} />
+          {t.nav[name]}
+          {counts[name] > 0 && (
+            <span className={styles.count}>
+              {counts[name]}
+              <span className="visually-hidden"> {t.waiting}</span>
+            </span>
+          )}
+        </Link>
+      ))}
     </nav>
   );
 }

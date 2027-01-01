@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Bir hamlede mat edin",
-      "text": "Sıra beyazda. Kale seçildi, gideceği kareye basın.",
-      "board": "Satranç tahtası",
-      "hint": "İpucu: siyah şahı kendi piyonları engelliyor.",
-      "mate": "Mat! Şah kaçamıyor: kendi piyonları yolunu kapattı.",
-      "rook": "Bu sizin kaleniz. Şimdi gideceği kareye basın.",
-      "notMate": "Bu hamle mümkün ama mat değil.",
-      "blocked": "Kalenin yolunu kendi şahınız kapatıyor.",
-      "notStraight": "Kale yalnızca düz gider.",
-      "pieces": {
-        "whiteKing": "beyaz şah",
-        "whiteRook": "beyaz kale",
-        "whitePawn": "beyaz piyon",
-        "blackKing": "siyah şah",
-        "blackPawn": "siyah piyon"
-      }
+      "title": "Bir hamlede mat edin"
     },
     "tryOn": {
       "title": "Çerçeve ve arka plan deneyin",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Yönetici paneli",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Dersler",
-        "bot": "Bilgisayarla",
-        "friend": "İki kişilik",
-        "puzzles": "Problemler"
-      },
       "titles": {
         "bot": "Bilgisayarla oyun",
         "friend": "İki kişilik oyun",
@@ -1338,7 +1317,8 @@
         "Yeni başlayan",
         "Kolay",
         "Orta",
-        "Zor"
+        "Zor",
+        "Çok zor"
       ],
       "side": "Renginiz",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Terk edilsin mi?",
       "resignText": "Oyun yenilgiyle bitecek.",
       "newGame": "Yeni oyun",
-      "promotion": "Piyon hangi taşa dönüşsün?",
-      "puzzle": "Problem {number} / {total}",
-      "nextPuzzle": "Sonraki problem",
-      "training": "Elmassız alıştırma. Beyaz bir hamlede mat eder.",
-      "puzzleSolved": "Mat! Harika hamle.",
-      "puzzleHint": "Oynayacak taş: {piece}."
+      "promotion": "Piyon hangi taşa dönüşsün?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Programlama ve BT derslerini tamamlayın: {count}",
       "review": "Kelime tekrarla: {count}",
       "reviewCourse": "Bu kursun kelimelerini tekrarla: {count}",
-      "practice": "«Daha fazla soru» bölümünde soruları doğru çözün: {count}"
+      "practice": "«Daha fazla soru» bölümünde soruları doğru çözün: {count}",
+      "chess": "Satranç problemleri çözün: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Puan",
+    "playBot": "Bilgisayara karşı oyna",
+    "stats": {
+      "title": "İstatistikler",
+      "solved": "Çözülen problemler",
+      "accuracy": "İsabet",
+      "best": "En iyi puan",
+      "wins": "Galibiyetler"
+    },
+    "winsLeft": "Bugün kalan elmaslı galibiyet: {count}",
+    "history": "Son oyunlar",
+    "noGames": "Bilgisayara karşı oyunlarınız burada görünecek.",
+    "outcomes": {
+      "win": "Galibiyet",
+      "loss": "Yenilgi",
+      "draw": "Beraberlik"
+    },
+    "find": "En iyi hamleyi bulun.",
+    "right": "Doğru! Devam edin.",
+    "solved": "Problem çözüldü!",
+    "wrong": "Yanlış. Doğru çözüme bakın.",
+    "taskRating": "Problemin puanı: {rating}",
+    "saving": "Oyun kaydediliyor…",
+    "saved": "Oyun kaydedildi.",
+    "themes": {
+      "mateIn1": "1 hamlede mat",
+      "mateIn2": "2 hamlede mat",
+      "mateIn3": "3 hamlede mat",
+      "backRankMate": "Son yatayda mat",
+      "smotheredMate": "Boğmaca mat",
+      "fork": "Çatal",
+      "pin": "Açmaz",
+      "skewer": "Şiş",
+      "discoveredAttack": "Açarak saldırı",
+      "deflection": "Saptırma",
+      "attraction": "Çekme",
+      "sacrifice": "Feda",
+      "hangingPiece": "Savunmasız taş",
+      "trappedPiece": "Kapana kısılmış taş",
+      "promotion": "Piyon terfisi"
+    }
+  },
   "achievements": {
     "lead": "Çalışın, rozetler elmaslarla birlikte kendiliğinden gelir.",
     "received": "Kazanılan: {count} / {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Problemler",
       "quests": "Görevler",
       "control": "Kontrol testleri",
+      "chessWins": "Satranç galibiyetleri",
+      "chessLevel": "Güçlü rakip",
+      "chessRating": "Satranç puanı",
       "categories": "Farklı bölümler",
       "language": "Diller"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Alıştırmada doğru çözülen problem: {count}",
       "quests": "Günün görevlerini ve kurs görevlerini tamamlama: {count}",
       "control": "Kontrol ve bitirme testlerini geçme: {count}",
+      "chessWins": "Satrançta bilgisayarı yenin: {count}",
+      "chessLevel": "Satrançta {count}. seviye bilgisayarı yenin",
+      "chessRating": "Satranç problemlerinde şu puana ulaşın: {count}",
       "categories": "Kataloğun farklı bölümlerinde ders tamamlama: {count}",
       "language": "Bir dil kursunu tamamen bitirme: “{level}”"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Seri dondurma",
       "review": "Kelime tekrarı",
       "practice": "Soru çözme",
+      "chess": "Satranç problemleri",
+      "chessWin": "Satrançta bilgisayarı yenme",
       "achievement": "Başarı",
       "league": "Lig ödülü"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Bu dersi tamamlamak için testi geçin",
     "PUZZLE_CHANGED": "Yeni bir gün başladı ve problem değişti",
     "PUZZLE_ALREADY_SOLVED": "Bugünkü problemi zaten çözdünüz",
+    "CHESS_NO_PUZZLES": "Henüz satranç problemi yok",
+    "CHESS_PUZZLE_CHANGED": "Problem değişti, sayfayı yenileyin",
+    "CHESS_GAME_WRONG": "Oyun kaydedilemedi: içinde hata var",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Bugünkü ödülü zaten aldınız",

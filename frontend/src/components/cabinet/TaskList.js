@@ -4,7 +4,6 @@ import { Tag } from '@/components/ui/Tag';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { api } from '@/lib/api';
-import { isChess } from '@/lib/chess/isChess';
 import { NavIcon } from './navIcons';
 import { PageState } from './PageState';
 import { QuestList } from './QuestList';
@@ -16,9 +15,7 @@ export function TaskList() {
   const locale = useLocale();
   const { ui } = locale;
   const t = ui.cabinet.tasks;
-  const { tasks, current, refresh } = useCabinet();
-  // В курсе шахмат задача дня стоит первой на вкладке «Задачи», у остальных — на своей странице
-  const puzzleHref = isChess(current?.course) ? '/learn?tab=puzzles' : '/learn/chess';
+  const { tasks, refresh } = useCabinet();
 
   return (
     <PageState state={tasks}>
@@ -30,11 +27,14 @@ export function TaskList() {
             <Task icon="tasks" title={t.daily} text={getReward(daily.amount, locale)} isDone={daily.isDone}>
               <DailyButton amount={daily.amount} />
             </Task>
-            <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount, locale)} isDone={puzzle.isDone}>
-              <Button variant="plain" href={puzzleHref}>
-                {t.solve}
-              </Button>
-            </Task>
+            {/* null: шахматные задачи ещё не загрузили */}
+            {puzzle && (
+              <Task icon="chess" title={t.puzzle} text={getReward(puzzle.amount, locale)} isDone={puzzle.isDone}>
+                <Button variant="plain" href="/learn/chess?tab=daily">
+                  {t.solve}
+                </Button>
+              </Task>
+            )}
           </ul>
         </>
       )}

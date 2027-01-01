@@ -8,6 +8,8 @@ import {
   LEAGUE_UP_PERCENT,
   LEAGUES,
 } from '../config/leagues.js';
+import { ChessAttempt } from '../models/ChessAttempt.js';
+import { ChessGame } from '../models/ChessGame.js';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { LeagueGroup } from '../models/LeagueGroup.js';
 import { LeagueMember } from '../models/LeagueMember.js';
@@ -164,13 +166,16 @@ function closeOtherGroups() {
 
 // ——— Группа на эту неделю ———
 
-// Занимался ли ученик на этой неделе: урок, тест, задача или повторение слов
+// Занимался ли ученик на этой неделе: урок, тест, задача, повторение слов
+// или шахматы: решённая задача, победа над компьютером
 async function hasStudied(userId, { startsAt }) {
   const since = mongoose.trusted({ $gte: startsAt });
   const found = await Promise.all([
     StudyEvent.exists({ userId, at: since }),
     PracticeAnswer.exists({ userId, at: since }),
     WordCard.exists({ userId, reviewedAt: since }),
+    ChessAttempt.exists({ userId, isSolved: true, at: since }),
+    ChessGame.exists({ userId, outcome: 'win', at: since }),
   ]);
   return found.some(Boolean);
 }

@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Bir yurishda mot qiling",
-      "text": "Oqlar yuradi. Ruh tanlangan, u boradigan katakni bosing.",
-      "board": "Shaxmat doskasi",
-      "hint": "Maslahat: qora shohga o‘z piyodalari xalaqit beryapti.",
-      "mate": "Mot! Shoh qocha olmaydi: yo‘lini o‘z piyodalari to‘sgan.",
-      "rook": "Bu sizning ruhingiz. Endi u boradigan katakni bosing.",
-      "notMate": "Bunday yurish mumkin, lekin bu mot emas.",
-      "blocked": "Ruhning yo‘lini o‘z shohingiz to‘sib turibdi.",
-      "notStraight": "Ruh faqat to‘g‘ri chiziq bo‘ylab yuradi.",
-      "pieces": {
-        "whiteKing": "oq shoh",
-        "whiteRook": "oq ruh",
-        "whitePawn": "oq piyoda",
-        "blackKing": "qora shoh",
-        "blackPawn": "qora piyoda"
-      }
+      "title": "Bir yurishda mot qiling"
     },
     "tryOn": {
       "title": "Ramka va fonni kiyib ko‘ring",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Admin panel",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Darslar",
-        "bot": "Kompyuter bilan",
-        "friend": "Ikkovlon",
-        "puzzles": "Masalalar"
-      },
       "titles": {
         "bot": "Kompyuter bilan o‘yin",
         "friend": "Ikki kishilik o‘yin",
@@ -1338,7 +1317,8 @@
         "Boshlovchilar uchun",
         "Oson",
         "O‘rtacha",
-        "Qiyin"
+        "Qiyin",
+        "Juda qiyin"
       ],
       "side": "Siz o‘ynaysiz",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Taslim bo‘lasizmi?",
       "resignText": "Partiya mag‘lubiyat bilan tugaydi.",
       "newGame": "Yangi partiya",
-      "promotion": "Piyoda nimaga aylansin?",
-      "puzzle": "{number}-masala, jami {total} ta",
-      "nextPuzzle": "Keyingi masala",
-      "training": "Olmossiz mashq. Oqlar bir yurishda mot qiladi.",
-      "puzzleSolved": "Mot! Ajoyib yurish.",
-      "puzzleHint": "Yuradigan dona: {piece}."
+      "promotion": "Piyoda nimaga aylansin?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Dasturlash va IT darslarini o‘ting: {count}",
       "review": "So‘zlarni takrorlash: {count}",
       "reviewCourse": "Shu kurs so‘zlarini takrorlash: {count}",
-      "practice": "«Yana masalalar» mashqida masalalarni to‘g‘ri yechish: {count}"
+      "practice": "«Yana masalalar» mashqida masalalarni to‘g‘ri yechish: {count}",
+      "chess": "Shaxmat masalalarini yechish: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Reyting",
+    "playBot": "Kompyuter bilan o‘ynash",
+    "stats": {
+      "title": "Statistika",
+      "solved": "Yechilgan masalalar",
+      "accuracy": "Aniqlik",
+      "best": "Eng yaxshi reyting",
+      "wins": "G‘alabalar"
+    },
+    "winsLeft": "Bugun olmosli g‘alabalar qoldi: {count}",
+    "history": "Oxirgi partiyalar",
+    "noGames": "Kompyuter bilan o‘ynagan partiyalaringiz shu yerda chiqadi.",
+    "outcomes": {
+      "win": "G‘alaba",
+      "loss": "Mag‘lubiyat",
+      "draw": "Durang"
+    },
+    "find": "Eng yaxshi yurishni toping.",
+    "right": "To‘g‘ri! Davom eting.",
+    "solved": "Masala yechildi!",
+    "wrong": "Noto‘g‘ri. To‘g‘ri yechimni ko‘ring.",
+    "taskRating": "Masala reytingi: {rating}",
+    "saving": "Partiya saqlanmoqda…",
+    "saved": "Partiya saqlandi.",
+    "themes": {
+      "mateIn1": "1 yurishda mot",
+      "mateIn2": "2 yurishda mot",
+      "mateIn3": "3 yurishda mot",
+      "backRankMate": "Oxirgi qatorda mot",
+      "smotheredMate": "Bo‘g‘ma mot",
+      "fork": "Sanchqi",
+      "pin": "Bog‘lash",
+      "skewer": "Teshib o‘tuvchi zarba",
+      "discoveredAttack": "Ochiq hujum",
+      "deflection": "Chalg‘itish",
+      "attraction": "Jalb qilish",
+      "sacrifice": "Qurbon",
+      "hangingPiece": "Himoyasiz dona",
+      "trappedPiece": "Tuzoqqa tushgan dona",
+      "promotion": "Piyodaning aylanishi"
+    }
+  },
   "achievements": {
     "lead": "O‘qing, nishonlar olmoslar bilan birga o‘zi keladi.",
     "received": "Olindi: {count} / {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Masalalar",
       "quests": "Topshiriq va kvestlar",
       "control": "Nazorat ishlari",
+      "chessWins": "Shaxmatdagi g‘alabalar",
+      "chessLevel": "Kuchli raqib",
+      "chessRating": "Shaxmat reytingi",
       "categories": "Turli bo‘limlar",
       "language": "Tillar"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Trenajyorda masalalarni to‘g‘ri yechish: {count}",
       "quests": "Kun topshiriqlari va kurs kvestlarini bajarish: {count}",
       "control": "Nazorat va yakuniy testlarni topshirish: {count}",
+      "chessWins": "Shaxmatda kompyuterni yengish: {count}",
+      "chessLevel": "Shaxmatda {count}-darajali kompyuterni yengish",
+      "chessRating": "Shaxmat masalalarida reyting to‘plash: {count}",
       "categories": "Katalogning turli bo‘limlarida dars o‘tish: {count}",
       "language": "Til kursini to‘liq o‘tish: «{level}»"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Seriyani muzlatish",
       "review": "So‘zlarni takrorlash",
       "practice": "Masala yechish",
+      "chess": "Shaxmat masalalari",
+      "chessWin": "Shaxmatda kompyuterni yengish",
       "achievement": "Yutuq",
       "league": "Ligadagi mukofot"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Bu darsdan o‘tish uchun testni topshiring",
     "PUZZLE_CHANGED": "Yangi kun boshlandi va masala almashdi",
     "PUZZLE_ALREADY_SOLVED": "Bugungi masalani yechib bo‘lgansiz",
+    "CHESS_NO_PUZZLES": "Shaxmat masalalari hozircha yo‘q",
+    "CHESS_PUZZLE_CHANGED": "Masala almashgan, sahifani yangilang",
+    "CHESS_GAME_WRONG": "Partiyani saqlab bo‘lmadi: unda xato bor",
     "COURSE_NOT_READY": "Kursni ochish uchun qo‘shing: {missing}",
     "COURSE_PUBLISHED": "Kurs o‘quvchilarga ochiq, unga kerak: {missing}. Avval kursni yashiring",
     "DAILY_ALREADY_CLAIMED": "Bugungi mukofot olingan",

@@ -15,17 +15,17 @@ function getResultText({ game, result: { reason, loser } }, mode, locale) {
   return `${title} ${t.reasons[reason]}`;
 }
 
-function getText(party, mode, hasHint, locale) {
+function getText(party, mode, locale) {
   const { ui, fill } = locale;
   const t = ui.cabinet.chessRoom;
-  const { chess, game, result, isThinking } = party;
+  const { chess, game, result, isThinking, isHintLoading, hint } = party;
   if (result) {
     return getResultText(party, mode, locale);
   }
-  if (isThinking) {
+  if (isThinking || isHintLoading) {
     return t.thinking;
   }
-  if (hasHint) {
+  if (hint) {
     return t.hintText;
   }
   if (mode === 'bot' && game.moves.length === 0) {
@@ -51,7 +51,7 @@ function getState({ game, result, isThinking }, mode) {
 }
 
 // Что происходит в партии, словами соперника
-export function GameTalk({ mode, party, hasHint }) {
+export function GameTalk({ mode, party }) {
   const locale = useLocale();
   return (
     <div className={styles.talk}>
@@ -61,7 +61,7 @@ export function GameTalk({ mode, party, hasHint }) {
         className={styles.hero}
         decorative
       />
-      <p role="status">{getText(party, mode, hasHint, locale)}</p>
+      <p role="status">{getText(party, mode, locale)}</p>
     </div>
   );
 }

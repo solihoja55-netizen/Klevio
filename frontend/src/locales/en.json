@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Checkmate in one move",
-      "text": "White to move. The rook is already selected, click the square where it should go.",
-      "board": "Chessboard",
-      "hint": "Hint: the black king is blocked by its own pawns.",
-      "mate": "Checkmate! The king cannot escape: its own pawns are in the way.",
-      "rook": "This is your rook. Now click the square to move to.",
-      "notMate": "This move is possible, but it is not checkmate.",
-      "blocked": "Your own king is in the rook’s way.",
-      "notStraight": "A rook moves only in a straight line.",
-      "pieces": {
-        "whiteKing": "white king",
-        "whiteRook": "white rook",
-        "whitePawn": "white pawn",
-        "blackKing": "black king",
-        "blackPawn": "black pawn"
-      }
+      "title": "Checkmate in one move"
     },
     "tryOn": {
       "title": "Try on a frame and a background",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Admin panel",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Lessons",
-        "bot": "With computer",
-        "friend": "Two players",
-        "puzzles": "Puzzles"
-      },
       "titles": {
         "bot": "Play with the computer",
         "friend": "Two-player game",
@@ -1338,7 +1317,8 @@
         "For beginners",
         "Easy",
         "Medium",
-        "Hard"
+        "Hard",
+        "Very hard"
       ],
       "side": "You play as",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Resign?",
       "resignText": "The game will end in a loss.",
       "newGame": "New game",
-      "promotion": "What should the pawn become?",
-      "puzzle": "Puzzle {number} of {total}",
-      "nextPuzzle": "Next puzzle",
-      "training": "Practice without diamonds. White gives checkmate in one move.",
-      "puzzleSolved": "Checkmate! Great move.",
-      "puzzleHint": "Piece to move: {piece}."
+      "promotion": "What should the pawn become?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Complete programming and IT lessons: {count}",
       "review": "Review words: {count}",
       "reviewCourse": "Review words from this course: {count}",
-      "practice": "Solve problems correctly in “More problems”: {count}"
+      "practice": "Solve problems correctly in “More problems”: {count}",
+      "chess": "Solve chess puzzles: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Rating",
+    "playBot": "Play the computer",
+    "stats": {
+      "title": "Statistics",
+      "solved": "Puzzles solved",
+      "accuracy": "Accuracy",
+      "best": "Best rating",
+      "wins": "Wins"
+    },
+    "winsLeft": "Wins with diamonds left today: {count}",
+    "history": "Recent games",
+    "noGames": "Your games against the computer will appear here.",
+    "outcomes": {
+      "win": "Win",
+      "loss": "Loss",
+      "draw": "Draw"
+    },
+    "find": "Find the best move.",
+    "right": "Correct! Keep going.",
+    "solved": "Puzzle solved!",
+    "wrong": "Wrong. Look at the correct solution.",
+    "taskRating": "Puzzle rating: {rating}",
+    "saving": "Saving the game…",
+    "saved": "Game saved.",
+    "themes": {
+      "mateIn1": "Mate in 1",
+      "mateIn2": "Mate in 2",
+      "mateIn3": "Mate in 3",
+      "backRankMate": "Back rank mate",
+      "smotheredMate": "Smothered mate",
+      "fork": "Fork",
+      "pin": "Pin",
+      "skewer": "Skewer",
+      "discoveredAttack": "Discovered attack",
+      "deflection": "Deflection",
+      "attraction": "Attraction",
+      "sacrifice": "Sacrifice",
+      "hangingPiece": "Hanging piece",
+      "trappedPiece": "Trapped piece",
+      "promotion": "Promotion"
+    }
+  },
   "achievements": {
     "lead": "Keep learning, and badges will come on their own, together with diamonds.",
     "received": "Earned {count} of {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Problems",
       "quests": "Tasks and quests",
       "control": "Control tests",
+      "chessWins": "Chess wins",
+      "chessLevel": "Strong opponent",
+      "chessRating": "Chess rating",
       "categories": "Different sections",
       "language": "Languages"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Solve practice problems correctly: {count}",
       "quests": "Complete daily tasks and course quests: {count}",
       "control": "Pass control and final tests: {count}",
+      "chessWins": "Beat the computer at chess: {count}",
+      "chessLevel": "Beat the level {count} computer at chess",
+      "chessRating": "Reach a chess puzzle rating of {count}",
       "categories": "Complete lessons in different catalog sections: {count}",
       "language": "Finish a whole language course: “{level}”"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Streak freeze",
       "review": "Word review",
       "practice": "Solving problems",
+      "chess": "Chess puzzles",
+      "chessWin": "Chess win against the computer",
       "achievement": "Achievement",
       "league": "League prize"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Pass the test to complete this lesson",
     "PUZZLE_CHANGED": "A new day has begun and the puzzle has changed",
     "PUZZLE_ALREADY_SOLVED": "You have already solved today’s puzzle",
+    "CHESS_NO_PUZZLES": "There are no chess puzzles yet",
+    "CHESS_PUZZLE_CHANGED": "The puzzle has changed, refresh the page",
+    "CHESS_GAME_WRONG": "The game could not be saved: it contains an error",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "You have already received today’s reward",

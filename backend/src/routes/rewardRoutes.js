@@ -2,8 +2,8 @@ import { Router } from 'express';
 import * as rewardController from '../controllers/rewardController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody, validateQuery } from '../middleware/validate.js';
+import { dailyMoveSchema } from '../validators/chessValidator.js';
 import { timeZoneSchema } from '../validators/commonValidator.js';
-import { puzzleMoveSchema } from '../validators/puzzleValidator.js';
 import { buyFreezeSchema } from '../validators/streakValidator.js';
 import { trainerResultSchema, trainerStartSchema } from '../validators/trainerValidator.js';
 
@@ -12,8 +12,7 @@ const router = Router();
 router.get('/daily', requireAuth, rewardController.getDaily);
 router.post('/daily', requireAuth, rewardController.claimDaily);
 router.get('/puzzle', requireAuth, rewardController.getPuzzle);
-router.post('/puzzle', requireAuth, validateBody(puzzleMoveSchema), rewardController.answerPuzzle);
-router.get('/puzzles', requireAuth, rewardController.listPuzzles);
+router.post('/puzzle', requireAuth, validateBody(dailyMoveSchema), rewardController.answerPuzzle);
 router.get('/quests/example', rewardController.listExampleQuests); // для гостя
 router.post(
   '/streak/freeze',
