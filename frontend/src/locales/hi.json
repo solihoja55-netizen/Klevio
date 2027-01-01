@@ -909,6 +909,16 @@
       "marking": "निशान लग रहा है…",
       "done": "पाठ पूरा हो गया!"
     },
+    "boardSteps": {
+      "title": "बिसात पर",
+      "position": "अभ्यास {number} / {total}",
+      "wrong": "यह सही चाल नहीं है। मोहरा वापस आ गया, फिर कोशिश करें।",
+      "shown": "हरे खाने देखें: ऐसे चलें।",
+      "solved": "सही!",
+      "next": "अगला अभ्यास",
+      "done": "बिसात के सभी अभ्यास हल हो गए!",
+      "again": "फिर से हल करें"
+    },
     "homework": {
       "title": "गृहकार्य",
       "afterTest": "टेस्ट पास करने के बाद गृहकार्य खुलेगा।",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "रेटिंग",
     "playBot": "कंप्यूटर के साथ खेलें",
+    "course": "शतरंज का कोर्स",
     "stats": {
       "title": "आँकड़े",
       "solved": "हल की गई पहेलियाँ",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "अभी शतरंज की पहेलियाँ नहीं हैं",
     "CHESS_PUZZLE_CHANGED": "पहेली बदल गई है, पेज को रीफ़्रेश करें",
     "CHESS_GAME_WRONG": "बाज़ी सहेजी नहीं जा सकी: उसमें गलती है",
+    "CHESS_STEPS_NOT_FOUND": "इस पाठ में बिसात के अभ्यास नहीं हैं",
+    "CHESS_STEP_CHANGED": "अभ्यास बदल गया है, यह रहा नया",
+    "CHESS_STEPS_FIRST": "पहले बिसात के अभ्यास हल करें।",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "आज का इनाम लिया जा चुका है",

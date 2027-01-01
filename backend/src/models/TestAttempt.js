@@ -12,6 +12,7 @@ const translationSchema = new Schema(
 // _id у каждого вопроса создаётся сам, по нему ученик отвечает
 const questionSchema = new Schema({
   text: { type: String, required: true },
+  fen: String, // доска к вопросу, только в шахматах
   options: { type: [String], required: true },
   correct: { type: Number, required: true }, // номер в перемешанном списке options
   explanation: { type: String, default: '' },

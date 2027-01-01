@@ -34,6 +34,7 @@ const FILES = {
   'russian-b1': { track: 'ru', level: 'B1' },
   'russian-b2': { track: 'ru', level: 'B2' },
   'russian-c1': { track: 'ru', level: 'C1' },
+  'chess-a0': { track: 'chess', level: 'A0' }, // ученики видят его как «Шахматы»
 };
 const GROUPS = {
   'english-all': 'en',

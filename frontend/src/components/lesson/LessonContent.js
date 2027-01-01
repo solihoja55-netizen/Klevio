@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BackLink } from '@/components/course/BackLink';
 import { getCategoryHero } from '@/components/course/categoryHeroes';
 import { Section } from '@/components/ui/Section';
@@ -6,6 +6,7 @@ import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
+import { ChessSteps } from './chess/ChessSteps';
 import { ChessBoard } from './ChessBoard';
 import { ContentLanguage, getContentLang } from './ContentLanguage';
 import { FavoriteButton } from './FavoriteButton';
@@ -36,6 +37,12 @@ export function LessonContent({ initialLesson, userId }) {
     selectCourse(course._id);
   }, [course._id, selectCourse]);
 
+  // Задания на доске решены: открываем тест, не загружая урок заново
+  const handleBoardDone = useCallback(
+    () => setLesson((old) => ({ ...old, board: { ...old.board, isDone: true } })),
+    [],
+  );
+
   async function markCompleted() {
     await api('PUT', `/lessons/${lesson._id}/complete`);
     // Сервер открыл домашнее задание: получаем урок заново, уже с его условием
@@ -47,9 +54,9 @@ export function LessonContent({ initialLesson, userId }) {
   return (
     <>
       {lesson.visual ? (
-        <VisualLesson lesson={lesson} position={position} />
+        <VisualLesson lesson={lesson} position={position} onBoardDone={handleBoardDone} />
       ) : (
-        <PlainLesson lesson={lesson} position={position} />
+        <PlainLesson lesson={lesson} position={position} onBoardDone={handleBoardDone} />
       )}
       <Section>
         <NoteEditor lessonId={lesson._id} userId={userId} />
@@ -58,6 +65,7 @@ export function LessonContent({ initialLesson, userId }) {
         <LessonFinish
           test={lesson.test}
           isCompleted={lesson.isCompleted}
+          isLocked={Boolean(lesson.board) && !lesson.board.isDone && !lesson.isCompleted}
           onComplete={markCompleted}
         />
         {lesson.hasPractice && <PracticeLink lessonId={lesson._id} />}
@@ -77,7 +85,7 @@ export function LessonContent({ initialLesson, userId }) {
 }
 
 // Урок без оформления: обычный текст и карточки слов
-function PlainLesson({ lesson, position }) {
+function PlainLesson({ lesson, position, onBoardDone }) {
   const { ui } = useLocale();
   const t = ui.lesson;
   const { course, words } = lesson;
@@ -105,6 +113,12 @@ function PlainLesson({ lesson, position }) {
         ))}
         {lesson.chessPosition && <ChessBoard fen={lesson.chessPosition} />}
       </Section>
+      {lesson.board && (
+        <Section>
+          <h2>{t.boardSteps.title}</h2>
+          <ChessSteps lessonId={lesson._id} onDone={onBoardDone} />
+        </Section>
+      )}
       {words.length > 0 && (
         <Section>
           <WordCards words={words} hero={getCategoryHero(course.category?.slug)} track={course.track} />

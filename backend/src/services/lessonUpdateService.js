@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { Assignment } from '../models/Assignment.js';
+import { ChessStepSession } from '../models/ChessStepSession.js';
 import { Lesson } from '../models/Lesson.js';
 import { Note } from '../models/Note.js';
 import { Progress } from '../models/Progress.js';
@@ -65,6 +66,7 @@ async function findUsedLessons(items) {
     ...(await Progress.distinct('completedLessons', { completedLessons: inList(ids) })),
     ...(await Progress.distinct('startLesson', { startLesson: inList(ids) })),
     ...(await TestAttempt.distinct('lessonId', { lessonId: inList(ids) })),
+    ...(await ChessStepSession.distinct('lessonId', { lessonId: inList(ids) })),
     ...(await Note.distinct('lessonId', { lessonId: inList(ids) })),
     ...(await User.distinct('favoriteLessons', { favoriteLessons: inList(ids) })),
     ...assignments
@@ -177,7 +179,7 @@ async function updateAssignments(lessonId, existing, sources) {
 async function updateLesson({ item, source, order }) {
   const { lesson } = item;
   const { test, assignments, ...fields } = source;
-  const empty = { content: '', images: [], words: [], visual: null, chessPosition: null };
+  const empty = { content: '', images: [], words: [], visual: null, chessPosition: null, steps: undefined, section: undefined };
 
   lesson.set({ ...empty, ...fields, order, isArchived: false, version: lesson.version + 1 });
   await saveOutdated(lesson);

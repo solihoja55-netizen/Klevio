@@ -909,6 +909,16 @@
       "marking": "Belgilanmoqda…",
       "done": "Dars o‘tildi!"
     },
+    "boardSteps": {
+      "title": "Doskada",
+      "position": "Topshiriq {number} / {total}",
+      "wrong": "Bu yurish emas. Dona joyiga qaytdi, yana urinib ko‘ring.",
+      "shown": "Yashil kataklarga qarang: shunday yuring.",
+      "solved": "To‘g‘ri!",
+      "next": "Keyingi topshiriq",
+      "done": "Doskadagi hamma topshiriqlar yechildi!",
+      "again": "Yana yechish"
+    },
     "homework": {
       "title": "Uy vazifasi",
       "afterTest": "Vazifa test muvaffaqiyatli topshirilgach ochiladi.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "Reyting",
     "playBot": "Kompyuter bilan o‘ynash",
+    "course": "Shaxmat kursi",
     "stats": {
       "title": "Statistika",
       "solved": "Yechilgan masalalar",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "Shaxmat masalalari hozircha yo‘q",
     "CHESS_PUZZLE_CHANGED": "Masala almashgan, sahifani yangilang",
     "CHESS_GAME_WRONG": "Partiyani saqlab bo‘lmadi: unda xato bor",
+    "CHESS_STEPS_NOT_FOUND": "Bu darsda doskadagi topshiriqlar yo‘q",
+    "CHESS_STEP_CHANGED": "Topshiriq almashgan, mana yangisi",
+    "CHESS_STEPS_FIRST": "Avval doskadagi topshiriqlarni yeching.",
     "COURSE_NOT_READY": "Kursni ochish uchun qo‘shing: {missing}",
     "COURSE_PUBLISHED": "Kurs o‘quvchilarga ochiq, unga kerak: {missing}. Avval kursni yashiring",
     "DAILY_ALREADY_CLAIMED": "Bugungi mukofot olingan",

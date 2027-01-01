@@ -909,6 +909,16 @@
       "marking": "در حال ثبت…",
       "done": "درس گذرانده شد!"
     },
+    "boardSteps": {
+      "title": "روی صفحه",
+      "position": "تمرین {number} از {total}",
+      "wrong": "این حرکت درست نیست. مهره برگشت، دوباره امتحان کنید.",
+      "shown": "به خانه‌های سبز نگاه کنید: این‌طور حرکت کنید.",
+      "solved": "درست است!",
+      "next": "تمرین بعدی",
+      "done": "همهٔ تمرین‌های روی صفحه حل شد!",
+      "again": "حل دوباره"
+    },
     "homework": {
       "title": "تکلیف خانه",
       "afterTest": "تکلیف بعد از قبولی در آزمون باز می‌شود.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "امتیاز",
     "playBot": "بازی با رایانه",
+    "course": "دورهٔ شطرنج",
     "stats": {
       "title": "آمار",
       "solved": "مسئله‌های حل‌شده",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "هنوز مسئلهٔ شطرنجی وجود ندارد",
     "CHESS_PUZZLE_CHANGED": "مسئله عوض شده است، صفحه را تازه کنید",
     "CHESS_GAME_WRONG": "بازی ذخیره نشد: در آن خطایی هست",
+    "CHESS_STEPS_NOT_FOUND": "این درس تمرینی روی صفحه ندارد",
+    "CHESS_STEP_CHANGED": "تمرین عوض شده، این تمرین جدید است",
+    "CHESS_STEPS_FIRST": "ابتدا تمرین‌های روی صفحه را حل کنید.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "جایزهٔ امروز قبلاً دریافت شده است",

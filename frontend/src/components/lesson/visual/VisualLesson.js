@@ -3,9 +3,11 @@ import { HERO_THEMES } from '@/components/character/heroThemes';
 import { useLocale } from '@/context/LocaleContext';
 import { useSpeech } from '@/hooks/useSpeech';
 import { getCourseLang } from '@/lib/language';
+import { ChessSteps } from '../chess/ChessSteps';
 import { ContentLanguage, getContentLang } from '../ContentLanguage';
 import { FavoriteButton } from '../FavoriteButton';
 import { AlphabetBlock, getLetters } from './AlphabetBlock';
+import { Block } from './Block';
 import { ExamplesBlock } from './ExamplesBlock';
 import { Explanation, hasExplanation } from './Explanation';
 import { GeneralBlocks } from './GeneralBlocks';
@@ -18,8 +20,8 @@ import { WordsBlock } from './WordsBlock';
 
 // Урок с оформлением: сцена и пять блоков. У курсов без track (арифметика) порядок другой,
 // он в GeneralBlocks. Тест, заметка и домашняя работа одинаковы у всех уроков,
-// они остаются в LessonContent
-export function VisualLesson({ lesson, position }) {
+// они остаются в LessonContent. onBoardDone — решены все задания на доске (уроки шахмат)
+export function VisualLesson({ lesson, position, onBoardDone }) {
   const { ui } = useLocale();
   const t = ui.lesson;
   const { course, visual, words } = lesson;
@@ -63,7 +65,21 @@ export function VisualLesson({ lesson, position }) {
             />
             {hasLetters && <AlphabetBlock letters={letters} lang={lang} speech={speech} />}
             <ExamplesBlock visual={visual} lang={lang} speech={speech} />
-            {words.length > 0 && <WordsBlock words={words} lang={lang} speech={speech} />}
+            {lesson.board && (
+              <div className={styles.wide}>
+                <Block number={3} title={t.boardSteps.title}>
+                  <ChessSteps lessonId={lesson._id} onDone={onBoardDone} />
+                </Block>
+              </div>
+            )}
+            {words.length > 0 && (
+              <WordsBlock
+                number={lesson.board ? 4 : 3}
+                words={words}
+                lang={lang}
+                speech={speech}
+              />
+            )}
             {hasReading && (
               <ReadingBlock
                 reading={visual.reading}

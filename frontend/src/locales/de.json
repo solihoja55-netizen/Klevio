@@ -909,6 +909,16 @@
       "marking": "Wird markiert…",
       "done": "Lektion geschafft!"
     },
+    "boardSteps": {
+      "title": "Auf dem Brett",
+      "position": "Aufgabe {number} von {total}",
+      "wrong": "Das ist nicht der richtige Zug. Die Figur steht wieder auf ihrem Platz, versuchen Sie es noch einmal.",
+      "shown": "Achten Sie auf die grünen Felder: So geht der Zug.",
+      "solved": "Richtig!",
+      "next": "Nächste Aufgabe",
+      "done": "Alle Aufgaben auf dem Brett sind gelöst!",
+      "again": "Noch einmal lösen"
+    },
     "homework": {
       "title": "Hausaufgabe",
       "afterTest": "Die Aufgabe öffnet sich nach dem bestandenen Test.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "Wertung",
     "playBot": "Gegen den Computer spielen",
+    "course": "Schachkurs",
     "stats": {
       "title": "Statistik",
       "solved": "Gelöste Aufgaben",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "Es gibt noch keine Schachaufgaben",
     "CHESS_PUZZLE_CHANGED": "Die Aufgabe hat gewechselt, laden Sie die Seite neu",
     "CHESS_GAME_WRONG": "Die Partie konnte nicht gespeichert werden: Sie enthält einen Fehler",
+    "CHESS_STEPS_NOT_FOUND": "In dieser Lektion gibt es keine Aufgaben auf dem Brett",
+    "CHESS_STEP_CHANGED": "Die Aufgabe hat gewechselt, hier ist die neue",
+    "CHESS_STEPS_FIRST": "Lösen Sie zuerst die Aufgaben auf dem Brett.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Du hast die Belohnung heute schon abgeholt",

@@ -906,6 +906,16 @@
       "marking": "표시하는 중…",
       "done": "수업을 완료했습니다!"
     },
+    "boardSteps": {
+      "title": "체스판에서",
+      "position": "과제 {number} / {total}",
+      "wrong": "이 수가 아닙니다. 기물이 제자리로 돌아왔으니 다시 해 보세요.",
+      "shown": "초록색 칸을 보세요. 이렇게 두면 됩니다.",
+      "solved": "정답입니다!",
+      "next": "다음 과제",
+      "done": "체스판 과제를 모두 풀었습니다!",
+      "again": "다시 풀기"
+    },
     "homework": {
       "title": "숙제",
       "afterTest": "숙제는 테스트를 통과하면 열립니다.",
@@ -1656,6 +1666,7 @@
   "chess": {
     "rating": "레이팅",
     "playBot": "컴퓨터와 대국",
+    "course": "체스 강좌",
     "stats": {
       "title": "통계",
       "solved": "푼 문제",
@@ -1896,6 +1907,9 @@
     "CHESS_NO_PUZZLES": "아직 체스 문제가 없습니다",
     "CHESS_PUZZLE_CHANGED": "문제가 바뀌었습니다. 페이지를 새로 고치세요",
     "CHESS_GAME_WRONG": "대국을 저장하지 못했습니다: 오류가 있습니다",
+    "CHESS_STEPS_NOT_FOUND": "이 수업에는 체스판 과제가 없습니다",
+    "CHESS_STEP_CHANGED": "과제가 바뀌었습니다. 새 과제입니다",
+    "CHESS_STEPS_FIRST": "먼저 체스판 과제를 풀어 주세요.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "오늘 보상은 이미 받았습니다",

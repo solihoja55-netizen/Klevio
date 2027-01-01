@@ -909,6 +909,16 @@
       "marking": "Saving…",
       "done": "Lesson completed!"
     },
+    "boardSteps": {
+      "title": "On the board",
+      "position": "Task {number} of {total}",
+      "wrong": "Not that move. The piece is back, try again.",
+      "shown": "Look at the green squares: move like this.",
+      "solved": "Correct!",
+      "next": "Next task",
+      "done": "All board tasks are solved!",
+      "again": "Solve again"
+    },
     "homework": {
       "title": "Homework",
       "afterTest": "The task opens after you pass the test.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "Rating",
     "playBot": "Play the computer",
+    "course": "Chess course",
     "stats": {
       "title": "Statistics",
       "solved": "Puzzles solved",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "There are no chess puzzles yet",
     "CHESS_PUZZLE_CHANGED": "The puzzle has changed, refresh the page",
     "CHESS_GAME_WRONG": "The game could not be saved: it contains an error",
+    "CHESS_STEPS_NOT_FOUND": "This lesson has no board tasks",
+    "CHESS_STEP_CHANGED": "The task has changed, here is the new one",
+    "CHESS_STEPS_FIRST": "Solve the tasks on the board first.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "You have already received today’s reward",

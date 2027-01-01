@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { useCabinet } from '@/context/CabinetContext';
 import { useLocale } from '@/context/LocaleContext';
 import { useApi } from '@/hooks/useApi';
+import { isChess } from '@/lib/chess/isChess';
 import { PageState } from '../PageState';
 import styles from './ChessHome.module.css';
 import { GameHistory } from './GameHistory';
@@ -23,8 +24,9 @@ function Overview({ data }) {
   const { ui, fill, formatNumber, formatPercent } = useLocale();
   const t = ui.chess;
   const room = ui.cabinet.chessRoom;
-  const { tasks } = useCabinet();
+  const { tasks, courses, selectCourse } = useCabinet();
   const puzzle = tasks.data?.puzzle;
+  const mine = courses.data?.find(({ course }) => isChess(course)); // курс шахмат, если он начат
 
   const stats = [
     { name: t.stats.solved, value: formatNumber(data.solved) },
@@ -43,6 +45,12 @@ function Overview({ data }) {
       </div>
 
       <div className={styles.play}>
+        <Button
+          href={mine ? '/learn' : '/categories/chess'}
+          onClick={() => mine && selectCourse(mine.course._id)}
+        >
+          {t.course}
+        </Button>
         <Button href="/learn/chess?tab=bot">{t.playBot}</Button>
         {data.hasPuzzles && <Button href="/learn/chess?tab=puzzles">{room.titles.puzzles}</Button>}
         {puzzle && !puzzle.isDone && (

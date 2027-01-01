@@ -25,6 +25,18 @@ export const puzzleMoveSchema = z.object(
   NOT_JSON,
 );
 
+// Шаг урока на доске. step — номер шага с 0, played — сколько ходов уже сделано в нём
+export const stepMoveSchema = z.object(
+  {
+    step: z.int('Укажите номер шага').min(0).max(50),
+    played: z.int('Укажите номер хода').min(0).max(50).multipleOf(2),
+    ...move,
+  },
+  NOT_JSON,
+);
+
+export const openStepsSchema = z.object({ isRestart: z.boolean().default(false) }, NOT_JSON);
+
 export const gameSchema = z.object(
   {
     gameId: z.uuid('Укажите номер партии'),

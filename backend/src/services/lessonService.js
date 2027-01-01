@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { ChessStepSession } from '../models/ChessStepSession.js';
 import { Course } from '../models/Course.js';
 import { Lesson, notArchived } from '../models/Lesson.js';
 import { Note } from '../models/Note.js';
@@ -121,6 +122,7 @@ async function removeLesson(id) {
     { $pull: { favoriteLessons: lesson._id } },
   );
   await Note.deleteMany({ lessonId: lesson._id });
+  await ChessStepSession.deleteMany({ lessonId: lesson._id });
   await Test.deleteOne({ lessonId: lesson._id });
   return lesson;
 }

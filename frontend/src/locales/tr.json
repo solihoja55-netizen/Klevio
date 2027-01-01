@@ -909,6 +909,16 @@
       "marking": "İşaretleniyor…",
       "done": "Ders tamamlandı!"
     },
+    "boardSteps": {
+      "title": "Tahtada",
+      "position": "Görev {number} / {total}",
+      "wrong": "Doğru hamle bu değil. Taş yerine döndü, tekrar deneyin.",
+      "shown": "Yeşil karelere bakın: böyle oynayın.",
+      "solved": "Doğru!",
+      "next": "Sonraki görev",
+      "done": "Tahtadaki tüm görevler çözüldü!",
+      "again": "Yeniden çöz"
+    },
     "homework": {
       "title": "Ödev",
       "afterTest": "Ödev, testi geçtikten sonra açılır.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "Puan",
     "playBot": "Bilgisayara karşı oyna",
+    "course": "Satranç kursu",
     "stats": {
       "title": "İstatistikler",
       "solved": "Çözülen problemler",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "Henüz satranç problemi yok",
     "CHESS_PUZZLE_CHANGED": "Problem değişti, sayfayı yenileyin",
     "CHESS_GAME_WRONG": "Oyun kaydedilemedi: içinde hata var",
+    "CHESS_STEPS_NOT_FOUND": "Bu derste tahta görevi yok",
+    "CHESS_STEP_CHANGED": "Görev değişti, işte yenisi",
+    "CHESS_STEPS_FIRST": "Önce tahtadaki görevleri çözün.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Bugünkü ödülü zaten aldınız",

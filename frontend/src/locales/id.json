@@ -906,6 +906,16 @@
       "marking": "Menandai…",
       "done": "Pelajaran selesai!"
     },
+    "boardSteps": {
+      "title": "Di papan",
+      "position": "Tugas {number} dari {total}",
+      "wrong": "Bukan langkah itu. Bidak sudah kembali, coba lagi.",
+      "shown": "Lihat petak hijau: jalankan seperti ini.",
+      "solved": "Benar!",
+      "next": "Tugas berikutnya",
+      "done": "Semua tugas di papan selesai!",
+      "again": "Kerjakan lagi"
+    },
     "homework": {
       "title": "Tugas rumah",
       "afterTest": "Tugas terbuka setelah kamu lulus tes.",
@@ -1656,6 +1666,7 @@
   "chess": {
     "rating": "Rating",
     "playBot": "Main melawan komputer",
+    "course": "Kursus catur",
     "stats": {
       "title": "Statistik",
       "solved": "Soal terpecahkan",
@@ -1896,6 +1907,9 @@
     "CHESS_NO_PUZZLES": "Belum ada soal catur",
     "CHESS_PUZZLE_CHANGED": "Soal sudah berganti, muat ulang halaman",
     "CHESS_GAME_WRONG": "Partai tidak dapat disimpan: ada kesalahan di dalamnya",
+    "CHESS_STEPS_NOT_FOUND": "Pelajaran ini tidak punya tugas di papan",
+    "CHESS_STEP_CHANGED": "Tugas sudah berganti, ini yang baru",
+    "CHESS_STEPS_FIRST": "Selesaikan dulu tugas di papan.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Hadiah hari ini sudah diambil",

@@ -906,6 +906,16 @@
       "marking": "正在标记…",
       "done": "本课已完成！"
     },
+    "boardSteps": {
+      "title": "在棋盘上",
+      "position": "第 {number} 题，共 {total} 题",
+      "wrong": "不是这步棋。棋子已放回原位，请再试一次。",
+      "shown": "请看绿色格子：这样走。",
+      "solved": "正确！",
+      "next": "下一题",
+      "done": "棋盘上的题目全部完成！",
+      "again": "再做一遍"
+    },
     "homework": {
       "title": "作业",
       "afterTest": "通过测验后，作业会开放。",
@@ -1656,6 +1666,7 @@
   "chess": {
     "rating": "等级分",
     "playBot": "与电脑对弈",
+    "course": "国际象棋课程",
     "stats": {
       "title": "统计",
       "solved": "已解题目",
@@ -1896,6 +1907,9 @@
     "CHESS_NO_PUZZLES": "暂时没有国际象棋题目",
     "CHESS_PUZZLE_CHANGED": "题目已更换，请刷新页面",
     "CHESS_GAME_WRONG": "无法保存对局：其中有错误",
+    "CHESS_STEPS_NOT_FOUND": "本课没有棋盘练习",
+    "CHESS_STEP_CHANGED": "题目已更换，这是新题",
+    "CHESS_STEPS_FIRST": "请先完成棋盘上的题目。",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "今天的奖励已经领取",

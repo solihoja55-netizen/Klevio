@@ -1,3 +1,4 @@
+import { ChessBoard } from '@/components/lesson/ChessBoard';
 import { useLocale } from '@/context/LocaleContext';
 import styles from './AnswerReview.module.css';
 
@@ -10,7 +11,7 @@ export function AnswerReview({ questions, isPassed }) {
       <h2>{t.review}</h2>
       {!isPassed && <p className={styles.soft}>{t.reviewLocked}</p>}
       <ol className={styles.list}>
-        {questions.map(({ _id, text, options, answer, correct, explanation }, i) => {
+        {questions.map(({ _id, text, fen, options, answer, correct, explanation }, i) => {
           let verdict = t.skipped;
           if (answer) {
             verdict = answer.isCorrect ? t.right : t.wrong;
@@ -22,6 +23,11 @@ export function AnswerReview({ questions, isPassed }) {
               </span>
               <div className={styles.text}>
                 <strong dir="auto">{text}</strong>
+                {fen && (
+                  <div className={styles.board}>
+                    <ChessBoard fen={fen} />
+                  </div>
+                )}
                 {answer && (
                   <p className={styles.soft}>{fill(t.answer, { text: options[answer.option] })}</p>
                 )}

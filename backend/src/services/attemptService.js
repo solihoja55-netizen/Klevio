@@ -8,8 +8,9 @@ import { shuffle } from '../utils/shuffle.js';
 import { getStudentTitle, getTranslation } from '../utils/translations.js';
 import { giveRewards } from './achievementService.js';
 import { changeDiamonds } from './diamondService.js';
+import { checkStepsDone } from './chessStepService.js';
 import { getPublicCourse } from './courseService.js';
-import { getLessonForStudent } from './progressService.js';
+import { getLessonForStudent, isLessonCompleted } from './progressService.js';
 import { recordStudy } from './studyService.js';
 import { getTest } from './testService.js';
 
@@ -131,6 +132,7 @@ function toResponse(attempt, locale) {
       return {
         _id: question._id,
         text,
+        fen: question.fen,
         options,
         answer: answer ? { option: answer.option, isCorrect: answer.isCorrect } : null,
         ...(isPassed && { correct: question.correct, explanation }),
@@ -167,7 +169,7 @@ function toSummary(attempt) {
 function copyQuestions(test) {
   const locales = [...(test.translations?.keys() ?? [])].filter((code) => getTranslation(test, code));
 
-  const copies = test.questions.map(({ text, options, correct, explanation }, i) => {
+  const copies = test.questions.map(({ text, fen, options, correct, explanation }, i) => {
     // Перемешиваем не сами варианты, а их номера: [2, 0, 1]
     const order = shuffle(options.map((option, index) => index));
     const mix = (list) => order.map((index) => list[index]);
@@ -184,6 +186,7 @@ function copyQuestions(test) {
     });
     return {
       text,
+      fen,
       options: mix(options),
       correct: order.indexOf(correct),
       explanation,
@@ -218,7 +221,7 @@ export async function getTestInfo(userId, testId, locale) {
 // created: true, если попытка новая, false, если продолжаем начатую
 export async function startAttempt(userId, testId, locale) {
   const test = await getTest(testId);
-  const { lesson } = await getLessonForStudent(userId, test.lessonId);
+  const { lesson, progress } = await getLessonForStudent(userId, test.lessonId);
 
   // Просроченную попытку settleAttempt закроет, и мы создадим новую
   const existing = await TestAttempt.findOne({ userId, testId, status: 'active' });
@@ -229,6 +232,7 @@ export async function startAttempt(userId, testId, locale) {
     }
   }
 
+  await checkStepsDone(userId, lesson, isLessonCompleted(progress, lesson._id));
   const startedAt = new Date();
   try {
     const attempt = await TestAttempt.create({

@@ -921,6 +921,16 @@
       "marking": "جارٍ الحفظ…",
       "done": "اكتمل الدرس!"
     },
+    "boardSteps": {
+      "title": "على الرقعة",
+      "position": "المهمة {number} من {total}",
+      "wrong": "ليست هذه النقلة. عادت القطعة، حاول مرة أخرى.",
+      "shown": "انظر إلى المربعات الخضراء: تحرّك هكذا.",
+      "solved": "صحيح!",
+      "next": "المهمة التالية",
+      "done": "تم حل كل المهام على الرقعة!",
+      "again": "الحل مرة أخرى"
+    },
     "homework": {
       "title": "الواجب المنزلي",
       "afterTest": "يُفتح الواجب بعد اجتياز الاختبار.",
@@ -1686,6 +1696,7 @@
   "chess": {
     "rating": "التصنيف",
     "playBot": "العب ضد الحاسوب",
+    "course": "دورة الشطرنج",
     "stats": {
       "title": "الإحصاءات",
       "solved": "المسائل المحلولة",
@@ -1931,6 +1942,9 @@
     "CHESS_NO_PUZZLES": "لا توجد مسائل شطرنج بعد",
     "CHESS_PUZZLE_CHANGED": "تغيّرت المسألة، حدّث الصفحة",
     "CHESS_GAME_WRONG": "تعذّر حفظ المباراة: فيها خطأ",
+    "CHESS_STEPS_NOT_FOUND": "لا توجد مهام على الرقعة في هذا الدرس",
+    "CHESS_STEP_CHANGED": "تغيّرت المهمة، إليك المهمة الجديدة",
+    "CHESS_STEPS_FIRST": "حُلّ المهام على الرقعة أولًا.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "لقد استلمت مكافأة اليوم بالفعل",

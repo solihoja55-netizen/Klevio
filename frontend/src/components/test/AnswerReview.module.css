@@ -43,3 +43,10 @@
 .wrong {
   color: var(--bad);
 }
+
+.board {
+  --board-size: 240px;
+  --board-gap: 8px;
+
+  margin-bottom: 8px;
+}

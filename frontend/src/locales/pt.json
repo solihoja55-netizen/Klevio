@@ -909,6 +909,16 @@
       "marking": "Marcando…",
       "done": "Lição concluída!"
     },
+    "boardSteps": {
+      "title": "No tabuleiro",
+      "position": "Exercício {number} de {total}",
+      "wrong": "Não é esse o lance. A peça voltou, tente outra vez.",
+      "shown": "Veja as casas verdes: jogue assim.",
+      "solved": "Certo!",
+      "next": "Próximo exercício",
+      "done": "Todos os exercícios do tabuleiro foram resolvidos!",
+      "again": "Resolver de novo"
+    },
     "homework": {
       "title": "Lição de casa",
       "afterTest": "A tarefa abrirá depois que você passar no teste.",
@@ -1662,6 +1672,7 @@
   "chess": {
     "rating": "Pontuação",
     "playBot": "Jogar contra o computador",
+    "course": "Curso de xadrez",
     "stats": {
       "title": "Estatísticas",
       "solved": "Problemas resolvidos",
@@ -1903,6 +1914,9 @@
     "CHESS_NO_PUZZLES": "Ainda não há problemas de xadrez",
     "CHESS_PUZZLE_CHANGED": "O problema mudou, atualize a página",
     "CHESS_GAME_WRONG": "Não foi possível salvar a partida: ela contém um erro",
+    "CHESS_STEPS_NOT_FOUND": "Esta aula não tem exercícios no tabuleiro",
+    "CHESS_STEP_CHANGED": "O exercício mudou, aqui está o novo",
+    "CHESS_STEPS_FIRST": "Resolva primeiro os exercícios no tabuleiro.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Você já recebeu o prêmio hoje",

@@ -906,6 +906,16 @@
       "marking": "Đang đánh dấu…",
       "done": "Đã hoàn thành bài học!"
     },
+    "boardSteps": {
+      "title": "Trên bàn cờ",
+      "position": "Bài {number} / {total}",
+      "wrong": "Không phải nước này. Quân cờ đã về chỗ cũ, hãy thử lại.",
+      "shown": "Hãy nhìn các ô xanh lá: đi như vậy.",
+      "solved": "Đúng!",
+      "next": "Bài tiếp theo",
+      "done": "Đã giải xong mọi bài trên bàn cờ!",
+      "again": "Giải lại"
+    },
     "homework": {
       "title": "Bài tập về nhà",
       "afterTest": "Bài tập sẽ mở sau khi bạn đạt bài kiểm tra.",
@@ -1656,6 +1666,7 @@
   "chess": {
     "rating": "Điểm xếp hạng",
     "playBot": "Chơi với máy",
+    "course": "Khóa học cờ vua",
     "stats": {
       "title": "Thống kê",
       "solved": "Bài đã giải",
@@ -1896,6 +1907,9 @@
     "CHESS_NO_PUZZLES": "Chưa có bài cờ vua nào",
     "CHESS_PUZZLE_CHANGED": "Bài đã đổi, hãy tải lại trang",
     "CHESS_GAME_WRONG": "Không lưu được ván cờ: có lỗi trong ván",
+    "CHESS_STEPS_NOT_FOUND": "Bài học này không có bài trên bàn cờ",
+    "CHESS_STEP_CHANGED": "Bài đã thay đổi, đây là bài mới",
+    "CHESS_STEPS_FIRST": "Hãy giải các bài trên bàn cờ trước.",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Phần thưởng hôm nay đã được nhận",

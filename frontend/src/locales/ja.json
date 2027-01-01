@@ -906,6 +906,16 @@
       "marking": "記録中…",
       "done": "レッスン完了！"
     },
+    "boardSteps": {
+      "title": "盤上で",
+      "position": "問題 {number} / {total}",
+      "wrong": "その手ではありません。駒は元に戻りました。もう一度試してください。",
+      "shown": "緑のマスを見てください。このように動かします。",
+      "solved": "正解！",
+      "next": "次の問題",
+      "done": "盤上の問題をすべて解きました！",
+      "again": "もう一度解く"
+    },
     "homework": {
       "title": "宿題",
       "afterTest": "宿題はテストに合格すると開きます。",
@@ -1656,6 +1666,7 @@
   "chess": {
     "rating": "レーティング",
     "playBot": "コンピューターと対戦",
+    "course": "チェス講座",
     "stats": {
       "title": "統計",
       "solved": "解いた問題",
@@ -1896,6 +1907,9 @@
     "CHESS_NO_PUZZLES": "チェスの問題はまだありません",
     "CHESS_PUZZLE_CHANGED": "問題が変わりました。ページを更新してください",
     "CHESS_GAME_WRONG": "対局を保存できませんでした：誤りがあります",
+    "CHESS_STEPS_NOT_FOUND": "このレッスンには盤上の問題がありません",
+    "CHESS_STEP_CHANGED": "問題が変わりました。こちらが新しい問題です",
+    "CHESS_STEPS_FIRST": "先に盤上の問題を解いてください。",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "今日のごほうびはもう受け取りました",
