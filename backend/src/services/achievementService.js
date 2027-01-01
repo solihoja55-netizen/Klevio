@@ -6,6 +6,7 @@ import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
 import { countAchievements, getDone, LESSON_KINDS, readSolvedTasks } from './achievementCounts.js';
 import { changeDiamonds } from './diamondService.js';
+import { joinLeague } from './leagueService.js';
 import { payQuests } from './questService.js';
 
 const MAX_TRIES = 3;
@@ -90,6 +91,10 @@ export async function giveRewards(userId, event) {
   await payQuests(userId);
   syncAchievements(userId, EVENT_KINDS[event]).catch((error) => {
     console.error('Не удалось выдать достижения:', error.message);
+  });
+  // Первое занятие недели: место в группе лиги. Не вышло — поставит следующее занятие или страница «Лига»
+  joinLeague(userId).catch((error) => {
+    console.error('Не удалось поставить в группу лиги:', error.message);
   });
 }
 

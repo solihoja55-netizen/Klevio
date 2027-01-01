@@ -1200,6 +1200,7 @@
       "tasks": "Missions du jour",
       "homework": "Devoirs",
       "achievements": "Succès",
+      "league": "Ligue",
       "chess": "Échecs",
       "top": "Classement",
       "shop": "Boutique",
@@ -1720,6 +1721,38 @@
       "language": "Terminer un cours de langue entier : « {level} »"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bronze",
+      "silver": "Argent",
+      "gold": "Or",
+      "sapphire": "Saphir",
+      "ruby": "Rubis",
+      "emerald": "Émeraude",
+      "diamond": "Diamant"
+    },
+    "current": "Ligue : {name}",
+    "lead": "Gagne des diamants toute la semaine et monte dans une ligue supérieure.",
+    "leftDays": "Fin de la semaine dans {days} j {hours} h",
+    "leftHours": "Fin de la semaine dans {hours} h {minutes} min",
+    "week": "La nouvelle semaine commence le lundi à 00:00, heure de Tachkent.",
+    "up": "Montent de ligue",
+    "stay": "Restent dans la ligue",
+    "down": "Descendent de ligue",
+    "rules": "Les premiers {up} du groupe montent, les derniers {down} descendent.",
+    "prize": "Place {place} : {diamonds}",
+    "prizeMin": "Les prix sont donnés si le groupe compte au moins {count} personnes.",
+    "waitingTitle": "Tu n’es pas encore dans un groupe cette semaine",
+    "waitingText": "Termine une leçon ou un test, résous un problème ou révise des mots pour entrer dans le tableau.",
+    "last": "Semaine dernière : place {place}",
+    "lastUp": "Tu montes d’une ligue ! Ta ligue : {name}",
+    "lastStay": "Tu restes dans ta ligue : {name}",
+    "lastDown": "Tu descends d’une ligue. Ta ligue : {name}",
+    "hidden": "Tu ne participes pas aux ligues. Tu peux revenir depuis ton profil.",
+    "staff": "Seuls les élèves participent aux ligues.",
+    "hide": "Ne pas participer aux ligues",
+    "hideText": "Tu ne seras pas dans le tableau et ta ligue sera conservée."
+  },
   "profile": {
     "balance": "Solde : {count}",
     "earned": "Gagnés en tout : {count}",
@@ -1747,7 +1780,8 @@
       "streakFreeze": "Gel de série",
       "review": "Révision des mots",
       "practice": "Résolution d’exercices",
-      "achievement": "Succès"
+      "achievement": "Succès",
+      "league": "Prix de la ligue"
     },
     "reasonsWithTitle": {
       "test": "Test : {title}",

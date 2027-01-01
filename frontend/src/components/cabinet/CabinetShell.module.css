@@ -105,6 +105,13 @@
   }
 }
 
+/* На самом узком экране место нужнее названию курса: главная есть и в других местах */
+@media (max-width: 350px) {
+  .logo {
+    display: none;
+  }
+}
+
 @media (min-width: 821px) {
   .app {
     display: grid;

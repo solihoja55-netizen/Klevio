@@ -1196,6 +1196,7 @@
       "tasks": "今日の課題",
       "homework": "宿題",
       "achievements": "実績",
+      "league": "リーグ",
       "chess": "チェス",
       "top": "ランキング",
       "shop": "ショップ",
@@ -1714,6 +1715,38 @@
       "language": "言語コースを最後まで終える：「{level}」"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "ブロンズ",
+      "silver": "シルバー",
+      "gold": "ゴールド",
+      "sapphire": "サファイア",
+      "ruby": "ルビー",
+      "emerald": "エメラルド",
+      "diamond": "ダイヤモンド"
+    },
+    "current": "リーグ：{name}",
+    "lead": "1週間ダイヤを集めて、上のリーグを目指しましょう。",
+    "leftDays": "今週の終了まで {days}日{hours}時間",
+    "leftHours": "今週の終了まで {hours}時間{minutes}分",
+    "week": "新しい週はタシケント時間の月曜日0:00に始まります。",
+    "up": "上のリーグへ昇格",
+    "stay": "リーグに残留",
+    "down": "下のリーグへ降格",
+    "rules": "グループの上位{up}が昇格、下位{down}が降格します。",
+    "prize": "{place}位：{diamonds}",
+    "prizeMin": "賞品はグループが{count}人以上のときにもらえます。",
+    "waitingTitle": "今週はまだグループに入っていません",
+    "waitingText": "レッスンやテストを終える、問題を解く、単語を復習すると、表に入れます。",
+    "last": "先週：{place}位",
+    "lastUp": "昇格しました！あなたのリーグ：{name}",
+    "lastStay": "リーグに残りました：{name}",
+    "lastDown": "降格しました。あなたのリーグ：{name}",
+    "hidden": "リーグに参加していません。プロフィールから戻れます。",
+    "staff": "リーグに参加できるのは学習者だけです。",
+    "hide": "リーグに参加しない",
+    "hideText": "表に表示されなくなりますが、リーグはそのまま残ります。"
+  },
   "profile": {
     "balance": "残高：{count}",
     "earned": "合計獲得：{count}",
@@ -1741,7 +1774,8 @@
       "streakFreeze": "連続記録のフリーズ",
       "review": "単語の復習",
       "practice": "問題を解く",
-      "achievement": "実績"
+      "achievement": "実績",
+      "league": "リーグの賞品"
     },
     "reasonsWithTitle": {
       "test": "テスト：{title}",

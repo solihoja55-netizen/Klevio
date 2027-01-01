@@ -1196,6 +1196,7 @@
       "tasks": "Tugas harian",
       "homework": "Tugas rumah",
       "achievements": "Pencapaian",
+      "league": "Liga",
       "chess": "Catur",
       "top": "Peringkat",
       "shop": "Toko",
@@ -1714,6 +1715,38 @@
       "language": "Tamatkan satu kursus bahasa: “{level}”"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Perunggu",
+      "silver": "Perak",
+      "gold": "Emas",
+      "sapphire": "Safir",
+      "ruby": "Rubi",
+      "emerald": "Zamrud",
+      "diamond": "Berlian"
+    },
+    "current": "Liga: {name}",
+    "lead": "Kumpulkan berlian sepanjang minggu dan naik ke liga yang lebih tinggi.",
+    "leftDays": "Minggu berakhir dalam {days} hari {hours} jam",
+    "leftHours": "Minggu berakhir dalam {hours} jam {minutes} menit",
+    "week": "Minggu baru dimulai hari Senin pukul 00.00 waktu Tashkent.",
+    "up": "Naik liga",
+    "stay": "Tetap di liga",
+    "down": "Turun liga",
+    "rules": "{up} teratas dalam grup naik, {down} terbawah turun.",
+    "prize": "Peringkat {place}: {diamonds}",
+    "prizeMin": "Hadiah diberikan jika grup berisi minimal {count} orang.",
+    "waitingTitle": "Minggu ini kamu belum masuk grup",
+    "waitingText": "Selesaikan pelajaran atau tes, kerjakan soal, atau ulangi kata-kata untuk masuk ke tabel.",
+    "last": "Minggu lalu: peringkat {place}",
+    "lastUp": "Kamu naik! Ligamu: {name}",
+    "lastStay": "Kamu tetap di ligamu: {name}",
+    "lastDown": "Kamu turun. Ligamu: {name}",
+    "hidden": "Kamu tidak ikut liga. Kamu bisa kembali lewat profil.",
+    "staff": "Hanya siswa yang ikut liga.",
+    "hide": "Jangan ikut liga",
+    "hideText": "Kamu tidak akan muncul di tabel, tetapi ligamu tetap tersimpan."
+  },
   "profile": {
     "balance": "Saldo: {count}",
     "earned": "Total didapat: {count}",
@@ -1741,7 +1774,8 @@
       "streakFreeze": "Pembekuan rentetan",
       "review": "Pengulangan kata",
       "practice": "Mengerjakan soal",
-      "achievement": "Pencapaian"
+      "achievement": "Pencapaian",
+      "league": "Hadiah liga"
     },
     "reasonsWithTitle": {
       "test": "Tes: {title}",

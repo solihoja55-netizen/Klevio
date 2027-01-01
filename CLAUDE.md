@@ -35,7 +35,7 @@ klevio/
 │   ├── src/
 │   │   ├── server.js          # serverni ishga tushirish
 │   │   ├── app.js             # Express sozlamalari
-│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari. practice.js — «Ещё задачи»: mavzular va mukofot. achievements.js — yutuqlar
+│   │   ├── config/            # env, baza ulanishi, mukofot va xat qoidalari. practice.js — «Ещё задачи»: mavzular va mukofot. achievements.js — yutuqlar. leagues.js — haftalik ligalar
 │   │   ├── models/            # Mongoose modellari
 │   │   ├── routes/            # faqat yo'llar
 │   │   ├── controllers/       # so'rov va javob
@@ -44,7 +44,7 @@ klevio/
 │   │   ├── validators/        # Zod sxemalari
 │   │   ├── utils/             # practice/ — masala generatorlari (arifmetika, algebra, geometriya, fizika)
 │   │   ├── bot/               # Telegraf (6-hafta)
-│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish), grantAchievements (eski o'quvchilarga yutuqlar, olmossiz)
+│   │   └── scripts/           # seed, superAdmin yaratish, importLessons (tayyor darslarni yuklash), updateLessons (bor kursni faylga moslash), importTranslations (ularning tarjimasi), deleteUnconfirmed (pochtasi tasdiqlanmagan bo'sh akkauntlar), fillWordDecks (oldin o'tilgan darslar so'zlarini takrorlashga qo'shish), grantAchievements (eski o'quvchilarga yutuqlar, olmossiz), closeLeagues (o'tgan hafta ligalarini yakunlash)
 │   │   ├── emails/            # xatlar matni, har bir til uchun bitta fayl: ru.json, uz.json…
 │   └── tests/
 └── frontend/
@@ -68,7 +68,7 @@ klevio/
         │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
         │   ├── (cabinet)/                   # o'quvchi kabineti: menyu chapda, telefonda pastda
         │   │   ├── learn/page.js            # darslar zinasi; shaxmat kursida ?tab=bot|friend|puzzles
-        │   │   ├── learn/…/page.js          # words, review, tasks, homework, achievements, chess, top, shop, favorites, notes, profile
+        │   │   ├── learn/…/page.js          # words, review, tasks, homework, achievements, league, chess, top, shop, favorites, notes, profile
         │   │   ├── lessons/[id]/page.js     # dars
         │   │   ├── lessons/[id]/practice/page.js # «Ещё задачи»: masala trenajyori
         │   │   ├── tests/[id]/page.js       # test
@@ -94,6 +94,7 @@ klevio/
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
         │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — shaxmat: o'yin va masalalar. review/ — so'zlarni takrorlash
         │   ├── achievements/  # yutuqlar: AchievementBadge (SVG nishon, rasmlari badgeIcons.js da), sahifa, profildagi eng yaxshilari, «Новое достижение!» xabari
+        │   ├── league/        # haftalik liga: LeagueIcon (SVG), LeagueBadge (sarlavhada), LeagueView (sahifa), LeagueToggle (profilda)
         │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
         │   ├── top/           # Podium: kabinet va admin topi uchun umumiy
         │   ├── course/
@@ -121,7 +122,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 
 | Kolleksiya | Maydonlar |
 | --- | --- |
-| users | name, email (unique), passwordHash, passwordChangedAt, emailUnconfirmedSince (yoki `null`), role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, streak { current, best, startedDay, lastDay, coveredDay, freezes, days, frozenDays, timeZone }, block { reason, until, at, by }, achievementsSince (yoki `null`), solvedTasks (yoki `null`), lastSeenAt, theme, language, telegramId |
+| users | name, email (unique), passwordHash, passwordChangedAt, emailUnconfirmedSince (yoki `null`), role, country, region, avatar, hero, diamonds { balance, earned }, favorites [courseId], favoriteLessons [lessonId], equipped { frame, background, badge, hat, eyes, neck }, streak { current, best, startedDay, lastDay, coveredDay, freezes, days, frozenDays, timeZone }, league (`bronze`), isLeagueHidden, block { reason, until, at, by }, achievementsSince (yoki `null`), solvedTasks (yoki `null`), lastSeenAt, theme, language, telegramId |
 | activityDays | userId + day (unique, `2026-12-18`, UTC), seconds |
 | refreshTokens | userId, tokenHash (unique), expiresAt (TTL indeks), revokedAt |
 | emailCodes | userId (unique), codeHash, expiresAt, attempts, sentAt [Date] |
@@ -139,9 +140,11 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | practiceSessions | userId + lessonId (unique), level (1–3), row, taskId, task (javobi bilan), last (oxirgi javob natijasi) |
 | practiceAnswers | userId + day + number (unique), courseId, at (TTL indeks, 7 kun): har bir to'g'ri yechilgan masala |
 | achievements | userId + key (unique, `lessons-10`), at, diamonds (0 — eski xizmatlar uchun), seenAt (`null` — hali ko'rsatilmagan) |
+| leagueGroups | week + league + number (unique), week — dushanba sanasi (`2026-12-28`), count, closedAt (`null` — hafta hali hisoblanmagan) |
+| leagueMembers | userId + week (unique), groupId, joinedAt, result (`up \| stay \| down \| hidden`, hafta tugaguncha `null`), place, points, reward, newLeague |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
-| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice, achievement), sourceId, comment, key (unique) |
+| diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice, achievement, league), sourceId, comment, key (unique) |
 | studyEvents | userId, courseId, categoryId, lessonId, at, isNew, isControl, words, questions, correct, mistakes, row, diamonds |
 | questSets | userId + courseId (kun topshiriqlarida `null`) + day (unique, o'quvchi soati bo'yicha), startsAt, endsAt, quests [{ template, kind, text, difficulty, target, reward, courseId, categoryId, knownCategories, rewardedAt }], bonus, bonusAt |
 | trainerRecords | userId + trainer (unique), best, day (`2026-12-25`, UTC), plays, records (shu kungi mukofotlar soni) |
@@ -244,6 +247,11 @@ Vazifa, do'kon va boshqaruv qoidalari:
 - Yutuqlar (`achievementService.js`): 30 ta nishon, ro'yxati, chegaralari va mukofoti faqat `config/achievements.js` da (bronza 5, kumush 15, oltin 40 olmos). `key` ni o'zgartirma: bazada shu yoziladi. Yangi tur qo'shilsa: `achievementCounts.js`, `badgeIcons.js` va hamma lug'atda `achievements.groups` hamda `achievements.texts`.
 - Yutuqlar har mashg'ulotdan keyin fonda tekshiriladi, o'quvchi javobni kutmaydi (`giveRewards(userId, event)`: avval topshiriqlar, keyin `await` siz yutuqlar, xato faqat logda). Faqat shu mashg'ulotga tegishli guruhlar hisoblanadi (`EVENT_KINDS`), hamma nishoni olingan guruh o'tkazib yuboriladi. Sayt yangisini 3 soniyadan keyin so'raydi (`CabinetContext.js`). Takrordan `userId + key` indeksi va olmoslar tarixidagi `key` saqlaydi. Olingan nishon qaytarib olinmaydi.
 - Yutuqlar paydo bo'lishidan oldingi o'quvchida `achievementsSince: null`. Uning birinchi tekshiruvi eski xizmatlari uchun nishonlarni olmossiz va xabarsiz beradi: skript (`npm run grant-achievements`, `--yes` siz faqat reja) yoki saytga birinchi kirish.
+- Haftalik ligalar (`leagueService.js`, qoidalari bazasiz `utils/league.js` da): 7 ta liga, guruh hajmi, guruhning necha foizi yuqoriga (25%) va pastga (20%, pastga yaxlitlanadi) o'tishi, mukofotlar, ishga tushgan vaqt va hafta soat mintaqasi faqat `config/leagues.js` da. `key` ni o'zgartirma: bazada shu yoziladi. Yangi liga qo'shilsa, hamma lug'atda `league.names` ga ham yoz.
+- Hafta dushanba 00:00 da Toshkent vaqti bilan boshlanadi. O'quvchi haftaning birinchi mashg'ulotidan keyin fonda guruhga tushadi (`giveRewards` → `joinLeague`). O'qimagan o'quvchi guruhga kirmaydi va ligasi o'zgarmaydi.
+- Liga ochkosi alohida saqlanmaydi: `diamondTransactions` dan shu hafta ishlangan olmoslar yig'iladi, `admin` va `league` sanalmaydi. Ochko teng bo'lsa, uni oldin yig'gan yuqori turadi. 0 ochko bilan yuqoriga chiqilmaydi va mukofot berilmaydi. Guruhda 5 kishidan kam bo'lsa, mukofot yo'q. `LEAGUE_STARTED_AT` dan oldingi olmoslar sanalmaydi.
+- Haftani yangi haftada kabinetga birinchi kirgan odam yakunlaydi (`GET /users/me/league`), cron kerak emas: o'zining guruhi darhol, boshqalarniki fonda. Har bir guruh bitta tranzaksiyada yopiladi, takror hisoblash hech narsani o'zgartirmaydi. Zaxira: `npm run close-leagues`, `--yes` siz faqat reja.
+- Liga jadvalida faqat ism, avatar va ochko, `userId` ham yo'q. `isLeagueHidden` o'quvchi jadvalda ko'rinmaydi va o'rin olmaydi, ligasi saqlanadi.
 - «Ещё задачи» javoblari 7 kundan keyin o'chadi, shuning uchun hamma vaqtdagi soni `users.solvedTasks` da.
 - Kun shaxmat masalasi: «bir yurishda mot», kuniga bir marta 2 olmos. Yurishni faqat server tekshiradi, yechim yechilgandan keyingina qaytadi. 30 ta masala `utils/chessPuzzles.js` da, `npm run check-puzzles` ularni chess.js bilan tekshiradi. Masala `/learn/chess` da, shaxmat kursida esa «Задачи» vkladkasida ochiladi. Qolgan 29 tasi mashq uchun, olmossiz.
 - Trenajyorlar (`utils/trainers.js`, 11 ta): o'tilgan o'yin uchun 2 olmos, o'tilgan o'yindagi yangi rekord uchun yana 5 olmos. Har bir trenajyorda kuniga ko'pi bilan 3 ta o'yin va 3 ta rekord mukofoti. O'yin `pass` chegarasiga yetsa, o'tilgan hisoblanadi (`isPassed`). Kuchsiz natija `best` ga yoziladi, lekin mukofot berilmaydi.
@@ -282,6 +290,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /users/me/streak?tz= | kirgan |
 | GET /users/me/achievements | kirgan: hamma nishonlar va jarayon |
 | GET /users/me/achievements/new, POST /users/me/achievements/seen | kirgan: hali ko'rsatilmagan yangilari; `{ keys }` — ko'rsatildi |
+| GET /users/me/league | kirgan: ligasi, guruh jadvali va o'tgan hafta natijasi |
 | GET /users/me/courses | kirgan |
 | GET /users/me/favorites | kirgan |
 | GET /users/me/favorite-lessons, /users/me/notes, /users/me/assignments | kirgan |

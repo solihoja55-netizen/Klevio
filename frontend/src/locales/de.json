@@ -1200,6 +1200,7 @@
       "tasks": "Tagesaufgaben",
       "homework": "Hausaufgaben",
       "achievements": "Erfolge",
+      "league": "Liga",
       "chess": "Schach",
       "top": "Rangliste",
       "shop": "Shop",
@@ -1720,6 +1721,38 @@
       "language": "Einen ganzen Sprachkurs abschließen: „{level}“"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bronze",
+      "silver": "Silber",
+      "gold": "Gold",
+      "sapphire": "Saphir",
+      "ruby": "Rubin",
+      "emerald": "Smaragd",
+      "diamond": "Diamant"
+    },
+    "current": "Liga: {name}",
+    "lead": "Sammle die ganze Woche Diamanten und steige in eine höhere Liga auf.",
+    "leftDays": "Die Woche endet in {days} T. {hours} Std.",
+    "leftHours": "Die Woche endet in {hours} Std. {minutes} Min.",
+    "week": "Die neue Woche beginnt am Montag um 00:00 Uhr Taschkenter Zeit.",
+    "up": "Steigen auf",
+    "stay": "Bleiben in der Liga",
+    "down": "Steigen ab",
+    "rules": "Die besten {up} der Gruppe steigen auf, die letzten {down} steigen ab.",
+    "prize": "Platz {place}: {diamonds}",
+    "prizeMin": "Preise gibt es, wenn die Gruppe mindestens {count} Personen hat.",
+    "waitingTitle": "Du bist diese Woche noch in keiner Gruppe",
+    "waitingText": "Schließe eine Lektion oder einen Test ab, löse eine Aufgabe oder wiederhole Wörter, dann kommst du in die Tabelle.",
+    "last": "Letzte Woche: Platz {place}",
+    "lastUp": "Du bist aufgestiegen! Deine Liga: {name}",
+    "lastStay": "Du bleibst in deiner Liga: {name}",
+    "lastDown": "Du bist abgestiegen. Deine Liga: {name}",
+    "hidden": "Du nimmst nicht an den Ligen teil. Im Profil kannst du zurückkehren.",
+    "staff": "An den Ligen nehmen nur Lernende teil.",
+    "hide": "Nicht an Ligen teilnehmen",
+    "hideText": "Du erscheinst nicht in der Tabelle, deine Liga bleibt erhalten."
+  },
   "profile": {
     "balance": "Guthaben: {count}",
     "earned": "Insgesamt verdient: {count}",
@@ -1747,7 +1780,8 @@
       "streakFreeze": "Serienschutz",
       "review": "Wörter wiederholt",
       "practice": "Aufgaben lösen",
-      "achievement": "Erfolg"
+      "achievement": "Erfolg",
+      "league": "Preis in der Liga"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

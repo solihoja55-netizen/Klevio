@@ -1,0 +1,156 @@
+.page {
+  max-width: 620px;
+}
+
+.ladder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 14px);
+  margin: 14px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder li {
+  flex: 0 1 40px;
+}
+
+.ladder li[aria-current] {
+  flex: 0 0 76px;
+}
+
+.ladder svg {
+  display: block;
+  width: 100%;
+}
+
+.ahead {
+  opacity: 0.35;
+}
+
+.current {
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.lead {
+  margin: 0 0 18px;
+  color: var(--soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.last {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 20px;
+}
+
+.last p {
+  margin: 4px 0 0;
+}
+
+.last.up {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+}
+
+.left {
+  margin: 0 0 6px;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.mine {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.zone {
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+}
+
+.zone h3 {
+  margin: 0 6px 6px;
+  font-size: 15px;
+}
+
+.zone.up {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+}
+
+.zone.up h3 {
+  color: var(--ok);
+}
+
+.zone.down {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.zone.down h3 {
+  color: var(--bad);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+}
+
+.me {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.place {
+  flex: none;
+  min-width: 24px;
+}
+
+.avatar {
+  flex: none;
+  width: 42px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.points {
+  flex: none;
+}
+
+.rules {
+  margin-top: 22px;
+  color: var(--soft);
+}
+
+.rules p {
+  margin: 0 0 6px;
+}
+
+.rules ul {
+  margin: 0 0 6px;
+  padding-inline-start: 20px;
+}

@@ -1,0 +1,22 @@
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 520px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.toggle input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--primary);
+}
+
+.toggle small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}

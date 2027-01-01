@@ -7,6 +7,7 @@ import { AchievementPopup } from '@/components/achievements/AchievementPopup';
 import { EmailBanner } from '@/components/auth/EmailBanner';
 import { GuestNotice } from '@/components/auth/GuestNotice';
 import { UserAvatar } from '@/components/character/UserAvatar';
+import { LeagueBadge } from '@/components/league/LeagueBadge';
 import { LocaleButton } from '@/components/layout/LocaleButton';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { StreakBadge } from '@/components/streak/StreakBadge';
@@ -88,6 +89,7 @@ function TopBar() {
       <div className={styles.streak}>
         <StreakBadge />
       </div>
+      <LeagueBadge />
       <span className={styles.diamonds}>
         {formatNumber(user.diamonds.balance)} <Diamond />
         <span className="visually-hidden">{ui.header.diamonds}</span>

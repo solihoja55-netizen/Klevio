@@ -1200,6 +1200,7 @@
       "tasks": "Kun topshiriqlari",
       "homework": "Uy vazifalari",
       "achievements": "Yutuqlar",
+      "league": "Liga",
       "chess": "Shaxmat",
       "top": "Top",
       "shop": "Do‘kon",
@@ -1720,6 +1721,38 @@
       "language": "Til kursini to‘liq o‘tish: «{level}»"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bronza",
+      "silver": "Kumush",
+      "gold": "Oltin",
+      "sapphire": "Sapfir",
+      "ruby": "Yoqut",
+      "emerald": "Zumrad",
+      "diamond": "Olmos"
+    },
+    "current": "Liga: {name}",
+    "lead": "Hafta davomida olmos yig‘ing va yuqoriroq ligaga chiqing.",
+    "leftDays": "Hafta oxirigacha: {days} kun {hours} soat",
+    "leftHours": "Hafta oxirigacha: {hours} soat {minutes} daqiqa",
+    "week": "Yangi hafta dushanba kuni Toshkent vaqti bilan 00:00 da boshlanadi.",
+    "up": "Yuqori ligaga o‘tadi",
+    "stay": "Ligada qoladi",
+    "down": "Quyi ligaga tushadi",
+    "rules": "Guruhning birinchi {up} qismi yuqoriga chiqadi, oxirgi {down} qismi pastga tushadi.",
+    "prize": "{place}-o‘rin: {diamonds}",
+    "prizeMin": "Mukofot guruhda kamida {count} kishi bo‘lsa beriladi.",
+    "waitingTitle": "Bu hafta siz hali guruhda emassiz",
+    "waitingText": "Dars yoki testdan o‘ting, masala yeching yoki so‘zlarni takrorlang, shunda jadvalga tushasiz.",
+    "last": "O‘tgan hafta: {place}-o‘rin",
+    "lastUp": "Siz yuqoriladingiz! Ligangiz: {name}",
+    "lastStay": "Siz ligada qoldingiz: {name}",
+    "lastDown": "Siz pastga tushdingiz. Ligangiz: {name}",
+    "hidden": "Siz ligalarda qatnashmayapsiz. Profilda qaytish mumkin.",
+    "staff": "Ligalarda faqat o‘quvchilar qatnashadi.",
+    "hide": "Ligalarda qatnashmaslik",
+    "hideText": "Siz jadvalda ko‘rinmaysiz, ligangiz esa saqlanadi."
+  },
   "profile": {
     "balance": "Balansda {count}",
     "earned": "Jami ishlab topilgan: {count}",
@@ -1747,7 +1780,8 @@
       "streakFreeze": "Seriyani muzlatish",
       "review": "So‘zlarni takrorlash",
       "practice": "Masala yechish",
-      "achievement": "Yutuq"
+      "achievement": "Yutuq",
+      "league": "Ligadagi mukofot"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",

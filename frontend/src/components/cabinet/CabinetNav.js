@@ -16,6 +16,7 @@ const ITEMS = [
   { name: 'tasks', href: '/learn/tasks' },
   { name: 'homework', href: '/learn/homework' },
   { name: 'achievements', href: '/learn/achievements' },
+  { name: 'league', href: '/learn/league' },
   { name: 'top', href: '/learn/top' },
   { name: 'shop', href: '/learn/shop' },
   { name: 'favorites', href: '/learn/favorites' },

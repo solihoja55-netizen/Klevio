@@ -1196,6 +1196,7 @@
       "tasks": "Nhiệm vụ hôm nay",
       "homework": "Bài tập",
       "achievements": "Thành tích",
+      "league": "Giải đấu",
       "chess": "Cờ vua",
       "top": "Xếp hạng",
       "shop": "Cửa hàng",
@@ -1714,6 +1715,38 @@
       "language": "Học xong trọn một khóa ngôn ngữ: “{level}”"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Đồng",
+      "silver": "Bạc",
+      "gold": "Vàng",
+      "sapphire": "Lam ngọc",
+      "ruby": "Hồng ngọc",
+      "emerald": "Lục bảo",
+      "diamond": "Kim cương"
+    },
+    "current": "Giải: {name}",
+    "lead": "Kiếm kim cương cả tuần và lên giải cao hơn.",
+    "leftDays": "Tuần kết thúc sau {days} ngày {hours} giờ",
+    "leftHours": "Tuần kết thúc sau {hours} giờ {minutes} phút",
+    "week": "Tuần mới bắt đầu lúc 00:00 thứ Hai theo giờ Tashkent.",
+    "up": "Lên giải cao hơn",
+    "stay": "Ở lại giải",
+    "down": "Xuống giải thấp hơn",
+    "rules": "{up} đầu nhóm lên giải, {down} cuối nhóm xuống giải.",
+    "prize": "Hạng {place}: {diamonds}",
+    "prizeMin": "Có thưởng khi nhóm có ít nhất {count} người.",
+    "waitingTitle": "Tuần này bạn chưa có nhóm",
+    "waitingText": "Hoàn thành một bài học hoặc bài kiểm tra, giải bài tập hoặc ôn từ để vào bảng xếp hạng.",
+    "last": "Tuần trước: hạng {place}",
+    "lastUp": "Bạn đã lên giải! Giải của bạn: {name}",
+    "lastStay": "Bạn ở lại giải: {name}",
+    "lastDown": "Bạn đã xuống giải. Giải của bạn: {name}",
+    "hidden": "Bạn không tham gia giải đấu. Có thể quay lại trong hồ sơ.",
+    "staff": "Chỉ học viên tham gia giải đấu.",
+    "hide": "Không tham gia giải đấu",
+    "hideText": "Bạn sẽ không có trong bảng, nhưng giải của bạn vẫn được giữ."
+  },
   "profile": {
     "balance": "Số dư: {count}",
     "earned": "Tổng đã kiếm: {count}",
@@ -1741,7 +1774,8 @@
       "streakFreeze": "Đóng băng chuỗi",
       "review": "Ôn từ",
       "practice": "Giải bài tập",
-      "achievement": "Thành tích"
+      "achievement": "Thành tích",
+      "league": "Thưởng giải đấu"
     },
     "reasonsWithTitle": {
       "test": "Bài kiểm tra: {title}",

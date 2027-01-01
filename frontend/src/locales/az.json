@@ -1200,6 +1200,7 @@
       "tasks": "Günün tapşırıqları",
       "homework": "Ev tapşırıqları",
       "achievements": "Nailiyyətlər",
+      "league": "Liqa",
       "chess": "Şahmat",
       "top": "Reytinq",
       "shop": "Mağaza",
@@ -1720,6 +1721,38 @@
       "language": "Dil kursunu tam keçmək: «{level}»"
     }
   },
+  "league": {
+    "names": {
+      "bronze": "Bürünc",
+      "silver": "Gümüş",
+      "gold": "Qızıl",
+      "sapphire": "Sapfir",
+      "ruby": "Yaqut",
+      "emerald": "Zümrüd",
+      "diamond": "Almaz"
+    },
+    "current": "Liqa: {name}",
+    "lead": "Həftə boyu almaz qazanın və daha yüksək liqaya qalxın.",
+    "leftDays": "Həftənin sonuna {days} gün {hours} saat",
+    "leftHours": "Həftənin sonuna {hours} saat {minutes} dəqiqə",
+    "week": "Yeni həftə bazar ertəsi Daşkənd vaxtı ilə 00:00-da başlayır.",
+    "up": "Yuxarı liqaya keçənlər",
+    "stay": "Liqada qalanlar",
+    "down": "Aşağı liqaya düşənlər",
+    "rules": "Qrupun ilk {up} hissəsi yuxarı qalxır, son {down} hissəsi aşağı düşür.",
+    "prize": "Yer {place}: {diamonds}",
+    "prizeMin": "Mükafat qrupda ən azı {count} nəfər olduqda verilir.",
+    "waitingTitle": "Bu həftə hələ qrupda deyilsiniz",
+    "waitingText": "Dərs və ya testi keçin, məsələ həll edin və ya sözləri təkrarlayın, cədvələ düşəcəksiniz.",
+    "last": "Keçən həftə: yer {place}",
+    "lastUp": "Yüksəldiniz! Liqanız: {name}",
+    "lastStay": "Liqanızda qaldınız: {name}",
+    "lastDown": "Aşağı düşdünüz. Liqanız: {name}",
+    "hidden": "Liqalarda iştirak etmirsiniz. Profildən qayıtmaq olar.",
+    "staff": "Liqalarda yalnız şagirdlər iştirak edir.",
+    "hide": "Liqalarda iştirak etməmək",
+    "hideText": "Cədvəldə görünməyəcəksiniz, liqanız isə saxlanacaq."
+  },
   "profile": {
     "balance": "Balans: {count}",
     "earned": "Cəmi qazanılıb: {count}",
@@ -1747,7 +1780,8 @@
       "streakFreeze": "Seriyanın dondurulması",
       "review": "Sözlərin təkrarı",
       "practice": "Məsələ həlli",
-      "achievement": "Nailiyyət"
+      "achievement": "Nailiyyət",
+      "league": "Liqa mükafatı"
     },
     "reasonsWithTitle": {
       "test": "Test: {title}",
