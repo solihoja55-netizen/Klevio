@@ -1,11 +1,3 @@
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin-bottom: 18px;
-}
-
-.tab,
 .option {
   min-height: 46px;
   padding: 0 12px;
@@ -17,7 +9,6 @@
   cursor: pointer;
 }
 
-.tab[aria-pressed='true'],
 .option[aria-pressed='true'] {
   background: #6a3fd0;
   color: #fff;
@@ -77,8 +68,13 @@
 .captured {
   min-height: 22px;
   color: var(--soft);
-  font-size: 18px;
   line-height: 22px;
+}
+
+.captured svg {
+  width: 19px;
+  margin-inline-end: -4px;
+  vertical-align: middle;
 }
 
 .captured b {
@@ -270,53 +266,85 @@
   margin-top: 12px;
 }
 
-.head {
+.good {
+  color: var(--ok);
+  font-weight: 900;
+}
+
+.bad {
+  color: var(--bad);
+  font-weight: 900;
+}
+
+.saved {
+  margin-bottom: 14px;
+}
+
+.saved p {
+  margin: 0;
+}
+
+.trainer {
+  --board-gap: 0;
+  max-width: 860px;
+}
+
+/* Рейтинг и полоска до награды */
+.score {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.score p {
+  flex: none;
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.score strong {
+  display: block;
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.score div {
+  flex: 1;
+  min-width: 0;
+}
+
+.score small {
+  display: block;
+  margin-top: 4px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.solution {
+  margin: 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: pre-wrap;
+}
+
+.themes {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  max-width: 760px;
-  margin-bottom: 10px;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
 }
 
-.head h2 {
-  margin: 0;
-  font-size: 22px;
-}
-
-.promotion {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.promotion button {
-  aspect-ratio: 1;
-  border: 0;
-  border-radius: 14px;
-  background: #b593ff;
-  color: #16294d;
-  font-size: 44px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-/* Как белые фигуры на доске */
-.promotion .white {
-  color: #fff;
-  -webkit-text-stroke: 3px #16294d;
-  paint-order: stroke fill;
-}
-
-@media (min-width: 601px) {
-  .tabs {
-    grid-template-columns: repeat(4, max-content);
-  }
-
-  .tab {
-    padding: 0 19px;
-  }
+.themes li {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-weight: 700;
 }
 
 @media (min-width: 1101px) {

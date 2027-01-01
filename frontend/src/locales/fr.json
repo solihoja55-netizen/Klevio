@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Fais mat en un coup",
-      "text": "Aux blancs de jouer. La tour est déjà choisie : clique sur la case où elle ira.",
-      "board": "Échiquier",
-      "hint": "Indice : le roi noir est gêné par ses propres pions.",
-      "mate": "Mat ! Le roi ne peut pas fuir : ses propres pions lui barrent la route.",
-      "rook": "C’est ta tour. Clique maintenant sur la case d’arrivée.",
-      "notMate": "Ce coup est possible, mais ce n’est pas mat.",
-      "blocked": "Ton propre roi barre la route à la tour.",
-      "notStraight": "La tour ne se déplace qu’en ligne droite.",
-      "pieces": {
-        "whiteKing": "roi blanc",
-        "whiteRook": "tour blanche",
-        "whitePawn": "pion blanc",
-        "blackKing": "roi noir",
-        "blackPawn": "pion noir"
-      }
+      "title": "Fais mat en un coup"
     },
     "tryOn": {
       "title": "Essaie un cadre et un fond",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Panneau d’administration",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Leçons",
-        "bot": "Contre l’ordinateur",
-        "friend": "À deux",
-        "puzzles": "Problèmes"
-      },
       "titles": {
         "bot": "Partie contre l’ordinateur",
         "friend": "Partie à deux",
@@ -1338,7 +1317,8 @@
         "Débutant",
         "Facile",
         "Moyen",
-        "Difficile"
+        "Difficile",
+        "Très difficile"
       ],
       "side": "Tu joues",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Abandonner ?",
       "resignText": "La partie se terminera par une défaite.",
       "newGame": "Nouvelle partie",
-      "promotion": "En quelle pièce promouvoir le pion ?",
-      "puzzle": "Problème {number} sur {total}",
-      "nextPuzzle": "Problème suivant",
-      "training": "Entraînement sans diamants. Les blancs font mat en un coup.",
-      "puzzleSolved": "Mat ! Excellent coup.",
-      "puzzleHint": "Pièce à jouer : {piece}."
+      "promotion": "En quelle pièce promouvoir le pion ?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Terminer des leçons de programmation et d’informatique : {count}",
       "review": "Réviser des mots : {count}",
       "reviewCourse": "Réviser des mots de ce cours : {count}",
-      "practice": "Réussir des exercices dans « Encore des exercices » : {count}"
+      "practice": "Réussir des exercices dans « Encore des exercices » : {count}",
+      "chess": "Résoudre des problèmes d’échecs : {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Classement",
+    "playBot": "Jouer contre l’ordinateur",
+    "stats": {
+      "title": "Statistiques",
+      "solved": "Problèmes résolus",
+      "accuracy": "Précision",
+      "best": "Meilleur classement",
+      "wins": "Victoires"
+    },
+    "winsLeft": "Victoires avec diamants restantes aujourd’hui : {count}",
+    "history": "Dernières parties",
+    "noGames": "Vos parties contre l’ordinateur apparaîtront ici.",
+    "outcomes": {
+      "win": "Victoire",
+      "loss": "Défaite",
+      "draw": "Nulle"
+    },
+    "find": "Trouvez le meilleur coup.",
+    "right": "Exact ! Continuez.",
+    "solved": "Problème résolu !",
+    "wrong": "Incorrect. Regardez la bonne solution.",
+    "taskRating": "Classement du problème : {rating}",
+    "saving": "Enregistrement de la partie…",
+    "saved": "Partie enregistrée.",
+    "themes": {
+      "mateIn1": "Mat en 1 coup",
+      "mateIn2": "Mat en 2 coups",
+      "mateIn3": "Mat en 3 coups",
+      "backRankMate": "Mat du couloir",
+      "smotheredMate": "Mat à l’étouffée",
+      "fork": "Fourchette",
+      "pin": "Clouage",
+      "skewer": "Enfilade",
+      "discoveredAttack": "Attaque à la découverte",
+      "deflection": "Déviation",
+      "attraction": "Attraction",
+      "sacrifice": "Sacrifice",
+      "hangingPiece": "Pièce non défendue",
+      "trappedPiece": "Pièce piégée",
+      "promotion": "Promotion"
+    }
+  },
   "achievements": {
     "lead": "Apprenez, et les badges arriveront tout seuls, avec des diamants.",
     "received": "{count} obtenus sur {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Exercices",
       "quests": "Tâches et quêtes",
       "control": "Contrôles",
+      "chessWins": "Victoires aux échecs",
+      "chessLevel": "Adversaire redoutable",
+      "chessRating": "Classement aux échecs",
       "categories": "Rubriques différentes",
       "language": "Langues"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Réussir des exercices dans l’entraîneur : {count}",
       "quests": "Accomplir des tâches du jour et des quêtes de cours : {count}",
       "control": "Réussir des contrôles et des tests finaux : {count}",
+      "chessWins": "Battre l’ordinateur aux échecs : {count}",
+      "chessLevel": "Battre aux échecs l’ordinateur de niveau {count}",
+      "chessRating": "Atteindre un classement aux problèmes d’échecs de {count}",
       "categories": "Terminer des leçons dans différentes rubriques du catalogue : {count}",
       "language": "Terminer un cours de langue entier : « {level} »"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Gel de série",
       "review": "Révision des mots",
       "practice": "Résolution d’exercices",
+      "chess": "Problèmes d’échecs",
+      "chessWin": "Victoire aux échecs contre l’ordinateur",
       "achievement": "Succès",
       "league": "Prix de la ligue"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Pour terminer cette leçon, réussis le test",
     "PUZZLE_CHANGED": "Un nouveau jour a commencé et le problème a changé",
     "PUZZLE_ALREADY_SOLVED": "Tu as déjà résolu le problème aujourd’hui",
+    "CHESS_NO_PUZZLES": "Il n’y a pas encore de problèmes d’échecs",
+    "CHESS_PUZZLE_CHANGED": "Le problème a changé, actualisez la page",
+    "CHESS_GAME_WRONG": "La partie n’a pas pu être enregistrée : elle contient une erreur",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Tu as déjà reçu la récompense aujourd’hui",

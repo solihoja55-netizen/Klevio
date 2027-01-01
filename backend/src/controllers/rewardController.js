@@ -21,10 +21,6 @@ export async function answerPuzzle(req, res) {
   res.json({ data: await puzzleService.answerPuzzle(req.user._id, req.body) });
 }
 
-export function listPuzzles(req, res) {
-  res.json({ data: puzzleService.listTrainingPuzzles() });
-}
-
 export function listExampleQuests(req, res) {
   res.json({ data: getExampleQuests() });
 }

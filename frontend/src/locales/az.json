@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Bir gedişə mat edin",
-      "text": "Gediş ağlarındır. Top artıq seçilib, onun gedəcəyi xanaya basın.",
-      "board": "Şahmat taxtası",
-      "hint": "İpucu: qara şaha öz piyadaları mane olur.",
-      "mate": "Mat! Şah qaça bilmir: öz piyadaları yolunu bağlayıb.",
-      "rook": "Bu sizin topunuzdur. İndi gediş xanasına basın.",
-      "notMate": "Belə gediş mümkündür, amma mat deyil.",
-      "blocked": "Topun yolunu öz şahınız bağlayır.",
-      "notStraight": "Top yalnız düz xətt üzrə gedir.",
-      "pieces": {
-        "whiteKing": "ağ şah",
-        "whiteRook": "ağ top",
-        "whitePawn": "ağ piyada",
-        "blackKing": "qara şah",
-        "blackPawn": "qara piyada"
-      }
+      "title": "Bir gedişə mat edin"
     },
     "tryOn": {
       "title": "Çərçivə və fon yoxlayın",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Admin paneli",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Dərslər",
-        "bot": "Kompüterlə",
-        "friend": "İkilikdə",
-        "puzzles": "Tapşırıqlar"
-      },
       "titles": {
         "bot": "Kompüterlə oyun",
         "friend": "İkilikdə oyun",
@@ -1338,7 +1317,8 @@
         "Yeni başlayan",
         "Asan",
         "Orta",
-        "Çətin"
+        "Çətin",
+        "Çox çətin"
       ],
       "side": "Rənginiz",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Təslim olursunuz?",
       "resignText": "Oyun məğlubiyyətlə bitəcək.",
       "newGame": "Yeni oyun",
-      "promotion": "Piyada hansı fiqura çevrilsin?",
-      "puzzle": "Tapşırıq {number} / {total}",
-      "nextPuzzle": "Növbəti tapşırıq",
-      "training": "Almazsız məşq. Ağlar bir gedişə mat edir.",
-      "puzzleSolved": "Mat! Əla gediş.",
-      "puzzleHint": "Gedən fiqur: {piece}."
+      "promotion": "Piyada hansı fiqura çevrilsin?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Proqramlaşdırma və İT dərslərini keçin: {count}",
       "review": "Sözləri təkrarlamaq: {count}",
       "reviewCourse": "Bu kursun sözlərini təkrarlamaq: {count}",
-      "practice": "«Daha çox məsələ» bölməsində məsələləri düzgün həll etmək: {count}"
+      "practice": "«Daha çox məsələ» bölməsində məsələləri düzgün həll etmək: {count}",
+      "chess": "Şahmat məsələlərini həll etmək: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Reytinq",
+    "playBot": "Kompüterlə oyna",
+    "stats": {
+      "title": "Statistika",
+      "solved": "Həll edilmiş məsələlər",
+      "accuracy": "Dəqiqlik",
+      "best": "Ən yaxşı reytinq",
+      "wins": "Qələbələr"
+    },
+    "winsLeft": "Bu gün almazlı qələbə qalıb: {count}",
+    "history": "Son oyunlar",
+    "noGames": "Kompüterlə oyunlarınız burada görünəcək.",
+    "outcomes": {
+      "win": "Qələbə",
+      "loss": "Məğlubiyyət",
+      "draw": "Heç-heçə"
+    },
+    "find": "Ən yaxşı gedişi tapın.",
+    "right": "Düzdür! Davam edin.",
+    "solved": "Məsələ həll olundu!",
+    "wrong": "Səhvdir. Düzgün həllə baxın.",
+    "taskRating": "Məsələnin reytinqi: {rating}",
+    "saving": "Oyun saxlanılır…",
+    "saved": "Oyun saxlanıldı.",
+    "themes": {
+      "mateIn1": "1 gedişə mat",
+      "mateIn2": "2 gedişə mat",
+      "mateIn3": "3 gedişə mat",
+      "backRankMate": "Sonuncu üfüqidə mat",
+      "smotheredMate": "Boğulmuş mat",
+      "fork": "Çəngəl",
+      "pin": "Bağlama",
+      "skewer": "Şiş zərbəsi",
+      "discoveredAttack": "Açıq hücum",
+      "deflection": "Yayındırma",
+      "attraction": "Cəlbetmə",
+      "sacrifice": "Qurban",
+      "hangingPiece": "Müdafiəsiz fiqur",
+      "trappedPiece": "Tələyə düşmüş fiqur",
+      "promotion": "Piyadanın çevrilməsi"
+    }
+  },
   "achievements": {
     "lead": "Öyrənin, nişanlar almazlarla birlikdə özü gələcək.",
     "received": "Alınıb: {count} / {total}",
@@ -1705,6 +1724,9 @@
       "practice": "Məsələlər",
       "quests": "Tapşırıqlar və kvestlər",
       "control": "Yoxlama işləri",
+      "chessWins": "Şahmatda qələbələr",
+      "chessLevel": "Güclü rəqib",
+      "chessRating": "Şahmat reytinqi",
       "categories": "Müxtəlif bölmələr",
       "language": "Dillər"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Məşqdə məsələləri düzgün həll etmək: {count}",
       "quests": "Günün tapşırıqlarını və kurs kvestlərini yerinə yetirmək: {count}",
       "control": "Yoxlama və yekun testləri keçmək: {count}",
+      "chessWins": "Şahmatda kompüterə qalib gəlmək: {count}",
+      "chessLevel": "Şahmatda {count}-ci səviyyəli kompüterə qalib gəlmək",
+      "chessRating": "Şahmat məsələlərində reytinq toplamaq: {count}",
       "categories": "Kataloqun müxtəlif bölmələrində dərs keçmək: {count}",
       "language": "Dil kursunu tam keçmək: «{level}»"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Seriyanın dondurulması",
       "review": "Sözlərin təkrarı",
       "practice": "Məsələ həlli",
+      "chess": "Şahmat məsələləri",
+      "chessWin": "Şahmatda kompüter üzərində qələbə",
       "achievement": "Nailiyyət",
       "league": "Liqa mükafatı"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Bu dərsi bitirmək üçün testdən keçin",
     "PUZZLE_CHANGED": "Yeni gün başladı və tapşırıq dəyişdi",
     "PUZZLE_ALREADY_SOLVED": "Bu günün tapşırığını artıq həll etmisiniz",
+    "CHESS_NO_PUZZLES": "Hələ şahmat məsələləri yoxdur",
+    "CHESS_PUZZLE_CHANGED": "Məsələ dəyişib, səhifəni yeniləyin",
+    "CHESS_GAME_WRONG": "Oyunu saxlamaq alınmadı: içində səhv var",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Bu günün mükafatı artıq alınıb",

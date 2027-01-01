@@ -91,6 +91,41 @@ export const BADGE_ICONS = {
       </>
     ),
   },
+  // пешка: первая победа
+  pawn: {
+    color: '#6a3fd0',
+    picture: (
+      <>
+        <path d="M11 42c0-5 4-7 7-8 3-3 3-7 3-10h6c0 3 0 7 3 10 3 1 7 3 7 8z" fill="#d9c8ff" />
+        <rect x="16" y="21" width="16" height="5" rx="2.500" fill="#ffc83d" />
+        <circle cx="24" cy="14" r="8" fill="#fff" />
+      </>
+    ),
+  },
+  // корона: побеждён самый сильный соперник
+  crown: {
+    color: '#8a1f4b',
+    picture: (
+      <>
+        <path d="M9 36L5 15l11 8 8-14 8 14 11-8-4 21z" fill="#ffc83d" />
+        <rect x="9" y="35" width="30" height="6" rx="2.500" fill="#fff" />
+        <circle cx="5" cy="14" r="3" fill="#fff" />
+        <circle cx="24" cy="8" r="3" fill="#fff" />
+        <circle cx="43" cy="14" r="3" fill="#fff" />
+      </>
+    ),
+  },
+  // конь: шахматный рейтинг
+  knight: {
+    color: '#0b5f6b',
+    picture: (
+      <>
+        <path d="M14 37c0-9 9-10 8-17-3 5-6 5-10 7-4 3-8 1-7-4 4-4 5-10 11-13l1-7 7 5c13 2 17 15 12 29z" fill="#fff" />
+        <circle cx="17" cy="17" r="2" fill="#0b5f6b" />
+        <rect x="10" y="36" width="28" height="6" rx="2.500" fill="#ffc83d" />
+      </>
+    ),
+  },
   // компас: разные разделы
   compass: {
     color: '#0d6f9c',

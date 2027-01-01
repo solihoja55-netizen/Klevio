@@ -1,20 +1,38 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { api } from '@/lib/api';
 import { getResult, replay } from '@/lib/chess/rules';
 import { readSaved, save } from '@/lib/chess/saved';
 
 const BOT_DELAY_MS = 400;
 const TICK_MS = 250;
+export const MAX_HINTS = 3;
 const DEFAULTS = { bot: 0, side: 'w', minutes: 0 };
 
+// Считает ход в отдельном потоке браузера, страница при этом не замирает.
+// Возвращает функцию, которая всё отменяет
+function think(message, onMove) {
+  const worker = new Worker(new URL('../lib/chess/botWorker.js', import.meta.url));
+  worker.onmessage = ({ data }) => {
+    worker.terminate();
+    onMove(data);
+  };
+  worker.postMessage({ ...message, askedAt: Date.now() });
+  return () => worker.terminate();
+}
+
 // Партия. mode: bot (с компьютером) или friend (вдвоём).
-// game: null, пока не нажали «Играть», иначе { me, moves, clock, stopped }:
+// game: null, пока не нажали «Играть», иначе { id, me, moves, clock, stopped, hintsUsed, hint, saved }:
 //   me — цвет ученика, moves — все ходы,
 //   clock — сколько осталось { w, b } в миллисекундах, null — играют без часов,
-//   stopped — кто сдался или не уложился во время
-export function useChessGame(userId, mode) {
+//   stopped — кто сдался или не уложился во время,
+//   hint — { at, from, to }, подсказка для позиции после хода at,
+//   saved — ответ сервера, когда партия с компьютером сохранена
+export function useChessGame(userId, mode, onSaved) {
   const [{ settings, game }, setState] = useState(
     () => readSaved(userId, mode) ?? { settings: DEFAULTS, game: null },
   );
+  const [isHintLoading, setIsHintLoading] = useState(false);
+  const [saveError, setSaveError] = useState(null);
 
   useEffect(() => save(userId, mode, { settings, game }), [userId, mode, settings, game]);
 
@@ -36,15 +54,19 @@ export function useChessGame(userId, mode) {
     if (!isThinking) {
       return undefined;
     }
-    const worker = new Worker(new URL('../lib/chess/botWorker.js', import.meta.url));
-    worker.onmessage = ({ data: move }) => changeGame((now) => ({ moves: [...now.moves, move] }));
-    // Слабый соперник отвечает мгновенно. Небольшая пауза, чтобы ученик успел увидеть свой ход
-    const timer = setTimeout(() => worker.postMessage({ fen: chess.fen(), bot }), BOT_DELAY_MS);
+    // Слабый соперник отвечает мгновенно. Небольшая пауза, чтобы ученик успел увидеть свой ход.
+    // Думать он начинает сразу, поэтому сильный из-за паузы дольше не ждёт
+    const startedAt = Date.now();
+    let timer = null;
+    const cancel = think({ moves, bot }, (move) => {
+      const pause = Math.max(0, startedAt + BOT_DELAY_MS - Date.now());
+      timer = setTimeout(() => changeGame((now) => ({ moves: [...now.moves, move] })), pause);
+    });
     return () => {
       clearTimeout(timer);
-      worker.terminate();
+      cancel();
     };
-  }, [isThinking, chess, bot]);
+  }, [isThinking, moves, bot]);
 
   // Часы идут после первых двух ходов и только когда партия на экране
   const isTicking = isPlaying && Boolean(game.clock) && moves.length > 1;
@@ -68,6 +90,61 @@ export function useChessGame(userId, mode) {
     return () => clearInterval(timer);
   }, [isTicking, turn]);
 
+  // Подсказка. Её отменяет любой ход: она относилась к прошлой позиции
+  const cancelHint = useRef(() => {});
+  useEffect(
+    () => () => {
+      cancelHint.current();
+      setIsHintLoading(false);
+    },
+    [moves],
+  );
+
+  function askHint() {
+    setIsHintLoading(true);
+    cancelHint.current = think({ moves }, ({ from, to }) => {
+      setIsHintLoading(false);
+      changeGame((now) => ({ hint: { at: now.moves.length, from, to }, hintsUsed: now.hintsUsed + 1 }));
+    });
+  }
+
+  // Законченную партию с компьютером отправляем на сервер: он сам проверит ходы и даст награду.
+  // id один на всю партию, поэтому повтор второй раз её не запишет
+  const isOver = mode === 'bot' && Boolean(result) && moves.length > 0 && !game.saved;
+  const isSending = useRef(false);
+  const latestSaved = useRef(onSaved);
+  latestSaved.current = onSaved;
+  const saveGame = useCallback(async () => {
+    if (isSending.current) {
+      return;
+    }
+    isSending.current = true;
+    setSaveError(null);
+    const { id, me, stopped } = game;
+    try {
+      const { data } = await api('POST', '/chess/games', {
+        gameId: id,
+        level: bot + 1,
+        color: me,
+        moves: moves.map(({ from, to, promotion }) => `${from}${to}${promotion ?? ''}`),
+        stopped: stopped ?? null,
+      });
+      setState((state) =>
+        state.game?.id === id ? { ...state, game: { ...state.game, saved: { diamonds: data.diamonds } } } : state,
+      );
+      latestSaved.current?.(data);
+    } catch (error) {
+      setSaveError(error);
+    } finally {
+      isSending.current = false;
+    }
+  }, [game, moves, bot]);
+  useEffect(() => {
+    if (isOver) {
+      saveGame();
+    }
+  }, [isOver]);
+
   function changeSettings(change) {
     setState((state) => ({ ...state, settings: { ...state.settings, ...change } }));
   }
@@ -85,13 +162,23 @@ export function useChessGame(userId, mode) {
   function start() {
     const time = settings.minutes * 60_000;
     const clock = time > 0 ? { w: time, b: time } : null;
-    setState({ settings, game: { me: getMyColor(), moves: [], clock, stopped: null } });
+    setState({
+      settings,
+      game: { id: crypto.randomUUID(), me: getMyColor(), moves: [], clock, stopped: null, hintsUsed: 0, hint: null },
+    });
+  }
+
+  function close() {
+    setSaveError(null);
+    setState({ settings, game: null });
   }
 
   // Сколько ходов останется, если вернуть. С компьютером возвращаем и его ход, и свой
   const undoTo = isPlaying ? moves.length - (mode === 'friend' || isThinking ? 1 : 2) : -1;
   // Первый ход компьютера за белых вернуть нельзя: своих ходов ещё не было
   const canUndo = isPlaying && undoTo >= (game.me === 'b' ? 1 : 0);
+  const hint = game?.hint?.at === moves?.length && isPlaying ? game.hint : null;
+  const hintsLeft = MAX_HINTS - (game?.hintsUsed ?? 0);
 
   return {
     settings,
@@ -101,12 +188,19 @@ export function useChessGame(userId, mode) {
     isThinking,
     canMove: isPlaying && !isThinking,
     canUndo,
+    hint,
+    hintsLeft,
+    canHint: isPlaying && !isThinking && !hint && !isHintLoading && hintsLeft > 0,
+    isHintLoading,
+    askHint,
+    saveError,
+    saveGame,
     changeSettings,
     start,
     move: (move) => changeGame((now) => ({ moves: [...now.moves, move] })),
-    undo: () => changeGame((now) => ({ moves: now.moves.slice(0, undoTo) })),
+    undo: () => changeGame((now) => ({ moves: now.moves.slice(0, undoTo), hint: null })),
     resign: () =>
       changeGame(() => ({ stopped: { reason: 'resign', loser: mode === 'friend' ? turn : game.me } })),
-    close: () => setState({ settings, game: null }),
+    close,
   };
 }

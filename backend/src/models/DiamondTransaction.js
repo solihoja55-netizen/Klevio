@@ -11,6 +11,7 @@ const diamondTransactionSchema = new Schema(
     // questBonus — выполнены все задания дня, streak — награда за серию дней,
     // streakFreeze — покупка заморозки, review — повторение слов,
     // practice — тренажёр «Ещё задачи», achievement — достижение,
+    // chess — шахматные задачи, chessWin — мат компьютеру, puzzle — шахматная задача дня,
     // league — призовое место в лиге, admin — баланс исправил superAdmin
     reason: {
       type: String,
@@ -26,6 +27,8 @@ const diamondTransactionSchema = new Schema(
         'streakFreeze',
         'review',
         'practice',
+        'chess',
+        'chessWin',
         'achievement',
         'league',
         'purchase',

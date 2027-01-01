@@ -2,13 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/Button';
 import { useLocale } from '@/context/LocaleContext';
 import styles from './Chess.module.css';
-
-// Nf3 → Кf3: в русской записи у фигур свои буквы
-function translate(san, locale) {
-  const { ui } = locale;
-  const t = ui.cabinet.chessRoom;
-  return san.replace(/[KQRBN]/g, (letter) => t.letters[letter]);
-}
+import { translateSan } from './translateSan';
 
 // Ходы партии. Нажатие показывает доску после этого хода.
 // view: после какого хода сейчас показана доска, 0 — начало партии
@@ -42,11 +36,11 @@ export function MoveList({ chess, view, onView, onTurn }) {
             {i % 2 === 0 && <span className={styles.number}>{i / 2 + 1}.</span>}
             <button
               type="button"
-              aria-label={fill(t.showMove, { move: translate(san, locale) })}
+              aria-label={fill(t.showMove, { move: translateSan(san, locale) })}
               aria-current={view === i + 1 ? 'true' : undefined}
               onClick={() => onView(i + 1)}
             >
-              {translate(san, locale)}
+              {translateSan(san, locale)}
             </button>
           </li>
         ))}

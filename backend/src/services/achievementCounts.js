@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { ChessProfile } from '../models/ChessProfile.js';
 import { Course } from '../models/Course.js';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
 import { Lesson } from '../models/Lesson.js';
@@ -59,6 +60,12 @@ async function readBestStreak(userId) {
   return user.streak.best;
 }
 
+// Поле шахматного профиля. Профиля нет — ученик ещё не играл
+async function readChess(userId, field) {
+  const profile = await ChessProfile.findOne({ userId }).select(field);
+  return profile?.[field] ?? 0;
+}
+
 // Один и тот же тест считаем один раз: иначе хватило бы пересдавать самый лёгкий
 async function countPerfect(userId) {
   const tests = await TestAttempt.distinct('testId', { userId, status: 'passed', mistakes: 0 });
@@ -72,6 +79,9 @@ const COUNTERS = {
   streak: readBestStreak,
   practice: readSolvedTasks,
   perfect: countPerfect,
+  chessWins: (userId) => readChess(userId, 'wins'),
+  chessLevel: (userId) => readChess(userId, 'bestLevel'),
+  chessRating: (userId) => readChess(userId, 'best'),
   words: (userId) => WordCard.countDocuments({ userId, dueDay: null }),
   quests: (userId) =>
     DiamondTransaction.countDocuments({ userId, reason: inList(['quest', 'courseQuest']) }),

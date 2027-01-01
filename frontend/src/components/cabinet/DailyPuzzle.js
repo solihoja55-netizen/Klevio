@@ -1,5 +1,6 @@
+import { Chess } from 'chess.js';
 import { useState } from 'react';
-import { ChessBoard } from '@/components/lesson/ChessBoard';
+import { PlayBoard } from '@/components/chess/PlayBoard';
 import { Diamond } from '@/components/ui/Diamond';
 import { SlowNote } from '@/components/ui/SlowNote';
 import { useCabinet } from '@/context/CabinetContext';
@@ -14,7 +15,6 @@ import { PuzzleLayout } from './PuzzleLayout';
 const OUTDATED = ['PUZZLE_CHANGED', 'PUZZLE_ALREADY_SOLVED'];
 
 // Задача дня: одна на день для всех учеников, за неё 2 алмаза.
-// Нужна и на своей странице, и на вкладке «Задачи» в курсе шахмат
 export function DailyPuzzle() {
   const { ui } = useLocale();
   const t = ui.cabinet.chess;
@@ -40,21 +40,20 @@ export function DailyPuzzle() {
   );
 }
 
-// Мат проверяет только сервер. Здесь известны лишь фигуры на доске и выбранное поле
+// Награду даёт только сервер: он сам проверяет, что это мат
 function Puzzle({ puzzle, notice, onOutdated }) {
   const { ui, getErrorText } = useLocale();
   const t = ui.cabinet.chess;
   const { refresh } = useCabinet();
   const [solution, setSolution] = useState(puzzle.isSolved ? puzzle : null);
-  const [selected, setSelected] = useState(null);
   const [hint, setHint] = useState('start'); // имя текста в словаре
   const [error, setError] = useState(notice);
   const [isSending, setIsSending] = useState(false);
 
-  async function sendMove(to) {
+  async function handleMove(move) {
     setIsSending(true);
     try {
-      const { data } = await api('POST', '/rewards/puzzle', { day: puzzle.day, from: selected, to });
+      const { data } = await api('POST', '/rewards/puzzle', { day: puzzle.day, ...move });
       if (data.result === 'mate') {
         setSolution(data);
         refresh();
@@ -67,43 +66,28 @@ function Puzzle({ puzzle, notice, onOutdated }) {
       }
       setError(failure);
     } finally {
-      setSelected(null);
       setIsSending(false);
     }
   }
 
-  function handleSquare({ name, kind, isWhite }) {
-    if (isSending) {
-      return;
-    }
+  function handleNote(name) {
     setError(null);
-    if (kind && isWhite) {
-      // Второе нажатие на ту же фигуру отменяет выбор
-      setSelected(name === selected ? null : name);
-      setHint(name === selected ? 'start' : 'selected');
-    } else if (selected) {
-      sendMove(name);
-    } else {
-      setHint('notYours');
-    }
+    setHint(name);
   }
-
-  const board = solution ? (
-    <ChessBoard fen={solution.fen} marked={[solution.move.from, solution.move.to]} hideTurn />
-  ) : (
-    <ChessBoard
-      fen={puzzle.fen}
-      marked={selected ? [selected] : []}
-      onSquare={handleSquare}
-      hideTurn
-    />
-  );
 
   return (
     <PuzzleLayout
-      isSolved={Boolean(solution)}
+      state={solution && 'win'}
       message={solution ? t.solved : getErrorText(error) || t[hint]}
-      board={board}
+      board={
+        <PlayBoard
+          chess={new Chess((solution ?? puzzle).fen)}
+          color={solution || isSending ? null : 'w'}
+          lastMove={solution?.move}
+          onMove={handleMove}
+          onNote={handleNote}
+        />
+      }
     >
       <SlowNote isWaiting={isSending} />
     </PuzzleLayout>

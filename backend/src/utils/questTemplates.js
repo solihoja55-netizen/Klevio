@@ -13,6 +13,7 @@ const DAILY = {
   words: [[5, 'easy'], [10, 'easy'], [15, 'medium'], [20, 'medium'], [30, 'hard']], // слова новых уроков
   review: [[5, 'easy'], [10, 'medium'], [20, 'hard']], // повторить слова из колоды
   practice: [[5, 'easy'], [10, 'medium'], [20, 'hard']], // решить задачи в тренажёре «Ещё задачи»
+  chess: [[3, 'easy'], [5, 'medium'], [10, 'hard']], // решить шахматные задачи на рейтинг
   control: [[1, 'medium'], [2, 'hard']], // контрольная или итоговый тест
   row: [[3, 'easy'], [5, 'medium'], [8, 'hard']], // верные ответы подряд в одном тесте
   diamonds: [[3, 'easy'], [5, 'easy'], [10, 'medium'], [15, 'hard']], // алмазы за тесты
@@ -44,6 +45,7 @@ const COURSE_KINDS = {
   it: [['lessons', 'lessonsIt'], ['tests'], ['correct'], ['words'], ['control']],
   school: [['tests'], ['correct'], ['control'], ['almost']],
   science: [['tests'], ['correct'], ['control'], ['almost']],
+  chess: [['chess'], ['lessons'], ['tests'], ['correct'], ['almost'], ['repeat']],
   any: [['lessons'], ['tests'], ['correct'], ['almost'], ['repeat'], ['control']],
 };
 
@@ -78,8 +80,12 @@ function sumBest(tests) {
 // Может ли ученик выполнить задание сегодня. Смотрим на настоящие уроки:
 // upcoming — ещё не пройденные по порядку, done — пройденные.
 // У урока: questions (0 — теста нет), words, isControl, canImprove.
-// dueWords — сколько слов ждёт повторения, hasPractice — открыт ли урок с тренажёром задач
-export function isPossible({ kind, target }, { upcoming, done, dueWords = 0, hasPractice = false }) {
+// dueWords — сколько слов ждёт повторения, hasPractice — открыт ли урок с тренажёром задач,
+// hasChess — это курс шахмат и задачи для него загружены
+export function isPossible(
+  { kind, target },
+  { upcoming, done, dueWords = 0, hasPractice = false, hasChess = false },
+) {
   const testsAhead = upcoming.filter(({ questions }) => questions > 0);
   const testsDone = done.filter(({ questions }) => questions > 0);
   const tests = [...testsAhead, ...testsDone];
@@ -106,6 +112,8 @@ export function isPossible({ kind, target }, { upcoming, done, dueWords = 0, has
       return dueWords >= target;
     case 'practice':
       return hasPractice; // задачи не кончаются
+    case 'chess':
+      return hasChess;
     case 'control':
       return (
         upcoming.slice(0, target).filter(({ isControl }) => isControl).length +
@@ -136,8 +144,8 @@ export function pickTemplate(templates, { difficulty, recentIds = [], recentKind
 
 // Сколько уже сделано. events — успешные занятия ученика за этот день (StudyEvent),
 // isDayCounted — засчитан ли этот день в серию, reviewed — карточки слов, которые он повторил,
-// solved — верно решённые задачи тренажёра
-export function countQuest(quest, { events, isDayCounted, reviewed, solved }) {
+// solved — верно решённые задачи тренажёра, chessSolved — сколько решено шахматных задач
+export function countQuest(quest, { events, isDayCounted, reviewed, solved, chessSolved }) {
   const { kind, courseId, categoryId, knownCategories = [] } = quest;
   const own = events.filter(
     (event) =>
@@ -174,6 +182,8 @@ export function countQuest(quest, { events, isDayCounted, reviewed, solved }) {
       return reviewed.filter((card) => !courseId || card.courseId.equals(courseId)).length;
     case 'practice':
       return solved.filter((item) => !courseId || item.courseId.equals(courseId)).length;
+    case 'chess':
+      return chessSolved;
     case 'control':
       return countLessons(tests.filter(({ isControl }) => isControl));
     case 'row':

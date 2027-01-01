@@ -1,0 +1,14 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.list button {
+  aspect-ratio: 1;
+  padding: 6%;
+  border: 0;
+  border-radius: 14px;
+  background: #b593ff;
+  cursor: pointer;
+}

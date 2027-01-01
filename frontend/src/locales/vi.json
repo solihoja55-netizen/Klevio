@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Chiếu hết trong một nước",
-      "text": "Đến lượt trắng. Xe đã được chọn, hãy nhấn vào ô xe sẽ đi tới.",
-      "board": "Bàn cờ vua",
-      "hint": "Gợi ý: vua đen bị chính các quân tốt của mình cản.",
-      "mate": "Chiếu hết! Vua không chạy được: các quân tốt của mình đã chặn đường.",
-      "rook": "Đây là xe của bạn. Giờ hãy nhấn vào ô muốn đi.",
-      "notMate": "Nước này đi được, nhưng chưa phải chiếu hết.",
-      "blocked": "Vua của bạn đang chặn đường của xe.",
-      "notStraight": "Xe chỉ đi thẳng.",
-      "pieces": {
-        "whiteKing": "vua trắng",
-        "whiteRook": "xe trắng",
-        "whitePawn": "tốt trắng",
-        "blackKing": "vua đen",
-        "blackPawn": "tốt đen"
-      }
+      "title": "Chiếu hết trong một nước"
     },
     "tryOn": {
       "title": "Thử khung và nền",
@@ -1317,12 +1302,6 @@
     },
     "toAdmin": "Trang quản trị",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Bài học",
-        "bot": "Với máy",
-        "friend": "Hai người",
-        "puzzles": "Câu đố"
-      },
       "titles": {
         "bot": "Chơi với máy",
         "friend": "Chơi hai người",
@@ -1333,7 +1312,8 @@
         "Người mới",
         "Dễ",
         "Trung bình",
-        "Khó"
+        "Khó",
+        "Rất khó"
       ],
       "side": "Bạn cầm quân",
       "sides": {
@@ -1397,12 +1377,7 @@
       "resignTitle": "Xin thua?",
       "resignText": "Ván cờ sẽ kết thúc và bạn bị tính thua.",
       "newGame": "Ván mới",
-      "promotion": "Phong tốt thành quân nào?",
-      "puzzle": "Câu đố {number} trên {total}",
-      "nextPuzzle": "Câu đố tiếp theo",
-      "training": "Luyện tập không có kim cương. Trắng chiếu hết trong một nước.",
-      "puzzleSolved": "Chiếu hết! Nước đi tuyệt vời.",
-      "puzzleHint": "Quân cần đi: {piece}."
+      "promotion": "Phong tốt thành quân nào?"
     }
   },
   "quests": {
@@ -1436,7 +1411,8 @@
       "lessonsIt": "Hoàn thành bài học lập trình và CNTT: {count}",
       "review": "Ôn từ: {count}",
       "reviewCourse": "Ôn từ của khóa học này: {count}",
-      "practice": "Giải đúng bài trong «Thêm bài tập»: {count}"
+      "practice": "Giải đúng bài trong «Thêm bài tập»: {count}",
+      "chess": "Giải bài tập cờ vua: {count}"
     }
   },
   "streak": {
@@ -1677,6 +1653,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Điểm xếp hạng",
+    "playBot": "Chơi với máy",
+    "stats": {
+      "title": "Thống kê",
+      "solved": "Bài đã giải",
+      "accuracy": "Độ chính xác",
+      "best": "Điểm cao nhất",
+      "wins": "Số trận thắng"
+    },
+    "winsLeft": "Số trận thắng có kim cương còn lại hôm nay: {count}",
+    "history": "Các ván gần đây",
+    "noGames": "Các ván cờ của bạn với máy sẽ hiện ở đây.",
+    "outcomes": {
+      "win": "Thắng",
+      "loss": "Thua",
+      "draw": "Hòa"
+    },
+    "find": "Hãy tìm nước đi tốt nhất.",
+    "right": "Đúng rồi! Tiếp tục nhé.",
+    "solved": "Đã giải xong!",
+    "wrong": "Sai rồi. Hãy xem lời giải đúng.",
+    "taskRating": "Điểm của bài: {rating}",
+    "saving": "Đang lưu ván cờ…",
+    "saved": "Đã lưu ván cờ.",
+    "themes": {
+      "mateIn1": "Chiếu hết trong 1 nước",
+      "mateIn2": "Chiếu hết trong 2 nước",
+      "mateIn3": "Chiếu hết trong 3 nước",
+      "backRankMate": "Chiếu hết hàng cuối",
+      "smotheredMate": "Chiếu hết nghẹt",
+      "fork": "Đòn bắt đôi",
+      "pin": "Ghim quân",
+      "skewer": "Đòn xiên",
+      "discoveredAttack": "Tấn công mở",
+      "deflection": "Đánh lạc hướng",
+      "attraction": "Thu hút",
+      "sacrifice": "Thí quân",
+      "hangingPiece": "Quân không được bảo vệ",
+      "trappedPiece": "Quân bị bẫy",
+      "promotion": "Phong cấp tốt"
+    }
+  },
   "achievements": {
     "lead": "Hãy học đều, huy hiệu sẽ tự đến cùng với kim cương.",
     "received": "Đã đạt {count} trên {total}",
@@ -1699,6 +1718,9 @@
       "practice": "Bài tập",
       "quests": "Nhiệm vụ",
       "control": "Bài kiểm tra tổng hợp",
+      "chessWins": "Trận thắng cờ vua",
+      "chessLevel": "Đối thủ mạnh",
+      "chessRating": "Điểm cờ vua",
       "categories": "Các mục khác nhau",
       "language": "Ngôn ngữ"
     },
@@ -1711,6 +1733,9 @@
       "practice": "Giải đúng bài tập luyện: {count}",
       "quests": "Hoàn thành nhiệm vụ ngày và nhiệm vụ khóa học: {count}",
       "control": "Đạt bài kiểm tra tổng hợp và cuối khóa: {count}",
+      "chessWins": "Thắng máy trong cờ vua: {count}",
+      "chessLevel": "Thắng máy cấp {count} trong cờ vua",
+      "chessRating": "Đạt điểm xếp hạng bài tập cờ vua: {count}",
       "categories": "Hoàn thành bài học ở các mục khác nhau của danh mục: {count}",
       "language": "Học xong trọn một khóa ngôn ngữ: “{level}”"
     }
@@ -1774,6 +1799,8 @@
       "streakFreeze": "Đóng băng chuỗi",
       "review": "Ôn từ",
       "practice": "Giải bài tập",
+      "chess": "Bài tập cờ vua",
+      "chessWin": "Thắng máy trong cờ vua",
       "achievement": "Thành tích",
       "league": "Thưởng giải đấu"
     },
@@ -1866,6 +1893,9 @@
     "TEST_REQUIRED": "Để hoàn thành bài học này, hãy đạt bài kiểm tra",
     "PUZZLE_CHANGED": "Ngày mới đã bắt đầu và câu đố đã đổi",
     "PUZZLE_ALREADY_SOLVED": "Bạn đã giải câu đố hôm nay rồi",
+    "CHESS_NO_PUZZLES": "Chưa có bài cờ vua nào",
+    "CHESS_PUZZLE_CHANGED": "Bài đã đổi, hãy tải lại trang",
+    "CHESS_GAME_WRONG": "Không lưu được ván cờ: có lỗi trong ván",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Phần thưởng hôm nay đã được nhận",

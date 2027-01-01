@@ -17,16 +17,29 @@
   place-items: center;
   aspect-ratio: 1;
   background: #efe8ff;
-  color: #16294d;
-  font-size: clamp(26px, 5.4vw, 38px);
-  line-height: 1;
+}
+
+.square svg {
+  position: relative; /* фигура выше точек и рамок */
+  width: 88%;
+  pointer-events: none;
 }
 
 .dark {
   background: #b593ff;
 }
 
-.marked {
+/* Прошлый ход: на светлом и тёмном поле оттенки разные, чтобы клетки читались */
+.last {
+  background: #ffe9a8;
+}
+
+.last.dark {
+  background: #f0c765;
+}
+
+.marked,
+.marked.dark {
   background: #ffc83d;
 }
 
@@ -50,7 +63,8 @@
   box-shadow: inset 0 0 0 5px #2f9e63;
 }
 
-.checked {
+.checked,
+.checked.dark {
   background: #ff8f86;
 }
 
@@ -60,17 +74,16 @@ button.square {
   cursor: pointer;
 }
 
+/* Свою фигуру можно тащить. Остальная доска не мешает листать страницу пальцем */
+.movable {
+  cursor: grab;
+  touch-action: none;
+}
+
 button.square:focus-visible {
   z-index: 1;
   outline: 3px solid #16294d;
   outline-offset: -4px;
-}
-
-/* Белая фигура с тёмным контуром. paint-order рисует контур под заливкой, снаружи буквы */
-.white {
-  color: #fff;
-  -webkit-text-stroke: 3px #16294d;
-  paint-order: stroke fill;
 }
 
 /* Цифры слева и буквы снизу, чтобы называть поля */
@@ -81,7 +94,7 @@ button.square:focus-visible {
   font-size: 11px;
   font-style: normal;
   font-weight: 700;
-  -webkit-text-stroke: 0;
+  line-height: 1;
 }
 
 .rank {

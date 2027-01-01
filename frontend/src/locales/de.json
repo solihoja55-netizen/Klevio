@@ -679,22 +679,7 @@
       }
     },
     "chess": {
-      "title": "Setze in einem Zug matt",
-      "text": "Weiß ist am Zug. Der Turm ist schon gewählt: Klick auf sein Zielfeld.",
-      "board": "Schachbrett",
-      "hint": "Tipp: Dem schwarzen König stehen die eigenen Bauern im Weg.",
-      "mate": "Matt! Der König kann nicht fliehen: Seine eigenen Bauern versperren den Weg.",
-      "rook": "Das ist dein Turm. Klick jetzt auf das Zielfeld.",
-      "notMate": "Dieser Zug geht, ist aber kein Matt.",
-      "blocked": "Dein eigener König versperrt dem Turm den Weg.",
-      "notStraight": "Der Turm zieht nur geradeaus.",
-      "pieces": {
-        "whiteKing": "weißer König",
-        "whiteRook": "weißer Turm",
-        "whitePawn": "weißer Bauer",
-        "blackKing": "schwarzer König",
-        "blackPawn": "schwarzer Bauer"
-      }
+      "title": "Setze in einem Zug matt"
     },
     "tryOn": {
       "title": "Probiere Rahmen und Hintergrund",
@@ -1322,12 +1307,6 @@
     },
     "toAdmin": "Admin-Bereich",
     "chessRoom": {
-      "tabs": {
-        "lessons": "Lektionen",
-        "bot": "Gegen Computer",
-        "friend": "Zu zweit",
-        "puzzles": "Aufgaben"
-      },
       "titles": {
         "bot": "Spiel gegen den Computer",
         "friend": "Spiel zu zweit",
@@ -1338,7 +1317,8 @@
         "Für Anfänger",
         "Leicht",
         "Mittel",
-        "Schwer"
+        "Schwer",
+        "Sehr schwer"
       ],
       "side": "Du spielst",
       "sides": {
@@ -1402,12 +1382,7 @@
       "resignTitle": "Aufgeben?",
       "resignText": "Die Partie endet dann mit einer Niederlage.",
       "newGame": "Neue Partie",
-      "promotion": "In welche Figur soll sich der Bauer verwandeln?",
-      "puzzle": "Aufgabe {number} von {total}",
-      "nextPuzzle": "Nächste Aufgabe",
-      "training": "Training ohne Diamanten. Weiß setzt in einem Zug matt.",
-      "puzzleSolved": "Matt! Starker Zug.",
-      "puzzleHint": "Diese Figur zieht: {piece}."
+      "promotion": "In welche Figur soll sich der Bauer verwandeln?"
     }
   },
   "quests": {
@@ -1441,7 +1416,8 @@
       "lessonsIt": "Lektionen zu Programmierung und IT abschließen: {count}",
       "review": "Wörter wiederholen: {count}",
       "reviewCourse": "Wörter dieses Kurses wiederholen: {count}",
-      "practice": "Aufgaben in „Mehr Aufgaben“ richtig lösen: {count}"
+      "practice": "Aufgaben in „Mehr Aufgaben“ richtig lösen: {count}",
+      "chess": "Schachaufgaben lösen: {count}"
     }
   },
   "streak": {
@@ -1683,6 +1659,49 @@
       "A": "A"
     }
   },
+  "chess": {
+    "rating": "Wertung",
+    "playBot": "Gegen den Computer spielen",
+    "stats": {
+      "title": "Statistik",
+      "solved": "Gelöste Aufgaben",
+      "accuracy": "Genauigkeit",
+      "best": "Beste Wertung",
+      "wins": "Siege"
+    },
+    "winsLeft": "Siege mit Diamanten heute noch möglich: {count}",
+    "history": "Letzte Partien",
+    "noGames": "Hier erscheinen Ihre Partien gegen den Computer.",
+    "outcomes": {
+      "win": "Sieg",
+      "loss": "Niederlage",
+      "draw": "Remis"
+    },
+    "find": "Finden Sie den besten Zug.",
+    "right": "Richtig! Weiter so.",
+    "solved": "Aufgabe gelöst!",
+    "wrong": "Falsch. Sehen Sie sich die richtige Lösung an.",
+    "taskRating": "Wertung der Aufgabe: {rating}",
+    "saving": "Partie wird gespeichert…",
+    "saved": "Partie gespeichert.",
+    "themes": {
+      "mateIn1": "Matt in 1 Zug",
+      "mateIn2": "Matt in 2 Zügen",
+      "mateIn3": "Matt in 3 Zügen",
+      "backRankMate": "Grundreihenmatt",
+      "smotheredMate": "Ersticktes Matt",
+      "fork": "Gabel",
+      "pin": "Fesselung",
+      "skewer": "Spieß",
+      "discoveredAttack": "Abzugsangriff",
+      "deflection": "Ablenkung",
+      "attraction": "Hinlenkung",
+      "sacrifice": "Opfer",
+      "hangingPiece": "Ungedeckte Figur",
+      "trappedPiece": "Gefangene Figur",
+      "promotion": "Umwandlung"
+    }
+  },
   "achievements": {
     "lead": "Lernen Sie weiter: Die Abzeichen kommen von selbst, zusammen mit Diamanten.",
     "received": "{count} von {total} erhalten",
@@ -1705,6 +1724,9 @@
       "practice": "Rechenaufgaben",
       "quests": "Tagesaufgaben und Quests",
       "control": "Kontrolltests",
+      "chessWins": "Siege im Schach",
+      "chessLevel": "Starker Gegner",
+      "chessRating": "Schachwertung",
       "categories": "Verschiedene Bereiche",
       "language": "Sprachen"
     },
@@ -1717,6 +1739,9 @@
       "practice": "Aufgaben im Trainer richtig lösen: {count}",
       "quests": "Tagesaufgaben und Kursquests erledigen: {count}",
       "control": "Kontroll- und Abschlusstests bestehen: {count}",
+      "chessWins": "Den Computer im Schach besiegen: {count}",
+      "chessLevel": "Den Computer der Stufe {count} im Schach besiegen",
+      "chessRating": "Diese Wertung bei Schachaufgaben erreichen: {count}",
       "categories": "Lektionen in verschiedenen Katalogbereichen abschließen: {count}",
       "language": "Einen ganzen Sprachkurs abschließen: „{level}“"
     }
@@ -1780,6 +1805,8 @@
       "streakFreeze": "Serienschutz",
       "review": "Wörter wiederholt",
       "practice": "Aufgaben lösen",
+      "chess": "Schachaufgaben",
+      "chessWin": "Schachsieg gegen den Computer",
       "achievement": "Erfolg",
       "league": "Preis in der Liga"
     },
@@ -1873,6 +1900,9 @@
     "TEST_REQUIRED": "Um diese Lektion abzuschließen, besteh den Test",
     "PUZZLE_CHANGED": "Ein neuer Tag hat begonnen, die Aufgabe hat sich geändert",
     "PUZZLE_ALREADY_SOLVED": "Du hast die Aufgabe heute schon gelöst",
+    "CHESS_NO_PUZZLES": "Es gibt noch keine Schachaufgaben",
+    "CHESS_PUZZLE_CHANGED": "Die Aufgabe hat gewechselt, laden Sie die Seite neu",
+    "CHESS_GAME_WRONG": "Die Partie konnte nicht gespeichert werden: Sie enthält einen Fehler",
     "COURSE_NOT_READY": "To open the course, add: {missing}",
     "COURSE_PUBLISHED": "The course is open to students and needs: {missing}. Hide the course first",
     "DAILY_ALREADY_CLAIMED": "Du hast die Belohnung heute schon abgeholt",
