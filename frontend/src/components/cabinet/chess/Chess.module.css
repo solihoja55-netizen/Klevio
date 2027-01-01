@@ -56,6 +56,11 @@
   width: 35px;
 }
 
+.portrait {
+  flex: none;
+  width: 48px;
+}
+
 .who {
   flex: 1;
   min-width: 0;
@@ -63,6 +68,13 @@
 
 .who strong {
   line-height: 1.2;
+}
+
+.note {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.3;
 }
 
 .captured {
@@ -164,7 +176,7 @@
 
 .options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: 7px;
 }
 

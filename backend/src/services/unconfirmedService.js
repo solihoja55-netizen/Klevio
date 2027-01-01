@@ -4,6 +4,7 @@ import { Achievement } from '../models/Achievement.js';
 import { ActivityDay } from '../models/ActivityDay.js';
 import { ChessAttempt } from '../models/ChessAttempt.js';
 import { ChessGame } from '../models/ChessGame.js';
+import { ChessMatch } from '../models/ChessMatch.js';
 import { ChessProfile } from '../models/ChessProfile.js';
 import { ChessStepSession } from '../models/ChessStepSession.js';
 import { DiamondTransaction } from '../models/DiamondTransaction.js';
@@ -69,6 +70,11 @@ async function hasWork(userId) {
   }
   // Решал задачи в тренажёре
   if (await PracticeSession.exists({ userId, last: mongoose.trusted({ $ne: null }) })) {
+    return true;
+  }
+  // Позвал друга сыграть или уже играет с ним
+  const sides = [{ creatorId: userId }, { 'players.w': userId }, { 'players.b': userId }];
+  if (await ChessMatch.exists({ $or: sides })) {
     return true;
   }
   // Уроки, пройденные до появления журнала учёбы

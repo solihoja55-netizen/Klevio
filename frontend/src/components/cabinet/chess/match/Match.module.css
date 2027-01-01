@@ -1,0 +1,94 @@
+.card {
+  max-width: 560px;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 22px;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.link {
+  margin-bottom: 12px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.terms div {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 14px;
+  border-radius: 15px;
+  background: var(--tint);
+}
+
+.terms dt {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.terms dd {
+  margin: 0;
+  font-weight: 900;
+}
+
+.waiting {
+  font-weight: 900;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.person p {
+  min-width: 0;
+  margin: 0;
+  color: var(--soft);
+}
+
+.person strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.avatar {
+  flex: none;
+  width: 72px;
+}
+
+.ask {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--tint);
+  font-weight: 900;
+}
+
+.error {
+  margin: 10px 0;
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.card .error {
+  margin: 12px 0 0;
+}

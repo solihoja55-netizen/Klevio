@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/Button';
 import { useLocale } from '@/context/LocaleContext';
 import { BOTS } from '@/lib/chess/bot';
 import styles from './Chess.module.css';
+import { Choice, SIDES } from './Choice';
 
-const SIDES = ['w', 'random', 'b'];
 const MINUTES = [0, 5, 10];
 
 // Что выбрать перед партией: соперника, цвет и время
@@ -56,27 +56,6 @@ export function GameSetup({ mode, party: { settings, changeSettings, start } }) 
         onChange={(minutes) => changeSettings({ minutes })}
       />
       <Button onClick={start}>{t.play}</Button>
-    </div>
-  );
-}
-
-function Choice({ title, items, value, onChange }) {
-  return (
-    <div className={styles.choice} role="group" aria-label={title}>
-      <h3>{title}</h3>
-      <div className={styles.options}>
-        {items.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            className={styles.option}
-            aria-pressed={item.value === value}
-            onClick={() => onChange(item.value)}
-          >
-            {item.text}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

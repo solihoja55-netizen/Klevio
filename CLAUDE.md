@@ -68,7 +68,8 @@ klevio/
         │   │   └── courses/[id]/page.js     # kurs va birinchi darslar
         │   ├── (cabinet)/                   # o'quvchi kabineti: menyu chapda, telefonda pastda
         │   │   ├── learn/page.js            # darslar zinasi
-        │   │   ├── learn/chess/page.js      # «Шахматы»: reyting, tarix; ?tab=bot|friend|puzzles|daily
+        │   │   ├── learn/chess/page.js      # «Шахматы»: reyting, tarix; ?tab=bot|online|friend|puzzles|daily
+        │   │   ├── learn/chess/play/[code]/page.js # do'st bilan partiya: taklif va o'yin, havola ham shu
         │   │   ├── learn/…/page.js          # words, review, tasks, homework, achievements, league, top, shop, favorites, notes, profile
         │   │   ├── lessons/[id]/page.js     # dars
         │   │   ├── lessons/[id]/practice/page.js # «Ещё задачи»: masala trenajyori
@@ -94,7 +95,7 @@ klevio/
         │   ├── chess/         # PlayBoard: yuriladigan taxta (bosish va sudrash, kursda ham, masalada ham, o'yinda ham shu), ChessPiece: o'z SVG donalarimiz, PromotionDialog
         │   ├── character/     # Character: 10 qahramon, holatlari va buyumlari. UserAvatar: ramka, fon, nishon bilan
         │   ├── admin/         # admin paneli sahifalari, ConfirmDialog, grafiklar
-        │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — «Шахматы» sahifasi: o'yin, masalalar, partiyalar tarixi. review/ — so'zlarni takrorlash
+        │   ├── cabinet/       # kabinet menyusi va sahifalari. chess/ — «Шахматы» sahifasi: o'yin, masalalar, partiyalar tarixi, match/ — havola orqali do'st bilan partiya. review/ — so'zlarni takrorlash
         │   ├── achievements/  # yutuqlar: AchievementBadge (SVG nishon, rasmlari badgeIcons.js da), sahifa, profildagi eng yaxshilari, «Новое достижение!» xabari
         │   ├── league/        # haftalik liga: LeagueIcon (SVG), LeagueBadge (sarlavhada), LeagueView (sahifa), LeagueToggle (profilda)
         │   ├── streak/        # kunlar seriyasi: StreakBadge (sarlavhada), StreakCard (kabinetda)
@@ -145,10 +146,11 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | leagueGroups | week + league + number (unique), week — dushanba sanasi (`2026-12-28`), count, closedAt (`null` — hafta hali hisoblanmagan) |
 | leagueMembers | userId + week (unique), groupId, joinedAt, result (`up \| stay \| down \| hidden`, hafta tugaguncha `null`), place, points, reward, newLeague |
 | chessPuzzles | _id (Lichess raqami), fen, moves (birinchisi raqibniki), rating, themes, isDaily |
-| chessProfiles | userId (unique), rating, best, tried, solved, games, wins, bestLevel, day, solvedToday, paidWinsToday, puzzleId, played, last (oxirgi yurish natijasi) |
+| chessProfiles | userId (unique), rating, best, tried, solved, games, wins, friendGames, friendWins, matchAt, bestLevel, day, solvedToday, paidWinsToday, puzzleId, played, last (oxirgi yurish natijasi) |
 | chessStepSessions | userId + lessonId (unique), step, fen, moves, mistakes, isDone, last (oxirgi to'g'ri yurish javobi) |
 | chessAttempts | userId + puzzleId (unique), isSolved, rating, at |
-| chessGames | userId + gameId (unique), level (1–5), color, moves, outcome (`win \| loss \| draw`), reason, diamonds, at |
+| chessGames | userId + gameId (unique), level (1–5, odam bilan `null`), opponentId (kompyuter bilan `null`), color, moves, outcome (`win \| loss \| draw`), reason, diamonds, at |
+| chessMatches | code (unique, havolada ham shu), creatorId, side, time (`none \| 10 \| 5 \| 3+2`), status (`waiting \| active \| finished`), inviteUntil, players { w, b }, moves, turnAt, clocks { w, b }, seenAt { w, b }, drawBy, drawMoves { w, b }, result { reason, loser }, finishedAt, rematchBy, nextCode, version, deleteAt (TTL indeks) |
 | notes | userId + lessonId (unique), text |
 | aiMessages | userId, lessonId, question, answer, createdAt |
 | diamondTransactions | userId, amount, reason (daily, test, puzzle, trainer, quest, courseQuest, questBonus, streak, streakFreeze, purchase, admin, review, practice, achievement, league, chess, chessWin), sourceId, comment, key (unique) |
@@ -179,7 +181,13 @@ Kurs qoidalari:
 - O'quvchi uchun shaxmat — darajasiz bitta kurs: `track: chess`, `level: A0` (`onlyStudentCourses`, `courseService.js`). Boshqa shaxmat darajalari bazada qoladi, ularni faqat admin ko'radi.
 - «Шахматы» menyuda hamma uchun alohida punkt (`/learn/chess`, `ChessRoom.js`), shaxmat kursida «Учёба» da faqat darslar. Tugamagan partiya `sessionStorage` da turadi (`hooks/useChessGame.js`), sahifa almashganda yo'qolmaydi.
 - Kompyuter raqib — o'zimizning minimaks (`lib/chess/bot.js`), Web Worker da ishlaydi, server yurish hisoblamaydi. 5 ta daraja: `BOTS`, tartibini o'zgartirma: bazada `level` raqami yoziladi, soni `CHESS_WIN_REWARDS` ga teng bo'lsin. Stockfish olinmagan: GPL. Partiyada 3 ta maslahat.
-- Tugagan partiyani sayt serverga yuboradi, server yurishlarni qayta o'ynab, natijani o'zi aniqlaydi (`chessGameService.js`). Kompyuter yurishlari brauzerdan kelgani uchun ularni tekshirib bo'lmaydi, aldashdan kunlik chegara saqlaydi: mot uchun olmos kuniga 3 marta. Oxirgi 20 partiya saqlanadi. Ikki kishilik o'yin saqlanmaydi va olmos bermaydi.
+- Tugagan partiyani sayt serverga yuboradi, server yurishlarni qayta o'ynab, natijani o'zi aniqlaydi (`chessGameService.js`). Kompyuter yurishlari brauzerdan kelgani uchun ularni tekshirib bo'lmaydi, aldashdan kunlik chegara saqlaydi: mot uchun olmos kuniga 3 marta. Oxirgi 20 partiya saqlanadi. Bitta ekrandagi ikki kishilik o'yin saqlanmaydi va olmos bermaydi.
+- Do'st bilan partiya (`chessMatchService.js`, qoidalari bazasiz `utils/chessMatch.js` da, sonlar `config/chess.js` da `MATCH_…`): yurish, soat va natijani faqat server hisoblaydi, har bir o'zgarish bitta tranzaksiyada. Chat va xabar yo'q va qo'shilmaydi: saytda bolalar bor. Raqibda faqat ism, avatar va shaxmat reytingi ko'rinadi (`showPlayer`).
+- Aloqa — so'rov yuborish (`hooks/useMatch.js`): soatli partiyada har soniyada, soatsizda 2 soniyada, uzoq kutganda va fonda kamroq. WebSocket olinmagan: brauzer so'rovlari Vercel proksisidan o'tadi, u WebSocket'ni o'tkazmaydi. `version` o'zgarmagan bo'lsa, javob qisqa. Limiti alohida: `matchLimiter`, 15 daqiqada 2500, umumiy 300 ga kirmaydi.
+- Yurish javobsiz qolsa, sayt uni qayta yuboradi. Bu POST uchun yagona istisno: `played` tufayli server bitta yurishni ikki marta qilmaydi.
+- Soat birinchi ikki yurishdan keyin yuradi, har yurishning birinchi soniyasi bepul (`MATCH_FREE_MS`). Vaqt tugaganini keyingi so'rov aniqlaydi, cron kerak emas. Raqibda faqat shoh qolgan bo'lsa, bu durang. Raqib 3 daqiqa yo'q bo'lsa (soatsizda 24 soat yurmasa), g'alabani olsa bo'ladi.
+- Odam bilan partiya uchun olmos, reyting, seriya, liga, topshiriq va yutuq yo'q: ikkinchi akkaunt bilan aldash mumkin bo'lardi. Faqat `friendGames` va `friendWins`. Liga `chessGames` da `opponentId: null` ni sanaydi.
+- Taklif 24 soat yashaydi, ochiq taklif ko'pi bilan 10 ta, boshlangan partiya 20 ta. Taklif havolasidan kelgan mehmon kurs tanlamasdan ro'yxatdan o'tadi va partiyaga qaytadi (`isMatchPath`, `lib/safePath.js`).
 - Shaxmat masalalari (`chessPuzzleService.js`): reyting Elo bo'yicha (`utils/chessRating.js`), 800 dan boshlanadi, masala shu reytingga yaqin tanlanadi va takrorlanmaydi. Har bir yurishni server tekshiradi, yechim faqat oxirida boradi. Birinchi xato masalani tugatadi. Boshqa mot ham to'g'ri. `played` — taxtadagi yurishlar soni, takroriy so'rov `last` dagi javobni oladi.
 - Har 5 ta yechilgan shaxmat masalasi: 3 olmos (kuniga 3 marta) va seriya kuni. `chess` topshirig'i faqat masala yechib ko'rgan yoki shaxmat kursi bor o'quvchiga beriladi. Hamma sonlar `config/chess.js` da.
 - `npm run import-puzzles`: masalalarni `content/chess-puzzles.csv` dan yuklaydi, `--yes` siz faqat reja, hech narsani o'chirmaydi. Masalalar yuklanmagan bo'lsa, sayt ishlaydi, faqat masalalar va kun masalasi ko'rinmaydi. Yangi mavzu qo'shilsa: `CHESS_THEMES` va hamma lug'atda `chess.themes`.
@@ -349,6 +357,11 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | POST /chess/puzzle | kirgan: joriy masala yoki yangisi |
 | POST /chess/puzzle/move | kirgan, `{ puzzleId, played, from, to, promotion }` |
 | GET, POST /chess/games | kirgan: oxirgi 20 partiya; `{ gameId, level, color, moves, stopped }` — tugagan partiyani saqlash |
+| GET, POST /chess/matches | kirgan: partiyalarim va taklif yaratish, `{ side, time }` |
+| GET /chess/matches/:code?version= | taklifni har bir kirgan ko'radi, partiyani faqat ikki o'yinchi |
+| POST /chess/matches/:code/accept, DELETE /chess/matches/:code | kirgan: taklifni qabul qilish; o'z taklifini bekor qilish, javob 204 |
+| POST /chess/matches/:code/move | o'yinchi, `{ played, from, to, promotion }` |
+| POST /chess/matches/:code/action | o'yinchi, `{ action }`: `resign`, `offerDraw`, `acceptDraw`, `declineDraw`, `claim`, `rematch` |
 | POST /rewards/streak/freeze?tz= | kirgan, `{ requestId }`: muzlatish sotib olish |
 | GET /rewards/trainers | kirgan, rekordlar va bugun qolgan mukofotlar |
 | POST /rewards/trainers/start | kirgan, `{ trainer }` → `{ sessionId }` |
@@ -381,7 +394,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 - Parolni tiklash (`passwordResetService.js`): havola 30 daqiqa va bir marta ishlaydi, bazada faqat xeshi. Server xatni kutmaydi va pochta bor-yo'qligini aytmaydi. Yangi paroldan keyin barcha refresh-tokenlar o'chadi, eski access-token ham ishlamaydi: tokendagi `pv` `passwordChangedAt` ga teng bo'lishi shart.
 - Xatlar (`mailService.js`): Brevo HTTPS API, SMTP emas (bepul Render uni yopadi). Kalit yo'q bo'lsa: kompyuterda xat konsolga chiqadi, Render'da yuborilmaydi, jurnalga kod va havola yozilmaydi. Xatda o'quvchi ismi yo'q: aks holda begona pochtaga istalgan matnni yuborish mumkin bo'lardi.
 - `npm run delete-unconfirmed`: 7 kun tasdiqlanmagan va hech narsa o'qimagan `user` larni o'chiradi, `--yes` siz faqat reja.
-- Brauzer `/api` ga Vercel domeni orqali murojaat qiladi, Next.js so'rovni Express'ga uzatadi (`Set-Cookie` o'zgarmaydi). Foydalanuvchi IP'si faqat Vercel qo'ygan sarlavhadan olinadi. Backend 5 soniya javob bermasa, «Сервер просыпается, подождите» chiqadi. GET o'zi qaytariladi, POST hech qachon. Express'da `trust proxy` hostingga mos sozlanadi.
+- Brauzer `/api` ga Vercel domeni orqali murojaat qiladi, Next.js so'rovni Express'ga uzatadi (`Set-Cookie` o'zgarmaydi). Foydalanuvchi IP'si faqat Vercel qo'ygan sarlavhadan olinadi. Backend 5 soniya javob bermasa, «Сервер просыпается, подождите» chiqadi. GET o'zi qaytariladi, POST hech qachon (istisno: do'st bilan partiyadagi yurish). Express'da `trust proxy` hostingga mos sozlanadi.
 - Har bir body, params va query Zod bilan tekshiriladi. Mongoose'da `sanitizeFilter` yoqiladi.
 - Rol va egalik backendda tekshiriladi. Frontenddagi tekshiruv yetarli emas.
 - helmet, CORS (faqat frontend manzili), rate limit butun API uchun (kirish, ro'yxatdan o'tish va AI uchun qattiqroq).

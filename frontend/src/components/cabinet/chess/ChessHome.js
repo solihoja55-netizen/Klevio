@@ -7,6 +7,7 @@ import { isChess } from '@/lib/chess/isChess';
 import { PageState } from '../PageState';
 import styles from './ChessHome.module.css';
 import { GameHistory } from './GameHistory';
+import { MatchList } from './match/MatchList';
 
 // Главная страница шахмат: рейтинг, куда пойти играть, статистика и последние партии
 export function ChessHome() {
@@ -33,6 +34,10 @@ function Overview({ data }) {
     { name: t.stats.accuracy, value: data.accuracy === null ? '—' : formatPercent(data.accuracy) },
     { name: t.stats.best, value: formatNumber(data.best) },
     { name: t.stats.wins, value: `${formatNumber(data.wins)} / ${formatNumber(data.games)}` },
+    {
+      name: t.match.wins,
+      value: `${formatNumber(data.friendWins)} / ${formatNumber(data.friendGames)}`,
+    },
   ];
   return (
     <div className={styles.page}>
@@ -52,6 +57,7 @@ function Overview({ data }) {
           {t.course}
         </Button>
         <Button href="/learn/chess?tab=bot">{t.playBot}</Button>
+        <Button href="/learn/chess?tab=online">{t.match.play}</Button>
         {data.hasPuzzles && <Button href="/learn/chess?tab=puzzles">{room.titles.puzzles}</Button>}
         {puzzle && !puzzle.isDone && (
           <Button variant="plain" href="/learn/chess?tab=daily">
@@ -63,6 +69,8 @@ function Overview({ data }) {
         </Button>
       </div>
       <p className={styles.soft}>{fill(t.winsLeft, { count: formatNumber(data.paidWinsLeft) })}</p>
+
+      <MatchList />
 
       <h2>{t.stats.title}</h2>
       <dl className={styles.stats}>
