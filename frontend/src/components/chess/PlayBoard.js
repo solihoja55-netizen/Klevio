@@ -8,14 +8,18 @@ const DRAG_FROM = 6; // на сколько пикселей сдвинуть п
 // Доска, на которой ходят: нажатием на фигуру и поле или перетаскиванием.
 // chess — позиция, color — чьи фигуры можно двигать, null — никакие,
 // lastMove — прошлый ход { from, to }, hinted — поля подсказки.
+// circles, arrow, moving — как у ChessBoard.
 // onMove({ from, to, promotion }) — ход по правилам,
-// onNote(name) — что произошло: start, selected, notYours или illegal,
+// onNote(name, move) — что произошло: start, selected, notYours или illegal (тогда есть и ход),
 // onBlocked — нажали, когда ходить нельзя
 export function PlayBoard({
   chess,
   color,
   lastMove,
   hinted,
+  circles,
+  arrow,
+  moving,
   isFlipped,
   onMove,
   onNote = () => {},
@@ -41,7 +45,7 @@ export function PlayBoard({
     const found = chess.moves({ square: from, verbose: true }).find((move) => move.to === to);
     setChoice(null);
     if (!found) {
-      onNote('illegal');
+      onNote('illegal', { from, to });
     } else if (found.promotion) {
       setPromotion({ from, to });
     } else {
@@ -121,6 +125,9 @@ export function PlayBoard({
         last={lastMove ? [lastMove.from, lastMove.to] : []}
         targets={targets.map(({ to }) => to)}
         hinted={hinted}
+        circles={circles}
+        arrow={arrow}
+        moving={moving}
         checked={getKingInCheck(chess)}
         movable={canMove ? color : null}
         onSquare={handleSquare}

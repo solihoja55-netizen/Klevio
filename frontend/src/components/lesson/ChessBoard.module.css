@@ -3,11 +3,15 @@
   margin-top: var(--board-gap, 24px);
 }
 
+/* Слева и снизу рамка шире: там буквы и цифры, фигуры их не закрывают */
 .board {
+  position: relative;
+  isolation: isolate; /* фигуры и стрелка не вылезут поверх шапки сайта */
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   overflow: hidden;
-  border: 6px solid #6a3fd0;
+  padding: 6px 6px 20px 20px;
+  background: #6a3fd0;
   border-radius: 14px;
 }
 
@@ -20,7 +24,8 @@
 }
 
 .square svg {
-  position: relative; /* фигура выше точек и рамок */
+  position: relative; /* фигура выше точек, рамок и стрелки */
+  z-index: 3;
   width: 88%;
   pointer-events: none;
 }
@@ -90,21 +95,91 @@ button.square:focus-visible {
 .rank,
 .file {
   position: absolute;
-  color: #16294d;
-  font-size: 11px;
+  color: #fff;
+  font-size: 13px;
   font-style: normal;
   font-weight: 700;
   line-height: 1;
 }
 
 .rank {
-  top: 2px;
-  left: 3px;
+  top: 50%;
+  left: -14px;
+  transform: translateY(-50%);
 }
 
 .file {
-  right: 3px;
-  bottom: 2px;
+  bottom: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Цель шага: кружок мягко мигает. Зелёный с белым виден на любом поле */
+.circle::before {
+  position: absolute;
+  z-index: 1;
+  inset: 3%;
+  border: 4px solid #1f9d57;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff;
+  pointer-events: none;
+  content: '';
+}
+
+.arrow {
+  position: absolute;
+  z-index: 2;
+  inset: 6px 6px 20px 20px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.arrow polyline {
+  fill: none;
+  stroke: #1f9d57;
+  stroke-width: 0.16;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.arrow path {
+  fill: #1f9d57;
+}
+
+/* Фигура едет со своего старого поля */
+.moving {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none; /* едет над чужими полями и не должна ловить нажатия */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moving {
+    animation: move 0.9s ease-in-out;
+  }
+
+  .circle::before {
+    animation: pulse 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes move {
+  from {
+    translate: var(--from);
+  }
+
+  60% {
+    translate: var(--middle);
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
 }
 
 .turn {

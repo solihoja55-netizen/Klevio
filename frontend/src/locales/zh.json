@@ -908,12 +908,19 @@
     },
     "boardSteps": {
       "title": "在棋盘上",
-      "position": "第 {number} 题，共 {total} 题",
-      "wrong": "不是这步棋。棋子已放回原位，请再试一次。",
-      "shown": "请看绿色格子：这样走。",
+      "position": "第 {number} 步，共 {total} 步",
+      "kinds": {
+        "watch": "看一看",
+        "play": "轮到你了",
+        "quiz": "考考自己"
+      },
       "solved": "正确！",
-      "next": "下一题",
-      "done": "棋盘上的题目全部完成！",
+      "wrong": "再试一次",
+      "shown": "按箭头所示走棋。",
+      "shownAnswer": "正确答案是绿色的，请选它。",
+      "next": "下一步",
+      "replay": "再看一遍",
+      "done": "所有步骤都完成了！",
       "again": "再做一遍"
     },
     "homework": {
@@ -1120,7 +1127,9 @@
     "diamondCount": {
       "other": "{count}颗钻石"
     },
-    "progress": "已回答：{done}/{total}"
+    "progress": "已回答：{done}/{total}",
+    "onBoard": "请点击带圆圈的格子。",
+    "onFreeBoard": "请在棋盘上选择一个格子。"
   },
   "result": {
     "pageTitle": "测验结果",

@@ -7,6 +7,7 @@ import { useLocale } from '@/context/LocaleContext';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { api } from '@/lib/api';
 import { ChessSteps } from './chess/ChessSteps';
+import { StepLesson } from './chess/StepLesson';
 import { ChessBoard } from './ChessBoard';
 import { ContentLanguage, getContentLang } from './ContentLanguage';
 import { FavoriteButton } from './FavoriteButton';
@@ -30,6 +31,7 @@ export function LessonContent({ initialLesson, userId }) {
 
   const { course } = lesson;
   const index = course.lessons.findIndex(({ _id }) => _id === lesson._id);
+  const isStepLesson = Boolean(lesson.board) && !lesson.visual; // урок шахмат лентой шагов
   const position = fill(t.position, { number: index + 1, total: course.lessons.length });
 
   // Урок могли открыть по ссылке из другого курса: меню показывает курс этого урока
@@ -53,14 +55,20 @@ export function LessonContent({ initialLesson, userId }) {
 
   return (
     <>
-      {lesson.visual ? (
+      {isStepLesson && (
+        <StepLesson lesson={lesson} position={position} onBoardDone={handleBoardDone} />
+      )}
+      {!isStepLesson && lesson.visual && (
         <VisualLesson lesson={lesson} position={position} onBoardDone={handleBoardDone} />
-      ) : (
+      )}
+      {!isStepLesson && !lesson.visual && (
         <PlainLesson lesson={lesson} position={position} onBoardDone={handleBoardDone} />
       )}
-      <Section>
-        <NoteEditor lessonId={lesson._id} userId={userId} />
-      </Section>
+      {!isStepLesson && (
+        <Section>
+          <NoteEditor lessonId={lesson._id} userId={userId} />
+        </Section>
+      )}
       <Section>
         <LessonFinish
           test={lesson.test}
@@ -73,6 +81,11 @@ export function LessonContent({ initialLesson, userId }) {
           <Homework assignments={lesson.assignments} hasTest={Boolean(lesson.test)} />
         )}
       </Section>
+      {isStepLesson && (
+        <Section>
+          <NoteEditor lessonId={lesson._id} userId={userId} />
+        </Section>
+      )}
       <Section>
         {/* Следующий урок сервер откроет, только когда пройден этот */}
         <LessonNav

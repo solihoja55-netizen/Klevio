@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "En el tablero",
-      "position": "Ejercicio {number} de {total}",
-      "wrong": "Esa no es la jugada. La pieza ha vuelto, inténtalo otra vez.",
-      "shown": "Mira las casillas verdes: mueve así.",
+      "position": "Paso {number} de {total}",
+      "kinds": {
+        "watch": "Mira",
+        "play": "Ahora tú",
+        "quiz": "Ponte a prueba"
+      },
       "solved": "¡Correcto!",
-      "next": "Siguiente ejercicio",
-      "done": "¡Todos los ejercicios del tablero están resueltos!",
-      "again": "Resolver otra vez"
+      "wrong": "Inténtalo otra vez",
+      "shown": "Mueve como indica la flecha.",
+      "shownAnswer": "La respuesta correcta está en verde. Elígela.",
+      "next": "Siguiente",
+      "replay": "Ver otra vez",
+      "done": "¡Has completado todos los pasos!",
+      "again": "Repetir los pasos"
     },
     "homework": {
       "title": "Deberes",
@@ -1124,7 +1131,9 @@
       "one": "{count} diamante",
       "other": "{count} diamantes"
     },
-    "progress": "Respondidas: {done} de {total}"
+    "progress": "Respondidas: {done} de {total}",
+    "onBoard": "Toca una casilla con círculo.",
+    "onFreeBoard": "Elige una casilla del tablero."
   },
   "result": {
     "pageTitle": "Resultado del test",

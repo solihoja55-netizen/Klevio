@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "Sulla scacchiera",
-      "position": "Esercizio {number} di {total}",
-      "wrong": "Non è la mossa giusta. Il pezzo è tornato al suo posto, riprovi.",
-      "shown": "Guardi le case verdi: muova così.",
+      "position": "Passo {number} di {total}",
+      "kinds": {
+        "watch": "Guarda",
+        "play": "Ora tocca a te",
+        "quiz": "Mettiti alla prova"
+      },
       "solved": "Giusto!",
-      "next": "Esercizio successivo",
-      "done": "Tutti gli esercizi sulla scacchiera sono risolti!",
-      "again": "Risolvi di nuovo"
+      "wrong": "Prova ancora",
+      "shown": "Muovi come indica la freccia.",
+      "shownAnswer": "La risposta giusta è in verde. Sceglila.",
+      "next": "Avanti",
+      "replay": "Mostra di nuovo",
+      "done": "Hai completato tutti i passi!",
+      "again": "Ripeti i passi"
     },
     "homework": {
       "title": "Compiti",
@@ -1124,7 +1131,9 @@
       "one": "{count} diamante",
       "other": "{count} diamanti"
     },
-    "progress": "Risposte: {done} di {total}"
+    "progress": "Risposte: {done} di {total}",
+    "onBoard": "Tocca una casella cerchiata.",
+    "onFreeBoard": "Scegli una casella sulla scacchiera."
   },
   "result": {
     "pageTitle": "Risultato del test",

@@ -49,3 +49,28 @@ export function getCaptured(chess, color) {
 export function getKingInCheck(chess) {
   return chess.isCheck() ? chess.findPiece({ type: 'k', color: chess.turn() })[0] : null;
 }
+
+// Ход в показе «Смотри»: ходит та сторона, чья фигура стоит на поле, даже если очередь не её
+function giveTurn(fen, square) {
+  const { color } = new Chess(fen).get(square);
+  const parts = fen.split(' ');
+  if (parts[1] === color) {
+    return new Chess(fen);
+  }
+  parts[1] = color;
+  parts[3] = '-';
+  return new Chess(parts.join(' '));
+}
+
+export function moveAnyone(fen, move) {
+  const chess = giveTurn(fen, move.from);
+  chess.move(move);
+  return chess.fen();
+}
+
+// Все поля, куда может пойти фигура с этого поля
+export function getMovesFrom(fen, square) {
+  return giveTurn(fen, square)
+    .moves({ square, verbose: true })
+    .map(({ to }) => to);
+}

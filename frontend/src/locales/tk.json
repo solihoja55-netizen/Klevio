@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "Tagtada",
-      "position": "Ýumuş {number} / {total}",
-      "wrong": "Bu göçüm däl. Figura ýerine gaýtdy, ýene synanyşyň.",
-      "shown": "Ýaşyl öýjüklere serediň: şeýle göçüň.",
+      "position": "{number}-nji ädim, jemi {total}",
+      "kinds": {
+        "watch": "Seret",
+        "play": "Indi sen",
+        "quiz": "Özüňi barla"
+      },
       "solved": "Dogry!",
-      "next": "Indiki ýumuş",
-      "done": "Tagtadaky ähli ýumuşlar çözüldi!",
-      "again": "Ýene çözmek"
+      "wrong": "Ýene synanyş",
+      "shown": "Peýkamyň görkezişi ýaly göç.",
+      "shownAnswer": "Dogry jogap ýaşyl reňkde. Şony saýla.",
+      "next": "Indiki",
+      "replay": "Ýene görkez",
+      "done": "Ähli ädimler geçildi!",
+      "again": "Täzeden geç"
     },
     "homework": {
       "title": "Öý işi",
@@ -1124,7 +1131,9 @@
       "one": "{count} almaz",
       "other": "{count} almaz"
     },
-    "progress": "Jogap berildi: {done} / {total}"
+    "progress": "Jogap berildi: {done} / {total}",
+    "onBoard": "Tegelekdäki öýjüge basyň.",
+    "onFreeBoard": "Tagtadan öýjük saýlaň."
   },
   "result": {
     "pageTitle": "Testiň netijesi",

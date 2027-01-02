@@ -911,12 +911,19 @@
     },
     "boardSteps": {
       "title": "Sur l’échiquier",
-      "position": "Exercice {number} sur {total}",
-      "wrong": "Ce n’est pas le bon coup. La pièce est revenue, réessayez.",
-      "shown": "Regardez les cases vertes : jouez ainsi.",
-      "solved": "Exact !",
-      "next": "Exercice suivant",
-      "done": "Tous les exercices sur l’échiquier sont résolus !",
+      "position": "Étape {number} sur {total}",
+      "kinds": {
+        "watch": "Regarde",
+        "play": "À toi",
+        "quiz": "Teste-toi"
+      },
+      "solved": "Bravo !",
+      "wrong": "Essaie encore",
+      "shown": "Joue comme le montre la flèche.",
+      "shownAnswer": "La bonne réponse est en vert. Choisis-la.",
+      "next": "Suivant",
+      "replay": "Revoir",
+      "done": "Toutes les étapes sont terminées !",
       "again": "Recommencer"
     },
     "homework": {
@@ -1124,7 +1131,9 @@
       "one": "{count} diamant",
       "other": "{count} diamants"
     },
-    "progress": "Réponses : {done} sur {total}"
+    "progress": "Réponses : {done} sur {total}",
+    "onBoard": "Touchez une case entourée.",
+    "onFreeBoard": "Choisissez une case de l’échiquier."
   },
   "result": {
     "pageTitle": "Résultat du test",

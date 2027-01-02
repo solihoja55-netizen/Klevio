@@ -36,6 +36,16 @@ export const stepMoveSchema = z.object(
   NOT_JSON,
 );
 
+// «Дальше» или ответ на вопрос шага
+export const stepAnswerSchema = z.object(
+  {
+    step: z.int('Укажите номер шага').min(0).max(50),
+    option: z.int().min(0).max(10).optional(),
+    square: square.optional(),
+  },
+  NOT_JSON,
+);
+
 export const openStepsSchema = z.object({ isRestart: z.boolean().default(false) }, NOT_JSON);
 
 export const gameSchema = z.object(

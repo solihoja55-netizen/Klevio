@@ -914,13 +914,20 @@
     },
     "boardSteps": {
       "title": "Na szachownicy",
-      "position": "Zadanie {number} z {total}",
-      "wrong": "To nie ten ruch. Figura wróciła na miejsce, spróbuj jeszcze raz.",
-      "shown": "Spójrz na zielone pola: zagraj tak.",
+      "position": "Krok {number} z {total}",
+      "kinds": {
+        "watch": "Patrz",
+        "play": "Teraz ty",
+        "quiz": "Sprawdź się"
+      },
       "solved": "Dobrze!",
-      "next": "Następne zadanie",
-      "done": "Wszystkie zadania na szachownicy rozwiązane!",
-      "again": "Rozwiąż jeszcze raz"
+      "wrong": "Spróbuj jeszcze raz",
+      "shown": "Zagraj tak, jak pokazuje strzałka.",
+      "shownAnswer": "Dobra odpowiedź jest zielona. Wybierz ją.",
+      "next": "Dalej",
+      "replay": "Pokaż jeszcze raz",
+      "done": "Wszystkie kroki ukończone!",
+      "again": "Przejdź jeszcze raz"
     },
     "homework": {
       "title": "Praca domowa",
@@ -1128,7 +1135,9 @@
       "few": "{count} diamenty",
       "many": "{count} diamentów"
     },
-    "progress": "Odpowiedzi: {done} z {total}"
+    "progress": "Odpowiedzi: {done} z {total}",
+    "onBoard": "Dotknij pola w kółku.",
+    "onFreeBoard": "Wybierz pole na szachownicy."
   },
   "result": {
     "pageTitle": "Wynik testu",

@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "No tabuleiro",
-      "position": "Exercício {number} de {total}",
-      "wrong": "Não é esse o lance. A peça voltou, tente outra vez.",
-      "shown": "Veja as casas verdes: jogue assim.",
+      "position": "Passo {number} de {total}",
+      "kinds": {
+        "watch": "Veja",
+        "play": "Agora é você",
+        "quiz": "Teste-se"
+      },
       "solved": "Certo!",
-      "next": "Próximo exercício",
-      "done": "Todos os exercícios do tabuleiro foram resolvidos!",
-      "again": "Resolver de novo"
+      "wrong": "Tente de novo",
+      "shown": "Jogue como a seta mostra.",
+      "shownAnswer": "A resposta certa está em verde. Escolha-a.",
+      "next": "Próximo",
+      "replay": "Mostrar de novo",
+      "done": "Todos os passos foram concluídos!",
+      "again": "Fazer de novo"
     },
     "homework": {
       "title": "Lição de casa",
@@ -1124,7 +1131,9 @@
       "one": "{count} diamante",
       "other": "{count} diamantes"
     },
-    "progress": "Respondidas: {done} de {total}"
+    "progress": "Respondidas: {done} de {total}",
+    "onBoard": "Toque em uma casa com círculo.",
+    "onFreeBoard": "Escolha uma casa do tabuleiro."
   },
   "result": {
     "pageTitle": "Resultado do teste",

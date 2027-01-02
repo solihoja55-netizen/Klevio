@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "Auf dem Brett",
-      "position": "Aufgabe {number} von {total}",
-      "wrong": "Das ist nicht der richtige Zug. Die Figur steht wieder auf ihrem Platz, versuchen Sie es noch einmal.",
-      "shown": "Achten Sie auf die grünen Felder: So geht der Zug.",
+      "position": "Schritt {number} von {total}",
+      "kinds": {
+        "watch": "Schau zu",
+        "play": "Jetzt du",
+        "quiz": "Teste dich"
+      },
       "solved": "Richtig!",
-      "next": "Nächste Aufgabe",
-      "done": "Alle Aufgaben auf dem Brett sind gelöst!",
-      "again": "Noch einmal lösen"
+      "wrong": "Versuch es noch einmal",
+      "shown": "Zieh so, wie der Pfeil es zeigt.",
+      "shownAnswer": "Die richtige Antwort ist grün. Wähle sie aus.",
+      "next": "Weiter",
+      "replay": "Noch einmal zeigen",
+      "done": "Alle Schritte sind geschafft!",
+      "again": "Noch einmal durchgehen"
     },
     "homework": {
       "title": "Hausaufgabe",
@@ -1124,7 +1131,9 @@
       "one": "{count} Diamant",
       "other": "{count} Diamanten"
     },
-    "progress": "Beantwortet: {done} von {total}"
+    "progress": "Beantwortet: {done} von {total}",
+    "onBoard": "Tippen Sie auf ein eingekreistes Feld.",
+    "onFreeBoard": "Wählen Sie ein Feld auf dem Brett."
   },
   "result": {
     "pageTitle": "Testergebnis",

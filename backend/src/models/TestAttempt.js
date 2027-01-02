@@ -13,6 +13,7 @@ const translationSchema = new Schema(
 const questionSchema = new Schema({
   text: { type: String, required: true },
   fen: String, // доска к вопросу, только в шахматах
+  isFree: Boolean, // контрольная по шахматам: варианты не видны, ученик сам выбирает поле доски
   options: { type: [String], required: true },
   correct: { type: Number, required: true }, // номер в перемешанном списке options
   explanation: { type: String, default: '' },
@@ -23,7 +24,8 @@ const questionSchema = new Schema({
 const answerSchema = new Schema(
   {
     questionId: { type: Schema.Types.ObjectId, required: true },
-    option: { type: Number, required: true },
+    option: { type: Number, required: true }, // -1: выбрал поле, которого нет среди вариантов
+    square: String, // выбранное поле, только у isFree
     isCorrect: { type: Boolean, required: true },
   },
   { _id: false },

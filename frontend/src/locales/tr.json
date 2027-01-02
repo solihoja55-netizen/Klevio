@@ -911,13 +911,20 @@
     },
     "boardSteps": {
       "title": "Tahtada",
-      "position": "Görev {number} / {total}",
-      "wrong": "Doğru hamle bu değil. Taş yerine döndü, tekrar deneyin.",
-      "shown": "Yeşil karelere bakın: böyle oynayın.",
+      "position": "Adım {number} / {total}",
+      "kinds": {
+        "watch": "İzle",
+        "play": "Şimdi sen",
+        "quiz": "Kendini dene"
+      },
       "solved": "Doğru!",
-      "next": "Sonraki görev",
-      "done": "Tahtadaki tüm görevler çözüldü!",
-      "again": "Yeniden çöz"
+      "wrong": "Tekrar dene",
+      "shown": "Okun gösterdiği gibi oyna.",
+      "shownAnswer": "Doğru cevap yeşil. Onu seç.",
+      "next": "İleri",
+      "replay": "Tekrar göster",
+      "done": "Tüm adımlar tamamlandı!",
+      "again": "Yeniden geç"
     },
     "homework": {
       "title": "Ödev",
@@ -1124,7 +1131,9 @@
       "one": "{count} elmas",
       "other": "{count} elmas"
     },
-    "progress": "Yanıtlanan: {done} / {total}"
+    "progress": "Yanıtlanan: {done} / {total}",
+    "onBoard": "Daire içindeki kareye dokunun.",
+    "onFreeBoard": "Tahtadan bir kare seçin."
   },
   "result": {
     "pageTitle": "Test sonucu",
