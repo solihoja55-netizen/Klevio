@@ -134,7 +134,7 @@ Ro'yxatdan o'tgan odam doim `user` bo'ladi. So'rovda kelgan `role` e'tiborga oli
 | courses | categoryId, title, description, icon, subject, track, level, status, country, flag, startPoints [{ label, lesson }] |
 | lessons | courseId, title, content (Markdown), images, words [{ word, translation, picture }], visual (yoki `null`), chessPosition, practice [mavzu] (majburiy emas), steps [{ fen, goal, task, line [{ moves, reply }], hint, explanation }] (faqat shaxmatda), section (bo'lim nomi, majburiy emas), order, version, isArchived, importHash |
 | tests | lessonId (unique), timeLimit (soniya), questions [{ text, fen (majburiy emas: savoldagi taxta), options, correct, explanation }] |
-| testAttempts | userId, testId, lessonId, courseId, questions (nusxa), answers, mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
+| testAttempts | userId, testId, lessonId, courseId, questions (nusxa, `isFree` ham), answers [{ questionId, option, square, isCorrect }], mistakes, lives, diamonds, diamondsAdded, status, startedAt, expiresAt, finishedAt |
 | assignments | lessonId, title, description, maxScore |
 | submissions | assignmentId + userId (unique), text, url, status, score, feedback, version |
 | progress | userId + courseId (unique), completedLessons, startLesson (yoki `null`), startedAt, removedAt (yoki `null`) |
@@ -193,7 +193,8 @@ Kurs qoidalari:
 - `npm run import-puzzles`: masalalarni `content/chess-puzzles.csv` dan yuklaydi, `--yes` siz faqat reja, hech narsani o'chirmaydi. Masalalar yuklanmagan bo'lsa, sayt ishlaydi, faqat masalalar va kun masalasi ko'rinmaydi. Yangi mavzu qo'shilsa: `CHESS_THEMES` va hamma lug'atda `chess.themes`.
 - Shaxmat kursi (`content/chess-a0.json`) — oddiy kurs: progress, olmos, seriya, topshiriqlar va so'z takrorlash o'zi ishlaydi. Yangisi — dars kichik qadamlar lentasi (`lessons.steps`, `chessStepService.js`, qoidalari bazasiz `utils/chessSteps.js` da). `line` — navbatma-navbat yurishlar: `moves` — hamma to'g'ri yurishlar, `reply` — raqib javobi (oxirgisida yo'q). `goal` — maqsad turi (`STEP_GOALS`), fayl yuklanayotganda shu bo'yicha tekshiriladi: yurish qoidaga mosmi, mot haqiqatan motmi. Xatosi bor fayl yuklanmaydi.
 - Qadam turi `kind` da: `watch` («Смотри»: taxta `moves` yurishlarini o'zi ko'rsatadi yoki `show` maydonidagi dona yura oladigan kataklarni), `quiz` («Проверь себя»: `options` + `correct` yoki taxtadagi `squares`; `from` bo'lsa, `squares` shu donaning hamma yurishlari), `kind` yo'q — «Теперь ты» (yurish topshirig'i). `marks` — doiradagi kataklar. `goal` li qadam maydonlari tartibini o'zgartirma: `importHash` shunga bog'liq.
-- Shaxmat darsida `visual: null`: nazariya kartochkasi yo'q, hammasini qadamlar tushuntiradi (`StepLesson.js`). Matn 8–14 yoshli bolalar uchun: qisqa gap, bitta qadamda bitta fikr, «ты» bilan. 1–17-darslarda shaxmat yozuvi (Кf3) yo'q. Testda 5 ta savol; variantlar katak nomi bo'lsa (`e5`), javob taxtada bosiladi (`Question.js`). Buni `npm run check-chess-lessons` tekshiradi, «мат» va «пат» so'zlari taxtaga mosligini ham.
+- Shaxmat darsida `visual: null`: nazariya kartochkasi yo'q, hammasini qadamlar tushuntiradi (`StepLesson.js`). Matn 8–14 yoshli bolalar uchun: qisqa gap, bitta qadamda bitta fikr, «ты» bilan. 1–17-darslarda shaxmat yozuvi (Кf3) yo'q. Testda 5 ta savol, nazoratda 8 ta, yakuniyda 15 ta (hamma bo'limlardan); variantlar katak nomi bo'lsa (`e5`), javob taxtada bosiladi (`Question.js`). Buni `npm run check-chess-lessons` tekshiradi, «мат» va «пат» so'zlari taxtaga mosligini ham.
+- Nazorat va yakuniy darsda yordam yo'q: `watch`, `quiz` va `marks` yozilmaydi, `hint` brauzerga bormaydi (3-xatodan keyin to'g'ri yurish baribir ko'rsatiladi). Testdagi taxta savolida doirachalar ham yo'q (`isFree`, `attemptService.js`): o'quvchi 64 katakdan istaganini tanlaydi va «Проверить» ni bosadi. Shuning uchun to'g'ri katak taxtada yagona bo'lishi shart.
 - Yurishni faqat server tekshiradi, to'g'ri yurish va tushuntirish brauzerga oldindan bormaydi: `steps` o'quvchi javobida yo'q, faqat `board { total, isDone }`. `mate` da oxirgi yurishda istalgan mot to'g'ri. Xato hech narsani olmaydi, 3-xatodan keyin to'g'ri yurish yoki javob ko'rsatiladi (`CHESS_STEP_MISTAKES`), dona yurmaydigan katakni bosish ham xato. Dars fayli o'zgarib, qadam mos kelmay qolsa, o'quvchi birinchi qadamdan boshlaydi, ochilgan test ochiq qoladi. Qaysi topshiriqda to'xtagani bazada, takroriy so'rov `last` dagi javobni oladi.
 - Dars testi taxta topshiriqlaridan keyin ochiladi: 409 `CHESS_STEPS_FIRST`. O'tilgan dars testini ularsiz ham qayta topshirsa bo'ladi.
 - `lessons.section` — bo'lim nomi: `startPoints` bo'sh bo'lsa, darslar yo'li shu bo'yicha bo'linadi (`lib/sections.js`). Shaxmat kursiga `startPoints` yozma: «С какого класса начать?» chiqib qoladi.
@@ -348,7 +349,7 @@ Ro'yxatlar: `{ data, meta }`. `limit`: odatda 12, ko'pi bilan 50. Xatolar: `{ er
 | GET /tests/:id | kursni boshlagan, savollarsiz |
 | POST /tests/:id/attempts | kursni boshlagan |
 | GET /attempts/:id | urinish egasi |
-| POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi |
+| POST /attempts/:id/answer, /attempts/:id/finish | urinish egasi; javob `{ questionId, option }`, `isFree` savolda `{ questionId, square }` |
 | GET /attempts/my?testId=&page=&limit= | kirgan |
 | PUT /assignments/:id/submission | kursni boshlagan |
 | GET /courses/:id/quest?tz= | kursni boshlagan |

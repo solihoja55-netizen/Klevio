@@ -119,7 +119,8 @@ export function TestGame({ initialAttempt, course }) {
     }
   }
 
-  async function handleAnswer(option) {
+  // value: номер варианта, а у вопроса с isFree — поле доски
+  async function handleAnswer(value) {
     // Второй щелчок двойного нажатия по «Начать» или «Следующий вопрос» мог попасть
     // в вариант нового вопроса. Такой щелчок не считаем ответом
     if (isBusy.current || Date.now() - shownAt.current < GUARD_MS) {
@@ -127,10 +128,14 @@ export function TestGame({ initialAttempt, course }) {
     }
     isBusy.current = true;
     setError(null);
-    setChosen(option);
+    setChosen(value);
     try {
-      const { data } = await api('POST', `/attempts/${attempt._id}/answer`, { questionId, option });
-      showAnswer(data.attempt, { option: data.option, isCorrect: data.isCorrect });
+      const { data } = await api('POST', `/attempts/${attempt._id}/answer`, {
+        questionId,
+        ...(question.isFree ? { square: value } : { option: value }),
+      });
+      const { option, square, isCorrect } = data;
+      showAnswer(data.attempt, { option, square, isCorrect });
     } catch (failure) {
       await checkAnswer(failure);
     } finally {

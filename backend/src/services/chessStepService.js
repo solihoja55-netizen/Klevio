@@ -5,6 +5,7 @@ import { fromUci, toUci, tryMove } from '../utils/chessMoves.js';
 import { getStepBoard, isQuizAnswer, isStepMove } from '../utils/chessSteps.js';
 import { isDuplicateKey } from '../utils/isDuplicateKey.js';
 import { runInTransaction } from '../utils/runInTransaction.js';
+import { isControlLesson } from './studyService.js';
 
 function hasSteps(lesson) {
   return Boolean(lesson.steps?.length);
@@ -31,9 +32,10 @@ function goNext(session, { steps }) {
   session.set({ fen: steps[session.step]?.fen ?? null, moves: [], mistakes: 0 });
 }
 
-// Верные ходы и ответы здесь не отправляем
-function showStep(step, moves) {
-  const { kind = 'play', fen, text, task, hint, marks = [] } = step;
+// Верные ходы и ответы здесь не отправляем. В контрольной подсказки нет
+function showStep(step, moves, isControl) {
+  const { kind = 'play', fen, text, task, marks = [] } = step;
+  const hint = isControl ? null : step.hint;
   if (kind === 'watch') {
     return { kind, fen, text, marks, moves: (step.moves ?? []).map(fromUci), show: step.show ?? null };
   }
@@ -52,14 +54,15 @@ function showStep(step, moves) {
 }
 
 // Что видит ученик. Верные ходы и объяснение остаются на сервере. step: null — все шаги решены
-function toResponse(session, { steps }) {
+function toResponse(session, lesson) {
+  const { steps } = lesson;
   const step = steps[session.step];
   const { moves } = session;
   return {
     number: session.step,
     total: steps.length,
     isDone: session.isDone,
-    step: step ? showStep(step, moves) : null,
+    step: step ? showStep(step, moves, isControlLesson(lesson)) : null,
   };
 }
 

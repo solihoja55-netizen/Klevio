@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChessBoard } from '@/components/lesson/ChessBoard';
 import { Button } from '@/components/ui/Button';
 import { OptionButton } from '@/components/ui/OptionButton';
@@ -7,8 +7,44 @@ import { useLocale } from '@/context/LocaleContext';
 import styles from './Question.module.css';
 
 // Варианты — поля доски: отвечают нажатием на кружок, а не кнопкой
-function isSquareQuestion({ fen, options }) {
-  return Boolean(fen) && options.every((option) => /^[a-h][1-8]$/.test(option));
+function isSquareQuestion({ fen, isFree, options }) {
+  return Boolean(fen) && !isFree && options.every((option) => /^[a-h][1-8]$/.test(option));
+}
+
+// Контрольная по шахматам: кружков нет, ученик сам выбирает любое поле.
+// Ответ отправляет кнопка: первым нажатием часто выбирают фигуру, а не поле
+function FreeBoard({ fen, answer, chosen, onAnswer }) {
+  const { ui } = useLocale();
+  const [picked, setPicked] = useState(null);
+  const isOpen = !answer && chosen === null;
+  const square = answer?.square ?? picked;
+  const checkRef = useRef(null);
+
+  useEffect(() => {
+    checkRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [picked]);
+
+  return (
+    <>
+      <div className={`${styles.board} ${styles.freeBoard}`}>
+        <ChessBoard
+          fen={fen}
+          marked={square && !answer ? [square] : []}
+          hinted={answer?.isCorrect ? [square] : []}
+          checked={answer && !answer.isCorrect ? square : undefined}
+          onSquare={({ name }) => isOpen && setPicked(name)}
+        />
+      </div>
+      {isOpen && (
+        <div ref={checkRef} className={styles.free}>
+          <p>{ui.test.onFreeBoard}</p>
+          <Button onClick={() => onAnswer(picked)} disabled={!picked}>
+            {ui.practice.check}
+          </Button>
+        </div>
+      )}
+    </>
+  );
 }
 
 // Один вопрос. chosen: вариант, который проверяет сервер. question.answer: уже проверенный ответ
@@ -26,7 +62,7 @@ export function Question({
   const { ui, fill, plural, getErrorText } = useLocale();
   const t = ui.test;
   const titleRef = useRef(null);
-  const { answer, fen, options } = question;
+  const { answer, fen, isFree, options } = question;
   const isOnBoard = isSquareQuestion(question);
   const isOpen = !answer && chosen === null; // ещё не ответили
 
@@ -48,7 +84,8 @@ export function Question({
       <h1 ref={titleRef} tabIndex={-1} className={styles.title} dir="auto">
         {question.text}
       </h1>
-      {fen && (
+      {isFree && <FreeBoard fen={fen} answer={answer} chosen={chosen} onAnswer={onAnswer} />}
+      {fen && !isFree && (
         <div className={styles.board}>
           <ChessBoard
             fen={fen}
@@ -63,7 +100,7 @@ export function Question({
         </div>
       )}
       {isOnBoard && isOpen && <p>{t.onBoard}</p>}
-      {!isOnBoard && options.map((option, i) => (
+      {!isOnBoard && !isFree && options.map((option, i) => (
         <OptionButton
           key={i}
           state={getState(i)}

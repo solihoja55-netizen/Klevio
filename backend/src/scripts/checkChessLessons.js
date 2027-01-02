@@ -7,7 +7,7 @@ import { playAnyone } from '../utils/chessSteps.js';
 import { readCourseFile } from './lessonFiles.js';
 
 const STEPS = { min: 5, max: 16 };
-const MAX_QUESTIONS = 5;
+const QUESTIONS = { lesson: 5, control: 8, final: 15 };
 const NO_NOTATION = 17; // в первых уроках ученик ещё не знает шахматной записи
 const NOTATION = /[КФЛС][a-h]?[1-8]?x?[a-h][1-8]|[a-h][1-8][–-][a-h][1-8]/;
 
@@ -25,12 +25,22 @@ function findWatchMistake({ fen, text, moves }) {
   return isMate && !chess.isCheckmate() ? 'в тексте мат, а на доске его нет' : null;
 }
 
-function findTextMistakes({ title, visual, steps = [], test }, index) {
+function countQuestions(lesson, index, { length }) {
+  if (index === length - 1) {
+    return QUESTIONS.final;
+  }
+  return isControlLesson(lesson) ? QUESTIONS.control : QUESTIONS.lesson;
+}
+
+function findTextMistakes(lesson, index, lessons) {
+  const { title, visual, steps = [], test } = lesson;
+  const questions = countQuestions(lesson, index, lessons);
   const isNotated = index < NO_NOTATION && NOTATION.test(JSON.stringify([steps, test.questions]));
   return [
     visual && 'осталась старая карточка теории (visual)',
     isNotated && 'шахматная запись в тексте',
-    test.questions.length > MAX_QUESTIONS && `вопросов ${test.questions.length}, нужно не больше ${MAX_QUESTIONS}`,
+    test.questions.length !== questions && `вопросов ${test.questions.length}, нужно ${questions}`,
+    isControlLesson(lesson) && steps.some(({ kind, marks }) => kind || marks) && 'в контрольной показ или кружки',
     ...steps
       .filter(({ kind }) => kind === 'watch')
       .map((step) => {

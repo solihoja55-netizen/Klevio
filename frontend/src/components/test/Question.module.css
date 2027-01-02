@@ -26,6 +26,11 @@
   min-height: 104px;
 }
 
+/* На телефоне снизу меню: кнопка не должна оказаться под ним */
+.feedback button {
+  scroll-margin-bottom: 92px;
+}
+
 .feedback strong {
   display: block;
   margin-bottom: 10px;
@@ -52,4 +57,26 @@
   --board-gap: 0;
 
   margin-bottom: 18px;
+}
+
+/* Контрольная: сначала выбирают поле, потом отвечают кнопкой.
+   На низком экране доска меньше, чтобы кнопка была видна */
+.freeBoard {
+  --board-size: min(420px, 100dvh - 395px);
+
+  max-width: var(--board-size);
+  margin-inline: auto;
+}
+
+.free {
+  scroll-margin-bottom: 92px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.free p {
+  margin: 0;
 }

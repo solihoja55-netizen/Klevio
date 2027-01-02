@@ -5,7 +5,7 @@ import { useLocale } from '@/context/LocaleContext';
 import styles from './ChessSteps.module.css';
 
 // Общий вид шага: что делать, доска и под ней ответ.
-// answer — результат useStepAnswer, children — кнопки шага. hint — подсказка после ошибки
+// answer — результат useStepAnswer, children — кнопки шага. hint — подсказка после ошибки, в контрольной её нет
 export function StepFrame({ kind, text, hint, board, answer, children }) {
   const { ui, getErrorText } = useLocale();
   const t = ui.lesson.boardSteps;
@@ -63,7 +63,7 @@ function Verdict({ response, kind, hint }) {
   return (
     <div className={styles.bad}>
       <strong>{t.wrong}</strong>
-      <p dir="auto">{answer ? shown : hint}</p>
+      {(answer || hint) && <p dir="auto">{answer ? shown : hint}</p>}
     </div>
   );
 }

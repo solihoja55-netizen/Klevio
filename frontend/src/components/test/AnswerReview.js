@@ -29,7 +29,7 @@ export function AnswerReview({ questions, isPassed }) {
                   </div>
                 )}
                 {answer && (
-                  <p className={styles.soft}>{fill(t.answer, { text: options[answer.option] })}</p>
+                  <p className={styles.soft}>{fill(t.answer, { text: answer.square ?? options[answer.option] })}</p>
                 )}
                 {isPassed && !answer?.isCorrect && <p>{fill(t.correct, { text: options[correct] })}</p>}
                 {explanation && (

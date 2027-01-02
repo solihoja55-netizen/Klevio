@@ -11,12 +11,13 @@ import { changeDiamonds } from './diamondService.js';
 import { checkStepsDone } from './chessStepService.js';
 import { getPublicCourse } from './courseService.js';
 import { getLessonForStudent, isLessonCompleted } from './progressService.js';
-import { recordStudy } from './studyService.js';
+import { isControlLesson, recordStudy } from './studyService.js';
 import { getTest } from './testService.js';
 
 // Номер в списке — число ошибок: 0 ошибок 5 алмазов, 1 — 4, 2 — 3
 const DIAMONDS_BY_MISTAKES = [5, 4, 3];
 const MAX_DIAMONDS = DIAMONDS_BY_MISTAKES[0];
+const SQUARE = /^[a-h][1-8]$/; // поле доски
 
 // Каким должен быть статус попытки прямо сейчас
 function decideStatus(attempt, now) {
@@ -127,18 +128,24 @@ function toResponse(attempt, locale) {
   return {
     ...toSummary(attempt),
     questions: attempt.questions.map((question) => {
+      const { isFree = false } = question;
       const answer = answers.get(String(question._id));
       const { text, options, explanation } = question.translations?.get(locale) ?? question;
       return {
         _id: question._id,
         text,
         fen: question.fen,
-        options,
-        answer: answer ? { option: answer.option, isCorrect: answer.isCorrect } : null,
+        isFree,
+        options: isFree && !isPassed ? [] : options, // варианты были бы подсказкой
+        answer: answer ? toAnswer(answer) : null,
         ...(isPassed && { correct: question.correct, explanation }),
       };
     }),
   };
+}
+
+function toAnswer({ option, square, isCorrect }) {
+  return { option, square, isCorrect };
 }
 
 function toSummary(attempt) {
@@ -165,8 +172,13 @@ function toSummary(attempt) {
   };
 }
 
+// В контрольной по шахматам поле на доске ищут без подсказок
+function isFreeQuestion({ fen, options }, lesson) {
+  return Boolean(fen) && isControlLesson(lesson) && options.every((option) => SQUARE.test(option));
+}
+
 // Копии вопросов теста в случайном порядке. Варианты тоже перемешаны, на всех языках одинаково
-function copyQuestions(test) {
+function copyQuestions(test, lesson) {
   const locales = [...(test.translations?.keys() ?? [])].filter((code) => getTranslation(test, code));
 
   const copies = test.questions.map(({ text, fen, options, correct, explanation }, i) => {
@@ -187,6 +199,7 @@ function copyQuestions(test) {
     return {
       text,
       fen,
+      isFree: isFreeQuestion({ fen, options }, lesson),
       options: mix(options),
       correct: order.indexOf(correct),
       explanation,
@@ -240,7 +253,7 @@ export async function startAttempt(userId, testId, locale) {
       testId,
       lessonId: lesson._id,
       courseId: lesson.courseId,
-      questions: copyQuestions(test),
+      questions: copyQuestions(test, lesson),
       startedAt,
       expiresAt: new Date(startedAt.getTime() + test.timeLimit * 1000),
     });
@@ -301,11 +314,14 @@ export async function listMyAttempts(userId, { testId, page, limit }) {
   };
 }
 
-export async function answerQuestion(userId, attemptId, { questionId, option }) {
+export async function answerQuestion(userId, attemptId, { questionId, ...sent }) {
   const attempt = await findOwnAttempt(userId, attemptId);
   const question = attempt.questions.id(questionId);
 
-  if (!question || option >= question.options.length) {
+  // У isFree присылают поле. Его может не быть среди вариантов: тогда -1, это ошибка
+  const option = question?.isFree && sent.square ? question.options.indexOf(sent.square) : sent.option;
+
+  if (!question || option === undefined || option >= question.options.length) {
     throw new AppError(400, 'VALIDATION_ERROR', 'Проверьте введённые данные', [
       question
         ? { field: 'option', message: 'Такого варианта нет', code: 'NO_SUCH_OPTION' }
@@ -314,6 +330,7 @@ export async function answerQuestion(userId, attemptId, { questionId, option }) 
   }
 
   const isCorrect = option === question.correct;
+  const newAnswer = { questionId, option, isCorrect, ...(question.isFree && { square: sent.square }) };
 
   // Проверка и запись — одна операция в базе. Если нажали дважды, второй запрос
   // уже не подойдёт под условие $ne и жизнь не снимет
@@ -326,7 +343,7 @@ export async function answerQuestion(userId, attemptId, { questionId, option }) 
       'answers.questionId': mongoose.trusted({ $ne: questionId }),
     },
     {
-      $push: { answers: { questionId, option, isCorrect } },
+      $push: { answers: newAnswer },
       $inc: isCorrect ? {} : { mistakes: 1, lives: -1 },
     },
     { returnDocument: 'after' },
@@ -345,5 +362,5 @@ export async function answerQuestion(userId, attemptId, { questionId, option }) 
 
   // Правильный вариант не показываем, только верно или нет.
   // option: засчитанный ответ. Он может быть другим, если на вопрос уже ответили раньше
-  return { questionId, option: saved.option, isCorrect: saved.isCorrect, attempt: toSummary(current) };
+  return { questionId, ...toAnswer(saved), attempt: toSummary(current) };
 }
